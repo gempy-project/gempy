@@ -193,23 +193,33 @@ gp.map_stack_to_surfaces(
 gp.set_is_fault(geo_model, ['Fault1', 'Fault2', 'Fault3'])
 
 # %%
-# The default range is always the diagonal of the extent. Since in this
-# model data is very close we will need to reduce the range to 5-10% of
-# that value:
-# 
+# The default range is long compared with the distances between the data.
+# Here we choose a shorter range, 20% of the default, so that the field
+# follows the closely spaced data more locally. This is a modelling choice
+# and it changes the model; it is not a fix for numerical precision. This
+# example computes in float64, where a short range is safe. In float32 a
+# range much shorter than the distances between the data can fail with the
+# default cubic kernel; there, prefer the ``cubic_cut`` kernel, which stays
+# safe down to about half the largest distance between the data (see
+# :doc:`/numerical_robustness`).
+#
 
 # %%
 geo_model.interpolation_options.kernel_options.range *= 0.2
 
 # %%
 # Explanation of model characteristics and adjustments
-# This model has characteristics that make it difficult to get the right default values:
-# - It is large, and we want high resolution
-# - Some series have a large conditional number (i.e., the model input is not very stable)
-# To address these issues:
+#
+# This model is large, and we want high resolution. To handle that:
+#
 # - Reduce the chunk size during evaluation to trade speed for memory
 # - Reduce the std of the error parameter in octree refinement, which evaluates fewer voxels but may leave some without refinement
-# Enable debugging options to help tune these parameters.
+#
+# Enable debugging options to help tune these parameters. We also compute
+# the condition number of each series for information. It grows with the
+# amount of data (1e6 to 1e8 is normal for 100 or more data) and only values
+# above about 1e12 mean the system is close to singular. It does not show
+# whether the model is accurate in float32.
 
 # %%
 # Setting verbose and condition number options for debugging

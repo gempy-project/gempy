@@ -51,6 +51,7 @@ Contents:
 
    api_reference
    meshing_and_field_queries
+   numerical_robustness
 
 
 Features

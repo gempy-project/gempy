@@ -122,13 +122,17 @@ geo_model.structural_frame
 
 # %%
 # Explanation of model characteristics and adjustments
-# This model has characteristics that make it difficult to get the right default values:
-# - It is large, and we want high resolution
-# - Some series have a large conditional number (i.e., the model input is not very stable)
-# To address these issues:
+#
+# This model is large, and we want high resolution. To handle that:
+#
 # - Reduce the chunk size during evaluation to trade speed for memory
 # - Reduce the std of the error parameter in octree refinement, which evaluates fewer voxels but may leave some without refinement
-# Enable debugging options to help tune these parameters.
+#
+# Enable debugging options to help tune these parameters. We also compute
+# the condition number of each series for information. It grows with the
+# amount of data (1e6 to 1e8 is normal for 100 or more data) and only values
+# above about 1e12 mean the system is close to singular. It does not show
+# whether the model is accurate in float32.
 
 # %%
 # Setting verbose and condition number options for debugging
