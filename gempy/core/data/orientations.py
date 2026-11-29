@@ -52,7 +52,10 @@ class OrientationsTable:
             G_y (np.ndarray): Array of y-components of the gradients.
             G_z (np.ndarray): Array of z-components of the gradients.
             names (Union[Sequence[str], str]): Sequence of names corresponding to each orientation.
-            nugget (Optional[np.ndarray]): Array of nugget values. If None, defaults are used.
+            nugget (Optional[np.ndarray]): Array of nugget values, one per orientation. If None, the default
+                (0.01) is used. With the engine's default ``kernel_options.nugget_implementation`` (``LEGACY``)
+                the solve uses the value of the first orientation of each group for all orientations of that
+                group.
             name_id_map (Optional[dict[str, int]]): Mapping between names and ids.
 
         Returns:
