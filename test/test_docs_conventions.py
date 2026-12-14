@@ -24,8 +24,20 @@ EXEMPT = {
 KNOWN_PLUGIN_EXAMPLES = {
     "tutorials/c_advanced/c03_kriging.py",
     "tutorials/c_advanced/d04_topology.py",
-    "tutorials/d_resource_estimation/a01_metallic_resource.py",
-    "tutorials/d_resource_estimation/b02_industrial_mineral_quality.py",
+    "tutorials/d_resource_estimation/a01_drillhole_data.py",
+    "tutorials/d_resource_estimation/b02_domains_and_block_model.py",
+    "tutorials/d_resource_estimation/c03_compositing_capping_declustering.py",
+    "tutorials/d_resource_estimation/d04_spatial_continuity.py",
+    "tutorials/d_resource_estimation/e05_estimation.py",
+    "tutorials/d_resource_estimation/f06_validation.py",
+    "tutorials/d_resource_estimation/g07_simulation.py",
+    "tutorials/d_resource_estimation/h08_geological_uncertainty.py",
+    "tutorials/d_resource_estimation/i09_confidence_indicators.py",
+    "tutorials/d_resource_estimation/j10_classification.py",
+    "tutorials/d_resource_estimation/k11_economic_extraction.py",
+    "tutorials/d_resource_estimation/l12_extrapolation.py",
+    "tutorials/d_resource_estimation/m13_statement_and_run_record.py",
+    "tutorials/d_resource_estimation/n14_industrial_minerals.py",
 }
 
 REQUIRED_FIELDS = ("Install", "Beyond core GemPy", "Maturity", "Maintained in")
