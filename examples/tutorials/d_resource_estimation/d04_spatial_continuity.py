@@ -292,7 +292,8 @@ _ = fig.suptitle('Exhaustive true variogram (synthetic deposit only) beside the 
 # Reading the four figures together
 # ---------------------------------
 # * The geological distance follows the beds and stops at the fault; the engine
-#   never pairs data across it.
+#   never pairs data across it. :ref:`sphx_glr_tutorials_f_geological_space_a01_geological_metric.py`
+#   shows how this metric is built from the scalar-field gradients.
 # * The experimental points scatter widely: a few dozen to a few hundred pairs per
 #   lag, all from eight to ten holes. They neither confirm nor reject the range.
 # * The shortest downhole lag sits close to or below the assumed nugget of 0.3. The
