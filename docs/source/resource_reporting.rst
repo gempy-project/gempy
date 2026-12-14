@@ -259,16 +259,15 @@ conversion. None is a recommendation.
 
 The sketch has no ``below_topography`` step because the synthetic model has no
 topography. It also leaves out validation and the minimum-contiguous-volume step;
-the metallic example shows both. ``below_topography`` needs a block model built from a model with
+the tutorial series shows both (pages 6 and 11). ``below_topography`` needs a block model built from a model with
 topography; otherwise use ``mask_from_surface(..., keep='below', ...)``.
 
-Two worked examples go through the whole workflow on synthetic data:
-
-* :ref:`sphx_glr_tutorials_d_resource_estimation_a01_metallic_resource.py`: a metallic
-  deposit, from drillhole tables to a resource statement.
-* :ref:`sphx_glr_tutorials_d_resource_estimation_b02_industrial_mineral_quality.py`: an
-  industrial mineral with two products defined by quality specifications on several
-  variables.
+A step-by-step tutorial series goes through the whole workflow on synthetic data:
+thirteen pages take a metallic deposit from drillhole tables to a resource statement,
+and a standalone page covers an industrial mineral with two products defined by quality
+specifications on several variables. Start at
+:ref:`sphx_glr_tutorials_d_resource_estimation_a01_drillhole_data.py`; the gallery
+section lists every page with the evidence it records.
 
 `RESULTS.md <https://github.com/gempy-project/gempy_plugins/blob/main/gempy_plugins/resource_reporting/evaluation/RESULTS.md>`_
 in the ``gempy_plugins`` repository reports how the workflow performs against synthetic
@@ -433,7 +432,7 @@ Notes on the table:
   for it, so missing items are easy to spot. Matching is on the exact ID.
 * Appendix 4 items (industrial minerals) are not in ``TABLE1_ITEMS`` yet. IDs such
   as ``T1-A4.1(iv)`` are valid; record CP notes under them with ``RunRecord.add``
-  and list them with ``RunRecord.by_item``, as the industrial-mineral example does.
+  and list them with ``RunRecord.by_item``, as the industrial-minerals tutorial (page 14) does.
   ``evidence_index`` does not show them.
 
 Out of scope
