@@ -14,7 +14,8 @@ statement may say.
    :Beyond core GemPy: ``gempy_plugins`` (the shared tutorial project and the
                        classification tools), ``scipy`` (connected patches in the
                        smoothing), ``torch`` (the Gaussian-field engine inside the
-                       shared project), ``matplotlib`` (figures)
+                       shared project), ``matplotlib`` (figures), ``pyvista`` (the
+                       3D view)
    :Maturity: alpha
    :Maintained in: the ``gempy_plugins`` repository, not core GemPy
 
@@ -254,6 +255,34 @@ ax.legend(handles=handles, loc='upper left', bbox_to_anchor=(1.01, 1.), fontsize
 ax.set_ylim(25, 85)   # display window only, as above
 
 # %%
+# The same categories in 3D. ``threshold`` keeps one category code at a time, so
+# Unclassified (code 0) is never drawn. A clip at y = 22 m keeps whole cells north of
+# the section (``crinkle``): Measured lies inside the body. The legend counts every
+# cell of a category, the clipped ones too.
+# :ref:`Page 15 <sphx_glr_tutorials_d_resource_estimation_o15_3d_resource_model.py>` explains each PyVista call.
+
+# %%
+import pyvista as pv
+
+from gempy_plugins.resource_reporting.plotting import to_pyvista_grid
+
+grid = to_pyvista_grid(bm, {'category': classification.category})
+plotter = pv.Plotter(window_size=(900, 600))
+for category in (Category.MEASURED, Category.INDICATED, Category.INFERRED):
+    cells = grid.threshold((category.code - .5, category.code + .5), scalars='category')
+    plotter.add_mesh(cells.clip(normal='y', origin=(0., SECTION[1], 0.), invert=False, crinkle=True),
+                     color=CATEGORY_COLORS[category], show_edges=True, edge_color='#666666', ambient=.3,
+                     label=f"{category.label} ({cells.n_cells} cells)")
+plotter.add_mesh(pv.Plane(center=(FAULT_BLOCK_BOUNDARY_X_M, 20., 50.), direction=(1., 0., 0.), i_size=100.,
+                          j_size=40.).extract_feature_edges(), color='k', line_width=2, label='fault-block boundary')
+plotter.add_mesh(pv.Box(bm.extent).outline(), color='#4d4d4d')
+plotter.add_legend(bcolor='w', face='rectangle', loc='upper left', size=(.3, .17)).SetPosition(.01, .74)
+plotter.add_title('Proposed categories clipped at y = 22 m (Unclassified hidden)', font_size=11)
+plotter.show_axes()
+plotter.camera_position = [(225., -190., 195.), (50., 20., 48.), (0., 0., 1.)]   # position, focal point, up
+plotter.show()
+
+# %%
 # Category against indicator
 # --------------------------
 # A cross-table shows how each category sits on an indicator. The bin edges are the
@@ -330,7 +359,7 @@ import sys
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
-for package in ("gempy", "gempy_engine", "gempy_plugins", "numpy", "scipy", "torch", "matplotlib"):
+for package in ("gempy", "gempy_engine", "gempy_plugins", "numpy", "scipy", "torch", "matplotlib", "pyvista"):
     try:
         installed = version(package)
     except PackageNotFoundError:

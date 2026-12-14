@@ -264,8 +264,9 @@ topography; otherwise use ``mask_from_surface(..., keep='below', ...)``.
 
 A step-by-step tutorial series goes through the whole workflow on synthetic data:
 thirteen pages take a metallic deposit from drillhole tables to a resource statement,
-and a standalone page covers an industrial mineral with two products defined by quality
-specifications on several variables. Start at
+a standalone page covers an industrial mineral with two products defined by quality
+specifications on several variables, and a last page draws the copper model in 3D with
+PyVista. Start at
 :ref:`sphx_glr_tutorials_d_resource_estimation_a01_drillhole_data.py`; the gallery
 section lists every page with the evidence it records.
 
@@ -562,7 +563,9 @@ Geometry and tonnage
     supersampling or a finer grid. With ``supersample > 1`` a cell centre lying on a
     surface keeps its ``lith_block`` unit; the count is in
     ``metadata['centres_on_surface_from_lith_block']``. Cross-check volumes against a tetrahedral mesh
-    (``volume_mesh``) where it matters.
+    (``volume_mesh``) where it matters;
+    :ref:`sphx_glr_tutorials_e_meshing_d04_volumes_and_tonnage.py` does this for the
+    tutorial deposit.
   * Geological ensembles perturb the inputs the CP chooses
     (``surface_point_jitter`` or a custom function). They cover only that
     uncertainty, not alternative structural concepts.

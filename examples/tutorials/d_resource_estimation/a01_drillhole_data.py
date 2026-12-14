@@ -12,7 +12,8 @@ plan, in section and down the hole. Every later page builds on these samples.
 
    :Install: ``pip install "gempy_plugins[resource-reporting,resource-reporting-viz]"``
    :Beyond core GemPy: ``gempy_plugins`` (the synthetic project and the desurvey of
-                       ``property_estimation.drillholes``), ``matplotlib`` (figures)
+                       ``property_estimation.drillholes``), ``matplotlib`` (figures),
+                       ``pyvista`` (the 3D view)
    :Maturity: alpha
    :Maintained in: the ``gempy_plugins`` repository, not core GemPy
 
@@ -207,8 +208,10 @@ ax.legend(loc='upper center', bbox_to_anchor=(.5, -.18), ncol=3)
 # ------------------------------------------
 # The holes run east at constant y, so each lies in a vertical x-z section. We draw
 # the lithology of the CP's GemPy model at y = 10 m and at y = 30 m. Each hole goes on
-# the nearer of the two. Dots are the assay midpoints coloured by Cu. Grades stop at
-# the unit contacts and change across the fault-block boundary.
+# the nearer of the two. Dots are the assay midpoints coloured by raw Cu. The colour
+# scale ends at the cap the CP sets on page 3 (``cap_pct``), as on pages 5, 7, 11 and
+# 15. Assays above it take the top colour. Grades stop at the unit contacts and change across the
+# fault-block boundary.
 
 # %%
 geo_model = project.geo_model
@@ -219,6 +222,8 @@ unit_colors = {e.name: e.color for e in geo_model.structural_frame.structural_el
 shown = project.units[1:]                       # upper, lower, basement: ids 2, 3, 4
 lith_cmap = ListedColormap([unit_colors[u] for u in shown])
 cell_y = (extent[3] - extent[2]) / resolution[1]
+print(f"Cu colour scale 0 to {CHOICES['cap_pct']} % (the cap of page 3); "
+      f"{int((cu > CHOICES['cap_pct']).sum())} raw assays lie above it, up to {np.nanmax(cu):.2f} %")
 
 fig, axes = plt.subplots(1, 2, figsize=(11, 5.2), layout='constrained', sharey=True)
 for ax, y_section in zip(axes, (10., 30.)):
@@ -231,7 +236,7 @@ for ax, y_section in zip(axes, (10., 30.)):
             ax.plot(xyz[:, 0], xyz[:, 2], color='k', lw=.8)
     near = (np.abs(samples.xyz_mid[:, 1] - y_section) < 10.) & np.isfinite(cu)
     points = ax.scatter(samples.xyz_mid[near, 0], samples.xyz_mid[near, 2], c=cu[near], s=14,
-                        cmap='viridis', vmin=0., vmax=np.nanpercentile(cu, 98), edgecolors='k', linewidths=.3,
+                        cmap='viridis', vmin=0., vmax=CHOICES['cap_pct'], edgecolors='k', linewidths=.3,
                         zorder=3)
     ax.set(xlabel='x (m)', title=f"Lithology at y = {j * cell_y + cell_y / 2:g} m with nearby holes")
 axes[0].set_ylabel('z (m)')
@@ -239,7 +244,40 @@ handles = [Patch(color=unit_colors[u], label=u) for u in shown] + \
           [plt.Line2D([], [], color='k', ls='--', label='fault-block boundary'),
            plt.Line2D([], [], color='k', lw=.8, label='hole')]
 axes[1].legend(handles=handles, loc='lower right', fontsize=8)
-fig.colorbar(points, ax=axes, label='Cu (%), assay midpoints (unassayed intervals not drawn)', shrink=.8)
+fig.colorbar(points, ax=axes, label='raw Cu (%), assay midpoints (unassayed not drawn)', shrink=.8, extend='max')
+
+# %%
+# A 3D view shows all the drilling at once. Each hole becomes a line through the ends
+# of its assay intervals, wrapped in a tube coloured by raw Cu on the same scale.
+# Unassayed intervals are grey. The translucent plane is the GemPy fault (x = 50 m);
+# the black outline is the fault-block boundary (x = 52 m). ``lighting=False`` keeps
+# the tube colours true to the bar.
+# :ref:`Page 15 <sphx_glr_tutorials_d_resource_estimation_o15_3d_resource_model.py>` explains each PyVista call.
+
+# %%
+import pyvista as pv
+
+assay = tables['assay']
+lines = []
+for h in samples.holes:
+    rows = assay['hole_id'] == h
+    line = pv.lines_from_points(positions_along_hole(samples, h, np.append(assay['from'][rows], assay['to'][rows][-1])))
+    line.cell_data['cu'] = assay['cu'][rows]                 # one value per interval (segment)
+    lines.append(line)
+fault = pv.Plane(center=(50., 20., 50.), direction=(1., 0., 0.), i_size=100., j_size=40.)
+plotter = pv.Plotter(window_size=(900, 600))
+plotter.add_mesh(pv.merge(lines).tube(radius=.8), scalars='cu', cmap='viridis', clim=(0., CHOICES['cap_pct']),
+                 nan_color='#bfbfbf', lighting=False, scalar_bar_args=dict(
+                     title='raw Cu (%)', vertical=True, position_x=.87, position_y=.42, height=.46, fmt='%.1f'))
+plotter.add_mesh(fault, color='#333333', opacity=.15, label='GemPy fault plane (x = 50 m)')
+plotter.add_mesh(fault.translate((FAULT_BLOCK_BOUNDARY_X_M - 50., 0., 0.)).extract_feature_edges(), color='k',
+                 line_width=2, label=f"fault-block boundary (x = {FAULT_BLOCK_BOUNDARY_X_M:g} m)")
+plotter.add_mesh(pv.Box(extent).outline(), color='#4d4d4d')
+plotter.add_legend(bcolor='w', face='rectangle', loc='upper left', size=(.36, .1)).SetPosition(.01, .81)
+plotter.add_title('Drillholes coloured by assayed Cu (grey: not assayed)', font_size=11)
+plotter.show_axes()
+plotter.camera_position = [(225., -190., 195.), (50., 20., 48.), (0., 0., 1.)]   # position, focal point, up
+plotter.show()
 
 # %%
 # Down the hole: strip logs
@@ -333,7 +371,7 @@ import sys
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
-for package in ("gempy", "gempy_engine", "gempy_plugins", "numpy", "matplotlib"):
+for package in ("gempy", "gempy_engine", "gempy_plugins", "numpy", "matplotlib", "pyvista"):
     try:
         installed = version(package)
     except PackageNotFoundError:
