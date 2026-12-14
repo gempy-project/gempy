@@ -77,7 +77,7 @@ The extras are:
 - ``topology``: adjacency graphs and topology look-up tables for computed models.
 - ``volume-mesh``: tetrahedral volume meshes.
 - ``resource-reporting``, ``resource-reporting-viz`` and ``resource-reporting-ensembles``: resource-reporting
-  evidence, its plots, and ensemble runs (work in progress).
+  evidence, its plots, and ensemble runs (alpha).
 - ``geological-simulation`` and ``geological-simulation-viz``: geological simulation and its plots.
 - ``dev``: everything needed to run the ``gempy_plugins`` test suite.
 
@@ -85,7 +85,7 @@ The ``gempy_plugins`` ``setup.py`` and README are the source of truth for what e
 
 Every tutorial that uses a plugin follows the same convention. It opens with a **Requirements**
 box that gives the install command, each package used beyond core ``GemPy`` and what it is used
-for, the module's maturity (``stable`` or ``wip``) and where it is maintained. It ends with a
+for, the module's maturity (``stable``, ``alpha`` or ``wip``) and where it is maintained. It ends with a
 **Built with** cell that prints the package versions the page was generated with. See
 :ref:`sphx_glr_tutorials_c_advanced_c03_kriging.py` and
 :ref:`sphx_glr_tutorials_c_advanced_d04_topology.py` for examples.
