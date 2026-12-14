@@ -639,9 +639,9 @@ For every listed package whose module is already imported, the item therefore al
 records the module's ``__version__`` and source folder in ``payload['imported']``
 (nothing new is imported), and ``payload['version_mismatch']`` names the packages
 whose imported version differs from the metadata (ignoring local ``+...`` labels);
-the item summary repeats them. Cite the imported version when they differ. Note that
-``gempy_plugins.__version__`` currently repeats gempy's version, so check its
-source folder (or the plugin's own ``_version.py``) for the plugin itself.
+the item summary repeats them. Cite the imported version when they differ.
+``gempy_plugins.__version__`` is the plugin's installed version; in an editable
+checkout it is frozen at install time, so reinstall (``pip install -e .``) to refresh it.
 
 Each record also carries ``metadata['created_utc']`` (ISO 8601) and
 ``metadata['run_id']``, a random identifier set when the record is created.
