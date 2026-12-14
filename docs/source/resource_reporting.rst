@@ -54,9 +54,11 @@ an ``ImportError`` that names the package.
 
 Maturity legend:
 
-* **alpha**: part of ``gempy_plugins.property_estimation`` or
-  ``gempy_plugins.resource_reporting``. Usable and tested, but the API may still change
-  between releases (the package is marked Development Status 3, Alpha).
+* **beta**: part of ``gempy_plugins.property_estimation``. Usable, with a smaller test
+  base than GemPy itself; the API may still change between releases.
+* **alpha**: part of ``gempy_plugins.resource_reporting``. Tested and documented, but
+  the API, outputs and file formats may still change between releases (the
+  ``gempy_plugins`` package as a whole is marked Development Status 3, Alpha).
 * **stable**: GemPy itself.
 
 .. list-table:: Dependencies by workflow step
@@ -74,23 +76,23 @@ Maturity legend:
    * - Drillholes, desurvey, compositing, capping, declustering
      - numpy
      - pandas (``DrillholeSamples.from_tables`` also accepts plain mappings)
-     - alpha
+     - beta
    * - Kriging and simulation, GSTools path (``kriging.run_kriging``, ``simulation``)
      - gstools
      - none
-     - alpha
+     - beta
    * - In-house conditional Gaussian engine (``ConditionalGaussianField``)
      - torch
      - none
-     - alpha
+     - beta
    * - Normal-score transform, realizations, block model, tonnage, validation
      - numpy, scipy (normal-score transform)
      - none
-     - alpha
+     - beta
    * - Variables and derived quantities (``multivariate``)
      - numpy
      - gstools (``run_kriging_set``)
-     - alpha
+     - beta
    * - Confidence indicators, panels, spacing, extrapolation
      - numpy, scipy
      - gstools (an ``isometrize`` lag metric)
