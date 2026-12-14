@@ -5,9 +5,17 @@ Populating a Structural Model with Properties
 Domain-aware kriging and simulation with GSTools, respecting a model's lithology and
 fault-block boundaries.
 
-.. note::
-   This tutorial relies on ``gempy_plugins``, a separate package maintained in its own
-   repository rather than by the core GemPy developers.
+.. admonition:: Requirements
+   :class: note
+
+   :Install: ``pip install "gempy_plugins[property-estimation,property-estimation-viz]"``
+             (the ``-viz`` extra is only needed for the plots)
+   :Beyond core GemPy: ``gempy_plugins`` (domain-aware property estimation),
+                       ``gstools`` (variogram models, kriging and simulation),
+                       ``scipy`` (neighbour search around conditioning data),
+                       ``gempy_viewer``, ``pyvista`` and ``matplotlib`` (2-D and 3-D plots)
+   :Maturity: stable
+   :Maintained in: the ``gempy_plugins`` repository, not core GemPy
 """
 
 # %%
@@ -268,3 +276,19 @@ rock1_min_slider.InvokeEvent('EndInteractionEvent')
 plotter.show()
 
 # sphinx_gallery_thumbnail_number = 6
+
+# %%
+# Built with
+# ----------
+# The package versions this page was generated with. Plugin APIs can change
+# independently of core GemPy, so compare these against your own environment.
+
+# %%
+from importlib.metadata import PackageNotFoundError, version
+
+for package in ("gempy", "gempy_engine", "gempy_plugins", "gstools", "scipy",
+                "gempy_viewer", "pyvista", "matplotlib"):
+    try:
+        print(f"{package:<15} {version(package)}")
+    except PackageNotFoundError:
+        print(f"{package:<15} not installed")

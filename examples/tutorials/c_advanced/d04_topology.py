@@ -7,9 +7,15 @@ Extracting adjacency graphs and topology relationships from a computed model
 This tutorial uses the ``gempy_plugins`` topology analysis module to derive an adjacency
 graph between the unique geobodies of a faulted model, then visualizes and queries that graph.
 
-.. note::
-   This tutorial relies on ``gempy_plugins``, a separate package maintained in its own
-   repository rather than by the core GemPy developers.
+.. admonition:: Requirements
+   :class: note
+
+   :Install: ``pip install "gempy_plugins[topology]"``
+   :Beyond core GemPy: ``gempy_plugins`` (topology analysis: adjacency graph, centroids,
+                       look-up tables), ``gempy_viewer`` (2-D sections and topology overlay),
+                       ``matplotlib`` (adjacency-matrix plot)
+   :Maturity: stable
+   :Maintained in: the ``gempy_plugins`` repository, not core GemPy
 """
 import gempy as gp
 import gempy_viewer as gpv
@@ -238,3 +244,18 @@ tp.check_adjacency(dedges, "5_1", "3_0")
 tp.get_adjacencies(dedges, "5_1")
 
 # %% 
+
+# %%
+# Built with
+# ^^^^^^^^^^
+# The package versions this page was generated with. Plugin APIs can change
+# independently of core GemPy, so compare these against your own environment.
+
+# %%
+from importlib.metadata import PackageNotFoundError, version
+
+for package in ("gempy", "gempy_engine", "gempy_plugins", "gempy_viewer", "matplotlib"):
+    try:
+        print(f"{package:<15} {version(package)}")
+    except PackageNotFoundError:
+        print(f"{package:<15} not installed")

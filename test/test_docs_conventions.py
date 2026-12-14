@@ -1,0 +1,162 @@
+"""Lint the documentation convention for examples that use ``gempy_plugins``.
+
+Every example that imports ``gempy_plugins`` must open with a Requirements admonition
+(Install, Beyond core GemPy, Maturity, Maintained in) and end with a "Built with" cell that
+prints package versions. This test only parses the example sources; it does not import
+gempy or run the examples.
+"""
+import ast
+import re
+from pathlib import Path
+
+import pytest
+
+EXAMPLES_DIR = Path(__file__).resolve().parent.parent / "examples"
+
+# Examples that import gempy_plugins but are exempt from the convention, with the reason.
+EXEMPT = {
+    # Not part of the sphinx-gallery build ("integrations" is commented out of
+    # examples_dirs in docs/source/conf.py) and still written against the GemPy v2 API.
+    "integrations/gempy_export_MOOSE.py",
+}
+
+# Plugin tutorials that must be discovered; guards against a path bug passing vacuously.
+KNOWN_PLUGIN_EXAMPLES = {
+    "tutorials/c_advanced/c03_kriging.py",
+    "tutorials/c_advanced/d04_topology.py",
+}
+
+REQUIRED_FIELDS = ("Install", "Beyond core GemPy", "Maturity", "Maintained in")
+ALLOWED_MATURITY = {"stable", "wip"}
+
+_ADMONITION = re.compile(r"^\.\. admonition:: Requirements\s*$", re.MULTILINE)
+_BUILT_WITH = re.compile(r"^# Built with\s*\n# ([-=^~\"'`#*+])\1{3,}\s*$", re.MULTILINE)
+
+
+def imports_gempy_plugins(tree: ast.Module) -> bool:
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            if any(alias.name.split(".")[0] == "gempy_plugins" for alias in node.names):
+                return True
+        elif isinstance(node, ast.ImportFrom):
+            if node.level == 0 and node.module and node.module.split(".")[0] == "gempy_plugins":
+                return True
+    return False
+
+
+def convention_problems(source: str) -> list[str]:
+    """Return a list of convention violations for an example source (empty if it complies)."""
+    tree = ast.parse(source)
+    problems = []
+    docstring = ast.get_docstring(tree, clean=False) or ""
+
+    match = _ADMONITION.search(docstring)
+    if match is None:
+        problems.append("module docstring has no '.. admonition:: Requirements' box")
+    else:
+        box = docstring[match.end():]
+        # The box body is the indented block that follows the directive.
+        body_lines = []
+        for line in box.splitlines()[1:]:
+            if line.strip() and not line.startswith((" ", "\t")):
+                break
+            body_lines.append(line)
+        body = "\n".join(body_lines)
+        if not re.search(r"^\s+:class:\s+note\s*$", body, re.MULTILINE):
+            problems.append("Requirements box is missing ':class: note'")
+        for field in REQUIRED_FIELDS:
+            if not re.search(rf"^\s+:{re.escape(field)}:\s+\S", body, re.MULTILINE):
+                problems.append(f"Requirements box is missing the ':{field}:' field")
+        maturity = re.search(r"^\s+:Maturity:\s+(\S+)\s*$", body, re.MULTILINE)
+        if maturity and maturity.group(1) not in ALLOWED_MATURITY:
+            problems.append(
+                f"Maturity must be one of {sorted(ALLOWED_MATURITY)}, got {maturity.group(1)!r}"
+            )
+        install = re.search(r"^\s+:Install:\s+(.*)$", body, re.MULTILINE)
+        if install and "gempy_plugins" not in install.group(1):
+            problems.append("':Install:' field does not mention gempy_plugins")
+
+    if _BUILT_WITH.search(source) is None:
+        problems.append("no '# Built with' sphinx-gallery section")
+    elif "importlib.metadata" not in source:
+        problems.append("'Built with' cell does not use importlib.metadata")
+
+    return problems
+
+
+def _plugin_examples() -> list[str]:
+    found = []
+    for path in sorted(EXAMPLES_DIR.rglob("*.py")):
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        if imports_gempy_plugins(tree):
+            found.append(path.relative_to(EXAMPLES_DIR).as_posix())
+    return found
+
+
+PLUGIN_EXAMPLES = _plugin_examples()
+
+
+def test_known_plugin_examples_are_discovered():
+    assert KNOWN_PLUGIN_EXAMPLES <= set(PLUGIN_EXAMPLES)
+
+
+def test_exemptions_are_not_stale():
+    stale = {rel for rel in EXEMPT if rel not in PLUGIN_EXAMPLES}
+    assert not stale, f"Remove these from EXEMPT (missing or no longer import gempy_plugins): {stale}"
+
+
+@pytest.mark.parametrize("rel_path", [p for p in PLUGIN_EXAMPLES if p not in EXEMPT])
+def test_plugin_example_follows_convention(rel_path):
+    source = (EXAMPLES_DIR / rel_path).read_text(encoding="utf-8")
+    problems = convention_problems(source)
+    assert not problems, f"{rel_path}:\n  " + "\n  ".join(problems)
+
+
+_GOOD = '''"""
+Title
+=====
+
+.. admonition:: Requirements
+   :class: note
+
+   :Install: ``pip install "gempy_plugins[topology]"``
+   :Beyond core GemPy: ``matplotlib`` (plots)
+   :Maturity: wip
+   :Maintained in: the ``gempy_plugins`` repository, not core GemPy
+"""
+from gempy_plugins.topology_analysis import topology
+
+# %%
+# Built with
+# ----------
+
+# %%
+from importlib.metadata import version
+'''
+
+
+def test_checker_accepts_compliant_source():
+    assert convention_problems(_GOOD) == []
+
+
+@pytest.mark.parametrize(
+    "mutation, expected",
+    [
+        ((".. admonition:: Requirements", ".. note::"), "no '.. admonition:: Requirements'"),
+        (("   :Maturity: wip\n", ""), "':Maturity:'"),
+        (("   :Maturity: wip", "   :Maturity: beta"), "Maturity must be one of"),
+        (("   :Maintained in: the", "   :Maintainer: the"), "':Maintained in:'"),
+        (("   :class: note\n", ""), "':class: note'"),
+        (("# Built with\n# ----------\n", ""), "'# Built with'"),
+    ],
+)
+def test_checker_rejects_violations(mutation, expected):
+    old, new = mutation
+    assert old in _GOOD
+    problems = convention_problems(_GOOD.replace(old, new))
+    assert any(expected in problem for problem in problems), problems
+
+
+def test_prose_mention_does_not_count_as_import():
+    tree = ast.parse('"""Uses ``gempy_plugins`` in prose only."""\nimport gempy\n')
+    assert not imports_gempy_plugins(tree)
