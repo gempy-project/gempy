@@ -209,7 +209,7 @@ html_theme_options = {
         'icon_links'                   : [{'name': 'GitHub', 'url': 'https://github.com/gempy-project/gempy',
                                            'icon': 'fa-brands fa-github'}],
         'navbar_align'                 : 'left',
-        'header_links_before_dropdown' : 6,
+        'header_links_before_dropdown' : 4,
         'show_toc_level'               : 2,
         'secondary_sidebar_items'      : ['page-toc', 'sg_download_links', 'sg_launcher_links'],
         'footer_start'                 : ['copyright'],
