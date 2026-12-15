@@ -4,8 +4,9 @@ Model 4 - Pinchout
 
 Modeling of a pinchout: combining scalar fields
 
-This script demonstrates how to create a geological model with a layer of varying thickness (pinchout) using GemPy,
-a Python-based, open-source library for implicit geological modeling.
+This script demonstrates how to create a geological model with a layer of varying
+thickness (pinchout) using GemPy, a Python-based, open-source library for implicit
+geological modeling.
 """
 
 # Import necessary libraries
@@ -33,7 +34,8 @@ geo_model = gp.create_geomodel(
     )
 )
 
-# Map geological series to surfaces
+# %%
+# Map the geological series to surfaces, then compute the model.
 gp.map_stack_to_surfaces(
     gempy_model=geo_model,
     mapping_object={"Strat_Series": ('rock2', 'rock1')}

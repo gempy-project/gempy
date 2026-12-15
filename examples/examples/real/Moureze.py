@@ -4,9 +4,9 @@ Mourèze, France
 
 A karst/dolomite terrain model from the Cirque de Mourèze, Hérault, southern France
 
-This model is part of a geomodeling benchmarking effort; a full publication describing the
-benchmark suite is still pending. It is built from a dense point cloud, split into surface
-points and orientations by their gradient values.
+This model is part of a geomodeling benchmarking effort; a full publication describing
+the benchmark suite is still pending. It is built from a dense point cloud, split into
+surface points and orientations by their gradient values.
 """
 
 import os
@@ -37,6 +37,10 @@ Moureze_points = pd.read_csv(
     header=0,
 )
 
+# %%
+# The two section files are read the same way and the empty rows dropped:
+
+# %%
 Sections_EW = pd.read_csv(
     filepath_or_buffer=data_path + '/Sections_EW.csv',
     sep=';',
@@ -100,7 +104,10 @@ resolution_requ = [156, 206, 76]
 resolution = [77, 103, 38]
 resolution_low = [45, 51, 38]
 
+# %%
+# The surface points go into a gempy table:
 
+# %%
 surface_points_table = gp.data.SurfacePointsTable.from_arrays(
     x=surface_points['X'].values,
     y=surface_points['Y'].values,
@@ -108,6 +115,11 @@ surface_points_table = gp.data.SurfacePointsTable.from_arrays(
     names=surface_points['surface'].values.astype(str)
 )
 
+# %%
+# The orientations go into a second table that reuses the name-to-id map of the
+# surface points:
+
+# %%
 orientations_table = gp.data.OrientationsTable.from_arrays(
     x=orientations['X'].values,
     y=orientations['Y'].values,
@@ -116,9 +128,14 @@ orientations_table = gp.data.OrientationsTable.from_arrays(
     G_y=orientations['G_y'].values,
     G_z=orientations['G_z'].values,
     names=orientations['surface'].values.astype(str),
-    name_id_map=surface_points_table.name_id_map  # ! Make sure that ids and names are shared
+    # ! Make sure that ids and names are shared
+    name_id_map=surface_points_table.name_id_map
 )
 
+# %%
+# The tables build the structural frame, and the frame builds the model:
+
+# %%
 structural_frame = gp.data.StructuralFrame.from_data_tables(
     surface_points=surface_points_table,
     orientations=orientations_table
@@ -197,5 +214,6 @@ gpv.plot_2d(geo_model, cell_number='mid', series_n=0, show_scalar=True)
 gpv.plot_2d(geo_model, cell_number='mid', show_data=True, direction='y')
 
 # %%
+
 # sphinx_gallery_thumbnail_number = 4
 gpv.plot_3d(geo_model, show_lith=True, show_boundaries=True, ve=None)
