@@ -8,16 +8,20 @@ looks at the grades of each domain, caps the upper tail and computes declusterin
 weights. Each step is a choice the CP records, because each one changes the grades
 that reach the statement.
 
-.. admonition:: Requirements
-   :class: note
+.. card:: Requirements
+   :class-card: gp-requirements
 
-   :Install: ``pip install "gempy_plugins[resource-reporting,resource-reporting-viz]"``
-   :Beyond core GemPy: ``gempy_plugins`` (compositing, capping, declustering and the
-                       shared synthetic project), ``torch`` (the spectral field behind
-                       the synthetic truth), ``scipy`` (normal quantiles of the
-                       probability plot), ``matplotlib`` (figures)
-   :Maturity: alpha
-   :Maintained in: the ``gempy_plugins`` repository, not core GemPy
+   :bdg-warning:`alpha` :bdg-secondary-line:`runs in about 1 s`
+   :bdg-secondary-line:`maintained in gempy_plugins`
+
+   .. code-block:: bash
+
+      pip install "gempy_plugins[resource-reporting,resource-reporting-viz]"
+
+   **Beyond core GemPy:** ``gempy_plugins`` (compositing, capping, declustering and
+   the shared synthetic project), ``torch`` (the spectral field behind the synthetic
+   truth), ``scipy`` (normal quantiles of the probability plot), ``matplotlib``
+   (figures)
 
 .. admonition:: So far
    :class: tip
@@ -36,34 +40,88 @@ that reach the statement.
 # %%
 # Rebuild the project up to the samples
 # -------------------------------------
-# The helper rebuilds the drillhole tables, the samples and the GemPy model. We print
+# The helper rebuilds the drillhole tables, the samples and the GemPy model. We show
 # the choices used here; compositing, the pooled cap and per-domain statistics follow.
 
 # %%
+
+# sphinx_gallery_start_ignore
 import sys
 
 import matplotlib
 
 if not (hasattr(sys, 'ps1') or sys.flags.interactive):
-    matplotlib.use('Agg')   # no window when run as a script or by sphinx-gallery
-
+    matplotlib.use('Agg')  # no window when run as a script or by sphinx-gallery
+# sphinx_gallery_end_ignore
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
+from matplotlib.colors import LogNorm
 from scipy.special import ndtri
 
 from gempy_plugins.property_estimation.capping import cap, capping_diagnostics
 from gempy_plugins.property_estimation.compositing import composite
 from gempy_plugins.property_estimation.declustering import (
-    cell_declustering_weights, declustered_mean, declustering_curve)
+    cell_declustering_weights, declustered_mean, declustering_curve,
+)
 from gempy_plugins.resource_reporting.examples.tutorial_project import (
-    CHOICES, DOMAIN_COLORS, EAST, FAULT_BLOCK_BOUNDARY_X_M, WEST, copper_project)
+    CHOICES, DOMAIN_COLORS, EAST, FAULT_BLOCK_BOUNDARY_X_M, WEST, copper_project,
+)
+# sphinx_gallery_start_ignore
+# Plumbing for the figures below; it runs but is not shown on the page.
+from matplotlib.patches import Patch
+from matplotlib.ticker import NullFormatter
 
-p = copper_project(upto='samples')
-COLORS = {**DOMAIN_COLORS, 'pooled': '#4d4d4d'}   # the series domain colours; grey for the pooled unit
-for name in ('composite_length_m', 'composite_min_fraction', 'cap_candidates_pct', 'cap_pct', 'decluster_cell_m',
-             'decluster_curve_m'):
-    print(f"{name:<24} {CHOICES[name]}")
-print(f"{p}, {len(p.samples)} assay intervals")
+LOG_TICKS = (0.05, 0.1, 0.2, 0.5, 1, 2, 5)  # Cu (%) ticks of the log axes
+PROBABILITY_TICKS = np.array([0.02, 0.1, 0.3, 0.5, 0.7, 0.9, 0.98])
+
+
+def hole_axes(depth):
+    """A narrow log track and a wide Cu panel sharing depth, increasing downwards."""
+    fig, (ax_log, ax_cu) = plt.subplots(1, 2, figsize=(7.5, 6), sharey=True,
+                                        width_ratios=(1, 5))
+    ax_log.set(xticks=[], ylabel='Depth along hole (m)', title='Logged unit')
+    ax_cu.set(xlabel='Cu (%)', title=f'Hole {HOLE}: assays and composites')
+    ax_cu.set_ylim(depth, 0)  # depth increases downwards
+    return fig, (ax_log, ax_cu)
+
+
+def add_hole_legends(ax_log, ax_cu, fault_depth):
+    """Unit legend under the log, the fault label, and one legend entry per label."""
+    units = [Patch(color=UNIT_COLORS[project.units.index(name) + 1], label=name)
+             for name in ('upper', 'lower', 'basement')]
+    ax_log.legend(handles=units, loc='upper center', bbox_to_anchor=(0.5, -0.02),
+                  fontsize=8)
+    ax_cu.text(ax_cu.get_xlim()[1], fault_depth, ' logged fault crossing',
+               va='bottom', ha='right', fontsize=8)
+    handles, labels = ax_cu.get_legend_handles_labels()
+    unique = dict(zip(labels, handles))
+    ax_cu.legend(unique.values(), unique.keys(), loc='lower right', fontsize=8)
+
+
+def plain_log_ticks(ax):
+    """Plain-number tick labels on a logarithmic Cu axis."""
+    ax.set(xticks=LOG_TICKS, xticklabels=[f'{t:g}' for t in LOG_TICKS])
+    ax.xaxis.set_minor_formatter(NullFormatter())
+
+
+def probability_axis(ax):
+    """Cumulative-probability labels on a normal-quantile axis."""
+    ax.set(yticks=ndtri(PROBABILITY_TICKS),
+           yticklabels=[f'{q:g}' for q in PROBABILITY_TICKS])
+# sphinx_gallery_end_ignore
+
+# %%
+# The project, the number of assay intervals, and the CP's choices for this page:
+
+# %%
+project = copper_project(upto='samples')
+# the series domain colours; grey for the pooled unit
+COLORS = {**DOMAIN_COLORS, 'pooled': '#4d4d4d'}
+print(f"{project}, {len(project.samples)} assay intervals")
+shown = ('composite_length_m', 'composite_min_fraction', 'cap_candidates_pct',
+         'cap_pct', 'decluster_cell_m', 'decluster_curve_m')
+pd.Series({name: CHOICES[name] for name in shown}, dtype=object).to_frame('value')
 
 # %%
 # Compositing at domain contacts
@@ -75,9 +133,13 @@ print(f"{p}, {len(p.samples)} assay intervals")
 # composite or dropped; the length and that rule are the CP's choices (``T1-4.2(ii)``).
 
 # %%
-composites, compositing_report = composite(p.samples, CHOICES['composite_length_m'],
-                                           min_fraction=CHOICES['composite_min_fraction'],
-                                           break_on_domain=True, weight_by='length')
+composites, compositing_report = composite(
+    project.samples,
+    CHOICES['composite_length_m'],
+    min_fraction=CHOICES['composite_min_fraction'],
+    break_on_domain=True,
+    weight_by='length',
+)
 print(compositing_report.to_evidence()[0].summary)
 
 # %%
@@ -85,16 +147,25 @@ print(compositing_report.to_evidence()[0].summary)
 # Only Cu of the ``lower`` unit is assayed, so the conditioning data keep those only.
 
 # %%
-raw = p.geo_model.solutions.raw_arrays
-uncapped = composites.to_conditioning_data('cu')   # rows without a Cu assay are dropped
-uncapped.assign_domains(p.geo_model, raw.lith_block, raw.fault_block)
-fault_of = np.full(len(composites), -1)
+raw = project.geo_model.solutions.raw_arrays
+uncapped = composites.to_conditioning_data('cu')  # rows without a Cu assay are dropped
+uncapped.assign_domains(project.geo_model, raw.lith_block, raw.fault_block)
+fault_of = np.full(len(composites), -1)  # domain index of each composite; -1: none
 fault_of[np.isfinite(composites.variables['cu'])] = uncapped.fault_id
-grades = {label: uncapped.for_domain(key).values for label, key in p.domains.items()}
-grades['pooled'] = uncapped.for_domain(p.lower_group).values
-for label, values in grades.items():
-    print(f"{label:<24} {len(values):>3} composites, mean {values.mean():.3f} %, "
-          f"CV {values.std() / values.mean():.2f}, max {values.max():.2f} %")
+
+# %%
+# The Cu of the composites per domain, and of the pooled ``lower`` unit: count, mean,
+# coefficient of variation (CV) and maximum.
+
+# %%
+grades = {label: uncapped.for_domain(key).values
+          for label, key in project.domains.items()}
+grades['pooled'] = uncapped.for_domain(project.lower_group).values
+pd.DataFrame.from_dict({
+    label: {'composites': len(values), 'mean Cu (%)': values.mean(),
+            'CV': values.std() / values.mean(), 'max Cu (%)': values.max()}
+    for label, values in grades.items()
+}, orient='index').round({'mean Cu (%)': 3, 'CV': 2, 'max Cu (%)': 2})
 
 # %%
 # One hole, down the hole
@@ -105,38 +176,49 @@ for label, values in grades.items():
 # 35-40 m composite straddles the fault; its midpoint is west of the crossing, so it
 # counts in the west block. Here the west composites are poorer than the east ones,
 # the reverse of the domain means below: one hole is not typical of its domain.
+#
+# First the samples of the hole, the unit colours and the depth of the fault crossing:
 
 # %%
 HOLE = 'B-DH005'
-UNIT_COLORS = {p.units.index(e.name) + 1: e.color   # the GemPy element colours, as on page 1
-               for e in p.geo_model.structural_frame.structural_elements if e.name in p.units}
-in_hole = p.samples.hole_id == HOLE
-collar = np.array([p.tables['collar'][axis][p.tables['collar']['hole_id'] == HOLE][0] for axis in 'xyz'])
-crossing = p.campaigns['B-'].contacts['fault'][list(p.campaigns['B-'].tables['collar']['hole_id']).index(HOLE[2:])]
-fault_depth = np.linalg.norm(crossing - collar)   # straight hole: along-hole depth of the logged fault crossing
+UNIT_COLORS = {  # the GemPy element colours, as on page 1
+    project.units.index(element.name) + 1: element.color
+    for element in project.geo_model.structural_frame.structural_elements
+    if element.name in project.units
+}
+samples = project.samples
+in_hole = samples.hole_id == HOLE
+collars = project.tables['collar']
+collar = np.array([collars[axis][collars['hole_id'] == HOLE][0] for axis in 'xyz'])
+campaign = project.campaigns['B-']
+hole_row = list(campaign.tables['collar']['hole_id']).index(HOLE[2:])
+crossing = campaign.contacts['fault'][hole_row]
+# straight hole: along-hole depth of the logged fault crossing
+fault_depth = np.linalg.norm(crossing - collar)
 
-fig, (ax_log, ax_cu) = plt.subplots(1, 2, figsize=(7.5, 6), sharey=True, width_ratios=(1, 5),
-                                    layout='constrained')
-for top, bottom, unit in zip(p.samples.from_[in_hole], p.samples.to[in_hole], p.samples.logged_domain[in_hole]):
+# %%
+# Then the figure: the logged units on the left; the assays, the composites and the
+# fault crossing on the right.
+
+# %%
+fig, (ax_log, ax_cu) = hole_axes(depth=samples.to[in_hole].max())
+for top, bottom, unit in zip(samples.from_[in_hole], samples.to[in_hole],
+                             samples.logged_domain[in_hole]):
     ax_log.axhspan(top, bottom, color=UNIT_COLORS[int(unit)], lw=0)
-ax_log.set(xticks=[], ylabel='Depth along hole (m)', title='Logged unit')
-ax_log.legend(handles=[matplotlib.patches.Patch(color=UNIT_COLORS[p.units.index(name) + 1], label=name)
-                       for name in ('upper', 'lower', 'basement')], loc='lower center', bbox_to_anchor=(0.5, -0.2),
-              fontsize=8, frameon=False)
-ax_cu.stairs(p.samples.variables['cu'][in_hole], np.r_[p.samples.from_[in_hole], p.samples.to[in_hole][-1]],
-             orientation='horizontal', color='0.6', lw=1, label='2.5 m assays')
+edges = np.r_[samples.from_[in_hole], samples.to[in_hole][-1]]
+ax_cu.stairs(samples.variables['cu'][in_hole], edges, orientation='horizontal',
+             color='0.6', lw=1, label='2.5 m assays')
 for row in np.flatnonzero((composites.hole_id == HOLE) & (fault_of >= 0)):
-    label = list(p.domains)[fault_of[row]]
-    ax_cu.plot([composites.variables['cu'][row]] * 2, [composites.from_[row], composites.to[row]],
-               color=COLORS[label], lw=4, solid_capstyle='butt', label=f'{CHOICES["composite_length_m"]:g} m '
-               f'composite, {label}')
+    label = list(project.domains)[fault_of[row]]
+    ax_cu.plot([composites.variables['cu'][row]] * 2,
+               [composites.from_[row], composites.to[row]],
+               color=COLORS[label], lw=4, solid_capstyle='butt',
+               label=f"{CHOICES['composite_length_m']:g} m composite, {label}")
 for ax in (ax_log, ax_cu):
     ax.axhline(fault_depth, color='k', ls='--', lw=1)
-ax_cu.text(ax_cu.get_xlim()[1], fault_depth, ' logged fault crossing', va='bottom', ha='right', fontsize=8)
-unique = {label: handle for handle, label in zip(*ax_cu.get_legend_handles_labels())}
-ax_cu.legend(unique.values(), unique.keys(), loc='lower right', fontsize=8)
-ax_cu.set(xlabel='Cu (%)', title=f'Hole {HOLE}: assays and composites')
-_ = ax_cu.set_ylim(p.samples.to[in_hole].max(), 0)   # depth increases downwards
+# sphinx_gallery_start_ignore
+add_hole_legends(ax_log, ax_cu, fault_depth)
+# sphinx_gallery_end_ignore
 
 # %%
 # Grades per domain
@@ -146,18 +228,26 @@ _ = ax_cu.set_ylim(p.samples.to[in_hole].max(), 0)   # depth increases downwards
 # caps sit far above every east-block composite.
 
 # %%
-bins = np.geomspace(0.05, 5.0, 31)   # CP-defined for this synthetic example (display bins only)
-LOG_TICKS = (0.05, 0.1, 0.2, 0.5, 1, 2, 5)
-fig, ax = plt.subplots(figsize=(7.5, 4), layout='constrained')
+
+# CP-defined for this synthetic example (display bins only)
+bins = np.geomspace(0.05, 5.0, 31)
+fig, ax = plt.subplots()
 for label in (WEST, EAST):
-    ax.hist(grades[label], bins=bins, histtype='stepfilled', alpha=0.45, color=COLORS[label],
-            label=f'{label} (n = {len(grades[label])})')
-    ax.axvline(grades[label].mean(), color=COLORS[label], lw=2, label=f'mean {grades[label].mean():.2f} %')
+    values = grades[label]
+    ax.hist(values, bins=bins, histtype='stepfilled', alpha=0.45, color=COLORS[label],
+            label=f'{label} (n = {len(values)})')
+    ax.axvline(values.mean(), color=COLORS[label], lw=2,
+               label=f'mean {values.mean():.2f} %')
 for k, candidate in enumerate(CHOICES['cap_candidates_pct']):
-    ax.axvline(candidate, color='k', lw=1, ls=':', label='candidate caps' if k == 0 else None)
-ax.set(xscale='log', xlabel='Cu of the composites (%, log scale)', ylabel='Number of composites',
-       title='Composite grades per domain, before capping', xticks=LOG_TICKS, xticklabels=[f'{t:g}' for t in LOG_TICKS])
-_ = ax.legend(fontsize=8, loc='upper left')
+    ax.axvline(candidate, color='k', lw=1, ls=':',
+               label='candidate caps' if k == 0 else None)
+ax.set(xscale='log', xlabel='Cu of the composites (%, log scale)',
+       ylabel='Number of composites',
+       title='Composite grades per domain, before capping')
+_ = ax.legend(loc='upper left')
+# sphinx_gallery_start_ignore
+plain_log_ticks(ax)
+# sphinx_gallery_end_ignore
 
 # %%
 # Capping: diagnostics before a decision
@@ -165,42 +255,75 @@ _ = ax.legend(fontsize=8, loc='upper left')
 # A few very high grades can carry much of the metal and spread it far in the estimate.
 # Capping (top-cutting) replaces every grade above a cap with the cap. There is no
 # default cap: ``capping_diagnostics`` compares candidates without applying any, for
-# the pooled ``lower`` unit and for each fault block.
+# the pooled ``lower`` unit and for each fault block. One row per domain and candidate:
+# the number of composites capped, the metal removed, and the percentile the cap sits
+# at; P95 is the 95th percentile of the domain.
 
 # %%
+rows = []
 for label, values in grades.items():
     diagnostics = capping_diagnostics(values, candidates=CHOICES['cap_candidates_pct'])
-    effects = ', '.join(f"{c:g} %: {e['n_capped']} capped, {100 * e['metal_removed_fraction']:.1f} % metal "
-                        f"(P{100 * e['quantile']:.0f})" for c, e in diagnostics.candidates.items())
-    print(f"{label:<24} P95 {diagnostics.metadata['percentiles']['95']:.2f} % | {effects}")
+    p95 = diagnostics.metadata['percentiles']['95']
+    for candidate, effect in diagnostics.candidates.items():
+        rows.append({'domain': label, 'cap (%)': candidate, 'P95 (%)': p95,
+                     'capped': effect['n_capped'],
+                     'metal removed (%)': 100 * effect['metal_removed_fraction'],
+                     'cap percentile (P)': round(100 * effect['quantile'])})
+table = pd.DataFrame(rows).set_index(['domain', 'cap (%)'])
+table.round({'P95 (%)': 2, 'metal removed (%)': 1})
 
 # %%
 # Two plots support the choice. A log-probability plot draws each sorted grade on a
 # normal-quantile axis; a lognormal population plots as a straight line. A break or
 # isolated points in the upper tail suggest a cap. The second plot shows metal removed.
+#
+# Two small functions compute what the plots draw; then the metal removed is scanned
+# over a range of caps:
+
 
 # %%
-sweep = np.linspace(1.0, 3.0, 41)   # CP-defined for this synthetic example (caps scanned for the plot)
-probability_ticks = np.array([0.02, 0.1, 0.3, 0.5, 0.7, 0.9, 0.98])
-fig, (ax_prob, ax_metal) = plt.subplots(1, 2, figsize=(10, 4.2), layout='constrained')
+def normal_scores(values):
+    """Normal quantile of each sorted grade, plotting position (i + 0.5) / n."""
+    return ndtri((np.arange(len(values)) + 0.5) / len(values))
+
+
+def metal_removed(values, cap_value):
+    """Percent of the metal a cap removes from these grades."""
+    effect = capping_diagnostics(values, candidates=[cap_value]).candidates[cap_value]
+    return 100 * effect['metal_removed_fraction']
+
+
+# CP-defined for this synthetic example (caps scanned for the plot)
+sweep = np.linspace(1.0, 3.0, 41)
+removed = {label: [metal_removed(values, c) for c in sweep]
+           for label, values in grades.items()}
+
+# %%
+# Left: the log-probability plot; right: the metal removed by each cap. The vertical
+# lines are the candidate caps, the solid one the chosen cap.
+
+# %%
+fig, (ax_prob, ax_metal) = plt.subplots(1, 2)
 for label, values in grades.items():
-    order = np.sort(values)
-    plotting_position = (np.arange(len(order)) + 0.5) / len(order)
-    ax_prob.plot(order, ndtri(plotting_position), 'o' if label != 'pooled' else '-', ms=4, color=COLORS[label],
-                 label=label, zorder=2 if label != 'pooled' else 1)
-    removed = [capping_diagnostics(values, candidates=[c]).candidates[c]['metal_removed_fraction'] for c in sweep]
-    ax_metal.plot(sweep, 100 * np.asarray(removed), color=COLORS[label], lw=2, label=label)
+    pooled = label == 'pooled'
+    ax_prob.plot(np.sort(values), normal_scores(values), '-' if pooled else 'o', ms=4,
+                 color=COLORS[label], label=label, zorder=1 if pooled else 2)
+    ax_metal.plot(sweep, removed[label], color=COLORS[label], lw=2, label=label)
 for ax in (ax_prob, ax_metal):
     for candidate in CHOICES['cap_candidates_pct']:
         chosen = candidate == CHOICES['cap_pct']
-        ax.axvline(candidate, color='k', lw=1.5 if chosen else 0.8, ls='-' if chosen else ':')
+        ax.axvline(candidate, color='k', lw=1.5 if chosen else 0.8,
+                   ls='-' if chosen else ':')
 ax_prob.set(xscale='log', xlabel='Cu (%, log scale)', ylabel='Cumulative probability',
-            xticks=LOG_TICKS, xticklabels=[f'{t:g}' for t in LOG_TICKS],
-            yticks=ndtri(probability_ticks), yticklabels=[f'{q:g}' for q in probability_ticks],
             title='Log-probability plot; lines: candidate caps')
-ax_metal.set(xlabel='Cap (%)', ylabel='Metal removed (%)', title='Metal removed by a cap (solid line: chosen)')
-ax_prob.legend(fontsize=8, loc='upper left')
-_ = ax_metal.legend(fontsize=8)
+ax_metal.set(xlabel='Cap (%)', ylabel='Metal removed (%)',
+             title='Metal removed by a cap (solid line: chosen)')
+# sphinx_gallery_start_ignore
+plain_log_ticks(ax_prob)
+probability_axis(ax_prob)
+# one legend for both panels: the colour is the domain in each
+fig.legend(*ax_metal.get_legend_handles_labels(), loc='outside lower center', ncols=3)
+# sphinx_gallery_end_ignore
 
 # %%
 # The CP's decision: one cap on the pooled unit
@@ -214,12 +337,18 @@ _ = ax_metal.legend(fontsize=8)
 
 # %%
 logged = composites.logged_domain.astype(int)
-cu_lower = np.where(logged == p.lower, composites.variables['cu'], np.nan)
+cu_lower = np.where(logged == project.lower, composites.variables['cu'], np.nan)
 composites.variables['cu_cap'], capping_report = cap(cu_lower, CHOICES['cap_pct'])
 print(capping_report.to_evidence()[0].summary)
-west_effect = capping_diagnostics(grades[WEST], candidates=[CHOICES['cap_pct']]).candidates[CHOICES['cap_pct']]
-print(f"The cap is the P{100 * capping_report.metadata['cap_quantile']:.0f} of the pooled unit; in the west block "
-      f"alone it removes {100 * west_effect['metal_removed_fraction']:.1f} % of the metal")
+
+# %%
+# Where the cap sits in the pooled unit, and what it removes in the west block alone:
+
+# %%
+quantile = capping_report.metadata['cap_quantile']
+west_removed = metal_removed(grades[WEST], CHOICES['cap_pct'])
+print(f"The cap is the P{100 * quantile:.0f} of the pooled unit; in the west block "
+      f"alone it removes {west_removed:.1f} % of the metal")
 
 # %%
 # Declustering
@@ -231,21 +360,38 @@ print(f"The cap is the P{100 * capping_report.metadata['cap_quantile']:.0f} of t
 # domain. Domains are declustered separately, so the infill does not borrow weight
 # across the fault. The declustering cell size is the CP's choice: about the regular
 # hole spacing horizontally, half of it vertically. The grid origin matters too, so we
-# also print the mean over shifted origins.
+# also show the mean over shifted origins.
+#
+# First the weights of the capped composites, with one grid origin per domain:
 
 # %%
-N_ORIGINS, ORIGIN_SEED = 25, 3   # CP-defined for this synthetic example (shifted grid origins, comparison only)
+cell_size = CHOICES['decluster_cell_m']
 data = composites.to_conditioning_data('cu_cap')
-data.assign_domains(p.geo_model, raw.lith_block, raw.fault_block)
+data.assign_domains(project.geo_model, raw.lith_block, raw.fault_block)
 by_domain = {}
-for label, key in p.domains.items():
+for label, key in project.domains.items():
     subset = data.for_domain(key)
-    subset.weights = cell_declustering_weights(subset.xyz, CHOICES['decluster_cell_m'])   # one origin
+    subset.weights = cell_declustering_weights(subset.xyz, cell_size)  # one origin
     by_domain[label] = subset
-    shifted = cell_declustering_weights(subset.xyz, CHOICES['decluster_cell_m'], n_offsets=N_ORIGINS, seed=ORIGIN_SEED)
-    print(f"{label:<24} capped grades: naive mean {subset.values.mean():.3f} %, declustered "
-          f"{declustered_mean(subset.values, subset.weights):.3f} % (one origin), "
-          f"{declustered_mean(subset.values, shifted):.3f} % ({N_ORIGINS} origins)")
+
+# %%
+# The capped grades per domain, in Cu (%): the naive mean, the declustered mean with
+# one origin, and the declustered mean over shifted origins.
+
+# %%
+
+# CP-defined for this synthetic example (shifted grid origins, comparison only)
+N_ORIGINS, ORIGIN_SEED = 25, 3
+declustered = {}
+for label, subset in by_domain.items():
+    shifted = cell_declustering_weights(subset.xyz, cell_size, n_offsets=N_ORIGINS,
+                                        seed=ORIGIN_SEED)
+    declustered[label] = {
+        'naive mean': subset.values.mean(),
+        'declustered (one origin)': declustered_mean(subset.values, subset.weights),
+        f'declustered ({N_ORIGINS} origins)': declustered_mean(subset.values, shifted),
+    }
+pd.DataFrame(declustered).T.round(3)
 
 # %%
 # The map shows each composite in plan, coloured by its weight relative to a plain mean
@@ -254,21 +400,32 @@ for label, key in p.domains.items():
 # even there. The line at x = 52 m is the fault-block boundary (see page 2).
 
 # %%
-fig, ax = plt.subplots(figsize=(8, 3.8), layout='constrained')
+# First the relative weights and a logarithmic colour scale shared by both domains:
+
+# %%
 relative = np.concatenate([len(s) * s.weights for s in by_domain.values()])
-norm = matplotlib.colors.LogNorm(vmin=relative.min(), vmax=relative.max())
+norm = LogNorm(vmin=relative.min(), vmax=relative.max())
+
+# %%
+fig, ax = plt.subplots()
 for (label, subset), marker in zip(by_domain.items(), ('o', 's')):
-    points = ax.scatter(subset.x, subset.y, c=len(subset) * subset.weights, cmap='viridis', norm=norm, s=45,
-                        marker=marker, edgecolors=COLORS[label], linewidths=1.2, label=label)
-fault_xy = np.concatenate([c.contacts['fault'] for c in p.campaigns.values()])
-ax.plot(fault_xy[:, 0], fault_xy[:, 1], 'kx', ms=7, label='logged fault crossings')
-ax.axvline(FAULT_BLOCK_BOUNDARY_X_M, color='k', ls='--', lw=1, label='fault-block boundary')
+    points = ax.scatter(subset.x, subset.y, c=len(subset) * subset.weights,
+                        cmap='viridis', norm=norm, s=45, marker=marker,
+                        edgecolors=COLORS[label], linewidths=1.2, label=label)
+fault_xy = np.concatenate([c.contacts['fault'] for c in project.campaigns.values()])
+ax.plot(fault_xy[:, 0], fault_xy[:, 1], 'kx', ms=7, mew=1.5,
+        label='logged fault crossings')
+ax.axvline(FAULT_BLOCK_BOUNDARY_X_M, color='k', ls='--', lw=1,
+           label='fault-block boundary')
 ax.set(xlabel='x (m)', ylabel='y (m)', aspect='equal', xlim=(0, 100), ylim=(0, 40),
        title='Declustering weights of the composites, in plan')
-colorbar = fig.colorbar(points, ax=ax, shrink=0.6, label='Weight relative to\nequal weighting (-)')
+colorbar = fig.colorbar(points, ax=ax, shrink=0.6,
+                        label='Weight relative to\nequal weighting (-)')
+# sphinx_gallery_start_ignore
 colorbar.set_ticks([0.5, 1, 2, 4], labels=['0.5', '1', '2', '4'])
-colorbar.ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
-_ = ax.legend(fontsize=8, loc='upper center', bbox_to_anchor=(0.5, -0.18), ncols=2, frameon=False)
+colorbar.ax.yaxis.set_minor_formatter(NullFormatter())
+fig.legend(loc='outside lower center', ncols=2)
+# sphinx_gallery_end_ignore
 
 # %%
 # The declustering curve
@@ -279,29 +436,46 @@ _ = ax.legend(fontsize=8, loc='upper center', bbox_to_anchor=(0.5, -0.18), ncols
 # composites per domain the one-origin curve jumps as the grid moves across holes;
 # shifted origins (dashed) show the trend. The chosen weights use one origin, as in the
 # helper. Every declustered mean of the series carries this origin sensitivity. In the
-# east the mean is about 0.45 % with one origin against 0.47 % over 25 (printed above).
+# east the mean is about 0.45 % with one origin against 0.47 % over 25 (table above).
 #
 # The infill samples lower grades in the west and higher grades in the east, so
 # declustering raises the west mean and lowers the east mean. The usual rule, the size
 # at the lowest mean, suits infill in high grade only. Here the CP ties the size to the
 # 20 m regular spacing, as the helper does.
+#
+# First the curves, with one origin and over the shifted origins:
 
 # %%
-shape = np.asarray(CHOICES['decluster_cell_m']) / CHOICES['decluster_cell_m'][0]   # 1 : 1 : 0.5
-fig, axes = plt.subplots(1, 2, figsize=(10, 3.8), layout='constrained')
+shape = np.asarray(cell_size) / cell_size[0]  # 1 : 1 : 0.5
+candidates = [size * shape for size in CHOICES['decluster_curve_m']]
+curves = {}
+for label, subset in by_domain.items():
+    sizes, one_origin = declustering_curve(subset.xyz, subset.values, candidates)
+    _, over_origins = declustering_curve(subset.xyz, subset.values, candidates,
+                                         n_offsets=N_ORIGINS, seed=ORIGIN_SEED)
+    curves[label] = (sizes[:, 0], one_origin, over_origins)  # horizontal size, means
+
+# %%
+# Then one panel per domain, with the naive mean and the chosen declustering cell:
+
+# %%
+chosen = 'chosen declustering cell {:g} x {:g} x {:g} m'.format(*cell_size)
+fig, axes = plt.subplots(1, 2)
 for ax, (label, subset) in zip(axes, by_domain.items()):
-    candidates = [size * shape for size in CHOICES['decluster_curve_m']]
-    sizes, means = declustering_curve(subset.xyz, subset.values, candidates)
-    _, smooth = declustering_curve(subset.xyz, subset.values, candidates, n_offsets=N_ORIGINS, seed=ORIGIN_SEED)
-    ax.plot(sizes[:, 0], means, 'o-', color=COLORS[label], label='declustered mean, one origin')
-    ax.plot(sizes[:, 0], smooth, '--', color=COLORS[label], label=f'mean over {N_ORIGINS} shifted origins')
+    sizes, one_origin, over_origins = curves[label]
+    ax.plot(sizes, one_origin, 'o-', color=COLORS[label],
+            label='declustered mean, one origin')
+    ax.plot(sizes, over_origins, '--', color=COLORS[label],
+            label=f'mean over {N_ORIGINS} shifted origins')
     ax.axhline(subset.values.mean(), color='k', ls=':', label='naive mean')
-    ax.plot(CHOICES['decluster_cell_m'][0], declustered_mean(subset.values, subset.weights), '*', ms=16,
-            color='k', label='chosen declustering cell {:g} x {:g} x {:g} m'.format(*CHOICES['decluster_cell_m']))
-    ax.set(xlabel='Horizontal declustering cell size (m; vertical size is half)', ylabel='Mean Cu, capped (%)',
-           title=label)
-fig.legend(*axes[0].get_legend_handles_labels(), loc='outside lower center', ncols=2, fontsize=8)
+    ax.plot(cell_size[0], declustered_mean(subset.values, subset.weights), '*',
+            ms=16, color='k', label=chosen)
+    ax.set(ylabel='Mean Cu, capped (%)', title=label,
+           xlabel='Horizontal cell size (m; vertical: half)')
 _ = fig.suptitle('Declustering curves per domain (line colour: domain)')
+# sphinx_gallery_start_ignore
+fig.legend(*axes[0].get_legend_handles_labels(), loc='outside lower center', ncols=2)
+# sphinx_gallery_end_ignore
 
 # %%
 # Choices made here
@@ -337,7 +511,7 @@ _ = fig.suptitle('Declustering curves per domain (line colour: domain)')
 # ----------
 # The package versions this page was generated with. Plugin APIs can change
 # independently of core GemPy, so compare these against your own environment. Each
-# line shows the installed metadata (``importlib.metadata``) and the module actually
+# row shows the installed metadata (``importlib.metadata``) and the module actually
 # imported (its ``__version__`` and folder); with editable installs the two can
 # differ, and the imported one is the code that ran.
 
@@ -346,13 +520,24 @@ import sys
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
-for package in ("gempy", "gempy_engine", "gempy_plugins", "numpy", "scipy", "torch", "matplotlib"):
+
+def package_row(package):
+    """Installed metadata and imported module of one package."""
     try:
         installed = version(package)
     except PackageNotFoundError:
-        installed = "not installed"
+        installed = 'not installed'
     module = sys.modules.get(package)
     source = getattr(module, '__file__', None)
-    imported = ("not imported" if module is None else
-                f"{getattr(module, '__version__', '?')} ({Path(source).parent if source else 'no file'})")
-    print(f"{package:<15} installed metadata {installed:<40} imported {imported}")
+    imported = 'not imported' if module is None else getattr(module, '__version__', '?')
+    folder = str(Path(source).parent) if source else 'no file'
+    return {'installed metadata': installed, 'imported': imported, 'folder': folder}
+
+
+# %%
+# One row per package.
+
+# %%
+packages = ('gempy', 'gempy_engine', 'gempy_plugins', 'numpy', 'scipy', 'torch',
+            'pandas', 'matplotlib')
+pd.DataFrame({package: package_row(package) for package in packages}).T

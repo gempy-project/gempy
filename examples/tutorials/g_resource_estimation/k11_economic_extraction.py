@@ -7,17 +7,20 @@ prospects for eventual economic extraction (RPEEE) is reported. This page builds
 test step by step: a cut-off, cell values, a constraining shell, nested shells, a
 contiguity check and the grade-tonnage curve that informs the cut-off.
 
-.. admonition:: Requirements
-   :class: note
+.. card:: Requirements
+   :class-card: gp-requirements
 
-   :Install: ``pip install "gempy_plugins[resource-reporting,resource-reporting-viz]"``
-   :Beyond core GemPy: ``gempy_plugins`` (the copper project, cell values, cut-off,
-                       shell and grade-tonnage helpers), ``scipy`` (the maximum-flow
-                       solver of the shell and connected components),
-                       ``torch`` (the estimate rebuilt by the project helper),
-                       ``matplotlib`` (figures), ``pyvista`` (the 3D view)
-   :Maturity: alpha
-   :Maintained in: the ``gempy_plugins`` repository, not core GemPy
+   :bdg-warning:`alpha` :bdg-secondary-line:`runs in about 5 s`
+   :bdg-secondary-line:`maintained in gempy_plugins`
+
+   .. code-block:: bash
+
+      pip install "gempy_plugins[resource-reporting,resource-reporting-viz]"
+
+   **Beyond core GemPy:** ``gempy_plugins`` (the copper project, cell values, cut-off,
+   shell and grade-tonnage helpers), ``scipy`` (the maximum-flow solver of the shell
+   and connected components), ``torch`` (the estimate rebuilt by the project helper),
+   ``matplotlib`` (figures), ``pyvista`` (the 3D view)
 
 .. admonition:: So far
    :class: tip
@@ -40,47 +43,90 @@ contiguity check and the grade-tonnage curve that informs the cut-off.
 # numbers for a synthetic deposit, not market data and not recommendations.
 
 # %%
+
+# sphinx_gallery_start_ignore
 import sys
 
 import matplotlib
 
 if not (hasattr(sys, 'ps1') or sys.flags.interactive):
-    matplotlib.use('Agg')   # no window when run as a script or by sphinx-gallery
-
+    matplotlib.use('Agg')  # no window when run as a script or by sphinx-gallery
+# sphinx_gallery_end_ignore
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 from matplotlib.colors import BoundaryNorm, ListedColormap, TwoSlopeNorm
+
+from gempy_plugins.property_estimation.tonnage import cell_tonnes, grade_tonnage_curve
+from gempy_plugins.resource_reporting import (
+    Category, plot_grade_tonnage, plot_rpeee, rpeee,
+)
+from gempy_plugins.resource_reporting.rpeee import (
+    CutoffRule, apply_cutoff, combine, min_contiguous_volume,
+)
+
+# %%
+# The copper project rebuilds every earlier stage; ``lower`` marks the cells of the
+# mineralised unit.
+
+# %%
+from gempy_plugins.resource_reporting.examples.tutorial_project import (
+    CHOICES, FAULT_BLOCK_BOUNDARY_X_M, SECTION, copper_project,
+)
+
+project = copper_project(upto='classification')
+block_model = project.block_model
+lower = block_model.domain_volume_fraction(project.lower_group) > 0
+# sphinx_gallery_start_ignore
+# Plumbing for the section figures below; it runs but is not shown on the page.
 from matplotlib.lines import Line2D
 from matplotlib.patheffects import withStroke
 
-from gempy_plugins.property_estimation.tonnage import cell_tonnes, grade_tonnage_curve
-from gempy_plugins.resource_reporting import Category, plot_grade_tonnage, plot_rpeee, rpeee
-from gempy_plugins.resource_reporting.examples.tutorial_project import (CHOICES, FAULT_BLOCK_BOUNDARY_X_M, SECTION,
-                                                                        copper_project)
-from gempy_plugins.resource_reporting.plotting import section_slice
-from gempy_plugins.resource_reporting.rpeee import CutoffRule, apply_cutoff, combine, min_contiguous_volume
+from gempy_plugins.resource_reporting.plotting import section_slice, set_caption
 
-project = copper_project(upto='classification')
-bm = project.block_model
-lower = bm.domain_volume_fraction(project.lower_group) > 0      # cells of the mineralised unit
-for key in ('cutoff_pct', 'economics', 'min_contiguous_m3', 'contiguity_connectivity', 'gt_cutoffs_pct'):
-    print(f"{key:<24} {CHOICES[key]}")
-
-REVENUE_FACTORS = (0.7, 0.85, 1.0, 1.15)      # CP-defined for this synthetic example (nested-shell series)
-HALO = [withStroke(linewidth=2.4, foreground='w')]   # keeps the boundary visible on dark colours
-BOUNDARY = Line2D([], [], color='k', linestyle='--', linewidth=.8, path_effects=HALO, label='fault-block boundary')
+pd.set_option('display.max_colwidth', None)  # show the full text of every table cell
+HALO = [withStroke(linewidth=2.4, foreground='w')]  # keeps the boundary visible
+BOUNDARY = Line2D([], [], color='k', linestyle='--', linewidth=.8, path_effects=HALO,
+                  label='fault-block boundary')
 
 
 def show(ax, values, title, **kwargs):
-    """Draw a block-model section of ``values``, outline the lower unit and mark the fault-block boundary."""
-    array, s = section_slice(bm, values, SECTION)
-    image = ax.imshow(array, origin='lower', extent=s.extent, interpolation='nearest', **kwargs)
-    outline, _ = section_slice(bm, lower.astype(float), SECTION)
-    ax.contour(outline, levels=[.5], colors='k', linewidths=.8, extent=s.extent, origin='lower')
-    ax.axvline(FAULT_BLOCK_BOUNDARY_X_M, color='k', linestyle='--', linewidth=.8, path_effects=HALO)   # see page 2
+    """Draw a section of ``values``, outline the lower unit, mark the boundary."""
+    array, section = section_slice(block_model, values, SECTION)
+    image = ax.imshow(array, origin='lower', extent=section.extent,
+                      interpolation='nearest', **kwargs)
+    outline, _ = section_slice(block_model, lower.astype(float), SECTION)
+    ax.contour(outline, levels=[.5], colors='k', linewidths=.8, extent=section.extent,
+               origin='lower')
+    ax.axvline(FAULT_BLOCK_BOUNDARY_X_M, color='k', linestyle='--', linewidth=.8,
+               path_effects=HALO)  # see page 2
     ax.set(title=title, xlabel='x (m)', ylabel='z (m)')
-    return image, s
+    return image, section
 
+
+def class_legend(ax, colours, labels):
+    """Legend of colour classes plus the boundary, outside the axes on the right."""
+    patches = [plt.Rectangle((0, 0), 1, 1, color=c) for c in colours]
+    ax.legend(handles=patches + [BOUNDARY],
+              labels=list(labels) + ['fault-block boundary'], loc='upper left',
+              bbox_to_anchor=(1.01, 1.))
+
+
+def resize(fig, width, height):
+    """Give a figure another shape (and rewrap the caption of a plugin figure)."""
+    fig.set_size_inches(width, height)
+    if hasattr(fig, '_resource_reporting'):
+        set_caption(fig, fig._resource_reporting['caption'])
+# sphinx_gallery_end_ignore
+
+# %%
+# The choices that act on this page:
+
+# %%
+keys = ('cutoff_pct', 'economics', 'min_contiguous_m3', 'contiguity_connectivity',
+        'gt_cutoffs_pct')
+choices = pd.Series({key: CHOICES[key] for key in keys}, name='value')
+choices.rename_axis('choice').to_frame()
 
 # %%
 # The cut-off
@@ -92,20 +138,31 @@ def show(ax, values, title, **kwargs):
 # On every section the dashed line is the fault-block boundary, x = 52 m (see page 2).
 
 # %%
-cutoff = apply_cutoff(bm, CutoffRule('cu', '>=', CHOICES['cutoff_pct'], unit='%',
-                                     basis='in situ Cu %, CP-defined for this synthetic example'))
-print(f"{int(cutoff.mask.sum())} of {int(lower.sum())} cells of the lower unit pass the cut-off")
+cutoff = apply_cutoff(
+    block_model,
+    CutoffRule('cu', '>=', CHOICES['cutoff_pct'], unit='%',
+               basis='in situ Cu %, CP-defined for this synthetic example'),
+)
+print(f"{int(cutoff.mask.sum())} of {int(lower.sum())} cells of the lower unit "
+      "pass the cut-off")
 
-fig, (ax0, ax1) = plt.subplots(1, 2, figsize=(10, 3.6), layout='constrained')
-image, s = show(ax0, bm.fields['cu'], 'Cu estimate', cmap='viridis')
+# %%
+# The estimate on the left, and the cells that pass on the right. ``show`` is a small
+# helper, hidden on this page, that draws a section of a cell array, outlines the lower
+# unit and marks the fault-block boundary:
+
+# %%
+fig, (ax0, ax1) = plt.subplots(1, 2)
+image, section = show(ax0, block_model.fields['cu'], 'Cu estimate', cmap='viridis')
 fig.colorbar(image, ax=ax0, label='Cu (%)', shrink=.8)
 passes = np.where(lower, cutoff.mask.astype(float), np.nan)
 show(ax1, passes, f"Cut-off: Cu >= {CHOICES['cutoff_pct']} %",
      cmap=ListedColormap(['#d9d9d9', '#e6a23c']), norm=BoundaryNorm([-.5, .5, 1.5], 2))
-ax1.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=c) for c in ('#e6a23c', '#d9d9d9')] + [BOUNDARY],
-           labels=['passes', 'below cut-off', 'fault-block boundary'], loc='upper left', bbox_to_anchor=(1.01, 1.),
-           frameon=False)
-fig.suptitle(f"The cut-off on the estimate, {s.label} (black line: lower unit)")
+# sphinx_gallery_start_ignore
+resize(fig, 10, 3.6)
+class_legend(ax1, ['#e6a23c', '#d9d9d9'], ['passes', 'below cut-off'])
+# sphinx_gallery_end_ignore
+fig.suptitle(f"The cut-off on the estimate, {section.label} (black line: lower unit)")
 
 # %%
 # From grade to cell value
@@ -118,24 +175,48 @@ fig.suptitle(f"The cut-off on the estimate, {s.label} (black line: lower unit)")
 # separate CP choice, set here just above it.
 
 # %%
-economics = rpeee.EconomicParameters(**CHOICES['economics'], basis='synthetic USD; price per t Cu; costs per t '
-                                                                   'rock; CP-defined for this synthetic example')
-values = rpeee.block_value(bm, 'cu', economics, density=None, grade_factor=0.01)   # % -> t Cu per t rock
+economics = rpeee.EconomicParameters(
+    **CHOICES['economics'],
+    basis='synthetic USD; price per t Cu; costs per t rock; CP-defined for this '
+          'synthetic example',
+)
+# grade_factor converts % to t Cu per t rock
+values = rpeee.block_value(block_model, 'cu', economics, density=None,
+                           grade_factor=0.01)
 marginal = values.record['implied_marginal_cutoff_grade']
-print(f"Net price {values.record['net_price_per_unit']:.0f} USD per t Cu; implied marginal cut-off {marginal:.3f} % "
-      f"Cu; {values.record['cells_to_process']} cells go to the plant")
+pd.Series({
+    'net price (USD per t Cu)': round(values.record['net_price_per_unit']),
+    'implied marginal cut-off (% Cu)': round(marginal, 3),
+    'cells sent to the plant': values.record['cells_to_process'],
+}, name='value', dtype=object).to_frame()
 
-e = economics
+# %%
+# The value of one cell is the larger of the plant value and the waste cost:
+
+# %%
 grade = np.linspace(0., 1.5, 151)
-plant = grade * 0.01 * e.recovery * (e.revenue_factor * e.price - e.selling_cost) - e.processing_cost - e.mining_cost
-fig, ax = plt.subplots(figsize=(7, 4), layout='constrained')
+net_price = economics.revenue_factor * economics.price - economics.selling_cost
+plant = (grade * 0.01 * economics.recovery * net_price
+         - economics.processing_cost - economics.mining_cost)
+
+# %%
+# Drawn against the grade, with the implied marginal cut-off and the CP cut-off:
+
+# %%
+fig, ax = plt.subplots()
 ax.plot(grade, plant, color='#e6a23c', label='sent to the plant')
-ax.axhline(-e.mining_cost, color='#7f7f7f', label='mined as waste')
-ax.plot(grade, np.maximum(plant, -e.mining_cost), color='k', linewidth=2.5, alpha=.35, label='cell value: the larger')
-ax.axvline(marginal, color='k', linestyle=':', label=f"implied marginal cut-off {marginal:.2f} %")
-ax.axvline(CHOICES['cutoff_pct'], color='#c0392b', linestyle='--', label=f"CP cut-off {CHOICES['cutoff_pct']} %")
-ax.set(xlabel='Cu grade (%)', ylabel='value (synthetic USD per t rock)', title='Value of one tonne of rock')
-ax.legend(frameon=False, fontsize=8)
+ax.axhline(-economics.mining_cost, color='#7f7f7f', label='mined as waste')
+ax.plot(grade, np.maximum(plant, -economics.mining_cost), color='k', linewidth=2.5,
+        alpha=.35, label='cell value: the larger')
+ax.axvline(marginal, color='k', linestyle=':',
+           label=f"implied marginal cut-off {marginal:.2f} %")
+ax.axvline(CHOICES['cutoff_pct'], color='#c0392b', linestyle='--',
+           label=f"CP cut-off {CHOICES['cutoff_pct']} %")
+ax.set(xlabel='Cu grade (%)', ylabel='value (synthetic USD per t rock)',
+       title='Value of one tonne of rock')
+# sphinx_gallery_start_ignore
+ax.legend(loc='upper left', bbox_to_anchor=(1.01, 1.))  # clear of the lines
+# sphinx_gallery_end_ignore
 
 # %%
 # On the section the cell values are negative everywhere except in the richer part of
@@ -144,12 +225,17 @@ ax.legend(frameon=False, fontsize=8)
 # cost of the rock above the unit stays visible: a shell must pay for it.
 
 # %%
-fig, ax = plt.subplots(figsize=(6, 3.6), layout='constrained')
-image, s = show(ax, values.values / 1e3, f"Cell value, {s.label}", cmap='RdBu',
-                norm=TwoSlopeNorm(0., values.values.min() / 1e3, values.values.max() / 1e3))
-fig.colorbar(image, ax=ax, label='cell value\n(thousand synthetic USD per cell)', shrink=.8,
-             ticks=[-1, 0, 5, 10, 15])
-ax.legend(handles=[BOUNDARY], loc='lower left', fontsize=8, framealpha=.9)
+fig, ax = plt.subplots()
+thousands = values.values / 1e3
+image, section = show(ax, thousands, f"Cell value, {section.label}", cmap='RdBu',
+                norm=TwoSlopeNorm(0., thousands.min(), thousands.max()))
+bar = fig.colorbar(image, ax=ax, label='cell value\n(thousand synthetic USD per cell)',
+                   shrink=.8)
+# sphinx_gallery_start_ignore
+bar.set_ticks([-1, 0, 5, 10, 15])
+resize(fig, 6, 3.6)
+ax.legend(handles=[BOUNDARY], loc='lower left', frameon=True, framealpha=1.)
+# sphinx_gallery_end_ignore
 
 # %%
 # The constraining shell
@@ -160,22 +246,39 @@ ax.legend(handles=[BOUNDARY], loc='lower left', fontsize=8, framealpha=.9)
 # and low-grade cells inside the unit. So the shell is always combined with the cut-off.
 
 # %%
-shell = rpeee.compute_pit_shell(bm, values, slopes=economics.slope_deg)
+shell = rpeee.compute_pit_shell(block_model, values, slopes=economics.slope_deg)
 tonnes = shell.record['tonnes']
-print(f"Shell: {shell.record['cells_in_shell']} cells, value {shell.record['shell_value'] / 1e6:.2f} M synthetic "
-      f"USD, plant feed {tonnes['plant_feed_tonnes'] / 1e3:.0f} kt, waste {tonnes['waste_tonnes'] / 1e3:.0f} kt, "
-      f"strip ratio {tonnes['strip_ratio']:.2f}")
+pd.Series({
+    'cells in the shell': shell.record['cells_in_shell'],
+    'shell value (M synthetic USD)': round(shell.record['shell_value'] / 1e6, 2),
+    'plant feed (kt)': round(tonnes['plant_feed_tonnes'] / 1e3),
+    'waste (kt)': round(tonnes['waste_tonnes'] / 1e3),
+    'strip ratio': round(tonnes['strip_ratio'], 2),
+}, name='shell', dtype=object).to_frame()
 
-classes = np.select([shell.mask & cutoff.mask, shell.mask, cutoff.mask], [3., 2., 1.], 0.)
-labels = ['outside the shell, fails the cut-off', 'outside the shell, passes the cut-off',
-          'inside the shell, fails the cut-off', 'inside the shell, passes the cut-off']
+# %%
+# Each cell falls in one of four classes, by the shell and the cut-off:
+
+# %%
+classes = np.select([shell.mask & cutoff.mask, shell.mask, cutoff.mask],
+                    [3., 2., 1.], 0.)
+labels = ['outside the shell, fails the cut-off',
+          'outside the shell, passes the cut-off',
+          'inside the shell, fails the cut-off',
+          'inside the shell, passes the cut-off']
 colours = ['#f2f2f2', '#9ecae1', '#bdbdbd', '#e6a23c']
-fig, ax = plt.subplots(figsize=(8, 3.6), layout='constrained')
-show(ax, classes, f"Shell and cut-off, {s.label}", cmap=ListedColormap(colours),
+
+# %%
+# The four classes on the section:
+
+# %%
+fig, ax = plt.subplots()
+show(ax, classes, f"Shell and cut-off, {section.label}", cmap=ListedColormap(colours),
      norm=BoundaryNorm(np.arange(5) - .5, 4))
-ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=c) for c in colours[::-1]] + [BOUNDARY],
-          labels=labels[::-1] + ['fault-block boundary'], loc='upper left', bbox_to_anchor=(1.01, 1.),
-          frameon=False, fontsize=8)
+# sphinx_gallery_start_ignore
+resize(fig, 9, 3.8)
+class_legend(ax, colours[::-1], labels[::-1])
+# sphinx_gallery_end_ignore
 
 # %%
 # Grey cells are inside the shell but fail the cut-off: waste rock above the unit and
@@ -184,9 +287,10 @@ ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=c) for c in colours[::-1]] 
 #
 # On the east the shell rises in a slope wall. On the west it has none: it runs into
 # the edge of the model at x = 0 m. The solver charges no waste beyond the edge, so the
-# strip ratio printed above is too low. The block model must extend far enough to hold
-# the shell walls; here the west wall is the model edge, which flatters the shell.
-#
+# strip ratio in the table above is too low. The block model must extend far enough to
+# hold the shell walls; here the west wall is the model edge, which flatters the shell.
+
+# %%
 # Nested shells
 # -------------
 # How robust is the shell to the price? ``nested_shells`` solves it for several revenue
@@ -194,34 +298,54 @@ ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=c) for c in colours[::-1]] 
 # that grows quickly with the price shows material that is marginal.
 
 # %%
-shells = rpeee.nested_shells(bm, 'cu', economics, REVENUE_FACTORS, density=None, grade_factor=0.01)
-smallest = np.full(bm.n_cells, np.nan)          # smallest revenue factor whose shell holds the cell
+REVENUE_FACTORS = (0.7, 0.85, 1.0, 1.15)  # CP-defined for this synthetic example
+shells = rpeee.nested_shells(block_model, 'cu', economics, REVENUE_FACTORS,
+                             density=None, grade_factor=0.01)
+# the smallest factor whose shell holds the cell
+smallest = np.full(block_model.n_cells, np.nan)
 for result in reversed(shells):
     smallest[result.mask] = result.record['revenue_factor']
 assert np.array_equal(shells[REVENUE_FACTORS.index(1.0)].mask, shell.mask)
 
-fig, (ax0, ax1) = plt.subplots(1, 2, figsize=(11, 3.8), layout='constrained', width_ratios=(1.6, 1))
+# %%
+# The map shows the smallest revenue factor whose shell holds each cell; the curves
+# show how the shell value and the plant feed grow with the factor.
+
+# %%
+fig, (ax0, ax1) = plt.subplots(1, 2, width_ratios=(1.6, 1))
 image, _ = show(ax0, smallest, 'Nested shells (white: outside every shell)',
                 cmap=ListedColormap(['#08519c', '#3182bd', '#9ecae1', '#deebf7']),
                 norm=BoundaryNorm(np.r_[REVENUE_FACTORS, 1.3] - .075, 4))
-fig.colorbar(image, ax=ax0, ticks=REVENUE_FACTORS, label='smallest revenue factor\nholding the cell (-)',
-             shrink=.8)
-ax0.legend(handles=[BOUNDARY], loc='lower left', fontsize=8, framealpha=.9)
+fig.colorbar(image, ax=ax0, ticks=REVENUE_FACTORS, shrink=.8,
+             label='smallest revenue factor\nholding the cell (-)')
 factors = [r.record['revenue_factor'] for r in shells]
-ax1.plot(factors, [r.record['shell_value'] / 1e6 for r in shells], 'o-', color='k', label='shell value')
-ax1.set(xlabel='revenue factor (x price)', ylabel='shell value (M synthetic USD)', title='Shell value and tonnes')
+ax1.plot(factors, [r.record['shell_value'] / 1e6 for r in shells], 'o-', color='k',
+         label='shell value')
+ax1.set(xlabel='revenue factor (x price)', ylabel='shell value (M synthetic USD)',
+        title='Shell value and tonnes')
 twin = ax1.twinx()
-twin.plot(factors, [r.record['tonnes']['plant_feed_tonnes'] / 1e3 for r in shells], 's--', color='#e6a23c',
-          label='plant feed in the shell')
+twin.plot(factors, [r.record['tonnes']['plant_feed_tonnes'] / 1e3 for r in shells],
+          's--', color='#e6a23c', label='plant feed in the shell')
 twin.set_ylabel('plant feed (kt)')
-ax1.legend(handles=ax1.lines + twin.lines, frameon=False, fontsize=8, loc='upper left')
+# sphinx_gallery_start_ignore
+resize(fig, 11, 3.8)
+ax0.legend(handles=[BOUNDARY], loc='lower left', frameon=True, framealpha=1.)
+ax1.legend(handles=ax1.lines + twin.lines, loc='upper left')
+# sphinx_gallery_end_ignore
 
-cell_t = cell_tonnes(bm, domain=project.lower_group)
-blocks = [bm.volume_fraction[key] > 0 for key in project.domains.values()]   # cells of each fault block
-print(f"{'revenue factor':<15}" + ''.join(f"{name:>30}" for name in project.domains))
-for result in shells:
-    shares = [cell_t[result.mask & in_block].sum() / cell_t[in_block].sum() for in_block in blocks]
-    print(f"{result.record['revenue_factor']:<15}" + ''.join(f"{share:>30.0%}" for share in shares))
+# %%
+# The share of each fault block's tonnes inside each shell:
+
+# %%
+cell_t = cell_tonnes(block_model, domain=project.lower_group)
+blocks = [block_model.volume_fraction[key] > 0 for key in project.domains.values()]
+share = pd.DataFrame(
+    [[cell_t[r.mask & in_block].sum() / cell_t[in_block].sum() for in_block in blocks]
+     for r in shells],
+    index=pd.Index(factors, name='revenue factor'),
+    columns=pd.Index(list(project.domains), name='share of the block tonnes (%)'),
+)
+(100 * share).round(0)
 
 # %%
 # The table gives the share of each fault block's tonnes inside each shell. The 0.7
@@ -241,21 +365,43 @@ for result in shells:
 
 # %%
 test = combine(cutoff, shell)
-contiguity = min_contiguous_volume(test, bm, volume_m3=CHOICES['min_contiguous_m3'],
-                                   connectivity=CHOICES['contiguity_connectivity'])
+contiguity = min_contiguous_volume(
+    test, block_model, volume_m3=CHOICES['min_contiguous_m3'],
+    connectivity=CHOICES['contiguity_connectivity'],
+)
 extraction = combine(test, contiguity)
-print('Cells kept by each step:', extraction.record['step_retained_cells'])
 print(f"Contiguity: {contiguity.record['n_components']} connected group(s), "
       f"{contiguity.record['removed_cells']} cells removed")
-print(extraction.to_evidence()[0].item_id, extraction.to_evidence()[0].summary)
-fig, axes = plot_rpeee(extraction, bm, section=SECTION, figsize=(14, 4.8),
-                       caption='Economic-extraction test: cut-off, constraining shell and minimum contiguous volume.')
+
+# %%
+# The cells each step keeps, and the evidence item of the check:
+
+# %%
+steps = extraction.record['step_retained_cells']
+evidence = extraction.to_evidence()[0]
+print(evidence.item_id, evidence.summary)
+pd.Series(steps, name='cells kept').rename_axis('step').to_frame()
+
+# %%
+# ``plot_rpeee`` draws the combined mask and each step on the section:
+
+# %%
+fig, axes = plot_rpeee(
+    extraction, block_model, section=SECTION,
+    caption='Economic-extraction test: cut-off, constraining shell and minimum '
+            'contiguous volume.',
+)
+# sphinx_gallery_start_ignore
+resize(fig, 14, 4.8)
 for ax in axes:
-    ax.axvline(FAULT_BLOCK_BOUNDARY_X_M, color='k', linestyle='--', linewidth=.8, path_effects=HALO)
+    ax.axvline(FAULT_BLOCK_BOUNDARY_X_M, color='k', linestyle='--', linewidth=.8,
+               path_effects=HALO)
 legend = axes[-1].get_legend()
 axes[-1].legend(handles=legend.legend_handles + [BOUNDARY],
-                labels=[t.get_text() for t in legend.get_texts()] + ['fault-block boundary'],
-                loc='upper left', bbox_to_anchor=(1.01, 1.), fontsize=8, frameon=False)
+                labels=[t.get_text() for t in legend.get_texts()]
+                + ['fault-block boundary'],
+                loc='upper left', bbox_to_anchor=(1.01, 1.))
+# sphinx_gallery_end_ignore
 
 # %%
 # The shell and the retained cells in 3D. The shell is a cell mask. To draw it as a
@@ -267,32 +413,51 @@ axes[-1].legend(handles=legend.legend_handles + [BOUNDARY],
 # so a few cells poke through it; it is for display, and the test uses the cells. The
 # camera is raised 20 degrees to look down on it. The cells are drawn unlit
 # (``lighting=False``), so their colours match the bar.
-# :ref:`Page 15 <sphx_glr_tutorials_g_resource_estimation_o15_3d_resource_model.py>` explains each PyVista call.
+# :ref:`Page 15 <sphx_glr_tutorials_g_resource_estimation_o15_3d_resource_model.py>`
+# explains each PyVista call.
 
 # %%
 import pyvista as pv
 
 from gempy_plugins.resource_reporting.plotting import to_pyvista_grid
 
-grid = to_pyvista_grid(bm, {'shell': shell.mask.astype(float),      # float: a bool mask would average to 0 or 1
-                            'retained': extraction.mask, 'cu': bm.fields['cu']})
+grid = to_pyvista_grid(block_model, {
+    'shell': shell.mask.astype(float),  # float: a bool mask would average to 0 or 1
+    'retained': extraction.mask,
+    'cu': block_model.fields['cu'],
+})
 floor = grid.cell_data_to_point_data().contour([.5], scalars='shell')
-retained = grid.threshold(.5, scalars='retained').clip(normal='y', origin=(0., SECTION[1], 0.), invert=False,
-                                                       crinkle=True)
-plotter = pv.Plotter(window_size=(900, 600))
-plotter.add_mesh(floor, color='#9e9e9e', show_edges=True, edge_color='#5e5e5e', label='floor of the shell')
-plotter.add_mesh(retained, scalars='cu', cmap='viridis', clim=(0., CHOICES['cap_pct']), lighting=False,
-                 show_edges=True, edge_color='#4d4d4d', scalar_bar_args=dict(
-                     title='Cu (%)', vertical=True, position_x=.87, position_y=.42, height=.46, fmt='%.1f'))
-plotter.add_mesh(pv.Plane(center=(FAULT_BLOCK_BOUNDARY_X_M, 20., 50.), direction=(1., 0., 0.), i_size=100.,
-                          j_size=40.).extract_feature_edges(), color='k', line_width=2, label='fault-block boundary')
-plotter.add_mesh(pv.Box(bm.extent).outline(), color='#4d4d4d')
-plotter.add_legend(bcolor='w', face='rectangle', loc='upper left', size=(.26, .09)).SetPosition(.01, .82)
-plotter.add_title('Constraining shell floor and retained cells (clipped at y = 22 m)', font_size=11)
+retained = grid.threshold(.5, scalars='retained').clip(
+    normal='y', origin=(0., SECTION[1], 0.), invert=False, crinkle=True,
+)
+
+# %%
+# The floor in grey and the retained cells coloured by the estimate:
+
+# %%
+plotter = pv.Plotter()
+plotter.add_mesh(floor, color='#9e9e9e', show_edges=True, edge_color='#5e5e5e',
+                 label='floor of the shell')
+plotter.add_mesh(retained, scalars='cu', cmap='viridis', clim=(0., CHOICES['cap_pct']),
+                 lighting=False, show_edges=True, edge_color='#4d4d4d',
+                 scalar_bar_args=dict(title='Cu (%)', vertical=True, position_x=.87,
+                                      position_y=.42, height=.46, fmt='%.1f'))
+# sphinx_gallery_start_ignore
+fault_plane = pv.Plane(center=(FAULT_BLOCK_BOUNDARY_X_M, 20., 50.),
+                       direction=(1., 0., 0.), i_size=100., j_size=40.)
+plotter.add_mesh(fault_plane.extract_feature_edges(), color='k', line_width=2,
+                 label='fault-block boundary')
+plotter.add_mesh(pv.Box(block_model.extent).outline(), color='#4d4d4d')
+legend = plotter.add_legend(bcolor='w', face='rectangle', loc='upper left',
+                            size=(.26, .09))
+legend.SetPosition(.01, .82)
+plotter.add_title('Constraining shell floor and retained cells (clipped at y = 22 m)',
+                  font_size=11)
 plotter.show_axes()
-plotter.camera_position = [(225., -190., 195.), (50., 20., 48.), (0., 0., 1.)]   # position, focal point, up
-plotter.camera.elevation = 20.                             # look down on the floor
-plotter.camera.zoom(.9)                                    # keep the raised box clear of the title
+plotter.camera_position = [(225., -190., 195.), (50., 20., 48.), (0., 0., 1.)]
+plotter.camera.elevation = 20.  # look down on the floor
+plotter.camera.zoom(.9)  # keep the raised box clear of the title
+# sphinx_gallery_end_ignore
 plotter.show()
 
 # %%
@@ -309,14 +474,27 @@ plotter.show()
 
 # %%
 gt_cutoffs = np.asarray(CHOICES['gt_cutoffs_pct'])
-curves = [grade_tonnage_curve(bm, lower, 'cu', gt_cutoffs, domain=project.lower_group),
-          grade_tonnage_curve(bm, lower & shell.mask, 'cu', gt_cutoffs, domain=project.lower_group)]
-fig, (ax_t, ax_g) = plot_grade_tonnage(curves, labels=['lower unit', 'lower unit inside the shell'],
-                                       caption='Grade-tonnage curves of the Cu estimate (point support).')
+curves = [
+    grade_tonnage_curve(block_model, lower, 'cu', gt_cutoffs,
+                        domain=project.lower_group),
+    grade_tonnage_curve(block_model, lower & shell.mask, 'cu', gt_cutoffs,
+                        domain=project.lower_group),
+]
+
+# %%
+# ``plot_grade_tonnage`` draws both curves; the two cut-offs are added as lines:
+
+# %%
+fig, (ax_t, ax_g) = plot_grade_tonnage(
+    curves, labels=['lower unit', 'lower unit inside the shell'],
+    caption='Grade-tonnage curves of the Cu estimate (point support).',
+)
 for ax in (ax_t, ax_g):
-    ax.axvline(CHOICES['cutoff_pct'], color='#c0392b', linestyle='--', label=f"CP cut-off {CHOICES['cutoff_pct']} %")
-    ax.axvline(marginal, color='k', linestyle=':', label=f"implied marginal cut-off {marginal:.2f} %")
-ax_t.legend(frameon=False, fontsize=8)
+    ax.axvline(CHOICES['cutoff_pct'], color='#c0392b', linestyle='--',
+               label=f"CP cut-off {CHOICES['cutoff_pct']} %")
+    ax.axvline(marginal, color='k', linestyle=':',
+               label=f"implied marginal cut-off {marginal:.2f} %")
+ax_t.legend()
 
 # %%
 # What the test keeps, by category
@@ -327,10 +505,12 @@ ax_t.legend(frameon=False, fontsize=8)
 
 # %%
 category = project.classification.category
-print(f"{'category':<12} {'classified (kt)':>16} {'passes the test (kt)':>21}")
-for cat in (Category.MEASURED, Category.INDICATED, Category.INFERRED):
-    inside = category == cat.code
-    print(f"{cat.value:<12} {cell_t[inside].sum() / 1e3:>16.0f} {cell_t[inside & extraction.mask].sum() / 1e3:>21.0f}")
+categories = (Category.MEASURED, Category.INDICATED, Category.INFERRED)
+pd.DataFrame({
+    'classified (kt)': [cell_t[category == c.code].sum() / 1e3 for c in categories],
+    'passes the test (kt)': [cell_t[(category == c.code) & extraction.mask].sum() / 1e3
+                             for c in categories],
+}, index=pd.Index([c.value for c in categories], name='category')).round(0)
 
 # %%
 # Choices made here
@@ -368,7 +548,7 @@ for cat in (Category.MEASURED, Category.INDICATED, Category.INFERRED):
 # ----------
 # The package versions this page was generated with. Plugin APIs can change
 # independently of core GemPy, so compare these against your own environment. Each
-# line shows the installed metadata (``importlib.metadata``) and the module actually
+# row shows the installed metadata (``importlib.metadata``) and the module actually
 # imported (its ``__version__`` and folder); with editable installs the two can
 # differ, and the imported one is the code that ran.
 
@@ -376,13 +556,24 @@ for cat in (Category.MEASURED, Category.INDICATED, Category.INFERRED):
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
-for package in ("gempy", "gempy_engine", "gempy_plugins", "numpy", "scipy", "torch", "matplotlib", "pyvista"):
+
+def built_with(package):
+    """The installed metadata version, and the version and folder of the module."""
     try:
         installed = version(package)
     except PackageNotFoundError:
         installed = "not installed"
     module = sys.modules.get(package)
     source = getattr(module, '__file__', None)
-    imported = ("not imported" if module is None else
-                f"{getattr(module, '__version__', '?')} ({Path(source).parent if source else 'no file'})")
-    print(f"{package:<15} installed metadata {installed:<40} imported {imported}")
+    imported = getattr(module, '__version__', '?') if module else 'not imported'
+    return {'installed metadata': installed, 'imported': imported,
+            'imported from': str(Path(source).parent) if source else 'no file'}
+
+
+# %%
+# One row per package:
+
+# %%
+packages = ["gempy", "gempy_engine", "gempy_plugins", "numpy", "scipy", "torch",
+            "matplotlib", "pyvista"]
+pd.DataFrame({package: built_with(package) for package in packages}).T
