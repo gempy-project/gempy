@@ -1,54 +1,108 @@
-.. GeMpy documentation master file, created by
-   sphinx-quickstart on Wed Dec 14 12:44:40 2016.
-   You can adapt this file completely to your liking, but it should at least
-   contain the root `toctree` directive.
+:html_theme.sidebar_secondary.remove: true
 
-.. ../logos/gempy1.png
-   :width: 30%
+.. title:: GemPy: implicit 3D structural geological modeling
 
-About
+GemPy
 =====
-Open-source software for implicit 3D structural geological modeling in Python.
-******************************************************************************
 
-Overview
---------
+.. container:: gp-hero
 
-``GemPy`` is a Python-based, community-driven, **open-source geomodeling library**. It is
-capable of constructing complex **3D geological models** including various features such as
-fold structures, fault networks and unconformities, based on an underlying
-powerful **implicit** approach. From the ground up, ``GemPy`` was designed to be easily embedded in probabilistic frameworks for conducting
-uncertainty analysis regarding subsurface structures.
+   .. rst-class:: gp-hero-lead
 
-.. Check out the documentation either in `gempy.org <https://www.gempy.org/>`_
- (better option), or `read the docs <http://gempy.readthedocs.io/>`_.
+   Open-source software for implicit 3D structural geological modeling in Python.
 
-3D models created with GemPy may look like this:
+   ``GemPy`` is a Python-based, community-driven, **open-source geomodeling library**. It
+   builds complex **3D geological models** with folds, fault networks and unconformities
+   from an underlying **implicit** approach, and was designed from the ground up to be
+   embedded in probabilistic frameworks for uncertainty analysis of the subsurface.
+
+   .. container:: gp-hero-buttons
+
+      .. button-ref:: installation
+         :ref-type: doc
+         :color: primary
+
+         Install GemPy
+
+      .. button-ref:: sphx_glr_tutorials_a_getting_started
+         :ref-type: ref
+         :color: primary
+         :outline:
+
+         Build your first model
 
 .. image:: ./_images/AlesModel_example.png
+   :alt: A 3D geological model built with GemPy
+   :class: gp-hero-image
 
-Contents:
+Where to start
+--------------
+
+.. grid:: 1 2 2 3
+   :gutter: 3
+
+   .. grid-item-card:: :octicon:`rocket;1.2em` Getting started
+      :link: sphx_glr_tutorials_a_getting_started
+      :link-type: ref
+
+      Three short models from the video tutorials: layers, a fault, an onlap.
+
+   .. grid-item-card:: :octicon:`book;1.2em` Fundamentals
+      :link: sphx_glr_tutorials_b_fundamentals
+      :link-type: ref
+
+      Input data, cross sections, grids, 2D and 3D plots, saving and loading.
+
+   .. grid-item-card:: :octicon:`apps;1.2em` Meshing
+      :link: sphx_glr_tutorials_d_meshing
+      :link-type: ref
+
+      Octrees, surface and watertight meshes, tetrahedral volumes and tonnage.
+
+   .. grid-item-card:: :octicon:`globe;1.2em` Geological space
+      :link: sphx_glr_tutorials_e_geological_space
+      :link-type: ref
+
+      Distances that follow the structure: metrics, anisotropy maps, embeddings.
+
+   .. grid-item-card:: :octicon:`graph;1.2em` Interpolating properties
+      :link: sphx_glr_tutorials_f_interpolation
+      :link-type: ref
+
+      Kriging, Gaussian and conditional simulation, and facies inside a model.
+
+   .. grid-item-card:: :octicon:`database;1.2em` Resource estimation
+      :link: sphx_glr_tutorials_g_resource_estimation
+      :link-type: ref
+
+      From drillholes to a reported estimate, on one synthetic copper deposit.
+
+   .. grid-item-card:: :octicon:`tools;1.2em` Advanced
+      :link: sphx_glr_tutorials_c_advanced
+      :link-type: ref
+
+      Gravity, topology, gradients with PyTorch, finite faults, MODFLOW and more.
+
+   .. grid-item-card:: :octicon:`image;1.2em` Example models
+      :link: examples/index
+      :link-type: doc
+
+      Folds, faults, pinch-outs and unconformities, and models of real places.
+
+   .. grid-item-card:: :octicon:`code;1.2em` API reference
+      :link: api_reference
+      :link-type: doc
+
+      Every public function and class of the ``gempy`` package.
 
 .. toctree::
+   :hidden:
    :maxdepth: 1
 
-   self
    installation
-
-.. toctree::
-   :maxdepth: 1
-
    tutorials/index
    examples/index
-
-.. toctree::
-    :maxdepth: 1
-    
-    external/external_examples
-
-.. toctree::
-   :maxdepth: 1
-
+   external/external_examples
    api_reference
    meshing_and_field_queries
    resource_reporting
@@ -57,68 +111,57 @@ Contents:
 Features
 --------
 
-Geological features
-^^^^^^^^^^^^^^^^^^^
+.. grid:: 1 1 2 2
+   :gutter: 4
 
+   .. grid-item::
 
-``GemPy`` is capable of modeling complex 3D geological scenarios, including:
+      **Geological features**
 
-* Multiple conformal layers (e.g. sequences of sedimentary layers)
-* Several sequences of layers, with conformal continuation or unconformities
-* Magmatic bodies of (almost) arbitrary shapes
-* Faults (offset calculated automatically from affected geological objects)
-* Full fault networks (faults affecting faults)
-* Folds (affecting single layers or entire layer stacks, including overturned and recumbent folds)
+      ``GemPy`` models complex 3D geological scenarios, including:
 
-Combining these elements in GemPy allows for the generation of realistic
-3D geological models, on a par with most commercial geomodeling software.
+      * multiple conformal layers (e.g. sequences of sedimentary layers);
+      * several sequences of layers, with conformal continuation or unconformities;
+      * magmatic bodies of (almost) arbitrary shapes;
+      * faults (offset calculated automatically from affected geological objects);
+      * full fault networks (faults affecting faults);
+      * folds (affecting single layers or entire layer stacks, including overturned
+        and recumbent folds).
 
+      Combining these elements allows realistic 3D geological models, on a par with
+      most commercial geomodeling software.
 
-Interpolation approach
-^^^^^^^^^^^^^^^^^^^^^^
+   .. grid-item::
 
-The generation of complex structural settings is based on the powerful
-interpolation algorithm underlying ``GemPy``\ , a unviersal cokriging method
-devised by `Lajaunie et al. (1997)` and extended by `Calcagno et al. (2008)`\ .
-This method is used to interpolate a 3D scalar field, such that geologically
-significant interfaces are isosurfces in this field.
+      **Interpolation approach**
 
-The algorithm allows for a direct integration of two of the most relevant
-geological input data types:
+      ``GemPy`` interpolates a 3D scalar field with a universal cokriging method
+      devised by Lajaunie et al. (1997) and extended by Calcagno et al. (2008);
+      geologically significant interfaces are isosurfaces of this field. It takes the
+      two most relevant geological input data types directly:
 
+      * **Surface contact points**: 3D coordinates of points marking the boundaries
+        between features (layer interfaces, fault planes, unconformities).
+      * **Orientation measurements**: poles perpendicular to the dip of surfaces at
+        any point in 3D space.
 
-* **Surface contact points**\ : 3D coordinates of points marking the boundaries
-  between different features (e.g. layer interfaces, fault planes, unconformities).
-* **Orientation measurements**\ : Orientation of the poles perpendicular to
-  the dipping of surfaces at any point in 3D space.
-
-``GemPy`` also allows for the definition of topological elements such as
-combining multiple stratigraphic sequences and
-complex fault networks to be considered in the modeling process.
+      Topological elements, such as several stratigraphic sequences and complex fault
+      networks, are part of the model too.
 
 .. image:: ./_images/data_to_model.png
+   :alt: From input data to a geological model
 
-
-
-Integrated visualization
-^^^^^^^^^^^^^^^^^^^^^^^^
-
-Models generated with ``GemPy`` can be visualized in several ways:
-
-
-* direct visualization of 2D model sections (or geological maps) using
-  `matplotlib <https://matplotlib.org/stable/index.html>`_, including hillshading and other options for intuitive
-  representation of results;
-* 3D visualization using `Pyvista <https://www.pyvista.org>`_, including interactive plots
+**Integrated visualization.** Models generated with ``GemPy`` can be shown as 2D
+sections or geological maps with `matplotlib <https://matplotlib.org/stable/index.html>`_,
+including hillshading, and in interactive 3D with `PyVista <https://www.pyvista.org>`_.
 
 .. image:: _images/3D_view_pyvista_example.png
-   :target: https://cgre-aachen.github.io/gempy/_images/sphx_glr_a01_basics_009.png
+   :alt: A GemPy model in a PyVista 3D view
    :width: 70%
 
-For a more detailed elaboration of the theory behind ``GemPy``\ , we refer to the
-**open access scientific publication**\ :
-`\ "GemPy 1.0: open-source stochastic geological modeling and inversion"
-by de la Varga et al. (2019) <https://www.geosci-model-dev.net/12/1/2019/gmd-12-1-2019.pdf>`_.
+For the theory behind ``GemPy``, see the **open access scientific publication**
+`"GemPy 1.0: open-source stochastic geological modeling and inversion" by de la Varga
+et al. (2019) <https://www.geosci-model-dev.net/12/1/2019/gmd-12-1-2019.pdf>`_.
 
 Publications using GemPy
 ------------------------
@@ -157,21 +200,23 @@ Publications using GemPy
 References
 ----------
 
-* de la Varga, M., Schaaf, A., and Wellmann, F.: GemPy 1.0: `open-source stochastic geological modeling and inversion,` Geosci. Model Dev., 12, 1–32, https://doi.org/10.5194/gmd-12-1-2019, 2019.
-* Calcagno, P., Chilès, J. P., Courrioux, G., & Guillen, A. (2008). `Geological modelling from field data and geological knowledge: Part I. Modelling method coupling 3D potential-field interpolation and geological rules.` Physics of the Earth and Planetary Interiors, 171(1-4), 147-157.
-* `Lajaunie, C., Courrioux, G., & Manuel, L. (1997). `Foliation fields and 3D cartography in geology: principles of a method based on potential interpolation.` Mathematical Geology, 29(4), 571-584.
+* de la Varga, M., Schaaf, A., and Wellmann, F.: GemPy 1.0: *open-source stochastic geological modeling and inversion,* Geosci. Model Dev., 12, 1–32, https://doi.org/10.5194/gmd-12-1-2019, 2019.
+* Calcagno, P., Chilès, J. P., Courrioux, G., & Guillen, A. (2008). *Geological modelling from field data and geological knowledge: Part I. Modelling method coupling 3D potential-field interpolation and geological rules.* Physics of the Earth and Planetary Interiors, 171(1-4), 147-157.
+* Lajaunie, C., Courrioux, G., & Manuel, L. (1997). *Foliation fields and 3D cartography in geology: principles of a method based on potential interpolation.* Mathematical Geology, 29(4), 571-584.
 
+Indices: :ref:`genindex` · :ref:`search`
 
+.. grid:: 2
+   :class-container: gp-partners
 
-Indices and tables
-==================
+   .. grid-item::
 
-* :ref:`genindex`
-* :ref:`search`
+      .. image:: _static/logos/logo_CGRE.png
+         :alt: CGRE, RWTH Aachen University
+         :width: 70%
 
+   .. grid-item::
 
-.. image:: _static/logos/logo_CGRE.png
-   :width: 40%
-
-.. image:: _static/logos/Terranigma.png
-   :width: 40%
+      .. image:: _static/logos/Terranigma.png
+         :alt: Terranigma Solutions
+         :width: 70%

@@ -111,3 +111,15 @@ table.dataframe td.gp-num { text-align: right; }
 table.dataframe thead th { text-align: left; }
 table.dataframe tbody tr:nth-child(odd) { background: var(--pst-color-surface); }
 table.dataframe tbody tr:nth-child(even) { background: transparent; }
+
+/* landing page */
+section#gempy > h1 { font-size: 2.6rem; margin-bottom: 0.3rem; color: var(--pst-color-primary); }
+.gp-hero { padding-bottom: 0.5rem; }
+.gp-hero .gp-hero-lead { font-size: 1.25rem; color: var(--pst-color-text-muted); margin-bottom: 1rem; }
+.gp-hero-buttons { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.2rem; }
+.gp-hero-buttons p { margin: 0; }
+img.gp-hero-image { display: block; max-width: min(100%, 640px); margin: 1.2rem auto 1.5rem; border-radius: 10px; box-shadow: 0 4px 18px rgba(7, 44, 73, 0.12); }
+.bd-content .sd-card { border-radius: 10px; transition: border-color .15s, box-shadow .15s; }
+.bd-content .sd-card:hover { border-color: var(--pst-color-primary); box-shadow: 0 4px 14px rgba(7, 44, 73, 0.10); }
+.bd-content .sd-card .sd-card-title { color: var(--pst-color-primary); }
+.gp-partners { margin-top: 2rem; align-items: center; }
