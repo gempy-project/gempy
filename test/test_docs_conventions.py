@@ -22,6 +22,12 @@ EXEMPT = {
 
 # Plugin tutorials that must be discovered; guards against a path bug passing vacuously.
 KNOWN_PLUGIN_EXAMPLES = {
+    "tutorials/f_interpolation/b02_gaussian_simulation.py",
+    "tutorials/f_interpolation/c03_conditional_simulation.py",
+    "tutorials/f_interpolation/d04_facies.py",
+    "tutorials/g_resource_estimation/q17_resource_report.py",
+    "tutorials/c_advanced/h08_subsurface_io.py",
+    "tutorials/c_advanced/i09_meshes_to_modflow.py",
     "tutorials/f_interpolation/a01_kriging.py",
     "tutorials/c_advanced/d04_topology.py",
     "tutorials/g_resource_estimation/a01_drillhole_data.py",
@@ -47,7 +53,6 @@ KNOWN_PLUGIN_EXAMPLES = {
     "tutorials/e_geological_space/b02_local_anisotropy_maps.py",
     "tutorials/e_geological_space/c03_embeddings_and_tetrahedra.py",
     "tutorials/g_resource_estimation/p16_anisotropy_and_the_estimate.py",
-    "tutorials/b_fundamentals/g07_micro_anisotropy.py",
 }
 
 REQUIRED_FIELDS = ("Install", "Beyond core GemPy", "Maturity", "Maintained in")
