@@ -29,20 +29,31 @@ np.random.seed(1234)
 
 # %%
 data_path = 'https://raw.githubusercontent.com/cgre-aachen/gempy_data/master/'
+path_to_data = data_path + "/data/input_data/getting_started/"
+hash_points = "4cdd54cd510cf345a583610585f2206a2936a05faaae05595b61febfc0191563"
+hash_orientations = "7ba1de060fc8df668d411d0207a326bc94a6cdca9f5fe2ed511fd4db6b3f3526"
 
+# %%
+# ``create_geomodel`` downloads both CSV files and checks them against the hashes:
+
+# %%
 geo_model = gp.create_geomodel(
     project_name='tutorial_2d_visualization',
     extent=[0, 2000, 0, 2000, 0, 750],
     resolution=[100, 100, 40],
     refinement=4,
     importer_helper=gp.data.ImporterHelper(
-        path_to_orientations=data_path + "/data/input_data/getting_started/simple_fault_model_orientations.csv",
-        path_to_surface_points=data_path + "/data/input_data/getting_started/simple_fault_model_points.csv",
-        hash_surface_points="4cdd54cd510cf345a583610585f2206a2936a05faaae05595b61febfc0191563",
-        hash_orientations="7ba1de060fc8df668d411d0207a326bc94a6cdca9f5fe2ed511fd4db6b3f3526"
+        path_to_orientations=path_to_data + "simple_fault_model_orientations.csv",
+        path_to_surface_points=path_to_data + "simple_fault_model_points.csv",
+        hash_surface_points=hash_points,
+        hash_orientations=hash_orientations,
     )
 )
 
+# %%
+# The four layers are stacked in one series and the fault gets its own:
+
+# %%
 gp.map_stack_to_surfaces(
     gempy_model=geo_model,
     mapping_object={
@@ -157,7 +168,13 @@ gpv.plot_2d(geo_model, direction=['y'], position=[1000], show_boundaries=False)
 # rather than a single profile line:
 
 # %%
-gpv.plot_2d(geo_model, direction=['y'], cell_number=['mid'], show_topography=True, show_boundaries=False)
+gpv.plot_2d(
+    geo_model,
+    direction=['y'],
+    cell_number=['mid'],
+    show_topography=True,
+    show_boundaries=False,
+)
 
 # %%
 # Scalar field
@@ -192,7 +209,13 @@ gpv.plot_2d(
 # lithology ends and the next begins -- without the lithology fill:
 
 # %%
-gpv.plot_2d(geo_model, direction=['y'], cell_number=['mid'], show_lith=False, show_boundaries=True)
+gpv.plot_2d(
+    geo_model,
+    direction=['y'],
+    cell_number=['mid'],
+    show_lith=False,
+    show_boundaries=True,
+)
 
 # %%
 # Custom sections and topography
@@ -259,12 +282,24 @@ boreholes_ortho = [
     {'name': 'Borehole C', 'x': 1600, 'z_bottom': 300, 'color': 'darkblue'},
 ]
 
-p_ortho = gpv.plot_2d(geo_model, direction=['y'], cell_number=['mid'], show_boundaries=False, show=False)
+# %%
+# Each borehole is a vertical line from the top down to its own depth, with a dot at
+# the collar, drawn with plain matplotlib on the axes that ``plot_2d`` returns when
+# called with ``show=False``:
+
+# %%
+p_ortho = gpv.plot_2d(
+    geo_model, direction=['y'], cell_number=['mid'],
+    show_boundaries=False, show=False,
+)
 ax_ortho = p_ortho.axes[0]
 for bh in boreholes_ortho:
-    ax_ortho.plot([bh['x'], bh['x']], [bh['z_bottom'], z_top], color=bh['color'], linewidth=3, label=bh['name'])
+    ax_ortho.plot(
+        [bh['x'], bh['x']], [bh['z_bottom'], z_top],
+        color=bh['color'], linewidth=3, label=bh['name'],
+    )
     ax_ortho.scatter([bh['x']], [z_top], color=bh['color'], zorder=10)
-ax_ortho.legend()
+ax_ortho.legend(loc='upper left', bbox_to_anchor=(1.01, 1))
 
 plt.show()
 
@@ -292,13 +327,23 @@ boreholes_section = [
     {'name': 'Borehole C', 'xy': [1600, 1600], 'z_bottom': 300, 'color': 'darkblue'},
 ]
 
-p_section = gpv.plot_2d(geo_model, section_names=[section_name], show_boundaries=False, show=False)
+# %%
+# The same overlay as before, now at each borehole's projected position along the
+# section:
+
+# %%
+p_section = gpv.plot_2d(
+    geo_model, section_names=[section_name], show_boundaries=False, show=False,
+)
 ax_section = p_section.axes[0]
 for bh in boreholes_section:
     u = project_onto_section(bh['xy'], start, u_hat)
-    ax_section.plot([u, u], [bh['z_bottom'], z_top], color=bh['color'], linewidth=3, label=bh['name'])
+    ax_section.plot(
+        [u, u], [bh['z_bottom'], z_top],
+        color=bh['color'], linewidth=3, label=bh['name'],
+    )
     ax_section.scatter([u], [z_top], color=bh['color'], zorder=10)
-ax_section.legend()
+ax_section.legend(loc='upper left', bbox_to_anchor=(1.01, 1))
 
 plt.show()
 
