@@ -267,7 +267,7 @@ thirteen pages take a metallic deposit from drillhole tables to a resource state
 a standalone page covers an industrial mineral with two products defined by quality
 specifications on several variables, and a last page draws the copper model in 3D with
 PyVista. Start at
-:ref:`sphx_glr_tutorials_d_resource_estimation_a01_drillhole_data.py`; the gallery
+:ref:`sphx_glr_tutorials_g_resource_estimation_a01_drillhole_data.py`; the gallery
 section lists every page with the evidence it records.
 
 `RESULTS.md <https://github.com/gempy-project/gempy_plugins/blob/main/gempy_plugins/resource_reporting/evaluation/RESULTS.md>`_
@@ -564,7 +564,7 @@ Geometry and tonnage
     surface keeps its ``lith_block`` unit; the count is in
     ``metadata['centres_on_surface_from_lith_block']``. Cross-check volumes against a tetrahedral mesh
     (``volume_mesh``) where it matters;
-    :ref:`sphx_glr_tutorials_e_meshing_d04_volumes_and_tonnage.py` does this for the
+    :ref:`sphx_glr_tutorials_d_meshing_e05_volumes_and_tonnage.py` does this for the
     tutorial deposit.
   * Geological ensembles perturb the inputs the CP chooses
     (``surface_point_jitter`` or a custom function). They cover only that

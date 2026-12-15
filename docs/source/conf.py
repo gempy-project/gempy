@@ -156,6 +156,18 @@ sphinx_gallery_conf = {
         "filename_pattern"       : r"\.py",
  #       "ignore_pattern": r"(__init__\.py|e05_3d_visualization\.py|mik\.py)$",  # Exclude specific files: uncomment for faster build as long as examples are broken
         "download_all_examples"  : False,  # Remove the "Download all examples" button from the top level gallery
+        # Teaching order: core GemPy, then meshing, geological space, property interpolation and
+        # the resource series; Advanced last (its folder name is kept so its URLs do not change).
+        "subsection_order"       : [
+                "../../examples/tutorials/a_getting_started",
+                "../../examples/tutorials/b_fundamentals",
+                "../../examples/tutorials/d_meshing",
+                "../../examples/tutorials/e_geological_space",
+                "../../examples/tutorials/f_interpolation",
+                "../../examples/tutorials/g_resource_estimation",
+                "../../examples/tutorials/c_advanced",
+                "*",
+        ],
         "within_subsection_order": FileNameSortKey,  # Sort gallery example by file name instead of number of lines (default)
         "backreferences_dir"     : 'gen_modules/backreferences',  # directory where function granular galleries are stored
         "doc_module"             : ("gempy", "gempy_viewer", 'numpy', 'pandas', 'matplotlib'),  # Modules for which function level galleries are created.  In

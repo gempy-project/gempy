@@ -6,12 +6,12 @@ engine 2026.2.0a6, the meshing types are available through ``gp.data``.
 
 This page is the reference. The gallery section "Meshes from GemPy models"
 demonstrates the options step by step, with 3D figures:
-:ref:`sphx_glr_tutorials_e_meshing_a01_surface_meshes.py` (octree levels, refinement
+:ref:`sphx_glr_tutorials_d_meshing_b02_surface_meshes.py` (octree levels, refinement
 modes, triangulation, masking, marching cubes),
-:ref:`sphx_glr_tutorials_e_meshing_b02_watertight_and_joint_meshes.py` (overlap modes
-and joint extraction), :ref:`sphx_glr_tutorials_e_meshing_c03_tetrahedral_volume_meshes.py`
+:ref:`sphx_glr_tutorials_d_meshing_c03_watertight_and_joint_meshes.py` (overlap modes
+and joint extraction), :ref:`sphx_glr_tutorials_d_meshing_d04_tetrahedral_volume_meshes.py`
 (tetrahedral meshes from the ``volume_mesh`` plugin) and
-:ref:`sphx_glr_tutorials_e_meshing_d04_volumes_and_tonnage.py` (volumes for a resource
+:ref:`sphx_glr_tutorials_d_meshing_e05_volumes_and_tonnage.py` (volumes for a resource
 estimate).
 
 Configure mesh extraction
