@@ -22,6 +22,7 @@ accuracy reaches every domain volume.
 .. admonition:: Before this page
    :class: tip
 
+   :ref:`sphx_glr_tutorials_d_meshing_a01_octrees.py` shows the octree this page meshes, and
    :ref:`sphx_glr_tutorials_b_fundamentals_c03_grids.py` introduces the regular and
    octree grids. The model is the folded, faulted geometry of the resource series
    (:ref:`sphx_glr_tutorials_g_resource_estimation_b02_domains_and_block_model.py`).
