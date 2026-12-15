@@ -425,7 +425,7 @@ paths = build_report(record, formatted, OUT / 'report', project_notes=[
     'Built by the GemPy resource-estimation tutorial, page 17.'])
 for name in ('markdown', 'html', 'pdf'):
     path = getattr(paths, name)
-    print(f"{name:<9} {path.name if path else None:<12} {path.stat().st_size / 1e3 if path else 0:>8.0f} kB")
+    print(f"{name:<9} {path.name:<12} {path.stat().st_size / 1e3:>8.0f} kB" if path else f"{name:<9} not written")
 print('figures  ', [f.name for f in paths.figures])
 print('notes    ', paths.notes or 'none')
 print('term flags', [(f['term'], f['message'][:50]) for f in paths.term_flags] or 'none')
