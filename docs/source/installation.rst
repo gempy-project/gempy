@@ -87,7 +87,7 @@ Every tutorial that uses a plugin follows the same convention. It opens with a *
 box that gives the install command, each package used beyond core ``GemPy`` and what it is used
 for, the module's maturity (``stable``, ``beta``, ``alpha`` or ``wip``) and where it is maintained. It ends with a
 **Built with** cell that prints the package versions the page was generated with. See
-:ref:`sphx_glr_tutorials_c_advanced_c03_kriging.py` and
+:ref:`sphx_glr_tutorials_f_interpolation_a01_kriging.py` and
 :ref:`sphx_glr_tutorials_c_advanced_d04_topology.py` for examples.
 
 Manual Installation
