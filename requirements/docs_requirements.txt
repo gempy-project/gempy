@@ -6,6 +6,7 @@ pykeops
 
 sphinx
 sphinx-gallery
+pydata-sphinx-theme
 sphinx_design
 sphinx_automodapi
 liquid-earth-sdk
@@ -17,3 +18,10 @@ openpyxl
 omf
 omfvista
 flopy
+
+# tutorial tables and interactive 3D scenes (pyvista DynamicScraper)
+pandas
+trame
+trame-vtk
+trame-vuetify
+nest_asyncio2
