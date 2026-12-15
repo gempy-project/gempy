@@ -1,9 +1,17 @@
-"""Lint the documentation convention for examples that use ``gempy_plugins``.
+"""Lint the documentation conventions of the sphinx-gallery examples.
 
-Every example that imports ``gempy_plugins`` must open with a Requirements admonition
-(Install, Beyond core GemPy, Maturity, Maintained in) and end with a "Built with" cell that
-prints package versions. This test only parses the example sources; it does not import
-gempy or run the examples.
+1. Every example that imports ``gempy_plugins`` opens with a Requirements card (a
+   maturity badge, the ``pip install`` line with the plugin extra, what it needs beyond
+   core GemPy, where it is maintained) and ends with a "Built with" cell that prints
+   package versions.
+2. Every gallery page follows the house style for what a reader sees: at most
+   ``MAX_CELL_LINES`` lines of code per cell, lines of at most ``MAX_LINE`` characters,
+   at most one ``print`` per cell and none with padded alignment (tables are returned as
+   DataFrames), and no backend set-up, warning filters or figure sizes in visible code
+   (those go between ``# sphinx_gallery_start_ignore`` and ``# sphinx_gallery_end_ignore``,
+   or are set once by ``docs/source/gempy.mplstyle``).
+
+This test only parses the example sources; it does not import gempy or run the examples.
 """
 import ast
 import re
@@ -55,10 +63,11 @@ KNOWN_PLUGIN_EXAMPLES = {
     "tutorials/g_resource_estimation/p16_anisotropy_and_the_estimate.py",
 }
 
-REQUIRED_FIELDS = ("Install", "Beyond core GemPy", "Maturity", "Maintained in")
-ALLOWED_MATURITY = {"stable", "beta", "alpha", "wip"}
+# Maturity badge of the Requirements card: the sphinx-design badge role for each level.
+MATURITY_BADGES = {"stable": "success", "beta": "info", "alpha": "warning", "wip": "danger"}
 
-_ADMONITION = re.compile(r"^\.\. admonition:: Requirements\s*$", re.MULTILINE)
+_CARD = re.compile(r"^\.\. card:: Requirements\s*$", re.MULTILINE)
+_MATURITY = re.compile(r":bdg-(success|info|warning|danger):`(\w+)`")
 _BUILT_WITH = re.compile(r"^# Built with\s*\n# ([-=^~\"'`#*+])\1{3,}\s*$", re.MULTILINE)
 
 
@@ -73,37 +82,44 @@ def imports_gempy_plugins(tree: ast.Module) -> bool:
     return False
 
 
+def _directive_body(text: str, end: int) -> str:
+    """The indented block that follows a directive ending at ``end``."""
+    body_lines = []
+    for line in text[end:].splitlines()[1:]:
+        if line.strip() and not line.startswith((" ", "\t")):
+            break
+        body_lines.append(line)
+    return "\n".join(body_lines)
+
+
 def convention_problems(source: str) -> list[str]:
     """Return a list of convention violations for an example source (empty if it complies)."""
     tree = ast.parse(source)
     problems = []
     docstring = ast.get_docstring(tree, clean=False) or ""
 
-    match = _ADMONITION.search(docstring)
+    match = _CARD.search(docstring)
     if match is None:
-        problems.append("module docstring has no '.. admonition:: Requirements' box")
+        problems.append("module docstring has no '.. card:: Requirements'")
     else:
-        box = docstring[match.end():]
-        # The box body is the indented block that follows the directive.
-        body_lines = []
-        for line in box.splitlines()[1:]:
-            if line.strip() and not line.startswith((" ", "\t")):
-                break
-            body_lines.append(line)
-        body = "\n".join(body_lines)
-        if not re.search(r"^\s+:class:\s+note\s*$", body, re.MULTILINE):
-            problems.append("Requirements box is missing ':class: note'")
-        for field in REQUIRED_FIELDS:
-            if not re.search(rf"^\s+:{re.escape(field)}:\s+\S", body, re.MULTILINE):
-                problems.append(f"Requirements box is missing the ':{field}:' field")
-        maturity = re.search(r"^\s+:Maturity:\s+(\S+)\s*$", body, re.MULTILINE)
-        if maturity and maturity.group(1) not in ALLOWED_MATURITY:
-            problems.append(
-                f"Maturity must be one of {sorted(ALLOWED_MATURITY)}, got {maturity.group(1)!r}"
-            )
-        install = re.search(r"^\s+:Install:\s+(.*)$", body, re.MULTILINE)
-        if install and "gempy_plugins" not in install.group(1):
-            problems.append("':Install:' field does not mention gempy_plugins")
+        body = _directive_body(docstring, match.end())
+        if not re.search(r"^\s+:class-card:\s+gp-requirements\s*$", body, re.MULTILINE):
+            problems.append("Requirements card is missing ':class-card: gp-requirements'")
+        maturity = _MATURITY.search(body)
+        if maturity is None:
+            problems.append("Requirements card has no maturity badge (:bdg-info:`beta` etc.)")
+        elif MATURITY_BADGES.get(maturity.group(2)) != maturity.group(1):
+            allowed = [f":bdg-{role}:`{level}`" for level, role in MATURITY_BADGES.items()]
+            problems.append(f"maturity badge must be one of {allowed}, got {maturity.group(0)!r}")
+        if not re.search(r"^\s+\.\. code-block:: bash\s*$", body, re.MULTILINE):
+            problems.append("Requirements card has no '.. code-block:: bash' install line")
+        install = re.search(r"pip install[^\n]*(?:\n[^\n]*){0,2}", body)
+        if install is None or "gempy_plugins" not in install.group(0):
+            problems.append("Requirements card install line does not mention gempy_plugins")
+        if "**Beyond core GemPy:**" not in body:
+            problems.append("Requirements card is missing '**Beyond core GemPy:**'")
+        if "maintained in" not in body:
+            problems.append("Requirements card has no 'maintained in' badge")
 
     if _BUILT_WITH.search(source) is None:
         problems.append("no '# Built with' sphinx-gallery section")
@@ -111,6 +127,53 @@ def convention_problems(source: str) -> list[str]:
         problems.append("'Built with' cell does not use importlib.metadata")
 
     return problems
+
+
+# ---------------------------------------------------------------------------
+# House style of every gallery page
+# ---------------------------------------------------------------------------
+
+MAX_CELL_LINES = 15
+MAX_LINE = 88
+_HIDDEN_ONLY = ("matplotlib.use(", "warnings.filterwarnings", "figsize=", "fontsize=",
+                "hasattr(sys, 'ps1')")
+# Gallery folders the docs build (docs/source/conf.py examples_dirs); "integrations" is not built.
+GALLERY_DIRS = ("tutorials", "examples")
+
+
+def house_style_problems(path) -> list[str]:
+    """What a reader would see that breaks the house style, for one gallery page."""
+    from sphinx_gallery.py_source_parser import remove_ignore_blocks, split_code_and_text_blocks
+
+    _, blocks = split_code_and_text_blocks(str(path))
+    problems = []
+    for block in blocks:
+        if block.type == "text":
+            continue
+        visible = remove_ignore_blocks(block.content)
+        where = f"cell at line {block.lineno}"
+        code = [ln for ln in visible.splitlines() if ln.strip() and not ln.lstrip().startswith("#")]
+        if len(code) > MAX_CELL_LINES:
+            problems.append(f"{where}: {len(code)} lines of code (max {MAX_CELL_LINES})")
+        problems += [f"{where}: {len(ln)}-character line: {ln.strip()[:50]}"
+                     for ln in visible.splitlines() if len(ln) > MAX_LINE]
+        n_print = len(re.findall(r"\bprint\(", visible))
+        if n_print > 1:
+            problems.append(f"{where}: {n_print} print calls (max 1; return a DataFrame)")
+        if re.search(r"\{[^}\n]*:[<>^]\d+", visible):
+            problems.append(f"{where}: padded alignment in an f-string (return a DataFrame)")
+        problems += [f"{where}: visible {bad!r} (hide it in an ignore block)"
+                     for bad in _HIDDEN_ONLY if bad in visible]
+    return problems
+
+
+def _gallery_pages() -> list[str]:
+    return [path.relative_to(EXAMPLES_DIR).as_posix()
+            for folder in GALLERY_DIRS for path in sorted((EXAMPLES_DIR / folder).rglob("*.py"))
+            if path.name != "__init__.py"]
+
+
+GALLERY_PAGES = _gallery_pages()
 
 
 def _plugin_examples() -> list[str]:
@@ -141,17 +204,32 @@ def test_plugin_example_follows_convention(rel_path):
     assert not problems, f"{rel_path}:\n  " + "\n  ".join(problems)
 
 
+def test_gallery_pages_are_discovered():
+    assert len(GALLERY_PAGES) > 50 and "tutorials/b_fundamentals/a01_basics.py" in GALLERY_PAGES
+
+
+@pytest.mark.parametrize("rel_path", GALLERY_PAGES)
+def test_gallery_page_follows_house_style(rel_path):
+    pytest.importorskip("sphinx_gallery")
+    problems = house_style_problems(EXAMPLES_DIR / rel_path)
+    assert not problems, f"{rel_path}:\n  " + "\n  ".join(problems)
+
+
 _GOOD = '''"""
 Title
 =====
 
-.. admonition:: Requirements
-   :class: note
+.. card:: Requirements
+   :class-card: gp-requirements
 
-   :Install: ``pip install "gempy_plugins[topology]"``
-   :Beyond core GemPy: ``matplotlib`` (plots)
-   :Maturity: wip
-   :Maintained in: the ``gempy_plugins`` repository, not core GemPy
+   :bdg-danger:`wip` :bdg-secondary-line:`runs in about 2 s`
+   :bdg-secondary-line:`maintained in gempy_plugins`
+
+   .. code-block:: bash
+
+      pip install "gempy_plugins[topology]"
+
+   **Beyond core GemPy:** ``matplotlib`` (plots)
 """
 from gempy_plugins.topology_analysis import topology
 
@@ -171,11 +249,14 @@ def test_checker_accepts_compliant_source():
 @pytest.mark.parametrize(
     "mutation, expected",
     [
-        ((".. admonition:: Requirements", ".. note::"), "no '.. admonition:: Requirements'"),
-        (("   :Maturity: wip\n", ""), "':Maturity:'"),
-        (("   :Maturity: wip", "   :Maturity: experimental"), "Maturity must be one of"),
-        (("   :Maintained in: the", "   :Maintainer: the"), "':Maintained in:'"),
-        (("   :class: note\n", ""), "':class: note'"),
+        ((".. card:: Requirements", ".. note::"), "no '.. card:: Requirements'"),
+        ((":bdg-danger:`wip` ", ""), "no maturity badge"),
+        ((":bdg-danger:`wip`", ":bdg-info:`wip`"), "maturity badge must be one of"),
+        (("maintained in gempy_plugins", "kept in gempy_plugins"), "'maintained in' badge"),
+        (("   :class-card: gp-requirements\n", ""), "':class-card: gp-requirements'"),
+        (("**Beyond core GemPy:**", "**Needs:**"), "'**Beyond core GemPy:**'"),
+        (('pip install "gempy_plugins[topology]"', "pip install gempy"), "does not mention gempy_plugins"),
+        (("   .. code-block:: bash\n", ""), "'.. code-block:: bash'"),
         (("# Built with\n# ----------\n", ""), "'# Built with'"),
     ],
 )
@@ -184,6 +265,25 @@ def test_checker_rejects_violations(mutation, expected):
     assert old in _GOOD
     problems = convention_problems(_GOOD.replace(old, new))
     assert any(expected in problem for problem in problems), problems
+
+
+def test_house_style_flags_dense_cells(tmp_path):
+    pytest.importorskip("sphinx_gallery")
+    page = tmp_path / "page.py"
+    page.write_text('"""\nT\n=\n"""\n\n# %%\n' + "x = 1\n" * 16
+                    + 'print(f"{x:<22}")\nprint(x)\nfig = plt.figure(figsize=(3, 3))\n'
+                    + "y = '" + "a" * 90 + "'\n")
+    problems = "\n".join(house_style_problems(page))
+    for expected in ("lines of code", "print calls", "padded alignment", "figsize=", "-character line"):
+        assert expected in problems, problems
+
+
+def test_house_style_ignores_hidden_code(tmp_path):
+    pytest.importorskip("sphinx_gallery")
+    page = tmp_path / "page.py"
+    page.write_text('"""\nT\n=\n"""\n\n# %%\nx = 1\n# sphinx_gallery_start_ignore\n'
+                    + "y = 2\n" * 20 + "matplotlib.use('Agg')\n# sphinx_gallery_end_ignore\n")
+    assert house_style_problems(page) == []
 
 
 def test_prose_mention_does_not_count_as_import():

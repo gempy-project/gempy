@@ -1,0 +1,113 @@
+/* GemPy colours and gallery styling on pydata-sphinx-theme. */
+html[data-theme="light"] {
+  --pst-color-primary: #0e5992;
+  --pst-color-secondary: #c48f00;
+  --pst-color-accent: #e5b216;
+  --pst-color-link: #0e5992;
+  --pst-color-link-hover: #072c49;
+  --pst-color-heading: #072c49;
+  --pst-color-inline-code: #0b4f80;
+  --gp-out-rule: #e5b216;
+  --gp-code-bg: #f6f8fa;
+  --gp-code-border: #e3e8ee;
+}
+html[data-theme="dark"] {
+  --pst-color-primary: #6fb3e8;
+  --pst-color-secondary: #e5b216;
+  --pst-color-accent: #e5b216;
+  --pst-color-link: #6fb3e8;
+  --pst-color-heading: #e6edf4;
+  --gp-out-rule: #e5b216;
+  --gp-code-bg: #0f1b27;
+  --gp-code-border: #233444;
+}
+html { --pst-font-size-base: 16px; --pst-font-weight-heading: 650; }
+
+/* code cells: light panel, no beige */
+.bd-content div.highlight-Python div.highlight,
+.bd-content div.highlight-python div.highlight,
+.bd-content div.highlight-bash div.highlight {
+  background: var(--gp-code-bg);
+  border: 1px solid var(--gp-code-border);
+  border-radius: 8px;
+}
+.bd-content div.highlight pre { font-size: 0.85rem; line-height: 1.55; padding: 0.8rem 1rem; }
+
+/* printed output: no box, no "Out:" label, a thin gold rule */
+p.sphx-glr-script-out { display: none; }
+.sphx-glr-script-out .highlight,
+.sphx-glr-script-out .highlight pre,
+div.sphx-glr-script-out div.highlight-none div.highlight {
+  background: transparent !important;
+  border: 0 !important;
+}
+div.sphx-glr-script-out {
+  border-left: 3px solid var(--gp-out-rule);
+  margin: -0.3rem 0 1.2rem 0;
+  padding-left: 0.4rem;
+}
+div.sphx-glr-script-out pre {
+  font-size: 0.8rem;
+  color: var(--pst-color-text-muted);
+  max-height: 22rem;
+  overflow: auto;
+  padding: 0.3rem 0.6rem;
+}
+
+/* returned tables (DataFrame._repr_html_) */
+div.output_subarea { padding: 0; max-width: 100%; overflow-x: auto; }
+.sphx-glr-script-out + div,
+div.output_subarea { border-left: 3px solid var(--gp-out-rule); padding-left: 0.6rem; margin: -0.3rem 0 1.2rem; }
+table.dataframe {
+  border-collapse: collapse;
+  border: 0;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  margin: 0.2rem 0;
+}
+table.dataframe th, table.dataframe td {
+  border: 0;
+  border-bottom: 1px solid var(--pst-color-border);
+  padding: 0.3rem 0.9rem 0.3rem 0;
+  text-align: right;
+}
+table.dataframe thead th { color: var(--pst-color-text-muted); font-weight: 600; }
+table.dataframe tbody th { text-align: left; font-weight: 500; }
+table.dataframe tbody tr:hover { background: var(--pst-color-surface); }
+
+/* figures: give them room and a soft edge */
+img.sphx-glr-single-img, img.sphx-glr-multi-img {
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+/* the Requirements card */
+.gp-requirements { border-top: 3px solid var(--pst-color-accent) !important; margin-bottom: 1.2rem; }
+.gp-requirements .card-body > p:first-child .sd-badge { font-size: 0.78rem; margin-right: 0.25rem; }
+.gp-requirements div.highlight pre { font-size: 0.8rem; }
+
+/* the "Built with" cell and downloads: quieter */
+div.sphx-glr-footer { margin-top: 2rem; }
+p.sphx-glr-timing { color: var(--pst-color-text-muted); font-size: 0.85rem; }
+
+/* interactive scenes */
+.pyvista-viewer iframe, iframe.pyvista { border: 1px solid var(--gp-code-border); border-radius: 8px; }
+
+/* layout: a narrower left sidebar so 88-column code fits beside the page TOC */
+@media (min-width: 960px) {
+  .bd-sidebar-primary { --pst-sidebar-primary-width: 17rem; width: 17rem; }
+  .bd-sidebar-secondary { width: 15rem; }
+}
+.bd-main .bd-content .bd-article-container { max-width: 56rem; }
+.sphx-glr-script-out::before { content: none !important; }
+
+/* PyVista writes width='100%%', which browsers drop */
+.sd-tab-content iframe { width: 100% !important; height: 460px !important; border-radius: 8px; }
+.sd-tab-set > label.sd-tab-label { font-size: 0.85rem; padding: 0.3rem 0.9rem; }
+
+/* table cells: text left, numbers right (gempy.js marks them) */
+table.dataframe td { text-align: left; }
+table.dataframe td.gp-num { text-align: right; }
+table.dataframe thead th { text-align: left; }
+table.dataframe tbody tr:nth-child(odd) { background: var(--pst-color-surface); }
+table.dataframe tbody tr:nth-child(even) { background: transparent; }
