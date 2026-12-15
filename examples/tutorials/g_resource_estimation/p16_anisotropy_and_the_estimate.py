@@ -8,16 +8,20 @@ isotropic, the project's single anisotropy ratio, and a local ratio map near the
 It follows each one down to tonnes and metal above the cut-off, and records the
 chosen ratio with its sensitivity.
 
-.. admonition:: Requirements
-   :class: note
+.. card:: Requirements
+   :class-card: gp-requirements
 
-   :Install: ``pip install "gempy_plugins[resource-reporting,resource-reporting-viz]"``
-   :Beyond core GemPy: ``gempy_plugins`` (block model, geological coordinates, the
-                       Gaussian-field engine, tonnage and the run record), ``torch``
-                       (the spectral engine), ``scipy`` (graph paths and nearest-cell
-                       search), ``matplotlib`` (figures), ``pyvista`` (3D views)
-   :Maturity: alpha
-   :Maintained in: the ``gempy_plugins`` repository, not core GemPy
+   :bdg-warning:`alpha` :bdg-secondary-line:`runs in about 3 s`
+   :bdg-secondary-line:`maintained in gempy_plugins`
+
+   .. code-block:: bash
+
+      pip install "gempy_plugins[resource-reporting,resource-reporting-viz]"
+
+   **Beyond core GemPy:** ``gempy_plugins`` (block model, geological coordinates, the
+   Gaussian-field engine, tonnage and the run record), ``torch`` (the spectral
+   engine), ``scipy`` (graph paths and nearest-cell search), ``matplotlib``
+   (figures), ``pyvista`` (3D views)
 
 .. admonition:: Before this page
    :class: tip
@@ -37,66 +41,100 @@ chosen ratio with its sensitivity.
 # composites and the series estimate. We keep that estimate as the reference.
 
 # %%
+
+# sphinx_gallery_start_ignore
 import sys
 
 import matplotlib
 
 if not (hasattr(sys, 'ps1') or sys.flags.interactive):
-    matplotlib.use('Agg')   # no window when run as a script or by sphinx-gallery
-
+    matplotlib.use('Agg')  # no window when run as a script or by sphinx-gallery
+# sphinx_gallery_end_ignore
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 import pyvista as pv
 from scipy.spatial import cKDTree
 
+# %%
+# The plugin pieces: declustering, the Gaussian-field engine, the geological metric,
+# tonnage and the run record.
+
+# %%
 from gempy_plugins.property_estimation.declustering import declustered_mean
-from gempy_plugins.property_estimation.gaussian_fields import GaussianCovariance, GaussianFieldSimulator
+from gempy_plugins.property_estimation.gaussian_fields import (
+    GaussianCovariance, GaussianFieldSimulator,
+)
 from gempy_plugins.property_estimation.geological_coordinates import (
-    AnisotropicGraph, GeologicalEmbedding, GeologicalMetricField)
+    AnisotropicGraph, GeologicalEmbedding, GeologicalMetricField,
+)
 from gempy_plugins.property_estimation.tonnage import grade_tonnage_curve, tonnage_grade
 from gempy_plugins.resource_reporting.examples.tutorial_project import (
-    CHOICES, FAULT_BLOCK_BOUNDARY_X_M, SAMPLE_WINDOW_M, SECTION, copper_project)
+    CHOICES, FAULT_BLOCK_BOUNDARY_X_M, SAMPLE_WINDOW_M, SECTION, copper_project,
+)
 from gempy_plugins.resource_reporting.plotting import section_slice, to_pyvista_grid
 from gempy_plugins.resource_reporting.run_record import RunRecord
 
+# %%
+# The project up to the estimate. The series estimate is kept as the reference, and
+# ``lower`` marks the cells of the lower unit.
+
+# %%
 project = copper_project(upto='estimate')
-bm, c, composites = project.block_model, CHOICES, project.lower_samples
-reference = {name: bm.fields[name].copy() for name in ('cu', 'cu_kriging_variance')}
-for name in ('anisotropy_ratio', 'length_scale_m', 'nugget_fraction', 'unknown_mean_factor', 'embedding',
-             'cutoff_pct', 'cap_pct'):
-    print(f"{name:<20} {c[name]}")
-lower = bm.domain_volume_fraction(project.lower_group) > 0
-fault_id, cell_tree = bm.fault.reshape(-1), cKDTree(bm.cell_centers)
+block_model, choices, composites = project.block_model, CHOICES, project.lower_samples
+reference = {name: block_model.fields[name].copy()
+             for name in ('cu', 'cu_kriging_variance')}
+lower = block_model.domain_volume_fraction(project.lower_group) > 0
+fault_id = block_model.fault.reshape(-1)
+cell_tree = cKDTree(block_model.cell_centers)
+# sphinx_gallery_start_ignore
+# Plumbing for the figures below; it runs but is not shown on the page.
+pd.set_option('display.max_colwidth', None)  # show the full text of every table cell
 
 
 def show_section(ax, values, title, label, **kwargs):
-    """One field on the series section, with the fault-block boundary of the cells (dashed)."""
-    array, s = section_slice(bm, np.where(lower, values, np.nan), SECTION)
-    image = ax.imshow(np.ma.masked_invalid(array), origin='lower', extent=s.extent, **kwargs)
-    fault, _ = section_slice(bm, fault_id.astype(float), SECTION)
-    ax.contour(fault, levels=[.5], origin='lower', extent=s.extent, colors='k', linewidths=.8, linestyles='--')
+    """One field on the series section, with the fault-block boundary (dashed)."""
+    array, view = section_slice(block_model, np.where(lower, values, np.nan), SECTION)
+    image = ax.imshow(np.ma.masked_invalid(array), origin='lower', extent=view.extent,
+                      **kwargs)
+    fault, _ = section_slice(block_model, fault_id.astype(float), SECTION)
+    ax.contour(fault, levels=[.5], origin='lower', extent=view.extent, colors='k',
+               linewidths=.8, linestyles='--')
     ax.set(title=title, xlabel='x (m)', ylabel='z (m)', ylim=(20, 90))
     ax.figure.colorbar(image, ax=ax, label=label, shrink=.8)
-    return s
+    return view
 
 
 def lower_cells(arrays, y_min=20.):
-    """Lower-unit cells north of ``y_min`` (a cut-away) as a pyvista mesh with ``arrays`` as cell data."""
-    keep = (lower & (bm.cell_centers[:, 1] >= y_min)).astype(float)
-    return to_pyvista_grid(bm, dict(arrays, keep=keep)).threshold(.5, scalars='keep')
+    """Lower-unit cells north of ``y_min`` (a cut-away) as a mesh with cell data."""
+    keep = (lower & (block_model.cell_centers[:, 1] >= y_min)).astype(float)
+    grid = to_pyvista_grid(block_model, dict(arrays, keep=keep))
+    return grid.threshold(.5, scalars='keep')
 
 
-def decorate(plotter, title, zoom=1.35):
+def decorate(plotter, title, zoom=1.2):
     """Fault-block boundary plane, composites, title, axes and the shared camera."""
-    plotter.add_mesh(pv.Plane(center=(FAULT_BLOCK_BOUNDARY_X_M, 20, 55), direction=(1, 0, 0), i_size=50,
-                              j_size=40), color='k', opacity=.12)
-    plotter.add_points(composites.xyz, color='w', point_size=7, render_points_as_spheres=True)
-    lines = title.count('\n') + 1      # fixed font size (corner text would rescale with its length)
-    plotter.add_text(title, position=(.01, .985 - .045 * lines), viewport=True, font_size=10)
-    plotter.show_bounds(xtitle='x (m)', ytitle='y (m)', ztitle='z (m)', font_size=8, location='outer',
-                        n_ylabels=2, fmt='%.0f')
+    plane = pv.Plane(center=(FAULT_BLOCK_BOUNDARY_X_M, 20, 55), direction=(1, 0, 0),
+                     i_size=50, j_size=40)
+    plotter.add_mesh(plane, color='k', opacity=.12)
+    plotter.add_points(composites.xyz, color='w', point_size=7,
+                       render_points_as_spheres=True)
+    lines = title.count('\n') + 1  # fixed font size: corner text would rescale
+    plotter.add_text(title, position=(.01, .985 - .045 * lines), viewport=True,
+                     font_size=10)
+    plotter.show_bounds(xtitle='x (m)', ytitle='y (m)', ztitle='z (m)', font_size=8,
+                        location='outer', n_ylabels=2, fmt='%.0f')
     plotter.camera_position = [(-40, -160, 140), (50, 20, 55), (0, 0, 1)]
     plotter.camera.zoom(zoom)
+# sphinx_gallery_end_ignore
+
+# %%
+# The choices the series made, which this page keeps fixed except for the metric:
+
+# %%
+names = ('anisotropy_ratio', 'length_scale_m', 'nugget_fraction',
+         'unknown_mean_factor', 'embedding', 'cutoff_pct', 'cap_pct')
+pd.Series({name: str(choices[name]) for name in names}, name='CHOICES value').to_frame()
 
 # %%
 # Three geometries
@@ -113,36 +151,62 @@ def decorate(plotter, title, zoom=1.35):
 #   follows the beds less, so the CP relaxes the anisotropy in that damage zone.
 
 # %%
-FAULT_PLANE_X_M = 50.     # the GemPy fault (the cells' fault-block boundary is at 52 m)
-DAMAGE_ZONE_M = 16.       # CP-defined for this synthetic example (width of the relaxed zone)
-t = np.clip(np.abs(bm.cell_centers[:, 0] - FAULT_PLANE_X_M) / DAMAGE_ZONE_M, 0., 1.)
-ratio_map = 1. + (c['anisotropy_ratio'] - 1.) * t * t * (3. - 2. * t)   # smooth step, one value per cell
-single, local, euclidean = f"single ratio ({c['anisotropy_ratio']:g})", 'local map (fault damage zone)', \
-    'Euclidean (ratio 1)'
-GEOMETRIES = {euclidean: 1., single: c['anisotropy_ratio'], local: ratio_map}
-COLORS = dict(zip(GEOMETRIES, ('#7f7f7f', '#2a9d8f', '#d1495b')))   # not the series domain colours
-practical = c['length_scale_m'] * np.sqrt(2 * np.log(20.))     # correlation 0.05 (see resource page 4)
-print(f"practical range across bedding {practical:.0f} m; along bedding {practical:.0f} m at ratio 1, "
-      f"{practical * c['anisotropy_ratio']:.0f} m at ratio {c['anisotropy_ratio']:g}")
-print(f"local map over the lower unit: min {ratio_map[lower].min():.2f}, mean {ratio_map[lower].mean():.2f}")
-fig, axes = plt.subplots(1, 3, figsize=(15, 3.8), layout='constrained')
+FAULT_PLANE_X_M = 50.  # the GemPy fault (the cells' fault-block boundary is at 52 m)
+DAMAGE_ZONE_M = 16.  # CP-defined for this synthetic example (width of the relaxed zone)
+distance = np.abs(block_model.cell_centers[:, 0] - FAULT_PLANE_X_M)
+t = np.clip(distance / DAMAGE_ZONE_M, 0., 1.)
+single_ratio = choices['anisotropy_ratio']
+ratio_map = 1. + (single_ratio - 1.) * t * t * (3. - 2. * t)  # smooth step, per cell
+
+# %%
+# The three geometries get names and colours that every later figure reuses.
+
+# %%
+single = f"single ratio ({single_ratio:g})"
+local, euclidean = 'local map (fault damage zone)', 'Euclidean (ratio 1)'
+GEOMETRIES = {euclidean: 1., single: single_ratio, local: ratio_map}
+COLORS = dict(zip(GEOMETRIES, ('#7f7f7f', '#2a9d8f', '#d1495b')))  # not domain colours
+
+# %%
+# The ranges that follow from the length scale, and the local map over the lower unit:
+
+# %%
+practical = choices['length_scale_m'] * np.sqrt(2 * np.log(20.))  # correlation 0.05
+pd.Series({
+    'practical range across bedding (m)': practical,
+    'along bedding at ratio 1 (m)': practical,
+    f"along bedding at ratio {single_ratio:g} (m)": practical * single_ratio,
+    'local map, minimum over the lower unit': ratio_map[lower].min(),
+    'local map, mean over the lower unit': ratio_map[lower].mean(),
+}, name='value').round(2).to_frame()
+
+# %%
+# The ratio of each geometry on the section:
+
+# %%
+fig, axes = plt.subplots(1, 3)
+# sphinx_gallery_start_ignore
+fig.set_size_inches(15, 3.8)  # three sections in a row
+# sphinx_gallery_end_ignore
 for ax, (name, ratio) in zip(axes, GEOMETRIES.items()):
-    s = show_section(ax, np.broadcast_to(ratio, bm.n_cells), name, 'anisotropy ratio (-)', cmap='cividis',
-                     vmin=1, vmax=c['anisotropy_ratio'])
+    view = show_section(ax, np.broadcast_to(ratio, block_model.n_cells), name,
+                        'anisotropy ratio (-)', cmap='cividis', vmin=1,
+                        vmax=single_ratio)
 axes[0].plot([], [], 'k--', lw=.8, label='fault-block boundary')
-axes[0].legend(loc='lower left', fontsize=8)
-_ = fig.suptitle(f'Anisotropy ratio of the three geometries, lower unit, {s.label}')
+axes[0].legend(loc='lower left')
+_ = fig.suptitle(f'Anisotropy ratio of the three geometries, lower unit, {view.label}')
 
 # %%
 # In 3D, the local map is a slab of low ratio along the fault. The view cuts the unit
 # away south of y = 20 m, so the section face shows the map's interior.
 
 # %%
-plotter = pv.Plotter(window_size=(900, 600))
-plotter.add_mesh(lower_cells({'ratio': ratio_map}), scalars='ratio', cmap='cividis', clim=(1, 2),
-                 scalar_bar_args=dict(title='ratio (-)', vertical=True))
+plotter = pv.Plotter()
+plotter.add_mesh(lower_cells({'ratio': ratio_map}), scalars='ratio', cmap='cividis',
+                 clim=(1, 2), scalar_bar_args=dict(title='ratio (-)', vertical=True))
 decorate(plotter, 'Local ratio map, lower unit cut away south of y = 20 m\n'
-         '(grey plane: fault-block boundary; dots: all composites, most in the cut-away part)')
+         '(grey plane: fault-block boundary; dots: all composites, most in the '
+         'cut-away part)')
 plotter.show()
 
 # %%
@@ -151,47 +215,103 @@ plotter.show()
 # ``estimate`` repeats the estimate stage of the helper for any ratio, scalar or map.
 # Per domain it builds the metric, the graph and the embedding. It conditions on the
 # capped grades with an unknown local mean, as on resource page 5. Only the metric
-# changes; covariance, nugget and seeds stay the same.
+# changes; covariance, nugget and seeds stay the same. First the metric, the graph and
+# the embedding of one fault block:
 
 # %%
+def build_embedding(fault_block, ratio):
+    """Metric, graph and embedding of the lower unit in one fault block."""
+    metric = GeologicalMetricField.from_gempy(
+        project.geo_model, 'lower', fault_block=fault_block, anisotropy_ratio=ratio)
+    graph = AnisotropicGraph.from_metric(
+        metric, stencil_radius=choices['embedding']['stencil_radius'])
+    embedding = GeologicalEmbedding.from_graph(
+        graph, landmarks=choices['embedding']['landmarks'],
+        dimensions=choices['embedding']['dimensions'])
+    return graph, embedding
 
+# %%
+# Then each composite of the domain is matched to its cell among the embedded nodes.
 
+# %%
+def composite_positions(embedding, subset):
+    """Index of each composite's cell among the embedded nodes."""
+    nodes = embedding.node_indices
+    cells = cell_tree.query(subset.xyz)[1]
+    position = np.minimum(np.searchsorted(nodes, cells), len(nodes) - 1)
+    if not (nodes[position] == cells).all():
+        raise ValueError("composites fall outside the embedded unit")
+    return position
+
+# %%
+# The field is conditioned on the capped grades of the domain, with the composite
+# positions found above.
+
+# %%
+def condition(embedding, subset):
+    """Condition the Gaussian field on the capped composites of one domain."""
+    mean = declustered_mean(subset.values, subset.weights)
+    sill = float(np.cov(subset.values, aweights=subset.weights))
+    nugget = choices['nugget_fraction']
+    covariance = GaussianCovariance(choices['length_scale_m'], (1. - nugget) * sill)
+    simulator = GaussianFieldSimulator(
+        embedding, covariance, dtype='float64',
+        n_frequencies=choices['n_frequencies'], basis_seed=choices['basis_seed'])
+    return simulator.condition(
+        composite_positions(embedding, subset), subset.values, mean=mean,
+        noise_variance=nugget * sill,
+        unknown_mean_variance=choices['unknown_mean_factor'] * sill)
+
+# %%
+# A small helper writes the estimate, the kriging variance, the kriging efficiency (KE)
+# and the slope of regression of one domain into per-cell arrays.
+
+# %%
+def store(out, nodes, estimator):
+    """Write the moments and diagnostics of one domain into the output arrays."""
+    moments = estimator.moments()
+    diagnostics = estimator.diagnostics_for(np.arange(len(nodes)))
+    out['cu'][nodes] = moments.mean.numpy()
+    out['variance'][nodes] = moments.variance.numpy()
+    out['ke'][nodes] = diagnostics['kriging_efficiency']
+    out['slope'][nodes] = diagnostics['slope_of_regression']
+
+# %%
+# ``estimate`` loops over the domains and keeps those arrays for the whole block.
+
+# %%
 def estimate(ratio):
-    """Estimate, kriging variance, kriging efficiency (KE) and slope of regression per cell."""
-    out = {name: np.full(bm.n_cells, np.nan) for name in ('cu', 'variance', 'ke', 'slope')}
-    out['retained'], out['geometry'] = 1., {}
+    """Estimate, kriging variance, KE and slope of regression per cell."""
+    out = {name: np.full(block_model.n_cells, np.nan)
+           for name in ('cu', 'variance', 'ke', 'slope')}
+    out.update(retained=1., geometry={})
     for label, key in project.domains.items():
-        subset = project.by_domain[label]
-        metric = GeologicalMetricField.from_gempy(project.geo_model, 'lower', fault_block=key[1],
-                                                  anisotropy_ratio=ratio)
-        graph = AnisotropicGraph.from_metric(metric, stencil_radius=c['embedding']['stencil_radius'])
-        embedding = GeologicalEmbedding.from_graph(graph, landmarks=c['embedding']['landmarks'],
-                                                   dimensions=c['embedding']['dimensions'])
-        nodes, cells = embedding.node_indices, cell_tree.query(subset.xyz)[1]
-        position = np.minimum(np.searchsorted(nodes, cells), len(nodes) - 1)
-        if not (nodes[position] == cells).all():
-            raise ValueError(f"{label}: composites fall outside the embedded unit")
-        mean = declustered_mean(subset.values, subset.weights)
-        sill = float(np.cov(subset.values, aweights=subset.weights))
-        covariance = GaussianCovariance(c['length_scale_m'], (1. - c['nugget_fraction']) * sill)
-        simulator = GaussianFieldSimulator(embedding, covariance, dtype='float64', n_frequencies=c['n_frequencies'],
-                                           basis_seed=c['basis_seed'])
-        estimator = simulator.condition(position, subset.values, mean=mean, noise_variance=c['nugget_fraction'] * sill,
-                                        unknown_mean_variance=c['unknown_mean_factor'] * sill)
-        moments, diagnostics = estimator.moments(), estimator.diagnostics_for(np.arange(len(nodes)))
-        out['cu'][nodes], out['variance'][nodes] = moments.mean.numpy(), moments.variance.numpy()
-        out['ke'][nodes], out['slope'][nodes] = diagnostics['kriging_efficiency'], diagnostics['slope_of_regression']
-        out['retained'] = min(out['retained'], embedding.diagnostics[0]['retained_positive_fraction'])
-        out['geometry'][key[1]] = graph, embedding     # per fault block, for the distance check below
+        graph, embedding = build_embedding(key[1], ratio)
+        estimator = condition(embedding, project.by_domain[label])
+        store(out, embedding.node_indices, estimator)
+        kept = embedding.diagnostics[0]['retained_positive_fraction']
+        out['retained'] = min(out['retained'], kept)
+        out['geometry'][key[1]] = graph, embedding  # kept for the distance check below
     return out
 
+# %%
+# Each geometry goes through ``estimate``. The single ratio must reproduce the series
+# estimate:
 
+# %%
 runs = {name: estimate(ratio) for name, ratio in GEOMETRIES.items()}
+difference = np.nanmax(np.abs(runs[single]['cu'] - reference['cu']))
+variance_gap = np.nanmax(
+    np.abs(runs[single]['variance'] - reference['cu_kriging_variance']))
 print(f"single ratio against copper_project(upto='estimate'): max |difference| in cu "
-      f"{np.nanmax(np.abs(runs[single]['cu'] - reference['cu'])):.1e} %, in kriging variance "
-      f"{np.nanmax(np.abs(runs[single]['variance'] - reference['cu_kriging_variance'])):.1e} %^2")
-for name, run in runs.items():
-    print(f"{name:<30} embedding keeps at least {run['retained']:.0%} of the distance spectrum")
+      f"{difference:.1e} %, in kriging variance {variance_gap:.1e} %^2")
+
+# %%
+# How much of the distance spectrum each embedding keeps:
+
+# %%
+pd.DataFrame({'embedding keeps at least (% of the distance spectrum)': {
+    name: 100 * run['retained'] for name, run in runs.items()}}).round(1)
 
 # %%
 # The single-ratio run reproduces the series estimate exactly. The embedding keeps
@@ -203,38 +323,60 @@ for name, run in runs.items():
 # All panels share one colour scale, ending at the cap. The isotropic estimate makes
 # rounder, shorter patches. The single ratio stretches them along the dipping beds.
 # The local map is close to the single ratio; a later section shows where they differ.
-# The fourth panel is the truth: a comparison only possible because the deposit is synthetic.
+# The fourth panel is the truth: a comparison only possible because the deposit is
+# synthetic.
 
 # %%
 near = np.abs(composites.y - SECTION[1]) <= SAMPLE_WINDOW_M
-fig, axes = plt.subplots(2, 2, figsize=(11, 7), layout='constrained')
-panels = {**{name: run['cu'] for name, run in runs.items()}, 'Truth (synthetic deposit only)': project.truth.grade}
-for ax, (name, values) in zip(axes.ravel(), panels.items()):
-    show_section(ax, values, name, 'Cu (%)', cmap='viridis', vmin=0, vmax=c['cap_pct'])
-    ax.scatter(composites.x[near], composites.z[near], c=composites.values[near], vmin=0, vmax=c['cap_pct'],
-               edgecolors='k', s=22, label=f'composites within {SAMPLE_WINDOW_M:g} m')
-axes[0, 0].legend(loc='lower left', fontsize=8)
-_ = fig.suptitle(f'Cu estimate of the three geometries and the truth, {s.label} (dashed: fault-block boundary)')
+estimates = {name: run['cu'] for name, run in runs.items()}
+estimates['Truth (synthetic deposit only)'] = project.truth.grade
+fig, axes = plt.subplots(2, 2)
+# sphinx_gallery_start_ignore
+fig.set_size_inches(11, 7)  # four sections in a grid
+# sphinx_gallery_end_ignore
+for ax, (name, values) in zip(axes.ravel(), estimates.items()):
+    show_section(ax, values, name, 'Cu (%)', cmap='viridis', vmin=0,
+                 vmax=choices['cap_pct'])
+    ax.scatter(composites.x[near], composites.z[near], c=composites.values[near],
+               vmin=0, vmax=choices['cap_pct'], edgecolors='k', s=22,
+               label=f'composites within {SAMPLE_WINDOW_M:g} m')
+axes[0, 0].legend(loc='lower left')
+_ = fig.suptitle(f'Cu estimate of the three geometries and the truth, {view.label} '
+                 '(dashed: fault-block boundary)')
 
 # %%
 # The 3D view puts the three estimates side by side, with the same cut-away and
 # colour scale and linked cameras. At this scale they look alike: most cells differ by
-# less than 0.1 % Cu (printed below). The rich west patch is wider and brighter in the
+# less than 0.1 % Cu (table below). The rich west patch is wider and brighter in the
 # Euclidean estimate.
 
 # %%
-for other in (euclidean, local):
-    gap = np.abs(runs[other]['cu'] - runs[single]['cu'])[lower]
-    print(f"{other} against the single ratio: {np.mean(gap < .1):.0%} of cells differ by less than 0.1 % Cu, "
-          f"largest difference {gap.max():.2f} % Cu")
-plotter = pv.Plotter(shape=(1, 3), window_size=(1500, 520))
+gaps = {other: np.abs(runs[other]['cu'] - runs[single]['cu'])[lower]
+        for other in (euclidean, local)}
+pd.DataFrame({
+    'cells within 0.1 % Cu of the single ratio (%)': {
+        name: 100 * np.mean(gap < .1) for name, gap in gaps.items()},
+    'largest difference (% Cu)': {name: gap.max() for name, gap in gaps.items()},
+}).round(2)
+
+# %%
+# The three estimates in 3D:
+
+# %%
+
+# sphinx_gallery_start_ignore
+# Colour bar of the three-panel view: only its looks.
+BAR = dict(title='Cu (%), all three views', n_labels=2, position_x=.15,
+           position_y=.01, width=.7, height=.08, title_font_size=12,
+           label_font_size=10)
+# sphinx_gallery_end_ignore
+plotter = pv.Plotter(shape=(1, 3), window_size=(1500, 520))  # three views in a row
 for k, (name, run) in enumerate(runs.items()):
     plotter.subplot(0, k)
-    plotter.add_mesh(lower_cells({'Cu (%)': run['cu']}), scalars='Cu (%)', cmap='viridis', clim=(0, c['cap_pct']),
-                     show_scalar_bar=k == 1, scalar_bar_args=dict(title='Cu (%), all three views', n_labels=2,
-                                                                    position_x=.15, width=.7, height=.12,
-                                                                    title_font_size=14, label_font_size=12))
-    decorate(plotter, name, zoom=.95)
+    plotter.add_mesh(lower_cells({'Cu (%)': run['cu']}), scalars='Cu (%)',
+                     cmap='viridis', clim=(0, choices['cap_pct']),
+                     show_scalar_bar=k == 1, scalar_bar_args=BAR)
+    decorate(plotter, name, zoom=.88)
 plotter.link_views()
 plotter.show()
 
@@ -247,7 +389,7 @@ plotter.show()
 #
 # * The embedding places every cell from 32 shared landmarks. Between far-west cells
 #   the graph distances are identical under both geometries, yet their embedding
-#   distances shift (printed below).
+#   distances shift (table below).
 # * The estimate uses a global neighbourhood with an unknown mean. Composites in the
 #   damage zone inform every cell of the block, so their new distances reach far west.
 #
@@ -255,32 +397,67 @@ plotter.show()
 
 # %%
 change = np.abs(runs[local]['cu'] - runs[single]['cu'])
-distance = np.abs(bm.cell_centers[:, 0] - FAULT_PLANE_X_M)
-edges = np.array([0., 4., 8., 16., 30., 50.])   # display bins (m)
+edges = np.array([0., 4., 8., 16., 30., 50.])  # display bins (m)
 which = np.digitize(distance, edges) - 1
 binned = [np.nanmean(change[lower & (which == k)]) for k in range(len(edges) - 1)]
-for k, value in enumerate(binned):
-    print(f"{edges[k]:>4.0f}-{edges[k + 1]:<3.0f} m from the fault: mean |local - single| {value:.3f} % Cu")
-print(f"far west (x < 20 m): largest |local - single| {np.nanmax(change[lower & (bm.cell_centers[:, 0] < 20)]):.2f} % Cu")
-(graph_s, embedding_s), (graph_l, embedding_l) = runs[single]['geometry'][0], runs[local]['geometry'][0]  # west block
+pd.DataFrame(
+    {'mean |local - single| (% Cu)': binned},
+    index=[f"{lo:g} to {hi:g} m" for lo, hi in zip(edges[:-1], edges[1:])],
+).rename_axis('distance from the fault').round(3)
+
+# %%
+# The largest change in the far west:
+
+# %%
+far_west = lower & (block_model.cell_centers[:, 0] < 20)
+largest = np.nanmax(change[far_west])
+print(f"far west (x < 20 m): largest |local - single| {largest:.2f} % Cu")
+
+# %%
+# The graph distances of the west block under both geometries, between 12 random
+# far-west cells and all far-west cells:
+
+# %%
+(graph_s, embedding_s), (graph_l, embedding_l) = (
+    runs[single]['geometry'][0], runs[local]['geometry'][0])  # west block
 far = np.flatnonzero(graph_s.positions[:, 0] < 20)
-sources = np.random.default_rng(0).choice(far, 12, replace=False)    # 12 far-west cells against all far-west cells
+sources = np.random.default_rng(0).choice(far, 12, replace=False)
 path_s, path_l = (g.shortest_paths(sources)[:, far] for g in (graph_s, graph_l))
-straight_s, straight_l = (np.linalg.norm(e.coordinates[sources][:, None] - e.coordinates[far][None], axis=-1)
-                          for e in (embedding_s, embedding_l))
+
+# %%
+# The same pairs measured in the embedding, against the graph distance:
+
+# %%
+straight_s, straight_l = (
+    np.linalg.norm(e.coordinates[sources][:, None] - e.coordinates[far][None], axis=-1)
+    for e in (embedding_s, embedding_l))
 pairs = path_s > 0
 shift = np.abs(straight_l - straight_s)[pairs] / path_s[pairs]
-print(f"far-west pairs: graph distances local/single, largest relative change "
-      f"{np.max(np.abs(path_l[pairs] / path_s[pairs] - 1)):.1e}; embedding distances shift by "
-      f"{np.median(shift):.1%} (median) and {np.percentile(shift, 90):.1%} (P90) of the graph distance")
-fig, (ax_map, ax_d) = plt.subplots(1, 2, figsize=(12, 3.9), layout='constrained')
-show_section(ax_map, change, '|local map - single ratio|', '|difference| (% Cu)', cmap='magma_r', vmin=0, vmax=.25)
+graph_change = np.max(np.abs(path_l[pairs] / path_s[pairs] - 1))
+pd.Series({
+    'graph distances, largest relative change': f"{graph_change:.1e}",
+    'embedding distances, median shift': f"{np.median(shift):.1%}",
+    'embedding distances, P90 shift': f"{np.percentile(shift, 90):.1%}",
+}, name='far-west pairs, local against single').to_frame()
+
+# %%
+# The change on the section, and against the distance to the fault:
+
+# %%
+fig, (ax_map, ax_d) = plt.subplots(1, 2)
+# sphinx_gallery_start_ignore
+fig.set_size_inches(12, 3.9)  # a section beside a scatter plot
+# sphinx_gallery_end_ignore
+show_section(ax_map, change, '|local map - single ratio|', '|difference| (% Cu)',
+             cmap='magma_r', vmin=0, vmax=.25)
 ax_d.scatter(distance[lower], change[lower], s=5, color='0.6', label='lower-unit cells')
 ax_d.stairs(binned, edges, color=COLORS[local], lw=2, label='mean per distance bin')
-ax_d.axvspan(0, DAMAGE_ZONE_M, color=COLORS[local], alpha=.1, label='ratio below 2 (damage zone)')
-ax_d.set(title='Change against distance to the fault', xlabel='distance to the fault plane x = 50 m (m)',
+ax_d.axvspan(0, DAMAGE_ZONE_M, color=COLORS[local], alpha=.1,
+             label='ratio below 2 (damage zone)')
+ax_d.set(title='Change against distance to the fault',
+         xlabel='distance to the fault plane x = 50 m (m)',
          ylabel='|difference| (% Cu)')
-ax_d.legend(fontsize=8)
+ax_d.legend()
 _ = fig.suptitle('How far the local map reaches into the estimate')
 
 # %%
@@ -292,20 +469,35 @@ _ = fig.suptitle('How far the local map reaches into the estimate')
 # the two KE thresholds that ``CHOICES`` uses for classification.
 
 # %%
-ke_thresholds = {'Measured': c['measured']['kriging_efficiency'], 'Indicated': c['indicated']['kriging_efficiency']}
-fig, (ax_ke, ax_slope) = plt.subplots(1, 2, figsize=(11, 3.6), layout='constrained')
+ke_thresholds = {'Measured': choices['measured']['kriging_efficiency'],
+                 'Indicated': choices['indicated']['kriging_efficiency']}
+rows = {}
 for name, run in runs.items():
     ke, slope = run['ke'][lower], run['slope'][lower]
-    print(f"{name:<30} KE median {np.median(ke):.2f}; cells with KE >= " +
-          ', '.join(f"{v:g}: {np.mean(ke >= v):.0%}" for v in ke_thresholds.values()) +
-          f"; slope median {np.median(slope):.2f}")
-    ax_ke.hist(ke, bins=np.linspace(-.2, 1, 37), histtype='step', lw=2, color=COLORS[name], label=name)
-    ax_slope.hist(slope, bins=np.linspace(.6, 1.1, 41), histtype='step', lw=2, color=COLORS[name], label=name)
+    rows[name] = {'KE median': np.median(ke), 'slope median': np.median(slope)}
+    for category, value in ke_thresholds.items():
+        share = 100 * np.mean(ke >= value)
+        rows[name][f"cells with KE >= {value:g} (%), {category}"] = share
+pd.DataFrame(rows).T.round(2)
+
+# %%
+# The distributions of both diagnostics:
+
+# %%
+fig, (ax_ke, ax_slope) = plt.subplots(1, 2)
+# sphinx_gallery_start_ignore
+fig.set_size_inches(11, 3.6)  # two histograms side by side
+# sphinx_gallery_end_ignore
+for name, run in runs.items():
+    ax_ke.hist(run['ke'][lower], bins=np.linspace(-.2, 1, 37), histtype='step', lw=2,
+               color=COLORS[name], label=name)
+    ax_slope.hist(run['slope'][lower], bins=np.linspace(.6, 1.1, 41), histtype='step',
+                  lw=2, color=COLORS[name], label=name)
 for (category, value), style in zip(ke_thresholds.items(), (':', '--')):
     ax_ke.axvline(value, color='k', ls=style, lw=1, label=f'{category} KE threshold')
 ax_ke.set(title='Kriging efficiency', xlabel='KE (-)', ylabel='lower-unit cells')
 ax_slope.set(title='Slope of regression', xlabel='slope (-)', ylabel='lower-unit cells')
-ax_ke.legend(fontsize=8, loc='upper left')
+ax_ke.legend(loc='upper left')
 _ = fig.suptitle('Point-support diagnostics of the three geometries')
 
 # %%
@@ -313,44 +505,74 @@ _ = fig.suptitle('Point-support diagnostics of the three geometries')
 # --------------------------------------
 # The curves give tonnes and mean grade above each cut-off for the lower unit. The table
 # gives tonnes, grade and metal at the series cut-off. The dashed curve, the truth row
-# and the printed ratios are possible only because the deposit is synthetic. Smoothed
+# and the tabulated ratios are possible only because the deposit is synthetic. Smoothed
 # estimates overstate tonnes at low and middle cut-offs and understate tonnes and grade
 # at high ones. The estimates also use grades capped at 2.1 %; the truth is uncapped.
 
 # %%
 for name, run in runs.items():
-    bm.add_field(name, run['cu'], unit='%')
-bm.add_field('truth', project.truth.grade, unit='%')
-cutoffs = np.array(c['gt_cutoffs_pct'])
-fig, (ax_t, ax_g) = plt.subplots(1, 2, figsize=(11, 3.8), layout='constrained')
-curves = {name: grade_tonnage_curve(bm, lower, name, cutoffs, domain=project.lower_group) for name in [*runs, 'truth']}
+    block_model.add_field(name, run['cu'], unit='%')
+block_model.add_field('truth', project.truth.grade, unit='%')
+cutoffs = np.array(choices['gt_cutoffs_pct'])
+curves = {name: grade_tonnage_curve(block_model, lower, name, cutoffs,
+                                    domain=project.lower_group)
+          for name in [*runs, 'truth']}
+
+# %%
+# The curves of the three geometries and of the truth:
+
+# %%
+fig, (ax_t, ax_g) = plt.subplots(1, 2)
+# sphinx_gallery_start_ignore
+fig.set_size_inches(11, 3.8)  # two curves side by side
+# sphinx_gallery_end_ignore
 for name, curve in curves.items():
-    style = dict(color='k', ls='--', label='truth (synthetic only)') if name == 'truth' else \
-        dict(color=COLORS[name], label=name)
+    if name == 'truth':
+        style = dict(color='k', ls='--', label='truth (synthetic only)')
+    else:
+        style = dict(color=COLORS[name], label=name)
     ax_t.plot(cutoffs, curve.tonnes / 1e3, **style)
     ax_g.plot(cutoffs, curve.grade, **style)
 for ax in (ax_t, ax_g):
-    ax.axvline(c['cutoff_pct'], color='0.4', lw=.8, ls=':', label=f"cut-off {c['cutoff_pct']:g} % (CHOICES)")
-    ax.set_xlabel('cut-off (% Cu)')
+    ax.axvline(choices['cutoff_pct'], color='0.4', lw=.8, ls=':',
+               label=f"cut-off {choices['cutoff_pct']:g} % (CHOICES)")
 ax_t.set(title='Tonnes above cut-off', ylabel='tonnes (kt, dry)')
 ax_g.set(title='Mean grade above cut-off', ylabel='grade (% Cu)')
-ax_t.legend(fontsize=8)
+# sphinx_gallery_start_ignore
+ax_t.set_xlabel('cut-off (% Cu)')
+ax_g.set_xlabel('cut-off (% Cu)')
+# sphinx_gallery_end_ignore
+ax_t.legend()
 _ = fig.suptitle('Grade-tonnage curves of the lower unit')
-for name in runs:      # estimate / truth at a low, a middle and a high cut-off (synthetic only)
-    print(f"{name:<30} estimate / truth, tonnes and grade: " + '; '.join(
-        f"{cut:g} %: {np.interp(cut, cutoffs, curves[name].tonnes / curves['truth'].tonnes):.2f}, "
-        f"{np.interp(cut, cutoffs, curves[name].grade / curves['truth'].grade):.2f}" for cut in (.4, 1., 1.5)))
 
+# %%
+# Estimate over truth at a low, a middle and a high cut-off (synthetic only):
 
+# %%
+rows = {}
+for name in runs:
+    rows[name] = {}
+    for cut in (.4, 1., 1.5):
+        tonnes = np.interp(cut, cutoffs, curves[name].tonnes / curves['truth'].tonnes)
+        grade = np.interp(cut, cutoffs, curves[name].grade / curves['truth'].grade)
+        rows[name][f"tonnes at {cut:g} %"] = tonnes
+        rows[name][f"grade at {cut:g} %"] = grade
+pd.DataFrame(rows).T.round(2)
+
+# %%
+# Tonnes, grade and metal at or above the series cut-off:
+
+# %%
 def above_cutoff(name):
-    """Tonnes (kt), grade (%) and metal (t Cu) of lower-unit cells at or above the cut-off."""
-    result = tonnage_grade(bm, lower & (bm.fields[name] >= c['cutoff_pct']), name, domain=project.lower_group)
+    """Tonnes (kt), grade (%) and metal (t Cu) of lower-unit cells at the cut-off."""
+    selected = lower & (block_model.fields[name] >= choices['cutoff_pct'])
+    result = tonnage_grade(block_model, selected, name, domain=project.lower_group)
     return result.tonnes / 1e3, result.grade[name], result.content[name] / 100.
 
 
-print(f"at or above {c['cutoff_pct']:g} % Cu {'':<9} {'kt':>7} {'% Cu':>6} {'t Cu':>7}")
-for name in [*runs, 'truth']:
-    print(f"{name:<30} {above_cutoff(name)[0]:7.1f} {above_cutoff(name)[1]:6.3f} {above_cutoff(name)[2]:7.0f}")
+table = pd.DataFrame({name: above_cutoff(name) for name in [*runs, 'truth']},
+                     index=['tonnes (kt)', 'grade (% Cu)', 'metal (t Cu)']).T
+table.round({'tonnes (kt)': 1, 'grade (% Cu)': 3, 'metal (t Cu)': 0})
 
 # %%
 # Errors against the truth (synthetic deposit only)
@@ -363,17 +585,34 @@ for name in [*runs, 'truth']:
 
 # %%
 truth = project.truth.grade
-fig, axes = plt.subplots(1, 3, figsize=(14, 4.2), sharey=True, layout='constrained')
+damage = distance[lower] < DAMAGE_ZONE_M
+scores = {}
+for name, run in runs.items():
+    error = run['cu'][lower] - truth[lower]
+    scores[name] = {
+        'bias (% Cu)': error.mean(),
+        'RMSE (% Cu)': np.sqrt(np.mean(error ** 2)),
+        'RMSE in the damage zone (% Cu)': np.sqrt(np.mean(error[damage] ** 2)),
+        'correlation': np.corrcoef(run['cu'][lower], truth[lower])[0, 1],
+    }
+scores = pd.DataFrame(scores).T
+scores.round(3)
+
+# %%
+# Each estimate against the truth, cell by cell:
+
+# %%
+fig, axes = plt.subplots(1, 3, sharey=True)
+# sphinx_gallery_start_ignore
+fig.set_size_inches(14, 4.2)  # three scatter plots in a row
+# sphinx_gallery_end_ignore
 for ax, (name, run) in zip(axes, runs.items()):
-    error, damage = run['cu'][lower] - truth[lower], distance[lower] < DAMAGE_ZONE_M
-    rmse = np.sqrt(np.mean(error ** 2))
-    print(f"{name:<30} bias {error.mean():+.3f} %, RMSE {rmse:.3f} % (damage zone "
-          f"{np.sqrt(np.mean(error[damage] ** 2)):.3f} %), "
-          f"correlation {np.corrcoef(run['cu'][lower], truth[lower])[0, 1]:.2f}")
-    ax.scatter(truth[lower], run['cu'][lower], s=5, alpha=.4, color=COLORS[name], label='lower-unit cells')
+    ax.scatter(truth[lower], run['cu'][lower], s=5, alpha=.4, color=COLORS[name],
+               label='lower-unit cells')
     ax.plot([0, 3.5], [0, 3.5], 'k-', lw=.8, label='1:1')
-    ax.set(title=f"{name}\nRMSE {rmse:.3f} % Cu", xlabel='true Cu (%)', xlim=(0, 3.5), ylim=(0, 2.5))
-    ax.legend(fontsize=8, loc='upper left')
+    ax.set(title=f"{name}\nRMSE {scores.loc[name, 'RMSE (% Cu)']:.3f} % Cu",
+           xlabel='true Cu (%)', xlim=(0, 3.5), ylim=(0, 2.5))
+    ax.legend(loc='upper left')
 axes[0].set_ylabel('estimated Cu (%)')
 _ = fig.suptitle('Estimate against the truth, per cell (synthetic deposit only)')
 
@@ -383,21 +622,48 @@ _ = fig.suptitle('Estimate against the truth, per cell (synthetic deposit only)'
 # of the cut-off in both are faint; the opaque cells change status.
 
 # %%
-status = np.where(lower, 0., np.nan)    # 0 below in both, 1 above in both, 2 single only, 3 Euclidean only
-above_e, above_s = bm.fields[euclidean] >= c['cutoff_pct'], bm.fields[single] >= c['cutoff_pct']
-status[above_e & above_s], status[above_s & ~above_e], status[above_e & ~above_s] = 1, 2, 3
-print(f"above only with the single ratio: {int((status == 2).sum())} cells; only in the Euclidean estimate: "
-      f"{int((status == 3).sum())}; of these {int(((status >= 2) & (fault_id == 1)).sum())} in the east block")
-plotter = pv.Plotter(window_size=(900, 600))
+
+# 0 below in both, 1 above in both, 2 single only, 3 Euclidean only
+status = np.where(lower, 0., np.nan)
+above_e = block_model.fields[euclidean] >= choices['cutoff_pct']
+above_s = block_model.fields[single] >= choices['cutoff_pct']
+status[above_e & above_s] = 1
+status[above_s & ~above_e] = 2
+status[above_e & ~above_s] = 3
+changed = status >= 2
+pd.Series({
+    'above only with the single ratio (cells)': int((status == 2).sum()),
+    'above only in the Euclidean estimate (cells)': int((status == 3).sum()),
+    'of these, in the east block (cells)': int((changed & (fault_id == 1)).sum()),
+}, name='cells that change status').to_frame()
+
+# %%
+# Every cell of the lower unit in 3D, by status:
+
+# %%
+
+# sphinx_gallery_start_ignore
+def add_status_legend(plotter):
+    """Coloured text lines naming each class of cell."""
+    labels = (('above in both (faint teal)', '#2a9d8f'),
+              ('above, single ratio only', '#f4a259'),
+              ('above, Euclidean only', '#d1495b'),
+              ('below in both (faint grey)', '#888888'))
+    for k, (label, color) in enumerate(labels):
+        plotter.add_text(label, position=(.66, .94 - .045 * k), viewport=True,
+                         font_size=10, color=color)
+# sphinx_gallery_end_ignore
+plotter = pv.Plotter()
 cells = lower_cells({'status': status}, y_min=0.)
-plotter.add_mesh(cells.threshold((.5, 1.5), scalars='status'), color='#2a9d8f', opacity=.12)
-plotter.add_mesh(cells.threshold(1.5, scalars='status'), scalars='status', clim=(1.5, 3.5),
-                 cmap=['#f4a259', '#d1495b'], show_scalar_bar=False)
-plotter.add_mesh(cells.threshold(.5, scalars='status', invert=True), color='#bbbbbb', opacity=.25)
-for k, (label, color) in enumerate((('above in both (faint teal)', '#2a9d8f'), ('above, single ratio only', '#f4a259'),
-                                    ('above, Euclidean only', '#d1495b'), ('below in both (faint grey)', '#888888'))):
-    plotter.add_text(label, position=(.66, .94 - .045 * k), viewport=True, font_size=10, color=color)
-decorate(plotter, f"Cells at or above {c['cutoff_pct']:g} % Cu, whole lower unit:\nEuclidean against single ratio")
+plotter.add_mesh(cells.threshold((.5, 1.5), scalars='status'), color='#2a9d8f',
+                 opacity=.12)
+plotter.add_mesh(cells.threshold(1.5, scalars='status'), scalars='status',
+                 clim=(1.5, 3.5), cmap=['#f4a259', '#d1495b'], show_scalar_bar=False)
+plotter.add_mesh(cells.threshold(.5, scalars='status', invert=True), color='#bbbbbb',
+                 opacity=.25)
+add_status_legend(plotter)
+decorate(plotter, f"Cells at or above {choices['cutoff_pct']:g} % Cu, whole lower unit:"
+         '\nEuclidean against single ratio')
 plotter.show()
 
 # %%
@@ -411,35 +677,55 @@ plotter.show()
 # possible only because the deposit is synthetic.
 
 # %%
-RATIOS = (1., 1.5, 2., 3., 4., 8.)   # CP-defined for this synthetic example (ratios compared)
+RATIOS = (1., 1.5, 2., 3., 4., 8.)  # CP-defined for this synthetic example
 sweep = []
 for ratio in RATIOS:
     run = estimate(ratio)
-    bm.add_field('sweep', run['cu'], unit='%')
+    block_model.add_field('sweep', run['cu'], unit='%')
     kt, grade, metal = above_cutoff('sweep')
-    sweep.append(dict(ratio=ratio, kt=round(kt, 1), grade_pct=round(grade, 3), metal_t=round(metal),
-                      ke_median=round(float(np.median(run['ke'][lower])), 3),
-                      rmse_synthetic=round(float(np.sqrt(np.mean((run['cu'][lower] - truth[lower]) ** 2))), 3)))
-    print(sweep[-1])
+    rmse = np.sqrt(np.mean((run['cu'][lower] - truth[lower]) ** 2))
+    ke_median = float(np.median(run['ke'][lower]))
+    sweep.append(dict(ratio=ratio, kt=round(kt, 1), grade_pct=round(grade, 3),
+                      metal_t=round(metal), ke_median=round(ke_median, 3),
+                      rmse_synthetic=round(float(rmse), 3)))
+sweep_table = pd.DataFrame(sweep).set_index('ratio')
+sweep_table
+
+# %%
+# The sweep as curves, with the truth and the chosen ratio:
+
+# %%
 truth_kt, _, truth_metal = above_cutoff('truth')
-fig, axes = plt.subplots(1, 3, figsize=(15, 3.8), layout='constrained')
-for ax, key, label, true in ((axes[0], 'kt', 'tonnes above cut-off (kt, dry)', truth_kt),
-                             (axes[1], 'metal_t', 'metal above cut-off (t Cu)', truth_metal)):
-    ax.plot(RATIOS, [row[key] for row in sweep], 'o-', color='#2a9d8f', label='estimate')
+fig, axes = plt.subplots(1, 3)  # tonnes, metal, confidence
+# sphinx_gallery_start_ignore
+fig.set_size_inches(15, 4.4)  # three panels in a row, a legend below
+# sphinx_gallery_end_ignore
+for ax, key, label, true in (
+        (axes[0], 'kt', 'tonnes above cut-off (kt, dry)', truth_kt),
+        (axes[1], 'metal_t', 'metal above cut-off (t Cu)', truth_metal)):
+    ax.plot(RATIOS, sweep_table[key], 'o-', color='#2a9d8f', label='estimate')
     ax.axhline(true, color='k', ls='--', label='truth (synthetic only)')
     ax.set(ylabel=label, title=label.split(' (')[0].capitalize())
-axes[2].plot(RATIOS, [row['ke_median'] for row in sweep], 'o-', color='#2a9d8f', label='median KE (model)')
+axes[2].plot(RATIOS, sweep_table.ke_median, 'o-', color='#2a9d8f',
+             label='median KE (model)')
 twin = axes[2].twinx()
-twin.plot(RATIOS, [row['rmse_synthetic'] for row in sweep], 's--', color='#d1495b', label='RMSE (synthetic only)')
+twin.plot(RATIOS, sweep_table.rmse_synthetic, 's--', color='#d1495b',
+          label='RMSE (synthetic only)')
 axes[2].set(title='Stated confidence against actual error', ylabel='median KE (-)')
+# sphinx_gallery_start_ignore
 twin.set_ylabel('RMSE against the truth (% Cu)')
 for ax in axes:
     ax.set_xscale('log', base=2)
     ax.set_xticks(RATIOS, [f'{r:g}' for r in RATIOS])
     ax.set_xlabel('anisotropy ratio (-)')
-    ax.axvline(c['anisotropy_ratio'], color='0.4', ls=':', lw=1, label='chosen (CHOICES)')
-    ax.legend(fontsize=8, loc='best' if ax is not axes[2] else 'lower right')
-twin.legend(fontsize=8, loc='center right')
+    ax.axvline(single_ratio, color='0.4', ls=':', lw=1, label='chosen (CHOICES)')
+    if ax is not axes[2]:
+        ax.legend(loc='best')
+# one legend for both axes of the third panel, below it, clear of the curves
+handles = [*axes[2].get_legend_handles_labels()[0],
+           *twin.get_legend_handles_labels()[0]]
+axes[2].legend(handles=handles, loc='upper center', bbox_to_anchor=(.5, -.2), ncols=2)
+# sphinx_gallery_end_ignore
 _ = fig.suptitle('Sensitivity of the lower-unit estimate to the anisotropy ratio')
 
 # %%
@@ -459,18 +745,36 @@ _ = fig.suptitle('Sensitivity of the lower-unit estimate to the anisotropy ratio
 
 # %%
 record = RunRecord('Synthetic copper project: anisotropy of the lower-unit estimate')
-record.add('T1-4.2(ii)', 'method', dict(anisotropy_ratio=c['anisotropy_ratio'], length_scale_m=c['length_scale_m'],
-                                         alternatives=['isotropic (ratio 1)', 'ratio 1 at the fault rising to '
-                                                       f"{c['anisotropy_ratio']:g} at {DAMAGE_ZONE_M:g} m"]),
-           summary=f"Anisotropy ratio {c['anisotropy_ratio']:g} along bedding, assumed by the CP, not fitted; "
-                   'isotropic and fault damage-zone alternatives compared.')
-record.add('T1-4.2(ii)', 'diagnostic', dict(cutoff_pct=c['cutoff_pct'], sweep=[
-    {k: v for k, v in row.items() if k != 'rmse_synthetic'} for row in sweep]),
-           summary=f"Sensitivity of tonnes and metal at or above {c['cutoff_pct']:g} % Cu to the anisotropy ratio.")
-for item in record.items:
-    print(f"{item.item_id:<11} {item.kind:<11} {item.summary}")
-print('method payload:', record.items[0].to_dict()['payload'])
-print(f"run id {record.metadata['run_id']}; to_json() and to_markdown() write the record")
+alternatives = [
+    'isotropic (ratio 1)',
+    f"ratio 1 at the fault rising to {single_ratio:g} at {DAMAGE_ZONE_M:g} m",
+]
+record.add('T1-4.2(ii)', 'method',
+           dict(anisotropy_ratio=single_ratio, length_scale_m=choices['length_scale_m'],
+                alternatives=alternatives),
+           summary=f"Anisotropy ratio {single_ratio:g} along bedding, assumed by the "
+                   'CP, not fitted; isotropic and fault damage-zone alternatives '
+                   'compared.')
+
+# %%
+# The sensitivity sweep goes in as a diagnostic, without the RMSE:
+
+# %%
+kept = [{k: v for k, v in row.items() if k != 'rmse_synthetic'} for row in sweep]
+record.add('T1-4.2(ii)', 'diagnostic',
+           dict(cutoff_pct=choices['cutoff_pct'], sweep=kept),
+           summary=f"Sensitivity of tonnes and metal at or above "
+                   f"{choices['cutoff_pct']:g} % Cu to the anisotropy ratio.")
+pd.DataFrame([{'item': item.item_id, 'kind': item.kind, 'summary': item.summary}
+              for item in record.items])
+
+# %%
+# The payload of the method item, and the run id:
+
+# %%
+print(f"run id {record.metadata['run_id']}; to_json(), to_markdown() write the record")
+payload = record.items[0].to_dict()['payload']
+pd.Series(payload, name='method payload').astype(str).to_frame()
 
 # %%
 # Choices made here
@@ -483,7 +787,8 @@ print(f"run id {record.metadata['run_id']}; to_json() and to_markdown() write th
 # %%
 # With real data
 # --------------
-# * Directional variograms along and across bedding constrain the ratio; record their fit.
+# * Directional variograms along and across bedding constrain the ratio; record their
+#   fit.
 # * A local map needs evidence: logged fracture density, alteration or a damage-zone
 #   width from mapping. Without it, keep the single ratio and report the sweep.
 # * There is no truth: cross-validation and reconciliation replace the error columns.
@@ -501,21 +806,33 @@ print(f"run id {record.metadata['run_id']}; to_json() and to_markdown() write th
 # ----------
 # The package versions this page was generated with. Plugin APIs can change
 # independently of core GemPy, so compare these against your own environment. Each
-# line shows the installed metadata (``importlib.metadata``) and the module actually
+# row shows the installed metadata (``importlib.metadata``) and the module actually
 # imported (its ``__version__`` and folder); with editable installs the two can
 # differ, and the imported one is the code that ran.
 
 # %%
+import sys
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
-for package in ("gempy", "gempy_engine", "gempy_plugins", "numpy", "scipy", "torch", "matplotlib", "pyvista"):
+
+def built_with(package):
+    """The installed metadata version, and the version and folder of the module."""
     try:
         installed = version(package)
     except PackageNotFoundError:
         installed = "not installed"
     module = sys.modules.get(package)
     source = getattr(module, '__file__', None)
-    imported = ("not imported" if module is None else
-                f"{getattr(module, '__version__', '?')} ({Path(source).parent if source else 'no file'})")
-    print(f"{package:<15} installed metadata {installed:<40} imported {imported}")
+    imported = getattr(module, '__version__', '?') if module else 'not imported'
+    return {'installed metadata': installed, 'imported': imported,
+            'imported from': str(Path(source).parent) if source else 'no file'}
+
+
+# %%
+# One row per package:
+
+# %%
+packages = ["gempy", "gempy_engine", "gempy_plugins", "numpy", "scipy", "torch",
+            "matplotlib", "pyvista"]
+pd.DataFrame({package: built_with(package) for package in packages}).T
