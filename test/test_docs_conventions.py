@@ -175,9 +175,17 @@ def house_style_problems(path) -> list[str]:
 
 
 def _gallery_pages() -> list[str]:
-    return [path.relative_to(EXAMPLES_DIR).as_posix()
-            for folder in GALLERY_DIRS for path in sorted((EXAMPLES_DIR / folder).rglob("*.py"))
-            if path.name != "__init__.py"]
+    """The pages sphinx-gallery builds: in a gallery folder or one subsection below it.
+
+    Deeper folders (``c_advanced/json_io``, ``_hidden``) are not part of the build.
+    """
+    pages = []
+    for folder in GALLERY_DIRS:
+        root = EXAMPLES_DIR / folder
+        for path in sorted([*root.glob("*.py"), *root.glob("*/*.py")]):
+            if path.name != "__init__.py":
+                pages.append(path.relative_to(EXAMPLES_DIR).as_posix())
+    return pages
 
 
 GALLERY_PAGES = _gallery_pages()
