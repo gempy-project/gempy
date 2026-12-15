@@ -149,9 +149,16 @@ def house_style_problems(path) -> list[str]:
     problems = []
     for block in blocks:
         if block.type == "text":
+            if re.search(r"sphinx_gallery_(start|end)_ignore", block.content):  # marker read as prose
+                problems.append(f"text at line {block.lineno} holds a sphinx_gallery marker: "
+                                f"put an empty line after '# %%'")
             continue
-        visible = remove_ignore_blocks(block.content)
         where = f"cell at line {block.lineno}"
+        try:
+            visible = remove_ignore_blocks(block.content)
+        except Exception as error:                     # unmatched start/end ignore markers
+            problems.append(f"{where}: {error}")
+            continue
         code = [ln for ln in visible.splitlines() if ln.strip() and not ln.lstrip().startswith("#")]
         if len(code) > MAX_CELL_LINES:
             problems.append(f"{where}: {len(code)} lines of code (max {MAX_CELL_LINES})")
@@ -284,6 +291,14 @@ def test_house_style_ignores_hidden_code(tmp_path):
     page.write_text('"""\nT\n=\n"""\n\n# %%\nx = 1\n# sphinx_gallery_start_ignore\n'
                     + "y = 2\n" * 20 + "matplotlib.use('Agg')\n# sphinx_gallery_end_ignore\n")
     assert house_style_problems(page) == []
+
+
+def test_house_style_flags_marker_read_as_text(tmp_path):
+    pytest.importorskip("sphinx_gallery")
+    page = tmp_path / "page.py"
+    page.write_text('"""\nT\n=\n"""\n\n# %%\n# sphinx_gallery_start_ignore\nimport sys\n'
+                    '# sphinx_gallery_end_ignore\nx = 1\n')
+    assert any("marker" in problem for problem in house_style_problems(page))
 
 
 def test_prose_mention_does_not_count_as_import():
