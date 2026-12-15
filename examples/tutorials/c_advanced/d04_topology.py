@@ -7,24 +7,31 @@ Extracting adjacency graphs and topology relationships from a computed model
 This tutorial uses the ``gempy_plugins`` topology analysis module to derive an adjacency
 graph between the unique geobodies of a faulted model, then visualizes and queries that graph.
 
-.. admonition:: Requirements
-   :class: note
+.. card:: Requirements
+   :class-card: gp-requirements
 
-   :Install: ``pip install "gempy_plugins[topology]"``
-   :Beyond core GemPy: ``gempy_plugins`` (topology analysis: adjacency graph, centroids,
-                       look-up tables), ``gempy_viewer`` (2-D sections and topology overlay),
-                       ``matplotlib`` (adjacency-matrix plot)
-   :Maturity: stable
-   :Maintained in: the ``gempy_plugins`` repository, not core GemPy
+   :bdg-success:`stable` :bdg-secondary-line:`runs in about 1 s`
+   :bdg-secondary-line:`maintained in gempy_plugins`
+
+   .. code-block:: bash
+
+      pip install "gempy_plugins[topology]"
+
+   **Beyond core GemPy:** ``gempy_plugins`` (topology analysis: adjacency graph,
+   centroids, look-up tables), ``gempy_viewer`` (2-D sections and topology overlay),
+   ``matplotlib`` (adjacency-matrix plot)
 """
+
+# sphinx_gallery_start_ignore
+import warnings
+
+warnings.filterwarnings("ignore")
+# sphinx_gallery_end_ignore
+import os
+
 import gempy as gp
 import gempy_viewer as gpv
 from gempy_plugins.topology_analysis import topology as tp
-
-import os
-
-import warnings
-warnings.filterwarnings("ignore")
 
 
 # %%
@@ -38,23 +45,28 @@ warnings.filterwarnings("ignore")
 #
 
 # %%
-data_path = os.path.abspath('../../')
+data_path = os.path.abspath('../../') + "/data/input_data/tut_chapter6"
 
 geo_model = gp.create_geomodel(
     project_name='Model_Tutorial6',
     extent=[0, 3000, 0, 20, 0, 2000],
     resolution=[50, 10, 67],
-    refinement=1,  # * For this model is better not to use octrees because we want to see what is happening in the scalar fields
+    # * For this model is better not to use octrees because we want to see what is
+    # * happening in the scalar fields
+    refinement=1,
     importer_helper=gp.data.ImporterHelper(
-        path_to_orientations=data_path + "/data/input_data/tut_chapter6/ch6_data_fol.csv",
-        path_to_surface_points=data_path + "/data/input_data/tut_chapter6/ch6_data_interf.csv",
+        path_to_orientations=data_path + "/ch6_data_fol.csv",
+        path_to_surface_points=data_path + "/ch6_data_interf.csv",
     )
 )
 
+# %%
+# Next we map the stack to surfaces, mark the fault, and compute the model:
+
+# %%
 gp.map_stack_to_surfaces(
     gempy_model=geo_model,
-    mapping_object=
-    {
+    mapping_object={
         "fault": "Fault",
         "Rest": ('Layer 2', 'Layer 3', 'Layer 4', 'Layer 5')
     }
@@ -243,8 +255,6 @@ tp.check_adjacency(dedges, "5_1", "3_0")
 # %% 
 tp.get_adjacencies(dedges, "5_1")
 
-# %% 
-
 # %%
 # Built with
 # ^^^^^^^^^^
@@ -254,8 +264,15 @@ tp.get_adjacencies(dedges, "5_1")
 # %%
 from importlib.metadata import PackageNotFoundError, version
 
-for package in ("gempy", "gempy_engine", "gempy_plugins", "gempy_viewer", "matplotlib"):
+import pandas as pd
+
+
+def installed_version(package):
     try:
-        print(f"{package:<15} {version(package)}")
+        return version(package)
     except PackageNotFoundError:
-        print(f"{package:<15} not installed")
+        return "not installed"
+
+
+packages = ("gempy", "gempy_engine", "gempy_plugins", "gempy_viewer", "matplotlib")
+pd.Series({name: installed_version(name) for name in packages}, name="version")
