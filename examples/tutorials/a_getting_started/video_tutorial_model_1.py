@@ -5,15 +5,17 @@ Video Tutorial "code-along": Modeling step by step
 
 
 # %%
-# This tutorial demonstrates step-by-step geological modeling using the `gempy` and `gempy_viewer` libraries.
-# It follows the Video tutorial series available on the `gempy YouTube channel <https://www.youtube.com/@GemPy3D>`_.
+# This tutorial demonstrates step-by-step geological modeling using the `gempy` and
+# `gempy_viewer` libraries. It follows the Video tutorial series available on the
+# `gempy YouTube channel <https://www.youtube.com/@GemPy3D>`_.
 
 
 # %%
 # Video tutorial 1: Introduction
 # """"""""""""""""""""""""""""""
 #
-# The first video is an introduction to GemPy - please view online before starting the tutorial.
+# The first video is an introduction to GemPy - please view online before starting the
+# tutorial.
 #
 #
 
@@ -49,6 +51,17 @@ Video Tutorial "code-along": Modeling step by step
 # Required imports
 import gempy as gp
 import gempy_viewer as gpv
+
+# sphinx_gallery_start_ignore
+import matplotlib.pyplot as plt
+
+
+def legend_outside():
+    """Move the input-data legend of the last 2D plot to the right of the section."""
+    legend = plt.gcf().axes[0].get_legend()
+    legend.set_loc("upper left")
+    legend.set_bbox_to_anchor((1.01, 1.0))
+# sphinx_gallery_end_ignore
 
 # %%
 
@@ -151,12 +164,19 @@ gp.compute_model(geo_model)
 
 # Display the result in 2d section
 gpv.plot_2d(geo_model, cell_number=20)
+# sphinx_gallery_start_ignore
+legend_outside()
+# sphinx_gallery_end_ignore
 
 # %%
 
-# Some examples of how to access results
-print(geo_model.solutions.raw_arrays.lith_block)
-print(geo_model.grid.dense_grid.values)
+# Some examples of how to access results: the lithology id of every cell
+geo_model.solutions.raw_arrays.lith_block
+
+# %%
+
+# ... and the coordinates of the grid cells they belong to
+geo_model.grid.dense_grid.values
 
 # %%
 # Video tutorial 5: 2D visualization
@@ -175,7 +195,17 @@ print(geo_model.grid.dense_grid.values)
 
 
 # 2d plotting options
-gpv.plot_2d(geo_model, show_value=True, show_lith=False, show_scalar=True, series_n=1, cell_number=25)
+gpv.plot_2d(
+    geo_model,
+    show_value=True,
+    show_lith=False,
+    show_scalar=True,
+    series_n=1,
+    cell_number=25
+)
+# sphinx_gallery_start_ignore
+legend_outside()
+# sphinx_gallery_end_ignore
 
 # %%
 
@@ -229,7 +259,9 @@ geo_model.solutions.dc_meshes[0].dc_data
 
 # transform mesh vertices to original coordinate system
 
-back_transformed_vertices = geo_model.input_transform.apply_inverse(geo_model.solutions.dc_meshes[0].vertices)
+back_transformed_vertices = geo_model.input_transform.apply_inverse(
+    geo_model.solutions.dc_meshes[0].vertices
+)
 
 # %%
 # Video tutorial 7: Topography
@@ -267,11 +299,20 @@ gp.compute_model(geo_model)
 
 # Display a cross-section with topography
 gpv.plot_2d(geo_model, show_topography=True)
+# sphinx_gallery_start_ignore
+legend_outside()
+# sphinx_gallery_end_ignore
 
 # %%
 
 # Displaying a geological map
-gpv.plot_2d(geo_model, show_topography=True, section_names=['topography'], show_boundaries=False, show_data=False)
+gpv.plot_2d(
+    geo_model,
+    show_topography=True,
+    section_names=['topography'],
+    show_boundaries=False,
+    show_data=False
+)
 
 # %%
 

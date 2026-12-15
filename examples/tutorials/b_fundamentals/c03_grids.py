@@ -13,7 +13,6 @@ custom points, and a few special-purpose ones -- and how to use each.
 """
 
 # %%
-# sphinx_gallery_thumbnail_number = 4
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -27,12 +26,48 @@ np.random.seed(1234)
 # -----------
 # The model below is the same simple fault model used throughout these tutorials. This
 # section demonstrates several different grid configurations, so building it is wrapped
-# in a small helper to avoid repeating the same setup for each one:
+# in a small helper to avoid repeating the same setup for each one. The helper comes in
+# three pieces; the first fetches the model's CSV files:
 
 # %%
 data_path = 'https://raw.githubusercontent.com/cgre-aachen/gempy_data/master/'
+input_dir = data_path + "/data/input_data/getting_started/"
 
 
+def simple_fault_importer():
+    """The CSV files of the simple fault model, fetched and verified by hash."""
+    return gp.data.ImporterHelper(
+        path_to_orientations=input_dir + "simple_fault_model_orientations.csv",
+        path_to_surface_points=input_dir + "simple_fault_model_points.csv",
+        hash_surface_points=(
+            "4cdd54cd510cf345a583610585f2206a2936a05faaae05595b61febfc0191563"
+        ),
+        hash_orientations=(
+            "7ba1de060fc8df668d411d0207a326bc94a6cdca9f5fe2ed511fd4db6b3f3526"
+        ),
+    )
+
+
+# %%
+# A second helper groups the elements into a fault and a stratigraphic series:
+
+# %%
+def set_up_groups(geo_model):
+    """Map the elements to a fault group and a stratigraphic group."""
+    gp.map_stack_to_surfaces(
+        gempy_model=geo_model,
+        mapping_object={
+            "Fault_Series": 'Main_Fault',
+            "Strat_Series": ('Sandstone_2', 'Siltstone', 'Shale', 'Sandstone_1'),
+        },
+    )
+    gp.set_is_fault(geo_model, ["Fault_Series"])
+
+
+# %%
+# The model builder then creates the model with the requested grid settings:
+
+# %%
 def build_model(project_name, resolution, refinement):
     """Build the simple fault model with a given resolution/refinement, so the
     difference between grid configurations further down is the only thing that varies.
@@ -42,21 +77,9 @@ def build_model(project_name, resolution, refinement):
         extent=[0, 2000, 0, 2000, 0, 750],
         resolution=resolution,
         refinement=refinement,
-        importer_helper=gp.data.ImporterHelper(
-            path_to_orientations=data_path + "/data/input_data/getting_started/simple_fault_model_orientations.csv",
-            path_to_surface_points=data_path + "/data/input_data/getting_started/simple_fault_model_points.csv",
-            hash_surface_points="4cdd54cd510cf345a583610585f2206a2936a05faaae05595b61febfc0191563",
-            hash_orientations="7ba1de060fc8df668d411d0207a326bc94a6cdca9f5fe2ed511fd4db6b3f3526"
-        )
+        importer_helper=simple_fault_importer(),
     )
-    gp.map_stack_to_surfaces(
-        gempy_model=geo_model,
-        mapping_object={
-            "Fault_Series": 'Main_Fault',
-            "Strat_Series": ('Sandstone_2', 'Siltstone', 'Shale', 'Sandstone_1')
-        }
-    )
-    gp.set_is_fault(geo_model, ["Fault_Series"])
+    set_up_groups(geo_model)
     return geo_model
 
 
@@ -123,7 +146,9 @@ geo_model_octree.grid.regular_grid.resolution
 # held fixed:
 
 # %%
-geo_model_coarse = build_model('grids_coarse_mesh', resolution=[20, 20, 20], refinement=2)
+geo_model_coarse = build_model(
+    'grids_coarse_mesh', resolution=[20, 20, 20], refinement=2
+)
 gp.compute_model(geo_model_coarse)
 gpv.plot_3d(geo_model_coarse, show_data=False)
 
@@ -185,6 +210,10 @@ ax.scatter(
 ax.set_xlabel('X')
 ax.set_ylabel('Y')
 ax.set_zlabel('Z')
+# sphinx_gallery_start_ignore
+ax.xaxis.labelpad = ax.yaxis.labelpad = 10  # labels clear of the tick labels
+ax.zaxis.labelpad = 5  # a larger pad pushes Z out of the drawn area
+# sphinx_gallery_end_ignore
 plt.show()
 
 # %%
@@ -225,6 +254,10 @@ ax.scatter(centers[:, 0], centers[:, 1], centers[:, 2], c='r', s=30)
 ax.set_xlabel('X')
 ax.set_ylabel('Y')
 ax.set_zlabel('Z')
+# sphinx_gallery_start_ignore
+ax.xaxis.labelpad = ax.yaxis.labelpad = 10  # labels clear of the tick labels
+ax.zaxis.labelpad = 5  # a larger pad pushes Z out of the drawn area
+# sphinx_gallery_end_ignore
 plt.show()
 
 # %%
@@ -236,3 +269,5 @@ plt.show()
 # own entry to ``active_grids`` exactly like the regular, octree, custom, and centered
 # grids above. They're covered in their own right, together with all of gempy_viewer's
 # plotting options for them, in :doc:`d04_2d_visualization`.
+
+# sphinx_gallery_thumbnail_number = 4
