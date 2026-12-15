@@ -16,9 +16,9 @@ refine and why, what each level costs, and how the result compares with a regula
 
    .. code-block:: bash
 
-      pip install gempy pyvista matplotlib
+      pip install gempy pyvista matplotlib pandas
 
-   **Beyond core GemPy:** ``pyvista`` (3D views), ``matplotlib`` (figures)
+   **Beyond core GemPy:** ``pyvista`` (3D views), ``matplotlib`` (figures), ``pandas`` (tables)
 
 .. admonition:: Before this page
    :class: tip
