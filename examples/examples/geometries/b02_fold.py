@@ -12,7 +12,6 @@ using GemPy, a Python-based, open-source library for implicit geological modelin
 import gempy as gp
 import gempy_viewer as gpv
 
-# sphinx_gallery_thumbnail_number = 2
 
 # %%
 # Generate the model
@@ -58,3 +57,5 @@ gpv.plot_2d(geo_model, direction='x', show_data=True)
 # -----------------
 # Display the computed model in 3D
 gpv.plot_3d(geo_model, show_lith=True, show_boundaries=True, ve=None)
+
+# sphinx_gallery_thumbnail_number = 4

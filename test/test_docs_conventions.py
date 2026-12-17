@@ -149,9 +149,10 @@ def house_style_problems(path) -> list[str]:
     problems = []
     for block in blocks:
         if block.type == "text":
-            if re.search(r"sphinx_gallery_(start|end)_ignore", block.content):  # marker read as prose
-                problems.append(f"text at line {block.lineno} holds a sphinx_gallery marker: "
-                                f"put an empty line after '# %%'")
+            # a marker or config comment right after '# %%' is read as prose and printed
+            if re.search(r"(?m)^\s*sphinx_gallery_\w+\s*(=.*)?$", block.content):
+                problems.append(f"text at line {block.lineno} holds a sphinx_gallery marker or "
+                                f"config comment: put an empty line after '# %%'")
             continue
         where = f"cell at line {block.lineno}"
         try:
@@ -307,6 +308,15 @@ def test_house_style_flags_marker_read_as_text(tmp_path):
     page.write_text('"""\nT\n=\n"""\n\n# %%\n# sphinx_gallery_start_ignore\nimport sys\n'
                     '# sphinx_gallery_end_ignore\nx = 1\n')
     assert any("marker" in problem for problem in house_style_problems(page))
+
+
+def test_house_style_flags_config_comment_read_as_text(tmp_path):
+    pytest.importorskip("sphinx_gallery")
+    page = tmp_path / "page.py"
+    page.write_text('"""\nT\n=\n"""\n\n# %%\n# sphinx_gallery_thumbnail_number = 2\nx = 1\n')
+    assert any("config comment" in problem for problem in house_style_problems(page))
+    page.write_text('"""\nT\n=\n"""\n\n# %%\nx = 1\n\n# sphinx_gallery_thumbnail_number = 2\n')
+    assert house_style_problems(page) == []
 
 
 def test_prose_mention_does_not_count_as_import():

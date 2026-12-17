@@ -785,3 +785,5 @@ packages = {"gempy": "gempy", "gempy_engine": "gempy_engine",
             "numpy": "numpy", "pandas": "pandas", "matplotlib": "matplotlib",
             "pyvista": "pyvista"}
 pd.DataFrame({name: built_with(name, dist) for name, dist in packages.items()}).T
+
+# sphinx_gallery_thumbnail_number = 4

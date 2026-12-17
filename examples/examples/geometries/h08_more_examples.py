@@ -208,3 +208,5 @@ create_example('Model 9')
 # generate_all_models(['Model 1', 'Model 2', 'Model 3',
 #                     'Model 5', 'Model 6', 'Model 7',
 #                     'Model 8', 'Model 9'])
+
+# sphinx_gallery_thumbnail_number = 3

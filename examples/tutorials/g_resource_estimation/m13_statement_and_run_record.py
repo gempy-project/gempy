@@ -618,3 +618,5 @@ pd.DataFrame({
                   'version', 'not imported')}
     for package, installed in software.payload['packages'].items()
 }).T.rename_axis('package')
+
+# sphinx_gallery_thumbnail_number = 2

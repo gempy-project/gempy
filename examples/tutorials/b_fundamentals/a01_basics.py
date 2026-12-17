@@ -330,4 +330,4 @@ reloaded_model.structural_frame
 #    see a ``UserWarning`` when saving/loading) -- it works, but the format may still
 #    change in a future release.
 
-# sphinx_gallery_thumbnail_number = -3
+# sphinx_gallery_thumbnail_number = 3
