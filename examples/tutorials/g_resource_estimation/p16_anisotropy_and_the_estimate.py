@@ -1,6 +1,6 @@
 """
-Anisotropy and the estimate
-===========================
+16. Anisotropy and the estimate
+===============================
 
 The same composites, covariance and estimator give different grades when the distance
 between them changes. This page re-runs the copper estimate with three geometries:

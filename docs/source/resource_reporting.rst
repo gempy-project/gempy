@@ -262,19 +262,141 @@ topography. It also leaves out validation and the minimum-contiguous-volume step
 the tutorial series shows both (pages 6 and 11). ``below_topography`` needs a block model built from a model with
 topography; otherwise use ``mask_from_surface(..., keep='below', ...)``.
 
-A step-by-step tutorial series goes through the whole workflow on synthetic data:
-thirteen pages take a metallic deposit from drillhole tables to a resource statement,
-a standalone page covers an industrial mineral with two products defined by quality
-specifications on several variables, and a last page draws the copper model in 3D with
-PyVista. Start at
-:ref:`sphx_glr_tutorials_g_resource_estimation_a01_drillhole_data.py`; the gallery
-section lists every page with the evidence it records.
+The :ref:`resource_tutorial_series` goes through the whole workflow on synthetic
+data, one step per page.
 
 `RESULTS.md <https://github.com/gempy-project/gempy_plugins/blob/main/gempy_plugins/resource_reporting/evaluation/RESULTS.md>`_
 in the ``gempy_plugins`` repository reports how the workflow performs against synthetic
 truths, generated from an actual run (see `Limitations and caveats`_ for its main
 findings). Read it before relying on any interval or indicator.
 All three paths are relative to ``gempy_plugins/resource_reporting/``.
+
+.. _resource_tutorial_series:
+
+The tutorial series
+-------------------
+
+The gallery section
+:ref:`sphx_glr_tutorials_g_resource_estimation` takes one synthetic, faulted copper
+deposit from drillhole tables to a Mineral Resource statement and a report. Each page
+teaches one step, shows a figure after each part of it, and ends with the choices it
+made, what changes with real data, and a couple of exercises.
+
+**How the pages fit together.** Gallery pages cannot share variables, so each page
+first rebuilds the steps before it with one call,
+``copper_project(upto=...)`` from ``gempy_plugins.resource_reporting.examples.tutorial_project``,
+then performs its own step in full. The module's ``CHOICES`` lists, once, every
+modelling choice and threshold the series uses; each page prints the ones it uses.
+
+The pages follow the order a reader learns in, not the order of the stages. Page 2
+builds the block model before page 3 explains compositing, so it borrows page 3's
+composites (its density needs them). Page 14 is standalone: it builds its own
+industrial-minerals project and estimates with GSTools kriging instead.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 6 24 22 48
+
+   * - Page
+     - Step
+     - Starts from ``upto=``
+     - Performs in the open; evidence (item IDs)
+   * - 1
+     - Drillhole data
+     - ``'tables'``
+     - desurveying (the ``samples`` stage); --
+   * - 2
+     - Domains and block model
+     - ``'composites'``
+     - the block model; ``T1-4.1(i)``, ``T1-3.7(i)``, ``T1-3.7(iv)``
+   * - 3
+     - Compositing, capping, declustering
+     - ``'samples'``
+     - the ``composites`` stage and declustering; ``T1-4.2(ii)``
+   * - 4
+     - Spatial continuity
+     - ``'block_model'``
+     - geological coordinates and variograms; ``T1-4.2(ii)``
+   * - 5
+     - Estimation
+     - ``'block_model'``
+     - the ``estimate`` stage; ``T1-4.2(ii)``, ``T1-4.2(iv)``
+   * - 6
+     - Validation
+     - ``'estimate'``
+     - swath plots and cross-validation; ``T1-4.2(v)``
+   * - 7
+     - Simulation and uncertainty
+     - ``'estimate'``
+     - the ``realizations`` stage; ``T1-4.2(ii)``, ``T1-4.4(i)``
+   * - 8
+     - Geological uncertainty
+     - ``'block_model'``
+     - the ``ensemble`` stage; ``T1-4.1(v)``
+   * - 9
+     - Confidence indicators
+     - ``'ensemble'``
+     - the ``indicators`` stage; ``T1-3.1(vi)``, ``T1-4.4(i)``
+   * - 10
+     - Classification
+     - ``'indicators'``
+     - the ``classification`` stage; ``T1-4.4(i)``
+   * - 11
+     - Economic extraction
+     - ``'classification'``
+     - the ``extraction`` stage; ``T1-4.3``, ``T1-4.3(i)``
+   * - 12
+     - Extrapolation
+     - ``'extraction'``
+     - the clause 6.7 assessment; ``C6.7``, ``T1-4.2(ii)``
+   * - 13
+     - Statement and run record
+     - ``'extraction'``
+     - rounding, wording and the evidence index; ``T1-4.5(v)`` to ``(vii)``,
+       ``C6.15`` to ``C6.22``, ``T1-4.2(iv)``
+   * - 14
+     - Industrial minerals
+     - --
+     - everything, for two products; ``T1-4.2(iii)``, ``T1-4.3``
+   * - 15
+     - The resource model in 3D
+     - ``'extraction'``
+     - 3D views; --
+   * - 16
+     - Anisotropy and the estimate
+     - ``'estimate'``
+     - Euclidean, single-ratio and local-map estimates against the synthetic truth; --
+   * - 17
+     - The resource report
+     - nothing
+     - every step, then the report (Markdown, HTML and PDF); all of the above
+
+**Scope.** Sampling QA/QC, the CP's sign-off and anything beyond Mineral Resources
+(technical studies, ESG) are out of scope for the whole series.
+
+**A synthetic deposit.** Because the truth is known, some pages compare their results
+with it. Each such comparison says so, because no real study can make it. The truth
+comes from the same family of Gaussian-field simulators as the estimator, so agreement
+with it is partly circular. To limit that, the series gives the estimator a different
+basis seed and size, and adds noise to the assays. The GemPy fault is the plane
+x = 50 m, but the fault blocks of the block model meet at the cell face x = 52 m;
+page 2 explains why, and every figure draws that fault-block boundary.
+
+**Glossary.**
+
+* *Composite*: samples regularised to a common length.
+* *Cell* and *block*: a cell is one 4 m block-model cell; "block" is kept for a fault
+  block (the west and east blocks).
+* *Domain*: a volume estimated separately; here, a fault block of the mineralised unit.
+* *Declustering*: weights that correct for clustered drilling.
+* *Practical range*: the distance at which the variogram reaches 95 % of its sill.
+* *Normal scores*: data transformed to a standard normal distribution for simulation.
+* *Kriging variance*, *kriging efficiency*, *slope of regression*: measures of
+  estimation quality under the assumed model.
+* *Realization*: one equally likely simulated grade field.
+* *Panel*: a group of cells; the support at which uncertainty is reported.
+* *RPEEE*: reasonable prospects for eventual economic extraction, tested here by a
+  cut-off and a constraining shell.
 
 Table 1 items and clauses
 -------------------------
