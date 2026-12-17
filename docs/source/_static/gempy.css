@@ -123,3 +123,7 @@ img.gp-hero-image { display: block; max-width: min(100%, 640px); margin: 1.2rem 
 .bd-content .sd-card:hover { border-color: var(--pst-color-primary); box-shadow: 0 4px 14px rgba(7, 44, 73, 0.10); }
 .bd-content .sd-card .sd-card-title { color: var(--pst-color-primary); }
 .gp-partners { margin-top: 2rem; align-items: center; }
+
+/* Gallery section headers: one lead paragraph, then a muted line of needs and links */
+.gp-section-meta { font-size: 0.9rem; color: var(--pst-color-text-muted); border-left: 3px solid var(--pst-color-border); padding-left: 0.7rem; margin: 0.2rem 0 1.2rem; }
+.gp-section-meta p { margin: 0; }
