@@ -935,3 +935,5 @@ for package in packages:
     folder = str(Path(source).parent) if source else "no file"
     rows[package] = (installed, imported, folder)
 pd.DataFrame(rows, index=["installed metadata", "imported", "folder"]).T
+
+# sphinx_gallery_thumbnail_number = 11

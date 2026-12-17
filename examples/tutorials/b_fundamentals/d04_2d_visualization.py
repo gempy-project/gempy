@@ -347,4 +347,4 @@ ax_section.legend(loc='upper left', bbox_to_anchor=(1.01, 1))
 
 plt.show()
 
-# sphinx_gallery_thumbnail_number = -1
+# sphinx_gallery_thumbnail_number = 8

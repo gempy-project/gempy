@@ -212,10 +212,11 @@ legend_outside()
 
 # %%
 # Setting thumbnail number for Sphinx-Gallery
-# sphinx_gallery_thumbnail_number = -1
 gpv.plot_3d(
     geo_model,
     show_lith=True,
     show_topography=True,
     kwargs_plot_structured_grid={'opacity': 0.8}
 )
+
+# sphinx_gallery_thumbnail_number = 7

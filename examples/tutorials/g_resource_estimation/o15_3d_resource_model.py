@@ -611,3 +611,5 @@ def built_with(package):
 packages = ["gempy", "gempy_engine", "gempy_plugins", "numpy", "scipy", "torch",
             "pyvista"]
 pd.DataFrame({package: built_with(package) for package in packages}).T
+
+# sphinx_gallery_thumbnail_number = 8

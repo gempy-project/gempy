@@ -442,6 +442,4 @@ gp.compute_model(geo_model_cross)
 # Display result on cross section
 gpv.plot_2d(geo_model_cross)
 
-
-# sphinx_gallery_thumbnail_number = -1
-
+# sphinx_gallery_thumbnail_number = 2

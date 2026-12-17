@@ -324,7 +324,6 @@ rock1_min_slider.InvokeEvent('EndInteractionEvent')
 
 plotter.show()
 
-# sphinx_gallery_thumbnail_number = 6
 
 # %%
 # Built with
@@ -349,3 +348,5 @@ def installed_version(package):
 packages = ("gempy", "gempy_engine", "gempy_plugins", "gstools", "scipy",
             "gempy_viewer", "pyvista", "matplotlib")
 pd.Series({package: installed_version(package) for package in packages}, name="version")
+
+# sphinx_gallery_thumbnail_number = 3

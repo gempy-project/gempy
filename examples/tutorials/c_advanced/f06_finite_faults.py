@@ -753,3 +753,5 @@ for package in ("gempy", "gempy_engine", "numpy", "matplotlib", "pyvista"):
     folder = str(Path(source).parent) if source else "no file"
     versions[package] = (installed, imported, folder)
 pd.DataFrame(versions, index=["installed metadata", "imported", "folder"]).T
+
+# sphinx_gallery_thumbnail_number = 6

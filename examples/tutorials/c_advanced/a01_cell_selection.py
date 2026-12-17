@@ -144,3 +144,5 @@ ax.xaxis.labelpad = ax.yaxis.labelpad = ax.zaxis.labelpad = 10   # clear of the 
 ax.set_box_aspect(None, zoom=0.8)
 # sphinx_gallery_end_ignore
 plt.show()
+
+# sphinx_gallery_thumbnail_number = 3

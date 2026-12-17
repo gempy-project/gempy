@@ -725,3 +725,5 @@ packages = (
     "matplotlib", "pandas",
 )
 pd.DataFrame({package: package_row(package) for package in packages}).T
+
+# sphinx_gallery_thumbnail_number = 5

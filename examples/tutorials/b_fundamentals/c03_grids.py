@@ -270,4 +270,4 @@ plt.show()
 # grids above. They're covered in their own right, together with all of gempy_viewer's
 # plotting options for them, in :doc:`d04_2d_visualization`.
 
-# sphinx_gallery_thumbnail_number = 4
+# sphinx_gallery_thumbnail_number = 2

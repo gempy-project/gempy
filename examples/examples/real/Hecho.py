@@ -303,10 +303,11 @@ legend_outside()
 # sphinx_gallery_end_ignore
 
 # %%
-# sphinx_gallery_thumbnail_number = 3
 
 # sphinx_gallery_start_ignore
 # the whole 613,000-cell grid: too heavy for the interactive view
 PYVISTA_GALLERY_FORCE_STATIC = True
 # sphinx_gallery_end_ignore
 gpv.plot_3d(geo_model, kwargs_plot_structured_grid={'opacity': .2})
+
+# sphinx_gallery_thumbnail_number = 5

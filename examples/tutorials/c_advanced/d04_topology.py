@@ -213,7 +213,6 @@ tp.get_lot_lith_to_node_id(lith_lot)
 # 
 
 # %%
-# sphinx_gallery_thumbnail_number = 4
 dedges, dcentroids = tp.get_detailed_labels(geo_model, edges, centroids)
 # %% 
 plot_2d = gpv.plot_2d(geo_model, cell_number=[5], show=False)
@@ -276,3 +275,5 @@ def installed_version(package):
 
 packages = ("gempy", "gempy_engine", "gempy_plugins", "gempy_viewer", "matplotlib")
 pd.Series({name: installed_version(name) for name in packages}, name="version")
+
+# sphinx_gallery_thumbnail_number = 3

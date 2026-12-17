@@ -763,3 +763,5 @@ def package_row(package):
 packages = ('gempy', 'gempy_engine', 'gempy_plugins', 'subsurface', 'pyvista', 'omf',
             'omfvista', 'netCDF4', 'pandas', 'numpy', 'matplotlib')
 pd.DataFrame({package: package_row(package) for package in packages}).T
+
+# sphinx_gallery_thumbnail_number = 3

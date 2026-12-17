@@ -84,5 +84,6 @@ legend_outside()
 # sphinx_gallery_end_ignore
 
 # %%
-# sphinx_gallery_thumbnail_number = -1
 gpv.plot_3d(geo_model, show_lith=True, show_boundaries=True, ve=None)
+
+# sphinx_gallery_thumbnail_number = 4
