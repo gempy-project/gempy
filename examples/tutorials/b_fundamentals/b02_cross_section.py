@@ -75,16 +75,36 @@ geo_model.structural_frame.structural_groups[0].name = 'Deposit_Series'
 # ---------------------------------------
 # With the model set up, surface points can be added by simply reading their
 # coordinates off the image. Overlaying the model's own (currently empty) 2D plot on
-# top of the cross-section, with a grid for reference, makes this easy:
+# top of the cross-section, with a grid for reference, makes this easy. The overlay is
+# needed after every step below, so it goes into a small helper: ``imshow`` places the
+# image at the extent of the data, under the model's own 2D plot.
+
+# %%
+def overlay_section(p2d):
+    """Draw the cross-section image and a reference grid under a 2D plot."""
+    ax = p2d.axes[0]
+    ax.imshow(img, origin='upper', alpha=.8, extent=(0, 780, -582, 0))
+    ax.grid(which='both')
+    ax.minorticks_on()
+    ax.grid(which='major', linestyle='--', linewidth='0.8', color='gray')
+    ax.grid(which='minor', linestyle=':', linewidth='0.4', color='gray')
+    # sphinx_gallery_start_ignore
+    legend = ax.get_legend()  # keep gempy_viewer's legend off the image labels
+    if legend is not None and not legend.get_texts():
+        legend.remove()
+    elif legend is not None:
+        legend.set_loc('upper left')
+        legend.set_bbox_to_anchor((1.01, 1))
+    # sphinx_gallery_end_ignore
+    plt.show()
+
+
+# %%
+# Here is the empty model over the cross-section:
 
 # %%
 p2d = gpv.plot_2d(geo_model, show=False)
-p2d.axes[0].imshow(img, origin='upper', alpha=.8, extent=(0, 780, -582, 0))
-p2d.axes[0].grid(which='both')
-p2d.axes[0].minorticks_on()
-p2d.axes[0].grid(which='major', linestyle='--', linewidth='0.8', color='gray')
-p2d.axes[0].grid(which='minor', linestyle=':', linewidth='0.4', color='gray')
-plt.show()
+overlay_section(p2d)
 
 # %%
 # The first borehole's limestone contact (the top boundary shown as a blue dot) reads
@@ -92,15 +112,14 @@ plt.show()
 # unit, and we're assuming no variation in Y, this becomes:
 
 # %%
-gp.add_surface_points(geo_model=geo_model, x=[225], y=[0], z=[-95], elements_names=['Limestone'])
+gp.add_surface_points(
+    geo_model=geo_model,
+    x=[225], y=[0], z=[-95],
+    elements_names=['Limestone'],
+)
 
 p2d = gpv.plot_2d(geo_model, show=False)
-p2d.axes[0].imshow(img, origin='upper', alpha=.8, extent=(0, 780, -582, 0))
-p2d.axes[0].grid(which='both')
-p2d.axes[0].minorticks_on()
-p2d.axes[0].grid(which='major', linestyle='--', linewidth='0.8', color='gray')
-p2d.axes[0].grid(which='minor', linestyle=':', linewidth='0.4', color='gray')
-plt.show()
+overlay_section(p2d)
 
 # %%
 # The point sits right on top of the borehole dot, as expected. The same call adds
@@ -108,15 +127,14 @@ plt.show()
 # together:
 
 # %%
-gp.add_surface_points(geo_model=geo_model, x=[460, 617], y=[0, 0], z=[-100, -10], elements_names=['Limestone', 'Limestone'])
+gp.add_surface_points(
+    geo_model=geo_model,
+    x=[460, 617], y=[0, 0], z=[-100, -10],
+    elements_names=['Limestone', 'Limestone'],
+)
 
 p2d = gpv.plot_2d(geo_model, show=False)
-p2d.axes[0].imshow(img, origin='upper', alpha=.8, extent=(0, 780, -582, 0))
-p2d.axes[0].grid(which='both')
-p2d.axes[0].minorticks_on()
-p2d.axes[0].grid(which='major', linestyle='--', linewidth='0.8', color='gray')
-p2d.axes[0].grid(which='minor', linestyle=':', linewidth='0.4', color='gray')
-plt.show()
+overlay_section(p2d)
 
 # %%
 # How much data is actually needed?
@@ -146,12 +164,7 @@ gp.add_orientations(
 )
 
 p2d = gpv.plot_2d(geo_model, show=False)
-p2d.axes[0].imshow(img, origin='upper', alpha=.8, extent=(0, 780, -582, 0))
-p2d.axes[0].grid(which='both')
-p2d.axes[0].minorticks_on()
-p2d.axes[0].grid(which='major', linestyle='--', linewidth='0.8', color='gray')
-p2d.axes[0].grid(which='minor', linestyle=':', linewidth='0.4', color='gray')
-plt.show()
+overlay_section(p2d)
 
 # %%
 # Computing the first version
@@ -171,12 +184,7 @@ gpv.plot_2d(geo_model, cell_number='mid')
 
 # %%
 p2d = gpv.plot_2d(geo_model, show=False)
-p2d.axes[0].imshow(img, origin='upper', alpha=.8, extent=(0, 780, -582, 0))
-p2d.axes[0].grid(which='both')
-p2d.axes[0].minorticks_on()
-p2d.axes[0].grid(which='major', linestyle='--', linewidth='0.8', color='gray')
-p2d.axes[0].grid(which='minor', linestyle=':', linewidth='0.4', color='gray')
-plt.show()
+overlay_section(p2d)
 
 # %%
 gpv.plot_3d(geo_model, show_surfaces=True)
@@ -211,15 +219,14 @@ element2 = gp.data.StructuralElement(
 )
 geo_model.structural_frame.structural_groups[0].append_element(element2)
 
+# %%
+# Recomputing shows the new unit against the cross-section:
+
+# %%
 gp.compute_model(geo_model)
 
 p2d = gpv.plot_2d(geo_model, cell_number='mid', show=False)
-p2d.axes[0].imshow(img, origin='upper', alpha=.8, extent=(0, 780, -582, 0))
-p2d.axes[0].grid(which='both')
-p2d.axes[0].minorticks_on()
-p2d.axes[0].grid(which='major', linestyle='--', linewidth='0.8', color='gray')
-p2d.axes[0].grid(which='minor', linestyle=':', linewidth='0.4', color='gray')
-plt.show()
+overlay_section(p2d)
 
 # %%
 # With only one point so far, the siltstone's bottom interface simply follows the
@@ -228,8 +235,16 @@ plt.show()
 # missing point, plus a third unit while we're at it:
 
 # %%
-gp.add_surface_points(geo_model=geo_model, x=[225], y=[0], z=[-270], elements_names=['Siltstone'])
+gp.add_surface_points(
+    geo_model=geo_model,
+    x=[225], y=[0], z=[-270],
+    elements_names=['Siltstone'],
+)
 
+# %%
+# The third unit, a sandstone, starts with two points of its own:
+
+# %%
 element3 = gp.data.StructuralElement(
     name='Sandstone',
     color='#72A533',
@@ -243,15 +258,14 @@ element3 = gp.data.StructuralElement(
 )
 geo_model.structural_frame.structural_groups[0].append_element(element3)
 
+# %%
+# Recomputing shows all three units against the cross-section:
+
+# %%
 gp.compute_model(geo_model)
 
 p2d = gpv.plot_2d(geo_model, show=False)
-p2d.axes[0].imshow(img, origin='upper', alpha=.8, extent=(0, 780, -582, 0))
-p2d.axes[0].grid(which='both')
-p2d.axes[0].minorticks_on()
-p2d.axes[0].grid(which='major', linestyle='--', linewidth='0.8', color='gray')
-p2d.axes[0].grid(which='minor', linestyle=':', linewidth='0.4', color='gray')
-plt.show()
+overlay_section(p2d)
 
 # %%
 gpv.plot_3d(geo_model, show_surfaces=True)
@@ -265,27 +279,40 @@ gpv.plot_3d(geo_model, show_surfaces=True)
 # other, which is exactly what's needed for the sparse, ambiguous data on the right
 # side of the cross-section.
 #
-# Let's define one more element there to explore this:
+# Let's define one more element there to explore this, starting with its two
+# surface points:
+
+# %%
+discont_points = gp.data.SurfacePointsTable.from_arrays(
+    x=np.array([550, 650]),
+    y=np.array([0, 0]),
+    z=np.array([-30, -200]),
+    names='Discont_Surface'
+)
+
+# %%
+# Then one orientation between them:
+
+# %%
+discont_orientation = gp.data.OrientationsTable.from_arrays(
+    x=np.array([600]),
+    y=np.array([0]),
+    z=np.array([-100]),
+    G_x=np.array([.3]),
+    G_y=np.array([0]),
+    G_z=np.array([.3]),
+    names='Discont_Surface'
+)
+
+# %%
+# Together they make up the element:
 
 # %%
 element_discont = gp.data.StructuralElement(
     name='Discont_Surface',
     color='#990000',
-    surface_points=gp.data.SurfacePointsTable.from_arrays(
-        x=np.array([550, 650]),
-        y=np.array([0, 0]),
-        z=np.array([-30, -200]),
-        names='Discont_Surface'
-    ),
-    orientations=gp.data.OrientationsTable.from_arrays(
-        x=np.array([600]),
-        y=np.array([0]),
-        z=np.array([-100]),
-        G_x=np.array([.3]),
-        G_y=np.array([0]),
-        G_z=np.array([.3]),
-        names='Discont_Surface'
-    )
+    surface_points=discont_points,
+    orientations=discont_orientation,
 )
 
 # %%
@@ -332,12 +359,7 @@ gpv.plot_2d(geo_model, series_n=0, show_data=True, show_scalar=True, show_lith=F
 
 # %%
 p2d = gpv.plot_2d(geo_model, show=False)
-p2d.axes[0].imshow(img, origin='upper', alpha=.8, extent=(0, 780, -582, 0))
-p2d.axes[0].grid(which='both')
-p2d.axes[0].minorticks_on()
-p2d.axes[0].grid(which='major', linestyle='--', linewidth='0.8', color='gray')
-p2d.axes[0].grid(which='minor', linestyle=':', linewidth='0.4', color='gray')
-plt.show()
+overlay_section(p2d)
 
 # %%
 gpv.plot_3d(geo_model, show_surfaces=True, show_lith=False)
@@ -349,16 +371,13 @@ gpv.plot_3d(geo_model, show_surfaces=True, show_lith=False)
 # Onlap
 # ~~~~~~
 # %%
-geo_model.structural_frame.structural_groups[0].structural_relation = gp.data.StackRelationType.ONLAP
+geo_model.structural_frame.structural_groups[0].structural_relation = (
+    gp.data.StackRelationType.ONLAP
+)
 gp.compute_model(geo_model)
 
 p2d = gpv.plot_2d(geo_model, show=False)
-p2d.axes[0].imshow(img, origin='upper', alpha=.8, extent=(0, 780, -582, 0))
-p2d.axes[0].grid(which='both')
-p2d.axes[0].minorticks_on()
-p2d.axes[0].grid(which='major', linestyle='--', linewidth='0.8', color='gray')
-p2d.axes[0].grid(which='minor', linestyle=':', linewidth='0.4', color='gray')
-plt.show()
+overlay_section(p2d)
 
 # %%
 gpv.plot_3d(geo_model, show_surfaces=True, show_lith=False)
@@ -372,17 +391,14 @@ gpv.plot_3d(geo_model, show_surfaces=True, show_lith=False)
 # A fault additionally needs ``set_is_fault``, exactly as in the Basics tutorial:
 
 # %%
-geo_model.structural_frame.structural_groups[0].structural_relation = gp.data.StackRelationType.FAULT
+geo_model.structural_frame.structural_groups[0].structural_relation = (
+    gp.data.StackRelationType.FAULT
+)
 gp.set_is_fault(geo_model, ["Discontinuity"])
 gp.compute_model(geo_model)
 
 p2d = gpv.plot_2d(geo_model, show=False)
-p2d.axes[0].imshow(img, origin='upper', alpha=.8, extent=(0, 780, -582, 0))
-p2d.axes[0].grid(which='both')
-p2d.axes[0].minorticks_on()
-p2d.axes[0].grid(which='major', linestyle='--', linewidth='0.8', color='gray')
-p2d.axes[0].grid(which='minor', linestyle=':', linewidth='0.4', color='gray')
-plt.show()
+overlay_section(p2d)
 
 # %%
 gpv.plot_3d(geo_model, show_surfaces=True, show_lith=False)
@@ -429,7 +445,12 @@ gpv.plot_3d(geo_model, show_surfaces=True, show_topography=True, show_lith=False
 # %%
 gp.compute_model(geo_model)
 
-gpv.plot_2d(geo_model, section_names=['topography'], show_topography=True, show_boundaries=False)
+gpv.plot_2d(
+    geo_model,
+    section_names=['topography'],
+    show_topography=True,
+    show_boundaries=False,
+)
 
 # %%
 gpv.plot_3d(geo_model, show_surfaces=True, show_topography=True)
@@ -439,4 +460,4 @@ gpv.plot_3d(geo_model, show_surfaces=True, show_topography=True)
 # 3D model, complete with a fault, a geological map, and a surface topography -- built
 # up one decision at a time rather than handed over in a CSV file.
 
-# sphinx_gallery_thumbnail_number = 19
+# sphinx_gallery_thumbnail_number = 20

@@ -8,23 +8,27 @@ step. A background grid is cut by the fault, then by the horizons, then optional
 improved by MMG. Every tetrahedron knows its unit and fault block. The mesh therefore
 gives domain volumes to check a block model against.
 
-.. admonition:: Requirements
-   :class: note
+.. card:: Requirements
+   :class-card: gp-requirements
 
-   :Install: ``pip install "gempy_plugins[volume-mesh,resource-reporting,resource-reporting-viz]"``
-   :Beyond core GemPy: ``gempy_plugins`` (``volume_mesh``, the synthetic copper project and its
-                       block model), ``mmgpy`` (MMG3D remeshing, optional: ``remesh=False``
-                       works without it), ``pyvista`` (3D figures and VTK export),
-                       ``matplotlib`` (figures)
-   :Maturity: alpha
-   :Maintained in: the ``gempy_plugins`` repository, not core GemPy
+   :bdg-warning:`alpha` :bdg-secondary-line:`runs in about 30 s`
+   :bdg-secondary-line:`maintained in gempy_plugins`
+
+   .. code-block:: bash
+
+      pip install "gempy_plugins[volume-mesh,resource-reporting,resource-reporting-viz]"
+
+   **Beyond core GemPy:** ``gempy_plugins`` (``volume_mesh``, the synthetic copper
+   project and its block model), ``mmgpy`` (MMG3D remeshing, optional:
+   ``remesh=False`` works without it), ``pyvista`` (3D figures and VTK export),
+   ``matplotlib`` (figures)
 
 .. admonition:: Before this page
    :class: tip
 
    :ref:`sphx_glr_tutorials_d_meshing_b02_surface_meshes.py` extracts the surfaces of a
-   model; :ref:`sphx_glr_tutorials_d_meshing_c03_watertight_and_joint_meshes.py` closes them
-   into shells at a vertical fault. This page meshes the volumes between them instead.
+   model; :ref:`sphx_glr_tutorials_d_meshing_c03_watertight_and_joint_meshes.py` closes
+   them into shells at a vertical fault. This page meshes the volumes between them instead.
    :ref:`sphx_glr_tutorials_g_resource_estimation_b02_domains_and_block_model.py` builds
    the copper domains and block model compared at the end.
 """
@@ -38,42 +42,28 @@ gives domain volumes to check a block model against.
 # %%
 import copy
 import dataclasses
-import sys
 import tempfile
 from pathlib import Path
 
+# sphinx_gallery_start_ignore
+import sys
+
 import matplotlib
 
-if not (hasattr(sys, 'ps1') or sys.flags.interactive):
-    matplotlib.use('Agg')   # no window when run as a script or by sphinx-gallery
-
+if not (hasattr(sys, "ps1") or sys.flags.interactive):
+    matplotlib.use("Agg")  # no window when run as a script or by sphinx-gallery
+# sphinx_gallery_end_ignore
 import gempy as gp
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 import pyvista as pv
 
-from gempy_plugins.resource_reporting.examples.tutorial_project import DOMAIN_COLORS, EAST, WEST, copper_project
-from gempy_plugins.volume_mesh import compute_volume_mesh, to_pyvista, volume_mesh_from_evaluator, write_volume_mesh
-from gempy_plugins.volume_mesh.background_grid import background_shape, kuhn_grid
-from gempy_plugins.volume_mesh.export import to_unstructured_grid
-from gempy_plugins.volume_mesh.field_cut import cut_field_volumes
-from gempy_plugins.volume_mesh.quality import dihedral_angles, quality_report
-
-project = copper_project(upto='block_model')
-geo_model, block_model = project.geo_model, project.block_model
-extent = np.asarray(geo_model.grid.regular_grid.extent, dtype=float)
-colors = {e.name: e.color for e in geo_model.structural_frame.structural_elements}   # GemPy's colours
-CELLS = 12_000            # background cubes of the main mesh
-SNAP = .15                # fraction of an edge within which a surface moves onto a vertex
-MMG_SETTINGS = [(1e-3, 1.4), (1e-3, 2.3), (1e-2, 1.4)]   # (hausd, hgrad) pairs compared below
-DEMO_CUBES = 5000         # coarser background grid for the step-by-step cut
-THROW_M = 12.             # drop of the east block in the throw comparison
-print('elements:', project.units, '| extent (m):', extent)
-print(f"CELLS={CELLS}  DEMO_CUBES={DEMO_CUBES}  SNAP={SNAP}  THROW_M={THROW_M}  "
-      f"MMG settings (hausd, hgrad)={MMG_SETTINGS}")
+# sphinx_gallery_start_ignore
+# 3D scaffolding: cameras, labels, titles and tetrahedra coloured by unit.
 
 
-def frame(plotter, position, focus, zoom=1.):
+def frame(plotter, position, focus, zoom=1.0):
     """Look from ``position`` towards ``focus``, fit the scene, then zoom."""
     plotter.camera_position = [position, focus, (0, 0, 1)]
     plotter.reset_camera()
@@ -81,17 +71,92 @@ def frame(plotter, position, focus, zoom=1.):
 
 
 def label(plotter, points, texts, size=12):
-    plotter.add_point_labels(np.atleast_2d(np.asarray(points, dtype=float)), texts, font_size=size, text_color='k',
-                             shape_color='w', shape_opacity=.85, show_points=False, always_visible=True)
+    """Add white-backed text labels at 3D points."""
+    plotter.add_point_labels(
+        np.atleast_2d(np.asarray(points, dtype=float)),
+        texts,
+        font_size=size,
+        text_color="k",
+        shape_color="w",
+        shape_opacity=0.85,
+        show_points=False,
+        always_visible=True,
+    )
+
+
+def add_title(plotter, text, size=11):
+    """Add a small title along the upper edge of the active panel."""
+    plotter.add_text(text, position="upper_edge", font_size=size)
+
+
+def add_tets(plotter, tets_grid, unit_names):
+    """Add tetrahedra coloured by unit, with thin edges and no scalar bar."""
+    plotter.add_mesh(
+        tets_grid,
+        scalars="unit",
+        cmap=[colors[n] for n in unit_names],
+        clim=[-0.5, 2.5],
+        show_edges=True,
+        line_width=0.3,
+        show_scalar_bar=False,
+    )
 
 
 def back_half(plotter, m, title, unit_names):
     """Tetrahedra of ``m`` behind y = 22 m, coloured by unit, seen from the front."""
-    half = to_pyvista(m)[0].clip('y', origin=(0, 22, 0), invert=False, crinkle=True)
-    plotter.add_mesh(half, scalars='unit', cmap=[colors[n] for n in unit_names], clim=[-.5, 2.5],
-                     show_edges=True, line_width=.3, show_scalar_bar=False)
-    plotter.add_text(f"{title}: {len(m.tetrahedra)} tetrahedra", position='upper_edge', font_size=11)
+    half = to_pyvista(m)[0].clip("y", origin=(0, 22, 0), invert=False, crinkle=True)
+    add_tets(plotter, half, unit_names)
+    add_title(plotter, f"{title}: {len(m.tetrahedra)} tetrahedra")
 
+
+# sphinx_gallery_end_ignore
+
+# %%
+# The plugin modules: the copper project and the mesher, then its building blocks and
+# quality tools.
+
+# %%
+from gempy_plugins.resource_reporting.examples.tutorial_project import (
+    DOMAIN_COLORS, EAST, WEST, copper_project,
+)
+from gempy_plugins.volume_mesh import (
+    compute_volume_mesh, to_pyvista, volume_mesh_from_evaluator, write_volume_mesh,
+)
+from gempy_plugins.volume_mesh.background_grid import background_shape, kuhn_grid
+from gempy_plugins.volume_mesh.export import to_unstructured_grid
+from gempy_plugins.volume_mesh.field_cut import cut_field_volumes
+from gempy_plugins.volume_mesh.quality import dihedral_angles, quality_report
+
+# %%
+# The copper project, computed up to its block model, and GemPy's colour of each
+# element:
+
+# %%
+project = copper_project(upto="block_model")
+geo_model, block_model = project.geo_model, project.block_model
+extent = np.asarray(geo_model.grid.regular_grid.extent, dtype=float)
+colors = {e.name: e.color for e in geo_model.structural_frame.structural_elements}
+print(f"elements {project.units}; extent (m) {extent.tolist()}")
+
+# %%
+# The choices of this page, in one place:
+
+# %%
+CELLS = 12_000  # background cubes of the main mesh
+SNAP = 0.15  # fraction of an edge within which a surface moves onto a vertex
+MMG_SETTINGS = [(1e-3, 1.4), (1e-3, 2.3), (1e-2, 1.4)]  # (hausd, hgrad) compared below
+DEMO_CUBES = 5000  # coarser background grid for the step-by-step cut
+THROW_M = 12.0  # drop of the east block in the throw comparison
+pd.Series(
+    dict(
+        CELLS=CELLS,
+        DEMO_CUBES=DEMO_CUBES,
+        SNAP=SNAP,
+        THROW_M=THROW_M,
+        MMG_settings_hausd_hgrad=str(MMG_SETTINGS),
+    ),
+    name="value",
+).to_frame()
 
 # %%
 # The Kuhn background grid
@@ -101,25 +166,43 @@ def back_half(plotter, m, title, unit_names):
 # on every face, so the grid is conforming before any cut.
 
 # %%
-toy_nodes, toy_tets = kuhn_grid([0, 2, 0, 1, 0, 1], (2, 1, 1))     # two unit cubes, side by side
-print(f"{len(toy_tets)} tetrahedra in 2 cubes; dihedral angles (deg): "
-      f"{np.unique(np.round(dihedral_angles(toy_nodes, toy_tets)))}")
+toy_nodes, toy_tets = kuhn_grid([0, 2, 0, 1, 0, 1], (2, 1, 1))  # two unit cubes
+toy_angles = np.unique(np.round(dihedral_angles(toy_nodes, toy_tets)))
+print(f"{len(toy_tets)} tetrahedra in 2 cubes; dihedral angles (deg): {toy_angles}")
 toy = to_unstructured_grid(toy_nodes, toy_tets)
-first_cube = np.flatnonzero(toy_nodes[toy_tets].mean(axis=1)[:, 0] < 1)      # its 6 tetrahedra
+
+# %%
+# The six tetrahedra of the first cube, each pulled away from the cube centre:
+
+# %%
+first_cube = np.flatnonzero(toy_nodes[toy_tets].mean(axis=1)[:, 0] < 1)  # its 6 tets
+pulled_apart = []
+for i in first_cube:
+    shift = (toy_nodes[toy_tets[i]].mean(axis=0) - 0.5) * 2.2  # away from the centre
+    pulled_apart.append(to_unstructured_grid(toy_nodes + shift, toy_tets[[i]]))
+
+# %%
+# Left, the two cubes with their shared diagonal in red. Right, the six tetrahedra of
+# one cube, pulled apart.
+
+# %%
 plotter = pv.Plotter(shape=(1, 2), window_size=(900, 450))
-plotter.add_mesh(toy.extract_all_edges(), color='k', line_width=1.5)
+plotter.add_mesh(toy.extract_all_edges(), color="k", line_width=1.5)
 for start in (0, 1):
-    plotter.add_mesh(pv.Line((start, 0, 0), (start + 1, 1, 1)), color='crimson', line_width=6)
-label(plotter, [(.5, .5, .5), (1.5, .5, .5)], ['000-111 diagonal'] * 2, size=10)
-plotter.add_text('Two cubes, 12 tetrahedra (edges)', position='upper_edge', font_size=11)
-frame(plotter, (3.6, -3.2, 2.4), (1, .5, .5), .95)
+    diagonal_line = pv.Line((start, 0, 0), (start + 1, 1, 1))
+    plotter.add_mesh(diagonal_line, color="crimson", line_width=6)
+add_title(plotter, "Two cubes, 12 tetrahedra (edges)")
 plotter.subplot(0, 1)
-for k, i in enumerate(first_cube):
-    shift = (toy_nodes[toy_tets[i]].mean(axis=0) - .5) * 2.2         # pull away from the cube centre
-    plotter.add_mesh(to_unstructured_grid(toy_nodes + shift, toy_tets[[i]]), color=plt.cm.tab10(k)[:3],
-                     show_edges=True)
-plotter.add_text('6 tetrahedra of one cube', position='upper_edge', font_size=10)
-frame(plotter, (3.4, -2.6, 2.2), (.5, .5, .5), 1.)
+for k, piece in enumerate(pulled_apart):
+    plotter.add_mesh(piece, color=plt.cm.tab10(k)[:3], show_edges=True)
+add_title(plotter, "6 tetrahedra of one cube")
+# sphinx_gallery_start_ignore
+plotter.subplot(0, 0)
+label(plotter, [(0.5, 0.5, 0.5), (1.5, 0.5, 0.5)], ["000-111 diagonal"] * 2, size=10)
+frame(plotter, (3.6, -3.2, 2.4), (1, 0.5, 0.5), 0.95)
+plotter.subplot(0, 1)
+frame(plotter, (3.4, -2.6, 2.2), (0.5, 0.5, 0.5), 1.0)
+# sphinx_gallery_end_ignore
 plotter.show()
 
 # %%
@@ -130,10 +213,14 @@ plotter.show()
 # %%
 shape = background_shape(extent, DEMO_CUBES)
 nodes, tets = kuhn_grid(extent, shape)
-longest = np.linalg.norm(nodes[tets[:, 3]] - nodes[tets[:, 0]], axis=1).max()   # the cube diagonal
-print(f"grid {shape.tolist()} cubes of {np.round((extent[1::2] - extent[::2]) / shape, 2)} m: {len(tets)} "
-      f"tetrahedra; longest edge {longest:.2f} m")
-print({k: round(v, 3) for k, v in quality_report(nodes, tets).items()})
+diagonals = nodes[tets[:, 3]] - nodes[tets[:, 0]]  # the cube diagonals
+longest = np.linalg.norm(diagonals, axis=1).max()
+cube_m = np.round((extent[1::2] - extent[::2]) / shape, 2)
+print(
+    f"grid {shape.tolist()} cubes of {cube_m} m: {len(tets)} tetrahedra; "
+    f"longest edge {longest:.2f} m"
+)
+pd.Series(quality_report(nodes, tets), name="background grid").round(3).to_frame()
 
 # %%
 # Cutting by the fault, then by the horizons
@@ -148,17 +235,86 @@ print({k: round(v, 3) for k, v in quality_report(nodes, tets).items()})
 evaluator = gp.prepare_field_evaluator(geo_model)
 
 
+def block_fields(points, stacks, sides):
+    return evaluator(points, stacks, fault_sides=sides)
+
+
+# %%
+# ``cut_grid`` runs one full cut of the background grid for given isovalues and snap.
+
+# %%
 def cut_grid(isovalues, snap):
-    return cut_field_volumes(nodes, tets, fault_values=evaluator.fault_values, stack_isovalues=isovalues,
-                             block_fields=lambda points, stacks, sides: evaluator(points, stacks, fault_sides=sides),
-                             fault_stacks=evaluator.fault_stacks, snap=snap)
+    return cut_field_volumes(
+        nodes,
+        tets,
+        fault_values=evaluator.fault_values,
+        stack_isovalues=isovalues,
+        block_fields=block_fields,
+        fault_stacks=evaluator.fault_stacks,
+        snap=snap,
+    )
 
 
-fault_only = [levels if g in evaluator.fault_stacks else [] for g, levels in enumerate(evaluator.stack_isovalues)]
-stages = {'fault': cut_grid(fault_only, SNAP), 'fault and horizons': cut_grid(evaluator.stack_isovalues, SNAP)}
-for p in stages['fault and horizons'].stats['passes']:
-    surface = 'fault' if p['surface'][0] == 'fault' else f"horizon, level {p['surface'][1]:.3f}"
-    print(f"{surface:<24} inserted {p['points']:>4} vertices -> {p['tets']:>6} tetrahedra")
+# %%
+# Two stages: the fault alone, then the fault and the horizons. The table lists each
+# pass of the second stage.
+
+# %%
+levels = evaluator.stack_isovalues
+fault_only = [lv if g in evaluator.fault_stacks else [] for g, lv in enumerate(levels)]
+stages = {
+    "fault": cut_grid(fault_only, SNAP),
+    "fault and horizons": cut_grid(levels, SNAP),
+}
+
+# %%
+# The passes of the second stage, one row each:
+
+# %%
+passes = []
+for p in stages["fault and horizons"].stats["passes"]:
+    kind, level = p["surface"][0], p["surface"][1]
+    passes.append(
+        {
+            "surface": "fault" if kind == "fault" else f"horizon, level {level:.3f}",
+            "inserted vertices": p["points"],
+            "tetrahedra": p["tets"],
+        }
+    )
+pd.DataFrame(passes).set_index("surface")
+
+# %%
+# Each tetrahedron of the final cut gets its unit from the fields at its centroid (0, 1
+# and 2 for the three units):
+
+# %%
+cut = stages["fault and horizons"]
+centroids = cut.nodes[cut.tetrahedra].mean(axis=1)
+sides = cut.block_sides[cut.blocks].T
+_, interval = evaluator.classify_units(centroids, fault_sides=sides)  # 0, 1, 2 = units
+
+
+def stage_grid(stage, values):
+    return to_unstructured_grid(stage.nodes, stage.tetrahedra, dict(c=values))
+
+
+# %%
+# The three stages to draw: the background grid, the fault cut coloured by fault
+# block, and the horizon cuts coloured by unit:
+
+# %%
+fault_cut = stages["fault"]
+block_colors = ["#9ecae1", "#fdae6b"]
+background = to_unstructured_grid(nodes, tets, dict(c=np.zeros(len(tets))))
+views = [
+    ("background grid", background, ["#d9d9d9"]),
+    ("after the fault cut", stage_grid(fault_cut, fault_cut.blocks), block_colors),
+    (
+        "after the horizon cuts",
+        stage_grid(cut, interval),
+        [colors[n] for n in ("upper", "lower", "basement")],
+    ),
+]
 
 # %%
 # The cut seen from inside: a window around the fault, behind y = 22 m. Each panel adds
@@ -166,72 +322,108 @@ for p in stages['fault and horizons'].stats['passes']:
 # the rest of the grid keeps its regular pattern.
 
 # %%
-cut = stages['fault and horizons']
-centroids = cut.nodes[cut.tetrahedra].mean(axis=1)
-_, interval = evaluator.classify_units(centroids, fault_sides=cut.block_sides[cut.blocks].T)   # 0, 1, 2 = units
-views = [('background grid', to_unstructured_grid(nodes, tets, dict(c=np.zeros(len(tets)))), ['#d9d9d9'], []),
-         ('after the fault cut', to_unstructured_grid(stages['fault'].nodes, stages['fault'].tetrahedra,
-                                                      dict(c=stages['fault'].blocks)), ['#9ecae1', '#fdae6b'],
-          [((42, 22, 80), 'west block'), ((58, 22, 80), 'east block')]),
-         ('after the horizon cuts', to_unstructured_grid(cut.nodes, cut.tetrahedra, dict(c=interval)),
-          [colors[n] for n in ('upper', 'lower', 'basement')],
-          [((40, 22, 84), 'upper'), ((40, 22, 62), 'lower'), ((40, 22, 40), 'basement')])]
 plotter = pv.Plotter(shape=(1, 3), window_size=(1200, 520))
-for column, (title, grid, cmap, labels) in enumerate(views):
+for column, (title, grid, cmap) in enumerate(views):
     plotter.subplot(0, column)
     window = grid.clip_box([36, 64, 22, 40, 36, 88], invert=False, crinkle=True)
-    plotter.add_mesh(window, scalars='c', cmap=cmap, clim=[-.5, len(cmap) - .5], show_edges=True,
+    clim = [-0.5, len(cmap) - 0.5]
+    plotter.add_mesh(window, scalars="c", cmap=cmap, clim=clim, show_edges=True,
                      show_scalar_bar=False)
-    if labels:
-        label(plotter, [p for p, _ in labels], [t for _, t in labels], size=11)
-    plotter.add_text(title, position='upper_edge', font_size=11)
+    add_title(plotter, title)
+# sphinx_gallery_start_ignore
+for column, items in {
+    1: [((42, 22, 80), "west block"), ((58, 22, 80), "east block")],
+    2: [((40, 22, 84), "upper"), ((40, 22, 62), "lower"), ((40, 22, 40), "basement")],
+}.items():
+    plotter.subplot(0, column)
+    label(plotter, [p for p, _ in items], [t for _, t in items], size=11)
 plotter.subplot(0, 0)
 frame(plotter, (50, -60, 75), (50, 22, 62), 1.25)
 plotter.link_views()
+# sphinx_gallery_end_ignore
 plotter.show()
 
 # %%
 # Snapping removes most slivers
 # -----------------------------
-# A level that crosses an edge very close to a vertex cuts a sliver: a flat tetrahedron
-# with a tiny dihedral angle. ``snap`` moves such a crossing onto the vertex instead. The
-# surface then shifts by at most ``snap`` times the edge length; the table bounds it with
-# the longest edge. The shift also changes unit volumes, so the table adds the ``lower``
-# unit's volume.
+# A level that crosses an edge very close to a vertex cuts a sliver: a flat
+# tetrahedron with a tiny dihedral angle. ``snap`` moves such a crossing onto the vertex
+# instead. The surface then shifts by at most ``snap`` times the edge length; the table
+# bounds it with the longest edge. The shift also changes unit volumes, so the table
+# adds the ``lower`` unit's volume.
 
 # %%
-def lower_volume(c):
+def lower_volume(cut_mesh):
     """Volume (m3) of the tetrahedra whose centroid lies in the ``lower`` unit."""
-    _, units = evaluator.classify_units(c.nodes[c.tetrahedra].mean(axis=1), fault_sides=c.block_sides[c.blocks].T)
-    return to_unstructured_grid(c.nodes, c.tetrahedra).compute_cell_sizes()['Volume'][units == 1].sum()
+    centres = cut_mesh.nodes[cut_mesh.tetrahedra].mean(axis=1)
+    fault_sides = cut_mesh.block_sides[cut_mesh.blocks].T
+    _, units = evaluator.classify_units(centres, fault_sides=fault_sides)
+    volumes = to_unstructured_grid(cut_mesh.nodes, cut_mesh.tetrahedra)
+    return volumes.compute_cell_sizes()["Volume"][units == 1].sum()
 
 
-SNAPS = (0., .05, .15, .3)
+# %%
+# One full cut of the coarse grid per snap value, with its quality report and the
+# ``lower`` unit's volume:
+
+# %%
+SNAPS = (0.0, 0.05, 0.15, 0.3)
 sweep, lower_m3 = {}, {}
 for snap in SNAPS:
     trial = cut_grid(evaluator.stack_isovalues, snap)
-    sweep[snap], lower_m3[snap] = quality_report(trial.nodes, trial.tetrahedra), lower_volume(trial)
-print(f"{'snap':>5}{'tetrahedra':>12}{'min angle < 5':>15}{'< 10':>8}{'max > 165':>11}{'min angle (deg)':>17}"
-      f"{'shift bound (m)':>17}{'lower unit (m3)':>17}")
-for snap, q in sweep.items():
-    print(f"{snap:>5}{q['tetrahedra']:>12}{round(q['below_5'] * q['tetrahedra']):>15}"
-          f"{round(q['below_10'] * q['tetrahedra']):>8}{round(q['above_165'] * q['tetrahedra']):>11}"
-          f"{q['min_dihedral']:>17.4f}{snap * longest:>17.2f}{lower_m3[snap]:>17,.0f}")
-slivers = dihedral_angles(cut.nodes, cut.tetrahedra).min(axis=1) < 5
-print(f"snap {SNAP}: {slivers.sum()} tetrahedra below 5 deg, "
-      f"{np.mean(np.abs(centroids[slivers, 0] - 50) < 3):.0%} of them within 3 m of the fault plane x = 50 m")
+    sweep[snap] = quality_report(trial.nodes, trial.tetrahedra)
+    lower_m3[snap] = lower_volume(trial)
 
-fig, (ax, ax_v) = plt.subplots(1, 2, figsize=(11, 4), layout='constrained')
-for key, text in (('below_5', 'min dihedral < 5 deg'), ('below_10', 'min dihedral < 10 deg'),
-                  ('above_165', 'max dihedral > 165 deg')):
-    ax.plot(SNAPS, [sweep[s][key] * sweep[s]['tetrahedra'] for s in SNAPS], 'o-', label=text)
-ax.set(xlabel='snap (fraction of an edge)', ylabel='number of tetrahedra', yscale='log',
-       title=f"Poorly shaped tetrahedra ({len(tets)} before the cut)")
+# %%
+# The sweep as a table, with the poorly shaped tetrahedra as counts:
+
+# %%
+quality = pd.DataFrame(sweep).T
+n_tets = quality["tetrahedra"]
+snap_table = pd.DataFrame(
+    {
+        "tetrahedra": n_tets.astype(int),
+        "min dihedral < 5 deg": (quality["below_5"] * n_tets).round().astype(int),
+        "min dihedral < 10 deg": (quality["below_10"] * n_tets).round().astype(int),
+        "max dihedral > 165 deg": (quality["above_165"] * n_tets).round().astype(int),
+        "min angle (deg)": quality["min_dihedral"].round(4),
+        "shift bound (m)": (quality.index * longest).round(2),
+        "lower unit (m3)": pd.Series(lower_m3).round(0),
+    }
+).rename_axis("snap")
+snap_table
+
+# %%
+# How many slivers remain with the main ``SNAP``, and where they sit:
+
+# %%
+slivers = dihedral_angles(cut.nodes, cut.tetrahedra).min(axis=1) < 5
+near_fault = np.mean(np.abs(centroids[slivers, 0] - 50) < 3)
+print(
+    f"snap {SNAP}: {slivers.sum()} tetrahedra below 5 deg, "
+    f"{near_fault:.0%} of them within 3 m of the fault plane x = 50 m"
+)
+
+# %%
+# The poorly shaped tetrahedra of the table, and the change in the ``lower`` unit's
+# volume, against the snap:
+
+# %%
+fig, (ax, ax_v) = plt.subplots(1, 2)
+# sphinx_gallery_start_ignore
+fig.set_size_inches(11, 4)  # two panels with long titles need a wider figure
+# sphinx_gallery_end_ignore
+poor = ["min dihedral < 5 deg", "min dihedral < 10 deg", "max dihedral > 165 deg"]
+for column in poor:
+    ax.plot(SNAPS, snap_table[column], "o-", label=column)
+ax.set(xlabel="snap (fraction of an edge)", ylabel="number of tetrahedra", yscale="log")
+ax.set_title(f"Poorly shaped tetrahedra ({len(tets)} before the cut)")
 ax.legend()
-ax_v.plot(SNAPS, [100 * (lower_m3[s] / lower_m3[0.] - 1) for s in SNAPS], 'o-', color='k')
-ax_v.axhline(0, color='grey', lw=.8)
-ax_v.set(xlabel='snap (fraction of an edge)', ylabel='change from snap = 0 (%)',
-         title=f"Volume of the lower unit (snap = 0: {lower_m3[0.]:,.0f} m3)")
+change = [100 * (lower_m3[s] / lower_m3[0.0] - 1) for s in SNAPS]
+ax_v.plot(SNAPS, change, "o-", color="k")
+ax_v.axhline(0, color="grey", lw=0.8)
+ax_v.set(xlabel="snap (fraction of an edge)", ylabel="change from snap = 0 (%)")
+ax_v.set_title(f"Volume of the lower unit (snap = 0: {lower_m3[0.0]:,.0f} m3)")
 
 # %%
 # Snapping removes most slivers, and fewer points are inserted. It is not free: the
@@ -249,14 +441,31 @@ ax_v.set(xlabel='snap (fraction of an edge)', ylabel='change from snap = 0 (%)',
 
 # %%
 mesh = compute_volume_mesh(geo_model, cells=CELLS, snap=SNAP, remesh=False)
+fields = {}
 for f in dataclasses.fields(mesh):
     value = getattr(mesh, f.name)
-    shown = (f"array {value.shape} {value.dtype}" if isinstance(value, np.ndarray) else
-             type(value).__name__ if f.name in ('complex', 'report') else value)
-    print(f"{f.name:<20} {shown}")
-print('unit ids:', dict(zip(mesh.unit_names, mesh.unit_ids.tolist())), '| report keys:', list(mesh.report))
-print(f"background {mesh.report['background_shape']} cubes of "
-      f"{np.round((extent[1::2] - extent[::2]) / mesh.report['background_shape'], 2)} m")
+    if isinstance(value, np.ndarray):
+        fields[f.name] = f"array {value.shape} {value.dtype}"
+    elif f.name in ("complex", "report"):
+        fields[f.name] = type(value).__name__
+    else:
+        fields[f.name] = str(value)
+pd.Series(fields, name="value").to_frame()
+
+# %%
+# The unit ids, the report keys and the background grid of this mesh:
+
+# %%
+unit_ids = dict(zip(mesh.unit_names, mesh.unit_ids.tolist()))
+cube_m = np.round((extent[1::2] - extent[::2]) / mesh.report["background_shape"], 2)
+pd.Series(
+    {
+        "unit ids": str(unit_ids),
+        "report keys": str(list(mesh.report)),
+        "background": f"{mesh.report['background_shape']} cubes of {cube_m} m",
+    },
+    name="value",
+).to_frame()
 
 # %%
 # Units and fault blocks in 3D
@@ -268,18 +477,33 @@ print(f"background {mesh.report['background_shape']} cubes of "
 # %%
 grid, boundary = to_pyvista(mesh)
 centres = grid.cell_centers().points
-west_block = int(np.argmin([centres[mesh.tet_blocks == b, 0].mean() for b in range(len(mesh.block_sides))]))
+n_blocks = len(mesh.block_sides)
+block_x = [centres[mesh.tet_blocks == b, 0].mean() for b in range(n_blocks)]
+west_block = int(np.argmin(block_x))
+
+# %%
+# Each (unit, fault block) piece is moved 15 m west or east, and 30 m apart per unit
+# in z:
+
+# %%
 plotter = pv.Plotter(window_size=(900, 650))
+pieces = []
 for u, name in enumerate(mesh.unit_names):
-    for b in range(len(mesh.block_sides)):
-        side = 'west' if b == west_block else 'east'
-        piece = grid.extract_cells(np.flatnonzero((mesh.tet_units == u) & (mesh.tet_blocks == b)))
-        color = DOMAIN_COLORS[WEST if side == 'west' else EAST] if name == 'lower' else colors[name]
-        piece = piece.translate((-15 if side == 'west' else 15, 0, 30 * (1 - u)))
+    for b in range(n_blocks):
+        side = "west" if b == west_block else "east"
+        cells_ub = np.flatnonzero((mesh.tet_units == u) & (mesh.tet_blocks == b))
+        domain = DOMAIN_COLORS[WEST if side == "west" else EAST]
+        color = domain if name == "lower" else colors[name]
+        offset = (-15 if side == "west" else 15, 0, 30 * (1 - u))
+        piece = grid.extract_cells(cells_ub).translate(offset)
         plotter.add_mesh(piece, color=color)
-        label(plotter, piece.center + np.array([0, -20, 0]), [f"{name}, {side} block"], size=11)
-plotter.add_text('Exploded (unit, fault block) regions', position='upper_edge', font_size=12)
-frame(plotter, (-110, -230, 140), (50, 20, 50), 1.)
+        pieces.append((piece, f"{name}, {side} block"))
+add_title(plotter, "Exploded (unit, fault block) regions")
+# sphinx_gallery_start_ignore
+for piece, text in pieces:
+    label(plotter, piece.center + np.array([0, -20, 0]), [text], size=11)
+frame(plotter, (-110, -230, 140), (50, 20, 50), 1.0)
+# sphinx_gallery_end_ignore
 plotter.show()
 
 # %%
@@ -290,74 +514,152 @@ plotter.show()
 # horizon meets the fault: the small step between the two blocks' horizons.
 
 # %%
-counts = mesh.report['complex']['patch_counts']
-steps = boundary.extract_cells(np.flatnonzero(boundary.cell_data['kind'] == 'fault'))
-print('boundary triangles by kind:', counts)
-print(f"'fault' triangles: {steps.area:.2f} m2 in total, "
-      f"at z = {np.unique(np.round(steps.cell_centers().points[:, 2]))} m")
-KIND_COLORS = {'interface': '#c98a00', 'fault': 'crimson', 'fault_internal': '#4c72b0', 'extent': '#808080'}
+counts = mesh.report["complex"]["patch_counts"]
+kinds = boundary.cell_data["kind"]
+steps = boundary.extract_cells(np.flatnonzero(kinds == "fault"))
+fault_z = np.unique(np.round(steps.cell_centers().points[:, 2]))
+print(f"'fault' triangles: {steps.area:.2f} m2 in total, at z = {fault_z} m")
+pd.Series(counts, name="boundary triangles").to_frame()
+
+# %%
+# One colour per kind; the model box and the internal fault faces are drawn
+# see-through:
+
+# %%
+KIND_COLORS = {
+    "interface": "#c98a00",
+    "fault": "crimson",
+    "fault_internal": "#4c72b0",
+    "extent": "#808080",
+}
+OPACITY = {"extent": 0.12, "fault_internal": 0.6}
+box = " x ".join(f"{v:g}" for v in extent[1::2] - extent[::2])
+
+# %%
+# All boundary triangles by kind, with the ``fault`` strips outlined in red:
+
+# %%
 plotter = pv.Plotter(window_size=(1000, 650))
 for kind, color in KIND_COLORS.items():
-    faces = boundary.extract_cells(np.flatnonzero(boundary.cell_data['kind'] == kind))
-    plotter.add_mesh(faces, color=color, opacity={'extent': .12, 'fault_internal': .6}.get(kind, 1.),
-                     label=f"{kind} ({counts[kind]})")
-plotter.add_mesh(steps.extract_all_edges(), color='crimson', line_width=5, render_lines_as_tubes=True)
-plotter.add_legend(bcolor='w', size=(.24, .14), loc='upper left', face='rectangle')
-box = ' x '.join(f"{v:g}" for v in extent[1::2] - extent[::2])
-plotter.add_text(f"Boundary triangles by kind (count); box {box} m", position='upper_edge', font_size=12)
-frame(plotter, (-70, -150, 130), (50, 20, 50), .85)
+    faces = boundary.extract_cells(np.flatnonzero(kinds == kind))
+    opacity, text = OPACITY.get(kind, 1.0), f"{kind} ({counts[kind]})"
+    plotter.add_mesh(faces, color=color, opacity=opacity, label=text)
+plotter.add_mesh(steps.extract_all_edges(), color="crimson", line_width=5)
+add_title(plotter, f"Boundary triangles by kind; box {box} m")
+# sphinx_gallery_start_ignore
+plotter.add_legend(bcolor="w", size=(0.24, 0.14), loc="upper left", face="rectangle")
+frame(plotter, (-70, -150, 130), (50, 20, 50), 0.85)
+# sphinx_gallery_end_ignore
 plotter.show()
 
 # %%
 # A fault with throw
 # ------------------
 # :ref:`sphx_glr_tutorials_d_meshing_c03_watertight_and_joint_meshes.py` drops the east
-# block by 12 m and moves four horizon contacts off the fault, to x = 45 m. We do the same
-# but keep the fault at x = 50 m. The mesher, cubes and snap are unchanged. The figure
-# shows a window behind y = 22 m, with the east block pulled 10 m east.
+# block by 12 m and moves four horizon contacts off the fault, to x = 45 m. We do the
+# same but keep the fault at x = 50 m. The mesher, cubes and snap are unchanged. The
+# figure shows a window behind y = 22 m, with the east block pulled 10 m east.
 
 # %%
 thrown = copy.deepcopy(geo_model)
 points = thrown.structural_frame.surface_points_copy.df
-horizon = (points.id != thrown.structural_frame.element_name_id_map['fault']).to_numpy()
-east, on_fault = np.where(horizon & (points.X > 50))[0], np.where(horizon & (points.X == 50))[0]
+fault_id = thrown.structural_frame.element_name_id_map["fault"]
+horizon = (points.id != fault_id).to_numpy()
+east = np.where(horizon & (points.X > 50))[0]
+on_fault = np.where(horizon & (points.X == 50))[0]
 gp.modify_surface_points(thrown, slice=east, Z=points.Z.to_numpy()[east] - THROW_M)
-gp.modify_surface_points(thrown, slice=on_fault, X=45.)                            # contacts off the fault
-print(f"{len(east)} horizon points lowered by {THROW_M:g} m, {len(on_fault)} moved from x = 50 m to x = 45 m")
-thrown_mesh = compute_volume_mesh(thrown, cells=CELLS, snap=SNAP, remesh=False)
-print(f"{'model':<12}{'min (deg)':>10}{'< 5 deg':>9}{'fault triangles':>17}{'lower unit (m3)':>17}"
-      f"   median z of the interfaces 3 m west / east of the fault (m)")
-for text, m in (('no throw', mesh), ('12 m throw', thrown_mesh)):
-    faces = to_pyvista(m)[1]
-    at, surface = faces.cell_centers().points, faces.cell_data['surface']
-    z = {m.surface_names[k]: [np.median(at[(faces.cell_data['kind'] == 'interface') & (surface == k)
-                                          & (np.abs(at[:, 0] - x) < 3), 2]) for x in (47, 53)] for k in (1, 2)}
-    print(f"{text:<12}{m.report['quality']['min_dihedral']:>10.4f}{m.report['quality']['below_5']:>9.2%}"
-          f"{m.report['complex']['patch_counts']['fault']:>17}{m.unit_volumes[m.units[1]]:>17,.0f}   "
-          + ',  '.join(f"{k} {w:.1f} / {e:.1f}" for k, (w, e) in z.items()))
+gp.modify_surface_points(thrown, slice=on_fault, X=45.0)  # contacts off the fault
+print(
+    f"{len(east)} horizon points lowered by {THROW_M:g} m, "
+    f"{len(on_fault)} moved from x = 50 m to x = 45 m"
+)
 
-plotter = pv.Plotter(shape=(1, 2), window_size=(1100, 560))
-for column, (title, m) in enumerate((('No throw', mesh), ('12 m throw', thrown_mesh))):
-    plotter.subplot(0, column)
-    tets_grid, faces = to_pyvista(m)
-    window = tets_grid.clip_box([30, 70, 22, 40, 20, 100], invert=False, crinkle=True)
+# %%
+# The thrown model is meshed with the same settings, and the interfaces are read 3 m
+# west and east of the fault.
+
+# %%
+thrown_mesh = compute_volume_mesh(thrown, cells=CELLS, snap=SNAP, remesh=False)
+
+
+def interface_heights(m):
+    """Median z (m) of each interface 3 m west and east of the fault."""
+    faces = to_pyvista(m)[1]
+    at, surface = faces.cell_centers().points, faces.cell_data["surface"]
+    is_interface = faces.cell_data["kind"] == "interface"
+    heights = {}
+    for k in (1, 2):
+        pick = is_interface & (surface == k)
+        heights[m.surface_names[k]] = [
+            np.median(at[pick & (np.abs(at[:, 0] - x) < 3), 2]) for x in (47, 53)
+        ]
+    return heights
+
+
+# %%
+# Quality, ``fault`` triangles, the ``lower`` unit's volume and the interface heights
+# of both meshes:
+
+# %%
+rows = []
+for text, m in (("no throw", mesh), ("12 m throw", thrown_mesh)):
+    q = m.report["quality"]
+    row = {
+        "model": text,
+        "min angle (deg)": round(q["min_dihedral"], 4),
+        "below 5 deg (%)": round(100 * q["below_5"], 2),
+        "fault triangles": m.report["complex"]["patch_counts"]["fault"],
+        "lower unit (m3)": round(m.unit_volumes[m.units[1]]),
+    }
+    for name, (west_z, east_z) in interface_heights(m).items():
+        row[f"{name}, z west / east (m)"] = f"{west_z:.1f} / {east_z:.1f}"
+    rows.append(row)
+pd.DataFrame(rows).set_index("model")
+
+# %%
+# ``window_blocks`` cuts out the window behind y = 22 m and pulls the east block 10 m
+# east:
+
+# %%
+def window_blocks(m):
+    """Tetrahedra of ``m`` behind y = 22 m near the fault, east block pulled east."""
+    box = [30, 70, 22, 40, 20, 100]
+    window = to_pyvista(m)[0].clip_box(box, invert=False, crinkle=True)
     west = window.cell_centers().points[:, 0] < 50
-    for part, dx in ((np.flatnonzero(west), 0), (np.flatnonzero(~west), 10)):   # east block pulled 10 m east
-        plotter.add_mesh(window.extract_cells(part).translate((dx, 0, 0)), scalars='unit', clim=[-.5, 2.5],
-                         cmap=[colors[n] for n in m.unit_names], show_edges=True, line_width=.3, show_scalar_bar=False)
-    steps_m = faces.extract_cells(np.flatnonzero(faces.cell_data['kind'] == 'fault'))
-    plotter.add_mesh(steps_m.clip('y', origin=(0, 22, 0), invert=False).translate((.2, 0, 0)), color='crimson')
-    plotter.add_text(f"{title}: {steps_m.n_cells} 'fault' triangles (red)", position='upper_edge', font_size=11)
-    label(plotter, [(36, 22, 90), (36, 22, 61), (36, 22, 30)], m.unit_names, size=11)
-    frame(plotter, (150, -120, 95), (56, 31, 60), .95)
+    west_part = window.extract_cells(np.flatnonzero(west))
+    east_part = window.extract_cells(np.flatnonzero(~west)).translate((10, 0, 0))
+    return west_part, east_part
+
+
+# %%
+# Both meshes side by side, with their ``fault`` triangles in red:
+
+# %%
+plotter = pv.Plotter(shape=(1, 2), window_size=(1100, 560))
+for column, (title, m) in enumerate((("No throw", mesh), ("12 m throw", thrown_mesh))):
+    plotter.subplot(0, column)
+    for part in window_blocks(m):
+        add_tets(plotter, part, m.unit_names)
+    faces = to_pyvista(m)[1]
+    steps_m = faces.extract_cells(np.flatnonzero(faces.cell_data["kind"] == "fault"))
+    step_slice = steps_m.clip("y", origin=(0, 22, 0), invert=False)
+    plotter.add_mesh(step_slice.translate((0.2, 0, 0)), color="crimson")
+    add_title(plotter, f"{title}: {steps_m.n_cells} 'fault' triangles (red)")
+# sphinx_gallery_start_ignore
+for column in (0, 1):
+    plotter.subplot(0, column)
+    label(plotter, [(36, 22, 90), (36, 22, 61), (36, 22, 30)], mesh.unit_names, size=11)
+    frame(plotter, (150, -120, 95), (56, 31, 60), 0.95)
+# sphinx_gallery_end_ignore
 plotter.show()
 
 # %%
 # The throw is kept: each horizon sits about 12 m lower east of the fault. The 'fault'
 # triangles now cover the whole step, and the share below 5 degrees drops from 0.44 % to
 # 0.03 %. With no throw the two blocks' horizons meet the fault face at nearly the same
-# height. Its 83 'fault' triangles are strips too thin to see in the left panel. That zero-throw case, used in the rest of this page and the resource series,
-# is the worst case for slivers.
+# height. Its 83 'fault' triangles are strips too thin to see in the left panel. That
+# zero-throw case, used in the rest of this page and the resource series, is the worst
+# case for slivers.
 
 # %%
 # Mesh quality before and after MMG remeshing
@@ -370,27 +672,61 @@ plotter.show()
 
 # %%
 diagonal = np.linalg.norm(extent[1::2] - extent[::2])
-results = {'cut, no remesh': (mesh, None)}
+results = {"cut, no remesh": (mesh, None)}
 for hausd, hgrad in MMG_SETTINGS:
-    results[f"hausd={hausd:g}, hgrad={hgrad:g}"] = (compute_volume_mesh(
-        geo_model, cells=CELLS, snap=SNAP, remesh=True, hausd=hausd, hgrad=hgrad), hausd * diagonal)
-print(f"{'mesh':<24}{'tetrahedra':>11}{'shape median':>13}{'min < 5':>8}{'max > 165':>10}{'min (deg)':>10}"
-      f"{'max (deg)':>10}{'hausd (m)':>10}{'volume change':>14}{'remesh (s)':>11}")
-for text, (m, hausd_m) in results.items():
-    q, hausd_text = m.report['quality'], '-' if hausd_m is None else f"{hausd_m:.2f}"
-    print(f"{text:<24}{q['tetrahedra']:>11}{q['shape_median']:>13.3f}{q['below_5']:>8.2%}{q['above_165']:>10.2%}"
-          f"{q['min_dihedral']:>10.4f}{q['max_dihedral']:>10.2f}{hausd_text:>10}"
-          f"{m.report['unit_volume_change']:>14.1e}{m.report['seconds'].get('remesh', 0.):>11.1f}")
+    remeshed_mesh = compute_volume_mesh(
+        geo_model, cells=CELLS, snap=SNAP, remesh=True, hausd=hausd, hgrad=hgrad
+    )
+    results[f"hausd={hausd:g}, hgrad={hgrad:g}"] = (remeshed_mesh, hausd * diagonal)
 
-fig, axes = plt.subplots(1, 2, figsize=(11, 4.8), layout='constrained')
+
+# %%
+# ``mesh_row`` reads one row of the comparison from the report of a mesh:
+
+# %%
+def mesh_row(m, hausd_m):
+    """One row of the comparison: quality report, hausd, volume change and time."""
+    q = m.report["quality"]
+    return {
+        "tetrahedra": q["tetrahedra"],
+        "shape median": round(q["shape_median"], 3),
+        "min < 5 (%)": round(100 * q["below_5"], 2),
+        "max > 165 (%)": round(100 * q["above_165"], 2),
+        "min (deg)": round(q["min_dihedral"], 4),
+        "max (deg)": round(q["max_dihedral"], 2),
+        "hausd (m)": None if hausd_m is None else round(hausd_m, 2),
+        "volume change": f"{m.report['unit_volume_change']:.1e}",
+        "remesh (s)": round(m.report["seconds"].get("remesh", 0.0), 1),
+    }
+
+
+# %%
+# The cut mesh and the three MMG settings:
+
+# %%
+pd.DataFrame({text: mesh_row(m, h) for text, (m, h) in results.items()}).T
+
+# %%
+# The smallest dihedral angle of every tetrahedron, per mesh, as histograms:
+
+# %%
+fig, axes = plt.subplots(1, 2)
+# sphinx_gallery_start_ignore
+fig.set_size_inches(11, 4.8)  # two panels and a four-column legend need the width
+# sphinx_gallery_end_ignore
 for text, (m, _) in results.items():
     low = dihedral_angles(m.nodes, m.tetrahedra).min(axis=1)
-    axes[0].hist(low, bins=np.linspace(0, 75, 31), histtype='step', lw=1.8, label=f"{text} ({len(low)})")
-    axes[1].hist(low, bins=np.linspace(0, 10, 21), histtype='step', lw=1.8)
-for ax, title in zip(axes, ('All tetrahedra', 'The tail below 10 deg')):
-    ax.set(xlabel='smallest dihedral angle of the tetrahedron (deg)', ylabel='number of tetrahedra',
-           yscale='log', title=title)
-fig.legend(title='mesh (tetrahedra)', loc='outside lower center', ncol=4, fontsize=9)
+    step = dict(histtype="step", lw=1.8)
+    axes[0].hist(low, bins=np.linspace(0, 75, 31), label=f"{text} ({len(low)})", **step)
+    axes[1].hist(low, bins=np.linspace(0, 10, 21), **step)
+for ax, title in zip(axes, ("All tetrahedra", "The tail below 10 deg")):
+    ax.set(
+        xlabel="smallest dihedral angle of the tetrahedron (deg)",
+        ylabel="number of tetrahedra",
+        yscale="log",
+        title=title,
+    )
+fig.legend(title="mesh (tetrahedra)", loc="outside lower center", ncol=4)
 
 # %%
 # The cut mesh keeps the 45 degree peak of the Kuhn grid. MMG spreads the angles, raises
@@ -404,24 +740,38 @@ fig.legend(title='mesh (tetrahedra)', loc='outside lower center', ncol=4, fontsi
 # MMG coarsens the inside of the units and refines near the surfaces.
 
 # %%
-remeshed = results[f"hausd={MMG_SETTINGS[0][0]:g}, hgrad={MMG_SETTINGS[0][1]:g}"][0]
-interfaces = boundary.extract_cells(np.flatnonzero(boundary.cell_data['kind'] == 'interface'))
+key = f"hausd={MMG_SETTINGS[0][0]:g}, hgrad={MMG_SETTINGS[0][1]:g}"
+remeshed = results[key][0]
+interfaces = boundary.extract_cells(np.flatnonzero(kinds == "interface"))
+fault_plane = pv.Plane(center=(50, 20, 50), direction=(1, 0, 0), i_size=100, j_size=40)
+panels = (("cut", mesh), ("after MMG", remeshed))
+
+# %%
+# Top row: the slivers among the horizons and the fault plane. Bottom row: the back
+# half of each mesh:
+
+# %%
 plotter = pv.Plotter(shape=(2, 2), window_size=(1100, 1000))
-for column, (title, m) in enumerate((('cut', mesh), ('after MMG', remeshed))):
+for column, (title, m) in enumerate(panels):
     plotter.subplot(0, column)
     low = dihedral_angles(m.nodes, m.tetrahedra).min(axis=1)
-    plotter.add_mesh(interfaces, color=KIND_COLORS['interface'], opacity=.25)
-    plotter.add_mesh(pv.Plane(center=(50, 20, 50), direction=(1, 0, 0), i_size=100, j_size=40),
-                     color=KIND_COLORS['fault_internal'], opacity=.2)
-    plotter.add_mesh(to_unstructured_grid(m.nodes, m.tetrahedra[low < 5]), color='crimson')
-    plotter.add_mesh(pv.Box(extent), style='wireframe', color='k')
-    plotter.add_text(f"{title}: {np.sum(low < 5)} below 5 deg (red)", position='upper_edge', font_size=11)
-    label(plotter, [(5, 20, 62), (50, 0, 20)], ['horizons', 'fault plane'], size=11)
-    frame(plotter, (-60, -110, 150), (50, 20, 55), .95)
+    plotter.add_mesh(interfaces, color=KIND_COLORS["interface"], opacity=0.25)
+    plotter.add_mesh(fault_plane, color=KIND_COLORS["fault_internal"], opacity=0.2)
+    slivers_m = to_unstructured_grid(m.nodes, m.tetrahedra[low < 5])
+    plotter.add_mesh(slivers_m, color="crimson")
+    plotter.add_mesh(pv.Box(extent), style="wireframe", color="k")
+    add_title(plotter, f"{title}: {np.sum(low < 5)} below 5 deg (red)")
     plotter.subplot(1, column)
     back_half(plotter, m, title, m.unit_names)
-    label(plotter, [(8, 22, 92), (8, 22, 60), (8, 22, 25)], m.unit_names, size=11)
+# sphinx_gallery_start_ignore
+for column in (0, 1):
+    plotter.subplot(0, column)
+    label(plotter, [(5, 20, 62), (50, 0, 20)], ["horizons", "fault plane"], size=11)
+    frame(plotter, (-60, -110, 150), (50, 20, 55), 0.95)
+    plotter.subplot(1, column)
+    label(plotter, [(8, 22, 92), (8, 22, 60), (8, 22, 25)], mesh.unit_names, size=11)
     frame(plotter, (50, -150, 50), (50, 22, 50), 1.2)
+# sphinx_gallery_end_ignore
 plotter.show()
 
 # %%
@@ -433,22 +783,44 @@ plotter.show()
 # stay -1; the names come from the full mesh.
 
 # %%
-window = np.array([30., 70., 0., 40., 30., 100.])
-local = volume_mesh_from_evaluator(evaluator, window, cells=CELLS, snap=SNAP, remesh=False)
-local.report['coordinates'] = 'model'       # a world-coordinate evaluator, as the docstring asks
+window = np.array([30.0, 70.0, 0.0, 40.0, 30.0, 100.0])
+local = volume_mesh_from_evaluator(
+    evaluator, window, cells=CELLS, snap=SNAP, remesh=False
+)
+local.report["coordinates"] = "model"  # a world-coordinate evaluator
+
+# %%
+# The window mesh in numbers, with the sum of its unit volumes against the volume of
+# the window:
+
+# %%
 names = dict(zip(mesh.units, mesh.unit_names))
-print('unit_ids:', local.unit_ids, '| volumes (m3):', {names[u]: round(v) for u, v in local.unit_volumes.items()})
 size = window[1::2] - window[::2]
-print(f"cubes of {np.round(size / local.report['background_shape'], 2)} m; sum of unit volumes "
-      f"{sum(local.unit_volumes.values()):,.1f} m3, window {np.prod(size):,.1f} m3")
+summary = {
+    "unit_ids": str(local.unit_ids),
+    "cubes (m)": str(np.round(size / local.report["background_shape"], 2)),
+    "sum of unit volumes (m3)": round(sum(local.unit_volumes.values()), 1),
+    "window volume (m3)": round(np.prod(size), 1),
+}
+for u, v in local.unit_volumes.items():
+    summary[f"{names[u]} volume (m3)"] = round(v)
+pd.Series(summary, name="window mesh").to_frame()
+
+# %%
+# The back half of the full mesh and of the window mesh, with the window outlined in
+# red:
+
+# %%
 plotter = pv.Plotter(shape=(1, 2), window_size=(1100, 520))
-for column, (title, m) in enumerate((('full model', mesh), ('window', local))):
+for column, (title, m) in enumerate((("full model", mesh), ("window", local))):
     plotter.subplot(0, column)
     back_half(plotter, m, title, [names[u] for u in m.units])
-    plotter.add_mesh(pv.Box(window), style='wireframe', color='crimson', line_width=3)   # the window outline
+    plotter.add_mesh(pv.Box(window), style="wireframe", color="crimson", line_width=3)
+# sphinx_gallery_start_ignore
 plotter.subplot(0, 0)
 frame(plotter, (50, -150, 50), (50, 22, 50), 1.2)
 plotter.link_views()
+# sphinx_gallery_end_ignore
 plotter.show()
 
 # %%
@@ -456,33 +828,63 @@ plotter.show()
 # -------------------------------------------
 # The mesh splits the units at the fault plane x = 50 m. The block model of the series
 # splits them at the cell face x = 52 m, its fault-block boundary. A 2 m slab therefore
-# moves from the east to the west domain. The unit totals differ by 0.4 to 1.1 %. The block
-# model is not the reference here: with one sample per cell it is the least accurate
-# support, as :ref:`sphx_glr_tutorials_d_meshing_e05_volumes_and_tonnage.py` shows. The last column
-# repeats the mesh with ``snap = 0``, to separate the snap from the mesh.
+# moves from the east to the west domain. The unit totals differ by 0.4 to 1.1 %. The
+# block model is not the reference here: with one sample per cell it is the least
+# accurate support, as :ref:`sphx_glr_tutorials_d_meshing_e05_volumes_and_tonnage.py`
+# shows. The last column repeats the mesh with ``snap = 0``, to separate the snap from
+# the mesh.
 
 # %%
 def domain_volumes(m):
     """Mesh volume (m3) of each (unit, west/east fault block)."""
     tets_grid = to_pyvista(m)[0]
-    sizes, x = tets_grid.compute_cell_sizes()['Volume'], tets_grid.cell_centers().points[:, 0]
-    west = int(np.argmin([x[m.tet_blocks == b].mean() for b in range(len(m.block_sides))]))
-    return {(u, side): sizes[(m.tet_units == u) & (m.tet_blocks == b)].sum()
-            for u in range(len(m.units)) for side, b in (('west', west), ('east', 1 - west))}
+    sizes = tets_grid.compute_cell_sizes()["Volume"]
+    x = tets_grid.cell_centers().points[:, 0]
+    block_x = [x[m.tet_blocks == b].mean() for b in range(len(m.block_sides))]
+    west = int(np.argmin(block_x))
+    return {
+        (u, side): sizes[(m.tet_units == u) & (m.tet_blocks == b)].sum()
+        for u in range(len(m.units))
+        for side, b in (("west", west), ("east", 1 - west))
+    }
 
 
-meshed, unsnapped = domain_volumes(mesh), domain_volumes(compute_volume_mesh(geo_model, cells=CELLS, snap=0.,
-                                                                             remesh=False))
-print(f"{'unit, fault block':<20}{'mesh (m3)':>11}{'block model (m3)':>18}{'block model / mesh - 1':>24}"
-      f"{'mesh, snap 0 (m3)':>19}{'block model / snap 0 - 1':>26}")
+# %%
+# The domain volumes of the main mesh, of a mesh with ``snap = 0`` and of the block
+# model:
+
+# %%
+meshed = domain_volumes(mesh)
+snap_zero = compute_volume_mesh(geo_model, cells=CELLS, snap=0.0, remesh=False)
+unsnapped = domain_volumes(snap_zero)
+compare = {}
 for u, name in enumerate(mesh.unit_names):
-    rows = [(side, meshed[u, side], unsnapped[u, side],
-             block_model.volume_fraction[(int(mesh.unit_ids[u]), fault_id)].sum() * block_model.cell_volume)
-            for side, fault_id in (('west', 0), ('east', 1))]
-    rows.append(('both', *np.sum([r[1:] for r in rows], axis=0)))
-    for side, v, v0, cells in rows:
-        print(f"{name + ', ' + side:<20}{v:>11,.0f}{cells:>18,.0f}{cells / v - 1:>24.1%}{v0:>19,.0f}"
-              f"{cells / v0 - 1:>26.1%}")
+    unit_id = int(mesh.unit_ids[u])
+    sides = {}
+    for side, fault_block in (("west", 0), ("east", 1)):
+        fraction = block_model.volume_fraction[(unit_id, fault_block)].sum()
+        in_cells = fraction * block_model.cell_volume
+        sides[side] = (meshed[u, side], unsnapped[u, side], in_cells)
+    sides["both"] = tuple(np.sum(list(sides.values()), axis=0))
+    for side, values in sides.items():
+        compare[f"{name}, {side}"] = values
+
+# %%
+# The three side by side, with the difference of the block model from each mesh:
+
+# %%
+volumes = pd.DataFrame(compare, index=["mesh", "snap 0", "block model"]).T
+ratio_mesh = volumes["block model"] / volumes["mesh"]
+ratio_snap0 = volumes["block model"] / volumes["snap 0"]
+pd.DataFrame(
+    {
+        "mesh (m3)": volumes["mesh"],
+        "block model (m3)": volumes["block model"],
+        "block model / mesh - 1 (%)": 100 * (ratio_mesh - 1),
+        "mesh, snap 0 (m3)": volumes["snap 0"],
+        "block model / snap 0 - 1 (%)": 100 * (ratio_snap0 - 1),
+    }
+).rename_axis("unit, fault block").round(1)
 
 # %%
 # On this mesh the snap adds 0.2 % to the ``lower`` unit (120,272 against 119,998 m3).
@@ -497,11 +899,12 @@ for u, name in enumerate(mesh.unit_names):
 
 # %%
 with tempfile.TemporaryDirectory() as folder:
-    path = write_volume_mesh(remeshed, Path(folder) / 'copper_volume_mesh')
-    for written in sorted(Path(folder).iterdir()):
-        print(f"{written.name:<34}{written.stat().st_size / 1e6:>6.2f} MB")
+    path = write_volume_mesh(remeshed, Path(folder) / "copper_volume_mesh")
+    files = Path(folder).iterdir()
+    sizes_mb = {f.name: round(f.stat().st_size / 1e6, 2) for f in files}
     back = pv.read(path)
     print(f"read back: {back.n_cells} tetrahedra, cell arrays {list(back.cell_data)}")
+pd.Series(sizes_mb, name="size (MB)").sort_index().to_frame()
 
 # %%
 # Choices made here
@@ -512,7 +915,8 @@ with tempfile.TemporaryDirectory() as folder:
 # * Page 2's 12 m throw, with the fault kept at x = 50 m, for one comparison.
 # * A coarser grid of 5,000 cubes for the step-by-step cut and the snap comparison.
 # * A window around the fault, meshed with the same number of smaller cubes.
-# * MMG settings compared: ``hausd`` 0.001 and 0.01 of the diagonal, ``hgrad`` 1.4 and 2.3.
+# * MMG settings compared: ``hausd`` 0.001 and 0.01 of the diagonal, ``hgrad`` 1.4 and
+#   2.3.
 # * All of these are CP-defined for this synthetic example, not recommendations.
 
 # %%
@@ -523,14 +927,16 @@ with tempfile.TemporaryDirectory() as folder:
 # * A fault with little or no throw is the worst case: slivers remain where it meets the
 #   horizons, even after MMG. Check the quality report against what the simulator needs.
 # * Thin units need cubes smaller than their thickness; a window is one way to get them.
-# * MMG is an optional dependency; without it, ``remesh=False`` gives the conforming cut mesh.
+# * MMG is an optional dependency; without it, ``remesh=False`` gives the conforming
+#   cut mesh.
 
 # %%
 # Exercises
 # ---------
-# * Mesh with ``cells=5000`` and ``cells=20000``, each with ``snap=0.15`` and ``snap=0``.
-#   Which moves the ``lower`` unit's volume more: the mesh size or the snap?
-# * Remesh with ``hmax=0.02``. How many tetrahedra result, and how does the histogram change?
+# * Mesh with ``cells=5000`` and ``cells=20000``, each with ``snap=0.15`` and
+#   ``snap=0``. Which moves the ``lower`` unit's volume more: the mesh size or the snap?
+# * Remesh with ``hmax=0.02``. How many tetrahedra result, and how does the histogram
+#   change?
 
 # %%
 # Built with
@@ -544,15 +950,28 @@ with tempfile.TemporaryDirectory() as folder:
 # %%
 import sys
 from importlib.metadata import PackageNotFoundError, version
-from pathlib import Path
 
-for package in ("gempy", "gempy_engine", "gempy_plugins", "mmgpy", "pyvista", "numpy", "matplotlib"):
+
+def built_with(package):
+    """The installed metadata version, and the version and folder of the module."""
     try:
         installed = version(package)
     except PackageNotFoundError:
         installed = "not installed"
     module = sys.modules.get(package)
-    source = getattr(module, '__file__', None)
-    imported = ("not imported" if module is None else
-                f"{getattr(module, '__version__', '?')} ({Path(source).parent if source else 'no file'})")
-    print(f"{package:<15} installed metadata {installed:<40} imported {imported}")
+    source = getattr(module, "__file__", None)
+    imported = getattr(module, "__version__", "?") if module else "not imported"
+    folder = str(Path(source).parent) if source else "no file"
+    return {"installed metadata": installed, "imported": imported,
+            "imported from": folder}
+
+
+# %%
+# One row per package:
+
+# %%
+packages = ["gempy", "gempy_engine", "gempy_plugins", "mmgpy", "pyvista", "numpy"]
+packages.append("matplotlib")
+pd.DataFrame({package: built_with(package) for package in packages}).T
+
+# sphinx_gallery_thumbnail_number = 4

@@ -1,0 +1,45 @@
+# GemPy gallery figure style. Applied before every page.
+figure.figsize: 8, 4.5
+figure.dpi: 100
+savefig.dpi: 150
+savefig.bbox: tight
+savefig.pad_inches: 0.08
+figure.constrained_layout.use: True
+figure.facecolor: white
+figure.titlesize: 13
+figure.titleweight: semibold
+
+font.family: sans-serif
+font.sans-serif: Noto Sans, Liberation Sans, DejaVu Sans
+font.size: 10.5
+
+axes.titlesize: 11.5
+axes.titleweight: semibold
+axes.titlelocation: left
+axes.titlepad: 8
+axes.labelsize: 10.5
+axes.labelcolor: 24323f
+axes.edgecolor: 8a97a5
+axes.linewidth: 0.8
+axes.spines.top: False
+axes.spines.right: False
+axes.grid: False
+axes.prop_cycle: cycler('color', ['0e5992', 'e5a516', 'd2462f', '2a9d8f', '7a5195', '6b7b8c', 'ef8a62', '4d9de0'])
+
+grid.color: e3e8ee
+grid.linewidth: 0.8
+
+xtick.color: 5a6a7a
+ytick.color: 5a6a7a
+xtick.labelsize: 9.5
+ytick.labelsize: 9.5
+xtick.major.size: 3
+ytick.major.size: 3
+
+legend.frameon: False
+legend.fontsize: 9.5
+legend.title_fontsize: 9.5
+
+lines.linewidth: 1.8
+lines.markersize: 5
+image.cmap: viridis

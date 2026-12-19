@@ -33,7 +33,8 @@ geo_model = gp.create_geomodel(
     )
 )
 
-# Map geological series to surfaces
+# %%
+# Map the geological series to surfaces, then compute the model.
 gp.map_stack_to_surfaces(
     gempy_model=geo_model,
     mapping_object={

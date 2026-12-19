@@ -29,7 +29,13 @@ np.random.seed(1234)
 # %%
 data_path = 'https://raw.githubusercontent.com/cgre-aachen/gempy_data/master/'
 path_to_data = data_path + "/data/input_data/lisa_models/"
+hash_points = "8c72af50fc56389b620c6458a6af23915b121b5e655b3ce179a790636dc529a5"
+hash_orientations = "87cf30b08b5be03b38c5e6d288fa7bb8855263704efb62c7c3cd77673eaae96d"
 
+# %%
+# ``create_geomodel`` downloads both CSV files and checks them against the hashes:
+
+# %%
 geo_model = gp.create_geomodel(
     project_name="Graben",
     extent=[0, 2000, 0, 2000, 0, 1600],
@@ -38,17 +44,23 @@ geo_model = gp.create_geomodel(
     importer_helper=gp.data.ImporterHelper(
         path_to_orientations=path_to_data + "foliations7.csv",
         path_to_surface_points=path_to_data + "interfaces7.csv",
-        hash_surface_points="8c72af50fc56389b620c6458a6af23915b121b5e655b3ce179a790636dc529a5",
-        hash_orientations="87cf30b08b5be03b38c5e6d288fa7bb8855263704efb62c7c3cd77673eaae96d"
+        hash_surface_points=hash_points,
+        hash_orientations=hash_orientations,
     )
 )
 
+# %%
+# The two faults get a series each, above the stratigraphic series:
+
+# %%
 gp.map_stack_to_surfaces(
     gempy_model=geo_model,
     mapping_object={
         "Fault_1"     : 'Fault_1',
         "Fault_2"     : 'Fault_2',
-        "Strat_Series": ('Sandstone', 'Siltstone', 'Shale', 'Sandstone_2', 'Schist', 'Gneiss')
+        "Strat_Series": (
+            'Sandstone', 'Siltstone', 'Shale', 'Sandstone_2', 'Schist', 'Gneiss'
+        ),
     }
 )
 
@@ -87,7 +99,13 @@ gpv.plot_3d(geo_model)
 # element, with no surfaces or topography in the way:
 
 # %%
-gpv.plot_3d(geo_model, show_lith=False, show_boundaries=False, show_data=True, show_topography=False)
+gpv.plot_3d(
+    geo_model,
+    show_lith=False,
+    show_boundaries=False,
+    show_data=True,
+    show_topography=False,
+)
 
 # %%
 # Volume vs. surfaces
@@ -97,14 +115,26 @@ gpv.plot_3d(geo_model, show_lith=False, show_boundaries=False, show_data=True, s
 # useful for seeing the layering through the outside of the block:
 
 # %%
-gpv.plot_3d(geo_model, show_lith=True, show_boundaries=False, show_data=False, show_topography=False)
+gpv.plot_3d(
+    geo_model,
+    show_lith=True,
+    show_boundaries=False,
+    show_data=False,
+    show_topography=False,
+)
 
 # %%
 # ``show_boundaries`` instead renders just the layer-boundary surfaces on their own,
 # with nothing filling the space between them:
 
 # %%
-gpv.plot_3d(geo_model, show_lith=False, show_boundaries=True, show_data=False, show_topography=False)
+gpv.plot_3d(
+    geo_model,
+    show_lith=False,
+    show_boundaries=True,
+    show_data=False,
+    show_topography=False,
+)
 
 # %%
 # Scalar field

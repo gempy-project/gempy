@@ -5,13 +5,15 @@ Video Tutorial "code-along": Onlap relations
 
 
 # %%
-# This tutorial demonstrates step-by-step how to incorporate onlap relations to our geological models created with gempy.
-# It follows the Video tutorial series available on the [gempy YouTube channel](https://www.youtube.com/@GemPy3D).
-# Please follow the first and second part of the tutorials to learn the basics of modeling with gempy before diving into this tutorial.
+# This tutorial demonstrates step-by-step how to incorporate onlap relations to our
+# geological models created with gempy. It follows the Video tutorial series available
+# on the `gempy YouTube channel <https://www.youtube.com/@GemPy3D>`_. Please follow the
+# first and second part of the tutorials to learn the basics of modeling with gempy
+# before diving into this tutorial.
 
 # %%
 # Video tutorial 11: Basic onlap scenario
-# """"""""""""""""""""""""""""""""""""
+# """"""""""""""""""""""""""""""""""""""""
 
 
 # %%
@@ -94,11 +96,12 @@ gpv.plot_2d(geo_model_onlap, show_boundaries=False)
 
 # Set the relation of the youngest group to Onlap
 from gempy_engine.core.data.stack_relation_type import StackRelationType
-geo_model_onlap.structural_frame.structural_groups[0].structural_relation = StackRelationType.ONLAP
+onlap_groups = geo_model_onlap.structural_frame.structural_groups
+onlap_groups[0].structural_relation = StackRelationType.ONLAP
 
 # %%
 
-# Display updated strucutral frame
+# Display updated structural frame
 geo_model_onlap.structural_frame
 
 # %%
@@ -113,7 +116,7 @@ gpv.plot_2d(geo_model_onlap, show_boundaries=False)
 
 # %%
 # Video tutorial 12: Advanced onlap - Subduction zone
-# """"""""""""""""""""""""""""
+# """""""""""""""""""""""""""""""""""""""""""""""""""
 
 # %%
 # .. raw:: html
@@ -160,9 +163,10 @@ gp.map_stack_to_surfaces(
 
 # %%
 
-# Set the realtion of the youngest and second youngest group to Onlap
-geo_model_subduction.structural_frame.structural_groups[0].structural_relation = StackRelationType.ONLAP
-geo_model_subduction.structural_frame.structural_groups[1].structural_relation = StackRelationType.ONLAP
+# Set the relation of the youngest and second youngest group to Onlap
+subduction_groups = geo_model_subduction.structural_frame.structural_groups
+subduction_groups[0].structural_relation = StackRelationType.ONLAP
+subduction_groups[1].structural_relation = StackRelationType.ONLAP
 
 # %%
 
@@ -177,8 +181,9 @@ geo_model_subduction.structural_frame
 spacing = 20
 
 # Generate grid
-x = np.arange(geo_model_subduction.grid.regular_grid.extent[0], geo_model_subduction.grid.regular_grid.extent[1] + spacing, spacing)
-y = np.arange(geo_model_subduction.grid.regular_grid.extent[2], geo_model_subduction.grid.regular_grid.extent[3] + spacing, spacing)
+extent = geo_model_subduction.grid.regular_grid.extent
+x = np.arange(extent[0], extent[1] + spacing, spacing)
+y = np.arange(extent[2], extent[3] + spacing, spacing)
 X, Y = np.meshgrid(x, y)
 
 # Define elevation (z) based on x, creating a simple mountain range
@@ -193,7 +198,10 @@ topography_points = np.vstack((X.ravel(), Y.ravel(), Z.ravel())).T
 # %%
 
 # Set topography from numpy array
-gp.set_topography_from_arrays(grid=geo_model_subduction.grid, xyz_vertices=topography_points)
+gp.set_topography_from_arrays(
+    grid=geo_model_subduction.grid,
+    xyz_vertices=topography_points
+)
 
 # %%
 
@@ -208,7 +216,7 @@ gpv.plot_2d(geo_model_subduction, show_topography=True, show_boundaries=False)
 # %%
 
 # Display 3d plot of final model
-gpv.plot_3d(geo_model_subduction, show_topography=True, image=True)
+gpv.plot_3d(geo_model_subduction, show_topography=True)
 
 # sphinx_gallery_thumbnail_number = -1
 

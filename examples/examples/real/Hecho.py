@@ -4,9 +4,9 @@ Hecho, Spanish Pyrenees
 
 The Hecho Group turbidites, Spanish Pyrenees
 
-This model is part of a geomodeling benchmarking effort; a full publication describing the
-benchmark suite is still pending. It is defined on a local, outcrop-scale grid a few meters
-across, with nine stratigraphic horizons offset by three faults.
+This model is part of a geomodeling benchmarking effort; a full publication describing
+the benchmark suite is still pending. It is defined on a local, outcrop-scale grid a few
+meters across, with nine stratigraphic horizons offset by three faults.
 """
 
 import os
@@ -20,6 +20,28 @@ import pandas as pn
 # Importing gempy
 import gempy as gp
 import gempy_viewer as gpv
+
+# sphinx_gallery_start_ignore
+import matplotlib.pyplot as plt
+
+
+def legend_outside():
+    """Move the data legend of each open section to the right of its axes."""
+    for num in plt.get_fignums():
+        for ax in plt.figure(num).axes:
+            legend = ax.get_legend()
+            if legend is None:
+                continue
+            labels = [text.get_text() for text in legend.get_texts()]
+            ax.legend(
+                legend.legend_handles,
+                labels,
+                loc='upper left',
+                bbox_to_anchor=(1.01, 1.0),
+                ncols=2 if len(labels) > 8 else 1,
+                frameon=False
+            )
+# sphinx_gallery_end_ignore
 
 # %%
 # Loading surface points from repository:
@@ -43,7 +65,11 @@ for letter in range(1, 10):
         header=0
     ))
 
-# Also faults
+# %%
+# Also faults: each of the three comes from its own file, with one surface name per
+# fault.
+
+# %%
 for f in range(1, 4):
     fault_df = pn.read_csv(
         filepath_or_buffer=data_path + '/F' + str(f) + 'Line.csv',
@@ -54,7 +80,10 @@ for f in range(1, 4):
     fault_df['surface'] = 'f' + str(f)
     dfs.append(fault_df)
 
+# %%
 # We put all the surface points together, since that's how gempy likes it:
+
+# %%
 surface_points = pn.concat(dfs, sort=True)
 surface_points.reset_index(inplace=True, drop=False)
 surface_points.tail()
@@ -70,8 +99,8 @@ orientations = pn.read_csv(
     names=['X', 'Y', 'Z', 'G_x', 'G_z', '_'],
     header=0
 )
-# Orientation needs to belong to a surface. This is mainly to categorize to which series belong and to
-# use the same color
+# Orientation needs to belong to a surface. This is mainly to categorize to which
+# series belong and to use the same color
 orientations['surface'] = 0
 
 # We fill the missing direction with a dummy value:
@@ -96,7 +125,9 @@ orientations.dropna(inplace=True)
 # Suggested resolution: 0.05m (grid size 321 x 21 x 91)
 # 
 # %%
+# The points and orientations go into GemPy tables, which share one name-to-id map:
 
+# %%
 surface_points_table = gp.data.SurfacePointsTable.from_arrays(
     x=surface_points['X'].values,
     y=surface_points['Y'].values,
@@ -104,6 +135,10 @@ surface_points_table = gp.data.SurfacePointsTable.from_arrays(
     names=surface_points['surface'].values.astype(str)
 )
 
+# %%
+# The orientations table reuses the map of the surface points table:
+
+# %%
 orientations_table = gp.data.OrientationsTable.from_arrays(
     x=orientations['X'].values,
     y=orientations['Y'].values,
@@ -112,9 +147,14 @@ orientations_table = gp.data.OrientationsTable.from_arrays(
     G_y=orientations['G_y'].values,
     G_z=orientations['G_z'].values,
     names=orientations['surface'].values.astype(str),
-    name_id_map=surface_points_table.name_id_map  # ! Make sure that ids and names are shared
+    # ! Make sure that ids and names are shared
+    name_id_map=surface_points_table.name_id_map
 )
 
+# %%
+# The tables build the structural frame, and the frame builds the model:
+
+# %%
 structural_frame = gp.data.StructuralFrame.from_data_tables(
     surface_points=surface_points_table,
     orientations=orientations_table
@@ -127,6 +167,10 @@ geo_model = gp.create_geomodel(
     structural_frame=structural_frame
 )
 
+# %%
+# A section grid along the model gives a vertical slice to plot later:
+
+# %%
 gp.set_section_grid(
     grid=geo_model.grid,
     section_dict={
@@ -162,6 +206,9 @@ for fn in f_names:
 
 # %% 
 gpv.plot_2d(geo_model)
+# sphinx_gallery_start_ignore
+legend_outside()
+# sphinx_gallery_end_ignore
 
 # %%
 # By default all surfaces belong to one unique series.
@@ -203,12 +250,20 @@ geo_model.interpolation_options.kernel_options.range *= 0.2
 
 # %%
 # Explanation of model characteristics and adjustments
-# This model has characteristics that make it difficult to get the right default values:
+#
+# This model has characteristics that make it difficult to get the right default
+# values:
+#
 # - It is large, and we want high resolution
-# - Some series have a large conditional number (i.e., the model input is not very stable)
+# - Some series have a large conditional number (i.e., the model input is not very
+#   stable)
+#
 # To address these issues:
+#
 # - Reduce the chunk size during evaluation to trade speed for memory
-# - Reduce the std of the error parameter in octree refinement, which evaluates fewer voxels but may leave some without refinement
+# - Reduce the std of the error parameter in octree refinement, which evaluates fewer
+#   voxels but may leave some without refinement
+#
 # Enable debugging options to help tune these parameters.
 
 # %%
@@ -228,13 +283,28 @@ gp.compute_model(
 
 # %% 
 gpv.plot_2d(geo_model, cell_number=[10], series_n=3, show_scalar=True)
+# sphinx_gallery_start_ignore
+legend_outside()
+# sphinx_gallery_end_ignore
 
 # %% 
 gpv.plot_2d(geo_model, cell_number=[10], show_data=True)
+# sphinx_gallery_start_ignore
+legend_outside()
+# sphinx_gallery_end_ignore
 
 # %%
 gpv.plot_2d(geo_model, section_names=['section'], show_data=True)
+# sphinx_gallery_start_ignore
+legend_outside()
+# sphinx_gallery_end_ignore
 
 # %%
-# sphinx_gallery_thumbnail_number = 3
+
+# sphinx_gallery_start_ignore
+# the whole 613,000-cell grid: too heavy for the interactive view
+PYVISTA_GALLERY_FORCE_STATIC = True
+# sphinx_gallery_end_ignore
 gpv.plot_3d(geo_model, kwargs_plot_structured_grid={'opacity': .2})
+
+# sphinx_gallery_thumbnail_number = 5

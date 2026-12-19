@@ -15,29 +15,36 @@ kernel needed for GemPy's forward gravity computation.
 # Geophysics preprocessing builds on the centered grid (see the Grids tutorial in the
 # Advanced section) to precompute the constant part of forward physical computations,
 # such as gravity:
-
+#
 # .. math::
-
-#     F_z = G_{\rho} ||| x \ln(y+r) + y \ln (x+r) - z \arctan (\frac{x y}{z r}) |^{x_2}_{x_1}|^{y_2}_{y_1}|^{
-#     z_2}_{z_1}
-
-
+#
+#     F_z = G_{\rho} ||| x \ln(y+r) + y \ln (x+r) - z \arctan (\frac{x y}{z r})
+#     |^{x_2}_{x_1}|^{y_2}_{y_1}|^{z_2}_{z_1}
+#
 # where we can compress the grid-dependent terms as
-
+#
 # .. math::
-
-#     t_z = ||| x \ln (y+r) + y \ln (x+r)-z \arctan ( \frac{x y}{z r} ) |^{x_2}_{x_1}|^{y_2}_{y_1}|^{z_2}_{z_1}
-
+#
+#     t_z = ||| x \ln (y+r) + y \ln (x+r)-z \arctan ( \frac{x y}{z r} )
+#     |^{x_2}_{x_1}|^{y_2}_{y_1}|^{z_2}_{z_1}
+#
 # By doing this decomposition and keeping the grid constant, we can compute the forward
 # gravity with a single operation:
-
+#
 # .. math::
-
+#
 #     F_z = G_{\rho} \cdot t_z
-
 
 # %%
 
+# sphinx_gallery_start_ignore
+import sys
+
+import matplotlib
+
+if not (hasattr(sys, "ps1") or sys.flags.interactive):
+    matplotlib.use("Agg")  # no window when run as a script or by sphinx-gallery
+# sphinx_gallery_end_ignore
 # Importing gempy
 import gempy as gp
 
@@ -80,34 +87,31 @@ gravity_gradient
 #
 
 # %% 
-a, b, c = centered_grid.kernel_grid_centers, centered_grid.left_voxel_edges, centered_grid.right_voxel_edges
+centers = centered_grid.kernel_grid_centers
+left_edges = centered_grid.left_voxel_edges
+right_edges = centered_grid.right_voxel_edges
 tz = gravity_gradient
 
-# %% 
-fig = plt.figure(figsize=(13, 7))
-plt.quiver(a[:, 0].reshape(11, 11, 21)[5, :, :].ravel(),
-           a[:, 2].reshape(11, 11, 21)[:, 5, :].ravel(),
-           np.zeros(231),
-           tz.reshape(11, 11, 21)[5, :, :].ravel(), label='$t_z$', alpha=.3
-           )
+# %%
+# For the plots we take one vertical slice (index 5) of the 11 x 11 x 21 grid and unpack
+# the arrays once:
 
-plt.plot(a[:, 0].reshape(11, 11, 21)[5, :, :].ravel(),
-         a[:, 2].reshape(11, 11, 21)[:, 5, :].ravel(), 'o', alpha=.3, label='Centers')
+# %%
+x = centers[:, 0].reshape(11, 11, 21)[5, :, :].ravel()
+z = centers[:, 2].reshape(11, 11, 21)[:, 5, :].ravel()
+left_x = left_edges[:, 0].reshape(11, 11, 21)[5, :, :].ravel()
+up_z = left_edges[:, 2].reshape(11, 11, 21)[:, 5, :].ravel()
+right_x = right_edges[:, 0].reshape(11, 11, 21)[5, :, :].ravel()
+down_z = right_edges[:, 2].reshape(11, 11, 21)[5, :, :].ravel()
+tz_slice = tz.reshape(11, 11, 21)[5, :, :].ravel()
 
-plt.plot(a[:, 0].reshape(11, 11, 21)[5, :, :].ravel() - b[:, 0].reshape(11, 11, 21)[5, :, :].ravel(),
-         a[:, 2].reshape(11, 11, 21)[:, 5, :].ravel(), '.', alpha=.3, label='Lefts')
-
-plt.plot(a[:, 0].reshape(11, 11, 21)[5, :, :].ravel(),
-         a[:, 2].reshape(11, 11, 21)[:, 5, :].ravel() - b[:, 2].reshape(11, 11, 21)[:, 5, :].ravel(), '.', alpha=.6,
-         label='Ups')
-
-plt.plot(a[:, 0].reshape(11, 11, 21)[5, :, :].ravel() + c[:, 0].reshape(11, 11, 21)[5, :, :].ravel(),
-         a[:, 2].reshape(11, 11, 21)[:, 5, :].ravel(), '.', alpha=.3, label='Rights')
-
-plt.plot(a[:, 0].reshape(11, 11, 21)[5, :, :].ravel(),
-         a[:, 2].reshape(11, 11, 21)[:, 5, :].ravel() + c[:, 2].reshape(11, 11, 21)[5, :, :].ravel(), '.', alpha=.3,
-         label='Downs')
-
+# %%
+plt.quiver(x, z, np.zeros(231), tz_slice, label='$t_z$', alpha=.3)
+plt.plot(x, z, 'o', alpha=.3, label='Centers')
+plt.plot(x - left_x, z, '.', alpha=.3, label='Lefts')
+plt.plot(x, z - up_z, '.', alpha=.6, label='Ups')
+plt.plot(x + right_x, z, '.', alpha=.3, label='Rights')
+plt.plot(x, z + down_z, '.', alpha=.3, label='Downs')
 plt.xlim(-200, 200)
 plt.ylim(-200, 0)
 plt.legend()
@@ -115,28 +119,30 @@ plt.show()
 
 # %%
 # Just the quiver:
-# 
+#
 
 # %%
-fig = plt.figure(figsize=(13, 7))
-plt.quiver(a[:, 0].reshape(11, 11, 21)[5, :, :].ravel(),
-           a[:, 2].reshape(11, 11, 21)[:, 5, :].ravel(),
-           np.zeros(231),
-           tz.reshape(11, 11, 21)[5, :, :].ravel()
-           )
+plt.figure()
+plt.quiver(x, z, np.zeros(231), tz_slice)
 plt.show()
 
 # %%
 # Remember this is happening always in 3D:
-# 
+#
 
 # %%
 fig = plt.figure()
 ax = fig.add_subplot(111, projection='3d')
 
-ax.scatter(a[:, 0], a[:, 1], a[:, 2], c=tz)
+ax.scatter(centers[:, 0], centers[:, 1], centers[:, 2], c=tz)
 
 ax.set_xlabel('X Label')
 ax.set_ylabel('Y Label')
 ax.set_zlabel('Z Label')
+# sphinx_gallery_start_ignore
+ax.xaxis.labelpad = ax.yaxis.labelpad = ax.zaxis.labelpad = 10   # clear of the ticks
+ax.set_box_aspect(None, zoom=0.8)
+# sphinx_gallery_end_ignore
 plt.show()
+
+# sphinx_gallery_thumbnail_number = 3
