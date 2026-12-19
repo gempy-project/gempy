@@ -180,13 +180,16 @@ geo_model.interpolation_options.evaluation_options.octree_error_threshold = 0.5
 geo_model.interpolation_options.evaluation_options.evaluation_chunk_size = 50_000
 
 # %%
-# Computing the model with the adjusted settings
+# Computing the model with the adjusted settings. The octree root follows the model's
+# 22 x 10 x 2.6 km extent, so the finest level holds millions of cells: PyKeOps evaluates
+# the kernel without building it in memory, which is what makes this model practical.
 geo_model.interpolation_options.mesh_extraction = False
 gp.compute_model(
     geo_model,
     engine_config=gp.data.GemPyEngineConfig(
         backend=gp.data.AvailableBackends.PYTORCH,
         use_gpu=True,
+        use_pykeops=True,
         dtype="float64"
     )
 )
