@@ -53,7 +53,8 @@ def compute_model(gempy_model: GeoModel, engine_config: Optional[GemPyEngineConf
                     engine_backend=engine_config.backend,
                     use_gpu=engine_config.use_gpu,
                     dtype=engine_config.dtype,
-                    grads=engine_config.compute_grads
+                    grads=engine_config.compute_grads,
+                    use_pykeops=engine_config.use_pykeops
                 )
             except RuntimeError:
                 if engine_config.use_gpu and os.getenv("GEMPY_GPU_FALLBACK", "False") == "True":
@@ -63,7 +64,8 @@ def compute_model(gempy_model: GeoModel, engine_config: Optional[GemPyEngineConf
                         engine_backend=engine_config.backend,
                         use_gpu=False,
                         dtype=engine_config.dtype,
-                        grads=engine_config.compute_grads
+                        grads=engine_config.compute_grads,
+                        use_pykeops=engine_config.use_pykeops
                     )
                 else:
                     raise
