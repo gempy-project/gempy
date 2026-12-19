@@ -15,7 +15,7 @@ contiguity check and the grade-tonnage curve that informs the cut-off.
                        shell and grade-tonnage helpers), ``scipy`` (the maximum-flow
                        solver of the shell and connected components),
                        ``torch`` (the estimate rebuilt by the project helper),
-                       ``matplotlib`` (figures)
+                       ``matplotlib`` (figures), ``pyvista`` (the 3D view)
    :Maturity: alpha
    :Maintained in: the ``gempy_plugins`` repository, not core GemPy
 
@@ -258,6 +258,44 @@ axes[-1].legend(handles=legend.legend_handles + [BOUNDARY],
                 loc='upper left', bbox_to_anchor=(1.01, 1.), fontsize=8, frameon=False)
 
 # %%
+# The shell and the retained cells in 3D. The shell is a cell mask. To draw it as a
+# surface, ``cell_data_to_point_data`` averages the mask onto the cell corners and
+# ``contour([0.5])`` draws where it crosses one half. The shell reaches the model top,
+# so the surface is its floor. It is deepest in the west, where the shell meets the
+# model edge, and rises in the east wall. The retained cells sit on it, coloured by the
+# estimate and clipped at y = 22 m to show the floor. The averaging smooths the floor,
+# so a few cells poke through it; it is for display, and the test uses the cells. The
+# camera is raised 20 degrees to look down on it. The cells are drawn unlit
+# (``lighting=False``), so their colours match the bar.
+# :ref:`Page 15 <sphx_glr_tutorials_d_resource_estimation_o15_3d_resource_model.py>` explains each PyVista call.
+
+# %%
+import pyvista as pv
+
+from gempy_plugins.resource_reporting.plotting import to_pyvista_grid
+
+grid = to_pyvista_grid(bm, {'shell': shell.mask.astype(float),      # float: a bool mask would average to 0 or 1
+                            'retained': extraction.mask, 'cu': bm.fields['cu']})
+floor = grid.cell_data_to_point_data().contour([.5], scalars='shell')
+retained = grid.threshold(.5, scalars='retained').clip(normal='y', origin=(0., SECTION[1], 0.), invert=False,
+                                                       crinkle=True)
+plotter = pv.Plotter(window_size=(900, 600))
+plotter.add_mesh(floor, color='#9e9e9e', show_edges=True, edge_color='#5e5e5e', label='floor of the shell')
+plotter.add_mesh(retained, scalars='cu', cmap='viridis', clim=(0., CHOICES['cap_pct']), lighting=False,
+                 show_edges=True, edge_color='#4d4d4d', scalar_bar_args=dict(
+                     title='Cu (%)', vertical=True, position_x=.87, position_y=.42, height=.46, fmt='%.1f'))
+plotter.add_mesh(pv.Plane(center=(FAULT_BLOCK_BOUNDARY_X_M, 20., 50.), direction=(1., 0., 0.), i_size=100.,
+                          j_size=40.).extract_feature_edges(), color='k', line_width=2, label='fault-block boundary')
+plotter.add_mesh(pv.Box(bm.extent).outline(), color='#4d4d4d')
+plotter.add_legend(bcolor='w', face='rectangle', loc='upper left', size=(.26, .09)).SetPosition(.01, .82)
+plotter.add_title('Constraining shell floor and retained cells (clipped at y = 22 m)', font_size=11)
+plotter.show_axes()
+plotter.camera_position = [(225., -190., 195.), (50., 20., 48.), (0., 0., 1.)]   # position, focal point, up
+plotter.camera.elevation = 20.                             # look down on the floor
+plotter.camera.zoom(.9)                                    # keep the raised box clear of the title
+plotter.show()
+
+# %%
 # The grade-tonnage curve
 # -----------------------
 # The curve shows tonnes and mean grade above each cut-off (``T1-4.3(i)``). Drawn for
@@ -338,7 +376,7 @@ for cat in (Category.MEASURED, Category.INDICATED, Category.INFERRED):
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
-for package in ("gempy", "gempy_engine", "gempy_plugins", "numpy", "scipy", "torch", "matplotlib"):
+for package in ("gempy", "gempy_engine", "gempy_plugins", "numpy", "scipy", "torch", "matplotlib", "pyvista"):
     try:
         installed = version(package)
     except PackageNotFoundError:

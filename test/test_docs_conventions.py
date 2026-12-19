@@ -38,6 +38,16 @@ KNOWN_PLUGIN_EXAMPLES = {
     "tutorials/d_resource_estimation/l12_extrapolation.py",
     "tutorials/d_resource_estimation/m13_statement_and_run_record.py",
     "tutorials/d_resource_estimation/n14_industrial_minerals.py",
+    "tutorials/d_resource_estimation/o15_3d_resource_model.py",
+    "tutorials/e_meshing/a01_surface_meshes.py",
+    "tutorials/e_meshing/b02_watertight_and_joint_meshes.py",
+    "tutorials/e_meshing/c03_tetrahedral_volume_meshes.py",
+    "tutorials/e_meshing/d04_volumes_and_tonnage.py",
+    "tutorials/f_geological_space/a01_geological_metric.py",
+    "tutorials/f_geological_space/b02_local_anisotropy_maps.py",
+    "tutorials/f_geological_space/c03_embeddings_and_tetrahedra.py",
+    "tutorials/f_geological_space/d04_anisotropy_and_the_estimate.py",
+    "tutorials/f_geological_space/e05_micro_anisotropy.py",
 }
 
 REQUIRED_FIELDS = ("Install", "Beyond core GemPy", "Maturity", "Maintained in")
