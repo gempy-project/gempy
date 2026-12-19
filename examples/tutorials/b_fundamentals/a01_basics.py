@@ -80,6 +80,17 @@ geo_model.surface_points_copy
 geo_model.orientations_copy
 
 # %%
+# Each orientation constrains the gradient of its group's scalar field at one place.
+# Two kinds of input contradict each other:
+#
+# - two orientations at the same location in one group;
+# - close orientations of different surfaces of one group that disagree.
+#
+# One field cannot have two dips at one place. Such input makes the interpolation
+# weights large and the model fragile in float32, so check for it before modelling.
+# The ``nugget`` column is not a fix for it (see :doc:`/numerical_robustness`).
+
+# %%
 # Each structural element is internally tracked by a numeric ID. Note these aren't the
 # small, sequential IDs used to color the lithology block in plots -- they're derived
 # directly from each element's name and used for tracking identity regardless of
@@ -128,6 +139,13 @@ gp.set_is_fault(geo_model, ["Fault_Series"])
 
 # %%
 geo_model.structural_frame.fault_relations
+
+# %%
+# Let a fault offset only the groups it actually cuts, that is, groups with data on both
+# of its sides: where all of a group's data lie on one side, the result is numerically
+# fragile today and changes with pending GemPy releases. Keep surface points clear of the fault
+# surface, more than about 1e-4 of the model size away: in float32 a point closer than
+# that can end up on the wrong side of the fault (see :doc:`/numerical_robustness`).
 
 # %%
 # Building structural elements and groups directly

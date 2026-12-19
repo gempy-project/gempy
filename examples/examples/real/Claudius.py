@@ -158,9 +158,12 @@ gp.set_is_fault(geo_model, [geo_model.structural_frame.get_group_by_name('Fault1
 print(geo_model)
 
 # %%
-# We are going to increase the smoothness (nugget) of the data to increase
-# the conditional number of the matrix:
-# 
+# We increase the nugget of the surface points to 0.01. This smooths the
+# surfaces: the points no longer have to be honoured exactly, which suits
+# uncertain or noisy picks. A larger nugget also lowers the condition number
+# of the matrix, but that is not a reason to raise it: the condition number
+# does not show whether a model is accurate (see :doc:`/numerical_robustness`).
+#
 
 # %% 
 gp.modify_surface_points(geo_model, nugget=0.01)
