@@ -24,10 +24,12 @@ EXEMPT = {
 KNOWN_PLUGIN_EXAMPLES = {
     "tutorials/c_advanced/c03_kriging.py",
     "tutorials/c_advanced/d04_topology.py",
+    "tutorials/d_resource_estimation/a01_metallic_resource.py",
+    "tutorials/d_resource_estimation/b02_industrial_mineral_quality.py",
 }
 
 REQUIRED_FIELDS = ("Install", "Beyond core GemPy", "Maturity", "Maintained in")
-ALLOWED_MATURITY = {"stable", "wip"}
+ALLOWED_MATURITY = {"stable", "beta", "alpha", "wip"}
 
 _ADMONITION = re.compile(r"^\.\. admonition:: Requirements\s*$", re.MULTILINE)
 _BUILT_WITH = re.compile(r"^# Built with\s*\n# ([-=^~\"'`#*+])\1{3,}\s*$", re.MULTILINE)
@@ -144,7 +146,7 @@ def test_checker_accepts_compliant_source():
     [
         ((".. admonition:: Requirements", ".. note::"), "no '.. admonition:: Requirements'"),
         (("   :Maturity: wip\n", ""), "':Maturity:'"),
-        (("   :Maturity: wip", "   :Maturity: beta"), "Maturity must be one of"),
+        (("   :Maturity: wip", "   :Maturity: experimental"), "Maturity must be one of"),
         (("   :Maintained in: the", "   :Maintainer: the"), "':Maintained in:'"),
         (("   :class: note\n", ""), "':class: note'"),
         (("# Built with\n# ----------\n", ""), "'# Built with'"),

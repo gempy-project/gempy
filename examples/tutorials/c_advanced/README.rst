@@ -8,7 +8,7 @@ Several of these tutorials use ``gempy_plugins``, a separate package that is mai
 its own repository rather than by the core GemPy developers, and which can change on its own
 release schedule. Each plugin tutorial opens with a **Requirements** box that gives the exact
 ``pip install`` command (including the plugin extra), every package it needs beyond core GemPy
-and what that package is used for, the maturity of the plugin module (``stable`` or ``wip``),
+and what that package is used for, the maturity of the plugin module (``stable``, ``beta``, ``alpha`` or ``wip``),
 and where it is maintained. Each one also ends with a **Built with** cell that prints the
 package versions the page was generated with. See :ref:`optional_plugins` for the list of
 plugin extras.
