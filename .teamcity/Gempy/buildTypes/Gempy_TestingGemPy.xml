@@ -98,7 +98,7 @@ venv/bin/python -m pytest --teamcity -v]]></param>
       <extension id="BUILD_EXT_6" type="pullRequests">
         <parameters>
           <param name="authenticationType" value="token" />
-          <param name="filterAuthorRole" value="EVERYBODY" />
+          <param name="filterAuthorRole" value="MEMBER" />
           <param name="ignoreDrafts" value="true" />
           <param name="providerType" value="github" />
           <param name="secure:accessToken" value="credentialsJSON:4df4bdb0-1278-4834-a702-18ae3a286003" />
