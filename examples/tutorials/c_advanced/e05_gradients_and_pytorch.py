@@ -259,7 +259,7 @@ def crossing_z(phi, value):
     """z (m) where phi crosses value, by linear interpolation between well samples."""
     difference = phi - value
     positive = difference > 0
-    above = np.asarray(positive.detach() if torch.is_tensor(phi) else positive)
+    above = np.asarray(positive.detach().cpu() if torch.is_tensor(phi) else positive)
     i = int(np.flatnonzero(above[1:] != above[:-1])[0])
     weight = (value - phi[i]) / (phi[i + 1] - phi[i])
     return float(WELL_Z[i]) + weight * float(WELL_Z[i + 1] - WELL_Z[i])
@@ -303,7 +303,7 @@ pd.Series({
 z_t = float(crossing_z(phi_t, levels_t[0]).detach())
 pd.Series({
     'max |field float32 - field float64| along the well':
-        f'{np.abs(phi_t.detach().numpy() - phi_np).max():.1e}',
+        f'{np.abs(phi_t.detach().cpu().numpy() - phi_np).max():.1e}',
     'field range (float64)': round(float(np.ptp(phi_np)), 2),
     'top of sandstone at W, numpy float64 (m)': round(z_np, 3),
     'top of sandstone at W, PyTorch float32 (m)': round(z_t, 3),
@@ -326,7 +326,7 @@ transform = model.input_transform
 SHIFT = torch.tensor(transform.position, dtype=torch.float32)
 SCALE = float(transform.scale[0])
 SP_M = torch.tensor(sp_world, dtype=torch.float32)   # engine order: T0..T7, then B0..B5
-rescaled = ((SP_M + SHIFT) * SCALE).numpy()
+rescaled = ((SP_M + SHIFT) * SCALE).cpu().numpy()
 pd.Series({
     'isotropic scale': np.allclose(transform.scale, SCALE),
     'rotation': str(transform.rotation),
@@ -362,7 +362,7 @@ phi, contact_values = run_engine(sp_m)
 CHOSEN_Z = (-120., -180., -330.)          # three depths in the well
 rows = [WELL_Z.tolist().index(z) for z in CHOSEN_Z]
 jacobian = np.stack([
-    torch.autograd.grad(phi[r], sp_m, retain_graph=True)[0][:, 2].numpy()
+    torch.autograd.grad(phi[r], sp_m, retain_graph=True)[0][:, 2].cpu().numpy()
     for r in rows
 ])
 
@@ -427,7 +427,7 @@ _ = ax.legend(loc='lower right')
 # raise the point 1 m, the contact at W rises 0.5 m.
 
 # %%
-sensitivity = torch.autograd.grad(depth, sp_m)[0].numpy()
+sensitivity = torch.autograd.grad(depth, sp_m)[0].cpu().numpy()
 order = np.argsort(-np.abs(sensitivity[:, 2]))
 top6 = order[:6]
 print(f'sum of d depth/dz over all points: {sensitivity[:, 2].sum():.3f}')
