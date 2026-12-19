@@ -244,8 +244,8 @@
             "enabled": false,
             "align_to_macro": true,
             "kernel_range": 1.0,
-            "kernel_type": "matern_5_2",
-            "nugget": 0.0,
+            "kernel_type": "matern_3_2",
+            "nugget": 1e-6,
             "preserve_macro_points": true,
             "strength": 1.0
         },
