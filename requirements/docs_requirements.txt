@@ -12,3 +12,8 @@ liquid-earth-sdk
 wellpathpy
 
 openpyxl
+
+# subsurface I/O and MODFLOW export tutorials (h08, i09)
+omf
+omfvista
+flopy
