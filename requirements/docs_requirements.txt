@@ -14,10 +14,14 @@ wellpathpy
 
 openpyxl
 
-# subsurface I/O and MODFLOW export tutorials (h08, i09)
-omf
+# subsurface I/O and MODFLOW export tutorials (h08, i09). omf 2.0 pre-releases (picked by
+# --pre) dropped the 1.x element classes, such as SurfaceElement, that the h08 tutorial uses
+omf<2
 omfvista
 flopy
+
+# remeshing in the tetrahedral volume mesh tutorial (d_meshing/d04)
+mmgpy
 
 # tutorial tables and interactive 3D scenes (pyvista DynamicScraper)
 pandas
