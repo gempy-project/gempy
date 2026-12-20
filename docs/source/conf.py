@@ -222,6 +222,8 @@ html_css_files = ['gempy.css']
 html_js_files = ['gempy.js']
 
 html_static_path = ['_static']
+# Files copied as-is to the site root: redirect stubs for pages that moved
+html_extra_path = ['_extra']
 html_favicon = '_static/logos/favicon.ico'
 
 # endregion
