@@ -24,4 +24,7 @@ pandas
 trame
 trame-vtk
 trame-vuetify
+# PyVista >= 0.49 exports the vtk.js scenes through this plugin; without it the
+# Interactive tabs silently fall back to the static image
+trame-pyvista
 nest_asyncio2

@@ -1,7 +1,7 @@
 -r base-requirements.txt
 
 gstools
-gempy_plugins>=2026.0.3
+gempy_plugins>=2026.2.0
 
 # for data download
 pooch
