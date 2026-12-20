@@ -8,16 +8,20 @@ model. It covers the covariance model, its length scale and anisotropy, the fini
 feature basis, seeds, and the statistics of many realizations. Simulations like these
 carry the spatial uncertainty of grades, porosity or density into every later step.
 
-.. admonition:: Requirements
-   :class: note
+.. card:: Requirements
+   :class-card: gp-requirements
 
-   :Install: ``pip install "gempy_plugins[geological-simulation,geological-simulation-viz]"``
-   :Beyond core GemPy: ``gempy_plugins`` (the example model, the coordinates and
-                       ``GaussianFieldSimulator``), ``torch`` (the simulator's arrays),
-                       ``scipy`` (the graph behind the coordinates), ``matplotlib``
-                       (2D figures), ``pyvista`` (3D figures)
-   :Maturity: beta
-   :Maintained in: the ``gempy_plugins`` repository, not core GemPy
+   :bdg-info:`beta` :bdg-secondary-line:`runs in about 6 s`
+   :bdg-secondary-line:`maintained in gempy_plugins`
+
+   .. code-block:: bash
+
+      pip install "gempy_plugins[geological-simulation,geological-simulation-viz]"
+
+   **Beyond core GemPy:** ``gempy_plugins`` (the example model, the coordinates and
+   ``GaussianFieldSimulator``), ``torch`` (the simulator's arrays), ``scipy`` (the
+   graph behind the coordinates), ``matplotlib`` (2D figures), ``pyvista`` (3D
+   figures), ``pandas`` (the result tables)
 
 .. admonition:: Before this page
    :class: tip
@@ -38,46 +42,83 @@ carry the spatial uncertainty of grades, porosity or density into every later st
 # every later section dashed.
 
 # %%
+import numpy as np
+import pandas as pd
+# sphinx_gallery_start_ignore
 import sys
 
 import matplotlib
 
 if not (hasattr(sys, 'ps1') or sys.flags.interactive):
     matplotlib.use('Agg')   # no window when run as a script or by sphinx-gallery
-
+# sphinx_gallery_end_ignore
 import matplotlib.pyplot as plt
-import numpy as np
 import pyvista as pv
+from matplotlib.colors import ListedColormap
 
-from gempy_plugins.property_estimation.examples.geological_models import make_geological_model
-from gempy_plugins.property_estimation.gaussian_fields import GaussianCovariance, GaussianFieldSimulator
+from gempy_plugins.property_estimation.examples.geological_models import (
+    make_geological_model,
+)
+from gempy_plugins.property_estimation.gaussian_fields import (
+    GaussianCovariance, GaussianFieldSimulator,
+)
 from gempy_plugins.property_estimation.geological_coordinates import (
-    AnisotropicGraph, GeologicalEmbedding, GeologicalMetricField)
+    AnisotropicGraph, GeologicalEmbedding, GeologicalMetricField,
+)
 
+# %%
+# Every choice of the page sits in one dictionary; the table lists them.
+
+# %%
 CHOICES = dict(
     resolution=(50, 12, 50), unit='lower',      # cells of 2 m x 3.3 m x 2 m
     length_scale_m=6.,          # L of the covariance, the page's main field
     n_frequencies=512,          # size of the finite feature basis
     basis_seed=0, seed=7,       # draw the basis frequencies, then the realizations
     realizations=200,           # for the statistics
-    anisotropy_ratio=4,         # horizontal range / vertical range in the anisotropy section
+    anisotropy_ratio=4,  # horizontal range / vertical range in the anisotropy section
 )
-print('\n'.join(f"{name:<18} {value}" for name, value in CHOICES.items()))
+L, N_FREQ = CHOICES['length_scale_m'], CHOICES['n_frequencies']
+SEED, RATIO = CHOICES['seed'], CHOICES['anisotropy_ratio']
+pd.Series(CHOICES, name='value', dtype=object).to_frame()
+
+# %%
+# Build the model and read its grid: the shape, the extent and the cell size. ``J`` is
+# the mid-y row of cells, the section of every 2D figure.
+
+# %%
 model = make_geological_model('folded', resolution=CHOICES['resolution'])
-L, F, SEED, RATIO = (CHOICES[key] for key in ('length_scale_m', 'n_frequencies', 'seed', 'anisotropy_ratio'))
-shape, extent = tuple(int(n) for n in model.grid.dense_grid.resolution), np.asarray(model.grid.dense_grid.extent)
+dense = model.grid.dense_grid
+shape, extent = tuple(int(n) for n in dense.resolution), np.asarray(dense.extent)
 spacing = (extent[1::2] - extent[::2]) / shape
 J = shape[1] // 2                                    # the section of every 2D figure
 y_section = extent[2] + (J + .5) * spacing[1]
 XZ = extent[[0, 1, 4, 5]]
 
+# %%
+# ``cell_grid`` turns one full-grid field into PyVista cells of the unit, for the 3D
+# views. The 2D helpers ``show_section`` (one x-z section with the unit outlined) and
+# ``panels`` (sections side by side with one color bar), and the 3D ``finish`` (title,
+# axes, camera), are hidden here and kept in the downloaded script.
 
+# %%
+def cell_grid(values, offset=(0., 0., 0.)):
+    """PyVista cells of the unit holding one field; other cells removed."""
+    image = pv.ImageData(dimensions=np.array(shape) + 1, spacing=spacing,
+                         origin=extent[::2] + offset)
+    values = np.nan_to_num(np.asarray(values, float).reshape(shape), nan=-99.)
+    image.cell_data['value'] = values.ravel(order='F')
+    return image.threshold(-98., scalars='value')
+
+
+# sphinx_gallery_start_ignore
 def show_section(ax, values, title, clim=(-2.5, 2.5), cmap='RdBu_r'):
     """The x-z section at y_section of a full-grid field, unit outline in black."""
     values = np.asarray(values, float).reshape(shape)[:, J, :].T
-    image = ax.imshow(values, origin='lower', extent=XZ, cmap=cmap, vmin=clim[0], vmax=clim[1],
-                      interpolation='nearest')
-    ax.contour(np.isfinite(values), levels=[.5], origin='lower', extent=XZ, colors='k', linewidths=.8)
+    image = ax.imshow(values, origin='lower', extent=XZ, cmap=cmap, vmin=clim[0],
+                      vmax=clim[1], interpolation='nearest')
+    ax.contour(np.isfinite(values), levels=[.5], origin='lower', extent=XZ, colors='k',
+               linewidths=.8)
     ax.set(xlabel='x (m)', ylabel='z (m)', title=title, ylim=(26, 80), aspect='equal')
     return image
 
@@ -85,21 +126,14 @@ def show_section(ax, values, title, clim=(-2.5, 2.5), cmap='RdBu_r'):
 def panels(fields, titles, suptitle, rows=1):
     """Sections side by side (``rows`` rows) with one shared color bar."""
     cols = len(fields) // rows
-    fig, axes = plt.subplots(rows, cols, figsize=(4.4 * cols + 1.2, 2.2 * rows + .6), sharex=True, sharey=True,
-                             layout='constrained', squeeze=False)
+    fig, axes = plt.subplots(rows, cols, figsize=(4.4 * cols + 1.2, 2.2 * rows + .6),
+                             sharex=True, sharey=True, squeeze=False)
     for ax, values, title in zip(axes.flat, fields, titles):
         image = show_section(ax, values, title)
         ax.label_outer()
     fig.colorbar(image, ax=axes, shrink=.8, label='simulated value (standard units)')
     fig.suptitle(suptitle)
     return axes
-
-
-def cell_grid(values, offset=(0., 0., 0.)):
-    """PyVista cells of the unit holding one field; other cells removed."""
-    image = pv.ImageData(dimensions=np.array(shape) + 1, spacing=spacing, origin=extent[::2] + offset)
-    image.cell_data['value'] = np.nan_to_num(np.asarray(values, float).reshape(shape), nan=-99.).ravel(order='F')
-    return image.threshold(-98., scalars='value')
 
 
 def finish(plotter, title, camera, focus):
@@ -110,21 +144,35 @@ def finish(plotter, title, camera, focus):
     plotter.show()
 
 
-BAR = dict(title='Value (std. units)', vertical=True, position_x=.84, position_y=.25, width=.05, height=.5,
-           fmt='%.1f', n_labels=3)
+BAR = dict(title='Value (std. units)', vertical=True, position_x=.84, position_y=.25,
+           width=.05, height=.5, fmt='%.1f', n_labels=3)
+# sphinx_gallery_end_ignore
+
+
+# %%
+# The section of the model's lithology at mid y, with the ``lower`` unit picked out.
+
+# %%
 elements = model.structural_frame.structural_elements
-lith = model.solutions.raw_arrays.lith_block.reshape(shape)[:, J, :].T        # unit ids 1, 2, 3 from the top
-chosen = lith == 1 + [e.name for e in elements].index(CHOICES['unit'])
-fig, ax = plt.subplots(figsize=(7.5, 5.4), layout='constrained')
-ax.imshow(lith, origin='lower', extent=XZ, alpha=np.where(chosen, 1., .3), interpolation='nearest',
-          cmap=matplotlib.colors.ListedColormap([e.color for e in elements]))
-for e in elements:
-    ax.fill([], [], color=e.color, alpha=1. if e.name == CHOICES['unit'] else .3, label=f"'{e.name}'")
+lith_block = model.solutions.raw_arrays.lith_block.reshape(shape)
+lith = lith_block[:, J, :].T                    # unit ids 1, 2, 3 from the top
+chosen = lith == 1 + [element.name for element in elements].index(CHOICES['unit'])
+fig, ax = plt.subplots()
+ax.imshow(lith, origin='lower', extent=XZ, alpha=np.where(chosen, 1., .3),
+          interpolation='nearest',
+          cmap=ListedColormap([element.color for element in elements]))
 ax.contour(chosen, levels=[.5], origin='lower', extent=XZ, colors='k', linewidths=.8)
-ax.plot([0, 100, 100, 0, 0], [26, 26, 80, 80, 26], 'k--', lw=1, label='window of later sections')
+ax.plot([0, 100, 100, 0, 0], [26, 26, 80, 80, 26], 'k--', lw=1,
+        label='window of later sections')
 ax.set(xlabel='x (m)', ylabel='z (m)', aspect='equal',
-       title=f"The folded model, section y = {y_section:.1f} m, '{CHOICES['unit']}' unit highlighted")
-_ = ax.legend(loc='lower right', fontsize=9)
+       title=f"The folded model, section y = {y_section:.1f} m, "
+             f"'{CHOICES['unit']}' unit highlighted")
+# sphinx_gallery_start_ignore
+for element in elements:                        # legend patches, one per unit
+    ax.fill([], [], color=element.color, label=f"'{element.name}'",
+            alpha=1. if element.name == CHOICES['unit'] else .3)
+_ = ax.legend(loc='upper left', bbox_to_anchor=(1.02, 1))
+# sphinx_gallery_end_ignore
 
 # %%
 # The covariance model
@@ -132,13 +180,15 @@ _ = ax.legend(loc='lower right', fontsize=9)
 # ``GaussianCovariance`` is the Gaussian model ``C(h) = variance * exp(-h^2 / (2 L^2))``.
 # ``L`` is a length scale, not a range: the covariance drops to 5 % at about
 # ``2.45 L``. GSTools writes ``exp(-(pi/4) (h/len_scale)^2)``, so its ``len_scale``
-# is ``1.25 L``. The fields here have mean 0 and variance 1; rescale them for a real property.
+# is ``1.25 L``. The fields here have mean 0 and variance 1; rescale them for a real
+# property.
 
 # %%
 h = np.linspace(0., 40., 200)
-fig, ax = plt.subplots(figsize=(7.5, 4.2), layout='constrained')
-for scale, color in zip((3., L, 12.), ('tab:green', 'tab:blue', 'tab:purple')):
-    ax.plot(h, GaussianCovariance(length_scale=scale)(h), color=color, label=f'L = {scale:g} m')
+fig, ax = plt.subplots()
+for scale, color in zip((3., L, 12.), ('C3', 'C0', 'C4')):
+    ax.plot(h, GaussianCovariance(length_scale=scale)(h), color=color,
+            label=f'L = {scale:g} m')
     ax.axvline(np.sqrt(2 * np.log(20)) * scale, color=color, ls=':', lw=1)
 ax.axhline(.05, color='grey', ls='--', lw=.8, label='5 % of the variance')
 ax.set(xlabel='separation h (m)', ylabel='covariance C(h) (standard units squared)',
@@ -157,10 +207,15 @@ _ = ax.legend()
 metric = GeologicalMetricField.from_gempy(model, CHOICES['unit'], anisotropy_ratio=1)
 graph = AnisotropicGraph.from_metric(metric)
 euclidean = GeologicalEmbedding.from_constant_metric(graph)
-print(f"{len(euclidean.coordinates)} unit cells, {len(np.unique(euclidean.component_ids))} connected piece(s), "
-      f"coordinate span (m): {np.ptp(euclidean.coordinates, axis=0).round(1)}")
-print("equal to centered cell centers:", np.allclose(
-    euclidean.coordinates, graph.positions - graph.positions.mean(axis=0), atol=1e-4))
+span = np.ptp(euclidean.coordinates, axis=0).round(1)
+centered = graph.positions - graph.positions.mean(axis=0)
+pd.Series({
+    'unit cells': len(euclidean.coordinates),
+    'connected piece(s)': len(np.unique(euclidean.component_ids)),
+    'coordinate span x, y, z (m)': tuple(span),
+    'equal to centered cell centers': np.allclose(euclidean.coordinates, centered,
+                                                  atol=1e-4),
+}, name='value', dtype=object).to_frame()
 
 # %%
 # One realization
@@ -171,22 +226,41 @@ print("equal to centered cell centers:", np.allclose(
 # section: the field is continuous in all three directions, including y.
 
 # %%
-simulator = GaussianFieldSimulator(euclidean, GaussianCovariance(length_scale=L), n_frequencies=F,
-                                   basis_seed=CHOICES['basis_seed'])
+simulator = GaussianFieldSimulator(
+    euclidean, GaussianCovariance(length_scale=L), n_frequencies=N_FREQ,
+    basis_seed=CHOICES['basis_seed'],
+)
 first = simulator.simulate(realizations=1, seed=SEED)
 field = first.to_grid(0)
-print(f"values: {tuple(first.values.shape)}, grid: {field.shape}, "
-      f"range {np.nanmin(field):.2f} to {np.nanmax(field):.2f}")
-fig, ax = plt.subplots(figsize=(8, 4.6), layout='constrained')
-image = show_section(ax, field, f'One realization, L = {L:g} m, section y = {y_section:.1f} m')
+pd.Series({
+    'values': tuple(first.values.shape),
+    'grid': field.shape,
+    'range': f'{np.nanmin(field):.2f} to {np.nanmax(field):.2f}',
+}, name='shape or value', dtype=object).to_frame()
+
+# %%
+# The realization on the section at mid y.
+
+# %%
+fig, ax = plt.subplots()
+image = show_section(ax, field, f'One realization, L = {L:g} m, '
+                                f'section y = {y_section:.1f} m')
 _ = fig.colorbar(image, ax=ax, shrink=.8, label='simulated value (standard units)')
+
+# %%
+# The same realization in 3D, cut open at y = 20 m.
+
+# %%
 unit_cells = cell_grid(field)
-plotter = pv.Plotter(window_size=(900, 600))
-plotter.add_mesh(unit_cells.clip(normal='y', origin=(0., 20., 0.), invert=False, crinkle=True),
+plotter = pv.Plotter()
+plotter.add_mesh(unit_cells.clip(normal='y', origin=(0., 20., 0.), invert=False,
+                                 crinkle=True),
                  scalars='value', cmap='RdBu_r', clim=(-2.5, 2.5), lighting=False,
                  scalar_bar_args=BAR)
-plotter.show_bounds(xtitle='x (m)', ytitle='y (m)', ztitle='z (m)', font_size=12, n_xlabels=3, n_ylabels=2,
-                    n_zlabels=3, fmt='%.0f', location='outer')
+# sphinx_gallery_start_ignore
+plotter.show_bounds(xtitle='x (m)', ytitle='y (m)', ztitle='z (m)', font_size=12,
+                    n_xlabels=3, n_ylabels=2, n_zlabels=3, fmt='%.0f', location='outer')
+# sphinx_gallery_end_ignore
 finish(plotter, f"One realization in the '{CHOICES['unit']}' unit, cut at y = 20 m",
        (-75., -150., 140.), (50., 30., 50.))
 
@@ -199,8 +273,12 @@ finish(plotter, f"One realization in the '{CHOICES['unit']}' unit, cut at y = 20
 
 # %%
 scales = (3., L, 12.)
-_ = panels([GaussianFieldSimulator(euclidean, GaussianCovariance(length_scale=scale), n_frequencies=F)
-            .simulate(seed=SEED).to_grid(0) for scale in scales], [f'L = {scale:g} m' for scale in scales],
+fields = [
+    GaussianFieldSimulator(euclidean, GaussianCovariance(length_scale=scale),
+                           n_frequencies=N_FREQ).simulate(seed=SEED).to_grid(0)
+    for scale in scales
+]
+_ = panels(fields, [f'L = {scale:g} m' for scale in scales],
            f'Same seeds, three length scales, section y = {y_section:.1f} m')
 
 # %%
@@ -213,25 +291,52 @@ _ = panels([GaussianFieldSimulator(euclidean, GaussianCovariance(length_scale=sc
 # compact when isotropic, flat sheets (long in x and y, thin in z) when anisotropic.
 
 # %%
-flat_metric = GeologicalMetricField.from_gradients(metric.positions, np.tile([0., 0., 1.], (len(metric.positions), 1)),
-                                                   metric.active_mask.reshape(shape), anisotropy_ratio=RATIO)
-flat = GeologicalEmbedding.from_constant_metric(AnisotropicGraph.from_metric(flat_metric))
-print("coordinate span (m):", np.ptp(flat.coordinates, axis=0).round(1), "(x and y divided by", RATIO, ")")
-flat_sim = GaussianFieldSimulator(flat, GaussianCovariance(length_scale=L), n_frequencies=F)
+vertical = np.tile([0., 0., 1.], (len(metric.positions), 1))
+flat_metric = GeologicalMetricField.from_gradients(
+    metric.positions, vertical, metric.active_mask.reshape(shape),
+    anisotropy_ratio=RATIO,
+)
+flat_graph = AnisotropicGraph.from_metric(flat_metric)
+flat = GeologicalEmbedding.from_constant_metric(flat_graph)
+pd.Series(np.ptp(flat.coordinates, axis=0).round(1), index=['x', 'y', 'z'],
+          name=f'coordinate span (m), x and y divided by {RATIO}').to_frame()
+
+# %%
+# The same seeds on the stretched coordinates, against the isotropic field above.
+
+# %%
+flat_sim = GaussianFieldSimulator(flat, GaussianCovariance(length_scale=L),
+                                  n_frequencies=N_FREQ)
 flat_field = flat_sim.simulate(seed=SEED).to_grid(0)
 _ = panels([field, flat_field], ['isotropic', f'horizontal {RATIO}:1'],
            f'Isotropic against horizontal anisotropy, L = {L:g} m, same seeds')
-plotter = pv.Plotter(window_size=(900, 600))
-for values, dx, label in ((field, 0., 'isotropic'), (flat_field, 115., f'horizontal {RATIO}:1')):
+
+# %%
+# In 3D, the cells above +1 of both fields, side by side (the anisotropic unit shifted
+# 115 m in x), inside a faint shell of the unit.
+
+# %%
+plotter = pv.Plotter()
+for values, dx, label in ((field, 0., 'isotropic'),
+                          (flat_field, 115., f'horizontal {RATIO}:1')):
     cells = cell_grid(values, offset=(dx, 0., 0.))
-    plotter.add_mesh(cells.threshold(1., scalars='value'), color='#c0392b', show_edges=True, edge_color='#6e1f17',
+    plotter.add_mesh(cells.threshold(1., scalars='value'), color='#c0392b',
+                     show_edges=True, edge_color='#6e1f17',
                      label='cells above +1 (standard units)' if dx == 0. else None)
-    plotter.add_mesh(cells.extract_surface(algorithm='dataset_surface'), color='grey', opacity=.12,
-                     label="'lower' unit" if dx == 0. else None)
-    plotter.add_point_labels([(50. + dx, 20., 84.)], [label], font_size=14, shape_opacity=.6, always_visible=True)
-plotter.add_ruler((0., 0., 20.), (100., 0., 20.), title='x (m)', number_labels=3, label_format='%.0f')
-plotter.add_legend(bcolor='white', border=True, face='rectangle', size=(.4, .1)).SetPosition(.56, .04)
-finish(plotter, 'Cells above one standard deviation (each unit 100 m by 40 m)', (107., -250., 170.), (107., 20., 52.))
+    plotter.add_mesh(cells.extract_surface(algorithm='dataset_surface'), color='grey',
+                     opacity=.12, label="'lower' unit" if dx == 0. else None)
+    # sphinx_gallery_start_ignore
+    plotter.add_point_labels([(50. + dx, 20., 84.)], [label], font_size=14,
+                             shape_opacity=.6, always_visible=True)
+    # sphinx_gallery_end_ignore
+# sphinx_gallery_start_ignore
+plotter.add_ruler((0., 0., 20.), (100., 0., 20.), title='x (m)', number_labels=3,
+                  label_format='%.0f')
+plotter.add_legend(bcolor='white', border=True, face='rectangle',
+                   size=(.4, .1)).SetPosition(.56, .04)
+# sphinx_gallery_end_ignore
+finish(plotter, 'Cells above one standard deviation (each unit 100 m by 40 m)',
+       (107., -250., 170.), (107., 20., 52.))
 
 # %%
 # The finite feature basis
@@ -242,8 +347,12 @@ finish(plotter, 'Cells above one standard deviation (each unit 100 m by 40 m)', 
 
 # %%
 counts = (8, 64, 1024)
-_ = panels([GaussianFieldSimulator(euclidean, GaussianCovariance(length_scale=L), n_frequencies=count)
-            .simulate(seed=SEED).to_grid(0) for count in counts], [f'n_frequencies = {count}' for count in counts],
+fields = [
+    GaussianFieldSimulator(euclidean, GaussianCovariance(length_scale=L),
+                           n_frequencies=count).simulate(seed=SEED).to_grid(0)
+    for count in counts
+]
+_ = panels(fields, [f'n_frequencies = {count}' for count in counts],
            f'Three basis sizes, L = {L:g} m, section y = {y_section:.1f} m')
 
 # %%
@@ -252,25 +361,49 @@ _ = panels([GaussianFieldSimulator(euclidean, GaussianCovariance(length_scale=L)
 # anisotropic. That is the scatter at a fixed distance below. More frequencies shrink
 # it; ``basis_seed`` moves it. The variance at zero separation is exactly 1 for every
 # basis. Each four times more frequencies cut the RMS error by about 35 to 60 %.
+#
+# The check compares the covariance of the cell nearest the unit center with every cell
+# within 25 m of it.
 
 # %%
-center = int(np.argmin(np.linalg.norm(euclidean.coordinates, axis=1)))      # cell nearest the unit center
-distance = np.linalg.norm(euclidean.coordinates - euclidean.coordinates[center], axis=1)
+coords = euclidean.coordinates
+center = int(np.argmin(np.linalg.norm(coords, axis=1)))  # cell nearest the unit center
+distance = np.linalg.norm(coords - coords[center], axis=1)
 pick = np.flatnonzero(distance < 25.)
 target = GaussianCovariance(length_scale=L)(distance[pick])
-fig, ax = plt.subplots(figsize=(8, 4.5), layout='constrained')
-print(f"{'n_frequencies':>14}{'basis_seed':>12}{'RMS error':>11}{'max |error|':>13}{'variance at h = 0':>19}")
-for count, color in zip((32, 128, 512, 2048), ('tab:red', 'tab:orange', 'tab:blue', 'tab:green')):
+
+# %%
+# Four basis sizes, two basis seeds each, against the model covariance.
+
+# %%
+rows, actual = [], {}
+for count in (32, 128, 512, 2048):
     for basis_seed in (0, 1):
-        sim = GaussianFieldSimulator(euclidean, GaussianCovariance(length_scale=L), n_frequencies=count,
-                                     basis_seed=basis_seed, dtype='float64')
-        actual = sim.finite_covariance(np.array([center]), pick).numpy()[0]
-        print(f"{count:>14}{basis_seed:>12}{np.sqrt(np.mean((actual - target) ** 2)):>11.3f}"
-              f"{np.abs(actual - target).max():>13.3f}{actual[distance[pick] == 0][0]:>19.3f}")
-        if basis_seed == 0 and count in (32, 2048):
-            ax.scatter(distance[pick], actual, s=3, color=color, alpha=.4, label=f'basis, n_frequencies = {count}')
-ax.plot(h[h < 25], GaussianCovariance(length_scale=L)(h[h < 25]), 'k', lw=2, label='model C(h)')
-ax.set(xlabel='separation from the center cell (m)', ylabel='covariance (standard units squared)',
+        sim = GaussianFieldSimulator(
+            euclidean, GaussianCovariance(length_scale=L), n_frequencies=count,
+            basis_seed=basis_seed, dtype='float64',
+        )
+        basis = sim.finite_covariance(np.array([center]), pick).numpy()[0]
+        actual[count, basis_seed], error = basis, basis - target
+        rows.append({'n_frequencies': count, 'basis_seed': basis_seed,
+                     'RMS error': np.sqrt(np.mean(error ** 2)),
+                     'max |error|': np.abs(error).max(),
+                     'variance at h = 0': basis[distance[pick] == 0][0]})
+pd.DataFrame(rows).set_index(['n_frequencies', 'basis_seed']).round(3)
+
+# %%
+# The covariance of the smallest and the largest basis, cell by cell, against the
+# model.
+
+# %%
+fig, ax = plt.subplots()
+for count, color in ((32, 'C2'), (2048, 'C3')):
+    ax.scatter(distance[pick], actual[count, 0], s=3, color=color, alpha=.4,
+               label=f'basis, n_frequencies = {count}')
+ax.plot(h[h < 25], GaussianCovariance(length_scale=L)(h[h < 25]), 'k', lw=2,
+        label='model C(h)')
+ax.set(xlabel='separation from the center cell (m)',
+       ylabel='covariance (standard units squared)',
        title=f'Covariance of a finite basis against the model, L = {L:g} m')
 _ = ax.legend(markerscale=4)
 
@@ -284,21 +417,38 @@ _ = ax.legend(markerscale=4)
 # covariance and differ only in where the patches fall.
 
 # %%
-many = simulator.simulate(realizations=CHOICES['realizations'], seed=SEED).values.numpy()
+R = CHOICES['realizations']
+many = simulator.simulate(realizations=R, seed=SEED).values.numpy()
 three = simulator.simulate(realizations=3, seed=SEED).values.numpy()
 other = simulator.simulate(realizations=1, seed=SEED + 1).values.numpy()
-print(f"first 3 of 200 against a run of 3: max difference {np.abs(many[:3] - three).max():.1e}")
-print(f"correlation with seed {SEED + 1}:         {np.corrcoef(many[0], other[0])[0, 1]:+.2f}")
-grids = simulator.simulate(realizations=4, seed=SEED)          # four realizations side by side in 3D
-plotter = pv.Plotter(window_size=(900, 600))
+pd.Series({
+    f'first 3 of {R} against a run of 3: max difference':
+        f'{np.abs(many[:3] - three).max():.1e}',
+    f'correlation with seed {SEED + 1}': f'{np.corrcoef(many[0], other[0])[0, 1]:+.2f}',
+}, name='value').to_frame()
+
+# %%
+# Four realizations side by side in 3D, each cut open at y = 20 m.
+
+# %%
+grids = simulator.simulate(realizations=4, seed=SEED)
+plotter = pv.Plotter()
 for r, (dx, dz) in enumerate(((0., 70.), (120., 70.), (0., 0.), (120., 0.))):
     cells = cell_grid(grids.to_grid(r), offset=(dx, 0., dz))
-    plotter.add_mesh(cells.clip(normal='y', origin=(0., 20., 0.), invert=False, crinkle=True), scalars='value',
-                     cmap='RdBu_r', clim=(-2.5, 2.5), lighting=False, scalar_bar_args=BAR)
-    plotter.add_point_labels([(50. + dx, 40., 86. + dz)], [f'realization {r}'], font_size=12,
-                             shape_opacity=.6, always_visible=True)
-plotter.add_ruler((0., 20., 24.), (100., 20., 24.), title='x (m)', number_labels=3, label_format='%.0f')
-finish(plotter, f'Four realizations, seed {SEED}, cut at y = 20 m (each unit 100 m long)',
+    plotter.add_mesh(cells.clip(normal='y', origin=(0., 20., 0.), invert=False,
+                                crinkle=True),
+                     scalars='value', cmap='RdBu_r', clim=(-2.5, 2.5), lighting=False,
+                     scalar_bar_args=BAR)
+    # sphinx_gallery_start_ignore
+    plotter.add_point_labels([(50. + dx, 40., 86. + dz)], [f'realization {r}'],
+                             font_size=12, shape_opacity=.6, always_visible=True)
+    # sphinx_gallery_end_ignore
+# sphinx_gallery_start_ignore
+plotter.add_ruler((120., 20., 24.), (220., 20., 24.), title='x (m)', number_labels=3,
+                  label_format='%.0f')
+# sphinx_gallery_end_ignore
+finish(plotter, f'Four realizations, seed {SEED}, cut at y = 20 m '
+                f'(each unit 100 m long)',
        (-10., -310., 290.), (135., 30., 72.))
 
 # %%
@@ -311,24 +461,47 @@ finish(plotter, f'Four realizations, seed {SEED}, cut at y = 20 m (each unit 100
 # only a few ranges wide, so its mean and variance scatter, more so for larger ``L``.
 
 # %%
-R = len(many)
 mean_cell, var_cell = many.mean(axis=0), many.var(axis=0)
-for name, values, noise in (('mean', mean_cell, 1 / np.sqrt(R)), ('variance', var_cell, np.sqrt(2 / R))):
-    print(f"per-cell {name:<9} average {values.mean():+.3f}, std {values.std():.3f} (expected {noise:.3f})")
-for scale in scales:        # 5th to 95th percentiles, over realizations, of the unit mean and variance
-    draws = GaussianFieldSimulator(euclidean, GaussianCovariance(length_scale=scale), n_frequencies=F).simulate(
-        realizations=R, seed=SEED).values.numpy()
+pd.DataFrame({
+    'average': [mean_cell.mean(), var_cell.mean()],
+    'std over cells': [mean_cell.std(), var_cell.std()],
+    'expected std': [1 / np.sqrt(R), np.sqrt(2 / R)],
+}, index=pd.Index(['per-cell mean', 'per-cell variance'], name=f'{R} realizations'),
+).round(3)
+
+# %%
+# One realization's unit mean and variance, 5th to 95th percentiles over the
+# realizations, for the three length scales.
+
+# %%
+rows = {}
+for scale in scales:
+    sim = GaussianFieldSimulator(euclidean, GaussianCovariance(length_scale=scale),
+                                 n_frequencies=N_FREQ)
+    draws = sim.simulate(realizations=R, seed=SEED).values.numpy()
     (m5, v5), (m95, v95) = np.percentile([draws.mean(1), draws.var(1)], [5, 95], axis=1)
-    print(f"L = {scale:>4g} m: one realization's unit mean {m5:+.2f} to {m95:+.2f}, variance {v5:.2f} to {v95:.2f}")
+    rows[f'L = {scale:g} m'] = {'unit mean, 5 %': m5, 'unit mean, 95 %': m95,
+                                'unit variance, 5 %': v5, 'unit variance, 95 %': v95}
+pd.DataFrame(rows).T.round(2)
+
+# %%
+# The per-cell mean and variance on the section.
+
+# %%
 on_grid = np.full(np.prod(shape), np.nan)
-fig, axes = plt.subplots(1, 2, figsize=(11, 3.6), layout='constrained')
-for ax, values, title, center, label in (
+fig, axes = plt.subplots(1, 2)
+for ax, values, title, middle, label in (
         (axes[0], mean_cell, f'mean of {R} realizations', 0., 'mean (standard units)'),
-        (axes[1], var_cell, f'variance of {R} realizations', 1., 'variance (standard units squared)')):
+        (axes[1], var_cell, f'variance of {R} realizations', 1.,
+         'variance (standard units squared)')):
     on_grid[euclidean.node_indices] = values
-    image = show_section(ax, on_grid, title, clim=(center - .4, center + .4), cmap='PuOr_r')
+    image = show_section(ax, on_grid, title, clim=(middle - .4, middle + .4),
+                         cmap='PuOr_r')
     fig.colorbar(image, ax=ax, shrink=.8, label=label)
 _ = fig.suptitle(f'Ensemble statistics, L = {L:g} m, section y = {y_section:.1f} m')
+# sphinx_gallery_start_ignore
+fig.set_size_inches(11, 3.6)
+# sphinx_gallery_end_ignore
 
 # %%
 # The experimental variogram
@@ -336,39 +509,78 @@ _ = fig.suptitle(f'Ensemble statistics, L = {L:g} m, section y = {y_section:.1f}
 # The variogram ``gamma(h) = variance - C(h)`` is the usual check. We pair unit cells
 # along x up to 30 m apart, and along z up to 20 m (the unit is 30 m thick). Half the
 # mean squared difference over all pairs and realizations is the experimental
-# variogram. Dashed lines are the finite basis's own variogram, from ``finite_covariance``.
-# The points follow the dashed curves, which sit close to the model. More realizations
-# bring them to the dashed curves, not to the model; only more ``n_frequencies`` closes
-# that gap. The isotropic x and z model curves coincide; anisotropic x rises four times slower.
+# variogram. Dashed lines are the finite basis's own variogram, from
+# ``finite_covariance``. The points follow the dashed curves, which sit close to the
+# model. More realizations bring them to the dashed curves, not to the model; only more
+# ``n_frequencies`` closes that gap. The isotropic x and z model curves coincide;
+# anisotropic x rises four times slower.
+#
+# ``basis_variogram`` evaluates the basis at one cell pair per lag.
 
 # %%
 def basis_variogram(sim, embedding, axis, lags):
-    """1 - finite_covariance for one cell pair per lag (for a given basis it depends only on the lag)."""
+    """1 - finite_covariance for one cell pair per lag (for a given basis it depends
+    only on the lag)."""
     ijk = np.array(np.unravel_index(embedding.node_indices, shape)).T
     node_of, step = {tuple(v): n for n, v in enumerate(ijk)}, np.eye(3, dtype=int)[axis]
-    pairs = [next((n, node_of[k]) for n, v in enumerate(ijk) if (k := tuple(v + lag * step)) in node_of)
+    pairs = [next((n, node_of[k]) for n, v in enumerate(ijk)
+                  if (k := tuple(v + lag * step)) in node_of)
              for lag in lags]
-    return np.array([1. - float(sim.finite_covariance(np.array([a]), np.array([b]))[0, 0]) for a, b in pairs])
+    covariance = [sim.finite_covariance(np.array([a]), np.array([b]))[0, 0]
+                  for a, b in pairs]
+    return 1. - np.array([float(value) for value in covariance])
 
 
-fig, axes = plt.subplots(1, 2, figsize=(12, 5.4), sharey=True, layout='constrained')
-for ax, sim, embedding, title, scales in ((axes[0], simulator, euclidean, 'isotropic', (L, L)),
-                                          (axes[1], flat_sim, flat, f'horizontal {RATIO}:1', (RATIO * L, L))):
+# %%
+# ``experimental_variogram`` averages over all cell pairs of the realizations.
+
+# %%
+def experimental_variogram(grids, axis, lags):
+    """Half the mean squared difference of cells ``lag`` apart along ``axis``."""
+    along = np.moveaxis(grids, axis + 1, -1)                  # this axis last
+    return np.array([.5 * np.nanmean((along[..., lag:] - along[..., :-lag]) ** 2)
+                     for lag in lags])
+
+
+# %%
+# Both variograms for the isotropic and the anisotropic simulator, along x and z.
+
+# %%
+cases = {'isotropic': (simulator, euclidean, (L, L)),
+         f'horizontal {RATIO}:1': (flat_sim, flat, (RATIO * L, L))}
+LAGS = {0: np.arange(1, 16), 2: np.arange(1, 11)}       # the unit is 15 cells thick
+curves = {}
+for title, (sim, embedding, _) in cases.items():
     result = sim.simulate(realizations=R, seed=SEED)
-    grids = np.stack([result.to_grid(r) for r in range(R)])           # (realizations, nx, ny, nz)
-    for axis, color, scale in ((0, 'tab:blue', scales[0]), (2, 'tab:red', scales[1])):
-        name, lags = 'xyz'[axis], np.arange(1, 16 if axis == 0 else 11)     # the unit is 15 cells thick
-        ax.plot(h[h < 31], 1 - GaussianCovariance(length_scale=scale)(h[h < 31]), color=color, lw=1.5,
-                label=f"model along {name} (scale {scale:g} m)")
-        ax.plot(lags * spacing[axis], basis_variogram(sim, embedding, axis, lags), '--', color=color, lw=1,
-                label=f"finite basis along {name}")
-        along = np.moveaxis(grids, axis + 1, -1)                      # this axis last
-        experimental = [.5 * np.nanmean((along[..., lag:] - along[..., :-lag]) ** 2) for lag in lags]
-        ax.plot(lags * spacing[axis], experimental, 'o', color=color, ms=4, label=f"experimental along {name}")
+    # (realizations, nx, ny, nz)
+    grids = np.stack([result.to_grid(r) for r in range(R)])
+    for axis, lags in LAGS.items():
+        curves[title, axis] = (experimental_variogram(grids, axis, lags),
+                               basis_variogram(sim, embedding, axis, lags))
+
+# %%
+# The model, the finite basis and the experimental points, per direction.
+
+# %%
+fig, axes = plt.subplots(1, 2, sharey=True)
+for ax, (title, (_, _, axis_scales)) in zip(axes, cases.items()):
+    for (axis, lags), color, scale in zip(LAGS.items(), ('C0', 'C2'), axis_scales):
+        name, experimental, basis = 'xyz'[axis], *curves[title, axis]
+        model_gamma = 1 - GaussianCovariance(length_scale=scale)(h[h < 31])
+        ax.plot(h[h < 31], model_gamma, color=color, lw=1.5,
+                label=f'model along {name} (scale {scale:g} m)')
+        ax.plot(lags * spacing[axis], basis, '--', color=color, lw=1,
+                label=f'finite basis along {name}')
+        ax.plot(lags * spacing[axis], experimental, 'o', color=color, ms=4,
+                label=f'experimental along {name}')
     ax.set(xlabel='lag (m)', title=title)
-    ax.legend(fontsize=8, loc='upper center', bbox_to_anchor=(.5, -.14), ncol=2)
 axes[0].set_ylabel('semivariance (standard units squared)')
-_ = fig.suptitle(f'Variograms of {CHOICES["realizations"]} realizations against the model, L = {L:g} m')
+_ = fig.suptitle(f'Variograms of {R} realizations against the model, L = {L:g} m')
+# sphinx_gallery_start_ignore
+fig.set_size_inches(11, 5)
+for ax in axes:
+    ax.legend(loc='upper center', bbox_to_anchor=(.5, -.2), ncol=2)
+# sphinx_gallery_end_ignore
 
 # %%
 # The same field on geological coordinates
@@ -380,22 +592,39 @@ _ = fig.suptitle(f'Variograms of {CHOICES["realizations"]} realizations against 
 # from the Euclidean ones, with the same covariance and seeds. Dotted lines are
 # bedding form lines from the GemPy scalar field. On the right the patches bend with
 # them; on the left they stay horizontal and cut across the dipping limbs.
+#
+# The table holds the projection diagnostics, one row per connected piece.
 
 # %%
-geological = GeologicalEmbedding.from_gempy(model, CHOICES['unit'], anisotropy_ratio=RATIO, stencil_radius=3)
-print(f"{geological.coordinates.shape[1]}-D coordinates; projection diagnostics:", geological.diagnostics)
-geo_fields = GaussianFieldSimulator(geological, GaussianCovariance(length_scale=L),
-                                    n_frequencies=F).simulate(realizations=2, seed=SEED)
+geological = GeologicalEmbedding.from_gempy(model, CHOICES['unit'],
+                                            anisotropy_ratio=RATIO, stencil_radius=3)
+pd.DataFrame(geological.diagnostics).rename_axis('connected piece').round(3)
+
+# %%
+# Two realizations on each set of coordinates, and the form lines: the two horizons
+# and four levels of the scalar field between them.
+
+# %%
+geo_sim = GaussianFieldSimulator(geological, GaussianCovariance(length_scale=L),
+                                 n_frequencies=N_FREQ)
+geo_fields = geo_sim.simulate(realizations=2, seed=SEED)
 flat_fields = flat_sim.simulate(realizations=2, seed=SEED)
-output = model.solutions.octrees_output[0].outputs[0]                # the stratigraphic scalar field
+output = model.solutions.octrees_output[0].outputs[0]   # the stratigraphic scalar field
 scalar = output.exported_fields_dense_grid.scalar_field.reshape(shape)[:, J, :].T
-form_lines = np.linspace(*np.sort(output.scalar_field_at_sp)[:2], 6)  # the two horizons and four between
+form_lines = np.linspace(*np.sort(output.scalar_field_at_sp)[:2], 6)
+
+# %%
+# Euclidean on the left, geological on the right, with the form lines dotted.
+
+# %%
+kinds = (f'Euclidean, horizontal {RATIO}:1', f'geological, {RATIO}:1 along bedding')
 axes = panels([f.to_grid(r) for r in range(2) for f in (flat_fields, geo_fields)],
-              [f'{kind}, realization {r}' for r in range(2)
-               for kind in (f'Euclidean, horizontal {RATIO}:1', f'geological, {RATIO}:1 along bedding')],
-              f'Same covariance and seeds, L = {L:g} m, y = {y_section:.1f} m, dotted: bedding form lines', rows=2)
+              [f'{kind}, realization {r}' for r in range(2) for kind in kinds],
+              f'Same covariance and seeds, L = {L:g} m, y = {y_section:.1f} m, '
+              f'dotted: bedding form lines', rows=2)
 for ax in axes.flat:
-    ax.contour(scalar, levels=form_lines, origin='lower', extent=XZ, colors='k', linewidths=.6, linestyles=':')
+    ax.contour(scalar, levels=form_lines, origin='lower', extent=XZ, colors='k',
+               linewidths=.6, linestyles=':')
 
 # %%
 # Choices made here
@@ -438,13 +667,26 @@ import sys
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
-for package in ("gempy", "gempy_engine", "gempy_plugins", "torch", "numpy", "scipy", "matplotlib", "pyvista"):
+
+def package_row(package):
+    """Installed metadata and imported module of one package."""
     try:
         installed = version(package)
     except PackageNotFoundError:
-        installed = "not installed"
+        installed = 'not installed'
     module = sys.modules.get(package)
     source = getattr(module, '__file__', None)
-    imported = ("not imported" if module is None else
-                f"{getattr(module, '__version__', '?')} ({Path(source).parent if source else 'no file'})")
-    print(f"{package:<15} installed metadata {installed:<40} imported {imported}")
+    imported = 'not imported' if module is None else getattr(module, '__version__', '?')
+    folder = str(Path(source).parent) if source else 'no file'
+    return {'installed metadata': installed, 'imported': imported, 'folder': folder}
+
+
+# %%
+# One row per package.
+
+# %%
+packages = ('gempy', 'gempy_engine', 'gempy_plugins', 'torch', 'numpy', 'scipy',
+            'pandas', 'matplotlib', 'pyvista')
+pd.DataFrame({package: package_row(package) for package in packages}).T
+
+# sphinx_gallery_thumbnail_number = 4
