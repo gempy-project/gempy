@@ -14,7 +14,7 @@ fault-block boundaries.
                        ``gstools`` (variogram models, kriging and simulation),
                        ``scipy`` (neighbour search around conditioning data),
                        ``gempy_viewer``, ``pyvista`` and ``matplotlib`` (2-D and 3-D plots)
-   :Maturity: stable
+   :Maturity: beta
    :Maintained in: the ``gempy_plugins`` repository, not core GemPy
 """
 
