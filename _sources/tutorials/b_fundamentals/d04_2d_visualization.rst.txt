@@ -56,11 +56,29 @@ Model setup
 The model below is the same simple fault model used throughout these
 tutorials: two fault blocks, each with the same four-layer stratigraphy.
 
-.. GENERATED FROM PYTHON SOURCE LINES 31-56
+.. GENERATED FROM PYTHON SOURCE LINES 31-36
 
 .. code-block:: Python
 
     data_path = 'https://raw.githubusercontent.com/cgre-aachen/gempy_data/master/'
+    path_to_data = data_path + "/data/input_data/getting_started/"
+    hash_points = "4cdd54cd510cf345a583610585f2206a2936a05faaae05595b61febfc0191563"
+    hash_orientations = "7ba1de060fc8df668d411d0207a326bc94a6cdca9f5fe2ed511fd4db6b3f3526"
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 37-38
+
+``create_geomodel`` downloads both CSV files and checks them against the hashes:
+
+.. GENERATED FROM PYTHON SOURCE LINES 40-53
+
+.. code-block:: Python
 
     geo_model = gp.create_geomodel(
         project_name='tutorial_2d_visualization',
@@ -68,12 +86,34 @@ tutorials: two fault blocks, each with the same four-layer stratigraphy.
         resolution=[100, 100, 40],
         refinement=4,
         importer_helper=gp.data.ImporterHelper(
-            path_to_orientations=data_path + "/data/input_data/getting_started/simple_fault_model_orientations.csv",
-            path_to_surface_points=data_path + "/data/input_data/getting_started/simple_fault_model_points.csv",
-            hash_surface_points="4cdd54cd510cf345a583610585f2206a2936a05faaae05595b61febfc0191563",
-            hash_orientations="7ba1de060fc8df668d411d0207a326bc94a6cdca9f5fe2ed511fd4db6b3f3526"
+            path_to_orientations=path_to_data + "simple_fault_model_orientations.csv",
+            path_to_surface_points=path_to_data + "simple_fault_model_points.csv",
+            hash_surface_points=hash_points,
+            hash_orientations=hash_orientations,
         )
     )
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Surface points hash:  4cdd54cd510cf345a583610585f2206a2936a05faaae05595b61febfc0191563
+    Orientations hash:  7ba1de060fc8df668d411d0207a326bc94a6cdca9f5fe2ed511fd4db6b3f3526
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 54-55
+
+The four layers are stacked in one series and the fault gets its own:
+
+.. GENERATED FROM PYTHON SOURCE LINES 57-67
+
+.. code-block:: Python
 
     gp.map_stack_to_surfaces(
         gempy_model=geo_model,
@@ -88,13 +128,6 @@ tutorials: two fault blocks, each with the same four-layer stratigraphy.
 
 
 
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Surface points hash:  4cdd54cd510cf345a583610585f2206a2936a05faaae05595b61febfc0191563
-    Orientations hash:  7ba1de060fc8df668d411d0207a326bc94a6cdca9f5fe2ed511fd4db6b3f3526
 
 
 .. raw:: html
@@ -157,7 +190,7 @@ tutorials: two fault blocks, each with the same four-layer stratigraphy.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 57-63
+.. GENERATED FROM PYTHON SOURCE LINES 68-74
 
 Adding a random topography
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -166,7 +199,7 @@ over the model's extent, which is useful for demos and tests when no real
 elevation data is available. It adds a topography grid to the model,
 which ``compute_model`` will later evaluate alongside the regular grid.
 
-.. GENERATED FROM PYTHON SOURCE LINES 65-72
+.. GENERATED FROM PYTHON SOURCE LINES 76-83
 
 .. code-block:: Python
 
@@ -251,7 +284,7 @@ which ``compute_model`` will later evaluate alongside the regular grid.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 73-88
+.. GENERATED FROM PYTHON SOURCE LINES 84-99
 
 Custom sections
 ~~~~~~~~~~~~~~~
@@ -269,7 +302,7 @@ active at the time ``compute_model`` runs, so ``set_section_grid`` has to
 be called before computing -- calling it afterwards would leave the
 section with no computed values to plot.
 
-.. GENERATED FROM PYTHON SOURCE LINES 90-98
+.. GENERATED FROM PYTHON SOURCE LINES 101-109
 
 .. code-block:: Python
 
@@ -311,14 +344,14 @@ section with no computed values to plot.
           <td>(0.0, 0.0)</td>
           <td>(2000.0, 2000.0)</td>
           <td>(100, 80)</td>
-          <td>2828.427125</td>
+          <td>2828.427</td>
         </tr>
         <tr>
           <th>section2</th>
           <td>(800.0, 0.0)</td>
           <td>(800.0, 2000.0)</td>
           <td>(150, 100)</td>
-          <td>2000.000000</td>
+          <td>2000.000</td>
         </tr>
       </tbody>
     </table>
@@ -326,7 +359,7 @@ section with no computed values to plot.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 99-105
+.. GENERATED FROM PYTHON SOURCE LINES 110-116
 
 Active grids
 ~~~~~~~~~~~~
@@ -335,7 +368,7 @@ actually be evaluated on the next ``compute_model`` call. Having added a
 topography grid and two named sections on top of the default dense
 (regular) grid, all three now show up here:
 
-.. GENERATED FROM PYTHON SOURCE LINES 107-109
+.. GENERATED FROM PYTHON SOURCE LINES 118-120
 
 .. code-block:: Python
 
@@ -354,7 +387,7 @@ topography grid and two named sections on top of the default dense
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 110-115
+.. GENERATED FROM PYTHON SOURCE LINES 121-126
 
 Section traces
 ~~~~~~~~~~~~~~
@@ -362,7 +395,7 @@ Section traces
 each named section actually cuts through the model -- a quick way to
 check the sections are positioned as intended before computing:
 
-.. GENERATED FROM PYTHON SOURCE LINES 117-119
+.. GENERATED FROM PYTHON SOURCE LINES 128-130
 
 .. code-block:: Python
 
@@ -382,18 +415,18 @@ check the sections are positioned as intended before computing:
  .. code-block:: none
 
 
-    <function plot_section_traces at 0x7f9a105d8eb0>
+    <function plot_section_traces at 0x7fdaf228fc10>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 120-124
+.. GENERATED FROM PYTHON SOURCE LINES 131-135
 
 Computing the model
 ~~~~~~~~~~~~~~~~~~~~
 With the topography and section grids registered above, ``compute_model``
 interpolates values across the regular grid and both of them in one call:
 
-.. GENERATED FROM PYTHON SOURCE LINES 126-128
+.. GENERATED FROM PYTHON SOURCE LINES 137-139
 
 .. code-block:: Python
 
@@ -407,9 +440,6 @@ interpolates values across the regular grid and both of them in one call:
 
  .. code-block:: none
 
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
     Chunking done: 9 chunks
     Chunking done: 50 chunks
 
@@ -422,7 +452,7 @@ interpolates values across the regular grid and both of them in one call:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 129-136
+.. GENERATED FROM PYTHON SOURCE LINES 140-147
 
 Plotting a single section
 ---------------------------
@@ -432,7 +462,7 @@ where along it to cut -- either ``cell_number`` (an integer index into
 the grid's resolution) or the string ``'mid'`` for the middle of the
 model:
 
-.. GENERATED FROM PYTHON SOURCE LINES 138-140
+.. GENERATED FROM PYTHON SOURCE LINES 149-151
 
 .. code-block:: Python
 
@@ -452,11 +482,11 @@ model:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a07517e50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdab014f750>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 141-147
+.. GENERATED FROM PYTHON SOURCE LINES 152-158
 
 ``position`` is usually more convenient than ``cell_number``: it takes a
 real-world coordinate instead of a raw grid index, which gets awkward to
@@ -465,7 +495,7 @@ reason about once ``refinement`` -- rather than an explicit
 below cuts at the same place as ``cell_number='mid'`` above (Y = 1000,
 the midpoint of this model's 0-2000 extent), specified directly instead:
 
-.. GENERATED FROM PYTHON SOURCE LINES 149-151
+.. GENERATED FROM PYTHON SOURCE LINES 160-162
 
 .. code-block:: Python
 
@@ -485,11 +515,11 @@ the midpoint of this model's 0-2000 extent), specified directly instead:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a072c7050>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdac46ba1d0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 152-158
+.. GENERATED FROM PYTHON SOURCE LINES 163-169
 
 Passing ``show_topography=True`` overlays the section with its
 topography: the area above the actual ground surface is masked out in
@@ -498,11 +528,17 @@ This works the same way for any direction, including a horizontal
 (``'z'``) cut, where it masks based on the full topography surface
 rather than a single profile line:
 
-.. GENERATED FROM PYTHON SOURCE LINES 160-162
+.. GENERATED FROM PYTHON SOURCE LINES 171-179
 
 .. code-block:: Python
 
-    gpv.plot_2d(geo_model, direction=['y'], cell_number=['mid'], show_topography=True, show_boundaries=False)
+    gpv.plot_2d(
+        geo_model,
+        direction=['y'],
+        cell_number=['mid'],
+        show_topography=True,
+        show_boundaries=False,
+    )
 
 
 
@@ -518,11 +554,11 @@ rather than a single profile line:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a074d6450>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae2e5c2d0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 163-175
+.. GENERATED FROM PYTHON SOURCE LINES 180-192
 
 Scalar field
 ~~~~~~~~~~~~
@@ -537,7 +573,7 @@ across the fault. Set ``show_scalar=True`` to plot a series' scalar
 field, and ``show_lith=False`` to drop the lithology block underneath it
 so only the scalar field itself shows:
 
-.. GENERATED FROM PYTHON SOURCE LINES 177-187
+.. GENERATED FROM PYTHON SOURCE LINES 194-204
 
 .. code-block:: Python
 
@@ -565,11 +601,11 @@ so only the scalar field itself shows:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a072af3d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdac46ba1d0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 188-193
+.. GENERATED FROM PYTHON SOURCE LINES 205-210
 
 Contact lines only
 ~~~~~~~~~~~~~~~~~~~
@@ -577,11 +613,17 @@ Set ``show_lith=False`` and ``show_boundaries=True`` to plot just the
 surface-contact isolines of the same section -- the outlines where one
 lithology ends and the next begins -- without the lithology fill:
 
-.. GENERATED FROM PYTHON SOURCE LINES 195-197
+.. GENERATED FROM PYTHON SOURCE LINES 212-220
 
 .. code-block:: Python
 
-    gpv.plot_2d(geo_model, direction=['y'], cell_number=['mid'], show_lith=False, show_boundaries=True)
+    gpv.plot_2d(
+        geo_model,
+        direction=['y'],
+        cell_number=['mid'],
+        show_lith=False,
+        show_boundaries=True,
+    )
 
 
 
@@ -597,11 +639,11 @@ lithology ends and the next begins -- without the lithology fill:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a074d6450>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdacca32ad0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 198-205
+.. GENERATED FROM PYTHON SOURCE LINES 221-228
 
 Custom sections and topography
 ---------------------------------
@@ -611,7 +653,7 @@ the same ``show_lith``/``show_scalar``/``show_boundaries`` options all
 apply, just addressed via ``section_names`` instead of ``direction`` +
 ``cell_number``/``position``:
 
-.. GENERATED FROM PYTHON SOURCE LINES 207-209
+.. GENERATED FROM PYTHON SOURCE LINES 230-232
 
 .. code-block:: Python
 
@@ -631,11 +673,11 @@ apply, just addressed via ``section_names`` instead of ``direction`` +
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a07335fd0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae2e64f50>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 210-212
+.. GENERATED FROM PYTHON SOURCE LINES 233-235
 
 .. code-block:: Python
 
@@ -655,11 +697,11 @@ apply, just addressed via ``section_names`` instead of ``direction`` +
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a2813a3d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdacc97a1d0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 213-220
+.. GENERATED FROM PYTHON SOURCE LINES 236-243
 
 Combining multiple plots in one figure
 -----------------------------------------
@@ -669,7 +711,7 @@ flag also accepts a list, one entry per axis -- so one figure can show
 all of the above side by side. Here: a named section, the geological
 map, a plain orthogonal section, and that same cut as a scalar field:
 
-.. GENERATED FROM PYTHON SOURCE LINES 222-232
+.. GENERATED FROM PYTHON SOURCE LINES 245-255
 
 .. code-block:: Python
 
@@ -697,18 +739,18 @@ map, a plain orthogonal section, and that same cut as a scalar field:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a0744b8d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdac4759850>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 233-237
+.. GENERATED FROM PYTHON SOURCE LINES 256-260
 
 Vertical exaggeration
 ----------------------
 ``ve`` rescales the vertical axis of a plot and is a thin wrapper around
 matplotlib's ``ax.set_aspect``:
 
-.. GENERATED FROM PYTHON SOURCE LINES 239-241
+.. GENERATED FROM PYTHON SOURCE LINES 262-264
 
 .. code-block:: Python
 
@@ -728,11 +770,11 @@ matplotlib's ``ax.set_aspect``:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a074d4dd0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdacc962850>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 242-253
+.. GENERATED FROM PYTHON SOURCE LINES 265-276
 
 Overlaying custom data: boreholes on a section
 --------------------------------------------------
@@ -746,7 +788,7 @@ For the orthogonal case, no coordinate transform is needed -- each
 borehole's world X position is plotted directly against depth. All three
 start at the model's top (``extent[5]``) and reach different depths:
 
-.. GENERATED FROM PYTHON SOURCE LINES 255-271
+.. GENERATED FROM PYTHON SOURCE LINES 278-285
 
 .. code-block:: Python
 
@@ -757,12 +799,35 @@ start at the model's top (``extent[5]``) and reach different depths:
         {'name': 'Borehole C', 'x': 1600, 'z_bottom': 300, 'color': 'darkblue'},
     ]
 
-    p_ortho = gpv.plot_2d(geo_model, direction=['y'], cell_number=['mid'], show_boundaries=False, show=False)
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 286-289
+
+Each borehole is a vertical line from the top down to its own depth, with a dot at
+the collar, drawn with plain matplotlib on the axes that ``plot_2d`` returns when
+called with ``show=False``:
+
+.. GENERATED FROM PYTHON SOURCE LINES 291-306
+
+.. code-block:: Python
+
+    p_ortho = gpv.plot_2d(
+        geo_model, direction=['y'], cell_number=['mid'],
+        show_boundaries=False, show=False,
+    )
     ax_ortho = p_ortho.axes[0]
     for bh in boreholes_ortho:
-        ax_ortho.plot([bh['x'], bh['x']], [bh['z_bottom'], z_top], color=bh['color'], linewidth=3, label=bh['name'])
+        ax_ortho.plot(
+            [bh['x'], bh['x']], [bh['z_bottom'], z_top],
+            color=bh['color'], linewidth=3, label=bh['name'],
+        )
         ax_ortho.scatter([bh['x']], [z_top], color=bh['color'], zorder=10)
-    ax_ortho.legend()
+    ax_ortho.legend(loc='upper left', bbox_to_anchor=(1.01, 1))
 
     plt.show()
 
@@ -778,14 +843,14 @@ start at the model's top (``extent[5]``) and reach different depths:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 272-276
+.. GENERATED FROM PYTHON SOURCE LINES 307-311
 
 For a named section, each borehole's ``(x, y)`` collar first needs to be
 projected onto the section's ``start -> stop`` line to get its position
 along the section axis; depth (``z``) still plots directly. ``start``
 and ``stop`` are stored per section in ``grid.sections.df``:
 
-.. GENERATED FROM PYTHON SOURCE LINES 278-306
+.. GENERATED FROM PYTHON SOURCE LINES 313-330
 
 .. code-block:: Python
 
@@ -806,17 +871,37 @@ and ``stop`` are stored per section in ``grid.sections.df``:
         {'name': 'Borehole C', 'xy': [1600, 1600], 'z_bottom': 300, 'color': 'darkblue'},
     ]
 
-    p_section = gpv.plot_2d(geo_model, section_names=[section_name], show_boundaries=False, show=False)
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 331-333
+
+The same overlay as before, now at each borehole's projected position along the
+section:
+
+.. GENERATED FROM PYTHON SOURCE LINES 335-350
+
+.. code-block:: Python
+
+    p_section = gpv.plot_2d(
+        geo_model, section_names=[section_name], show_boundaries=False, show=False,
+    )
     ax_section = p_section.axes[0]
     for bh in boreholes_section:
         u = project_onto_section(bh['xy'], start, u_hat)
-        ax_section.plot([u, u], [bh['z_bottom'], z_top], color=bh['color'], linewidth=3, label=bh['name'])
+        ax_section.plot(
+            [u, u], [bh['z_bottom'], z_top],
+            color=bh['color'], linewidth=3, label=bh['name'],
+        )
         ax_section.scatter([u], [z_top], color=bh['color'], zorder=10)
-    ax_section.legend()
+    ax_section.legend(loc='upper left', bbox_to_anchor=(1.01, 1))
 
     plt.show()
 
-    # sphinx_gallery_thumbnail_number = -1
 
 
 
@@ -832,7 +917,7 @@ and ``stop`` are stored per section in ``grid.sections.df``:
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 4.452 seconds)
+   **Total running time of the script:** (0 minutes 4.711 seconds)
 
 
 .. _sphx_glr_download_tutorials_b_fundamentals_d04_2d_visualization.py:

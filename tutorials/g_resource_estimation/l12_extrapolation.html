@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>12. Extrapolation of Inferred material &#8212; GemPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=89773a00" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=a1254998"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'tutorials/g_resource_estimation/l12_extrapolation';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/gempy.js?v=f15e78af"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="13. The statement and the run record" href="m13_statement_and_run_record.html" />
+    <link rel="prev" title="11. Economic extraction: cut-off and constraining shell" href="k11_economic_extraction.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.2.0a1.dev11+g9c0f4e665.d20261026" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../_static/gempy.png" class="logo__image only-light" alt="GemPy - Home"/>
+    <img src="../../_static/gempy_dark.png" class="logo__image only-dark pst-js-only" alt="GemPy - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    GemPy Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../external/external_examples.html">
+    External Examples
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../api_reference.html">
+    Code
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../meshing_and_field_queries.html">
+    Meshing options and fixed-weight field queries
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../resource_reporting.html">
+    Resource reporting with GemPy
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../numerical_robustness.html">
+    Numerical robustness
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    GemPy Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../external/external_examples.html">
+    External Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../meshing_and_field_queries.html">
+    Meshing options and fixed-weight field queries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../resource_reporting.html">
+    Resource reporting with GemPy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../numerical_robustness.html">
+    Numerical robustness
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../a_getting_started/index.html">Getting Started (Video Tutorials)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_1.html">Video Tutorial “code-along”: Modeling step by step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_2_faults.html">Video Tutorial “code-along”: Faults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_3_onlap.html">Video Tutorial “code-along”: Onlap relations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../b_fundamentals/index.html">Fundamentals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/a01_basics.html">Basics: Data Classes and Modeling API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/b02_cross_section.html">Building a Model from Scratch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/c03_grids.html">Grids: Regular, Octree, and Custom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/d04_2d_visualization.html">2D Visualization: Sections and Custom Plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/e05_3d_visualization.html">3D Visualization: Interactive Model and Custom Plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/f06_save_load.html">Saving and Loading gempy Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/g07_micro_anisotropy.html">Micro-anisotropic surfaces</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../d_meshing/index.html">Meshes from GemPy models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/a01_octrees.html">Octrees: how GemPy evaluates a model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/b02_surface_meshes.html">Surface meshes by dual contouring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/c03_watertight_and_joint_meshes.html">Watertight and joint meshes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/d04_tetrahedral_volume_meshes.html">Tetrahedral volume meshes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/e05_volumes_and_tonnage.html">Volumes and tonnage</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../e_geological_space/index.html">Geological space and local anisotropy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../e_geological_space/a01_geological_metric.html">The geological metric</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../e_geological_space/b02_local_anisotropy_maps.html">Local anisotropy maps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../e_geological_space/c03_embeddings_and_tetrahedra.html">Embeddings and tetrahedra</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../f_interpolation/index.html">Interpolating properties</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../f_interpolation/a01_kriging.html">Populating a Structural Model with Properties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../f_interpolation/b02_gaussian_simulation.html">Gaussian simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../f_interpolation/c03_conditional_simulation.html">Conditional simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../f_interpolation/d04_facies.html">Facies</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Resource estimation and reporting</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="a01_drillhole_data.html">1. Drillhole data: what the Competent Person receives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="b02_domains_and_block_model.html">2. Domains and the block model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c03_compositing_capping_declustering.html">3. Compositing, capping and declustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="d04_spatial_continuity.html">4. Spatial continuity on geological coordinates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="e05_estimation.html">5. Estimation on geological coordinates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="f06_validation.html">6. Validating the estimate against the composites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="g07_simulation.html">7. Simulation and uncertainty</a></li>
+<li class="toctree-l2"><a class="reference internal" href="h08_geological_uncertainty.html">8. Geological uncertainty</a></li>
+<li class="toctree-l2"><a class="reference internal" href="i09_confidence_indicators.html">9. Confidence indicators and drill spacing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j10_classification.html">10. Classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="k11_economic_extraction.html">11. Economic extraction: cut-off and constraining shell</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">12. Extrapolation of Inferred material</a></li>
+<li class="toctree-l2"><a class="reference internal" href="m13_statement_and_run_record.html">13. The statement and the run record</a></li>
+<li class="toctree-l2"><a class="reference internal" href="n14_industrial_minerals.html">14. Industrial minerals: two products from quality specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="o15_3d_resource_model.html">15. The resource model in 3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p16_anisotropy_and_the_estimate.html">16. Anisotropy and the estimate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="q17_resource_report.html">17. The resource report</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../c_advanced/index.html">Advanced</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/a01_cell_selection.html">Centered Grids for Geophysics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/b02_gravity.html">Forward Gravity Modeling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/d04_topology.html">Analyzing Geomodel Topology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/e05_gradients_and_pytorch.html">Gradients with the PyTorch backend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/f06_finite_faults.html">Finite faults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/g07_field_queries.html">Querying fields without a new solve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/h08_subsurface_io.html">Data exchange with subsurface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/i09_meshes_to_modflow.html">From a GemPy model to a MODFLOW 6 simulation</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">GemPy Tutorials</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Resource estimation and reporting</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">12. Extrapolation of Inferred material</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-tutorials-g-resource-estimation-l12-extrapolation-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="extrapolation-of-inferred-material">
+<span id="sphx-glr-tutorials-g-resource-estimation-l12-extrapolation-py"></span><h1>12. Extrapolation of Inferred material<a class="headerlink" href="#extrapolation-of-inferred-material" title="Link to this heading">#</a></h1>
+<p>Inferred material may lie some way beyond the drilling. Clause 6.7 (<code class="docutils literal notranslate"><span class="pre">C6.7</span></code>) asks
+the CP to disclose how far, and how much of it. This page measures the nominal drill
+spacing, defines “extrapolated” on a stated basis, reports the extrapolated share of
+the reported Inferred tonnes and draws the diagram that goes with it.</p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm gp-requirements docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Requirements</div>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">alpha</span> <span class="sd-sphinx-override sd-badge sd-outline-secondary sd-text-secondary">runs in about 5 s</span>
+<span class="sd-sphinx-override sd-badge sd-outline-secondary sd-text-secondary">maintained in gempy_plugins</span></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"gempy_plugins[resource-reporting,resource-reporting-viz]"</span>
+</pre></div>
+</div>
+<p class="sd-card-text"><strong>Beyond core GemPy:</strong> <code class="docutils literal notranslate"><span class="pre">gempy_plugins</span></code> (the copper project, spacing,
+extrapolation and plotting helpers), <code class="docutils literal notranslate"><span class="pre">scipy</span></code> (nearest-composite searches and the
+convex hull), <code class="docutils literal notranslate"><span class="pre">torch</span></code> (the estimate rebuilt by the project helper),
+<code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> (figures)</p>
+</div>
+</div>
+<div class="tip admonition">
+<p class="admonition-title">So far</p>
+<p><code class="docutils literal notranslate"><span class="pre">copper_project(upto='extraction')</span></code> rebuilds the drillhole tables
+(<a class="reference internal" href="a01_drillhole_data.html#sphx-glr-tutorials-g-resource-estimation-a01-drillhole-data-py"><span class="std std-ref">1. Drillhole data: what the Competent Person receives</span></a>), the block
+model (<a class="reference internal" href="b02_domains_and_block_model.html#sphx-glr-tutorials-g-resource-estimation-b02-domains-and-block-model-py"><span class="std std-ref">2. Domains and the block model</span></a>),
+the composites (<a class="reference internal" href="c03_compositing_capping_declustering.html#sphx-glr-tutorials-g-resource-estimation-c03-compositing-capping-declustering-py"><span class="std std-ref">3. Compositing, capping and declustering</span></a>),
+the estimate (<a class="reference internal" href="e05_estimation.html#sphx-glr-tutorials-g-resource-estimation-e05-estimation-py"><span class="std std-ref">5. Estimation on geological coordinates</span></a>), the
+realizations (<a class="reference internal" href="g07_simulation.html#sphx-glr-tutorials-g-resource-estimation-g07-simulation-py"><span class="std std-ref">7. Simulation and uncertainty</span></a>), the
+geological ensemble (<a class="reference internal" href="h08_geological_uncertainty.html#sphx-glr-tutorials-g-resource-estimation-h08-geological-uncertainty-py"><span class="std std-ref">8. Geological uncertainty</span></a>),
+the indicators and drill spacing (<a class="reference internal" href="i09_confidence_indicators.html#sphx-glr-tutorials-g-resource-estimation-i09-confidence-indicators-py"><span class="std std-ref">9. Confidence indicators and drill spacing</span></a>),
+the classification (<a class="reference internal" href="j10_classification.html#sphx-glr-tutorials-g-resource-estimation-j10-classification-py"><span class="std std-ref">10. Classification</span></a>)
+and the economic-extraction test (<a class="reference internal" href="k11_economic_extraction.html#sphx-glr-tutorials-g-resource-estimation-k11-economic-extraction-py"><span class="std std-ref">11. Economic extraction: cut-off and constraining shell</span></a>).</p>
+</div>
+<section id="the-project-so-far-and-the-choices-used-here">
+<h2>The project so far, and the choices used here<a class="headerlink" href="#the-project-so-far-and-the-choices-used-here" title="Link to this heading">#</a></h2>
+<p>This page treats the basis of “nominal sampling spacing” and of “extrapolated” as
+CP-defined, stated and recorded. The thresholds come from <code class="docutils literal notranslate"><span class="pre">CHOICES</span></code>.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">colors</span><span class="w"> </span><span class="kn">import</span> <span class="n">BoundaryNorm</span><span class="p">,</span> <span class="n">ListedColormap</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="nn">.</span><span class="nn">spatial</span><span class="w"> </span><span class="kn">import</span> <span class="n">cKDTree</span><span class="w">
+</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">property_estimation</span><span class="nn">.</span><span class="nn">tonnage</span><span class="w"> </span><span class="kn">import</span> <span class="n">cell_tonnes</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">resource_reporting</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="w">
+</span>    <span class="n">CATEGORY_COLORS</span><span class="p">,</span> <span class="n">Category</span><span class="p">,</span> <span class="n">assess_extrapolation</span><span class="p">,</span> <span class="n">hole_reference_points</span><span class="p">,</span><span class="w">
+</span>    <span class="n">max_distance_by_category</span><span class="p">,</span> <span class="n">nearest_sample_distance</span><span class="p">,</span> <span class="n">nominal_spacing</span><span class="p">,</span><span class="w">
+</span>    <span class="n">plot_extrapolation</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">resource_reporting</span><span class="nn">.</span><span class="nn">examples</span><span class="nn">.</span><span class="nn">tutorial_project</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="w">
+</span>    <span class="n">CHOICES</span><span class="p">,</span> <span class="n">FAULT_BLOCK_BOUNDARY_X_M</span><span class="p">,</span> <span class="n">SAMPLE_WINDOW_M</span><span class="p">,</span> <span class="n">SECTION</span><span class="p">,</span> <span class="n">copper_project</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">resource_reporting</span><span class="nn">.</span><span class="nn">plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">section_slice</span><span class="w">
+</span></pre></div></div>
+<p>The copper project, rebuilt up to the economic-extraction test. <code class="docutils literal notranslate"><span class="pre">samples</span></code> are the
+capped composites of the lower unit and <code class="docutils literal notranslate"><span class="pre">lower</span></code> flags the cells that hold it:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">project</span> <span class="o">=</span> <span class="n">copper_project</span><span class="p">(</span><span class="n">upto</span><span class="o">=</span><span class="s1">'</span><span class="s1">extraction</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">block_model</span><span class="p">,</span> <span class="n">samples</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">block_model</span><span class="p">,</span> <span class="n">project</span><span class="o">.</span><span class="n">lower_samples</span><span class="w">
+</span><span class="n">lower</span> <span class="o">=</span> <span class="n">block_model</span><span class="o">.</span><span class="n">domain_volume_fraction</span><span class="p">(</span><span class="n">project</span><span class="o">.</span><span class="n">lower_group</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="w">
+</span><span class="n">keys</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'</span><span class="s1">regular_spacing_m</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">extrapolation_factor</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">inferred_dist_m</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">CHOICES</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">}</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'</span><span class="s1">value</span><span class="s1">'</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>regular_spacing_m</th>
+      <td>20.0</td>
+    </tr>
+    <tr>
+      <th>extrapolation_factor</th>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <th>inferred_dist_m</th>
+      <td>40.0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The factors of the sensitivity series are CP-defined for this synthetic example. A
+small helper, <code class="docutils literal notranslate"><span class="pre">mark_boundary</span></code>, hidden on this page, draws the fault-block boundary
+(page 2 explains why it is at x = 52 m and not 50 m) on any axes:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">FACTORS</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.25</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mf">1.75</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">)</span>  <span class="c1"># CP-defined, synthetic example</span><span class="w">
+</span></pre></div></div>
+</section>
+<section id="the-nominal-drill-spacing">
+<h2>The nominal drill spacing<a class="headerlink" href="#the-nominal-drill-spacing" title="Link to this heading">#</a></h2>
+<p>One point per hole: where it enters the lower unit (its highest composite there).
+The spacing is the median distance from each hole to its nearest neighbour, in plan.
+Only the regular campaign (<code class="docutils literal notranslate"><span class="pre">A-</span></code> holes) counts: the infill cluster would make the
+pattern look much denser than it is over most of the deposit.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">regular</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">char</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">samples</span><span class="o">.</span><span class="n">hole_id</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span><span class="p">,</span> <span class="s1">'</span><span class="s1">A-</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">hole_ids</span><span class="p">,</span> <span class="n">tops</span> <span class="o">=</span> <span class="n">hole_reference_points</span><span class="p">(</span><span class="n">samples</span><span class="p">,</span> <span class="n">point</span><span class="o">=</span><span class="s1">'</span><span class="s1">top</span><span class="s1">'</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="n">regular</span><span class="p">)</span><span class="w">
+</span><span class="n">spacing</span> <span class="o">=</span> <span class="n">nominal_spacing</span><span class="p">(</span><span class="n">tops</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'</span><span class="s1">nearest_neighbour_median</span><span class="s1">'</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="s1">'</span><span class="s1">xy</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">n_drilled</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">project</span><span class="o">.</span><span class="n">campaigns</span><span class="p">[</span><span class="s1">'</span><span class="s1">A-</span><span class="s1">'</span><span class="p">]</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s1">'</span><span class="s1">collar</span><span class="s1">'</span><span class="p">]</span><span class="p">[</span><span class="s1">'</span><span class="s1">hole_id</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Nominal spacing of the </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">hole_ids</span><span class="p">)</span><span class="si">}</span><span class="s2"> regular holes with composites in the </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">lower unit (</span><span class="si">{</span><span class="n">n_drilled</span><span class="si">}</span><span class="s2"> drilled): </span><span class="si">{</span><span class="n">spacing</span><span class="o">.</span><span class="n">nominal_spacing</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> m </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">(a </span><span class="si">{</span><span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">regular_spacing_m</span><span class="s1">'</span><span class="p">]</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> m pattern; collars jittered)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Nominal spacing of the 8 regular holes with composites in the lower unit (10 drilled): 18.65 m (a 20 m pattern; collars jittered)
+</pre></div>
+</div>
+<p>Two other bases for comparison: the mean instead of the median, and the median with
+the infill holes included. The sentence checks that the value used is the one the
+indicator step used.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">all_ids</span><span class="p">,</span> <span class="n">all_tops</span> <span class="o">=</span> <span class="n">hole_reference_points</span><span class="p">(</span><span class="n">samples</span><span class="p">,</span> <span class="n">point</span><span class="o">=</span><span class="s1">'</span><span class="s1">top</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">mean_basis</span> <span class="o">=</span> <span class="n">nominal_spacing</span><span class="p">(</span><span class="n">tops</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'</span><span class="s1">nearest_neighbour_mean</span><span class="s1">'</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="s1">'</span><span class="s1">xy</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">with_infill</span> <span class="o">=</span> <span class="n">nominal_spacing</span><span class="p">(</span><span class="n">all_tops</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'</span><span class="s1">nearest_neighbour_median</span><span class="s1">'</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="s1">'</span><span class="s1">xy</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">same</span> <span class="o">=</span> <span class="n">spacing</span><span class="o">.</span><span class="n">nominal_spacing</span> <span class="o">==</span> <span class="n">project</span><span class="o">.</span><span class="n">spacing</span><span class="o">.</span><span class="n">nominal_spacing</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Same value as the indicator step: </span><span class="si">{</span><span class="n">same</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="p">{</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">median, regular holes (used)</span><span class="s1">'</span><span class="p">:</span> <span class="n">spacing</span><span class="o">.</span><span class="n">nominal_spacing</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">mean, regular holes</span><span class="s1">'</span><span class="p">:</span> <span class="n">mean_basis</span><span class="o">.</span><span class="n">nominal_spacing</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">median, with the infill holes</span><span class="s1">'</span><span class="p">:</span> <span class="n">with_infill</span><span class="o">.</span><span class="n">nominal_spacing</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'</span><span class="s1">nominal spacing (m)</span><span class="s1">'</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Same value as the indicator step: True
+</pre></div>
+</div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>nominal spacing (m)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>median, regular holes (used)</th>
+      <td>18.65</td>
+    </tr>
+    <tr>
+      <th>mean, regular holes</th>
+      <td>18.61</td>
+    </tr>
+    <tr>
+      <th>median, with the infill holes</th>
+      <td>8.60</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The plan view joins each regular hole to its nearest neighbour, and the bars give
+the distance per hole:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">infill_tops</span> <span class="o">=</span> <span class="n">all_tops</span><span class="p">[</span><span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">all_ids</span><span class="p">,</span> <span class="n">hole_ids</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="n">neighbour</span> <span class="o">=</span> <span class="n">cKDTree</span><span class="p">(</span><span class="n">tops</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">tops</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="w">
+</span><span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">ax0</span><span class="p">,</span> <span class="n">ax1</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">width_ratios</span><span class="o">=</span><span class="p">(</span><span class="mf">2.2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">neighbour</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">ax0</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">tops</span><span class="p">[</span><span class="p">[</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">]</span><span class="p">,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">#7f7f7f</span><span class="s1">'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="n">ax0</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">*</span><span class="n">tops</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">k</span><span class="s1">'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">regular hole (A-)</span><span class="s1">'</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="w">
+</span><span class="n">ax0</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">*</span><span class="n">infill_tops</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">#e6a23c</span><span class="s1">'</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'</span><span class="s1">^</span><span class="s1">'</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="w">
+</span>            <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">infill hole (B-), not counted</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">mark_boundary</span><span class="p">(</span><span class="n">ax0</span><span class="p">)</span><span class="w">
+</span><span class="n">ax0</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span><span class="p">,</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span><span class="p">,</span> <span class="n">aspect</span><span class="o">=</span><span class="s1">'</span><span class="s1">equal</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>        <span class="n">title</span><span class="o">=</span><span class="s1">'</span><span class="s1">Holes at the top of the lower unit; lines join nearest neighbours</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax1</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">hole_ids</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span><span class="p">,</span> <span class="n">spacing</span><span class="o">.</span><span class="n">per_hole</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">#7f7f7f</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax1</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">spacing</span><span class="o">.</span><span class="n">nominal_spacing</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">k</span><span class="s1">'</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'</span><span class="s1">--</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax1</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">ylabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">distance to nearest hole (m)</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>        <span class="n">title</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Per regular hole</span><span class="se">\n</span><span class="s2">(dashed: median </span><span class="si">{</span><span class="n">spacing</span><span class="o">.</span><span class="n">nominal_spacing</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> m)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_l12_extrapolation_001.png" srcset="../../_images/sphx_glr_l12_extrapolation_001.png" alt="Holes at the top of the lower unit; lines join nearest neighbours, Per regular hole (dashed: median 18.6 m)" class = "sphx-glr-single-img"/></section>
+<section id="what-is-assessed-and-how-far-it-lies-from-the-composites">
+<h2>What is assessed, and how far it lies from the composites<a class="headerlink" href="#what-is-assessed-and-how-far-it-lies-from-the-composites" title="Link to this heading">#</a></h2>
+<p>The assessment covers the material that would be <em>reported</em> as Inferred: Inferred
+<strong>and</strong> passing the economic-extraction test. For every cell we measure the
+Euclidean distance from its centre to the nearest composite of the lower unit, from
+either fault block. A cell is <em>extrapolated</em> when that distance exceeds
+<code class="docutils literal notranslate"><span class="pre">extrapolation_factor</span></code> times the nominal spacing (a strict <code class="docutils literal notranslate"><span class="pre">&gt;</span></code>). The cyan mark
+on the colour bar is that threshold. The far cells sit at the west edge, beyond the
+westernmost holes. The dashed line is the fault-block boundary (see page 2).</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">category</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">classification</span><span class="o">.</span><span class="n">category</span><span class="w">
+</span><span class="n">inferred_reported</span> <span class="o">=</span> <span class="p">(</span><span class="n">category</span> <span class="o">==</span> <span class="n">Category</span><span class="o">.</span><span class="n">INFERRED</span><span class="o">.</span><span class="n">code</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">project</span><span class="o">.</span><span class="n">extraction</span><span class="o">.</span><span class="n">mask</span><span class="w">
+</span><span class="n">distance</span> <span class="o">=</span> <span class="n">nearest_sample_distance</span><span class="p">(</span><span class="n">block_model</span><span class="o">.</span><span class="n">cell_centers</span><span class="p">,</span> <span class="n">samples</span><span class="o">.</span><span class="n">xyz</span><span class="p">)</span><span class="w">
+</span><span class="n">threshold</span> <span class="o">=</span> <span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">extrapolation_factor</span><span class="s1">'</span><span class="p">]</span> <span class="o">*</span> <span class="n">spacing</span><span class="o">.</span><span class="n">nominal_spacing</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">inferred_reported</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="si">}</span><span class="s2"> reported Inferred cells; </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">threshold </span><span class="si">{</span><span class="n">threshold</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> m</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>376 reported Inferred cells; threshold 18.6 m
+</pre></div>
+</div>
+<p>For the map, the largest distance of the reported Inferred cells in each z column
+(-1 where there are none) and the footprint of the lower unit; for the histogram, the
+tonnes of each cell:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">extent</span> <span class="o">=</span> <span class="n">block_model</span><span class="o">.</span><span class="n">extent</span><span class="p">[</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span><span class="w">
+</span><span class="n">column</span> <span class="o">=</span> <span class="n">block_model</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">inferred_reported</span><span class="p">,</span> <span class="n">distance</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.</span><span class="p">)</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="w">
+</span><span class="n">footprint</span> <span class="o">=</span> <span class="n">block_model</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">lower</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="w">
+</span><span class="n">tonnes</span> <span class="o">=</span> <span class="n">cell_tonnes</span><span class="p">(</span><span class="n">block_model</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">project</span><span class="o">.</span><span class="n">lower_group</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>On the left, the largest nearest-composite distance of the reported Inferred cells in
+each z column; on the right, the reported Inferred tonnes by distance:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">ax0</span><span class="p">,</span> <span class="n">ax1</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">width_ratios</span><span class="o">=</span><span class="p">(</span><span class="mf">1.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">ax0</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">footprint</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'</span><span class="s1">lower</span><span class="s1">'</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">extent</span><span class="p">,</span><span class="w">
+</span>           <span class="n">cmap</span><span class="o">=</span><span class="n">ListedColormap</span><span class="p">(</span><span class="p">[</span><span class="s1">'</span><span class="s1">#e0e0e0</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">image</span> <span class="o">=</span> <span class="n">ax0</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">column</span> <span class="o">&gt;</span><span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">column</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'</span><span class="s1">lower</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>                   <span class="n">extent</span><span class="o">=</span><span class="n">extent</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'</span><span class="s1">magma_r</span><span class="s1">'</span><span class="p">,</span> <span class="n">interpolation</span><span class="o">=</span><span class="s1">'</span><span class="s1">nearest</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax0</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">*</span><span class="n">samples</span><span class="o">.</span><span class="n">xyz</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">c</span><span class="s1">'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">composites</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">mark_boundary</span><span class="p">(</span><span class="n">ax0</span><span class="p">)</span><span class="w">
+</span><span class="n">ax0</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'</span><span class="s1">Reported Inferred: largest distance per z column</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">bar</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax0</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">distance to nearest</span><span class="se">\n</span><span class="s1">composite (m)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">bar</span><span class="o">.</span><span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">threshold</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">c</span><span class="s1">'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>  <span class="c1"># threshold on the colour scale</span><span class="w">
+</span><span class="n">ax1</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">distance</span><span class="p">[</span><span class="n">inferred_reported</span><span class="p">]</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>         <span class="n">weights</span><span class="o">=</span><span class="n">tonnes</span><span class="p">[</span><span class="n">inferred_reported</span><span class="p">]</span> <span class="o">/</span> <span class="mf">1e3</span><span class="p">,</span><span class="w">
+</span>         <span class="n">color</span><span class="o">=</span><span class="n">CATEGORY_COLORS</span><span class="p">[</span><span class="n">Category</span><span class="o">.</span><span class="n">INFERRED</span><span class="p">]</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s1">'</span><span class="s1">w</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax1</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">threshold</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">c</span><span class="s1">'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="w">
+</span><span class="n">ax1</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Inferred tonnes by distance</span><span class="se">\n</span><span class="s2">(cyan: threshold </span><span class="si">{</span><span class="n">threshold</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> m)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_l12_extrapolation_002.png" srcset="../../_images/sphx_glr_l12_extrapolation_002.png" alt="Reported Inferred: largest distance per z column, Inferred tonnes by distance (cyan: threshold 18.6 m)" class = "sphx-glr-single-img"/></section>
+<section id="the-share-the-distance-and-the-diagram">
+<h2>The share, the distance and the diagram<a class="headerlink" href="#the-share-the-distance-and-the-diagram" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">assess_extrapolation</span></code> turns this into evidence: the extrapolated share by tonnes
+and by volume, and the largest distance (<code class="docutils literal notranslate"><span class="pre">C6.7</span></code>, <code class="docutils literal notranslate"><span class="pre">T1-4.2(ii)</span></code>). The diagram is the
+figure that accompanies the disclosure: a plan view and a section. In plan, the
+dotted circles show where a cell can lie within the threshold of a composite. The
+horizontal dashed line in plan is the trace of the section.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">report</span> <span class="o">=</span> <span class="n">assess_extrapolation</span><span class="p">(</span><span class="w">
+</span>    <span class="n">block_model</span><span class="p">,</span> <span class="n">samples</span><span class="o">.</span><span class="n">xyz</span><span class="p">,</span> <span class="n">inferred_reported</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">'</span><span class="s1">distance</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>    <span class="n">nominal_spacing</span><span class="o">=</span><span class="n">spacing</span><span class="p">,</span> <span class="n">factor</span><span class="o">=</span><span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">extrapolation_factor</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">domain</span><span class="o">=</span><span class="n">project</span><span class="o">.</span><span class="n">lower_group</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">largest</span> <span class="o">=</span> <span class="n">report</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s1">'</span><span class="s1">max_distance_extrapolated_m</span><span class="s1">'</span><span class="p">]</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Largest distance over the extrapolated cells: </span><span class="si">{</span><span class="n">largest</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> m</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="w">
+</span>    <span class="p">[</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">item_id</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">summary</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">report</span><span class="o">.</span><span class="n">to_evidence</span><span class="p">(</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="s1">item</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">summary</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'</span><span class="s1">item</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Largest distance over the extrapolated cells: 33.8 m
+</pre></div>
+</div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>summary</th>
+    </tr>
+    <tr>
+      <th>item</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>C6.7</th>
+      <td>44.4% of the tonnes in the supplied mask are extrapolated on the 'distance' basis.</td>
+    </tr>
+    <tr>
+      <th>T1-4.2(ii)</th>
+      <td>Largest nearest-sample distance in the supplied mask is 33.77 m (euclidean).</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The diagram, drawn by <code class="docutils literal notranslate"><span class="pre">plot_extrapolation</span></code>, with the fault-block boundary added to
+the plan and the section, and to the plugin’s legend:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plot_extrapolation</span><span class="p">(</span><span class="w">
+</span>    <span class="n">report</span><span class="p">,</span> <span class="n">block_model</span><span class="p">,</span> <span class="n">samples</span><span class="p">,</span> <span class="n">section</span><span class="o">=</span><span class="n">SECTION</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="n">inferred_reported</span><span class="p">,</span><span class="w">
+</span>    <span class="n">sample_window</span><span class="o">=</span><span class="n">SAMPLE_WINDOW_M</span><span class="p">,</span><span class="w">
+</span>    <span class="n">caption</span><span class="o">=</span><span class="s1">'</span><span class="s1">Reported Inferred cells (Inferred after the economic-extraction test).</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">:</span><span class="w">
+</span>    <span class="n">mark_boundary</span><span class="p">(</span><span class="n">ax</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_l12_extrapolation_003.png" srcset="../../_images/sphx_glr_l12_extrapolation_003.png" alt="Extrapolated cells on the 'distance' basis, Plan view (strongest class per z column), Section y = 22 m" class = "sphx-glr-single-img"/></section>
+<section id="how-much-the-factor-matters">
+<h2>How much the factor matters<a class="headerlink" href="#how-much-the-factor-matters" title="Link to this heading">#</a></h2>
+<p>The factor is a CP choice, so the share depends on it. Here a factor of 0.5 would
+call most of the Inferred tonnes extrapolated, and 2 would call none. Showing this
+curve to the reader of a disclosure makes the basis concrete.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">shares</span> <span class="o">=</span> <span class="p">[</span><span class="w">
+</span>    <span class="n">assess_extrapolation</span><span class="p">(</span><span class="w">
+</span>        <span class="n">block_model</span><span class="p">,</span> <span class="n">samples</span><span class="o">.</span><span class="n">xyz</span><span class="p">,</span> <span class="n">inferred_reported</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">'</span><span class="s1">distance</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>        <span class="n">nominal_spacing</span><span class="o">=</span><span class="n">spacing</span><span class="p">,</span> <span class="n">factor</span><span class="o">=</span><span class="n">f</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">project</span><span class="o">.</span><span class="n">lower_group</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="o">.</span><span class="n">proportion_tonnes</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">FACTORS</span><span class="w">
+</span><span class="p">]</span><span class="w">
+</span></pre></div></div>
+<p>The curve, with the chosen factor marked:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">FACTORS</span><span class="p">,</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">shares</span><span class="p">)</span><span class="p">,</span> <span class="s1">'</span><span class="s1">o-</span><span class="s1">'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">k</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">chosen</span> <span class="o">=</span> <span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">extrapolation_factor</span><span class="s1">'</span><span class="p">]</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">chosen</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">c</span><span class="s1">'</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'</span><span class="s1">--</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>           <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">chosen factor </span><span class="si">{</span><span class="n">chosen</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">threshold</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> m)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">factor (x nominal spacing)</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>       <span class="n">ylabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">extrapolated share of</span><span class="se">\n</span><span class="s1">reported Inferred tonnes (</span><span class="s1">%</span><span class="s1">)</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>       <span class="n">title</span><span class="o">=</span><span class="s1">'</span><span class="s1">Extrapolated share against the factor</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_l12_extrapolation_004.png" srcset="../../_images/sphx_glr_l12_extrapolation_004.png" alt="Extrapolated share against the factor" class = "sphx-glr-single-img"/></section>
+<section id="the-largest-distance-by-category">
+<h2>The largest distance by category<a class="headerlink" href="#the-largest-distance-by-category" title="Link to this heading">#</a></h2>
+<p>A reader also wants to know how far each category reaches from the data.
+<code class="docutils literal notranslate"><span class="pre">max_distance_by_category</span></code> gives the largest nearest-composite distance per
+category over the whole model, so Unclassified includes the waste units. The box
+plot shows the full distribution over the reported cells.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">whole_model</span> <span class="o">=</span> <span class="n">max_distance_by_category</span><span class="p">(</span><span class="n">block_model</span><span class="p">,</span> <span class="n">samples</span><span class="o">.</span><span class="n">xyz</span><span class="p">,</span> <span class="n">category</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="p">{</span><span class="n">c</span><span class="o">.</span><span class="n">value</span><span class="p">:</span> <span class="n">d</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">whole_model</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span>          <span class="n">name</span><span class="o">=</span><span class="s1">'</span><span class="s1">largest distance (m), whole model</span><span class="s1">'</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>largest distance (m), whole model</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>measured</th>
+      <td>11.0</td>
+    </tr>
+    <tr>
+      <th>indicated</th>
+      <td>15.0</td>
+    </tr>
+    <tr>
+      <th>inferred</th>
+      <td>33.8</td>
+    </tr>
+    <tr>
+      <th>unclassified</th>
+      <td>53.1</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">reported</span> <span class="o">=</span> <span class="p">[</span><span class="n">Category</span><span class="o">.</span><span class="n">MEASURED</span><span class="p">,</span> <span class="n">Category</span><span class="o">.</span><span class="n">INDICATED</span><span class="p">,</span> <span class="n">Category</span><span class="o">.</span><span class="n">INFERRED</span><span class="p">]</span><span class="w">
+</span><span class="n">cells</span> <span class="o">=</span> <span class="p">[</span><span class="n">distance</span><span class="p">[</span><span class="p">(</span><span class="n">category</span> <span class="o">==</span> <span class="n">c</span><span class="o">.</span><span class="n">code</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">project</span><span class="o">.</span><span class="n">extraction</span><span class="o">.</span><span class="n">mask</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">reported</span><span class="p">]</span><span class="w">
+</span><span class="n">rule</span> <span class="o">=</span> <span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">inferred_dist_m</span><span class="s1">'</span><span class="p">]</span><span class="w">
+</span></pre></div></div>
+<p>The boxes run from the smallest to the largest distance, with the extrapolation
+threshold and the Inferred rule as vertical lines:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">boxes</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">boxplot</span><span class="p">(</span><span class="w">
+</span>    <span class="n">cells</span><span class="p">,</span> <span class="n">orientation</span><span class="o">=</span><span class="s1">'</span><span class="s1">horizontal</span><span class="s1">'</span><span class="p">,</span> <span class="n">tick_labels</span><span class="o">=</span><span class="p">[</span><span class="n">c</span><span class="o">.</span><span class="n">label</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">reported</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">patch_artist</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">whis</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span><span class="p">,</span> <span class="n">medianprops</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">k</span><span class="s1">'</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">patch</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">boxes</span><span class="p">[</span><span class="s1">'</span><span class="s1">boxes</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">reported</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">patch</span><span class="o">.</span><span class="n">set_facecolor</span><span class="p">(</span><span class="n">CATEGORY_COLORS</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">threshold</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">c</span><span class="s1">'</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'</span><span class="s1">--</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>           <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">extrapolation threshold </span><span class="si">{</span><span class="n">threshold</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> m</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">rule</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">#7f7f7f</span><span class="s1">'</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'</span><span class="s1">:</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>           <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Inferred rule: nearest composite within </span><span class="si">{</span><span class="n">rule</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> m</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">distance to nearest composite (m)</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>       <span class="n">title</span><span class="o">=</span><span class="s1">'</span><span class="s1">Reported cells: nearest-composite distance by category</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_l12_extrapolation_005.png" srcset="../../_images/sphx_glr_l12_extrapolation_005.png" alt="Reported cells: nearest-composite distance by category" class = "sphx-glr-single-img"/></section>
+<section id="a-distance-basis-or-a-hull-basis">
+<h2>A distance basis or a hull basis<a class="headerlink" href="#a-distance-basis-or-a-hull-basis" title="Link to this heading">#</a></h2>
+<p>A second common basis calls a cell extrapolated when it lies outside the convex hull
+of the composites. The two disagree. The composites lie between y = 9 m and y = 33 m,
+so the hull is a thin slab: every cell beyond the outer holes is outside it, however
+close. Here every cell extrapolated on the distance basis is also outside the hull,
+and the hull adds many cells next to the outer holes.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">hull</span> <span class="o">=</span> <span class="n">assess_extrapolation</span><span class="p">(</span><span class="w">
+</span>    <span class="n">block_model</span><span class="p">,</span> <span class="n">samples</span><span class="o">.</span><span class="n">xyz</span><span class="p">,</span> <span class="n">inferred_reported</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">'</span><span class="s1">hull</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>    <span class="n">nominal_spacing</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">factor</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">project</span><span class="o">.</span><span class="n">lower_group</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">shares_by_basis</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="w">
+</span>    <span class="p">{</span><span class="s1">'</span><span class="s1">distance basis</span><span class="s1">'</span><span class="p">:</span> <span class="n">report</span><span class="o">.</span><span class="n">proportion_tonnes</span><span class="p">,</span> <span class="s1">'</span><span class="s1">hull basis</span><span class="s1">'</span><span class="p">:</span> <span class="n">hull</span><span class="o">.</span><span class="n">proportion_tonnes</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span>    <span class="n">name</span><span class="o">=</span><span class="s1">'</span><span class="s1">extrapolated share of reported Inferred tonnes</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">shares_by_basis</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="s1">'</span><span class="si">{:.0%}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>extrapolated share of reported Inferred tonnes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>distance basis</th>
+      <td>44%</td>
+    </tr>
+    <tr>
+      <th>hull basis</th>
+      <td>93%</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>Each lower-unit cell gets one class, from “other lower-unit cells” up to “both
+bases”. The plan keeps the strongest class per z column; the section keeps one
+layer, and the composites near it:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">classes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="w">
+</span>    <span class="p">[</span><span class="n">report</span><span class="o">.</span><span class="n">extrapolated_mask</span> <span class="o">&amp;</span> <span class="n">hull</span><span class="o">.</span><span class="n">extrapolated_mask</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">extrapolated_mask</span><span class="p">,</span><span class="w">
+</span>     <span class="n">hull</span><span class="o">.</span><span class="n">extrapolated_mask</span><span class="p">,</span> <span class="n">inferred_reported</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="p">[</span><span class="mf">4.</span><span class="p">,</span> <span class="mf">3.</span><span class="p">,</span> <span class="mf">2.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">]</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">lower</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">plan</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmax</span><span class="p">(</span><span class="n">block_model</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">classes</span><span class="p">)</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="w">
+</span><span class="n">array</span><span class="p">,</span> <span class="n">section</span> <span class="o">=</span> <span class="n">section_slice</span><span class="p">(</span><span class="n">block_model</span><span class="p">,</span> <span class="n">classes</span><span class="p">,</span> <span class="n">SECTION</span><span class="p">)</span><span class="w">
+</span><span class="n">near</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">samples</span><span class="o">.</span><span class="n">xyz</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">section</span><span class="o">.</span><span class="n">coordinate</span><span class="p">)</span> <span class="o">&lt;</span><span class="o">=</span> <span class="n">SAMPLE_WINDOW_M</span><span class="w">
+</span></pre></div></div>
+<p>The plan view and the section, one colour per class (the legend names them):</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">colours</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'</span><span class="s1">#dcdcdc</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">#84b9f3</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">#e6a23c</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">#c0392b</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">#5b2c6f</span><span class="s1">'</span><span class="p">]</span><span class="w">
+</span><span class="n">cmap</span><span class="p">,</span> <span class="n">norm</span> <span class="o">=</span> <span class="n">ListedColormap</span><span class="p">(</span><span class="n">colours</span><span class="p">)</span><span class="p">,</span> <span class="n">BoundaryNorm</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span> <span class="o">-</span> <span class="mf">.5</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">ax0</span><span class="p">,</span> <span class="n">ax1</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="w">
+</span><span class="n">ax0</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">plan</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'</span><span class="s1">lower</span><span class="s1">'</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">extent</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">cmap</span><span class="p">,</span> <span class="n">norm</span><span class="o">=</span><span class="n">norm</span><span class="p">,</span><span class="w">
+</span>           <span class="n">interpolation</span><span class="o">=</span><span class="s1">'</span><span class="s1">nearest</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax0</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">*</span><span class="n">samples</span><span class="o">.</span><span class="n">xyz</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">k</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax0</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'</span><span class="s1">Plan view (strongest class per z column)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax1</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">array</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'</span><span class="s1">lower</span><span class="s1">'</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">section</span><span class="o">.</span><span class="n">extent</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">cmap</span><span class="p">,</span> <span class="n">norm</span><span class="o">=</span><span class="n">norm</span><span class="p">,</span><span class="w">
+</span>           <span class="n">interpolation</span><span class="o">=</span><span class="s1">'</span><span class="s1">nearest</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax1</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">samples</span><span class="o">.</span><span class="n">xyz</span><span class="p">[</span><span class="n">near</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">samples</span><span class="o">.</span><span class="n">xyz</span><span class="p">[</span><span class="n">near</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">k</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax1</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Reported Inferred cells, </span><span class="si">{</span><span class="n">section</span><span class="o">.</span><span class="n">label</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="p">(</span><span class="n">ax0</span><span class="p">,</span> <span class="n">ax1</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">mark_boundary</span><span class="p">(</span><span class="n">ax</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="s1">'</span><span class="s1">Extrapolated on the distance basis, the hull basis, or both</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_l12_extrapolation_006.png" srcset="../../_images/sphx_glr_l12_extrapolation_006.png" alt="Extrapolated on the distance basis, the hull basis, or both, Plan view (strongest class per z column), Reported Inferred cells, section y = 22 m" class = "sphx-glr-single-img"/></section>
+<section id="choices-made-here">
+<h2>Choices made here<a class="headerlink" href="#choices-made-here" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Nominal spacing: median nearest-neighbour distance in plan of the regular holes at
+the top of the lower unit.</p></li>
+<li><p>Extrapolated: Euclidean distance to the nearest composite above
+<code class="docutils literal notranslate"><span class="pre">extrapolation_factor</span></code> times that spacing, from either fault block.</p></li>
+<li><p>Assessed material: Inferred cells that pass the economic-extraction test.</p></li>
+<li><p>The hull basis is shown for comparison only; the disclosure states one basis.</p></li>
+</ul>
+</section>
+<section id="with-real-data">
+<h2>With real data<a class="headerlink" href="#with-real-data" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Hole spacing varies; state which campaign and which surface define the spacing.</p></li>
+<li><p>A variogram metric (<code class="docutils literal notranslate"><span class="pre">metric=</span></code>) measures distance along the continuity directions.</p></li>
+<li><p>Per-domain composites stop distances at faults; the basis then says so.</p></li>
+<li><p>The disclosure gives the share, the largest distance and the diagram together.</p></li>
+</ul>
+</section>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Assess each fault block with its own composites (<code class="docutils literal notranslate"><span class="pre">project.by_domain</span></code>) and compare
+with the pooled result. Here no cell changes class: find out why, and sketch a
+drilling layout where it would.</p></li>
+<li><p>Pass <code class="docutils literal notranslate"><span class="pre">with_infill</span></code> (the spacing with the infill holes) as the nominal spacing.
+How does the extrapolated share change, and is that spacing a fair basis?</p></li>
+</ul>
+</section>
+<section id="built-with">
+<h2>Built with<a class="headerlink" href="#built-with" title="Link to this heading">#</a></h2>
+<p>The package versions this page was generated with. Plugin APIs can change
+independently of core GemPy, so compare these against your own environment. Each
+row shows the installed metadata (<code class="docutils literal notranslate"><span class="pre">importlib.metadata</span></code>) and the module actually
+imported (its <code class="docutils literal notranslate"><span class="pre">__version__</span></code> and folder); with editable installs the two can
+differ, and the imported one is the code that ran.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">importlib</span><span class="nn">.</span><span class="nn">metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">PackageNotFoundError</span><span class="p">,</span> <span class="n">version</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">built_with</span><span class="p">(</span><span class="n">package</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;The installed metadata version, and the version and folder of the module.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="k">try</span><span class="p">:</span><span class="w">
+</span>        <span class="n">installed</span> <span class="o">=</span> <span class="n">version</span><span class="p">(</span><span class="n">package</span><span class="p">)</span><span class="w">
+</span>    <span class="k">except</span> <span class="n">PackageNotFoundError</span><span class="p">:</span><span class="w">
+</span>        <span class="n">installed</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">not installed</span><span class="s2">&quot;</span><span class="w">
+</span>    <span class="n">module</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">package</span><span class="p">)</span><span class="w">
+</span>    <span class="n">source</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="s1">'</span><span class="s1">__file__</span><span class="s1">'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span><span class="w">
+</span>    <span class="n">imported</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="s1">'</span><span class="s1">__version__</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">?</span><span class="s1">'</span><span class="p">)</span> <span class="k">if</span> <span class="n">module</span> <span class="k">else</span> <span class="s1">'</span><span class="s1">not imported</span><span class="s1">'</span><span class="w">
+</span>    <span class="k">return</span> <span class="p">{</span><span class="s1">'</span><span class="s1">installed metadata</span><span class="s1">'</span><span class="p">:</span> <span class="n">installed</span><span class="p">,</span> <span class="s1">'</span><span class="s1">imported</span><span class="s1">'</span><span class="p">:</span> <span class="n">imported</span><span class="p">,</span><span class="w">
+</span>            <span class="s1">'</span><span class="s1">imported from</span><span class="s1">'</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">source</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span> <span class="k">if</span> <span class="n">source</span> <span class="k">else</span> <span class="s1">'</span><span class="s1">no file</span><span class="s1">'</span><span class="p">}</span><span class="w">
+</span></pre></div></div>
+<p>One row per package:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">packages</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">gempy</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">gempy_engine</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">gempy_plugins</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">numpy</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">scipy</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">torch</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>            <span class="s2">&quot;</span><span class="s2">matplotlib</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">{</span><span class="n">package</span><span class="p">:</span> <span class="n">built_with</span><span class="p">(</span><span class="n">package</span><span class="p">)</span> <span class="k">for</span> <span class="n">package</span> <span class="ow">in</span> <span class="n">packages</span><span class="p">}</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>installed metadata</th>
+      <th>imported</th>
+      <th>imported from</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>gempy</th>
+      <td>not installed</td>
+      <td>2026.2.0a1.dev11+g9c0f4e665.d20261026</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/gempy</td>
+    </tr>
+    <tr>
+      <th>gempy_engine</th>
+      <td>2026.2.1</td>
+      <td>2026.2.1</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/gempy_engine</td>
+    </tr>
+    <tr>
+      <th>gempy_plugins</th>
+      <td>2026.2.0</td>
+      <td>2026.2.0</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/gempy_plugins</td>
+    </tr>
+    <tr>
+      <th>numpy</th>
+      <td>2.6.0rc1</td>
+      <td>2.6.0rc1</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/numpy</td>
+    </tr>
+    <tr>
+      <th>scipy</th>
+      <td>1.18.1</td>
+      <td>1.18.1</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/scipy</td>
+    </tr>
+    <tr>
+      <th>torch</th>
+      <td>2.16.0</td>
+      <td>2.16.0+cu132</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/torch</td>
+    </tr>
+    <tr>
+      <th>matplotlib</th>
+      <td>3.11.2</td>
+      <td>3.11.2</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/matplotlib</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 4.078 seconds)</p>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-tutorials-g-resource-estimation-l12-extrapolation-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/08479b4c255796e75294c99e7d85820a/l12_extrapolation.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">l12_extrapolation.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/add92e295e90fcb524721857d887e994/l12_extrapolation.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">l12_extrapolation.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/0d1e9383b753d56a8a7159f55af4ccad/l12_extrapolation.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">l12_extrapolation.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="k11_economic_extraction.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">11. Economic extraction: cut-off and constraining shell</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="m13_statement_and_run_record.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">13. The statement and the run record</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-project-so-far-and-the-choices-used-here">The project so far, and the choices used here</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-nominal-drill-spacing">The nominal drill spacing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-assessed-and-how-far-it-lies-from-the-composites">What is assessed, and how far it lies from the composites</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-share-the-distance-and-the-diagram">The share, the distance and the diagram</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-much-the-factor-matters">How much the factor matters</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-largest-distance-by-category">The largest distance by category</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-distance-basis-or-a-hull-basis">A distance basis or a hull basis</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choices-made-here">Choices made here</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#with-real-data">With real data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#built-with">Built with</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+
+  <div class="sphx-glr-sidebar-component">
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-python-sidebar" title="l12_extrapolation.py">
+          <a download href="../../_downloads/add92e295e90fcb524721857d887e994/l12_extrapolation.py">
+            <i class="fa-solid fa-download"></i>
+            Download source code
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-jupyter-sidebar" title="l12_extrapolation.ipynb">
+          <a download href="../../_downloads/08479b4c255796e75294c99e7d85820a/l12_extrapolation.ipynb">
+            <i class="fa-solid fa-download"></i>
+            Download Jupyter notebook
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-zip-sidebar" title="l12_extrapolation.zip">
+          <a download href="../../_downloads/0d1e9383b753d56a8a7159f55af4ccad/l12_extrapolation.zip">
+            <i class="fa-solid fa-download"></i>
+            Download zipped
+          </a>
+        </div>
+      
+    
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2017-2026, Gempy Developers.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

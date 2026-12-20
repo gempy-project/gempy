@@ -1,0 +1,96 @@
+
+
+.. _sphx_glr_tutorials_e_geological_space:
+
+Geological space and local anisotropy
+-------------------------------------
+
+Properties are continuous along the layering and change quickly across it. These pages
+measure distance in *geological space*: a metric from the scalar-field gradients, with
+an anisotropy that can vary from place to place, and embeddings that carry it to any
+estimator.
+
+.. container:: gp-section-meta
+
+   **Needs:** ``gempy_plugins``. **Related:**
+   :ref:`sphx_glr_tutorials_b_fundamentals_g07_micro_anisotropy.py` (the engine's
+   correction of the surfaces) and
+   :ref:`sphx_glr_tutorials_g_resource_estimation_p16_anisotropy_and_the_estimate.py`.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Grades stay similar along a bed and change quickly across it. This page turns the gradient of a GemPy scalar field into a metric. The metric says how long a step is, given its direction relative to the bedding. Shortest paths in that metric give a geological distance that follows folds and stops at faults. The resource series sets its covariance, and so its kriging weights, in an approximation of this distance (sphx_glr_tutorials_e_geological_space_c03_embeddings_and_tetrahedra.py).">
+
+.. only:: html
+
+  .. image:: /tutorials/e_geological_space/images/thumb/sphx_glr_a01_geological_metric_thumb.png
+    :alt:
+
+  :doc:`/tutorials/e_geological_space/a01_geological_metric`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The geological metric</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A single anisotropy ratio says grades run the same distance along the layering everywhere. Real folds and faults change that from place to place. This page builds full-grid maps of the anisotropy ratio and the continuity scale and passes them to the geological metric. It then shows what they do to distances, simulated fields and directional variograms: the distances that set an estimate&#x27;s covariance and so its kriging weights.">
+
+.. only:: html
+
+  .. image:: /tutorials/e_geological_space/images/thumb/sphx_glr_b02_local_anisotropy_maps_thumb.png
+    :alt:
+
+  :doc:`/tutorials/e_geological_space/b02_local_anisotropy_maps`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Local anisotropy maps</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The estimate and the simulations of the resource series do not use the geological metric directly. They use coordinates computed from it, an embedding, and a finite spectral basis for the Gaussian field. This page tests each numerical setting of that chain, runs the same field model on a tetrahedral mesh and measures that mesh&#x27;s distance bias. Then it measures how far each setting moves a resource estimate.">
+
+.. only:: html
+
+  .. image:: /tutorials/e_geological_space/images/thumb/sphx_glr_c03_embeddings_and_tetrahedra_thumb.png
+    :alt:
+
+  :doc:`/tutorials/e_geological_space/c03_embeddings_and_tetrahedra`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Embeddings and tetrahedra</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /tutorials/e_geological_space/a01_geological_metric
+   /tutorials/e_geological_space/b02_local_anisotropy_maps
+   /tutorials/e_geological_space/c03_embeddings_and_tetrahedra
+

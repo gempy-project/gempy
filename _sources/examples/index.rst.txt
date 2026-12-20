@@ -3,9 +3,10 @@
 Examples
 ========
 
-This gallery showcases what other people have built with GemPy: real case studies alongside
-simple synthetic geometries. With the community's help, we hope to grow this into a full
-library of structures that can serve as a starting template for new users.
+Models built with GemPy: simple synthetic geometries and real case studies. With the
+community's help, we hope to grow this into a library of structures that serve as
+starting templates.
+
 
 .. raw:: html
 
@@ -25,11 +26,15 @@ library of structures that can serve as a starting template for new users.
     </div>
 
 Simple Geometries
---------------------
+-----------------
 
-A sequence of synthetic models, from horizontal stratigraphy through folds, faults,
-unconformities, and combinations of these, building up the core structural relationships
-GemPy can represent.
+Synthetic models, from horizontal layers through folds, a pinch-out, a fault and an
+unconformity to combinations of these: the core structural relationships GemPy can
+represent.
+
+.. container:: gp-section-meta
+
+   **Needs:** core GemPy.
 
 
 .. raw:: html
@@ -186,10 +191,14 @@ GemPy can represent.
     </div>
 
 Real Case Studies
---------------------
+-----------------
 
-Geological models built from real-world datasets, spanning sedimentary basins, greenstone
-belts, karst terrain, and geomodeling benchmark datasets from France, Spain, and Australia.
+Models built from real datasets: sedimentary basins, a greenstone belt, karst terrain
+and geomodeling benchmarks from France, Spain and Australia.
+
+.. container:: gp-section-meta
+
+   **Needs:** core GemPy; each page downloads its data on first run.
 
 
 .. raw:: html

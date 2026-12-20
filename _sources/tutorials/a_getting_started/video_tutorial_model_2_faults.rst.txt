@@ -21,22 +21,25 @@
 Video Tutorial "code-along": Faults
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. GENERATED FROM PYTHON SOURCE LINES 8-11
+.. GENERATED FROM PYTHON SOURCE LINES 8-13
 
-This tutorial demonstrates step-by-step how to add faults to our geological models created with `gempy`.
-It follows the Video tutorial series available on the [gempy YouTube channel](https://www.youtube.com/@GemPy3D).
-Please follow the first part of the tutorial to learn the basics of modeling with gempy before diving into this tutorial.
+This tutorial demonstrates step-by-step how to add faults to our geological models
+created with `gempy`. It follows the Video tutorial series available on the
+`gempy YouTube channel <https://www.youtube.com/@GemPy3D>`_. Please follow the first
+part of the tutorial to learn the basics of modeling with gempy before diving into
+this tutorial.
 
-.. GENERATED FROM PYTHON SOURCE LINES 14-20
+.. GENERATED FROM PYTHON SOURCE LINES 16-23
 
 Video tutorial faults: Introduction
 """"""""""""""""""""""""""""""""""""
 
-The first video introduces the concept of modeling faults with GemPy - please view online before starting the tutorial.
+The first video introduces the concept of modeling faults with GemPy - please view
+online before starting the tutorial.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 22-33
+.. GENERATED FROM PYTHON SOURCE LINES 25-36
 
 .. raw:: html
 
@@ -50,7 +53,7 @@ The first video introduces the concept of modeling faults with GemPy - please vi
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 35-42
+.. GENERATED FROM PYTHON SOURCE LINES 38-46
 
 .. code-block:: Python
 
@@ -68,7 +71,8 @@ The first video introduces the concept of modeling faults with GemPy - please vi
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-49
+
+.. GENERATED FROM PYTHON SOURCE LINES 57-63
 
 .. code-block:: Python
 
@@ -85,7 +89,7 @@ The first video introduces the concept of modeling faults with GemPy - please vi
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 50-63
+.. GENERATED FROM PYTHON SOURCE LINES 64-79
 
 .. code-block:: Python
 
@@ -97,7 +101,9 @@ The first video introduces the concept of modeling faults with GemPy - please vi
         resolution=[90,30,30],
         importer_helper=gp.data.ImporterHelper(
             path_to_orientations=path_to_data + "tutorial_model_faults_1_orientations.csv",
-            path_to_surface_points=path_to_data + "tutorial_model_faults_1_surface_points.csv"
+            path_to_surface_points=(
+                path_to_data + "tutorial_model_faults_1_surface_points.csv"
+            )
         )
     )
 
@@ -116,7 +122,7 @@ The first video introduces the concept of modeling faults with GemPy - please vi
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 64-70
+.. GENERATED FROM PYTHON SOURCE LINES 80-86
 
 .. code-block:: Python
 
@@ -140,11 +146,11 @@ The first video introduces the concept of modeling faults with GemPy - please vi
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a0759d950>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae59d2850>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 71-84
+.. GENERATED FROM PYTHON SOURCE LINES 87-100
 
 .. code-block:: Python
 
@@ -228,7 +234,7 @@ The first video introduces the concept of modeling faults with GemPy - please vi
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 85-91
+.. GENERATED FROM PYTHON SOURCE LINES 101-107
 
 .. code-block:: Python
 
@@ -305,7 +311,7 @@ The first video introduces the concept of modeling faults with GemPy - please vi
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 92-98
+.. GENERATED FROM PYTHON SOURCE LINES 108-114
 
 .. code-block:: Python
 
@@ -323,9 +329,6 @@ The first video introduces the concept of modeling faults with GemPy - please vi
 
  .. code-block:: none
 
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
     Chunking done: 17 chunks
 
 
@@ -337,7 +340,7 @@ The first video introduces the concept of modeling faults with GemPy - please vi
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 99-106
+.. GENERATED FROM PYTHON SOURCE LINES 115-122
 
 .. code-block:: Python
 
@@ -362,11 +365,11 @@ The first video introduces the concept of modeling faults with GemPy - please vi
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a0759d950>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae57f7a50>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 107-115
+.. GENERATED FROM PYTHON SOURCE LINES 123-131
 
 .. code-block:: Python
 
@@ -411,16 +414,16 @@ The first video introduces the concept of modeling faults with GemPy - please vi
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a073db770>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae574f850>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 116-118
+.. GENERATED FROM PYTHON SOURCE LINES 132-134
 
 Video tutorial 9: Fault relations
-""""""""""""""""""""""""""""
+"""""""""""""""""""""""""""""""""
 
-.. GENERATED FROM PYTHON SOURCE LINES 120-131
+.. GENERATED FROM PYTHON SOURCE LINES 136-147
 
 .. raw:: html
 
@@ -434,46 +437,78 @@ Video tutorial 9: Fault relations
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 131-134
+.. GENERATED FROM PYTHON SOURCE LINES 149-154
 
-.. code-block:: Python
+.. warning::
+   In the following section we will make several changes to the existing model.
+   This includes adding new elements, groups, surface points and orientation and
+   reordering the structural frame. Executing these cells more than once can lead to
+   errors as things will be added twice.
 
-
-    # ***Warning***: In the following section we will make several changes to the existing model. This includes adding new elements, groups, surface points and orientation and reordering the structural frame. Executing these cells more than once can lead to errors as things will be added twice. 
-
-
-
-
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 135-169
+.. GENERATED FROM PYTHON SOURCE LINES 156-176
 
 .. code-block:: Python
 
 
 
-    # Creating a new strucutral element with surface point and orientation data
+    # First, the surface points and the orientation of a new fault element
+    fault0_points = gp.data.SurfacePointsTable.from_arrays(
+        x=np.array([2750, 2750, 2750]),
+        y=np.array([0, 500, 1000]),
+        z=np.array([400, 400, 400]),
+        names=['fault0']*3
+    )
+
+    fault0_orientation = gp.data.OrientationsTable.from_arrays(
+        x=np.array([2750]),
+        y=np.array([500]),
+        z=np.array([400]),
+        G_x=np.array([0.8]),
+        G_y=np.array([0]),
+        G_z=np.array([0.6]),
+        names=['fault0']
+    )
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 177-178
+
+They are combined into a new structural element.
+
+.. GENERATED FROM PYTHON SOURCE LINES 180-189
+
+.. code-block:: Python
+
+
+    # Creating a new structural element with surface point and orientation data
     new_element = gp.data.StructuralElement(
         name='fault0',
         color=next(geo_model.structural_frame.color_generator),
-        surface_points=gp.data.SurfacePointsTable.from_arrays(
-            x=np.array([2750, 2750, 2750]),
-            y=np.array([0, 500, 1000]),
-            z=np.array([400, 400, 400]),
-            names=['fault0']*3
-        ),
-        orientations=gp.data.OrientationsTable.from_arrays(
-            x=np.array([2750]),
-            y=np.array([500]),
-            z=np.array([400]),
-            G_x=np.array([0.8]),
-            G_y=np.array([0]),
-            G_z=np.array([0.6]),
-            names=['fault0']
-            )
+        surface_points=fault0_points,
+        orientations=fault0_orientation
     )
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 190-192
+
+Next, a new structural group that contains the new element, inserted into the
+structural frame at first position (index 0).
+
+.. GENERATED FROM PYTHON SOURCE LINES 194-206
+
+.. code-block:: Python
+
 
     # Creating a new structural group that contains the new element
     group_fault0 = gp.data.StructuralGroup(
@@ -493,7 +528,7 @@ Video tutorial 9: Fault relations
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 170-176
+.. GENERATED FROM PYTHON SOURCE LINES 207-213
 
 .. code-block:: Python
 
@@ -582,13 +617,13 @@ Video tutorial 9: Fault relations
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 177-205
+.. GENERATED FROM PYTHON SOURCE LINES 214-225
 
 .. code-block:: Python
 
 
 
-    # Add additional information for exisitng elements on other side of fault
+    # Add additional information for existing elements on other side of fault
     gp.add_surface_points(
         geo_model=geo_model,
         x=[2950, 2950, 2950],
@@ -597,6 +632,95 @@ Video tutorial 9: Fault relations
         elements_names=['rock2']*3
     );
 
+
+
+
+
+
+.. raw:: html
+
+    <div class="output_subarea output_html rendered_html output_result">
+
+            <table>
+              <tr><td>Structural Groups:</td><td>
+        <table style="border-left:1.2px solid black;>
+          <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
+          <tr><td>Name:</td><td>Fault_Series0</td></tr>
+          <tr><td>Structural Relation:</td><td>StackRelationType.FAULT</td></tr>
+          <tr><td>Elements:</td><td>
+        <table width="50%" style="border-left:15px solid #527682;">
+          <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+          <tr><td>Name:</td><td>fault0</td></tr>
+        </table>
+            </td></tr>
+        </table>
+            <br>
+        <table style="border-left:1.2px solid black;>
+          <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
+          <tr><td>Name:</td><td>Fault_Series1</td></tr>
+          <tr><td>Structural Relation:</td><td>StackRelationType.FAULT</td></tr>
+          <tr><td>Elements:</td><td>
+        <table width="50%" style="border-left:15px solid #527682;">
+          <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+          <tr><td>Name:</td><td>fault</td></tr>
+        </table>
+            </td></tr>
+        </table>
+            <br>
+        <table style="border-left:1.2px solid black;>
+          <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
+          <tr><td>Name:</td><td>Strat_Series1</td></tr>
+          <tr><td>Structural Relation:</td><td>StackRelationType.ERODE</td></tr>
+          <tr><td>Elements:</td><td>
+        <table width="50%" style="border-left:15px solid #728f02;">
+          <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+          <tr><td>Name:</td><td>rock3</td></tr>
+        </table>
+            </td></tr>
+        </table>
+            <br>
+        <table style="border-left:1.2px solid black;>
+          <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
+          <tr><td>Name:</td><td>Strat_Series2</td></tr>
+          <tr><td>Structural Relation:</td><td>StackRelationType.ERODE</td></tr>
+          <tr><td>Elements:</td><td>
+        <table width="50%" style="border-left:15px solid #ffbe00;">
+          <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+          <tr><td>Name:</td><td>rock2</td></tr>
+        </table>
+            <br>
+        <table width="50%" style="border-left:15px solid #9f0052;">
+          <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+          <tr><td>Name:</td><td>rock1</td></tr>
+        </table>
+            </td></tr>
+        </table>
+            </td></tr>
+              <tr><td>Fault Relations:</td><td><table style="border-collapse: collapse; table-layout: fixed;"><th></th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Fault_Seri...</th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Fault_Seri...</th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Strat_Seri...</th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Strat_Seri...</th><tr><th>Fault_Series0</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></td></tr><tr><th>Fault_Series1</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></td></tr><tr><th>Strat_Series1</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td></tr><tr><th>Strat_Series2</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td></tr></table></td></tr>
+              <tr><td></td><td>
+            <table>
+              <tr>
+                <td><div style="display: inline-block; background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></div> True</td>
+                <td><div style="display: inline-block; background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></div> False</td>
+              </tr>
+            </table>
+            </td></tr>
+            </table>
+        
+    </div>
+    <br />
+    <br />
+
+.. GENERATED FROM PYTHON SOURCE LINES 226-227
+
+The same for the two other elements.
+
+.. GENERATED FROM PYTHON SOURCE LINES 229-239
+
+.. code-block:: Python
+
+
+    # ... for rock1
     gp.add_surface_points(
         geo_model=geo_model,
         x=[2950, 2950, 2950],
@@ -605,6 +729,91 @@ Video tutorial 9: Fault relations
         elements_names=['rock1']*3
     );
 
+
+
+
+
+
+.. raw:: html
+
+    <div class="output_subarea output_html rendered_html output_result">
+
+            <table>
+              <tr><td>Structural Groups:</td><td>
+        <table style="border-left:1.2px solid black;>
+          <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
+          <tr><td>Name:</td><td>Fault_Series0</td></tr>
+          <tr><td>Structural Relation:</td><td>StackRelationType.FAULT</td></tr>
+          <tr><td>Elements:</td><td>
+        <table width="50%" style="border-left:15px solid #527682;">
+          <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+          <tr><td>Name:</td><td>fault0</td></tr>
+        </table>
+            </td></tr>
+        </table>
+            <br>
+        <table style="border-left:1.2px solid black;>
+          <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
+          <tr><td>Name:</td><td>Fault_Series1</td></tr>
+          <tr><td>Structural Relation:</td><td>StackRelationType.FAULT</td></tr>
+          <tr><td>Elements:</td><td>
+        <table width="50%" style="border-left:15px solid #527682;">
+          <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+          <tr><td>Name:</td><td>fault</td></tr>
+        </table>
+            </td></tr>
+        </table>
+            <br>
+        <table style="border-left:1.2px solid black;>
+          <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
+          <tr><td>Name:</td><td>Strat_Series1</td></tr>
+          <tr><td>Structural Relation:</td><td>StackRelationType.ERODE</td></tr>
+          <tr><td>Elements:</td><td>
+        <table width="50%" style="border-left:15px solid #728f02;">
+          <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+          <tr><td>Name:</td><td>rock3</td></tr>
+        </table>
+            </td></tr>
+        </table>
+            <br>
+        <table style="border-left:1.2px solid black;>
+          <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
+          <tr><td>Name:</td><td>Strat_Series2</td></tr>
+          <tr><td>Structural Relation:</td><td>StackRelationType.ERODE</td></tr>
+          <tr><td>Elements:</td><td>
+        <table width="50%" style="border-left:15px solid #ffbe00;">
+          <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+          <tr><td>Name:</td><td>rock2</td></tr>
+        </table>
+            <br>
+        <table width="50%" style="border-left:15px solid #9f0052;">
+          <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+          <tr><td>Name:</td><td>rock1</td></tr>
+        </table>
+            </td></tr>
+        </table>
+            </td></tr>
+              <tr><td>Fault Relations:</td><td><table style="border-collapse: collapse; table-layout: fixed;"><th></th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Fault_Seri...</th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Fault_Seri...</th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Strat_Seri...</th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Strat_Seri...</th><tr><th>Fault_Series0</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></td></tr><tr><th>Fault_Series1</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></td></tr><tr><th>Strat_Series1</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td></tr><tr><th>Strat_Series2</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td></tr></table></td></tr>
+              <tr><td></td><td>
+            <table>
+              <tr>
+                <td><div style="display: inline-block; background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></div> True</td>
+                <td><div style="display: inline-block; background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></div> False</td>
+              </tr>
+            </table>
+            </td></tr>
+            </table>
+        
+    </div>
+    <br />
+    <br />
+
+.. GENERATED FROM PYTHON SOURCE LINES 240-251
+
+.. code-block:: Python
+
+
+    # ... for rock3
     gp.add_surface_points(
         geo_model=geo_model,
         x=[2950, 2950, 2950],
@@ -693,13 +902,14 @@ Video tutorial 9: Fault relations
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 206-212
+.. GENERATED FROM PYTHON SOURCE LINES 252-259
 
 .. code-block:: Python
 
 
 
-    # Display input data with the new fault and the additional input data for the other elements
+    # Display input data with the new fault and the additional input data
+    # for the other elements
     gpv.plot_2d(geo_model, show_data=True, show_boundaries=False, show_lith=False)
 
 
@@ -712,16 +922,10 @@ Video tutorial 9: Fault relations
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a073db770>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 213-219
+.. GENERATED FROM PYTHON SOURCE LINES 263-269
 
 .. code-block:: Python
 
@@ -739,9 +943,6 @@ Video tutorial 9: Fault relations
 
  .. code-block:: none
 
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
     Chunking done: 19 chunks
     Chunking done: 6 chunks
 
@@ -754,7 +955,7 @@ Video tutorial 9: Fault relations
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 220-226
+.. GENERATED FROM PYTHON SOURCE LINES 270-276
 
 .. code-block:: Python
 
@@ -773,16 +974,10 @@ Video tutorial 9: Fault relations
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a075de9c0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 227-244
+.. GENERATED FROM PYTHON SOURCE LINES 280-297
 
 .. code-block:: Python
 
@@ -882,7 +1077,7 @@ Video tutorial 9: Fault relations
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 245-251
+.. GENERATED FROM PYTHON SOURCE LINES 298-304
 
 .. code-block:: Python
 
@@ -900,9 +1095,6 @@ Video tutorial 9: Fault relations
 
  .. code-block:: none
 
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
     Chunking done: 19 chunks
     Chunking done: 6 chunks
 
@@ -915,7 +1107,7 @@ Video tutorial 9: Fault relations
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 252-258
+.. GENERATED FROM PYTHON SOURCE LINES 305-311
 
 .. code-block:: Python
 
@@ -934,16 +1126,10 @@ Video tutorial 9: Fault relations
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a19513110>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 259-274
+.. GENERATED FROM PYTHON SOURCE LINES 315-330
 
 .. code-block:: Python
 
@@ -1041,7 +1227,7 @@ Video tutorial 9: Fault relations
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 275-281
+.. GENERATED FROM PYTHON SOURCE LINES 331-337
 
 .. code-block:: Python
 
@@ -1059,9 +1245,6 @@ Video tutorial 9: Fault relations
 
  .. code-block:: none
 
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
     Chunking done: 18 chunks
     Chunking done: 6 chunks
 
@@ -1074,7 +1257,7 @@ Video tutorial 9: Fault relations
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 282-288
+.. GENERATED FROM PYTHON SOURCE LINES 338-344
 
 .. code-block:: Python
 
@@ -1093,21 +1276,15 @@ Video tutorial 9: Fault relations
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a19513110>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 289-291
+.. GENERATED FROM PYTHON SOURCE LINES 348-350
 
 Video tutorial 10: Fault groups and cross-cutting faults
-""""""""""""""""""""""""""""""""""""
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-.. GENERATED FROM PYTHON SOURCE LINES 293-304
+.. GENERATED FROM PYTHON SOURCE LINES 352-363
 
 .. raw:: html
 
@@ -1121,7 +1298,7 @@ Video tutorial 10: Fault groups and cross-cutting faults
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 306-320
+.. GENERATED FROM PYTHON SOURCE LINES 365-381
 
 .. code-block:: Python
 
@@ -1134,7 +1311,9 @@ Video tutorial 10: Fault groups and cross-cutting faults
         resolution=[50,25,50],
         importer_helper=gp.data.ImporterHelper(
             path_to_orientations=path_to_data + "tutorial_model_faults_2_orientations.csv",
-            path_to_surface_points=path_to_data + "tutorial_model_faults_2_surface_points.csv"
+            path_to_surface_points=(
+                path_to_data + "tutorial_model_faults_2_surface_points.csv"
+            )
         )
     )
 
@@ -1153,7 +1332,7 @@ Video tutorial 10: Fault groups and cross-cutting faults
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 321-343
+.. GENERATED FROM PYTHON SOURCE LINES 382-404
 
 .. code-block:: Python
 
@@ -1186,7 +1365,7 @@ Video tutorial 10: Fault groups and cross-cutting faults
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 344-349
+.. GENERATED FROM PYTHON SOURCE LINES 405-410
 
 .. code-block:: Python
 
@@ -1272,7 +1451,7 @@ Video tutorial 10: Fault groups and cross-cutting faults
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 350-364
+.. GENERATED FROM PYTHON SOURCE LINES 411-425
 
 .. code-block:: Python
 
@@ -1367,7 +1546,7 @@ Video tutorial 10: Fault groups and cross-cutting faults
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 365-371
+.. GENERATED FROM PYTHON SOURCE LINES 426-432
 
 .. code-block:: Python
 
@@ -1391,11 +1570,11 @@ Video tutorial 10: Fault groups and cross-cutting faults
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a073fb070>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae5885de0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 372-378
+.. GENERATED FROM PYTHON SOURCE LINES 433-439
 
 .. code-block:: Python
 
@@ -1413,9 +1592,6 @@ Video tutorial 10: Fault groups and cross-cutting faults
 
  .. code-block:: none
 
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
     Chunking done: 7 chunks
 
 
@@ -1427,17 +1603,14 @@ Video tutorial 10: Fault groups and cross-cutting faults
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 379-387
+.. GENERATED FROM PYTHON SOURCE LINES 440-445
 
 .. code-block:: Python
 
 
 
-    # Display reusult on cross section
+    # Display result on cross section
     gpv.plot_2d(geo_model_cross)
-
-
-    # sphinx_gallery_thumbnail_number = -1
 
 
 
@@ -1453,14 +1626,14 @@ Video tutorial 10: Fault groups and cross-cutting faults
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a192ad9c0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae58b0890>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 23.485 seconds)
+   **Total running time of the script:** (0 minutes 12.947 seconds)
 
 
 .. _sphx_glr_download_tutorials_a_getting_started_video_tutorial_model_2_faults.py:

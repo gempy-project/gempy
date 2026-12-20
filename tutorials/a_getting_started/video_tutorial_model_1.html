@@ -1,59 +1,569 @@
 <!DOCTYPE html>
 
-<html lang="en" data-content_root="../../">
+
+<html lang="en" data-content_root="../../" data-theme="light">
+
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Video Tutorial “code-along”: Modeling step by step &#8212; GemPy 2024.2.0.3.dev0+gf344a731.d20240626 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=b08954a9" />
-    <link rel="stylesheet" type="text/css" href="../../_static/alabaster.css?v=e15417cb" />
+    <title>Video Tutorial “code-along”: Modeling step by step &#8212; GemPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
-    <script src="../../_static/documentation_options.js?v=bd57e1ea"></script>
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=89773a00" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=a1254998"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'tutorials/a_getting_started/video_tutorial_model_1';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/gempy.js?v=f15e78af"></script>
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Video Tutorial “code-along”: Faults" href="video_tutorial_model_2_faults.html" />
     <link rel="prev" title="Getting Started (Video Tutorials)" href="index.html" />
-   
-  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.2.0a1.dev11+g9c0f4e665.d20261026" />
   
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
 
   
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
   
 
-  </head><body>
+<a class="navbar-brand logo" href="../../index.html">
   
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../_static/gempy.png" class="logo__image only-light" alt="GemPy - Home"/>
+    <img src="../../_static/gempy_dark.png" class="logo__image only-dark pst-js-only" alt="GemPy - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
 
-    <div class="document">
-      <div class="documentwrapper">
-        <div class="bodywrapper">
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    GemPy Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../external/external_examples.html">
+    External Examples
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../api_reference.html">
+    Code
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../meshing_and_field_queries.html">
+    Meshing options and fixed-weight field queries
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../resource_reporting.html">
+    Resource reporting with GemPy
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../numerical_robustness.html">
+    Numerical robustness
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
           
 
-          <div class="body" role="main">
-            
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    GemPy Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../external/external_examples.html">
+    External Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../meshing_and_field_queries.html">
+    Meshing options and fixed-weight field queries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../resource_reporting.html">
+    Resource reporting with GemPy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../numerical_robustness.html">
+    Numerical robustness
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Getting Started (Video Tutorials)</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Video Tutorial “code-along”: Modeling step by step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="video_tutorial_model_2_faults.html">Video Tutorial “code-along”: Faults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="video_tutorial_model_3_onlap.html">Video Tutorial “code-along”: Onlap relations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../b_fundamentals/index.html">Fundamentals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/a01_basics.html">Basics: Data Classes and Modeling API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/b02_cross_section.html">Building a Model from Scratch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/c03_grids.html">Grids: Regular, Octree, and Custom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/d04_2d_visualization.html">2D Visualization: Sections and Custom Plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/e05_3d_visualization.html">3D Visualization: Interactive Model and Custom Plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/f06_save_load.html">Saving and Loading gempy Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/g07_micro_anisotropy.html">Micro-anisotropic surfaces</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../d_meshing/index.html">Meshes from GemPy models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/a01_octrees.html">Octrees: how GemPy evaluates a model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/b02_surface_meshes.html">Surface meshes by dual contouring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/c03_watertight_and_joint_meshes.html">Watertight and joint meshes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/d04_tetrahedral_volume_meshes.html">Tetrahedral volume meshes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/e05_volumes_and_tonnage.html">Volumes and tonnage</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../e_geological_space/index.html">Geological space and local anisotropy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../e_geological_space/a01_geological_metric.html">The geological metric</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../e_geological_space/b02_local_anisotropy_maps.html">Local anisotropy maps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../e_geological_space/c03_embeddings_and_tetrahedra.html">Embeddings and tetrahedra</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../f_interpolation/index.html">Interpolating properties</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../f_interpolation/a01_kriging.html">Populating a Structural Model with Properties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../f_interpolation/b02_gaussian_simulation.html">Gaussian simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../f_interpolation/c03_conditional_simulation.html">Conditional simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../f_interpolation/d04_facies.html">Facies</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../g_resource_estimation/index.html">Resource estimation and reporting</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/a01_drillhole_data.html">1. Drillhole data: what the Competent Person receives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/b02_domains_and_block_model.html">2. Domains and the block model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/c03_compositing_capping_declustering.html">3. Compositing, capping and declustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/d04_spatial_continuity.html">4. Spatial continuity on geological coordinates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/e05_estimation.html">5. Estimation on geological coordinates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/f06_validation.html">6. Validating the estimate against the composites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/g07_simulation.html">7. Simulation and uncertainty</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/h08_geological_uncertainty.html">8. Geological uncertainty</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/i09_confidence_indicators.html">9. Confidence indicators and drill spacing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/j10_classification.html">10. Classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/k11_economic_extraction.html">11. Economic extraction: cut-off and constraining shell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/l12_extrapolation.html">12. Extrapolation of Inferred material</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/m13_statement_and_run_record.html">13. The statement and the run record</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/n14_industrial_minerals.html">14. Industrial minerals: two products from quality specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/o15_3d_resource_model.html">15. The resource model in 3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/p16_anisotropy_and_the_estimate.html">16. Anisotropy and the estimate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/q17_resource_report.html">17. The resource report</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../c_advanced/index.html">Advanced</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/a01_cell_selection.html">Centered Grids for Geophysics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/b02_gravity.html">Forward Gravity Modeling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/d04_topology.html">Analyzing Geomodel Topology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/e05_gradients_and_pytorch.html">Gradients with the PyTorch backend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/f06_finite_faults.html">Finite faults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/g07_field_queries.html">Querying fields without a new solve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/h08_subsurface_io.html">Data exchange with subsurface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/i09_meshes_to_modflow.html">From a GemPy model to a MODFLOW 6 simulation</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">GemPy Tutorials</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Getting Started (Video Tutorials)</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Video Tutorial “code-along”: Modeling step by step</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
   <div class="sphx-glr-download-link-note admonition note">
 <p class="admonition-title">Note</p>
 <p><a class="reference internal" href="#sphx-glr-download-tutorials-a-getting-started-video-tutorial-model-1-py"><span class="std std-ref">Go to the end</span></a>
 to download the full example code.</p>
 </div>
 <section class="sphx-glr-example-title" id="video-tutorial-code-along-modeling-step-by-step">
-<span id="sphx-glr-tutorials-a-getting-started-video-tutorial-model-1-py"></span><h1>Video Tutorial “code-along”: Modeling step by step<a class="headerlink" href="#video-tutorial-code-along-modeling-step-by-step" title="Link to this heading">¶</a></h1>
-<p>This tutorial demonstrates step-by-step geological modeling using the <cite>gempy</cite> and <cite>gempy_viewer</cite> libraries.
-It follows the Video tutorial series available on the <a class="reference external" href="https://www.youtube.com/&#64;GemPy3D">gempy YouTube channel</a>.</p>
+<span id="sphx-glr-tutorials-a-getting-started-video-tutorial-model-1-py"></span><h1>Video Tutorial “code-along”: Modeling step by step<a class="headerlink" href="#video-tutorial-code-along-modeling-step-by-step" title="Link to this heading">#</a></h1>
+<p>This tutorial demonstrates step-by-step geological modeling using the <cite>gempy</cite> and
+<cite>gempy_viewer</cite> libraries. It follows the Video tutorial series available on the
+<a class="reference external" href="https://www.youtube.com/&#64;GemPy3D">gempy YouTube channel</a>.</p>
 <section id="video-tutorial-1-introduction">
-<h2>Video tutorial 1: Introduction<a class="headerlink" href="#video-tutorial-1-introduction" title="Link to this heading">¶</a></h2>
-<p>The first video is an introduction to GemPy - please view online before starting the tutorial.</p>
+<h2>Video tutorial 1: Introduction<a class="headerlink" href="#video-tutorial-1-introduction" title="Link to this heading">#</a></h2>
+<p>The first video is an introduction to GemPy - please view online before starting the
+tutorial.</p>
 <iframe width="560" height="315"
         src="https://www.youtube.com/embed/3elCCHhARsU"
         title="YouTube video player"
@@ -62,7 +572,7 @@ It follows the Video tutorial series available on the <a class="reference extern
         allowfullscreen>
 </iframe></section>
 <section id="video-tutorial-2-input-data">
-<h2>Video tutorial 2: Input data<a class="headerlink" href="#video-tutorial-2-input-data" title="Link to this heading">¶</a></h2>
+<h2>Video tutorial 2: Input data<a class="headerlink" href="#video-tutorial-2-input-data" title="Link to this heading">#</a></h2>
 <iframe width="560" height="315"
         src="https://www.youtube.com/embed/yYwJVYy8ilw"
         title="YouTube video player"
@@ -95,7 +605,7 @@ Orientations hash:  63e42d294dec66b4db2f175bc7b58553ee89d68f3072d36402963c90b0ef
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># Display a basic cross section of input data</span><span class="w">
 </span><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_video_tutorial_model_1_001.png" srcset="../../_images/sphx_glr_video_tutorial_model_1_001.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a076e9fd0&gt;
+<img src="../../_images/sphx_glr_video_tutorial_model_1_001.png" srcset="../../_images/sphx_glr_video_tutorial_model_1_001.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae5795e80&gt;
 </pre></div>
 </div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># Manually add a surface point</span><span class="w">
@@ -149,12 +659,12 @@ Orientations hash:  63e42d294dec66b4db2f175bc7b58553ee89d68f3072d36402963c90b0ef
 <br /><div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># Show added point in cross section</span><span class="w">
 </span><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_video_tutorial_model_1_002.png" srcset="../../_images/sphx_glr_video_tutorial_model_1_002.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a07439090&gt;
+<img src="../../_images/sphx_glr_video_tutorial_model_1_002.png" srcset="../../_images/sphx_glr_video_tutorial_model_1_002.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae5947250&gt;
 </pre></div>
 </div>
 </section>
 <section id="video-tutorial-3-structural-frame">
-<h2>Video tutorial 3: Structural frame<a class="headerlink" href="#video-tutorial-3-structural-frame" title="Link to this heading">¶</a></h2>
+<h2>Video tutorial 3: Structural frame<a class="headerlink" href="#video-tutorial-3-structural-frame" title="Link to this heading">#</a></h2>
 <iframe width="560" height="315"
         src="https://www.youtube.com/embed/4rav3lb2AR8"
         title="YouTube video player"
@@ -282,7 +792,7 @@ Orientations hash:  63e42d294dec66b4db2f175bc7b58553ee89d68f3072d36402963c90b0ef
 <br />
 <br /></section>
 <section id="video-tutorial-4-computation-and-results">
-<h2>Video tutorial 4: Computation and results<a class="headerlink" href="#video-tutorial-4-computation-and-results" title="Link to this heading">¶</a></h2>
+<h2>Video tutorial 4: Computation and results<a class="headerlink" href="#video-tutorial-4-computation-and-results" title="Link to this heading">#</a></h2>
 <iframe width="560" height="315"
         src="https://www.youtube.com/embed/lrz1DeHrrBk"
         title="GemPy Tutorial Video 4"
@@ -292,16 +802,13 @@ Orientations hash:  63e42d294dec66b4db2f175bc7b58553ee89d68f3072d36402963c90b0ef
 </iframe><div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># View interpolation options</span><span class="w">
 </span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="o">.</span><span class="n">interpolation_options</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>InterpolationOptions(kernel_options=KernelOptions(range=1.7, c_o=10.0, uni_degree=1, i_res=4.0, gi_res=2.0, number_dimensions=3, kernel_function=AvailableKernelFunctions.cubic, kernel_solver=Solvers.DEFAULT, compute_condition_number=False, optimizing_condition_number=False, condition_number=None, condition_number_before=None, condition_number_after=None, fault_drift_equilibration=True, fault_drift_regularization=0.001, symmetric_equilibration_method=none, symmetric_equilibration_max_iterations=10, symmetric_equilibration_tolerance=0.01, nugget_implementation=NuggetImplementation.LEGACY, drift_diagnostics=False, drift_rank_policy=warn, drift_rank_rcond=None, drift_warning_rcond=None), evaluation_options=EvaluationOptions(_number_octree_levels=1, _number_octree_levels_surface=4, octree_curvature_threshold=-1.0, octree_error_threshold=1.0, octree_min_level=2, mesh_extraction=True, mesh_extraction_masking_options=&lt;MeshExtractionMaskingOptions.INTERSECT: 3&gt;, mesh_extraction_fancy=True, evaluation_chunk_size=500000, micro_anisotropic=MicroAnisotropicOptions(enabled=False, points=None, residuals=None, anisotropy_matrices=None, weights=None, kernel_range=1.0, kernel_type='matern_5_2', nugget=0.0, preserve_macro_points=True, strength=1.0), compute_scalar=True, compute_scalar_gradient=False, verbose=False), debug=False, cache_mode=&lt;CacheMode.IN_MEMORY_CACHE: 3&gt;, cache_model_name='tutorial_model', block_solutions_type=&lt;BlockSolutionType.DENSE_GRID: 2&gt;, sigmoid_slope=5000000)
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>InterpolationOptions(kernel_options=KernelOptions(range=1.7, c_o=10.0, uni_degree=1, i_res=4.0, gi_res=2.0, number_dimensions=3, kernel_function=AvailableKernelFunctions.cubic, kernel_solver=Solvers.DEFAULT, compute_condition_number=False, optimizing_condition_number=False, condition_number=None, condition_number_before=None, condition_number_after=None, fault_drift_equilibration=True, fault_drift_regularization=0.001, symmetric_equilibration_method=none, symmetric_equilibration_max_iterations=10, symmetric_equilibration_tolerance=0.01, nugget_implementation=NuggetImplementation.LEGACY, drift_diagnostics=False, drift_rank_policy=warn, drift_rank_rcond=None, drift_warning_rcond=None), evaluation_options=EvaluationOptions(_number_octree_levels=1, _number_octree_levels_surface=4, octree_curvature_threshold=-1.0, octree_error_threshold=1.0, octree_min_level=2, octree_refinement_mode=&lt;OctreeRefinementMode.FAST: 'fast'&gt;, deduplicate_octree_corners=False, triangulation_method=&lt;TriangulationMethod.LEGACY: 'legacy'&gt;, mesh_extraction=True, mesh_extraction_snap_to_extent=True, mesh_extraction_masking_options=&lt;MeshExtractionMaskingOptions.INTERSECT: 3&gt;, mesh_extraction_fancy=True, evaluation_chunk_size=500000, compute_scalar=True, compute_scalar_gradient=False, verbose=False, mesh_extraction_overlap=None), micro_options=MicroAnisotropicOptions(enabled=False, align_to_macro=True, kernel_range=1.0, kernel_type='matern_3_2', nugget=1e-06, preserve_macro_points=True, strength=1.0), debug=False, cache_mode=&lt;CacheMode.IN_MEMORY_CACHE: 3&gt;, cache_model_name='tutorial_model', block_solutions_type=&lt;BlockSolutionType.DENSE_GRID: 2&gt;, sigmoid_slope=5000000)
 </pre></div>
 </div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># Compute a solution for the model</span><span class="w">
 </span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Setting Backend To: AvailableBackends.PYTORCH
-GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-Setting Backend To: AvailableBackends.PYTORCH
-Chunking done: 7 chunks
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Chunking done: 7 chunks
 Chunking done: 30 chunks
 </pre></div>
 </div>
@@ -312,26 +819,27 @@ Chunking done: 30 chunks
 <br /><div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># Display the result in 2d section</span><span class="w">
 </span><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">cell_number</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_video_tutorial_model_1_003.png" srcset="../../_images/sphx_glr_video_tutorial_model_1_003.png" alt="Cell Number: 20 Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a0743ac10&gt;
+<img src="../../_images/sphx_glr_video_tutorial_model_1_003.png" srcset="../../_images/sphx_glr_video_tutorial_model_1_003.png" alt="Cell Number: 20 Direction: y" class = "sphx-glr-single-img"/><div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># Some examples of how to access results: the lithology id of every cell</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="o">.</span><span class="n">solutions</span><span class="o">.</span><span class="n">raw_arrays</span><span class="o">.</span><span class="n">lith_block</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>array([4, 4, 4, ..., 1, 1, 1], shape=(160000,), dtype=int8)
 </pre></div>
 </div>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># Some examples of how to access results</span><span class="w">
-</span><span class="nb">print</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="o">.</span><span class="n">solutions</span><span class="o">.</span><span class="n">raw_arrays</span><span class="o">.</span><span class="n">lith_block</span><span class="p">)</span><span class="w">
-</span><span class="nb">print</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.Grid.html#gempy.core.data.Grid" title="gempy.core.data.Grid"><span class="n">geo_model</span><span class="o">.</span><span class="n">grid</span></a><span class="o">.</span><span class="n">dense_grid</span><span class="o">.</span><span class="n">values</span><span class="p">)</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># ... and the coordinates of the grid cells they belong to</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.Grid.html#gempy.core.data.Grid" title="gempy.core.data.Grid"><span class="n">geo_model</span><span class="o">.</span><span class="n">grid</span></a><span class="o">.</span><span class="n">dense_grid</span><span class="o">.</span><span class="n">values</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>[4 4 4 ... 1 1 1]
-[[  12.5   12.5   12.5]
- [  12.5   12.5   37.5]
- [  12.5   12.5   62.5]
- ...
- [2487.5  987.5  937.5]
- [2487.5  987.5  962.5]
- [2487.5  987.5  987.5]]
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>array([[  12.5,   12.5,   12.5],
+       [  12.5,   12.5,   37.5],
+       [  12.5,   12.5,   62.5],
+       ...,
+       [2487.5,  987.5,  937.5],
+       [2487.5,  987.5,  962.5],
+       [2487.5,  987.5,  987.5]], shape=(160000, 3))
 </pre></div>
 </div>
 </section>
 <section id="video-tutorial-5-2d-visualization">
-<h2>Video tutorial 5: 2D visualization<a class="headerlink" href="#video-tutorial-5-2d-visualization" title="Link to this heading">¶</a></h2>
+<h2>Video tutorial 5: 2D visualization<a class="headerlink" href="#video-tutorial-5-2d-visualization" title="Link to this heading">#</a></h2>
 <iframe width="560" height="315"
         src="https://www.youtube.com/embed/nMms0JYn98o"
         title="GemPy tutorial video 5"
@@ -339,12 +847,16 @@ Chunking done: 30 chunks
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowfullscreen>
 </iframe><div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># 2d plotting options</span><span class="w">
-</span><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">show_value</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">show_lith</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">show_scalar</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">series_n</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">cell_number</span><span class="o">=</span><span class="mi">25</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">show_value</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
+</span>    <span class="n">show_lith</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="w">
+</span>    <span class="n">show_scalar</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
+</span>    <span class="n">series_n</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="w">
+</span>    <span class="n">cell_number</span><span class="o">=</span><span class="mi">25</span><span class="w">
+</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_video_tutorial_model_1_004.png" srcset="../../_images/sphx_glr_video_tutorial_model_1_004.png" alt="Cell Number: 25 Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a1a1f90f0&gt;
-</pre></div>
-</div>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># Create custom section lines</span><span class="w">
+<img src="../../_images/sphx_glr_video_tutorial_model_1_004.png" srcset="../../_images/sphx_glr_video_tutorial_model_1_004.png" alt="Cell Number: 25 Direction: y" class = "sphx-glr-single-img"/><div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># Create custom section lines</span><span class="w">
 </span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.set_section_grid.html#gempy.set_section_grid" title="gempy.set_section_grid"><span class="n">gp</span><span class="o">.</span><span class="n">set_section_grid</span></a><span class="p">(</span><span class="w">
 </span>    <span class="n">grid</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.Grid.html#gempy.core.data.Grid" title="gempy.core.data.Grid"><span class="n">geo_model</span><span class="o">.</span><span class="n">grid</span></a><span class="p">,</span><span class="w">
 </span>    <span class="n">section_dict</span><span class="o">=</span><span class="p">{</span><span class="w">
@@ -373,14 +885,14 @@ Chunking done: 30 chunks
       <td>(0.0, 0.0)</td>
       <td>(2500.0, 1000.0)</td>
       <td>(100, 50)</td>
-      <td>2692.582404</td>
+      <td>2692.582</td>
     </tr>
     <tr>
       <th>section2</th>
       <td>(1000.0, 1000.0)</td>
       <td>(1500.0, 0.0)</td>
       <td>(100, 100)</td>
-      <td>1118.033989</td>
+      <td>1118.034</td>
     </tr>
   </tbody>
 </table>
@@ -389,16 +901,13 @@ Chunking done: 30 chunks
 <br /><div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># Show custom cross-section traces</span><span class="w">
 </span><span class="n">gpv</span><span class="o">.</span><span class="n">plot_section_traces</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_video_tutorial_model_1_005.png" srcset="../../_images/sphx_glr_video_tutorial_model_1_005.png" alt="Cell Number: -1 Direction: z" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;function plot_section_traces at 0x7f9a105d8eb0&gt;
+<img src="../../_images/sphx_glr_video_tutorial_model_1_005.png" srcset="../../_images/sphx_glr_video_tutorial_model_1_005.png" alt="Cell Number: -1 Direction: z" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;function plot_section_traces at 0x7fdaf228fc10&gt;
 </pre></div>
 </div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># Recompute model as a new grid was added</span><span class="w">
 </span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Setting Backend To: AvailableBackends.PYTORCH
-GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-Setting Backend To: AvailableBackends.PYTORCH
-Chunking done: 8 chunks
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Chunking done: 8 chunks
 Chunking done: 33 chunks
 </pre></div>
 </div>
@@ -409,12 +918,12 @@ Chunking done: 33 chunks
 <br /><div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># Display custom cross-sections</span><span class="w">
 </span><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">section_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="s1">section1</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">section2</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">show_data</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_video_tutorial_model_1_006.png" srcset="../../_images/sphx_glr_video_tutorial_model_1_006.png" alt="section1, section2" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a19505b50&gt;
+<img src="../../_images/sphx_glr_video_tutorial_model_1_006.png" srcset="../../_images/sphx_glr_video_tutorial_model_1_006.png" alt="section1, section2" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdc28566d50&gt;
 </pre></div>
 </div>
 </section>
 <section id="video-tutorial-6-3d-visualization">
-<h2>Video tutorial 6: 3D visualization<a class="headerlink" href="#video-tutorial-6-3d-visualization" title="Link to this heading">¶</a></h2>
+<h2>Video tutorial 6: 3D visualization<a class="headerlink" href="#video-tutorial-6-3d-visualization" title="Link to this heading">#</a></h2>
 <iframe width="560" height="315"
         src="https://www.youtube.com/embed/MHEUQpVeSoQ"
         title="YouTube video player"
@@ -424,7 +933,17 @@ Chunking done: 33 chunks
 </iframe><div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># Display the result in 3d</span><span class="w">
 </span><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_3d.html#gempy_viewer.plot_3d" title="gempy_viewer.plot_3d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_3d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">show_lith</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">show_boundaries</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ve</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_video_tutorial_model_1_007.png" srcset="../../_images/sphx_glr_video_tutorial_model_1_007.png" alt="video tutorial model 1" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f9a07381e80&gt;
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" for="sd-tab-item-0">
+Static Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
+<img src="../../_images/sphx_glr_video_tutorial_model_1_007.png" srcset="../../_images/sphx_glr_video_tutorial_model_1_007.png" alt="video tutorial model 1" class = "sphx-glr-single-img"/></div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" for="sd-tab-item-1">
+Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
+<iframe src='../../_static/static_viewer.html?fileURL=../_images/tutorials/a_getting_started/images/sphx_glr_video_tutorial_model_1_007.vtksz' width='100%%' height='400px' frameborder='0'></iframe></div>
+</div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdae576cc20&gt;
 </pre></div>
 </div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># How to access DC meshes</span><span class="w">
@@ -432,11 +951,13 @@ Chunking done: 33 chunks
 </span><span class="w">
 </span><span class="c1"># transform mesh vertices to original coordinate system</span><span class="w">
 </span><span class="w">
-</span><span class="n">back_transformed_vertices</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="o">.</span><span class="n">input_transform</span><span class="o">.</span><span class="n">apply_inverse</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="o">.</span><span class="n">solutions</span><span class="o">.</span><span class="n">dc_meshes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span><span class="w">
+</span><span class="n">back_transformed_vertices</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="o">.</span><span class="n">input_transform</span><span class="o">.</span><span class="n">apply_inverse</span><span class="p">(</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="o">.</span><span class="n">solutions</span><span class="o">.</span><span class="n">dc_meshes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">vertices</span><span class="w">
+</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 </section>
 <section id="video-tutorial-7-topography">
-<h2>Video tutorial 7: Topography<a class="headerlink" href="#video-tutorial-7-topography" title="Link to this heading">¶</a></h2>
+<h2>Video tutorial 7: Topography<a class="headerlink" href="#video-tutorial-7-topography" title="Link to this heading">#</a></h2>
 <iframe width="560" height="315"
         src="https://www.youtube.com/embed/FtAbUhwhiXE"
         title="YouTube video player"
@@ -461,71 +982,68 @@ Topography(_regular_grid=RegularGrid(resolution=array([100,  40,  40]), extent=a
        ...,
        [2487.5,  987.5,  937.5],
        [2487.5,  987.5,  962.5],
-       [2487.5,  987.5,  987.5]], shape=(160000, 3)), mask_topo=array([], shape=(0, 3), dtype=bool), _transform=None, _base_resolution=array([2, 2, 2])), values_2d=array([[[   0.        ,    0.        ,  806.5888454 ],
-        [   0.        ,   10.1010101 ,  805.41476253],
-        [   0.        ,   20.2020202 ,  804.27779025],
+       [2487.5,  987.5,  987.5]], shape=(160000, 3)), mask_topo=array([], shape=(0, 3), dtype=bool), _transform=None, _base_resolution=array([2, 2, 2])), values_2d=array([[[   0.        ,    0.        ,  871.61775162],
+        [   0.        ,   10.1010101 ,  873.373877  ],
+        [   0.        ,   20.2020202 ,  875.17132833],
         ...,
-        [   0.        ,  979.7979798 ,  724.75850286],
-        [   0.        ,  989.8989899 ,  724.45465258],
-        [   0.        , 1000.        ,  724.15136232]],
+        [   0.        ,  979.7979798 ,  828.72973877],
+        [   0.        ,  989.8989899 ,  828.10341245],
+        [   0.        , 1000.        ,  827.52633392]],
 
-       [[  10.04016064,    0.        ,  806.00436567],
-        [  10.04016064,   10.1010101 ,  804.81430883],
-        [  10.04016064,   20.2020202 ,  803.61546993],
+       [[  10.04016064,    0.        ,  872.22509521],
+        [  10.04016064,   10.1010101 ,  873.92803644],
+        [  10.04016064,   20.2020202 ,  875.69868826],
         ...,
-        [  10.04016064,  979.7979798 ,  725.11489205],
-        [  10.04016064,  989.8989899 ,  724.86314474],
-        [  10.04016064, 1000.        ,  724.60767754]],
+        [  10.04016064,  979.7979798 ,  827.58996918],
+        [  10.04016064,  989.8989899 ,  826.98415567],
+        [  10.04016064, 1000.        ,  826.36193777]],
 
-       [[  20.08032129,    0.        ,  805.37206419],
-        [  20.08032129,   10.1010101 ,  804.24118234],
-        [  20.08032129,   20.2020202 ,  803.03498538],
+       [[  20.08032129,    0.        ,  872.86247023],
+        [  20.08032129,   10.1010101 ,  874.49861811],
+        [  20.08032129,   20.2020202 ,  876.13366072],
         ...,
-        [  20.08032129,  979.7979798 ,  725.45855758],
-        [  20.08032129,  989.8989899 ,  725.3067018 ],
-        [  20.08032129, 1000.        ,  725.14014953]],
+        [  20.08032129,  979.7979798 ,  826.33130137],
+        [  20.08032129,  989.8989899 ,  825.67516912],
+        [  20.08032129, 1000.        ,  825.10913484]],
 
        ...,
 
-       [[2479.91967871,    0.        ,  808.94931514],
-        [2479.91967871,   10.1010101 ,  807.79223131],
-        [2479.91967871,   20.2020202 ,  806.65075679],
+       [[2479.91967871,    0.        ,  869.74153368],
+        [2479.91967871,   10.1010101 ,  871.65296305],
+        [2479.91967871,   20.2020202 ,  873.61059699],
         ...,
-        [2479.91967871,  979.7979798 ,  723.9652805 ],
-        [2479.91967871,  989.8989899 ,  723.57423016],
-        [2479.91967871, 1000.        ,  723.14341083]],
+        [2479.91967871,  979.7979798 ,  831.55071553],
+        [2479.91967871,  989.8989899 ,  831.02247028],
+        [2479.91967871, 1000.        ,  830.58258214]],
 
-       [[2489.95983936,    0.        ,  808.12494266],
-        [2489.95983936,   10.1010101 ,  806.94502238],
-        [2489.95983936,   20.2020202 ,  805.83830321],
+       [[2489.95983936,    0.        ,  870.37369731],
+        [2489.95983936,   10.1010101 ,  872.2503885 ],
+        [2489.95983936,   20.2020202 ,  874.16115409],
         ...,
-        [2489.95983936,  979.7979798 ,  724.16160672],
-        [2489.95983936,  989.8989899 ,  723.80304682],
-        [2489.95983936, 1000.        ,  723.39759727]],
+        [2489.95983936,  979.7979798 ,  830.62664635],
+        [2489.95983936,  989.8989899 ,  830.03032295],
+        [2489.95983936, 1000.        ,  829.51950254]],
 
-       [[2500.        ,    0.        ,  807.3014964 ],
-        [2500.        ,   10.1010101 ,  806.12348615],
-        [2500.        ,   20.2020202 ,  805.01636651],
+       [[2500.        ,    0.        ,  871.03082949],
+        [2500.        ,   10.1010101 ,  872.82152288],
+        [2500.        ,   20.2020202 ,  874.65371516],
         ...,
-        [2500.        ,  979.7979798 ,  724.43139443],
-        [2500.        ,  989.8989899 ,  724.12131066],
-        [2500.        , 1000.        ,  723.76706711]]],
-      shape=(250, 100, 3)), source=None, values=array([[   0.        ,    0.        ,  806.5888454 ],
-       [   0.        ,   10.1010101 ,  805.41476253],
-       [   0.        ,   20.2020202 ,  804.27779025],
+        [2500.        ,  979.7979798 ,  829.72100598],
+        [2500.        ,  989.8989899 ,  829.10269619],
+        [2500.        , 1000.        ,  828.56115232]]],
+      shape=(250, 100, 3)), source=None, values=array([[   0.        ,    0.        ,  871.61775162],
+       [   0.        ,   10.1010101 ,  873.373877  ],
+       [   0.        ,   20.2020202 ,  875.17132833],
        ...,
-       [2500.        ,  979.7979798 ,  724.43139443],
-       [2500.        ,  989.8989899 ,  724.12131066],
-       [2500.        , 1000.        ,  723.76706711]], shape=(25000, 3)), resolution=(250, 100), raster_shape=())
+       [2500.        ,  979.7979798 ,  829.72100598],
+       [2500.        ,  989.8989899 ,  829.10269619],
+       [2500.        , 1000.        ,  828.56115232]], shape=(25000, 3)), resolution=(250, 100), raster_shape=())
 </pre></div>
 </div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># Recompute model as a new grid was added</span><span class="w">
 </span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Setting Backend To: AvailableBackends.PYTORCH
-GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-Setting Backend To: AvailableBackends.PYTORCH
-Chunking done: 9 chunks
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Chunking done: 9 chunks
 Chunking done: 37 chunks
 </pre></div>
 </div>
@@ -536,24 +1054,35 @@ Chunking done: 37 chunks
 <br /><div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># Display a cross-section with topography</span><span class="w">
 </span><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">show_topography</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_video_tutorial_model_1_008.png" srcset="../../_images/sphx_glr_video_tutorial_model_1_008.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a07546030&gt;
-</pre></div>
-</div>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># Displaying a geological map</span><span class="w">
-</span><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">show_topography</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">section_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="s1">topography</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">show_boundaries</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">show_data</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+<img src="../../_images/sphx_glr_video_tutorial_model_1_008.png" srcset="../../_images/sphx_glr_video_tutorial_model_1_008.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># Displaying a geological map</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">show_topography</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
+</span>    <span class="n">section_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="s1">topography</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">show_boundaries</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="w">
+</span>    <span class="n">show_data</span><span class="o">=</span><span class="kc">False</span><span class="w">
+</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_video_tutorial_model_1_009.png" srcset="../../_images/sphx_glr_video_tutorial_model_1_009.png" alt="Geological map" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a073e47c0&gt;
+<img src="../../_images/sphx_glr_video_tutorial_model_1_009.png" srcset="../../_images/sphx_glr_video_tutorial_model_1_009.png" alt="Geological map" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae5ad6cf0&gt;
 </pre></div>
 </div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># Display the 3d model with topography</span><span class="w">
 </span><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_3d.html#gempy_viewer.plot_3d" title="gempy_viewer.plot_3d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_3d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">show_lith</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">show_topography</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
-</span><span class="w">
-</span><span class="c1"># sphinx_gallery_thumbnail_number = -1</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_video_tutorial_model_1_010.png" srcset="../../_images/sphx_glr_video_tutorial_model_1_010.png" alt="video tutorial model 1" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f9a29e6e5d0&gt;
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-2-content" class="sd-tab-label" for="sd-tab-item-2">
+Static Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
+<img src="../../_images/sphx_glr_video_tutorial_model_1_010.png" srcset="../../_images/sphx_glr_video_tutorial_model_1_010.png" alt="video tutorial model 1" class = "sphx-glr-single-img"/></div>
+<input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-3-content" class="sd-tab-label" for="sd-tab-item-3">
+Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
+<iframe src='../../_static/static_viewer.html?fileURL=../_images/tutorials/a_getting_started/images/sphx_glr_video_tutorial_model_1_010.vtksz' width='100%%' height='400px' frameborder='0'></iframe></div>
+</div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdae59c0910&gt;
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 20.050 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 16.307 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-tutorials-a-getting-started-video-tutorial-model-1-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/72cace2d13ca9f902d5f45391e3637eb/video_tutorial_model_1.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">video_tutorial_model_1.ipynb</span></code></a></p>
@@ -570,99 +1099,134 @@ Chunking done: 37 chunks
 </section>
 
 
-          </div>
-          
-        </div>
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Getting Started (Video Tutorials)</p>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="Main">
-        <div class="sphinxsidebarwrapper">
-<p class="logo">
-  <a href="../../index.html">
-    <img class="logo" src="../../_static/logos/gempy.png" alt="Logo" />
-    
-  </a>
-</p>
-
-
-
-
-
-
-<p>
-<iframe src="https://ghbtns.com/github-btn.html?user=gempy-project&repo=gempy&type=star&count=true&size=large&v=2"
-  allowtransparency="true" frameborder="0" scrolling="0" width="200px" height="35px"></iframe>
-</p>
-
-
-
-
-
-<h3>Navigation</h3>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../../index.html">About</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
-</ul>
-<ul class="current">
-<li class="toctree-l1 current"><a class="reference internal" href="../index.html">GemPy Tutorials</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">Examples</a></li>
-</ul>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../../external/external_examples.html">External Examples</a></li>
-</ul>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../../api_reference.html">Code</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../api_reference.html#data-classes">Data Classes</a></li>
-</ul>
-
-<div class="relations">
-<h3>Related Topics</h3>
-<ul>
-  <li><a href="../../index.html">Documentation overview</a><ul>
-  <li><a href="../index.html">GemPy Tutorials</a><ul>
-  <li><a href="index.html">Getting Started (Video Tutorials)</a><ul>
-      <li>Previous: <a href="index.html" title="previous chapter">Getting Started (Video Tutorials)</a></li>
-      <li>Next: <a href="video_tutorial_model_2_faults.html" title="next chapter">Video Tutorial “code-along”: Faults</a></li>
-  </ul></li>
-  </ul></li>
-  </ul></li>
-</ul>
+    </a>
+    <a class="right-next"
+       href="video_tutorial_model_2_faults.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Video Tutorial “code-along”: Faults</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
 </div>
-<search id="searchbox" style="display: none" role="search">
-  <h3 id="searchlabel">Quick search</h3>
-    <div class="searchformwrapper">
-    <form class="search" action="../../search.html" method="get">
-      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
-      <input type="submit" value="Go" />
-    </form>
-    </div>
-</search>
-<script>document.getElementById('searchbox').style.display = "block"</script>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#video-tutorial-1-introduction">Video tutorial 1: Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#video-tutorial-2-input-data">Video tutorial 2: Input data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#video-tutorial-3-structural-frame">Video tutorial 3: Structural frame</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#video-tutorial-4-computation-and-results">Video tutorial 4: Computation and results</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#video-tutorial-5-2d-visualization">Video tutorial 5: 2D visualization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#video-tutorial-6-3d-visualization">Video tutorial 6: 3D visualization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#video-tutorial-7-topography">Video tutorial 7: Topography</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
 
 
-
-
-
-
+  <div class="sphx-glr-sidebar-component">
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-python-sidebar" title="video_tutorial_model_1.py">
+          <a download href="../../_downloads/b4250643e827cd801b7bf21b3e10b6f5/video_tutorial_model_1.py">
+            <i class="fa-solid fa-download"></i>
+            Download source code
+          </a>
         </div>
-      </div>
-      <div class="clearer"></div>
-    </div>
-    <div class="footer">
-      &#169;2017-2026, Gempy Developers.
       
-      |
-      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.0</a>
-      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+    
       
-      |
-      <a href="../../_sources/tutorials/a_getting_started/video_tutorial_model_1.rst.txt"
-          rel="nofollow">Page source</a>
+        <div class="sphx-glr-sidebar-item sphx-glr-download-jupyter-sidebar" title="video_tutorial_model_1.ipynb">
+          <a download href="../../_downloads/72cace2d13ca9f902d5f45391e3637eb/video_tutorial_model_1.ipynb">
+            <i class="fa-solid fa-download"></i>
+            Download Jupyter notebook
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-zip-sidebar" title="video_tutorial_model_1.zip">
+          <a download href="../../_downloads/50ed8abeabac67fdcacf761a01b1a54e/video_tutorial_model_1.zip">
+            <i class="fa-solid fa-download"></i>
+            Download zipped
+          </a>
+        </div>
+      
+    
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
     </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
-    
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
 
+  <p class="copyright">
     
+      © Copyright 2017-2026, Gempy Developers.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
   </body>
 </html>

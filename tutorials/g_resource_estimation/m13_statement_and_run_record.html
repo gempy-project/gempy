@@ -1,0 +1,2241 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>13. The statement and the run record &#8212; GemPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=89773a00" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=a1254998"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'tutorials/g_resource_estimation/m13_statement_and_run_record';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/gempy.js?v=f15e78af"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="14. Industrial minerals: two products from quality specifications" href="n14_industrial_minerals.html" />
+    <link rel="prev" title="12. Extrapolation of Inferred material" href="l12_extrapolation.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.2.0a1.dev11+g9c0f4e665.d20261026" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../_static/gempy.png" class="logo__image only-light" alt="GemPy - Home"/>
+    <img src="../../_static/gempy_dark.png" class="logo__image only-dark pst-js-only" alt="GemPy - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    GemPy Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../external/external_examples.html">
+    External Examples
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../api_reference.html">
+    Code
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../meshing_and_field_queries.html">
+    Meshing options and fixed-weight field queries
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../resource_reporting.html">
+    Resource reporting with GemPy
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../numerical_robustness.html">
+    Numerical robustness
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    GemPy Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../external/external_examples.html">
+    External Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../meshing_and_field_queries.html">
+    Meshing options and fixed-weight field queries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../resource_reporting.html">
+    Resource reporting with GemPy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../numerical_robustness.html">
+    Numerical robustness
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../a_getting_started/index.html">Getting Started (Video Tutorials)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_1.html">Video Tutorial “code-along”: Modeling step by step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_2_faults.html">Video Tutorial “code-along”: Faults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_3_onlap.html">Video Tutorial “code-along”: Onlap relations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../b_fundamentals/index.html">Fundamentals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/a01_basics.html">Basics: Data Classes and Modeling API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/b02_cross_section.html">Building a Model from Scratch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/c03_grids.html">Grids: Regular, Octree, and Custom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/d04_2d_visualization.html">2D Visualization: Sections and Custom Plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/e05_3d_visualization.html">3D Visualization: Interactive Model and Custom Plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/f06_save_load.html">Saving and Loading gempy Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/g07_micro_anisotropy.html">Micro-anisotropic surfaces</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../d_meshing/index.html">Meshes from GemPy models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/a01_octrees.html">Octrees: how GemPy evaluates a model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/b02_surface_meshes.html">Surface meshes by dual contouring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/c03_watertight_and_joint_meshes.html">Watertight and joint meshes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/d04_tetrahedral_volume_meshes.html">Tetrahedral volume meshes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/e05_volumes_and_tonnage.html">Volumes and tonnage</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../e_geological_space/index.html">Geological space and local anisotropy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../e_geological_space/a01_geological_metric.html">The geological metric</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../e_geological_space/b02_local_anisotropy_maps.html">Local anisotropy maps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../e_geological_space/c03_embeddings_and_tetrahedra.html">Embeddings and tetrahedra</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../f_interpolation/index.html">Interpolating properties</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../f_interpolation/a01_kriging.html">Populating a Structural Model with Properties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../f_interpolation/b02_gaussian_simulation.html">Gaussian simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../f_interpolation/c03_conditional_simulation.html">Conditional simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../f_interpolation/d04_facies.html">Facies</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Resource estimation and reporting</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="a01_drillhole_data.html">1. Drillhole data: what the Competent Person receives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="b02_domains_and_block_model.html">2. Domains and the block model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c03_compositing_capping_declustering.html">3. Compositing, capping and declustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="d04_spatial_continuity.html">4. Spatial continuity on geological coordinates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="e05_estimation.html">5. Estimation on geological coordinates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="f06_validation.html">6. Validating the estimate against the composites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="g07_simulation.html">7. Simulation and uncertainty</a></li>
+<li class="toctree-l2"><a class="reference internal" href="h08_geological_uncertainty.html">8. Geological uncertainty</a></li>
+<li class="toctree-l2"><a class="reference internal" href="i09_confidence_indicators.html">9. Confidence indicators and drill spacing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j10_classification.html">10. Classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="k11_economic_extraction.html">11. Economic extraction: cut-off and constraining shell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="l12_extrapolation.html">12. Extrapolation of Inferred material</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">13. The statement and the run record</a></li>
+<li class="toctree-l2"><a class="reference internal" href="n14_industrial_minerals.html">14. Industrial minerals: two products from quality specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="o15_3d_resource_model.html">15. The resource model in 3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p16_anisotropy_and_the_estimate.html">16. Anisotropy and the estimate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="q17_resource_report.html">17. The resource report</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../c_advanced/index.html">Advanced</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/a01_cell_selection.html">Centered Grids for Geophysics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/b02_gravity.html">Forward Gravity Modeling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/d04_topology.html">Analyzing Geomodel Topology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/e05_gradients_and_pytorch.html">Gradients with the PyTorch backend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/f06_finite_faults.html">Finite faults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/g07_field_queries.html">Querying fields without a new solve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/h08_subsurface_io.html">Data exchange with subsurface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/i09_meshes_to_modflow.html">From a GemPy model to a MODFLOW 6 simulation</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">GemPy Tutorials</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Resource estimation and reporting</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">13. The statement and the run record</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-tutorials-g-resource-estimation-m13-statement-and-run-record-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="the-statement-and-the-run-record">
+<span id="sphx-glr-tutorials-g-resource-estimation-m13-statement-and-run-record-py"></span><h1>13. The statement and the run record<a class="headerlink" href="#the-statement-and-the-run-record" title="Link to this heading">#</a></h1>
+<p>Every earlier step ends here: the classified cells that pass the economic-extraction
+test become a resource statement. This page builds it, rounds and words it, and compares
+it with a previous statement. It then collects the evidence of the whole study into a
+run record indexed by Table 1 item.</p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm gp-requirements docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Requirements</div>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">alpha</span> <span class="sd-sphinx-override sd-badge sd-outline-secondary sd-text-secondary">runs in about 5 s</span>
+<span class="sd-sphinx-override sd-badge sd-outline-secondary sd-text-secondary">maintained in gempy_plugins</span></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"gempy_plugins[resource-reporting,resource-reporting-viz]"</span>
+</pre></div>
+</div>
+<p class="sd-card-text"><strong>Beyond core GemPy:</strong> <code class="docutils literal notranslate"><span class="pre">gempy_plugins</span></code> (the synthetic project, the statement, its
+formatting and the run record), <code class="docutils literal notranslate"><span class="pre">torch</span></code> (the Gaussian-field engine the project
+rebuilds), <code class="docutils literal notranslate"><span class="pre">scipy</span></code> (neighbour searches and the constraining shell), <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>
+(figures)</p>
+</div>
+</div>
+<div class="tip admonition">
+<p class="admonition-title">So far</p>
+<p><code class="docutils literal notranslate"><span class="pre">copper_project(upto='extraction')</span></code> rebuilds every earlier step: the drillhole
+tables (<a class="reference internal" href="a01_drillhole_data.html#sphx-glr-tutorials-g-resource-estimation-a01-drillhole-data-py"><span class="std std-ref">1. Drillhole data: what the Competent Person receives</span></a>), the
+domains and block model (<a class="reference internal" href="b02_domains_and_block_model.html#sphx-glr-tutorials-g-resource-estimation-b02-domains-and-block-model-py"><span class="std std-ref">2. Domains and the block model</span></a>),
+composites and caps (<a class="reference internal" href="c03_compositing_capping_declustering.html#sphx-glr-tutorials-g-resource-estimation-c03-compositing-capping-declustering-py"><span class="std std-ref">3. Compositing, capping and declustering</span></a>),
+the estimate (<a class="reference internal" href="e05_estimation.html#sphx-glr-tutorials-g-resource-estimation-e05-estimation-py"><span class="std std-ref">5. Estimation on geological coordinates</span></a>), the
+realizations (<a class="reference internal" href="g07_simulation.html#sphx-glr-tutorials-g-resource-estimation-g07-simulation-py"><span class="std std-ref">7. Simulation and uncertainty</span></a>), the
+geological ensemble (<a class="reference internal" href="h08_geological_uncertainty.html#sphx-glr-tutorials-g-resource-estimation-h08-geological-uncertainty-py"><span class="std std-ref">8. Geological uncertainty</span></a>),
+the indicators (<a class="reference internal" href="i09_confidence_indicators.html#sphx-glr-tutorials-g-resource-estimation-i09-confidence-indicators-py"><span class="std std-ref">9. Confidence indicators and drill spacing</span></a>),
+the classification (<a class="reference internal" href="j10_classification.html#sphx-glr-tutorials-g-resource-estimation-j10-classification-py"><span class="std std-ref">10. Classification</span></a>)
+and the extraction test (<a class="reference internal" href="k11_economic_extraction.html#sphx-glr-tutorials-g-resource-estimation-k11-economic-extraction-py"><span class="std std-ref">11. Economic extraction: cut-off and constraining shell</span></a>).</p>
+</div>
+<section id="the-project-so-far-and-the-choices-this-page-uses">
+<h2>The project so far, and the choices this page uses<a class="headerlink" href="#the-project-so-far-and-the-choices-this-page-uses" title="Link to this heading">#</a></h2>
+<p>The record serves a Competent Person (CP) preparing a disclosure oriented to the PERC
+Reporting Standard 2021. It is <strong>not a compliance tool</strong>: the CP writes and signs the
+disclosure.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">colors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ListedColormap</span><span class="w">
+</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">property_estimation</span><span class="nn">.</span><span class="nn">declustering</span><span class="w"> </span><span class="kn">import</span> <span class="n">declustered_mean</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">property_estimation</span><span class="nn">.</span><span class="nn">tonnage</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="w">
+</span>    <span class="n">cell_tonnes</span><span class="p">,</span> <span class="n">grade_tonnage_curve</span><span class="p">,</span> <span class="n">tonnage_grade</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">property_estimation</span><span class="nn">.</span><span class="nn">validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">global_mean_check</span><span class="w">
+</span></pre></div></div>
+<p>The plugin imports of this page are the statement, its formatting and the run record:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">resource_reporting</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="w">
+</span>    <span class="n">Category</span><span class="p">,</span> <span class="n">CutoffRule</span><span class="p">,</span> <span class="n">apply_cutoff</span><span class="p">,</span> <span class="n">assess_extrapolation</span><span class="p">,</span> <span class="n">build_statement</span><span class="p">,</span> <span class="n">combine</span><span class="p">,</span><span class="w">
+</span>    <span class="n">min_contiguous_volume</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">resource_reporting</span><span class="nn">.</span><span class="nn">examples</span><span class="nn">.</span><span class="nn">tutorial_project</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="w">
+</span>    <span class="n">CHOICES</span><span class="p">,</span> <span class="n">FAULT_BLOCK_BOUNDARY_X_M</span><span class="p">,</span> <span class="n">SECTION</span><span class="p">,</span> <span class="n">copper_project</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">resource_reporting</span><span class="nn">.</span><span class="nn">plotting</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="w">
+</span>    <span class="n">CATEGORY_COLORS</span><span class="p">,</span> <span class="n">SERIES_COLORS</span><span class="p">,</span> <span class="n">section_slice</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">resource_reporting</span><span class="nn">.</span><span class="nn">run_record</span><span class="w"> </span><span class="kn">import</span> <span class="n">RunRecord</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">resource_reporting</span><span class="nn">.</span><span class="nn">standards</span><span class="nn">.</span><span class="nn">perc_2021</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="w">
+</span>    <span class="n">TABLE1_ITEMS</span><span class="p">,</span> <span class="n">evidence_index</span><span class="p">,</span> <span class="n">format_statement</span><span class="p">,</span> <span class="n">round_sig</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p><code class="docutils literal notranslate"><span class="pre">copper_project</span></code> rebuilds every earlier step. The choices this page reads all come
+from <code class="docutils literal notranslate"><span class="pre">CHOICES</span></code>:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">project</span> <span class="o">=</span> <span class="n">copper_project</span><span class="p">(</span><span class="n">upto</span><span class="o">=</span><span class="s1">'</span><span class="s1">extraction</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">block_model</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">block_model</span><span class="w">
+</span><span class="n">classification</span><span class="p">,</span> <span class="n">extraction</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">classification</span><span class="p">,</span> <span class="n">project</span><span class="o">.</span><span class="n">extraction</span><span class="w">
+</span><span class="n">shown</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'</span><span class="s1">cutoff_pct</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">previous_cutoff_pct</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">min_contiguous_m3</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>         <span class="s1">'</span><span class="s1">contiguity_connectivity</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">extrapolation_factor</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">gt_cutoffs_pct</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>         <span class="s1">'</span><span class="s1">statement_sf</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">inferred_sf</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">CHOICES</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">shown</span><span class="p">}</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="s1">'</span><span class="s1">value</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>cutoff_pct</th>
+      <td>0.4</td>
+    </tr>
+    <tr>
+      <th>previous_cutoff_pct</th>
+      <td>0.5</td>
+    </tr>
+    <tr>
+      <th>min_contiguous_m3</th>
+      <td>1000.0</td>
+    </tr>
+    <tr>
+      <th>contiguity_connectivity</th>
+      <td>face</td>
+    </tr>
+    <tr>
+      <th>extrapolation_factor</th>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <th>gt_cutoffs_pct</th>
+      <td>(0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.0)</td>
+    </tr>
+    <tr>
+      <th>statement_sf</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>inferred_sf</th>
+      <td>2</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /></section>
+<section id="what-the-statement-counts">
+<h2>What the statement counts<a class="headerlink" href="#what-the-statement-counts" title="Link to this heading">#</a></h2>
+<p>A cell is reported when two decisions agree: the CP gave it a category, and it passes
+the extraction test (cut-off, constraining shell, contiguity). Classified cells
+outside the test are excluded; unclassified cells never appear in a statement.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">codes</span> <span class="o">=</span> <span class="n">classification</span><span class="o">.</span><span class="n">category</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="w">
+</span><span class="n">in_lower</span> <span class="o">=</span> <span class="n">block_model</span><span class="o">.</span><span class="n">domain_volume_fraction</span><span class="p">(</span><span class="n">project</span><span class="o">.</span><span class="n">lower_group</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="w">
+</span><span class="n">codes</span><span class="p">[</span><span class="o">~</span><span class="n">in_lower</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>  <span class="c1"># blank outside the lower unit</span><span class="w">
+</span><span class="n">reported</span> <span class="o">=</span> <span class="p">(</span><span class="n">classification</span><span class="o">.</span><span class="n">category</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">extraction</span><span class="o">.</span><span class="n">mask</span><span class="w">
+</span><span class="n">order</span> <span class="o">=</span> <span class="p">[</span><span class="n">Category</span><span class="o">.</span><span class="n">UNCLASSIFIED</span><span class="p">,</span> <span class="n">Category</span><span class="o">.</span><span class="n">MEASURED</span><span class="p">,</span> <span class="n">Category</span><span class="o">.</span><span class="n">INDICATED</span><span class="p">,</span><span class="w">
+</span>         <span class="n">Category</span><span class="o">.</span><span class="n">INFERRED</span><span class="p">]</span><span class="w">
+</span><span class="n">cmap</span> <span class="o">=</span> <span class="n">ListedColormap</span><span class="p">(</span><span class="p">[</span><span class="n">CATEGORY_COLORS</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">order</span><span class="p">]</span><span class="p">)</span>  <span class="c1"># index = category code</span><span class="w">
+</span></pre></div></div>
+<p>Two sections at the same place: every category of the lower unit, and only the cells
+the statement reports:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><span class="n">panels</span> <span class="o">=</span> <span class="p">(</span><span class="p">(</span><span class="n">codes</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Category of every cell</span><span class="s1">'</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>          <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">reported</span><span class="p">,</span> <span class="n">codes</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Reported: classified, inside the test</span><span class="s1">'</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">title</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="n">panels</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">array</span><span class="p">,</span> <span class="n">view</span> <span class="o">=</span> <span class="n">section_slice</span><span class="p">(</span><span class="n">block_model</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">SECTION</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">array</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'</span><span class="s1">lower</span><span class="s1">'</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">view</span><span class="o">.</span><span class="n">extent</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">cmap</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="o">-</span><span class="mf">.5</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mf">3.5</span><span class="p">,</span><span class="w">
+</span>              <span class="n">interpolation</span><span class="o">=</span><span class="s1">'</span><span class="s1">nearest</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">FAULT_BLOCK_BOUNDARY_X_M</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">k</span><span class="s1">'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">'</span><span class="s1">--</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">x (m)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'</span><span class="s1">z (m)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">What the statement counts, </span><span class="si">{</span><span class="n">view</span><span class="o">.</span><span class="n">label</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">fig_reported</span> <span class="o">=</span> <span class="n">fig</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_m13_statement_and_run_record_001.png" srcset="../../_images/sphx_glr_m13_statement_and_run_record_001.png" alt="What the statement counts, section y = 22 m, Category of every cell, Reported: classified, inside the test" class = "sphx-glr-single-img"/></section>
+<section id="building-the-statement">
+<h2>Building the statement<a class="headerlink" href="#building-the-statement" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">build_statement</span></code> splits the reported cells by category, domain and mining source.
+Tonnes are per-domain cell tonnes; grades are tonnage-weighted; contained copper is
+computed from unrounded values. The reference point and the density basis travel with
+every row (<code class="docutils literal notranslate"><span class="pre">T1-4.5(v)</span></code>, <code class="docutils literal notranslate"><span class="pre">T1-4.5(vii)</span></code>). All reported cells lie inside the
+constraining shell, so the one source is open pit. The grades are the estimate, not
+the realizations, so the cut-off acted on a smoothed estimate. Each cell carries the
+estimate at its centre as the grade of the whole 4 m cell
+(<a class="reference internal" href="e05_estimation.html#sphx-glr-tutorials-g-resource-estimation-e05-estimation-py"><span class="std std-ref">5. Estimation on geological coordinates</span></a>).</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">how</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">reference_point</span><span class="o">=</span><span class="s1">'</span><span class="s1">in situ</span><span class="s1">'</span><span class="p">,</span> <span class="n">density_basis</span><span class="o">=</span><span class="s1">'</span><span class="s1">dry</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>           <span class="n">by</span><span class="o">=</span><span class="p">(</span><span class="s1">'</span><span class="s1">category</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">domain</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">source</span><span class="s1">'</span><span class="p">)</span><span class="p">,</span> <span class="n">domains</span><span class="o">=</span><span class="n">project</span><span class="o">.</span><span class="n">domains</span><span class="p">,</span><span class="w">
+</span>           <span class="n">source_masks</span><span class="o">=</span><span class="p">{</span><span class="s1">'</span><span class="s1">open_pit</span><span class="s1">'</span><span class="p">:</span> <span class="n">project</span><span class="o">.</span><span class="n">shell</span><span class="o">.</span><span class="n">mask</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="n">statement</span> <span class="o">=</span> <span class="n">build_statement</span><span class="p">(</span><span class="n">block_model</span><span class="p">,</span> <span class="n">classification</span><span class="p">,</span> <span class="n">extraction</span><span class="p">,</span> <span class="p">{</span><span class="s1">'</span><span class="s1">cu</span><span class="s1">'</span><span class="p">:</span> <span class="s1">'</span><span class="s1">%</span><span class="s1">'</span><span class="p">}</span><span class="p">,</span> <span class="o">*</span><span class="o">*</span><span class="n">how</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>The unrounded rows, one per category and domain:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">[</span><span class="p">{</span><span class="s1">'</span><span class="s1">category</span><span class="s1">'</span><span class="p">:</span> <span class="n">row</span><span class="o">.</span><span class="n">category</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="s1">'</span><span class="s1">domain</span><span class="s1">'</span><span class="p">:</span> <span class="n">row</span><span class="o">.</span><span class="n">domain</span><span class="p">,</span><span class="w">
+</span>               <span class="s1">'</span><span class="s1">source</span><span class="s1">'</span><span class="p">:</span> <span class="n">row</span><span class="o">.</span><span class="n">source</span><span class="p">,</span> <span class="s1">'</span><span class="s1">tonnes</span><span class="s1">'</span><span class="p">:</span> <span class="n">row</span><span class="o">.</span><span class="n">tonnes</span><span class="p">,</span><span class="w">
+</span>               <span class="s1">'</span><span class="s1">Cu grade (</span><span class="s1">%</span><span class="s1">)</span><span class="s1">'</span><span class="p">:</span> <span class="n">row</span><span class="o">.</span><span class="n">grades</span><span class="p">[</span><span class="s1">'</span><span class="s1">cu</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>               <span class="s1">'</span><span class="s1">contained Cu (t)</span><span class="s1">'</span><span class="p">:</span> <span class="n">row</span><span class="o">.</span><span class="n">contained</span><span class="p">[</span><span class="s1">'</span><span class="s1">cu</span><span class="s1">'</span><span class="p">]</span><span class="p">}</span><span class="w">
+</span>              <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">statement</span><span class="o">.</span><span class="n">rows</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="w">
+</span>    <span class="p">{</span><span class="s1">'</span><span class="s1">tonnes</span><span class="s1">'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Cu grade (</span><span class="s1">%</span><span class="s1">)</span><span class="s1">'</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s1">'</span><span class="s1">contained Cu (t)</span><span class="s1">'</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>category</th>
+      <th>domain</th>
+      <th>source</th>
+      <th>tonnes</th>
+      <th>Cu grade (%)</th>
+      <th>contained Cu (t)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Measured</td>
+      <td>lower unit, west block</td>
+      <td>open_pit</td>
+      <td>39931.0</td>
+      <td>1.074</td>
+      <td>429.0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Indicated</td>
+      <td>lower unit, west block</td>
+      <td>open_pit</td>
+      <td>70445.0</td>
+      <td>1.120</td>
+      <td>789.0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Indicated</td>
+      <td>lower unit, east block</td>
+      <td>open_pit</td>
+      <td>24063.0</td>
+      <td>0.552</td>
+      <td>133.0</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Inferred</td>
+      <td>lower unit, west block</td>
+      <td>open_pit</td>
+      <td>59111.0</td>
+      <td>1.125</td>
+      <td>665.0</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Inferred</td>
+      <td>lower unit, east block</td>
+      <td>open_pit</td>
+      <td>6452.0</td>
+      <td>0.584</td>
+      <td>38.0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The excluded tonnes, and a check of the total against <code class="docutils literal notranslate"><span class="pre">tonnage_grade</span></code> over the same
+cells:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">excluded</span> <span class="o">=</span> <span class="n">statement</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s1">'</span><span class="s1">excluded_tonnes</span><span class="s1">'</span><span class="p">]</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="s1">Excluded tonnes:</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>      <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">excluded</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="n">check</span> <span class="o">=</span> <span class="n">tonnage_grade</span><span class="p">(</span><span class="n">block_model</span><span class="p">,</span> <span class="n">reported</span><span class="p">,</span> <span class="s1">'</span><span class="s1">cu</span><span class="s1">'</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">project</span><span class="o">.</span><span class="n">lower_group</span><span class="p">)</span><span class="w">
+</span><span class="n">total</span> <span class="o">=</span> <span class="n">statement</span><span class="o">.</span><span class="n">total</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">{</span><span class="s1">'</span><span class="s1">tonnes</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="n">total</span><span class="o">.</span><span class="n">tonnes</span><span class="p">,</span> <span class="n">check</span><span class="o">.</span><span class="n">tonnes</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>              <span class="s1">'</span><span class="s1">Cu grade (</span><span class="s1">%</span><span class="s1">)</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="n">total</span><span class="o">.</span><span class="n">grades</span><span class="p">[</span><span class="s1">'</span><span class="s1">cu</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">check</span><span class="o">.</span><span class="n">grade</span><span class="p">[</span><span class="s1">'</span><span class="s1">cu</span><span class="s1">'</span><span class="p">]</span><span class="p">]</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span>             <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="s1">statement total</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">tonnage_grade, same cells</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="w">
+</span>    <span class="p">{</span><span class="s1">'</span><span class="s1">tonnes</span><span class="s1">'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Cu grade (</span><span class="s1">%</span><span class="s1">)</span><span class="s1">'</span><span class="p">:</span> <span class="mi">3</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Excluded tonnes: {'unclassified_in_rpeee': 0, 'classified_outside_rpeee': 128859, 'outside_domains': 0}
+</pre></div>
+</div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>tonnes</th>
+      <th>Cu grade (%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>statement total</th>
+      <td>200002.0</td>
+      <td>1.027</td>
+    </tr>
+    <tr>
+      <th>tonnage_grade, same cells</th>
+      <td>200002.0</td>
+      <td>1.027</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /></section>
+<section id="rounding-and-wording">
+<h2>Rounding and wording<a class="headerlink" href="#rounding-and-wording" title="Link to this heading">#</a></h2>
+<p>The unrounded rows suggest a precision the estimate does not have.
+<code class="docutils literal notranslate"><span class="pre">format_statement</span></code> rounds half-up to significant figures, fewer for Inferred, and qualifies every
+Inferred figure (<code class="docutils literal notranslate"><span class="pre">C6.22</span></code>). Contained content is rounded from its unrounded value.
+The number of figures is the CP’s choice; here it is an illustrative convention.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">formatted</span> <span class="o">=</span> <span class="n">format_statement</span><span class="p">(</span><span class="n">statement</span><span class="p">,</span> <span class="n">sf</span><span class="o">=</span><span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">statement_sf</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                             <span class="n">inferred_sf</span><span class="o">=</span><span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">inferred_sf</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">formatted</span><span class="o">.</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">formatted</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'</span><span class="s1">Category</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Domain</th>
+      <th>Source</th>
+      <th>Tonnes</th>
+      <th>cu grade</th>
+      <th>cu contained</th>
+    </tr>
+    <tr>
+      <th>Category</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Measured</th>
+      <td>lower unit, west block</td>
+      <td>open_pit</td>
+      <td>39.9 kt</td>
+      <td>1.07 %</td>
+      <td>429 t</td>
+    </tr>
+    <tr>
+      <th>Indicated</th>
+      <td>lower unit, west block</td>
+      <td>open_pit</td>
+      <td>70.4 kt</td>
+      <td>1.12 %</td>
+      <td>789 t</td>
+    </tr>
+    <tr>
+      <th>Indicated</th>
+      <td>lower unit, east block</td>
+      <td>open_pit</td>
+      <td>24.1 kt</td>
+      <td>0.552 %</td>
+      <td>133 t</td>
+    </tr>
+    <tr>
+      <th>Indicated total</th>
+      <td></td>
+      <td></td>
+      <td>94.5 kt</td>
+      <td>0.976 %</td>
+      <td>922 t</td>
+    </tr>
+    <tr>
+      <th>Inferred</th>
+      <td>lower unit, west block</td>
+      <td>open_pit</td>
+      <td>approximately 59 kt</td>
+      <td>approximately 1.1 %</td>
+      <td>approximately 670 t</td>
+    </tr>
+    <tr>
+      <th>Inferred</th>
+      <td>lower unit, east block</td>
+      <td>open_pit</td>
+      <td>approximately 6.5 kt</td>
+      <td>approximately 0.58 %</td>
+      <td>approximately 38 t</td>
+    </tr>
+    <tr>
+      <th>Inferred total</th>
+      <td></td>
+      <td></td>
+      <td>approximately 66 kt</td>
+      <td>approximately 1.1 %</td>
+      <td>approximately 700 t</td>
+    </tr>
+    <tr>
+      <th>Total</th>
+      <td></td>
+      <td></td>
+      <td>approximately 200 kt</td>
+      <td>approximately 1.0 %</td>
+      <td>approximately 2.1 kt</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The notes that travel with the table, and the wording check of its text (<code class="docutils literal notranslate"><span class="pre">C6.19</span></code>):</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="s1">Wording flags (C6.19):</span><span class="s1">'</span><span class="p">,</span> <span class="n">formatted</span><span class="o">.</span><span class="n">term_flags</span> <span class="ow">or</span> <span class="s1">'</span><span class="s1">none</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">{</span><span class="s1">'</span><span class="s1">notes of the statement</span><span class="s1">'</span><span class="p">:</span> <span class="n">formatted</span><span class="o">.</span><span class="n">notes</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Wording flags (C6.19): none
+</pre></div>
+</div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>notes of the statement</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Tonnes are reported at the reference point 'in situ' on a dry density basis.</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Grades are tonnage-weighted; contained content is computed from unrounded tonnes and grades, then rounded.</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Figures are rounded to 3 significant figures; Inferred figures, and totals that include them, are rounded to 2 and marked 'approximately'.</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Totals may not add up because of rounding.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>Each part of the statement is rounded on its own, so the table also records whether
+its rounded parts add up:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">formatted</span><span class="o">.</span><span class="n">record</span><span class="p">[</span><span class="s1">'</span><span class="s1">sum_checks</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'</span><span class="s1">label</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>adds_up</th>
+      <th>categories</th>
+    </tr>
+    <tr>
+      <th>label</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Indicated total</th>
+      <td>{'tonnes': True, 'cu_contained': True}</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Inferred total</th>
+      <td>{'tonnes': False, 'cu_contained': False}</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Total</th>
+      <td>{'tonnes': False, 'cu_contained': False}</td>
+      <td>[measured, indicated, inferred]</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The Inferred total does not add up after rounding, because each part is rounded on
+its own. <code class="docutils literal notranslate"><span class="pre">format_statement</span></code> also refuses two presentations (<code class="docutils literal notranslate"><span class="pre">C6.15</span></code>, <code class="docutils literal notranslate"><span class="pre">C6.16</span></code>):
+a total of categories not shown on their own, and contained copper without its
+tonnes and grade. First the two Inferred rows, rounded to two figures:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">west</span><span class="p">,</span> <span class="n">east</span> <span class="o">=</span> <span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">tonnes</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">statement</span><span class="o">.</span><span class="n">rows_for</span><span class="p">(</span><span class="n">Category</span><span class="o">.</span><span class="n">INFERRED</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">inferred</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'</span><span class="s1">west</span><span class="s1">'</span><span class="p">:</span> <span class="n">west</span><span class="p">,</span> <span class="s1">'</span><span class="s1">west, rounded</span><span class="s1">'</span><span class="p">:</span> <span class="n">round_sig</span><span class="p">(</span><span class="n">west</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>            <span class="s1">'</span><span class="s1">east</span><span class="s1">'</span><span class="p">:</span> <span class="n">east</span><span class="p">,</span> <span class="s1">'</span><span class="s1">east, rounded</span><span class="s1">'</span><span class="p">:</span> <span class="n">round_sig</span><span class="p">(</span><span class="n">east</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>            <span class="s1">'</span><span class="s1">sum of rounded</span><span class="s1">'</span><span class="p">:</span> <span class="n">round_sig</span><span class="p">(</span><span class="n">west</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="n">round_sig</span><span class="p">(</span><span class="n">east</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>            <span class="s1">'</span><span class="s1">rounded sum</span><span class="s1">'</span><span class="p">:</span> <span class="n">round_sig</span><span class="p">(</span><span class="n">west</span> <span class="o">+</span> <span class="n">east</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">inferred</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">}</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'</span><span class="s1">Inferred tonnes</span><span class="s1">'</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>west              59111.0
+west, rounded     59000.0
+east               6452.0
+east, rounded      6500.0
+sum of rounded    65500.0
+rounded sum       66000.0
+Name: Inferred tonnes, dtype: float64
+</pre></div>
+</div>
+<p>Then the two presentations, each refused with its reason:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">refused</span> <span class="o">=</span> <span class="p">{</span><span class="p">}</span><span class="w">
+</span><span class="k">for</span> <span class="n">kwargs</span> <span class="ow">in</span> <span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">categories</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="s1">measured</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">indicated</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>               <span class="nb">dict</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">(</span><span class="s1">'</span><span class="s1">tonnes</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">contained</span><span class="s1">'</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">try</span><span class="p">:</span><span class="w">
+</span>        <span class="n">format_statement</span><span class="p">(</span><span class="n">statement</span><span class="p">,</span> <span class="n">sf</span><span class="o">=</span><span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">statement_sf</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="o">*</span><span class="o">*</span><span class="n">kwargs</span><span class="p">)</span><span class="w">
+</span>    <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span><span class="w">
+</span>        <span class="n">refused</span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">kwargs</span><span class="p">)</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">{</span><span class="s1">'</span><span class="s1">refused with</span><span class="s1">'</span><span class="p">:</span> <span class="n">refused</span><span class="p">}</span><span class="p">)</span><span class="o">.</span><span class="n">rename_axis</span><span class="p">(</span><span class="s1">'</span><span class="s1">presentation</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>refused with</th>
+    </tr>
+    <tr>
+      <th>presentation</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>{'categories': ['measured', 'indicated']}</th>
+      <td>a grand total combines every category, so each must be shown individually; not shown: ['Inferred'] (pass total=False)</td>
+    </tr>
+    <tr>
+      <th>{'columns': ('tonnes', 'contained')}</th>
+      <td>contained content is never shown without the corresponding tonnes and grades (add 'tonnes' and 'grades' to columns)</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /></section>
+<section id="the-change-since-the-previous-statement">
+<h2>The change since the previous statement<a class="headerlink" href="#the-change-since-the-previous-statement" title="Link to this heading">#</a></h2>
+<p>A disclosure states how the estimate changed (<code class="docutils literal notranslate"><span class="pre">T1-4.5(vi)</span></code>). Here the “previous”
+statement is the same model at the earlier cut-off; in practice it is the last
+published one. It goes through the same chain (cut-off, shell, contiguity), so
+the two compare like with like.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">previous_rule</span> <span class="o">=</span> <span class="n">CutoffRule</span><span class="p">(</span><span class="s1">'</span><span class="s1">cu</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">&gt;=</span><span class="s1">'</span><span class="p">,</span> <span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">previous_cutoff_pct</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'</span><span class="s1">%</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>                           <span class="n">basis</span><span class="o">=</span><span class="s1">'</span><span class="s1">in situ Cu </span><span class="s1">%</span><span class="s1">, CP-defined for this synthetic example</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">previous_test</span> <span class="o">=</span> <span class="n">combine</span><span class="p">(</span><span class="n">apply_cutoff</span><span class="p">(</span><span class="n">block_model</span><span class="p">,</span> <span class="n">previous_rule</span><span class="p">)</span><span class="p">,</span> <span class="n">project</span><span class="o">.</span><span class="n">shell</span><span class="p">)</span><span class="w">
+</span><span class="n">contiguous</span> <span class="o">=</span> <span class="n">min_contiguous_volume</span><span class="p">(</span><span class="n">previous_test</span><span class="p">,</span> <span class="n">block_model</span><span class="p">,</span><span class="w">
+</span>                                   <span class="n">volume_m3</span><span class="o">=</span><span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">min_contiguous_m3</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                                   <span class="n">connectivity</span><span class="o">=</span><span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">contiguity_connectivity</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">previous_test</span> <span class="o">=</span> <span class="n">combine</span><span class="p">(</span><span class="n">previous_test</span><span class="p">,</span> <span class="n">contiguous</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p><code class="docutils literal notranslate"><span class="pre">diff</span></code> compares the two statements row by row:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">previous</span> <span class="o">=</span> <span class="n">build_statement</span><span class="p">(</span><span class="n">block_model</span><span class="p">,</span> <span class="n">classification</span><span class="p">,</span> <span class="n">previous_test</span><span class="p">,</span> <span class="p">{</span><span class="s1">'</span><span class="s1">cu</span><span class="s1">'</span><span class="p">:</span> <span class="s1">'</span><span class="s1">%</span><span class="s1">'</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span>                           <span class="o">*</span><span class="o">*</span><span class="n">how</span><span class="p">)</span><span class="w">
+</span><span class="n">change</span> <span class="o">=</span> <span class="n">statement</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="w">
+</span>    <span class="n">previous</span><span class="p">,</span> <span class="n">previous_label</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">same model at </span><span class="si">{</span><span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">previous_cutoff_pct</span><span class="s1">'</span><span class="p">]</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> % Cu</span><span class="s2">&quot;</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="n">change</span><span class="o">.</span><span class="n">to_evidence</span><span class="p">(</span><span class="p">)</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">summary</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">[</span><span class="p">{</span><span class="s1">'</span><span class="s1">category</span><span class="s1">'</span><span class="p">:</span> <span class="n">row</span><span class="o">.</span><span class="n">category</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="s1">'</span><span class="s1">domain</span><span class="s1">'</span><span class="p">:</span> <span class="n">row</span><span class="o">.</span><span class="n">domain</span><span class="p">,</span><span class="w">
+</span>               <span class="s1">'</span><span class="s1">previous (t)</span><span class="s1">'</span><span class="p">:</span> <span class="n">row</span><span class="o">.</span><span class="n">tonnes_previous</span><span class="p">,</span> <span class="s1">'</span><span class="s1">current (t)</span><span class="s1">'</span><span class="p">:</span> <span class="n">row</span><span class="o">.</span><span class="n">tonnes_current</span><span class="p">,</span><span class="w">
+</span>               <span class="s1">'</span><span class="s1">change (t)</span><span class="s1">'</span><span class="p">:</span> <span class="n">row</span><span class="o">.</span><span class="n">tonnes_change</span><span class="p">,</span><span class="w">
+</span>               <span class="s1">'</span><span class="s1">grade change (</span><span class="s1">%</span><span class="s1"> Cu)</span><span class="s1">'</span><span class="p">:</span> <span class="n">row</span><span class="o">.</span><span class="n">grade_change</span><span class="p">[</span><span class="s1">'</span><span class="s1">cu</span><span class="s1">'</span><span class="p">]</span><span class="p">}</span><span class="w">
+</span>              <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">change</span><span class="o">.</span><span class="n">rows</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="w">
+</span>    <span class="p">{</span><span class="s1">'</span><span class="s1">previous (t)</span><span class="s1">'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'</span><span class="s1">current (t)</span><span class="s1">'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'</span><span class="s1">change (t)</span><span class="s1">'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'</span><span class="s1">grade change (</span><span class="s1">%</span><span class="s1"> Cu)</span><span class="s1">'</span><span class="p">:</span> <span class="mi">3</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Change against 'same model at 0.5 % Cu': total tonnes +11,160 t (+5.9%).
+</pre></div>
+</div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>category</th>
+      <th>domain</th>
+      <th>previous (t)</th>
+      <th>current (t)</th>
+      <th>change (t)</th>
+      <th>grade change (% Cu)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Measured</td>
+      <td>lower unit, west block</td>
+      <td>37664.0</td>
+      <td>39931.0</td>
+      <td>2267.0</td>
+      <td>-0.037</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Indicated</td>
+      <td>lower unit, east block</td>
+      <td>17437.0</td>
+      <td>24063.0</td>
+      <td>6626.0</td>
+      <td>-0.038</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Indicated</td>
+      <td>lower unit, west block</td>
+      <td>69225.0</td>
+      <td>70445.0</td>
+      <td>1221.0</td>
+      <td>-0.012</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Inferred</td>
+      <td>lower unit, east block</td>
+      <td>5405.0</td>
+      <td>6452.0</td>
+      <td>1046.0</td>
+      <td>-0.022</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Inferred</td>
+      <td>lower unit, west block</td>
+      <td>59111.0</td>
+      <td>59111.0</td>
+      <td>0.0</td>
+      <td>0.000</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>A waterfall chart walks from the previous total to the current one, one statement row
+at a time. The steps are small against the total, so the axis does not start at zero.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">steps</span> <span class="o">=</span> <span class="p">[</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">category</span><span class="o">.</span><span class="n">label</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">domain</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'</span><span class="s1">, </span><span class="s1">'</span><span class="p">)</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">tonnes_change</span> <span class="o">/</span> <span class="mf">1e3</span><span class="p">,</span><span class="w">
+</span>          <span class="n">r</span><span class="o">.</span><span class="n">category</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">change</span><span class="o">.</span><span class="n">rows</span><span class="p">]</span><span class="w">
+</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">change</span><span class="o">.</span><span class="n">total</span><span class="o">.</span><span class="n">tonnes_previous</span> <span class="o">/</span> <span class="mf">1e3</span><span class="p">,</span> <span class="n">change</span><span class="o">.</span><span class="n">total</span><span class="o">.</span><span class="n">tonnes_current</span> <span class="o">/</span> <span class="mf">1e3</span><span class="w">
+</span><span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">start</span> <span class="o">+</span> <span class="nb">sum</span><span class="p">(</span><span class="n">step</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">steps</span><span class="p">)</span><span class="p">,</span> <span class="n">end</span><span class="p">)</span><span class="w">
+</span><span class="n">floor</span> <span class="o">=</span> <span class="mf">0.97</span> <span class="o">*</span> <span class="n">start</span>  <span class="c1"># axis floor, kt (display only)</span><span class="w">
+</span></pre></div></div>
+<p>The bars: grey for the two totals, the category colour for the change of each row.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">start</span> <span class="o">-</span> <span class="n">floor</span><span class="p">,</span> <span class="n">bottom</span><span class="o">=</span><span class="n">floor</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">#666666</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">level</span> <span class="o">=</span> <span class="n">start</span><span class="w">
+</span><span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">delta</span><span class="p">,</span> <span class="n">category</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">steps</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">delta</span><span class="p">,</span> <span class="n">bottom</span><span class="o">=</span><span class="n">level</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">CATEGORY_COLORS</span><span class="p">[</span><span class="n">category</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="n">level</span> <span class="o">+</span><span class="o">=</span> <span class="n">delta</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">steps</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">end</span> <span class="o">-</span> <span class="n">floor</span><span class="p">,</span> <span class="n">bottom</span><span class="o">=</span><span class="n">floor</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">#333333</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">ylabel</span><span class="o">=</span><span class="sa">f</span><span class="s1">'</span><span class="s1">Reported tonnes (kt; axis starts at </span><span class="si">{</span><span class="n">floor</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">)</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>       <span class="n">title</span><span class="o">=</span><span class="s1">'</span><span class="s1">Change in reported tonnes since the previous statement</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">fig_waterfall</span> <span class="o">=</span> <span class="n">fig</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_m13_statement_and_run_record_002.png" srcset="../../_images/sphx_glr_m13_statement_and_run_record_002.png" alt="Change in reported tonnes since the previous statement" class = "sphx-glr-single-img"/><p>Where did the tonnes come from? The cells added by the lower cut-off sit at the edges
+of the reported body and are low grade. That is why each row that gains tonnes loses
+grade. The Inferred west row is unchanged: all its cells already passed at 0.5 %.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">added</span> <span class="o">=</span> <span class="n">reported</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">previous_test</span><span class="o">.</span><span class="n">mask</span><span class="w">
+</span><span class="n">both</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">reported</span> <span class="o">&amp;</span> <span class="n">previous_test</span><span class="o">.</span><span class="n">mask</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">added</span><span class="p">,</span> <span class="mf">2.</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">array</span><span class="p">,</span> <span class="n">view</span> <span class="o">=</span> <span class="n">section_slice</span><span class="p">(</span><span class="n">block_model</span><span class="p">,</span> <span class="n">both</span><span class="p">,</span> <span class="n">SECTION</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">array</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'</span><span class="s1">lower</span><span class="s1">'</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">view</span><span class="o">.</span><span class="n">extent</span><span class="p">,</span> <span class="n">interpolation</span><span class="o">=</span><span class="s1">'</span><span class="s1">nearest</span><span class="s1">'</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mf">.5</span><span class="p">,</span><span class="w">
+</span>          <span class="n">vmax</span><span class="o">=</span><span class="mf">2.5</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">ListedColormap</span><span class="p">(</span><span class="p">[</span><span class="s1">'</span><span class="s1">#bdbdbd</span><span class="s1">'</span><span class="p">,</span> <span class="n">SERIES_COLORS</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">FAULT_BLOCK_BOUNDARY_X_M</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">k</span><span class="s1">'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">'</span><span class="s1">--</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">x (m)</span><span class="s1">'</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">z (m)</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>       <span class="n">title</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Cells added since the previous statement</span><span class="se">\n</span><span class="si">{</span><span class="n">view</span><span class="o">.</span><span class="n">label</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_m13_statement_and_run_record_003.png" srcset="../../_images/sphx_glr_m13_statement_and_run_record_003.png" alt="Cells added since the previous statement section y = 22 m" class = "sphx-glr-single-img"/><p>The cells added, and their mean estimated grade:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">mean_added</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmean</span><span class="p">(</span><span class="n">block_model</span><span class="o">.</span><span class="n">fields</span><span class="p">[</span><span class="s1">'</span><span class="s1">cu</span><span class="s1">'</span><span class="p">]</span><span class="p">[</span><span class="n">added</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="p">{</span><span class="s1">'</span><span class="s1">cells added</span><span class="s1">'</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">added</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>           <span class="s1">'</span><span class="s1">mean estimated grade (</span><span class="s1">%</span><span class="s1"> Cu)</span><span class="s1">'</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">mean_added</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="p">}</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'</span><span class="s1">added cells</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>cells added                    64.00
+mean estimated grade (% Cu)     0.46
+Name: added cells, dtype: float64
+</pre></div>
+</div>
+</section>
+<section id="a-check-only-a-synthetic-deposit-allows">
+<h2>A check only a synthetic deposit allows<a class="headerlink" href="#a-check-only-a-synthetic-deposit-allows" title="Link to this heading">#</a></h2>
+<p>The truth is known here, so we can evaluate the same reported cells with the true
+grade and density. A real study cannot do this. One seed illustrates; it does not evaluate
+the workflow, which is the job of the <code class="docutils literal notranslate"><span class="pre">evaluation</span></code> package.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">true_tonnes</span> <span class="o">=</span> <span class="n">cell_tonnes</span><span class="p">(</span><span class="n">block_model</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">project</span><span class="o">.</span><span class="n">lower_group</span><span class="p">,</span><span class="w">
+</span>                          <span class="n">density</span><span class="o">=</span><span class="n">project</span><span class="o">.</span><span class="n">truth</span><span class="o">.</span><span class="n">density</span><span class="p">)</span><span class="w">
+</span><span class="n">true_metal</span> <span class="o">=</span> <span class="n">true_tonnes</span> <span class="o">*</span> <span class="n">project</span><span class="o">.</span><span class="n">truth</span><span class="o">.</span><span class="n">grade</span><span class="w">
+</span><span class="n">true_grades</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span><span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">statement</span><span class="o">.</span><span class="n">rows</span><span class="p">:</span><span class="w">
+</span>    <span class="n">in_domain</span> <span class="o">=</span> <span class="n">block_model</span><span class="o">.</span><span class="n">domain_volume_fraction</span><span class="p">(</span><span class="n">project</span><span class="o">.</span><span class="n">domains</span><span class="p">[</span><span class="n">row</span><span class="o">.</span><span class="n">domain</span><span class="p">]</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="w">
+</span>    <span class="n">cells</span> <span class="o">=</span> <span class="n">reported</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">classification</span><span class="o">.</span><span class="n">category</span> <span class="o">==</span> <span class="n">row</span><span class="o">.</span><span class="n">category</span><span class="o">.</span><span class="n">code</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">in_domain</span><span class="w">
+</span>    <span class="n">true_grades</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">true_metal</span><span class="p">[</span><span class="n">cells</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span> <span class="o">/</span> <span class="n">true_tonnes</span><span class="p">[</span><span class="n">cells</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>Each row as a line from its estimated grade (filled dot) to its true grade (open
+dot):</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">true_grade</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">statement</span><span class="o">.</span><span class="n">rows</span><span class="p">,</span> <span class="n">true_grades</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">colour</span> <span class="o">=</span> <span class="n">CATEGORY_COLORS</span><span class="p">[</span><span class="n">row</span><span class="o">.</span><span class="n">category</span><span class="p">]</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="p">[</span><span class="n">row</span><span class="o">.</span><span class="n">grades</span><span class="p">[</span><span class="s1">'</span><span class="s1">cu</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">true_grade</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">colour</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">grades</span><span class="p">[</span><span class="s1">'</span><span class="s1">cu</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">colour</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">true_grade</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s1">'</span><span class="s1">white</span><span class="s1">'</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="n">colour</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">Cu grade (</span><span class="s1">%</span><span class="s1">)</span><span class="s1">'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'</span><span class="s1">Grade of each statement row: estimate and truth</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">invert_yaxis</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_m13_statement_and_run_record_004.png" srcset="../../_images/sphx_glr_m13_statement_and_run_record_004.png" alt="Grade of each statement row: estimate and truth" class = "sphx-glr-single-img"/><p>All reported cells together, estimate against the synthetic truth:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">true_total</span> <span class="o">=</span> <span class="n">true_metal</span><span class="p">[</span><span class="n">reported</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span> <span class="o">/</span> <span class="n">true_tonnes</span><span class="p">[</span><span class="n">reported</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">{</span><span class="s1">'</span><span class="s1">tonnes</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="n">total</span><span class="o">.</span><span class="n">tonnes</span><span class="p">,</span> <span class="n">true_tonnes</span><span class="p">[</span><span class="n">reported</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>              <span class="s1">'</span><span class="s1">Cu grade (</span><span class="s1">%</span><span class="s1">)</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="n">total</span><span class="o">.</span><span class="n">grades</span><span class="p">[</span><span class="s1">'</span><span class="s1">cu</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">true_total</span><span class="p">]</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span>             <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="s1">estimate</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">truth (synthetic, true density)</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="w">
+</span>    <span class="p">{</span><span class="s1">'</span><span class="s1">tonnes</span><span class="s1">'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Cu grade (</span><span class="s1">%</span><span class="s1">)</span><span class="s1">'</span><span class="p">:</span> <span class="mi">3</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>tonnes</th>
+      <th>Cu grade (%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>estimate</th>
+      <td>200002.0</td>
+      <td>1.027</td>
+    </tr>
+    <tr>
+      <th>truth (synthetic, true density)</th>
+      <td>201104.0</td>
+      <td>1.049</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>Tonnes agree closely: the density varies little. Grades differ more. Measured and
+Indicated west sit below the truth, partly because the estimate comes from capped
+composites while the true grades have no cap. The small Inferred east row, far from
+the holes, is the furthest off.</p>
+</section>
+<section id="the-run-record">
+<h2>The run record<a class="headerlink" href="#the-run-record" title="Link to this heading">#</a></h2>
+<p>Every report of the study has <code class="docutils literal notranslate"><span class="pre">to_evidence()</span></code>. The run record collects them with the
+figures, the CP’s notes and the software versions, and writes JSON and Markdown.
+The helper keeps the reports of each stage, so we gather them here. Three reports of
+other pages are recomputed here: the global mean check
+(<a class="reference internal" href="f06_validation.html#sphx-glr-tutorials-g-resource-estimation-f06-validation-py"><span class="std std-ref">6. Validating the estimate against the composites</span></a>), the
+grade-tonnage curve
+(<a class="reference internal" href="k11_economic_extraction.html#sphx-glr-tutorials-g-resource-estimation-k11-economic-extraction-py"><span class="std std-ref">11. Economic extraction: cut-off and constraining shell</span></a>) and the
+extrapolation (<a class="reference internal" href="l12_extrapolation.html#sphx-glr-tutorials-g-resource-estimation-l12-extrapolation-py"><span class="std std-ref">12. Extrapolation of Inferred material</span></a>).
+Evidence with no report, such as the structural model, the CP adds as a note.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">OUT</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s1">'</span><span class="s1">statement_record_</span><span class="s1">'</span><span class="p">)</span><span class="p">)</span>  <span class="c1"># record and figures go here</span><span class="w">
+</span><span class="n">record</span> <span class="o">=</span> <span class="n">RunRecord</span><span class="p">(</span><span class="s1">'</span><span class="s1">Synthetic copper project: statement and evidence</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">mean_checks</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span><span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">project</span><span class="o">.</span><span class="n">domains</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">by_domain</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">by_domain</span><span class="p">[</span><span class="n">label</span><span class="p">]</span><span class="w">
+</span>    <span class="n">mean</span> <span class="o">=</span> <span class="n">declustered_mean</span><span class="p">(</span><span class="n">by_domain</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">by_domain</span><span class="o">.</span><span class="n">weights</span><span class="p">)</span><span class="w">
+</span>    <span class="n">in_block</span> <span class="o">=</span> <span class="n">block_model</span><span class="o">.</span><span class="n">volume_fraction</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="w">
+</span>    <span class="n">mean_checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">global_mean_check</span><span class="p">(</span><span class="n">block_model</span><span class="p">,</span> <span class="s1">'</span><span class="s1">cu</span><span class="s1">'</span><span class="p">,</span> <span class="n">mean</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="n">in_block</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>The grade-tonnage curve and the extrapolation report of the Inferred cells:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">gt_curve</span> <span class="o">=</span> <span class="n">grade_tonnage_curve</span><span class="p">(</span><span class="n">block_model</span><span class="p">,</span> <span class="n">in_lower</span><span class="p">,</span> <span class="s1">'</span><span class="s1">cu</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>                               <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">gt_cutoffs_pct</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                               <span class="n">domain</span><span class="o">=</span><span class="n">project</span><span class="o">.</span><span class="n">lower_group</span><span class="p">)</span><span class="w">
+</span><span class="n">is_inferred</span> <span class="o">=</span> <span class="n">classification</span><span class="o">.</span><span class="n">category</span> <span class="o">==</span> <span class="n">Category</span><span class="o">.</span><span class="n">INFERRED</span><span class="o">.</span><span class="n">code</span><span class="w">
+</span><span class="n">inferred_reported</span> <span class="o">=</span> <span class="n">is_inferred</span> <span class="o">&amp;</span> <span class="n">extraction</span><span class="o">.</span><span class="n">mask</span><span class="w">
+</span><span class="n">extrapolation</span> <span class="o">=</span> <span class="n">assess_extrapolation</span><span class="p">(</span><span class="w">
+</span>    <span class="n">block_model</span><span class="p">,</span> <span class="n">project</span><span class="o">.</span><span class="n">lower_samples</span><span class="o">.</span><span class="n">xyz</span><span class="p">,</span> <span class="n">inferred_reported</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">'</span><span class="s1">distance</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>    <span class="n">nominal_spacing</span><span class="o">=</span><span class="n">project</span><span class="o">.</span><span class="n">spacing</span><span class="p">,</span> <span class="n">factor</span><span class="o">=</span><span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">extrapolation_factor</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">domain</span><span class="o">=</span><span class="n">project</span><span class="o">.</span><span class="n">lower_group</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>Every report goes in, in the order of the workflow. The statement goes in after
+<code class="docutils literal notranslate"><span class="pre">diff()</span></code>, so <code class="docutils literal notranslate"><span class="pre">T1-4.5(vi)</span></code> holds the change table:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">for</span> <span class="n">report</span> <span class="ow">in</span> <span class="p">[</span><span class="w">
+</span>    <span class="n">project</span><span class="o">.</span><span class="n">compositing_report</span><span class="p">,</span> <span class="n">project</span><span class="o">.</span><span class="n">capping_report</span><span class="p">,</span> <span class="o">*</span><span class="n">mean_checks</span><span class="p">,</span> <span class="n">project</span><span class="o">.</span><span class="n">ensemble</span><span class="p">,</span><span class="w">
+</span>    <span class="n">project</span><span class="o">.</span><span class="n">spacing</span><span class="p">,</span> <span class="o">*</span><span class="n">project</span><span class="o">.</span><span class="n">indicator_reports</span><span class="p">,</span> <span class="n">classification</span><span class="p">,</span> <span class="n">extraction</span><span class="p">,</span> <span class="n">gt_curve</span><span class="p">,</span><span class="w">
+</span>    <span class="n">extrapolation</span><span class="p">,</span> <span class="n">check</span><span class="p">,</span> <span class="n">statement</span><span class="p">,</span> <span class="n">formatted</span><span class="p">,</span><span class="w">
+</span><span class="p">]</span><span class="p">:</span><span class="w">
+</span>    <span class="n">record</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">report</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>The CP’s notes are payloads the reports cannot write: the structural model, the
+estimation choices and the run parameters.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">structure</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">units</span><span class="o">=</span><span class="n">project</span><span class="o">.</span><span class="n">units</span><span class="p">,</span><span class="w">
+</span>                 <span class="n">domains</span><span class="o">=</span><span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">project</span><span class="o">.</span><span class="n">domains</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="n">estimation</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">CHOICES</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">length_scale_m</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">anisotropy_ratio</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">nugget_fraction</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">unknown_mean_factor</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">cap_pct</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">composite_length_m</span><span class="s1">'</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="n">run_parameters</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">CHOICES</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">n_frequencies</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">basis_seed</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">master_seed</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">n_realizations</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">geology_seed</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">embedding</span><span class="s1">'</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span></pre></div></div>
+<p>Each note goes in under its item ID, with a summary sentence:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">cp_notes</span> <span class="o">=</span> <span class="p">[</span><span class="w">
+</span>    <span class="p">(</span><span class="s1">'</span><span class="s1">T1-4.1(i)</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">note</span><span class="s1">'</span><span class="p">,</span> <span class="n">structure</span><span class="p">,</span><span class="w">
+</span>     <span class="s1">'</span><span class="s1">Structural model: two layers cut by a vertical fault, interpolated by GemPy.</span><span class="s1">'</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="p">(</span><span class="s1">'</span><span class="s1">T1-4.2(ii)</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">method</span><span class="s1">'</span><span class="p">,</span> <span class="n">estimation</span><span class="p">,</span><span class="w">
+</span>     <span class="s1">'</span><span class="s1">Estimation: unknown-mean conditioning of capped grades on geological </span><span class="s1">'</span><span class="w">
+</span>     <span class="s1">'</span><span class="s1">coordinates, per fault block; the nugget is a share of the total variance.</span><span class="s1">'</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="p">(</span><span class="s1">'</span><span class="s1">T1-4.2(iv)</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">parameter</span><span class="s1">'</span><span class="p">,</span> <span class="n">run_parameters</span><span class="p">,</span><span class="w">
+</span>     <span class="s1">'</span><span class="s1">Run parameters of the engine and the ensembles (seeds and basis sizes).</span><span class="s1">'</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">]</span><span class="w">
+</span><span class="k">for</span> <span class="n">item_id</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">payload</span><span class="p">,</span> <span class="n">note</span> <span class="ow">in</span> <span class="n">cp_notes</span><span class="p">:</span><span class="w">
+</span>    <span class="n">record</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">item_id</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">payload</span><span class="p">,</span> <span class="n">summary</span><span class="o">=</span><span class="n">note</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>The two figures of this page go in as evidence, one item ID each:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">figures</span> <span class="o">=</span> <span class="p">(</span><span class="p">(</span><span class="n">fig_reported</span><span class="p">,</span> <span class="s1">'</span><span class="s1">reported_cells</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">T1-4.4(i)</span><span class="s1">'</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>           <span class="p">(</span><span class="n">fig_waterfall</span><span class="p">,</span> <span class="s1">'</span><span class="s1">change</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">T1-4.5(vi)</span><span class="s1">'</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">figure</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">item_id</span> <span class="ow">in</span> <span class="n">figures</span><span class="p">:</span><span class="w">
+</span>    <span class="n">figure</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">.png</span><span class="s1">'</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">110</span><span class="p">)</span><span class="w">
+</span>    <span class="n">title</span> <span class="o">=</span> <span class="n">figure</span><span class="o">.</span><span class="n">get_suptitle</span><span class="p">(</span><span class="p">)</span> <span class="ow">or</span> <span class="n">figure</span><span class="o">.</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">get_title</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="n">saved</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">.png</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>    <span class="n">record</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">item_id</span><span class="p">,</span> <span class="s1">'</span><span class="s1">figure</span><span class="s1">'</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">figure</span><span class="o">=</span><span class="n">name</span><span class="p">)</span><span class="p">,</span> <span class="n">artefacts</span><span class="o">=</span><span class="p">[</span><span class="n">saved</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>               <span class="n">summary</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Figure: </span><span class="si">{</span><span class="n">title</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>Last come the software versions. Then the record is written, as JSON and as Markdown:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">record</span><span class="o">.</span><span class="n">software_versions</span><span class="p">(</span><span class="w">
+</span>    <span class="p">[</span><span class="s1">'</span><span class="s1">gempy</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">gempy_engine</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">gempy_plugins</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">numpy</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">scipy</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">torch</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">matplotlib</span><span class="s1">'</span><span class="p">]</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">record</span><span class="o">.</span><span class="n">to_json</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s1">'</span><span class="s1">run_record.json</span><span class="s1">'</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">record</span><span class="o">.</span><span class="n">to_markdown</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s1">'</span><span class="s1">run_record.md</span><span class="s1">'</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">items</span><span class="p">)</span><span class="si">}</span><span class="s2"> evidence items written to </span><span class="si">{</span><span class="n">OUT</span><span class="si">}</span><span class="s2">:</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">[</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">item_id</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">kind</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">summary</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">record</span><span class="o">.</span><span class="n">items</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>             <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="s1">item ID</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">kind</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">summary</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>29 evidence items written to /opt/buildAgent/temp/buildTmp/statement_record_40v49a_c:
+</pre></div>
+</div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>item ID</th>
+      <th>kind</th>
+      <th>summary</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>T1-4.2(ii)</td>
+      <td>method</td>
+      <td>Composited 594 intervals into 301 composites of 5 m, breaking at logged domain contacts, length weighted; residuals below 0.5 of the length: 0 merged, 0 dropped.</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>T1-4.2(ii)</td>
+      <td>parameter</td>
+      <td>Capped 4 values at 2.1, removing 3.86% of the metal; mean 0.8777 -&gt; 0.8438, CV 0.7 -&gt; 0.593.</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>T1-4.2(v)</td>
+      <td>diagnostic</td>
+      <td>Global mean of the cu estimate compared with the declustered sample mean.</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>T1-4.2(v)</td>
+      <td>diagnostic</td>
+      <td>Global mean of the cu estimate compared with the declustered sample mean.</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>T1-4.1(v)</td>
+      <td>diagnostic</td>
+      <td>12 alternative geological realizations (run_perturbed_ensemble); per-cell domain frequency and entropy recorded</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>T1-3.1(vi)</td>
+      <td>diagnostic</td>
+      <td>Drill spacing of 18.65 m measured between 8 holes (nearest_neighbour_median, the xy projection).</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>T1-4.4(i)</td>
+      <td>diagnostic</td>
+      <td>Confidence indicators for 980 populated cells: 10 of 11 available (kriging_variance, slope_of_regression, kriging_efficiency, n_samples, dist_nearest, dist_nth_hole, local_spacing, sim_cv_panel, domain_probability, domain_entropy).</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>T1-4.4(i)</td>
+      <td>diagnostic</td>
+      <td>Confidence indicators for 906 populated cells: 10 of 11 available (kriging_variance, slope_of_regression, kriging_efficiency, n_samples, dist_nearest, dist_nth_hole, local_spacing, sim_cv_panel, domain_probability, domain_entropy).</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>T1-4.4(i)</td>
+      <td>method</td>
+      <td>Cells assigned to categories with the CP convention 'CP-defined'.</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>T1-4.3</td>
+      <td>parameter</td>
+      <td>Economic-extraction test applied with steps ['cutoff', 'shell', 'contiguity']; 1147 of 6250 cells retained.</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>T1-4.3(i)</td>
+      <td>table</td>
+      <td>Grade-tonnage curve of cu from the estimate at 21 cut-offs (an estimate is smoothed).</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>C6.7</td>
+      <td>diagnostic</td>
+      <td>44.4% of the tonnes in the supplied mask are extrapolated on the 'distance' basis.</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>T1-4.2(ii)</td>
+      <td>parameter</td>
+      <td>Largest nearest-sample distance in the supplied mask is 33.77 m (euclidean).</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>T1-4.2(ii)</td>
+      <td>table</td>
+      <td>Tonnes and tonnage-weighted grades of 1147 selected cells (cu).</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>T1-3.7(i)</td>
+      <td>parameter</td>
+      <td>Tonnes computed from cell volume, volume fraction and dry density.</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>T1-3.7(iv)</td>
+      <td>parameter</td>
+      <td>Density, and so tonnes, are stated on a dry basis.</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>T1-4.5(v)</td>
+      <td>table</td>
+      <td>Statement split by mining source: open_pit.</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td>T1-4.5(vi)</td>
+      <td>table</td>
+      <td>Change against 'same model at 0.5 % Cu': total tonnes +11,160 t (+5.9%).</td>
+    </tr>
+    <tr>
+      <th>18</th>
+      <td>T1-4.5(vii)</td>
+      <td>parameter</td>
+      <td>Tonnes are reported at 'in situ' on a dry density basis.</td>
+    </tr>
+    <tr>
+      <th>19</th>
+      <td>C6.19</td>
+      <td>diagnostic</td>
+      <td>Wording check of 5 statement texts raised 0 flags for the CP to review.</td>
+    </tr>
+    <tr>
+      <th>20</th>
+      <td>C6.22</td>
+      <td>parameter</td>
+      <td>Figures rounded half-up to 3 significant figures; Inferred figures to 2 and qualified with 'approximately'.</td>
+    </tr>
+    <tr>
+      <th>21</th>
+      <td>C6.15</td>
+      <td>note</td>
+      <td>Combined and grand totals were allowed only beside every category they add up.</td>
+    </tr>
+    <tr>
+      <th>22</th>
+      <td>C6.16</td>
+      <td>note</td>
+      <td>Contained content was allowed only with its tonnes and grades.</td>
+    </tr>
+    <tr>
+      <th>23</th>
+      <td>T1-4.1(i)</td>
+      <td>note</td>
+      <td>Structural model: two layers cut by a vertical fault, interpolated by GemPy.</td>
+    </tr>
+    <tr>
+      <th>24</th>
+      <td>T1-4.2(ii)</td>
+      <td>method</td>
+      <td>Estimation: unknown-mean conditioning of capped grades on geological coordinates, per fault block; the nugget is a share of the total variance.</td>
+    </tr>
+    <tr>
+      <th>25</th>
+      <td>T1-4.2(iv)</td>
+      <td>parameter</td>
+      <td>Run parameters of the engine and the ensembles (seeds and basis sizes).</td>
+    </tr>
+    <tr>
+      <th>26</th>
+      <td>T1-4.4(i)</td>
+      <td>figure</td>
+      <td>Figure: What the statement counts, section y = 22 m</td>
+    </tr>
+    <tr>
+      <th>27</th>
+      <td>T1-4.5(vi)</td>
+      <td>figure</td>
+      <td>Figure:</td>
+    </tr>
+    <tr>
+      <th>28</th>
+      <td>T1-4.2(iv)</td>
+      <td>software</td>
+      <td>Installed versions of 6 of 7 packages recorded (not installed: gempy). Imported version differs from installed metadata for gempy (2026.2.0a1.dev11+g9c0f4e665.d20261026 imported, no metadata installed).</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /></section>
+<section id="the-table-1-evidence-index">
+<h2>The Table 1 evidence index<a class="headerlink" href="#the-table-1-evidence-index" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">evidence_index</span></code> lists, per indexed item, what the record holds. “CP to complete”
+means this run produced nothing for it. “Out of scope” items are never produced by the
+package: QA/QC, sign-off, ESG and anything beyond Mineral Resources. <code class="docutils literal notranslate"><span class="pre">T1-4.2(iii)</span></code>
+stays open because one variable is estimated; the industrial-minerals page produces
+that evidence
+(<a class="reference internal" href="n14_industrial_minerals.html#sphx-glr-tutorials-g-resource-estimation-n14-industrial-minerals-py"><span class="std std-ref">14. Industrial minerals: two products from quality specifications</span></a>).</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">index</span> <span class="o">=</span> <span class="n">evidence_index</span><span class="p">(</span><span class="n">record</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">status</span><span class="p">(</span><span class="n">item_id</span><span class="p">,</span> <span class="n">item</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;What the record holds for one Table 1 item.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="k">if</span> <span class="ow">not</span> <span class="n">item</span><span class="o">.</span><span class="n">in_scope</span><span class="p">:</span><span class="w">
+</span>        <span class="k">return</span> <span class="s1">'</span><span class="s1">out of scope (CP)</span><span class="s1">'</span><span class="w">
+</span>    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">index</span><span class="p">[</span><span class="n">item_id</span><span class="p">]</span><span class="p">)</span><span class="si">}</span><span class="s2"> item(s)</span><span class="s2">&quot;</span> <span class="k">if</span> <span class="n">index</span><span class="p">[</span><span class="n">item_id</span><span class="p">]</span> <span class="k">else</span> <span class="s1">'</span><span class="s1">CP to complete</span><span class="s1">'</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">[</span><span class="p">(</span><span class="n">item_id</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">paraphrase</span><span class="p">,</span> <span class="n">status</span><span class="p">(</span><span class="n">item_id</span><span class="p">,</span> <span class="n">item</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>              <span class="k">for</span> <span class="n">item_id</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">TABLE1_ITEMS</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>             <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="s1">item</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">paraphrase</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">status</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'</span><span class="s1">item</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>paraphrase</th>
+      <th>status</th>
+    </tr>
+    <tr>
+      <th>item</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>T1-3.1(vi)</th>
+      <td>Drill spacing adequacy for continuity and categories</td>
+      <td>1 item(s)</td>
+    </tr>
+    <tr>
+      <th>T1-3.6</th>
+      <td>QA/QC checks on sampling and assays</td>
+      <td>out of scope (CP)</td>
+    </tr>
+    <tr>
+      <th>T1-3.7(i)</th>
+      <td>How density was measured and sampled</td>
+      <td>1 item(s)</td>
+    </tr>
+    <tr>
+      <th>T1-3.7(iv)</th>
+      <td>Density basis: moisture, voids, dry or wet</td>
+      <td>1 item(s)</td>
+    </tr>
+    <tr>
+      <th>T1-4.1(i)</th>
+      <td>Geological model build and its assumptions</td>
+      <td>1 item(s)</td>
+    </tr>
+    <tr>
+      <th>T1-4.1(v)</th>
+      <td>Other geological interpretations and their impact</td>
+      <td>1 item(s)</td>
+    </tr>
+    <tr>
+      <th>T1-4.2(ii)</th>
+      <td>Estimation choices: capping, compositing, domains, extrapolation</td>
+      <td>5 item(s)</td>
+    </tr>
+    <tr>
+      <th>T1-4.2(iii)</th>
+      <td>Assumed relations between estimated variables</td>
+      <td>CP to complete</td>
+    </tr>
+    <tr>
+      <th>T1-4.2(iv)</th>
+      <td>Software used, versions and run parameters</td>
+      <td>2 item(s)</td>
+    </tr>
+    <tr>
+      <th>T1-4.2(v)</th>
+      <td>Model checked against samples and production</td>
+      <td>2 item(s)</td>
+    </tr>
+    <tr>
+      <th>T1-4.3</th>
+      <td>Basis for eventual economic extraction prospects</td>
+      <td>1 item(s)</td>
+    </tr>
+    <tr>
+      <th>T1-4.3(i)</th>
+      <td>Geological inputs to the extraction test</td>
+      <td>1 item(s)</td>
+    </tr>
+    <tr>
+      <th>T1-4.4(i)</th>
+      <td>Grounds for assigning confidence categories</td>
+      <td>4 item(s)</td>
+    </tr>
+    <tr>
+      <th>T1-4.5(v)</th>
+      <td>Statement split by mining source</td>
+      <td>1 item(s)</td>
+    </tr>
+    <tr>
+      <th>T1-4.5(vi)</th>
+      <td>Change versus the previous estimate</td>
+      <td>2 item(s)</td>
+    </tr>
+    <tr>
+      <th>T1-4.5(vii)</th>
+      <td>Point at which tonnes are reported</td>
+      <td>1 item(s)</td>
+    </tr>
+    <tr>
+      <th>T1-4.5(ix)</th>
+      <td>Metal equivalent formula basis</td>
+      <td>out of scope (CP)</td>
+    </tr>
+    <tr>
+      <th>T1-5.5</th>
+      <td>Environmental, social and governance matters</td>
+      <td>out of scope (CP)</td>
+    </tr>
+    <tr>
+      <th>T1-6.1</th>
+      <td>Reserve estimate derived from the resource model</td>
+      <td>out of scope (CP)</td>
+    </tr>
+    <tr>
+      <th>T1-9.1</th>
+      <td>Competent Person details and sign-off</td>
+      <td>out of scope (CP)</td>
+    </tr>
+    <tr>
+      <th>C6.7</th>
+      <td>Inferred extrapolation: distance, share, basis, diagram</td>
+      <td>1 item(s)</td>
+    </tr>
+    <tr>
+      <th>C6.19</th>
+      <td>Words to avoid when stating resources</td>
+      <td>1 item(s)</td>
+    </tr>
+    <tr>
+      <th>C6.22</th>
+      <td>Rounding and qualifying the reported estimates</td>
+      <td>1 item(s)</td>
+    </tr>
+    <tr>
+      <th>C6.15</th>
+      <td>Combined categories shown beside individual figures</td>
+      <td>1 item(s)</td>
+    </tr>
+    <tr>
+      <th>C6.16</th>
+      <td>Contained content stated with tonnes and grades</td>
+      <td>1 item(s)</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /></section>
+<section id="choices-made-here">
+<h2>Choices made here<a class="headerlink" href="#choices-made-here" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Reference point in situ, dry density basis, rows by category, domain and source.</p></li>
+<li><p>Rounding to <code class="docutils literal notranslate"><span class="pre">statement_sf</span></code> figures, <code class="docutils literal notranslate"><span class="pre">inferred_sf</span></code> for Inferred, qualified with
+“approximately” (an industry convention, used for illustration only).</p></li>
+<li><p>The “previous” statement is the same model at <code class="docutils literal notranslate"><span class="pre">previous_cutoff_pct</span></code>, through the
+same shell and contiguity step.</p></li>
+<li><p>Grade-tonnage curve points <code class="docutils literal notranslate"><span class="pre">gt_cutoffs_pct</span></code>, 0 to 2 % Cu in 0.1 % steps
+(CP-defined), shared by the series through <code class="docutils literal notranslate"><span class="pre">CHOICES</span></code>.</p></li>
+</ul>
+</section>
+<section id="with-real-data">
+<h2>With real data<a class="headerlink" href="#with-real-data" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>The previous statement is the last published one, often from another model and
+other data. The change then needs an explanation per cause, not per row.</p></li>
+<li><p>No truth exists; the check against reconciliation or production data replaces it.</p></li>
+<li><p>Contained metal may be omitted; if shown, tonnes and grade must sit beside it.</p></li>
+</ul>
+</section>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">inferred_sf=3</span></code> and check whether the Inferred total now adds up.</p></li>
+<li><p>Change the previous cut-off to 0.3 % and see which rows gain tonnes and which lose
+grade.</p></li>
+</ul>
+</section>
+<section id="built-with">
+<h2>Built with<a class="headerlink" href="#built-with" title="Link to this heading">#</a></h2>
+<p>The package versions this page was generated with. Plugin APIs can change
+independently of core GemPy, so compare these against your own environment. Each
+row shows the installed metadata (<code class="docutils literal notranslate"><span class="pre">importlib.metadata</span></code>) and the module actually
+imported (its <code class="docutils literal notranslate"><span class="pre">__version__</span></code> and folder); with editable installs the two can
+differ, and the imported one is the code that ran. The same versions are in the run
+record as the software evidence (<code class="docutils literal notranslate"><span class="pre">T1-4.2(iv)</span></code>), which flags any difference.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">importlib</span><span class="nn">.</span><span class="nn">metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">PackageNotFoundError</span><span class="p">,</span> <span class="n">version</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">built_with</span><span class="p">(</span><span class="n">package</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;The installed metadata version, and the version and folder of the module.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="k">try</span><span class="p">:</span><span class="w">
+</span>        <span class="n">installed</span> <span class="o">=</span> <span class="n">version</span><span class="p">(</span><span class="n">package</span><span class="p">)</span><span class="w">
+</span>    <span class="k">except</span> <span class="n">PackageNotFoundError</span><span class="p">:</span><span class="w">
+</span>        <span class="n">installed</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">not installed</span><span class="s2">&quot;</span><span class="w">
+</span>    <span class="n">module</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">package</span><span class="p">)</span><span class="w">
+</span>    <span class="n">source</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="s1">'</span><span class="s1">__file__</span><span class="s1">'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span><span class="w">
+</span>    <span class="n">imported</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="s1">'</span><span class="s1">__version__</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">?</span><span class="s1">'</span><span class="p">)</span> <span class="k">if</span> <span class="n">module</span> <span class="k">else</span> <span class="s1">'</span><span class="s1">not imported</span><span class="s1">'</span><span class="w">
+</span>    <span class="k">return</span> <span class="p">{</span><span class="s1">'</span><span class="s1">installed metadata</span><span class="s1">'</span><span class="p">:</span> <span class="n">installed</span><span class="p">,</span> <span class="s1">'</span><span class="s1">imported</span><span class="s1">'</span><span class="p">:</span> <span class="n">imported</span><span class="p">,</span><span class="w">
+</span>            <span class="s1">'</span><span class="s1">imported from</span><span class="s1">'</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">source</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span> <span class="k">if</span> <span class="n">source</span> <span class="k">else</span> <span class="s1">'</span><span class="s1">no file</span><span class="s1">'</span><span class="p">}</span><span class="w">
+</span></pre></div></div>
+<p>One row per package:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">packages</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">gempy</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">gempy_engine</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">gempy_plugins</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">numpy</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">scipy</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">torch</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>            <span class="s2">&quot;</span><span class="s2">matplotlib</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">{</span><span class="n">package</span><span class="p">:</span> <span class="n">built_with</span><span class="p">(</span><span class="n">package</span><span class="p">)</span> <span class="k">for</span> <span class="n">package</span> <span class="ow">in</span> <span class="n">packages</span><span class="p">}</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>installed metadata</th>
+      <th>imported</th>
+      <th>imported from</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>gempy</th>
+      <td>not installed</td>
+      <td>2026.2.0a1.dev11+g9c0f4e665.d20261026</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/gempy</td>
+    </tr>
+    <tr>
+      <th>gempy_engine</th>
+      <td>2026.2.1</td>
+      <td>2026.2.1</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/gempy_engine</td>
+    </tr>
+    <tr>
+      <th>gempy_plugins</th>
+      <td>2026.2.0</td>
+      <td>2026.2.0</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/gempy_plugins</td>
+    </tr>
+    <tr>
+      <th>numpy</th>
+      <td>2.6.0rc1</td>
+      <td>2.6.0rc1</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/numpy</td>
+    </tr>
+    <tr>
+      <th>scipy</th>
+      <td>1.18.1</td>
+      <td>1.18.1</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/scipy</td>
+    </tr>
+    <tr>
+      <th>torch</th>
+      <td>2.16.0</td>
+      <td>2.16.0+cu132</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/torch</td>
+    </tr>
+    <tr>
+      <th>matplotlib</th>
+      <td>3.11.2</td>
+      <td>3.11.2</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/matplotlib</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The software evidence of the run record, as it was written:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="p">(</span><span class="n">software</span><span class="p">,</span><span class="p">)</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">by_item</span><span class="p">(</span><span class="s1">'</span><span class="s1">T1-4.2(iv)</span><span class="s1">'</span><span class="p">)</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">:</span><span class="p">]</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Run record </span><span class="si">{</span><span class="n">record</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s1">'</span><span class="s1">run_id</span><span class="s1">'</span><span class="p">]</span><span class="si">}</span><span class="s2">, Python </span><span class="si">{</span><span class="n">software</span><span class="o">.</span><span class="n">payload</span><span class="p">[</span><span class="s1">'</span><span class="s1">python</span><span class="s1">'</span><span class="p">]</span><span class="si">}</span><span class="s2"> on </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">software</span><span class="o">.</span><span class="n">payload</span><span class="p">[</span><span class="s1">'</span><span class="s1">platform</span><span class="s1">'</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">software</span><span class="o">.</span><span class="n">summary</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">{</span><span class="w">
+</span>    <span class="n">package</span><span class="p">:</span> <span class="p">{</span><span class="s1">'</span><span class="s1">installed metadata</span><span class="s1">'</span><span class="p">:</span> <span class="n">installed</span> <span class="ow">or</span> <span class="s1">'</span><span class="s1">not installed</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>              <span class="s1">'</span><span class="s1">imported</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="n">software</span><span class="o">.</span><span class="n">payload</span><span class="p">[</span><span class="s1">'</span><span class="s1">imported</span><span class="s1">'</span><span class="p">]</span><span class="p">[</span><span class="n">package</span><span class="p">]</span> <span class="ow">or</span> <span class="p">{</span><span class="p">}</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="w">
+</span>                  <span class="s1">'</span><span class="s1">version</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">not imported</span><span class="s1">'</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">package</span><span class="p">,</span> <span class="n">installed</span> <span class="ow">in</span> <span class="n">software</span><span class="o">.</span><span class="n">payload</span><span class="p">[</span><span class="s1">'</span><span class="s1">packages</span><span class="s1">'</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="p">}</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">rename_axis</span><span class="p">(</span><span class="s1">'</span><span class="s1">package</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Run record cb3e2202660440e9a40dbdb3840fa35c, Python 3.14.8 on Linux-7.2.11-arch1-1-x86_64-with-glibc2.44: Installed versions of 6 of 7 packages recorded (not installed: gempy). Imported version differs from installed metadata for gempy (2026.2.0a1.dev11+g9c0f4e665.d20261026 imported, no metadata installed).
+</pre></div>
+</div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>installed metadata</th>
+      <th>imported</th>
+    </tr>
+    <tr>
+      <th>package</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>gempy</th>
+      <td>not installed</td>
+      <td>2026.2.0a1.dev11+g9c0f4e665.d20261026</td>
+    </tr>
+    <tr>
+      <th>gempy_engine</th>
+      <td>2026.2.1</td>
+      <td>2026.2.1</td>
+    </tr>
+    <tr>
+      <th>gempy_plugins</th>
+      <td>2026.2.0</td>
+      <td>2026.2.0</td>
+    </tr>
+    <tr>
+      <th>numpy</th>
+      <td>2.6.0rc1</td>
+      <td>2.6.0rc1</td>
+    </tr>
+    <tr>
+      <th>scipy</th>
+      <td>1.18.1</td>
+      <td>1.18.1</td>
+    </tr>
+    <tr>
+      <th>torch</th>
+      <td>2.16.0</td>
+      <td>2.16.0+cu132</td>
+    </tr>
+    <tr>
+      <th>matplotlib</th>
+      <td>3.11.2</td>
+      <td>3.11.2</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 3.833 seconds)</p>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-tutorials-g-resource-estimation-m13-statement-and-run-record-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/fa8635d58dad4b8a22e3590d7e238dff/m13_statement_and_run_record.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">m13_statement_and_run_record.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/7e2d151e4d90dc08983fa596d5d2d2f6/m13_statement_and_run_record.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">m13_statement_and_run_record.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/fcaf7ac576a27def7acae8caf0891ed5/m13_statement_and_run_record.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">m13_statement_and_run_record.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="l12_extrapolation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">12. Extrapolation of Inferred material</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="n14_industrial_minerals.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">14. Industrial minerals: two products from quality specifications</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-project-so-far-and-the-choices-this-page-uses">The project so far, and the choices this page uses</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-statement-counts">What the statement counts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#building-the-statement">Building the statement</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rounding-and-wording">Rounding and wording</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-change-since-the-previous-statement">The change since the previous statement</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-check-only-a-synthetic-deposit-allows">A check only a synthetic deposit allows</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-run-record">The run record</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-table-1-evidence-index">The Table 1 evidence index</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choices-made-here">Choices made here</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#with-real-data">With real data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#built-with">Built with</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+
+  <div class="sphx-glr-sidebar-component">
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-python-sidebar" title="m13_statement_and_run_record.py">
+          <a download href="../../_downloads/7e2d151e4d90dc08983fa596d5d2d2f6/m13_statement_and_run_record.py">
+            <i class="fa-solid fa-download"></i>
+            Download source code
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-jupyter-sidebar" title="m13_statement_and_run_record.ipynb">
+          <a download href="../../_downloads/fa8635d58dad4b8a22e3590d7e238dff/m13_statement_and_run_record.ipynb">
+            <i class="fa-solid fa-download"></i>
+            Download Jupyter notebook
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-zip-sidebar" title="m13_statement_and_run_record.zip">
+          <a download href="../../_downloads/fcaf7ac576a27def7acae8caf0891ed5/m13_statement_and_run_record.zip">
+            <i class="fa-solid fa-download"></i>
+            Download zipped
+          </a>
+        </div>
+      
+    
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2017-2026, Gempy Developers.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

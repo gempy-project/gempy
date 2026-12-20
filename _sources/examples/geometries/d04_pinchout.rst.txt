@@ -23,10 +23,11 @@ Model 4 - Pinchout
 
 Modeling of a pinchout: combining scalar fields
 
-This script demonstrates how to create a geological model with a layer of varying thickness (pinchout) using GemPy,
-a Python-based, open-source library for implicit geological modeling.
+This script demonstrates how to create a geological model with a layer of varying
+thickness (pinchout) using GemPy, a Python-based, open-source library for implicit
+geological modeling.
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-17
+.. GENERATED FROM PYTHON SOURCE LINES 11-17
 
 .. code-block:: Python
 
@@ -35,7 +36,6 @@ a Python-based, open-source library for implicit geological modeling.
     import gempy as gp
     import gempy_viewer as gpv
 
-    # sphinx_gallery_thumbnail_number = 3
 
 
 
@@ -44,13 +44,13 @@ a Python-based, open-source library for implicit geological modeling.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-21
+.. GENERATED FROM PYTHON SOURCE LINES 19-22
 
 Generate the model
 -------------------
 Define the path to the input data
 
-.. GENERATED FROM PYTHON SOURCE LINES 21-45
+.. GENERATED FROM PYTHON SOURCE LINES 22-37
 
 .. code-block:: Python
 
@@ -69,7 +69,28 @@ Define the path to the input data
         )
     )
 
-    # Map geological series to surfaces
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Surface points hash:  76e41015e8bc57232f56f90ff5f9fc56d0f5d55b67a5030f9bc5c95edfed0674
+    Orientations hash:  575806bb62944f0604e8fecccdc9d53bfabd758bee293b1ad8f3575f173429f1
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 38-39
+
+Map the geological series to surfaces, then compute the model.
+
+.. GENERATED FROM PYTHON SOURCE LINES 39-47
+
+.. code-block:: Python
+
     gp.map_stack_to_surfaces(
         gempy_model=geo_model,
         mapping_object={"Strat_Series": ('rock2', 'rock1')}
@@ -86,11 +107,6 @@ Define the path to the input data
 
  .. code-block:: none
 
-    Surface points hash:  76e41015e8bc57232f56f90ff5f9fc56d0f5d55b67a5030f9bc5c95edfed0674
-    Orientations hash:  575806bb62944f0604e8fecccdc9d53bfabd758bee293b1ad8f3575f173429f1
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
     Chunking done: 8 chunks
 
 
@@ -102,13 +118,13 @@ Define the path to the input data
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 46-49
+.. GENERATED FROM PYTHON SOURCE LINES 48-51
 
 2D visualization
 -----------------
 Plot the initial input data in the y direction, without computed results
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-51
+.. GENERATED FROM PYTHON SOURCE LINES 51-53
 
 .. code-block:: Python
 
@@ -128,15 +144,15 @@ Plot the initial input data in the y direction, without computed results
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9b92768650>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fda2271b850>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 52-53
+.. GENERATED FROM PYTHON SOURCE LINES 54-55
 
 Plot the computed result in the x and y directions, with data
 
-.. GENERATED FROM PYTHON SOURCE LINES 53-56
+.. GENERATED FROM PYTHON SOURCE LINES 55-58
 
 .. code-block:: Python
 
@@ -169,17 +185,17 @@ Plot the computed result in the x and y directions, with data
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a0734cf50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fda2170ac50>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 57-60
+.. GENERATED FROM PYTHON SOURCE LINES 59-62
 
 3D visualization
 -----------------
 Display the computed model in 3D
 
-.. GENERATED FROM PYTHON SOURCE LINES 60-61
+.. GENERATED FROM PYTHON SOURCE LINES 62-63
 
 .. code-block:: Python
 
@@ -187,10 +203,32 @@ Display the computed model in 3D
 
 
 
-.. image-sg:: /examples/geometries/images/sphx_glr_d04_pinchout_004.png
-   :alt: d04 pinchout
-   :srcset: /examples/geometries/images/sphx_glr_d04_pinchout_004.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /examples/geometries/images/sphx_glr_d04_pinchout_004.png
+        :alt: d04 pinchout
+        :srcset: /examples/geometries/images/sphx_glr_d04_pinchout_004.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/examples/geometries/images/sphx_glr_d04_pinchout_004.vtksz
+
 
 
 .. rst-class:: sphx-glr-script-out
@@ -198,14 +236,14 @@ Display the computed model in 3D
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f99f73aedd0>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fda206799b0>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.079 seconds)
+   **Total running time of the script:** (0 minutes 1.787 seconds)
 
 
 .. _sphx_glr_download_examples_geometries_d04_pinchout.py:

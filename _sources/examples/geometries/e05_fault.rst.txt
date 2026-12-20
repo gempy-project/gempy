@@ -23,10 +23,10 @@ Model 5 - Fault
 
 Modeling a fault
 
-This script demonstrates how to create a simple fault model with constant offset using GemPy,
-a Python-based, open-source library for implicit geological modeling.
+This script demonstrates how to create a simple fault model with constant offset using
+GemPy, a Python-based, open-source library for implicit geological modeling.
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-17
+.. GENERATED FROM PYTHON SOURCE LINES 10-16
 
 .. code-block:: Python
 
@@ -35,7 +35,6 @@ a Python-based, open-source library for implicit geological modeling.
     import gempy as gp
     import gempy_viewer as gpv
 
-    # sphinx_gallery_thumbnail_number = 2
 
 
 
@@ -44,13 +43,13 @@ a Python-based, open-source library for implicit geological modeling.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-21
+.. GENERATED FROM PYTHON SOURCE LINES 17-20
 
 Generate the model
 -------------------
 Define the path to the input data
 
-.. GENERATED FROM PYTHON SOURCE LINES 21-50
+.. GENERATED FROM PYTHON SOURCE LINES 20-34
 
 .. code-block:: Python
 
@@ -68,7 +67,28 @@ Define the path to the input data
         )
     )
 
-    # Map geological series to surfaces
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Surface points hash:  8fe9250462c3e65080818a84d29925378664f6be46301dcdb42ed4047aa3fe6f
+    Orientations hash:  58d1d28be0c52dfdcedf36c9adc3b231e67d6923554159d6484dba589b0bfc5e
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 35-36
+
+Map the geological series to surfaces, then compute the model.
+
+.. GENERATED FROM PYTHON SOURCE LINES 36-50
+
+.. code-block:: Python
+
     gp.map_stack_to_surfaces(
         gempy_model=geo_model,
         mapping_object={
@@ -86,16 +106,6 @@ Define the path to the input data
 
 
 
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Surface points hash:  8fe9250462c3e65080818a84d29925378664f6be46301dcdb42ed4047aa3fe6f
-    Orientations hash:  58d1d28be0c52dfdcedf36c9adc3b231e67d6923554159d6484dba589b0bfc5e
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
 
 
 .. raw:: html
@@ -132,7 +142,7 @@ Plot the initial input data in the y direction, without computed results
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a1646fc50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fda217799d0>
 
 
 
@@ -173,7 +183,7 @@ Plot the computed result in the y and x directions, with data
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a07335b50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fda223044d0>
 
 
 
@@ -183,7 +193,7 @@ Plot the computed result in the y and x directions, with data
 -----------------
 Display the computed model in 3D
 
-.. GENERATED FROM PYTHON SOURCE LINES 65-66
+.. GENERATED FROM PYTHON SOURCE LINES 65-67
 
 .. code-block:: Python
 
@@ -191,10 +201,33 @@ Display the computed model in 3D
 
 
 
-.. image-sg:: /examples/geometries/images/sphx_glr_e05_fault_004.png
-   :alt: e05 fault
-   :srcset: /examples/geometries/images/sphx_glr_e05_fault_004.png
-   :class: sphx-glr-single-img
+
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /examples/geometries/images/sphx_glr_e05_fault_004.png
+        :alt: e05 fault
+        :srcset: /examples/geometries/images/sphx_glr_e05_fault_004.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/examples/geometries/images/sphx_glr_e05_fault_004.vtksz
+
 
 
 .. rst-class:: sphx-glr-script-out
@@ -202,14 +235,14 @@ Display the computed model in 3D
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f99f73c7d90>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fda2067bbd0>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 3.597 seconds)
+   **Total running time of the script:** (0 minutes 1.578 seconds)
 
 
 .. _sphx_glr_download_examples_geometries_e05_fault.py:

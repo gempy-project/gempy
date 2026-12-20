@@ -27,7 +27,7 @@ This model covers the northern Perth Basin, Western Australia, including eight m
 normal faults (among them the Darling Fault) offsetting a Permian-to-Cretaceous
 sedimentary sequence.
 
-.. GENERATED FROM PYTHON SOURCE LINES 11-22
+.. GENERATED FROM PYTHON SOURCE LINES 11-21
 
 .. code-block:: Python
 
@@ -38,9 +38,7 @@ sedimentary sequence.
     import gempy_viewer as gpv
 
     # Importing auxiliary libraries
-    import matplotlib
-
-    matplotlib.rcParams['figure.figsize'] = (20.0, 10.0)
+    import pandas as pd
 
 
 
@@ -49,7 +47,8 @@ sedimentary sequence.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 23-29
+
+.. GENERATED FROM PYTHON SOURCE LINES 34-40
 
 .. code-block:: Python
 
@@ -66,17 +65,21 @@ sedimentary sequence.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 30-40
+.. GENERATED FROM PYTHON SOURCE LINES 41-55
 
 .. code-block:: Python
+
+    perth_dir = "/data/input_data/perth_basin/"
+    orientations_file = perth_dir + "Paper_GU2F_sc_faults_topo_Foliations.csv"
+    points_file = perth_dir + "Paper_GU2F_sc_faults_topo_Points.csv"
 
     geo_model = gp.create_geomodel(
         project_name='Perth_Basin',
         extent=[337000, 400000, 6640000, 6710000, -18000, 1000],
         refinement=6,
         importer_helper=gp.data.ImporterHelper(
-            path_to_orientations=data_path + "/data/input_data/perth_basin/Paper_GU2F_sc_faults_topo_Foliations.csv",
-            path_to_surface_points=data_path + "/data/input_data/perth_basin/Paper_GU2F_sc_faults_topo_Points.csv",
+            path_to_orientations=data_path + orientations_file,
+            path_to_surface_points=data_path + points_file,
         )
     )
 
@@ -87,7 +90,7 @@ sedimentary sequence.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-43
+.. GENERATED FROM PYTHON SOURCE LINES 56-58
 
 .. code-block:: Python
 
@@ -206,7 +209,7 @@ sedimentary sequence.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 44-50
+.. GENERATED FROM PYTHON SOURCE LINES 59-65
 
 .. code-block:: Python
 
@@ -314,24 +317,44 @@ sedimentary sequence.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 51-66
+.. GENERATED FROM PYTHON SOURCE LINES 66-67
+
+Each fault gets a series of its own:
+
+.. GENERATED FROM PYTHON SOURCE LINES 69-80
 
 .. code-block:: Python
 
-    gp.map_stack_to_surfaces(
-        gempy_model=geo_model,
-        mapping_object={
-            "fault_Abrolhos_Transfer": ["Abrolhos_Transfer"],
-            "fault_Coomallo": ["Coomallo"],
-            "fault_Eneabba_South": ["Eneabba_South"],
-            "fault_Hypo_fault_W": ["Hypo_fault_W"],
-            "fault_Hypo_fault_E": ["Hypo_fault_E"],
-            "fault_Urella_North": ["Urella_North"],
-            "fault_Darling": ["Darling"],
-            "fault_Urella_South": ["Urella_South"],
-            "Sedimentary_Series": ['Cretaceous', 'Yarragadee', 'Eneabba', 'Lesueur', 'Permian']
-        }
-    )
+    series_map = {
+        "fault_Abrolhos_Transfer": ["Abrolhos_Transfer"],
+        "fault_Coomallo": ["Coomallo"],
+        "fault_Eneabba_South": ["Eneabba_South"],
+        "fault_Hypo_fault_W": ["Hypo_fault_W"],
+        "fault_Hypo_fault_E": ["Hypo_fault_E"],
+        "fault_Urella_North": ["Urella_North"],
+        "fault_Darling": ["Darling"],
+        "fault_Urella_South": ["Urella_South"],
+    }
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 81-82
+
+The sediments share one series:
+
+.. GENERATED FROM PYTHON SOURCE LINES 84-89
+
+.. code-block:: Python
+
+    series_map["Sedimentary_Series"] = [
+        'Cretaceous', 'Yarragadee', 'Eneabba', 'Lesueur', 'Permian'
+    ]
+    gp.map_stack_to_surfaces(gempy_model=geo_model, mapping_object=series_map)
 
 
 
@@ -487,13 +510,13 @@ sedimentary sequence.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 67-70
+.. GENERATED FROM PYTHON SOURCE LINES 90-93
 
 Select which series are faults
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 70-87
+.. GENERATED FROM PYTHON SOURCE LINES 93-108
 
 .. code-block:: Python
 
@@ -512,34 +535,335 @@ Select which series are faults
         ],
     )
 
-    print(geo_model.structural_frame.fault_relations)
 
 
 
 
 
-.. rst-class:: sphx-glr-script-out
+.. raw:: html
 
- .. code-block:: none
+    <div class="output_subarea output_html rendered_html output_result">
 
-    [[False False False False False False False False  True]
-     [False False False False False False False False  True]
-     [False False False False False False False False  True]
-     [False False False False False False False False  True]
-     [False False False False False False False False  True]
-     [False False False False False False False False  True]
-     [False False False False False False False False  True]
-     [False False False False False False False False  True]
-     [False False False False False False False False False]]
+            <table>
+              <tr><td>Structural Groups:</td><td>
+        <table style="border-left:1.2px solid black;>
+          <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
+          <tr><td>Name:</td><td>fault_Abrolhos_Transfer</td></tr>
+          <tr><td>Structural Relation:</td><td>StackRelationType.FAULT</td></tr>
+          <tr><td>Elements:</td><td>
+        <table width="50%" style="border-left:15px solid #527682;">
+          <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+          <tr><td>Name:</td><td>Abrolhos_Transfer</td></tr>
+        </table>
+            </td></tr>
+        </table>
+            <br>
+        <table style="border-left:1.2px solid black;>
+          <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
+          <tr><td>Name:</td><td>fault_Coomallo</td></tr>
+          <tr><td>Structural Relation:</td><td>StackRelationType.FAULT</td></tr>
+          <tr><td>Elements:</td><td>
+        <table width="50%" style="border-left:15px solid #527682;">
+          <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+          <tr><td>Name:</td><td>Coomallo</td></tr>
+        </table>
+            </td></tr>
+        </table>
+            <br>
+        <table style="border-left:1.2px solid black;>
+          <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
+          <tr><td>Name:</td><td>fault_Eneabba_South</td></tr>
+          <tr><td>Structural Relation:</td><td>StackRelationType.FAULT</td></tr>
+          <tr><td>Elements:</td><td>
+        <table width="50%" style="border-left:15px solid #527682;">
+          <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+          <tr><td>Name:</td><td>Eneabba_South</td></tr>
+        </table>
+            </td></tr>
+        </table>
+            <br>
+        <table style="border-left:1.2px solid black;>
+          <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
+          <tr><td>Name:</td><td>fault_Hypo_fault_W</td></tr>
+          <tr><td>Structural Relation:</td><td>StackRelationType.FAULT</td></tr>
+          <tr><td>Elements:</td><td>
+        <table width="50%" style="border-left:15px solid #527682;">
+          <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+          <tr><td>Name:</td><td>Hypo_fault_W</td></tr>
+        </table>
+            </td></tr>
+        </table>
+            <br>
+        <table style="border-left:1.2px solid black;>
+          <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
+          <tr><td>Name:</td><td>fault_Hypo_fault_E</td></tr>
+          <tr><td>Structural Relation:</td><td>StackRelationType.FAULT</td></tr>
+          <tr><td>Elements:</td><td>
+        <table width="50%" style="border-left:15px solid #527682;">
+          <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+          <tr><td>Name:</td><td>Hypo_fault_E</td></tr>
+        </table>
+            </td></tr>
+        </table>
+            <br>
+        <table style="border-left:1.2px solid black;>
+          <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
+          <tr><td>Name:</td><td>fault_Urella_North</td></tr>
+          <tr><td>Structural Relation:</td><td>StackRelationType.FAULT</td></tr>
+          <tr><td>Elements:</td><td>
+        <table width="50%" style="border-left:15px solid #527682;">
+          <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+          <tr><td>Name:</td><td>Urella_North</td></tr>
+        </table>
+            </td></tr>
+        </table>
+            <br>
+        <table style="border-left:1.2px solid black;>
+          <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
+          <tr><td>Name:</td><td>fault_Darling</td></tr>
+          <tr><td>Structural Relation:</td><td>StackRelationType.FAULT</td></tr>
+          <tr><td>Elements:</td><td>
+        <table width="50%" style="border-left:15px solid #527682;">
+          <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+          <tr><td>Name:</td><td>Darling</td></tr>
+        </table>
+            </td></tr>
+        </table>
+            <br>
+        <table style="border-left:1.2px solid black;>
+          <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
+          <tr><td>Name:</td><td>fault_Urella_South</td></tr>
+          <tr><td>Structural Relation:</td><td>StackRelationType.FAULT</td></tr>
+          <tr><td>Elements:</td><td>
+        <table width="50%" style="border-left:15px solid #527682;">
+          <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+          <tr><td>Name:</td><td>Urella_South</td></tr>
+        </table>
+            </td></tr>
+        </table>
+            <br>
+        <table style="border-left:1.2px solid black;>
+          <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
+          <tr><td>Name:</td><td>Sedimentary_Series</td></tr>
+          <tr><td>Structural Relation:</td><td>StackRelationType.ERODE</td></tr>
+          <tr><td>Elements:</td><td>
+        <table width="50%" style="border-left:15px solid #443988;">
+          <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+          <tr><td>Name:</td><td>Cretaceous</td></tr>
+        </table>
+            <br>
+        <table width="50%" style="border-left:15px solid #d746be;">
+          <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+          <tr><td>Name:</td><td>Yarragadee</td></tr>
+        </table>
+            <br>
+        <table width="50%" style="border-left:15px solid #5DA629;">
+          <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+          <tr><td>Name:</td><td>Eneabba</td></tr>
+        </table>
+            <br>
+        <table width="50%" style="border-left:15px solid #d0e63d;">
+          <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+          <tr><td>Name:</td><td>Lesueur</td></tr>
+        </table>
+            <br>
+        <table width="50%" style="border-left:15px solid #b949e2;">
+          <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+          <tr><td>Name:</td><td>Permian</td></tr>
+        </table>
+            </td></tr>
+        </table>
+            </td></tr>
+              <tr><td>Fault Relations:</td><td><table style="border-collapse: collapse; table-layout: fixed;"><th></th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">fault_Abro...</th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">fault_Coom...</th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">fault_Enea...</th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">fault_Hypo...</th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">fault_Hypo...</th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">fault_Urel...</th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">fault_Darl...</th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">fault_Urel...</th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Sedimentar...</th><tr><th>fault_Abrolhos_Transfer</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></td></tr><tr><th>fault_Coomallo</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></td></tr><tr><th>fault_Eneabba_South</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></td></tr><tr><th>fault_Hypo_fault_W</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></td></tr><tr><th>fault_Hypo_fault_E</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></td></tr><tr><th>fault_Urella_North</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></td></tr><tr><th>fault_Darling</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></td></tr><tr><th>fault_Urella_South</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></td></tr><tr><th>Sedimentary_Series</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td></tr></table></td></tr>
+              <tr><td></td><td>
+            <table>
+              <tr>
+                <td><div style="display: inline-block; background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></div> True</td>
+                <td><div style="display: inline-block; background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></div> False</td>
+              </tr>
+            </table>
+            </td></tr>
+            </table>
+        
+    </div>
+    <br />
+    <br />
+
+.. GENERATED FROM PYTHON SOURCE LINES 109-111
+
+The fault relations show which series each fault offsets. A row is the series
+that offsets, a column the series that is offset:
+
+.. GENERATED FROM PYTHON SOURCE LINES 113-120
+
+.. code-block:: Python
+
+    series_names = [group.name for group in geo_model.structural_frame.structural_groups]
+    pd.DataFrame(
+        geo_model.structural_frame.fault_relations,
+        index=series_names,
+        columns=series_names,
+    )
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 88-90
+
+
+.. raw:: html
+
+    <div class="output_subarea output_html rendered_html output_result">
+    <div>
+    <style scoped>
+        .dataframe tbody tr th:only-of-type {
+            vertical-align: middle;
+        }
+
+        .dataframe tbody tr th {
+            vertical-align: top;
+        }
+
+        .dataframe thead th {
+            text-align: right;
+        }
+    </style>
+    <table border="1" class="dataframe">
+      <thead>
+        <tr style="text-align: right;">
+          <th></th>
+          <th>fault_Abrolhos_Transfer</th>
+          <th>fault_Coomallo</th>
+          <th>fault_Eneabba_South</th>
+          <th>fault_Hypo_fault_W</th>
+          <th>fault_Hypo_fault_E</th>
+          <th>fault_Urella_North</th>
+          <th>fault_Darling</th>
+          <th>fault_Urella_South</th>
+          <th>Sedimentary_Series</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>fault_Abrolhos_Transfer</th>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>True</td>
+        </tr>
+        <tr>
+          <th>fault_Coomallo</th>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>True</td>
+        </tr>
+        <tr>
+          <th>fault_Eneabba_South</th>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>True</td>
+        </tr>
+        <tr>
+          <th>fault_Hypo_fault_W</th>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>True</td>
+        </tr>
+        <tr>
+          <th>fault_Hypo_fault_E</th>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>True</td>
+        </tr>
+        <tr>
+          <th>fault_Urella_North</th>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>True</td>
+        </tr>
+        <tr>
+          <th>fault_Darling</th>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>True</td>
+        </tr>
+        <tr>
+          <th>fault_Urella_South</th>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>True</td>
+        </tr>
+        <tr>
+          <th>Sedimentary_Series</th>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+          <td>False</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    </div>
+    <br />
+    <br />
+
+.. GENERATED FROM PYTHON SOURCE LINES 121-124
 
 .. code-block:: Python
 
     gpv.plot_2d(geo_model, direction=['z'])
+
 
 
 
@@ -550,16 +874,10 @@ Select which series are faults
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f99740e9750>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 91-93
+.. GENERATED FROM PYTHON SOURCE LINES 128-130
 
 .. code-block:: Python
 
@@ -583,67 +901,67 @@ Select which series are faults
            [ 3.99835938e+05,  6.70986328e+06,  2.57812500e+02],
            [ 3.99835938e+05,  6.70986328e+06,  5.54687500e+02],
            [ 3.99835938e+05,  6.70986328e+06,  8.51562500e+02]],
-          shape=(3145728, 3)), mask_topo=array([], shape=(0, 3), dtype=bool), _transform=None, _base_resolution=array([6, 8, 2])), values_2d=array([[[ 3.37000000e+05,  6.64000000e+06, -8.39147067e+02],
-            [ 3.37000000e+05,  6.64027451e+06, -7.87038174e+02],
-            [ 3.37000000e+05,  6.64054902e+06, -7.43806087e+02],
+          shape=(3145728, 3)), mask_topo=array([], shape=(0, 3), dtype=bool), _transform=None, _base_resolution=array([6, 8, 2])), values_2d=array([[[ 3.37000000e+05,  6.64000000e+06, -1.75137172e+03],
+            [ 3.37000000e+05,  6.64027451e+06, -1.71295481e+03],
+            [ 3.37000000e+05,  6.64054902e+06, -1.63779534e+03],
             ...,
-            [ 3.37000000e+05,  6.70945098e+06, -1.01702181e+03],
-            [ 3.37000000e+05,  6.70972549e+06, -9.62665055e+02],
-            [ 3.37000000e+05,  6.71000000e+06, -9.02652722e+02]],
+            [ 3.37000000e+05,  6.70945098e+06, -1.78392394e+03],
+            [ 3.37000000e+05,  6.70972549e+06, -1.76676639e+03],
+            [ 3.37000000e+05,  6.71000000e+06, -1.76105410e+03]],
 
-           [[ 3.37329843e+05,  6.64000000e+06, -8.45509106e+02],
-            [ 3.37329843e+05,  6.64027451e+06, -8.07154510e+02],
-            [ 3.37329843e+05,  6.64054902e+06, -7.77055023e+02],
+           [[ 3.37329843e+05,  6.64000000e+06, -1.77355396e+03],
+            [ 3.37329843e+05,  6.64027451e+06, -1.71760253e+03],
+            [ 3.37329843e+05,  6.64054902e+06, -1.64119616e+03],
             ...,
-            [ 3.37329843e+05,  6.70945098e+06, -9.91611095e+02],
-            [ 3.37329843e+05,  6.70972549e+06, -9.45242811e+02],
-            [ 3.37329843e+05,  6.71000000e+06, -8.97111509e+02]],
+            [ 3.37329843e+05,  6.70945098e+06, -1.80531342e+03],
+            [ 3.37329843e+05,  6.70972549e+06, -1.77003075e+03],
+            [ 3.37329843e+05,  6.71000000e+06, -1.75377428e+03]],
 
-           [[ 3.37659686e+05,  6.64000000e+06, -8.25487379e+02],
-            [ 3.37659686e+05,  6.64027451e+06, -7.88725276e+02],
-            [ 3.37659686e+05,  6.64054902e+06, -7.43281635e+02],
+           [[ 3.37659686e+05,  6.64000000e+06, -1.75483888e+03],
+            [ 3.37659686e+05,  6.64027451e+06, -1.70199711e+03],
+            [ 3.37659686e+05,  6.64054902e+06, -1.64153677e+03],
             ...,
-            [ 3.37659686e+05,  6.70945098e+06, -9.23235105e+02],
-            [ 3.37659686e+05,  6.70972549e+06, -8.77676638e+02],
-            [ 3.37659686e+05,  6.71000000e+06, -8.57097627e+02]],
+            [ 3.37659686e+05,  6.70945098e+06, -1.79020964e+03],
+            [ 3.37659686e+05,  6.70972549e+06, -1.76670526e+03],
+            [ 3.37659686e+05,  6.71000000e+06, -1.75182244e+03]],
 
            ...,
 
-           [[ 3.99340314e+05,  6.64000000e+06, -1.26479236e+03],
-            [ 3.99340314e+05,  6.64027451e+06, -1.18979385e+03],
-            [ 3.99340314e+05,  6.64054902e+06, -1.13495191e+03],
+           [[ 3.99340314e+05,  6.64000000e+06, -2.19270079e+03],
+            [ 3.99340314e+05,  6.64027451e+06, -2.23116741e+03],
+            [ 3.99340314e+05,  6.64054902e+06, -2.25605945e+03],
             ...,
-            [ 3.99340314e+05,  6.70945098e+06, -1.34370283e+03],
-            [ 3.99340314e+05,  6.70972549e+06, -1.35875555e+03],
-            [ 3.99340314e+05,  6.71000000e+06, -1.32592610e+03]],
+            [ 3.99340314e+05,  6.70945098e+06, -2.12303306e+03],
+            [ 3.99340314e+05,  6.70972549e+06, -2.15523154e+03],
+            [ 3.99340314e+05,  6.71000000e+06, -2.16069986e+03]],
 
-           [[ 3.99670157e+05,  6.64000000e+06, -1.19395572e+03],
-            [ 3.99670157e+05,  6.64027451e+06, -1.11955152e+03],
-            [ 3.99670157e+05,  6.64054902e+06, -1.08116437e+03],
+           [[ 3.99670157e+05,  6.64000000e+06, -2.15169979e+03],
+            [ 3.99670157e+05,  6.64027451e+06, -2.19413196e+03],
+            [ 3.99670157e+05,  6.64054902e+06, -2.23136996e+03],
             ...,
-            [ 3.99670157e+05,  6.70945098e+06, -1.30324540e+03],
-            [ 3.99670157e+05,  6.70972549e+06, -1.32203653e+03],
-            [ 3.99670157e+05,  6.71000000e+06, -1.27123499e+03]],
+            [ 3.99670157e+05,  6.70945098e+06, -2.14293713e+03],
+            [ 3.99670157e+05,  6.70972549e+06, -2.13955174e+03],
+            [ 3.99670157e+05,  6.71000000e+06, -2.13269605e+03]],
 
-           [[ 4.00000000e+05,  6.64000000e+06, -1.13597243e+03],
-            [ 4.00000000e+05,  6.64027451e+06, -1.06163021e+03],
-            [ 4.00000000e+05,  6.64054902e+06, -1.01937065e+03],
+           [[ 4.00000000e+05,  6.64000000e+06, -2.11741107e+03],
+            [ 4.00000000e+05,  6.64027451e+06, -2.14102111e+03],
+            [ 4.00000000e+05,  6.64054902e+06, -2.18958696e+03],
             ...,
-            [ 4.00000000e+05,  6.70945098e+06, -1.26587597e+03],
-            [ 4.00000000e+05,  6.70972549e+06, -1.24971634e+03],
-            [ 4.00000000e+05,  6.71000000e+06, -1.20352799e+03]]],
-          shape=(192, 256, 3)), source=None, values=array([[ 3.37000000e+05,  6.64000000e+06, -8.39147067e+02],
-           [ 3.37000000e+05,  6.64027451e+06, -7.87038174e+02],
-           [ 3.37000000e+05,  6.64054902e+06, -7.43806087e+02],
+            [ 4.00000000e+05,  6.70945098e+06, -2.16100592e+03],
+            [ 4.00000000e+05,  6.70972549e+06, -2.13272525e+03],
+            [ 4.00000000e+05,  6.71000000e+06, -2.10579657e+03]]],
+          shape=(192, 256, 3)), source=None, values=array([[ 3.37000000e+05,  6.64000000e+06, -1.75137172e+03],
+           [ 3.37000000e+05,  6.64027451e+06, -1.71295481e+03],
+           [ 3.37000000e+05,  6.64054902e+06, -1.63779534e+03],
            ...,
-           [ 4.00000000e+05,  6.70945098e+06, -1.26587597e+03],
-           [ 4.00000000e+05,  6.70972549e+06, -1.24971634e+03],
-           [ 4.00000000e+05,  6.71000000e+06, -1.20352799e+03]],
+           [ 4.00000000e+05,  6.70945098e+06, -2.16100592e+03],
+           [ 4.00000000e+05,  6.70972549e+06, -2.13272525e+03],
+           [ 4.00000000e+05,  6.71000000e+06, -2.10579657e+03]],
           shape=(49152, 3)), resolution=(192, 256), raster_shape=())
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 94-96
+.. GENERATED FROM PYTHON SOURCE LINES 131-133
 
 .. code-block:: Python
 
@@ -652,10 +970,32 @@ Select which series are faults
 
 
 
-.. image-sg:: /examples/real/images/sphx_glr_Perth_basin_002.png
-   :alt: Perth basin
-   :srcset: /examples/real/images/sphx_glr_Perth_basin_002.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /examples/real/images/sphx_glr_Perth_basin_002.png
+        :alt: Perth basin
+        :srcset: /examples/real/images/sphx_glr_Perth_basin_002.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/examples/real/images/sphx_glr_Perth_basin_002.vtksz
+
 
 
 .. rst-class:: sphx-glr-script-out
@@ -663,11 +1003,11 @@ Select which series are faults
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f99f72719b0>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fda229d6890>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 97-105
+.. GENERATED FROM PYTHON SOURCE LINES 134-142
 
 .. code-block:: Python
 
@@ -687,9 +1027,6 @@ Select which series are faults
 
  .. code-block:: none
 
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
     Chunking done: 10 chunks
     Chunking done: 11 chunks
     Chunking done: 7 chunks
@@ -730,11 +1067,12 @@ Select which series are faults
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 106-108
+.. GENERATED FROM PYTHON SOURCE LINES 143-146
 
 .. code-block:: Python
 
     gpv.plot_2d(geo_model, cell_number="mid")
+
 
 
 
@@ -745,20 +1083,15 @@ Select which series are faults
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f995c13ae50>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 109-111
+.. GENERATED FROM PYTHON SOURCE LINES 150-153
 
 .. code-block:: Python
 
     gpv.plot_2d(geo_model, cell_number="mid", series_n=-1, show_scalar=True)
+
 
 
 
@@ -769,20 +1102,21 @@ Select which series are faults
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f995c1fb7d0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 112-114
+.. GENERATED FROM PYTHON SOURCE LINES 157-166
 
 .. code-block:: Python
 
-    gpv.plot_2d(geo_model, cell_number=[12], direction=["y"], show_data=True, show_topography=True)
+    gpv.plot_2d(
+        geo_model,
+        cell_number=[12],
+        direction=["y"],
+        show_data=True,
+        show_topography=True
+    )
+
 
 
 
@@ -793,30 +1127,49 @@ Select which series are faults
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9990100b50>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 115-116
-
-sphinx_gallery_thumbnail_number = 6
-
-.. GENERATED FROM PYTHON SOURCE LINES 116-116
+.. GENERATED FROM PYTHON SOURCE LINES 170-177
 
 .. code-block:: Python
 
-    gpv.plot_3d(geo_model, show_lith=True, show_boundaries=True, show_topography=True, ve=None)
+
+    gpv.plot_3d(
+        geo_model,
+        show_lith=True,
+        show_boundaries=True,
+        show_topography=True,
+        ve=None
+    )
 
 
-.. image-sg:: /examples/real/images/sphx_glr_Perth_basin_006.png
-   :alt: Perth basin
-   :srcset: /examples/real/images/sphx_glr_Perth_basin_006.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /examples/real/images/sphx_glr_Perth_basin_006.png
+        :alt: Perth basin
+        :srcset: /examples/real/images/sphx_glr_Perth_basin_006.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/examples/real/images/sphx_glr_Perth_basin_006.vtksz
+
 
 
 .. rst-class:: sphx-glr-script-out
@@ -824,14 +1177,14 @@ sphinx_gallery_thumbnail_number = 6
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f99740150f0>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fda2c5c33f0>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (1 minutes 40.010 seconds)
+   **Total running time of the script:** (2 minutes 47.882 seconds)
 
 
 .. _sphx_glr_download_examples_real_Perth_basin.py:

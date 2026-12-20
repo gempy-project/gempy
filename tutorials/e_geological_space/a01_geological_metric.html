@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>The geological metric &#8212; GemPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=89773a00" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=a1254998"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'tutorials/e_geological_space/a01_geological_metric';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/gempy.js?v=f15e78af"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Local anisotropy maps" href="b02_local_anisotropy_maps.html" />
+    <link rel="prev" title="Geological space and local anisotropy" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.2.0a1.dev11+g9c0f4e665.d20261026" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../_static/gempy.png" class="logo__image only-light" alt="GemPy - Home"/>
+    <img src="../../_static/gempy_dark.png" class="logo__image only-dark pst-js-only" alt="GemPy - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    GemPy Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../external/external_examples.html">
+    External Examples
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../api_reference.html">
+    Code
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../meshing_and_field_queries.html">
+    Meshing options and fixed-weight field queries
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../resource_reporting.html">
+    Resource reporting with GemPy
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../numerical_robustness.html">
+    Numerical robustness
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    GemPy Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../external/external_examples.html">
+    External Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../meshing_and_field_queries.html">
+    Meshing options and fixed-weight field queries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../resource_reporting.html">
+    Resource reporting with GemPy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../numerical_robustness.html">
+    Numerical robustness
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../a_getting_started/index.html">Getting Started (Video Tutorials)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_1.html">Video Tutorial “code-along”: Modeling step by step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_2_faults.html">Video Tutorial “code-along”: Faults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_3_onlap.html">Video Tutorial “code-along”: Onlap relations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../b_fundamentals/index.html">Fundamentals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/a01_basics.html">Basics: Data Classes and Modeling API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/b02_cross_section.html">Building a Model from Scratch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/c03_grids.html">Grids: Regular, Octree, and Custom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/d04_2d_visualization.html">2D Visualization: Sections and Custom Plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/e05_3d_visualization.html">3D Visualization: Interactive Model and Custom Plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/f06_save_load.html">Saving and Loading gempy Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/g07_micro_anisotropy.html">Micro-anisotropic surfaces</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../d_meshing/index.html">Meshes from GemPy models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/a01_octrees.html">Octrees: how GemPy evaluates a model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/b02_surface_meshes.html">Surface meshes by dual contouring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/c03_watertight_and_joint_meshes.html">Watertight and joint meshes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/d04_tetrahedral_volume_meshes.html">Tetrahedral volume meshes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/e05_volumes_and_tonnage.html">Volumes and tonnage</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Geological space and local anisotropy</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">The geological metric</a></li>
+<li class="toctree-l2"><a class="reference internal" href="b02_local_anisotropy_maps.html">Local anisotropy maps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c03_embeddings_and_tetrahedra.html">Embeddings and tetrahedra</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../f_interpolation/index.html">Interpolating properties</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../f_interpolation/a01_kriging.html">Populating a Structural Model with Properties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../f_interpolation/b02_gaussian_simulation.html">Gaussian simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../f_interpolation/c03_conditional_simulation.html">Conditional simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../f_interpolation/d04_facies.html">Facies</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../g_resource_estimation/index.html">Resource estimation and reporting</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/a01_drillhole_data.html">1. Drillhole data: what the Competent Person receives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/b02_domains_and_block_model.html">2. Domains and the block model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/c03_compositing_capping_declustering.html">3. Compositing, capping and declustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/d04_spatial_continuity.html">4. Spatial continuity on geological coordinates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/e05_estimation.html">5. Estimation on geological coordinates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/f06_validation.html">6. Validating the estimate against the composites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/g07_simulation.html">7. Simulation and uncertainty</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/h08_geological_uncertainty.html">8. Geological uncertainty</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/i09_confidence_indicators.html">9. Confidence indicators and drill spacing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/j10_classification.html">10. Classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/k11_economic_extraction.html">11. Economic extraction: cut-off and constraining shell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/l12_extrapolation.html">12. Extrapolation of Inferred material</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/m13_statement_and_run_record.html">13. The statement and the run record</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/n14_industrial_minerals.html">14. Industrial minerals: two products from quality specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/o15_3d_resource_model.html">15. The resource model in 3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/p16_anisotropy_and_the_estimate.html">16. Anisotropy and the estimate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/q17_resource_report.html">17. The resource report</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../c_advanced/index.html">Advanced</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/a01_cell_selection.html">Centered Grids for Geophysics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/b02_gravity.html">Forward Gravity Modeling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/d04_topology.html">Analyzing Geomodel Topology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/e05_gradients_and_pytorch.html">Gradients with the PyTorch backend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/f06_finite_faults.html">Finite faults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/g07_field_queries.html">Querying fields without a new solve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/h08_subsurface_io.html">Data exchange with subsurface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/i09_meshes_to_modflow.html">From a GemPy model to a MODFLOW 6 simulation</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">GemPy Tutorials</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Geological space and local anisotropy</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">The geological metric</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-tutorials-e-geological-space-a01-geological-metric-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="the-geological-metric">
+<span id="sphx-glr-tutorials-e-geological-space-a01-geological-metric-py"></span><h1>The geological metric<a class="headerlink" href="#the-geological-metric" title="Link to this heading">#</a></h1>
+<p>Grades stay similar along a bed and change quickly across it. This page turns the
+gradient of a GemPy scalar field into a <em>metric</em>. The metric says how long a step is,
+given its direction relative to the bedding. Shortest paths in that metric give a
+<em>geological distance</em> that follows folds and stops at faults. The resource series
+sets its covariance, and so its kriging weights, in an approximation of this distance
+(<a class="reference internal" href="c03_embeddings_and_tetrahedra.html#sphx-glr-tutorials-e-geological-space-c03-embeddings-and-tetrahedra-py"><span class="std std-ref">Embeddings and tetrahedra</span></a>).</p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm gp-requirements docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Requirements</div>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">alpha</span> <span class="sd-sphinx-override sd-badge sd-outline-secondary sd-text-secondary">runs in about 7 s</span>
+<span class="sd-sphinx-override sd-badge sd-outline-secondary sd-text-secondary">maintained in gempy_plugins</span></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"gempy_plugins[geological-simulation,geological-simulation-viz]"</span>
+</pre></div>
+</div>
+<p class="sd-card-text"><strong>Beyond core GemPy:</strong> <code class="docutils literal notranslate"><span class="pre">gempy_plugins</span></code> (the example models,
+<code class="docutils literal notranslate"><span class="pre">GeologicalMetricField</span></code> and <code class="docutils literal notranslate"><span class="pre">AnisotropicGraph</span></code>, the series choices), <code class="docutils literal notranslate"><span class="pre">scipy</span></code>
+(graph shortest paths), <code class="docutils literal notranslate"><span class="pre">pyvista</span></code> (3D figures), <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> (2D figures),
+<code class="docutils literal notranslate"><span class="pre">pandas</span></code> (result tables)</p>
+</div>
+</div>
+<div class="tip admonition">
+<p class="admonition-title">Before this page</p>
+<p>You should know how GemPy computes a scalar field and lithology on a regular grid.
+The resource pages
+<a class="reference internal" href="../g_resource_estimation/d04_spatial_continuity.html#sphx-glr-tutorials-g-resource-estimation-d04-spatial-continuity-py"><span class="std std-ref">4. Spatial continuity on geological coordinates</span></a> and
+<a class="reference internal" href="../g_resource_estimation/e05_estimation.html#sphx-glr-tutorials-g-resource-estimation-e05-estimation-py"><span class="std std-ref">5. Estimation on geological coordinates</span></a> use the metric
+built here; this page explains what is inside it.</p>
+</div>
+<section id="a-folded-layer-with-gradients">
+<h2>A folded layer with gradients<a class="headerlink" href="#a-folded-layer-with-gradients" title="Link to this heading">#</a></h2>
+<p>The example model is a small anticline computed by GemPy: two horizons over a
+basement, 100 m by 40 m by 100 m. We study the <code class="docutils literal notranslate"><span class="pre">lower</span></code> unit, 30 m thick.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">pyvista</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pv</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ellipse</span><span class="w">
+</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">property_estimation</span><span class="nn">.</span><span class="nn">examples</span><span class="nn">.</span><span class="nn">geological_models</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="w">
+</span>    <span class="n">make_geological_model</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">property_estimation</span><span class="nn">.</span><span class="nn">geological_coordinates</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="w">
+</span>    <span class="n">AnisotropicGraph</span><span class="p">,</span><span class="w">
+</span>    <span class="n">GeologicalMetricField</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">resource_reporting</span><span class="nn">.</span><span class="nn">examples</span><span class="nn">.</span><span class="nn">tutorial_project</span><span class="w"> </span><span class="kn">import</span> <span class="n">CHOICES</span><span class="w">
+</span></pre></div></div>
+<p>The choices of this page, in one place:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">RESOLUTION</span> <span class="o">=</span> <span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>  <span class="c1"># cells of 2 m x 3.3 m x 2 m</span><span class="w">
+</span><span class="n">UNIT</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">lower</span><span class="s2">&quot;</span><span class="w">
+</span><span class="n">RATIO</span> <span class="o">=</span> <span class="mi">5</span>  <span class="c1"># anisotropy ratio of the first sections</span><span class="w">
+</span><span class="n">CONTINUITY_SCALE</span> <span class="o">=</span> <span class="mf">1.0</span>  <span class="c1"># s: distances in metres across bedding</span><span class="w">
+</span><span class="n">STENCIL_RADIUS</span> <span class="o">=</span> <span class="mi">3</span>  <span class="c1"># graph neighbours up to 3 cells away (compared below)</span><span class="w">
+</span><span class="n">SOURCE</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="mf">30.0</span><span class="p">,</span> <span class="mf">21.7</span><span class="p">,</span> <span class="mf">58.0</span><span class="p">]</span><span class="p">)</span>  <span class="c1"># figure choice: mid-layer on the west limb</span><span class="w">
+</span><span class="n">settings</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="w">
+</span>    <span class="n">RESOLUTION</span><span class="o">=</span><span class="n">RESOLUTION</span><span class="p">,</span> <span class="n">UNIT</span><span class="o">=</span><span class="n">UNIT</span><span class="p">,</span> <span class="n">RATIO</span><span class="o">=</span><span class="n">RATIO</span><span class="p">,</span> <span class="n">CONTINUITY_SCALE</span><span class="o">=</span><span class="n">CONTINUITY_SCALE</span><span class="p">,</span><span class="w">
+</span>    <span class="n">STENCIL_RADIUS</span><span class="o">=</span><span class="n">STENCIL_RADIUS</span><span class="p">,</span> <span class="n">SOURCE</span><span class="o">=</span><span class="n">SOURCE</span><span class="o">.</span><span class="n">tolist</span><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">value</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>RESOLUTION</th>
+      <td>(50, 12, 50)</td>
+    </tr>
+    <tr>
+      <th>UNIT</th>
+      <td>lower</td>
+    </tr>
+    <tr>
+      <th>RATIO</th>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>CONTINUITY_SCALE</th>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <th>STENCIL_RADIUS</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>SOURCE</th>
+      <td>[30.0, 21.7, 58.0]</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p><code class="docutils literal notranslate"><span class="pre">make_geological_model</span></code> switches on <code class="docutils literal notranslate"><span class="pre">compute_scalar_gradient</span></code> before it calls
+<code class="docutils literal notranslate"><span class="pre">gp.compute_model</span></code>. For your own model, set
+<code class="docutils literal notranslate"><span class="pre">model.interpolation_options.evaluation_options.compute_scalar_gradient</span> <span class="pre">=</span> <span class="pre">True</span></code>
+and compute on a dense regular grid.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a> <span class="o">=</span> <span class="n">make_geological_model</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">folded</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="n">RESOLUTION</span><span class="p">,</span> <span class="n">compute_gradients</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><span class="n">evaluation</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="o">.</span><span class="n">interpolation_options</span><span class="o">.</span><span class="n">evaluation_options</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">compute_scalar_gradient is </span><span class="si">{</span><span class="n">evaluation</span><span class="o">.</span><span class="n">compute_scalar_gradient</span><span class="si">}</span><span class="s2">.</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>compute_scalar_gradient is True.
+</pre></div>
+</div>
+<p>The grid geometry and the x-z section through the source. Small helpers, hidden
+here but kept in the downloaded script, draw sections and 3D views.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">grid</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">dense_grid</span><span class="w">
+</span><span class="n">shape</span><span class="p">,</span> <span class="n">extent</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">grid</span><span class="o">.</span><span class="n">resolution</span><span class="p">)</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">extent</span><span class="p">)</span><span class="w">
+</span><span class="n">spacing</span> <span class="o">=</span> <span class="p">(</span><span class="n">extent</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="p">:</span><span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="n">extent</span><span class="p">[</span><span class="p">:</span><span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="p">)</span> <span class="o">/</span> <span class="n">shape</span><span class="w">
+</span><span class="n">J</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">SOURCE</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span><span class="o">/</span> <span class="n">spacing</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span>  <span class="c1"># the section through the source</span><span class="w">
+</span><span class="n">y_section</span> <span class="o">=</span> <span class="n">extent</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="n">J</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">*</span> <span class="n">spacing</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w">
+</span><span class="n">XZ</span> <span class="o">=</span> <span class="n">extent</span><span class="p">[</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span><span class="p">]</span><span class="w">
+</span><span class="n">elements</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-property reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame.structural_elements" title="gempy.core.data.StructuralFrame.structural_elements"><span class="n">model</span><span class="o">.</span><span class="n">structural_frame</span><span class="o">.</span><span class="n">structural_elements</span></a><span class="w">
+</span><span class="n">unit_color</span> <span class="o">=</span> <span class="p">{</span><span class="n">e</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">e</span><span class="o">.</span><span class="n">color</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">elements</span><span class="p">}</span><span class="p">[</span><span class="n">UNIT</span><span class="p">]</span><span class="w">
+</span></pre></div></div>
+</section>
+<section id="the-scalar-field-gradient">
+<h2>The scalar-field gradient<a class="headerlink" href="#the-scalar-field-gradient" title="Link to this heading">#</a></h2>
+<p>The gradient of the scalar field points across the layering. Normalised, it is the
+bedding normal <code class="docutils literal notranslate"><span class="pre">n</span></code> of every cell. <code class="docutils literal notranslate"><span class="pre">GeologicalMetricField.from_gempy</span></code> reads the
+gradients of the unit’s structural group and keeps the normals.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">metric</span> <span class="o">=</span> <span class="n">GeologicalMetricField</span><span class="o">.</span><span class="n">from_gempy</span><span class="p">(</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="n">UNIT</span><span class="p">,</span> <span class="n">anisotropy_ratio</span><span class="o">=</span><span class="n">RATIO</span><span class="p">,</span> <span class="n">continuity_scale</span><span class="o">=</span><span class="n">CONTINUITY_SCALE</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">active</span> <span class="o">=</span> <span class="n">metric</span><span class="o">.</span><span class="n">active_mask</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">cos_dip</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">metric</span><span class="o">.</span><span class="n">normals</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="p">)</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="n">dip</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">active</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arccos</span><span class="p">(</span><span class="n">cos_dip</span><span class="p">)</span><span class="p">)</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="w">
+</span>    <span class="p">{</span><span class="w">
+</span>        <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">active cells in </span><span class="s2">'</span><span class="si">{</span><span class="n">UNIT</span><span class="si">}</span><span class="s2">'</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">active</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">with an unusable gradient</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">metric</span><span class="o">.</span><span class="n">invalid_gradient_count</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">bedding dip, min (degrees)</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmin</span><span class="p">(</span><span class="n">dip</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">bedding dip, max (degrees)</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmax</span><span class="p">(</span><span class="n">dip</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="p">}</span><span class="p">,</span><span class="w">
+</span>    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">value</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>active cells in 'lower'</th>
+      <td>8996.0</td>
+    </tr>
+    <tr>
+      <th>with an unusable gradient</th>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>bedding dip, min (degrees)</th>
+      <td>0.5</td>
+    </tr>
+    <tr>
+      <th>bedding dip, max (degrees)</th>
+      <td>29.9</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The dip of every cell in the section, with the normal of every third cell drawn
+as an arrow.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">pick</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span><span class="w">
+</span><span class="n">pick</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span> <span class="n">J</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span><span class="w">
+</span><span class="n">pick</span> <span class="o">=</span> <span class="n">pick</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">active</span><span class="w">
+</span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">show_section</span><span class="p">(</span><span class="w">
+</span>    <span class="n">ax</span><span class="p">,</span> <span class="n">dip</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Bedding normals from the GemPy gradient, y = </span><span class="si">{</span><span class="n">y_section</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> m</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">Bedding dip (degrees)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">viridis</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">quiver</span><span class="p">(</span><span class="w">
+</span>    <span class="o">*</span><span class="n">metric</span><span class="o">.</span><span class="n">positions</span><span class="p">[</span><span class="n">pick</span><span class="p">]</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="p">]</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="o">*</span><span class="n">metric</span><span class="o">.</span><span class="n">normals</span><span class="p">[</span><span class="n">pick</span><span class="p">]</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="p">]</span><span class="o">.</span><span class="n">T</span><span class="p">,</span><span class="w">
+</span>    <span class="n">scale</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">0.004</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">bedding normal n</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_a01_geological_metric_001.png" srcset="../../_images/sphx_glr_a01_geological_metric_001.png" alt="Bedding normals from the GemPy gradient, y = 21.7 m" class = "sphx-glr-single-img"/></section>
+<section id="the-metric-tensor-in-one-cell">
+<h2>The metric tensor in one cell<a class="headerlink" href="#the-metric-tensor-in-one-cell" title="Link to this heading">#</a></h2>
+<p>The metric <code class="docutils literal notranslate"><span class="pre">M</span></code> measures a step <code class="docutils literal notranslate"><span class="pre">d</span></code> as <code class="docutils literal notranslate"><span class="pre">sqrt(d^T</span> <span class="pre">M</span> <span class="pre">d)</span></code>. With the anisotropy
+<code class="docutils literal notranslate"><span class="pre">ratio</span></code> and the <code class="docutils literal notranslate"><span class="pre">continuity_scale</span></code> <code class="docutils literal notranslate"><span class="pre">s</span></code> it is</p>
+<p><code class="docutils literal notranslate"><span class="pre">M</span> <span class="pre">=</span> <span class="pre">((I</span> <span class="pre">-</span> <span class="pre">n</span> <span class="pre">n^T)</span> <span class="pre">/</span> <span class="pre">ratio^2</span> <span class="pre">+</span> <span class="pre">n</span> <span class="pre">n^T)</span> <span class="pre">/</span> <span class="pre">s^2</span></code>.</p>
+<p>A metre across the bedding (along <code class="docutils literal notranslate"><span class="pre">n</span></code>) costs <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">s</span></code>. A metre along it costs
+<code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">(ratio</span> <span class="pre">*</span> <span class="pre">s)</span></code>. With <code class="docutils literal notranslate"><span class="pre">s</span> <span class="pre">=</span> <span class="pre">1</span></code> (the default) distances are in metres across
+bedding. We rebuild <code class="docutils literal notranslate"><span class="pre">M</span></code> by hand in the source cell and compare. First the cell
+nearest the source and its normal:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">to_source</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">metric</span><span class="o">.</span><span class="n">positions</span> <span class="o">-</span> <span class="n">SOURCE</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="n">cell</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">active</span><span class="p">,</span> <span class="n">to_source</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">n</span> <span class="o">=</span> <span class="n">metric</span><span class="o">.</span><span class="n">normals</span><span class="p">[</span><span class="n">cell</span><span class="p">]</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="w">
+</span>    <span class="p">{</span><span class="s2">&quot;</span><span class="s2">cell centre (m)</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">metric</span><span class="o">.</span><span class="n">positions</span><span class="p">[</span><span class="n">cell</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">normal n</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">n</span><span class="p">}</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>cell centre (m)</th>
+      <th>normal n</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>x</th>
+      <td>29.000</td>
+      <td>-0.306</td>
+    </tr>
+    <tr>
+      <th>y</th>
+      <td>21.667</td>
+      <td>0.009</td>
+    </tr>
+    <tr>
+      <th>z</th>
+      <td>57.000</td>
+      <td>0.952</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p><code class="docutils literal notranslate"><span class="pre">M</span></code> by hand, checked against <code class="docutils literal notranslate"><span class="pre">metric.tensors()</span></code>:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">across</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="w">
+</span><span class="n">by_hand</span> <span class="o">=</span> <span class="p">(</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="o">-</span> <span class="n">across</span><span class="p">)</span> <span class="o">/</span> <span class="n">RATIO</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span> <span class="o">+</span> <span class="n">across</span><span class="p">)</span> <span class="o">/</span> <span class="n">CONTINUITY_SCALE</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span><span class="w">
+</span><span class="n">matches</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">by_hand</span><span class="p">,</span> <span class="n">metric</span><span class="o">.</span><span class="n">tensors</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="n">cell</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">M by hand matches metric.tensors(): </span><span class="si">{</span><span class="n">matches</span><span class="si">}</span><span class="s2">.</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">by_hand</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>M by hand matches metric.tensors(): True.
+</pre></div>
+</div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>x</th>
+      <th>y</th>
+      <th>z</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>x</th>
+      <td>0.130</td>
+      <td>-0.003</td>
+      <td>-0.280</td>
+    </tr>
+    <tr>
+      <th>y</th>
+      <td>-0.003</td>
+      <td>0.040</td>
+      <td>0.008</td>
+    </tr>
+    <tr>
+      <th>z</th>
+      <td>-0.280</td>
+      <td>0.008</td>
+      <td>0.910</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>Its eigenvalues are <code class="docutils literal notranslate"><span class="pre">1/(ratio</span> <span class="pre">s)^2</span></code> twice (the two directions in the bedding),
+then <code class="docutils literal notranslate"><span class="pre">1/s^2</span></code> (across it):</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigvalsh</span><span class="p">(</span><span class="n">by_hand</span><span class="p">)</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">eigenvalue of M</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>eigenvalue of M</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>0.04</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>0.04</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>1.00</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The cost of one metre in three directions:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">along</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]</span><span class="p">)</span>  <span class="c1"># a unit step along the bedding, in the section</span><span class="w">
+</span><span class="n">steps</span> <span class="o">=</span> <span class="p">{</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">1 m across bedding (along n)</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">n</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">1 m along bedding</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">along</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">1 m vertical</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span><span class="n">costs</span> <span class="o">=</span> <span class="p">{</span><span class="n">label</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">step</span> <span class="o">&#64;</span> <span class="n">by_hand</span> <span class="o">&#64;</span> <span class="n">step</span><span class="p">)</span> <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">steps</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">costs</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">cost</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>cost</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1 m across bedding (along n)</th>
+      <td>1.000</td>
+    </tr>
+    <tr>
+      <th>1 m along bedding</th>
+      <td>0.200</td>
+    </tr>
+    <tr>
+      <th>1 m vertical</th>
+      <td>0.954</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /></section>
+<section id="the-metric-as-ellipsoids">
+<h2>The metric as ellipsoids<a class="headerlink" href="#the-metric-as-ellipsoids" title="Link to this heading">#</a></h2>
+<p>The steps that cost exactly 1 form an ellipsoid: semi-axis <code class="docutils literal notranslate"><span class="pre">s</span></code> across the bedding
+and <code class="docutils literal notranslate"><span class="pre">ratio</span> <span class="pre">*</span> <span class="pre">s</span></code> along it. It is <code class="docutils literal notranslate"><span class="pre">M^(-1/2)</span></code> applied to a unit sphere, computed
+here from each tensor’s eigenvectors. The ellipses lie flat in the beds and bend
+with the fold. They are drawn at 0.9 of their size so that they do not overlap.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">GLYPH</span> <span class="o">=</span> <span class="mf">0.9</span>  <span class="c1"># figure choice: drawn size of the unit-cost ellipsoids</span><span class="w">
+</span><span class="n">subset</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span><span class="w">
+</span><span class="n">subset</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="p">:</span><span class="mi">5</span><span class="p">,</span> <span class="n">J</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span><span class="w">
+</span><span class="n">subset</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">subset</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">active</span><span class="p">)</span><span class="w">
+</span><span class="n">values</span><span class="p">,</span> <span class="n">vectors</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigh</span><span class="p">(</span><span class="n">metric</span><span class="o">.</span><span class="n">tensors</span><span class="p">(</span><span class="n">subset</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">inverse_root</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">cij,cj,ckj-&gt;cik</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">vectors</span><span class="p">,</span> <span class="n">values</span><span class="o">*</span><span class="o">*</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">vectors</span><span class="p">)</span>  <span class="c1"># M^(-1/2)</span><span class="w">
+</span></pre></div></div>
+<p>In the section each ellipsoid is an ellipse, long along the bedding tangent.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">show_section</span><span class="p">(</span><span class="w">
+</span>    <span class="n">ax</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span><span class="w">
+</span>    <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Unit-cost ellipses (ratio </span><span class="si">{</span><span class="n">RATIO</span><span class="si">}</span><span class="s2">, drawn at </span><span class="si">{</span><span class="n">GLYPH</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> of size), </span><span class="s2">&quot;</span><span class="w">
+</span>    <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">y = </span><span class="si">{</span><span class="n">y_section</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> m</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">semi</span> <span class="o">=</span> <span class="n">GLYPH</span> <span class="o">*</span> <span class="n">CONTINUITY_SCALE</span><span class="w">
+</span><span class="k">for</span> <span class="n">cell_id</span> <span class="ow">in</span> <span class="n">subset</span><span class="p">:</span><span class="w">
+</span>    <span class="n">tangent</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">metric</span><span class="o">.</span><span class="n">normals</span><span class="p">[</span><span class="n">cell_id</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="n">angle</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">tangent</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="p">,</span> <span class="n">tangent</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">Ellipse</span><span class="p">(</span><span class="w">
+</span>        <span class="n">metric</span><span class="o">.</span><span class="n">positions</span><span class="p">[</span><span class="n">cell_id</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="p">]</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">semi</span> <span class="o">*</span> <span class="n">RATIO</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">semi</span><span class="p">,</span> <span class="n">angle</span><span class="o">=</span><span class="n">angle</span><span class="p">,</span><span class="w">
+</span>        <span class="n">fc</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">tab:orange</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">k</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_a01_geological_metric_002.png" srcset="../../_images/sphx_glr_a01_geological_metric_002.png" alt="Unit-cost ellipses (ratio 5, drawn at 0.9 of size), y = 21.7 m" class = "sphx-glr-single-img"/><p>In 3D each ellipsoid is a flat disc parallel to the bedding. A geological metre
+reaches five times farther along the beds than across them.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">sphere</span> <span class="o">=</span> <span class="n">pv</span><span class="o">.</span><span class="n">Sphere</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">theta_resolution</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">phi_resolution</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span><span class="w">
+</span><span class="n">discs</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span><span class="k">for</span> <span class="n">cell_id</span><span class="p">,</span> <span class="n">transform</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">subset</span><span class="p">,</span> <span class="n">inverse_root</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">disc</span> <span class="o">=</span> <span class="n">sphere</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="n">disc</span><span class="o">.</span><span class="n">points</span> <span class="o">=</span> <span class="n">metric</span><span class="o">.</span><span class="n">positions</span><span class="p">[</span><span class="n">cell_id</span><span class="p">]</span> <span class="o">+</span> <span class="n">GLYPH</span> <span class="o">*</span> <span class="n">sphere</span><span class="o">.</span><span class="n">points</span> <span class="o">&#64;</span> <span class="n">transform</span><span class="o">.</span><span class="n">T</span><span class="w">
+</span>    <span class="n">disc</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">dip (degrees)</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">disc</span><span class="o">.</span><span class="n">n_points</span><span class="p">,</span> <span class="n">dip</span><span class="p">[</span><span class="n">cell_id</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="n">discs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">disc</span><span class="p">)</span><span class="w">
+</span><span class="n">unit_cells</span> <span class="o">=</span> <span class="n">cell_grid</span><span class="p">(</span><span class="n">dip</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">dip (degrees)</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">threshold</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0</span><span class="p">)</span><span class="w">
+</span><span class="n">behind</span> <span class="o">=</span> <span class="n">unit_cells</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">normal</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">y_section</span> <span class="o">+</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="p">,</span> <span class="n">invert</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">plotter</span> <span class="o">=</span> <span class="n">pv</span><span class="o">.</span><span class="n">Plotter</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span><span class="o">.</span><span class="n">add_mesh</span><span class="p">(</span><span class="w">
+</span>    <span class="n">pv</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">discs</span><span class="p">)</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">viridis</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">smooth_shading</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
+</span>    <span class="n">scalar_bar_args</span><span class="o">=</span><span class="n">bar</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Bedding dip (degrees)</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span><span class="o">.</span><span class="n">add_mesh</span><span class="p">(</span><span class="n">behind</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">unit_color</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.25</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span><span class="o">.</span><span class="n">add_mesh</span><span class="p">(</span><span class="n">unit_cells</span><span class="o">.</span><span class="n">outline</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">k</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span><span class="o">.</span><span class="n">add_title</span><span class="p">(</span><span class="w">
+</span>    <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Unit-cost ellipsoids of the metric, ratio </span><span class="si">{</span><span class="n">RATIO</span><span class="si">}</span><span class="s2">, at y = </span><span class="si">{</span><span class="n">y_section</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> m</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">font_size</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" for="sd-tab-item-0">
+Static Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
+<img src="../../_images/sphx_glr_a01_geological_metric_003.png" srcset="../../_images/sphx_glr_a01_geological_metric_003.png" alt="a01 geological metric" class = "sphx-glr-single-img"/></div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" for="sd-tab-item-1">
+Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
+<iframe src='../../_static/static_viewer.html?fileURL=../_images/tutorials/e_geological_space/images/sphx_glr_a01_geological_metric_003.vtksz' width='100%%' height='400px' frameborder='0'></iframe></div>
+</div>
+</section>
+<section id="geological-distance-from-one-point">
+<h2>Geological distance from one point<a class="headerlink" href="#geological-distance-from-one-point" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">AnisotropicGraph.from_metric</span></code> joins each active cell to its neighbours in the
+same unit and fault block. Each edge costs <code class="docutils literal notranslate"><span class="pre">sqrt(d^T</span> <span class="pre">M</span> <span class="pre">d)</span></code>, with <code class="docutils literal notranslate"><span class="pre">M</span></code> averaged
+over its two ends. Dijkstra’s shortest paths give the geological distance from a
+source cell. Graph nodes count active cells only, so results go back to the grid.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">geological_distance</span><span class="p">(</span><span class="n">metric</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="n">SOURCE</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="n">STENCIL_RADIUS</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Shortest-path distance from the active cell nearest ``source``, on the grid.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">graph</span> <span class="o">=</span> <span class="n">AnisotropicGraph</span><span class="o">.</span><span class="n">from_metric</span><span class="p">(</span><span class="n">metric</span><span class="p">,</span> <span class="n">stencil_radius</span><span class="o">=</span><span class="n">radius</span><span class="p">)</span><span class="w">
+</span>    <span class="n">node</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">positions</span> <span class="o">-</span> <span class="n">source</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">full</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">metric</span><span class="o">.</span><span class="n">active_mask</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span><span class="w">
+</span>    <span class="n">full</span><span class="p">[</span><span class="n">graph</span><span class="o">.</span><span class="n">node_indices</span><span class="p">]</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">shortest_paths</span><span class="p">(</span><span class="n">node</span><span class="p">)</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w">
+</span>    <span class="n">full</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">isinf</span><span class="p">(</span><span class="n">full</span><span class="p">)</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>  <span class="c1"># unreachable cells</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">full</span><span class="p">,</span> <span class="n">graph</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">metric_at</span><span class="p">(</span><span class="n">geomodel</span><span class="p">,</span> <span class="n">ratio</span><span class="p">,</span> <span class="o">*</span><span class="o">*</span><span class="n">kwargs</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;The metric of UNIT for one anisotropy ratio and this page's continuity scale.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">GeologicalMetricField</span><span class="o">.</span><span class="n">from_gempy</span><span class="p">(</span><span class="w">
+</span>        <span class="n">geomodel</span><span class="p">,</span> <span class="n">UNIT</span><span class="p">,</span> <span class="n">anisotropy_ratio</span><span class="o">=</span><span class="n">ratio</span><span class="p">,</span> <span class="n">continuity_scale</span><span class="o">=</span><span class="n">CONTINUITY_SCALE</span><span class="p">,</span><span class="w">
+</span>        <span class="o">*</span><span class="o">*</span><span class="n">kwargs</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>The geological distance from the source cell, the Euclidean distance for
+comparison, and the size of the graph:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">geo</span><span class="p">,</span> <span class="n">graph</span> <span class="o">=</span> <span class="n">geological_distance</span><span class="p">(</span><span class="n">metric</span><span class="p">)</span><span class="w">
+</span><span class="n">from_cell</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">metric</span><span class="o">.</span><span class="n">positions</span> <span class="o">-</span> <span class="n">metric</span><span class="o">.</span><span class="n">positions</span><span class="p">[</span><span class="n">cell</span><span class="p">]</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="n">euclid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">active</span><span class="p">,</span> <span class="n">from_cell</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="w">
+</span>    <span class="p">{</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">nodes</span><span class="s2">&quot;</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">node_indices</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">edges</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">graph</span><span class="o">.</span><span class="n">adjacency</span><span class="o">.</span><span class="n">nnz</span> <span class="o">/</span><span class="o">/</span> <span class="mi">2</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">connected component(s)</span><span class="s2">&quot;</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">component_ids</span><span class="p">)</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="p">}</span><span class="p">,</span><span class="w">
+</span>    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">graph</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>graph</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>nodes</th>
+      <td>8996</td>
+    </tr>
+    <tr>
+      <th>edges</th>
+      <td>935096</td>
+    </tr>
+    <tr>
+      <th>connected component(s)</th>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="w">
+</span><span class="n">show_section</span><span class="p">(</span><span class="w">
+</span>    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">euclid</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Euclidean distance</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Euclidean distance (m)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">show_section</span><span class="p">(</span><span class="w">
+</span>    <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">,</span> <span class="n">geo</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Geological distance, ratio </span><span class="si">{</span><span class="n">RATIO</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">Geological distance (m across bedding)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="w">
+</span>    <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Distance from one cell, section y = </span><span class="si">{</span><span class="n">y_section</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> m </span><span class="s2">&quot;</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">(white: 5, 10, 15 m contours)</span><span class="s2">&quot;</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_a01_geological_metric_004.png" srcset="../../_images/sphx_glr_a01_geological_metric_004.png" alt="Distance from one cell, section y = 21.7 m (white: 5, 10, 15 m contours), Euclidean distance, Geological distance, ratio 5" class = "sphx-glr-single-img"/><p>The colour scales differ: a geological metre is a metre across bedding, and a metre
+along bedding counts one fifth. The 10 m geological contour runs far along the beds
+and only 10 m across them. In 3D, the red surface is the 12 m isosurface, cut open
+at the source; the cut face carries 4 and 8 m contours. It runs the full 40 m in y:
+that direction lies in the beds, so it is cheap.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">REACH_3D</span> <span class="o">=</span> <span class="mf">12.0</span>  <span class="c1"># figure choice: geological metres</span><span class="w">
+</span><span class="n">points</span> <span class="o">=</span> <span class="n">pv</span><span class="o">.</span><span class="n">ImageData</span><span class="p">(</span><span class="w">
+</span>    <span class="n">dimensions</span><span class="o">=</span><span class="n">shape</span><span class="p">,</span> <span class="n">spacing</span><span class="o">=</span><span class="n">spacing</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="n">extent</span><span class="p">[</span><span class="p">:</span><span class="p">:</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="n">spacing</span> <span class="o">/</span> <span class="mi">2</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">points</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">distance</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan_to_num</span><span class="p">(</span><span class="n">geo</span><span class="p">,</span> <span class="n">nan</span><span class="o">=</span><span class="mf">1e3</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">order</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">F</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">face</span> <span class="o">=</span> <span class="n">points</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="n">normal</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="n">SOURCE</span><span class="p">)</span><span class="w">
+</span><span class="n">face</span> <span class="o">=</span> <span class="n">face</span><span class="o">.</span><span class="n">threshold</span><span class="p">(</span><span class="n">REACH_3D</span><span class="p">,</span> <span class="n">scalars</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">distance</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">invert</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><span class="n">isosurface</span> <span class="o">=</span> <span class="n">points</span><span class="o">.</span><span class="n">contour</span><span class="p">(</span><span class="p">[</span><span class="n">REACH_3D</span><span class="p">]</span><span class="p">,</span> <span class="n">scalars</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">distance</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">isosurface</span> <span class="o">=</span> <span class="n">isosurface</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">normal</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="n">SOURCE</span><span class="p">,</span> <span class="n">invert</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span><span class="n">rest</span> <span class="o">=</span> <span class="n">unit_cells</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">normal</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="n">SOURCE</span><span class="p">,</span> <span class="n">invert</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span><span class="n">contours</span> <span class="o">=</span> <span class="n">face</span><span class="o">.</span><span class="n">contour</span><span class="p">(</span><span class="p">[</span><span class="mf">4.0</span><span class="p">,</span> <span class="mf">8.0</span><span class="p">]</span><span class="p">,</span> <span class="n">scalars</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">distance</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">source_ball</span> <span class="o">=</span> <span class="n">pv</span><span class="o">.</span><span class="n">Sphere</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="n">metric</span><span class="o">.</span><span class="n">positions</span><span class="p">[</span><span class="n">cell</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">plotter</span> <span class="o">=</span> <span class="n">pv</span><span class="o">.</span><span class="n">Plotter</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span><span class="o">.</span><span class="n">add_mesh</span><span class="p">(</span><span class="n">face</span><span class="p">,</span> <span class="n">scalars</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">distance</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">magma_r</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">clim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">REACH_3D</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                 <span class="n">scalar_bar_args</span><span class="o">=</span><span class="n">bar</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Geological distance (m across bedding)</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span><span class="o">.</span><span class="n">add_mesh</span><span class="p">(</span><span class="n">contours</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">white</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">line_width</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span><span class="o">.</span><span class="n">add_mesh</span><span class="p">(</span><span class="n">isosurface</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">#d9534f</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">smooth_shading</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
+</span>                 <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">REACH_3D</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> m isosurface</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span><span class="o">.</span><span class="n">add_mesh</span><span class="p">(</span><span class="n">rest</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">unit_color</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.12</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">rest of </span><span class="s2">'</span><span class="si">{</span><span class="n">UNIT</span><span class="si">}</span><span class="s2">'</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span><span class="o">.</span><span class="n">add_mesh</span><span class="p">(</span><span class="n">source_ball</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">cyan</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">source cell</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span><span class="o">.</span><span class="n">add_title</span><span class="p">(</span><span class="w">
+</span>    <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Cells within </span><span class="si">{</span><span class="n">REACH_3D</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> m geological distance (ratio </span><span class="si">{</span><span class="n">RATIO</span><span class="si">}</span><span class="s2">), </span><span class="s2">&quot;</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">cut at the source</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">font_size</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-2-content" class="sd-tab-label" for="sd-tab-item-2">
+Static Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
+<img src="../../_images/sphx_glr_a01_geological_metric_005.png" srcset="../../_images/sphx_glr_a01_geological_metric_005.png" alt="a01 geological metric" class = "sphx-glr-single-img"/></div>
+<input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-3-content" class="sd-tab-label" for="sd-tab-item-3">
+Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
+<iframe src='../../_static/static_viewer.html?fileURL=../_images/tutorials/e_geological_space/images/sphx_glr_a01_geological_metric_005.vtksz' width='100%%' height='400px' frameborder='0'></iframe></div>
+</div>
+</section>
+<section id="how-good-is-the-graph">
+<h2>How good is the graph?<a class="headerlink" href="#how-good-is-the-graph" title="Link to this heading">#</a></h2>
+<p>Graph paths zig-zag along lattice directions, so they overestimate the shortest
+distance. With ratio 1 the metric is Euclidean: on one limb the graph distance
+should match the straight line. Other ratios have no exact answer here, so each
+stencil is compared with radius 4. That checks convergence, not true error.</p>
+<p><code class="docutils literal notranslate"><span class="pre">excess</span></code> gives the median and the P90 of a distance quotient minus one, in %.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">RATIOS</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span><span class="w">
+</span><span class="n">same_limb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">metric</span><span class="o">.</span><span class="n">positions</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">SOURCE</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">15</span><span class="w">
+</span><span class="n">near</span> <span class="o">=</span> <span class="p">(</span><span class="n">euclid</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">same_limb</span>  <span class="c1"># same limb: straight lines stay inside</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">excess</span><span class="p">(</span><span class="n">quotient</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Median and P90 of a distance quotient minus one, in %.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="k">return</span> <span class="p">{</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">median (</span><span class="s2">%</span><span class="s2">)</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">quotient</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">P90 (</span><span class="s2">%</span><span class="s2">)</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">quotient</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="p">}</span><span class="w">
+</span></pre></div></div>
+<p>The distance from the source for every ratio and stencil radius 1 to 4:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">by_ratio</span> <span class="o">=</span> <span class="p">{</span><span class="w">
+</span>    <span class="n">ratio</span><span class="p">:</span> <span class="p">{</span><span class="w">
+</span>        <span class="n">radius</span><span class="p">:</span> <span class="n">geological_distance</span><span class="p">(</span><span class="n">metric_at</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="n">ratio</span><span class="p">)</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="n">radius</span><span class="p">)</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w">
+</span>        <span class="k">for</span> <span class="n">radius</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="w">
+</span>    <span class="p">}</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">ratio</span> <span class="ow">in</span> <span class="n">RATIOS</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span><span class="n">fields</span> <span class="o">=</span> <span class="p">{</span><span class="n">ratio</span><span class="p">:</span> <span class="n">by_radius</span><span class="p">[</span><span class="n">STENCIL_RADIUS</span><span class="p">]</span> <span class="k">for</span> <span class="n">ratio</span><span class="p">,</span> <span class="n">by_radius</span> <span class="ow">in</span> <span class="n">by_ratio</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span></pre></div></div>
+<p>Ratio 1 against the straight line, and each ratio against radius 4, for radii 1
+to 3:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">straight</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">ratio 1 against the straight line</span><span class="s2">&quot;</span><span class="w">
+</span><span class="n">results</span> <span class="o">=</span> <span class="p">{</span><span class="w">
+</span>    <span class="p">(</span><span class="n">straight</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span><span class="p">:</span> <span class="n">excess</span><span class="p">(</span><span class="n">by_ratio</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="p">[</span><span class="n">near</span><span class="p">]</span> <span class="o">/</span> <span class="n">euclid</span><span class="p">[</span><span class="n">near</span><span class="p">]</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span><span class="k">for</span> <span class="n">ratio</span><span class="p">,</span> <span class="n">by_radius</span> <span class="ow">in</span> <span class="n">by_ratio</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">ok</span> <span class="o">=</span> <span class="n">by_radius</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">quotient</span> <span class="o">=</span> <span class="n">by_radius</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="p">[</span><span class="n">ok</span><span class="p">]</span> <span class="o">/</span> <span class="n">by_radius</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="p">[</span><span class="n">ok</span><span class="p">]</span><span class="w">
+</span>        <span class="n">results</span><span class="p">[</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">ratio </span><span class="si">{</span><span class="n">ratio</span><span class="si">}</span><span class="s2"> against radius 4</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span><span class="p">]</span> <span class="o">=</span> <span class="n">excess</span><span class="p">(</span><span class="n">quotient</span><span class="p">)</span><span class="w">
+</span><span class="n">table</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">orient</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">index</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">table</span><span class="o">.</span><span class="n">rename_axis</span><span class="p">(</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">comparison</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">radius</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">unstack</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">radius</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead tr th {
+        text-align: left;
+    }
+
+    .dataframe thead tr:last-of-type th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr>
+      <th></th>
+      <th colspan="3" halign="left">median (%)</th>
+      <th colspan="3" halign="left">P90 (%)</th>
+    </tr>
+    <tr>
+      <th>radius</th>
+      <th>1</th>
+      <th>2</th>
+      <th>3</th>
+      <th>1</th>
+      <th>2</th>
+      <th>3</th>
+    </tr>
+    <tr>
+      <th>comparison</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>ratio 1 against radius 4</th>
+      <td>10.7</td>
+      <td>3.2</td>
+      <td>0.8</td>
+      <td>15.8</td>
+      <td>6.0</td>
+      <td>2.0</td>
+    </tr>
+    <tr>
+      <th>ratio 1 against the straight line</th>
+      <td>9.0</td>
+      <td>1.5</td>
+      <td>0.5</td>
+      <td>16.0</td>
+      <td>5.8</td>
+      <td>2.4</td>
+    </tr>
+    <tr>
+      <th>ratio 20 against radius 4</th>
+      <td>14.5</td>
+      <td>1.1</td>
+      <td>0.2</td>
+      <td>130.1</td>
+      <td>33.2</td>
+      <td>6.0</td>
+    </tr>
+    <tr>
+      <th>ratio 5 against radius 4</th>
+      <td>17.3</td>
+      <td>3.3</td>
+      <td>0.5</td>
+      <td>47.1</td>
+      <td>13.1</td>
+      <td>2.9</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /></section>
+<section id="the-anisotropy-ratio">
+<h2>The anisotropy ratio<a class="headerlink" href="#the-anisotropy-ratio" title="Link to this heading">#</a></h2>
+<p>The ratio sets how much cheaper a step along bedding is. Ratio 1 is isotropic, but
+paths still stay inside the unit. At ratio 20 the whole layer is close along its
+length: distance then measures mostly the position across the layer. The check
+above matters most here: at ratio 20 radius 1 is far off, radius 3 within a few %.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">ratio</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="n">RATIOS</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">image</span> <span class="o">=</span> <span class="n">show_section</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">fields</span><span class="p">[</span><span class="n">ratio</span><span class="p">]</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">ratio </span><span class="si">{</span><span class="n">ratio</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="w">
+</span>    <span class="n">image</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Geological distance (m across bedding)</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">extend</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">max</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="w">
+</span>    <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Geological distance for three anisotropy ratios, y = </span><span class="si">{</span><span class="n">y_section</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> m </span><span class="s2">&quot;</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">(white: 5 and 10 m contours; star: source)</span><span class="s2">&quot;</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_a01_geological_metric_006.png" srcset="../../_images/sphx_glr_a01_geological_metric_006.png" alt="Geological distance for three anisotropy ratios, y = 21.7 m (white: 5 and 10 m contours; star: source), ratio 1, ratio 5, ratio 20" class = "sphx-glr-single-img"/></section>
+<section id="faults-as-barriers">
+<h2>Faults as barriers<a class="headerlink" href="#faults-as-barriers" title="Link to this heading">#</a></h2>
+<p>The faulted variant has a vertical fault at x = 50 m. It has no vertical offset in
+this model, but it splits each unit into two fault blocks. The metric labels each
+(unit, fault block) pair, and the graph never joins different labels. So the fault
+is a barrier even with <code class="docutils literal notranslate"><span class="pre">fault_block=None</span></code>; <code class="docutils literal notranslate"><span class="pre">fault_block=0</span></code> or <code class="docutils literal notranslate"><span class="pre">1</span></code> picks a side.
+The domain keys of the metric are its (lith id, fault block) pairs:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">faulted</span></a> <span class="o">=</span> <span class="n">make_geological_model</span><span class="p">(</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">faulted</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="n">RESOLUTION</span><span class="p">,</span> <span class="n">compute_gradients</span><span class="o">=</span><span class="kc">True</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">both</span> <span class="o">=</span> <span class="n">metric_at</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">faulted</span></a><span class="p">,</span> <span class="n">RATIO</span><span class="p">)</span><span class="w">
+</span><span class="n">FAULT_SOURCE</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="mf">44.0</span><span class="p">,</span> <span class="mf">21.7</span><span class="p">,</span> <span class="mf">70.0</span><span class="p">]</span><span class="p">)</span>  <span class="c1"># figure choice: just west of the fault</span><span class="w">
+</span><span class="n">barrier</span><span class="p">,</span> <span class="n">fault_graph</span> <span class="o">=</span> <span class="n">geological_distance</span><span class="p">(</span><span class="n">both</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="n">FAULT_SOURCE</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">both</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">domain_keys</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">lith id</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">fault block</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>lith id</th>
+      <th>fault block</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>3</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>3</td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The Euclidean distance from the same source, the cells the graph reaches, and the
+size of each connected component of the graph.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">f_active</span> <span class="o">=</span> <span class="n">both</span><span class="o">.</span><span class="n">active_mask</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">f_to_source</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">both</span><span class="o">.</span><span class="n">positions</span> <span class="o">-</span> <span class="n">FAULT_SOURCE</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="n">f_cell</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">f_active</span><span class="p">,</span> <span class="n">f_to_source</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">f_from_cell</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">both</span><span class="o">.</span><span class="n">positions</span> <span class="o">-</span> <span class="n">both</span><span class="o">.</span><span class="n">positions</span><span class="p">[</span><span class="n">f_cell</span><span class="p">]</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="n">f_euclid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">f_active</span><span class="p">,</span> <span class="n">f_from_cell</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span><span class="w">
+</span><span class="n">reached</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">barrier</span><span class="p">)</span><span class="w">
+</span><span class="n">sizes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">fault_graph</span><span class="o">.</span><span class="n">component_ids</span><span class="p">,</span> <span class="n">return_counts</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w">
+</span></pre></div></div>
+<p>The cell counts. Some cells within 15 m Euclidean of the source lie across the
+fault; the graph reaches none of them.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">west_only</span> <span class="o">=</span> <span class="n">metric_at</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">faulted</span></a><span class="p">,</span> <span class="n">RATIO</span><span class="p">,</span> <span class="n">fault_block</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="w">
+</span>    <span class="p">{</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">cells, fault_block=None</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">f_active</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">cells per connected component</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">sizes</span><span class="o">.</span><span class="n">tolist</span><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">cells, fault_block=0</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">west_only</span><span class="o">.</span><span class="n">active_mask</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">cells within 15 m Euclidean of the source</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">f_euclid</span> <span class="o">&lt;</span><span class="o">=</span> <span class="mi">15</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">of them across the fault</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">(</span><span class="n">f_euclid</span> <span class="o">&lt;</span><span class="o">=</span> <span class="mi">15</span><span class="p">)</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">reached</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">cells the graph reaches</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">reached</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">farthest reached cell, x (m)</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">both</span><span class="o">.</span><span class="n">positions</span><span class="p">[</span><span class="n">reached</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="p">}</span><span class="p">,</span><span class="w">
+</span>    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">value</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>cells, fault_block=None</th>
+      <td>8996</td>
+    </tr>
+    <tr>
+      <th>cells per connected component</th>
+      <td>[4498, 4498]</td>
+    </tr>
+    <tr>
+      <th>cells, fault_block=0</th>
+      <td>4498</td>
+    </tr>
+    <tr>
+      <th>cells within 15 m Euclidean of the source</th>
+      <td>877</td>
+    </tr>
+    <tr>
+      <th>of them across the fault</th>
+      <td>168</td>
+    </tr>
+    <tr>
+      <th>cells the graph reaches</th>
+      <td>4498</td>
+    </tr>
+    <tr>
+      <th>farthest reached cell, x (m)</th>
+      <td>49.0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="w">
+</span><span class="n">panels</span> <span class="o">=</span> <span class="p">(</span><span class="w">
+</span>    <span class="p">(</span><span class="n">f_euclid</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Euclidean distance</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Euclidean distance (m)</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="p">(</span><span class="n">barrier</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Geological distance, ratio </span><span class="si">{</span><span class="n">RATIO</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>     <span class="s2">&quot;</span><span class="s2">Geological distance (m across bedding)</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="n">panels</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">show_section</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="n">both</span><span class="o">.</span><span class="n">active_mask</span><span class="p">,</span><span class="w">
+</span>                 <span class="n">source</span><span class="o">=</span><span class="n">FAULT_SOURCE</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mf">50.0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">k</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">--</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">fault-block boundary</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="w">
+</span>    <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Distance across a fault, y = </span><span class="si">{</span><span class="n">y_section</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> m </span><span class="s2">&quot;</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">(grey: unreachable cells of the unit)</span><span class="s2">&quot;</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_a01_geological_metric_007.png" srcset="../../_images/sphx_glr_a01_geological_metric_007.png" alt="Distance across a fault, y = 21.7 m (grey: unreachable cells of the unit), Euclidean distance, Geological distance, ratio 5" class = "sphx-glr-single-img"/><p>In 3D the east fault block of the unit stays grey: no path reaches it.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">reached_or_not</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">f_active</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan_to_num</span><span class="p">(</span><span class="n">barrier</span><span class="p">,</span> <span class="n">nan</span><span class="o">=</span><span class="o">-</span><span class="mf">1.0</span><span class="p">)</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span><span class="w">
+</span><span class="n">f_cells</span> <span class="o">=</span> <span class="n">cell_grid</span><span class="p">(</span><span class="n">reached_or_not</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">distance</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">threshold</span><span class="p">(</span><span class="o">-</span><span class="mf">2.0</span><span class="p">)</span><span class="w">
+</span><span class="n">near_half</span> <span class="o">=</span> <span class="n">f_cells</span><span class="o">.</span><span class="n">threshold</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">normal</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">y_section</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                                        <span class="n">invert</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span><span class="n">fault_plane</span> <span class="o">=</span> <span class="n">pv</span><span class="o">.</span><span class="n">Plane</span><span class="p">(</span><span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">55</span><span class="p">)</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="p">,</span> <span class="n">i_size</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">j_size</span><span class="o">=</span><span class="mi">40</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">plotter</span> <span class="o">=</span> <span class="n">pv</span><span class="o">.</span><span class="n">Plotter</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span><span class="o">.</span><span class="n">add_mesh</span><span class="p">(</span><span class="n">near_half</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">magma_r</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>                 <span class="n">scalar_bar_args</span><span class="o">=</span><span class="n">bar</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Geological distance (m across bedding)</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span><span class="o">.</span><span class="n">add_mesh</span><span class="p">(</span><span class="n">f_cells</span><span class="o">.</span><span class="n">threshold</span><span class="p">(</span><span class="p">(</span><span class="o">-</span><span class="mf">2.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">)</span><span class="p">)</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">#c8c8c8</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">unreachable</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span><span class="o">.</span><span class="n">add_mesh</span><span class="p">(</span><span class="n">fault_plane</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">k</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">fault</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span><span class="o">.</span><span class="n">add_mesh</span><span class="p">(</span><span class="n">pv</span><span class="o">.</span><span class="n">Sphere</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="n">both</span><span class="o">.</span><span class="n">positions</span><span class="p">[</span><span class="n">f_cell</span><span class="p">]</span><span class="p">)</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">cyan</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>                 <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">source cell</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span><span class="o">.</span><span class="n">add_title</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Faulted variant: the fault stops the geological distance</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>                  <span class="n">font_size</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-4" name="sd-tab-set-2" type="radio">
+<label aria-controls="sd-tab-item-4-content" class="sd-tab-label" for="sd-tab-item-4">
+Static Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-4-content">
+<img src="../../_images/sphx_glr_a01_geological_metric_008.png" srcset="../../_images/sphx_glr_a01_geological_metric_008.png" alt="a01 geological metric" class = "sphx-glr-single-img"/></div>
+<input id="sd-tab-item-5" name="sd-tab-set-2" type="radio">
+<label aria-controls="sd-tab-item-5-content" class="sd-tab-label" for="sd-tab-item-5">
+Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-5-content">
+<iframe src='../../_static/static_viewer.html?fileURL=../_images/tutorials/e_geological_space/images/sphx_glr_a01_geological_metric_008.vtksz' width='100%%' height='400px' frameborder='0'></iframe></div>
+</div>
+</section>
+<section id="what-this-means-for-an-estimate">
+<h2>What this means for an estimate<a class="headerlink" href="#what-this-means-for-an-estimate" title="Link to this heading">#</a></h2>
+<p>An estimate weights the samples by their covariance with a cell. In
+<a class="reference internal" href="../g_resource_estimation/e05_estimation.html#sphx-glr-tutorials-g-resource-estimation-e05-estimation-py"><span class="std std-ref">5. Estimation on geological coordinates</span></a> that covariance
+decays with this distance, so it sets the kriging weights. Every composite of a
+domain still informs every cell. The series uses <code class="docutils literal notranslate"><span class="pre">CHOICES['anisotropy_ratio']</span></code> per
+fault block, from
+<a class="reference internal" href="../g_resource_estimation/d04_spatial_continuity.html#sphx-glr-tutorials-g-resource-estimation-d04-spatial-continuity-py"><span class="std std-ref">4. Spatial continuity on geological coordinates</span></a> on. We
+count the cells of the folded unit within 10 geological metres of the source.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">REACH</span> <span class="o">=</span> <span class="mf">10.0</span>  <span class="c1"># figure choice: geological metres</span><span class="w">
+</span><span class="n">series_ratio</span> <span class="o">=</span> <span class="n">CHOICES</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">anisotropy_ratio</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span><span class="n">fields</span><span class="p">[</span><span class="n">series_ratio</span><span class="p">]</span> <span class="o">=</span> <span class="n">geological_distance</span><span class="p">(</span><span class="n">metric_at</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="n">series_ratio</span><span class="p">)</span><span class="p">)</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">The resource series uses anisotropy_ratio </span><span class="si">{</span><span class="n">series_ratio</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">.</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">within</span><span class="p">(</span><span class="n">distance</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Cells within REACH of the source, and their span in x.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">inside</span> <span class="o">=</span> <span class="n">distance</span> <span class="o">&lt;</span><span class="o">=</span> <span class="n">REACH</span><span class="w">
+</span>    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">cells</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">inside</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">span in x (m)</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ptp</span><span class="p">(</span><span class="n">metric</span><span class="o">.</span><span class="n">positions</span><span class="p">[</span><span class="n">inside</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="n">rows</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Euclidean</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">within</span><span class="p">(</span><span class="n">euclid</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="n">rows</span> <span class="o">|</span><span class="o">=</span> <span class="p">{</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">ratio </span><span class="si">{</span><span class="n">ratio</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">within</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">ratio</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">fields</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="n">reach</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">orient</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">index</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="n">reach</span><span class="o">.</span><span class="n">rename_axis</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">within </span><span class="si">{</span><span class="n">REACH</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> m of the source</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>The resource series uses anisotropy_ratio 2.
+</pre></div>
+</div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>cells</th>
+      <th>span in x (m)</th>
+    </tr>
+    <tr>
+      <th>within 10 m of the source</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Euclidean</th>
+      <td>309</td>
+      <td>20.0</td>
+    </tr>
+    <tr>
+      <th>ratio 1</th>
+      <td>303</td>
+      <td>20.0</td>
+    </tr>
+    <tr>
+      <th>ratio 2</th>
+      <td>1220</td>
+      <td>36.0</td>
+    </tr>
+    <tr>
+      <th>ratio 5</th>
+      <td>3710</td>
+      <td>70.0</td>
+    </tr>
+    <tr>
+      <th>ratio 20</th>
+      <td>6087</td>
+      <td>98.0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>At the series ratio of 2, one sample reaches nearly twice as far along the beds as
+in Euclidean distance (36 m against 20 m in x). It never reaches across a fault.
+The series computes the distance through an embedding:
+<a class="reference internal" href="c03_embeddings_and_tetrahedra.html#sphx-glr-tutorials-e-geological-space-c03-embeddings-and-tetrahedra-py"><span class="std std-ref">Embeddings and tetrahedra</span></a>
+measures that approximation.
+<a class="reference internal" href="../g_resource_estimation/p16_anisotropy_and_the_estimate.html#sphx-glr-tutorials-g-resource-estimation-p16-anisotropy-and-the-estimate-py"><span class="std std-ref">16. Anisotropy and the estimate</span></a>
+follows the ratio down to tonnes and metal.</p>
+</section>
+<section id="choices-made-here">
+<h2>Choices made here<a class="headerlink" href="#choices-made-here" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">lower</span></code> unit of the example fold, on a 50 x 12 x 50 grid.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">continuity_scale</span></code> 1, so distances are metres across bedding.</p></li>
+<li><p>Anisotropy ratios 1, 5 and 20 for teaching; the resource series uses 2.</p></li>
+<li><p>Graph edges in all directions up to 3 cells away (<code class="docutils literal notranslate"><span class="pre">stencil_radius</span></code> 3), from the
+error check above.</p></li>
+<li><p>Source points and the 10 m and 12 m reaches are figure choices.</p></li>
+</ul>
+</section>
+<section id="with-real-data">
+<h2>With real data<a class="headerlink" href="#with-real-data" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>The metric is only as good as the GemPy gradients. Compare the normals with
+measured dips before trusting distances.</p></li>
+<li><p>The barrier follows the fault-block label of each cell, so its position is only
+as accurate as the grid. Refine the grid near faults that matter.</p></li>
+<li><p>The ratio is the CP’s modelling choice. Directional variograms along and across
+bedding inform it.
+<a class="reference internal" href="b02_local_anisotropy_maps.html#sphx-glr-tutorials-e-geological-space-b02-local-anisotropy-maps-py"><span class="std std-ref">Local anisotropy maps</span></a> shows
+them and lets the ratio vary in space.</p></li>
+</ul>
+</section>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">CONTINUITY_SCALE</span> <span class="pre">=</span> <span class="pre">2</span></code>. How do the step costs in the table and the
+distance contours change?</p></li>
+<li><p>Move <code class="docutils literal notranslate"><span class="pre">SOURCE</span></code> to the fold crest at x = 50 m. Is the ratio-20 field symmetric?</p></li>
+<li><p>Build the faulted graph with <code class="docutils literal notranslate"><span class="pre">fault_block=1</span></code> and a source in the east. How
+many cells does it hold?</p></li>
+</ul>
+</section>
+<section id="built-with">
+<h2>Built with<a class="headerlink" href="#built-with" title="Link to this heading">#</a></h2>
+<p>The package versions this page was generated with. Plugin APIs can change
+independently of core GemPy, so compare these against your own environment. Each
+row shows the installed metadata (<code class="docutils literal notranslate"><span class="pre">importlib.metadata</span></code>) and the module actually
+imported (its <code class="docutils literal notranslate"><span class="pre">__version__</span></code> and folder); with editable installs the two can
+differ, and the imported one is the code that ran.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">importlib</span><span class="nn">.</span><span class="nn">metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">PackageNotFoundError</span><span class="p">,</span> <span class="n">version</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">package_row</span><span class="p">(</span><span class="n">package</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Installed metadata and imported module of one package.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="k">try</span><span class="p">:</span><span class="w">
+</span>        <span class="n">installed</span> <span class="o">=</span> <span class="n">version</span><span class="p">(</span><span class="n">package</span><span class="p">)</span><span class="w">
+</span>    <span class="k">except</span> <span class="n">PackageNotFoundError</span><span class="p">:</span><span class="w">
+</span>        <span class="n">installed</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">not installed</span><span class="s2">&quot;</span><span class="w">
+</span>    <span class="n">module</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">package</span><span class="p">)</span><span class="w">
+</span>    <span class="n">source</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">__file__</span><span class="s2">&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span><span class="w">
+</span>    <span class="n">imported</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">not imported</span><span class="s2">&quot;</span> <span class="k">if</span> <span class="n">module</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">__version__</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">?</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">folder</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">source</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span> <span class="k">if</span> <span class="n">source</span> <span class="k">else</span> <span class="s2">&quot;</span><span class="s2">no file</span><span class="s2">&quot;</span><span class="w">
+</span>    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">installed metadata</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">installed</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">imported</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">imported</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">folder</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">folder</span><span class="p">}</span><span class="w">
+</span></pre></div></div>
+<p>One row per package.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">packages</span> <span class="o">=</span> <span class="p">(</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">gempy</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">gempy_engine</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">gempy_plugins</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">numpy</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">scipy</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">pyvista</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">matplotlib</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">pandas</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">{</span><span class="n">package</span><span class="p">:</span> <span class="n">package_row</span><span class="p">(</span><span class="n">package</span><span class="p">)</span> <span class="k">for</span> <span class="n">package</span> <span class="ow">in</span> <span class="n">packages</span><span class="p">}</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>installed metadata</th>
+      <th>imported</th>
+      <th>folder</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>gempy</th>
+      <td>not installed</td>
+      <td>2026.2.0a1.dev11+g9c0f4e665.d20261026</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/gempy</td>
+    </tr>
+    <tr>
+      <th>gempy_engine</th>
+      <td>2026.2.1</td>
+      <td>2026.2.1</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/gempy_engine</td>
+    </tr>
+    <tr>
+      <th>gempy_plugins</th>
+      <td>2026.2.0</td>
+      <td>2026.2.0</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/gempy_plugins</td>
+    </tr>
+    <tr>
+      <th>numpy</th>
+      <td>2.6.0rc1</td>
+      <td>2.6.0rc1</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/numpy</td>
+    </tr>
+    <tr>
+      <th>scipy</th>
+      <td>1.18.1</td>
+      <td>1.18.1</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/scipy</td>
+    </tr>
+    <tr>
+      <th>pyvista</th>
+      <td>0.49.3</td>
+      <td>0.49.3</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista</td>
+    </tr>
+    <tr>
+      <th>matplotlib</th>
+      <td>3.11.2</td>
+      <td>3.11.2</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/matplotlib</td>
+    </tr>
+    <tr>
+      <th>pandas</th>
+      <td>2.3.3</td>
+      <td>2.3.3</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pandas</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 6.400 seconds)</p>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-tutorials-e-geological-space-a01-geological-metric-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/86f73e21144d1aa93d45975095c19aa9/a01_geological_metric.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">a01_geological_metric.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/6a541037dd5c9858c6f9fe0c3450141e/a01_geological_metric.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">a01_geological_metric.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/5234e8a382cecdfb9e1929df045fb0b8/a01_geological_metric.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">a01_geological_metric.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Geological space and local anisotropy</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="b02_local_anisotropy_maps.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Local anisotropy maps</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-folded-layer-with-gradients">A folded layer with gradients</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-scalar-field-gradient">The scalar-field gradient</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-metric-tensor-in-one-cell">The metric tensor in one cell</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-metric-as-ellipsoids">The metric as ellipsoids</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#geological-distance-from-one-point">Geological distance from one point</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-good-is-the-graph">How good is the graph?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-anisotropy-ratio">The anisotropy ratio</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#faults-as-barriers">Faults as barriers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-this-means-for-an-estimate">What this means for an estimate</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choices-made-here">Choices made here</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#with-real-data">With real data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#built-with">Built with</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+
+  <div class="sphx-glr-sidebar-component">
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-python-sidebar" title="a01_geological_metric.py">
+          <a download href="../../_downloads/6a541037dd5c9858c6f9fe0c3450141e/a01_geological_metric.py">
+            <i class="fa-solid fa-download"></i>
+            Download source code
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-jupyter-sidebar" title="a01_geological_metric.ipynb">
+          <a download href="../../_downloads/86f73e21144d1aa93d45975095c19aa9/a01_geological_metric.ipynb">
+            <i class="fa-solid fa-download"></i>
+            Download Jupyter notebook
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-zip-sidebar" title="a01_geological_metric.zip">
+          <a download href="../../_downloads/5234e8a382cecdfb9e1929df045fb0b8/a01_geological_metric.zip">
+            <i class="fa-solid fa-download"></i>
+            Download zipped
+          </a>
+        </div>
+      
+    
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2017-2026, Gempy Developers.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

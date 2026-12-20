@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Resource reporting with GemPy &#8212; GemPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/gempy.css?v=89773a00" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="_static/documentation_options.js?v=a1254998"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'resource_reporting';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="_static/gempy.js?v=f15e78af"></script>
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Numerical robustness" href="numerical_robustness.html" />
+    <link rel="prev" title="Meshing options and fixed-weight field queries" href="meshing_and_field_queries.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.2.0a1.dev11+g9c0f4e665.d20261026" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="_static/gempy.png" class="logo__image only-light" alt="GemPy - Home"/>
+    <img src="_static/gempy_dark.png" class="logo__image only-dark pst-js-only" alt="GemPy - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tutorials/index.html">
+    GemPy Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="external/external_examples.html">
+    External Examples
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="api_reference.html">
+    Code
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="meshing_and_field_queries.html">
+    Meshing options and fixed-weight field queries
+  </a>
+</li>
+
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
+    Resource reporting with GemPy
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="numerical_robustness.html">
+    Numerical robustness
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tutorials/index.html">
+    GemPy Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="external/external_examples.html">
+    External Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api_reference.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="meshing_and_field_queries.html">
+    Meshing options and fixed-weight field queries
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Resource reporting with GemPy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="numerical_robustness.html">
+    Numerical robustness
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Resource reporting with GemPy</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="resource-reporting-with-gempy">
+<h1>Resource reporting with GemPy<a class="headerlink" href="#resource-reporting-with-gempy" title="Link to this heading">#</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Alpha. <code class="docutils literal notranslate"><span class="pre">gempy_plugins.resource_reporting</span></code> is tested and documented, but its API,
+outputs and file formats may still change between <code class="docutils literal notranslate"><span class="pre">gempy_plugins</span></code> releases.</p>
+</div>
+<p>This guide explains how GemPy and <code class="docutils literal notranslate"><span class="pre">gempy_plugins</span></code> record evidence for a
+Mineral Resource estimate. The evidence is organised for a disclosure oriented to
+the PERC Reporting Standard 2021. It covers what the software produces and which
+function produces it. It also lists what the software leaves to the Competent
+Person (CP), and the conventions and limitations to keep in mind.</p>
+<section id="purpose-and-disclaimer">
+<h2>Purpose and disclaimer<a class="headerlink" href="#purpose-and-disclaimer" title="Link to this heading">#</a></h2>
+<p>The package supports the paperwork around a resource estimate. It records the
+inputs, parameters, diagnostics, tables and figures that a CP can cite.</p>
+<p><strong>This is not a compliance tool.</strong> The standard asks for disclosure and
+judgement. It sets no numeric thresholds, and under clause 6.13 the choice of
+category belongs to the CP. Three rules follow from this:</p>
+<ul class="simple">
+<li><p><strong>Classification is the CP’s judgement.</strong> <code class="docutils literal notranslate"><span class="pre">assign_categories</span></code> applies rules
+that the CP writes down, with a required written rationale. The result is a
+record of those rules, not a ruling on confidence.</p></li>
+<li><p><strong>No default thresholds.</strong> Cut-offs, classification rules, extrapolation
+factors, nominal spacing, caps, composite length, density, economic parameters
+and rounding precision are all required arguments. Every value is recorded with
+its basis.</p></li>
+<li><p><strong>No text of the standard.</strong> Items are referred to by namespaced IDs such as
+<code class="docutils literal notranslate"><span class="pre">T1-4.2(ii)</span></code> or <code class="docutils literal notranslate"><span class="pre">C6.7</span></code>, with a short paraphrase in our own words. Read the
+standard itself for the wording of each item.</p></li>
+</ul>
+<p>The CP and the reporting entity decide what is disclosed and whether it is
+adequate. The software does not.</p>
+</section>
+<section id="requirements">
+<h2>Requirements<a class="headerlink" href="#requirements" title="Link to this heading">#</a></h2>
+<p>Install the extras that match the steps you use:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"gempy_plugins[resource-reporting]"</span><span class="w">            </span><span class="c1"># gempy, gstools, scipy, torch, pandas</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"gempy_plugins[resource-reporting-viz]"</span><span class="w">        </span><span class="c1"># gempy_viewer, matplotlib, pyvista</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"gempy_plugins[resource-reporting-ensembles]"</span><span class="w">  </span><span class="c1"># gempy_probability (optional)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">gempy_plugins.resource_reporting</span></code> needs only the core dependencies
+(gempy, numpy, scipy and torch, which <code class="docutils literal notranslate"><span class="pre">gempy_plugins</span></code> loads on import). Optional
+libraries are imported only when a function needs them, and a missing one raises
+an <code class="docutils literal notranslate"><span class="pre">ImportError</span></code> that names the package.</p>
+<p>Maturity legend:</p>
+<ul class="simple">
+<li><p><strong>beta</strong>: part of <code class="docutils literal notranslate"><span class="pre">gempy_plugins.property_estimation</span></code>. Usable, with a smaller test
+base than GemPy itself; the API may still change between releases.</p></li>
+<li><p><strong>alpha</strong>: part of <code class="docutils literal notranslate"><span class="pre">gempy_plugins.resource_reporting</span></code>. Tested and documented, but
+the API, outputs and file formats may still change between releases (the
+<code class="docutils literal notranslate"><span class="pre">gempy_plugins</span></code> package as a whole is marked Development Status 3, Alpha).</p></li>
+<li><p><strong>stable</strong>: GemPy itself.</p></li>
+</ul>
+<div class="pst-scrollable-table-container"><table class="table" id="id1">
+<caption><span class="caption-text">Dependencies by workflow step</span><a class="headerlink" href="#id1" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 24.0%" />
+<col style="width: 30.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Workflow step</p></th>
+<th class="head"><p>Required</p></th>
+<th class="head"><p>Optional</p></th>
+<th class="head"><p>Maturity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Geological model (<code class="docutils literal notranslate"><span class="pre">gp.compute_model</span></code>)</p></td>
+<td><p>gempy</p></td>
+<td><p>gempy_viewer (plots)</p></td>
+<td><p>stable (GemPy core)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Drillholes, desurvey, compositing, capping, declustering</p></td>
+<td><p>numpy</p></td>
+<td><p>pandas (<code class="docutils literal notranslate"><span class="pre">DrillholeSamples.from_tables</span></code> also accepts plain mappings)</p></td>
+<td><p>beta</p></td>
+</tr>
+<tr class="row-even"><td><p>Kriging and simulation, GSTools path (<code class="docutils literal notranslate"><span class="pre">kriging.run_kriging</span></code>, <code class="docutils literal notranslate"><span class="pre">simulation</span></code>)</p></td>
+<td><p>gstools</p></td>
+<td><p>none</p></td>
+<td><p>beta</p></td>
+</tr>
+<tr class="row-odd"><td><p>In-house conditional Gaussian engine (<code class="docutils literal notranslate"><span class="pre">ConditionalGaussianField</span></code>)</p></td>
+<td><p>torch</p></td>
+<td><p>none</p></td>
+<td><p>beta</p></td>
+</tr>
+<tr class="row-even"><td><p>Normal-score transform, realizations, block model, tonnage, validation</p></td>
+<td><p>numpy, scipy (normal-score transform)</p></td>
+<td><p>none</p></td>
+<td><p>beta</p></td>
+</tr>
+<tr class="row-odd"><td><p>Variables and derived quantities (<code class="docutils literal notranslate"><span class="pre">multivariate</span></code>)</p></td>
+<td><p>numpy</p></td>
+<td><p>gstools (<code class="docutils literal notranslate"><span class="pre">run_kriging_set</span></code>)</p></td>
+<td><p>beta</p></td>
+</tr>
+<tr class="row-even"><td><p>Confidence indicators, panels, spacing, extrapolation</p></td>
+<td><p>numpy, scipy</p></td>
+<td><p>gstools (an <code class="docutils literal notranslate"><span class="pre">isometrize</span></code> lag metric)</p></td>
+<td><p>alpha</p></td>
+</tr>
+<tr class="row-odd"><td><p>Geological ensembles (<code class="docutils literal notranslate"><span class="pre">run_perturbed_ensemble</span></code>)</p></td>
+<td><p>gempy</p></td>
+<td><p>gempy_probability (only <code class="docutils literal notranslate"><span class="pre">cross_check_with_gempy_probability</span></code>)</p></td>
+<td><p>alpha</p></td>
+</tr>
+<tr class="row-even"><td><p>Classification (<code class="docutils literal notranslate"><span class="pre">assign_categories</span></code>)</p></td>
+<td><p>numpy, scipy</p></td>
+<td><p>none</p></td>
+<td><p>alpha</p></td>
+</tr>
+<tr class="row-odd"><td><p>Extraction test: cut-off, quality specs, shapes, contiguity, constraining shell</p></td>
+<td><p>numpy, scipy</p></td>
+<td><p>pyvista (<code class="docutils literal notranslate"><span class="pre">mask_from_mesh</span></code>; it falls back to numpy without pyvista)</p></td>
+<td><p>alpha</p></td>
+</tr>
+<tr class="row-even"><td><p>Statement, rounding, wording checks, Table 1 index, run record</p></td>
+<td><p>numpy</p></td>
+<td><p>none</p></td>
+<td><p>alpha</p></td>
+</tr>
+<tr class="row-odd"><td><p>Figures (<code class="docutils literal notranslate"><span class="pre">plot_*</span></code>, <code class="docutils literal notranslate"><span class="pre">figure_evidence</span></code>, <code class="docutils literal notranslate"><span class="pre">to_pyvista_grid</span></code>)</p></td>
+<td><p>matplotlib</p></td>
+<td><p>pyvista (<code class="docutils literal notranslate"><span class="pre">to_pyvista_grid</span></code>)</p></td>
+<td><p>alpha</p></td>
+</tr>
+<tr class="row-even"><td><p>Tonnage cross-check against a tetrahedral mesh (<code class="docutils literal notranslate"><span class="pre">volume_mesh</span></code>)</p></td>
+<td><p>mmgpy (<code class="docutils literal notranslate"><span class="pre">gempy_plugins[volume-mesh]</span></code>)</p></td>
+<td><p>none</p></td>
+<td><p>alpha</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Notes:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">gempy_probability</span></code> pins an older gempy release and may fail to import next to
+the current one. <code class="docutils literal notranslate"><span class="pre">DomainEnsemble</span></code> and <code class="docutils literal notranslate"><span class="pre">from_gempy_probability</span></code> work on plain
+arrays without it.</p></li>
+<li><p>Test tooling (<code class="docutils literal notranslate"><span class="pre">pytest</span></code>, <code class="docutils literal notranslate"><span class="pre">approvaltests</span></code>) is in the <code class="docutils literal notranslate"><span class="pre">dev</span></code> extra.</p></li>
+</ul>
+</section>
+<section id="workflow-overview">
+<h2>Workflow overview<a class="headerlink" href="#workflow-overview" title="Link to this heading">#</a></h2>
+<p>A typical run goes from drillholes to a rounded statement. Every step returns an
+object with <code class="docutils literal notranslate"><span class="pre">to_evidence()</span></code>. Add it to a <code class="docutils literal notranslate"><span class="pre">RunRecord</span></code> as you go.</p>
+<ol class="arabic simple">
+<li><p><strong>Geological model.</strong> Build and compute the model with GemPy. Describe the
+interpretation in a CP note under <code class="docutils literal notranslate"><span class="pre">T1-4.1(i)</span></code>, because no function produces
+that evidence.</p></li>
+<li><p><strong>Samples.</strong> Read collar, survey and assay tables with
+<code class="docutils literal notranslate"><span class="pre">DrillholeSamples.from_tables</span></code> (minimum-curvature desurvey). Composite with
+<code class="docutils literal notranslate"><span class="pre">compositing.composite</span></code> (composites break at domain contacts), cap with
+<code class="docutils literal notranslate"><span class="pre">capping.cap</span></code>, and compute declustering weights with
+<code class="docutils literal notranslate"><span class="pre">declustering.cell_declustering_weights</span></code>. Assign domains with
+<code class="docutils literal notranslate"><span class="pre">ConditioningData.assign_domains</span></code> (<code class="docutils literal notranslate"><span class="pre">method='exact'</span></code> evaluates the domain at
+the sample location).</p></li>
+<li><p><strong>Block model and density.</strong> <code class="docutils literal notranslate"><span class="pre">BlockModel.from_geo_model(geo_model,</span>
+<span class="pre">supersample=...)</span></code> gives cell volumes and per-domain volume fractions. Set density
+with <code class="docutils literal notranslate"><span class="pre">set_density(...,</span> <span class="pre">basis='dry'</span> <span class="pre">|</span> <span class="pre">'wet')</span></code>. Neither the density nor the basis
+has a default.</p></li>
+<li><p><strong>Estimation and simulation.</strong> Use the GSTools path (<code class="docutils literal notranslate"><span class="pre">kriging.run_kriging</span></code>) or
+the in-house engine (<code class="docutils literal notranslate"><span class="pre">ConditionalGaussianField</span></code>: weights, block moments, kriging
+efficiency and slope of regression). For intervals, fit a
+<code class="docutils literal notranslate"><span class="pre">NormalScoreTransform</span></code>, simulate, and wrap the draws as
+<code class="docutils literal notranslate"><span class="pre">PropertyRealizations</span></code>. Simulate normal scores on the known-mean path (mean 0,
+<code class="docutils literal notranslate"><span class="pre">unknown_mean_variance=None</span></code>): an unknown mean inflates the latent variance
+and piles values into the tails of the back-transform. Never back-transform the
+normal-score posterior mean as the estimate; estimate the grade directly (the
+unknown-mean engine gives the slope of regression). Several variables go in a
+<code class="docutils literal notranslate"><span class="pre">multivariate.PropertyFieldSet</span></code>. Ratios and moduli are derived from additive
+components, never estimated directly.</p></li>
+<li><p><strong>Checks.</strong> Run <code class="docutils literal notranslate"><span class="pre">validation.swath</span></code>, <code class="docutils literal notranslate"><span class="pre">validation.global_mean_check</span></code> against
+the declustered mean, and <code class="docutils literal notranslate"><span class="pre">validation.cross_validate(by='hole')</span></code>.</p></li>
+<li><p><strong>Confidence evidence.</strong> <code class="docutils literal notranslate"><span class="pre">compute_indicators</span></code> collects per-cell indicators
+(kriging variance, slope of regression, kriging efficiency, sample and hole
+counts, distances, local spacing, panel simulation CV, domain probability and
+entropy). <code class="docutils literal notranslate"><span class="pre">panel_intervals</span></code> gives panel intervals from realizations.
+<code class="docutils literal notranslate"><span class="pre">run_perturbed_ensemble</span></code> gives a <code class="docutils literal notranslate"><span class="pre">DomainEnsemble</span></code> of alternative geological
+models. <code class="docutils literal notranslate"><span class="pre">nominal_spacing</span></code> and <code class="docutils literal notranslate"><span class="pre">local_spacing</span></code> measure drill spacing.</p></li>
+<li><p><strong>Categories.</strong> Write <code class="docutils literal notranslate"><span class="pre">ClassificationCriteria</span></code> (rules, rationale, convention
+label, smoothing and fallback, all required) and call <code class="docutils literal notranslate"><span class="pre">assign_categories</span></code>.
+Overrides need a written reason.</p></li>
+<li><p><strong>Extraction test.</strong> Use <code class="docutils literal notranslate"><span class="pre">apply_cutoff</span></code>, <code class="docutils literal notranslate"><span class="pre">apply_quality_specs</span></code> (one or more
+products), shape masks (<code class="docutils literal notranslate"><span class="pre">below_topography</span></code>, <code class="docutils literal notranslate"><span class="pre">licence_mask</span></code>,
+<code class="docutils literal notranslate"><span class="pre">depletion_mask</span></code>, <code class="docutils literal notranslate"><span class="pre">mask_from_surface</span></code>, <code class="docutils literal notranslate"><span class="pre">mask_from_mesh</span></code>,
+<code class="docutils literal notranslate"><span class="pre">mask_from_polygons</span></code>), <code class="docutils literal notranslate"><span class="pre">min_contiguous_volume</span></code> and
+<code class="docutils literal notranslate"><span class="pre">rpeee.compute_pit_shell</span></code> (a constraining shell, not a pit design). Join the
+steps with <code class="docutils literal notranslate"><span class="pre">combine</span></code>.</p></li>
+<li><p><strong>Clause 6.7.</strong> <code class="docutils literal notranslate"><span class="pre">assess_extrapolation</span></code> on the Inferred cells that pass the
+extraction test, with <code class="docutils literal notranslate"><span class="pre">plot_extrapolation</span></code> for the figure.</p></li>
+<li><p><strong>Statement.</strong> <code class="docutils literal notranslate"><span class="pre">build_statement</span></code> gives unrounded rows by category, domain,
+source and product. <code class="docutils literal notranslate"><span class="pre">ResourceStatement.diff</span></code> compares with a previous estimate,
+and <code class="docutils literal notranslate"><span class="pre">standards.perc_2021.format_statement</span></code> rounds for presentation.</p></li>
+<li><p><strong>Record.</strong> <code class="docutils literal notranslate"><span class="pre">RunRecord.software_versions()</span></code>, then <code class="docutils literal notranslate"><span class="pre">to_json</span></code> and
+<code class="docutils literal notranslate"><span class="pre">to_markdown</span></code>. <code class="docutils literal notranslate"><span class="pre">standards.perc_2021.evidence_index</span></code> lists the evidence by
+Table 1 item.</p></li>
+</ol>
+<p>The sketch below shows the reporting half of the workflow. It assumes a computed
+<code class="docutils literal notranslate"><span class="pre">geo_model</span></code>, a grade field already estimated on the block model, and samples as
+<code class="docutils literal notranslate"><span class="pre">ConditioningData</span></code> with <code class="docutils literal notranslate"><span class="pre">hole_id</span></code>. Every threshold and parameter in it was chosen
+for a synthetic example and carries that label; <code class="docutils literal notranslate"><span class="pre">grade_factor</span></code> is a unit
+conversion. None is a recommendation.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins.property_estimation.block_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">BlockModel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="w"> </span><span class="kn">import</span> <span class="n">resource_reporting</span> <span class="k">as</span> <span class="n">rr</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins.resource_reporting.run_record</span><span class="w"> </span><span class="kn">import</span> <span class="n">RunRecord</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins.resource_reporting.standards.perc_2021</span><span class="w"> </span><span class="kn">import</span> <span class="n">evidence_index</span><span class="p">,</span> <span class="n">format_statement</span>
+
+<span class="n">record</span> <span class="o">=</span> <span class="n">RunRecord</span><span class="p">(</span><span class="s1">'Synthetic copper deposit, December 2026 estimate'</span><span class="p">)</span>
+<span class="n">record</span><span class="o">.</span><span class="n">software_versions</span><span class="p">()</span>                                    <span class="c1"># T1-4.2(iv)</span>
+<span class="n">record</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s1">'T1-4.1(i)'</span><span class="p">,</span> <span class="s1">'note'</span><span class="p">,</span> <span class="p">{</span><span class="s1">'interpretation'</span><span class="p">:</span> <span class="s1">'two dipping horizons from logged contacts'</span><span class="p">},</span>
+           <span class="n">summary</span><span class="o">=</span><span class="s1">'CP description of the geological model.'</span><span class="p">)</span>
+
+<span class="n">bm</span> <span class="o">=</span> <span class="n">BlockModel</span><span class="o">.</span><span class="n">from_geo_model</span><span class="p">(</span><span class="n">geo_model</span><span class="p">,</span> <span class="n">supersample</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>      <span class="c1"># CP-defined for this synthetic example</span>
+<span class="n">bm</span><span class="o">.</span><span class="n">set_density</span><span class="p">({</span><span class="n">key</span><span class="p">:</span> <span class="mf">2.7</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">bm</span><span class="o">.</span><span class="n">volume_fraction</span><span class="p">},</span>      <span class="c1"># t/m3: CP-defined for this synthetic example</span>
+               <span class="n">basis</span><span class="o">=</span><span class="s1">'dry'</span><span class="p">)</span>
+<span class="n">bm</span><span class="o">.</span><span class="n">add_field</span><span class="p">(</span><span class="s1">'cu'</span><span class="p">,</span> <span class="n">cu_estimate</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'%'</span><span class="p">)</span>                     <span class="c1"># from run_kriging or the in-house engine</span>
+
+<span class="n">_</span><span class="p">,</span> <span class="n">hole_xyz</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">hole_reference_points</span><span class="p">(</span><span class="n">samples</span><span class="p">,</span> <span class="n">point</span><span class="o">=</span><span class="s1">'top'</span><span class="p">)</span>
+<span class="n">spacing</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">nominal_spacing</span><span class="p">(</span><span class="n">hole_xyz</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'nearest_neighbour_median'</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="s1">'xy'</span><span class="p">)</span>
+<span class="n">record</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">spacing</span><span class="p">)</span>                                        <span class="c1"># T1-3.1(vi)</span>
+
+<span class="n">indicators</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">compute_indicators</span><span class="p">(</span>
+    <span class="n">bm</span><span class="p">,</span> <span class="n">samples</span><span class="p">,</span>
+    <span class="n">nth_hole</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>                                               <span class="c1"># CP-defined for this synthetic example</span>
+    <span class="n">spacing</span><span class="o">=</span><span class="n">rr</span><span class="o">.</span><span class="n">LocalSpacingOptions</span><span class="p">(</span><span class="n">n_holes</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>                 <span class="c1"># CP-defined for this synthetic example</span>
+                                   <span class="n">plane</span><span class="o">=</span><span class="s1">'xy'</span><span class="p">,</span> <span class="n">point</span><span class="o">=</span><span class="s1">'top'</span><span class="p">))</span>
+<span class="n">record</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">indicators</span><span class="p">)</span>                                     <span class="c1"># T1-4.4(i)</span>
+
+<span class="n">criteria</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">ClassificationCriteria</span><span class="p">(</span>
+    <span class="n">rules</span><span class="o">=</span><span class="p">{</span><span class="n">rr</span><span class="o">.</span><span class="n">Category</span><span class="o">.</span><span class="n">INDICATED</span><span class="p">:</span> <span class="p">[</span><span class="n">rr</span><span class="o">.</span><span class="n">Rule</span><span class="p">(</span><span class="s1">'dist_nth_hole'</span><span class="p">,</span> <span class="s1">'&lt;='</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">)],</span>  <span class="c1"># m: CP-defined for this synthetic example</span>
+           <span class="n">rr</span><span class="o">.</span><span class="n">Category</span><span class="o">.</span><span class="n">INFERRED</span><span class="p">:</span> <span class="p">[</span><span class="n">rr</span><span class="o">.</span><span class="n">Rule</span><span class="p">(</span><span class="s1">'dist_nearest'</span><span class="p">,</span> <span class="s1">'&lt;='</span><span class="p">,</span> <span class="mf">60.0</span><span class="p">)]},</span>   <span class="c1"># m: CP-defined for this synthetic example</span>
+    <span class="n">rationale</span><span class="o">=</span><span class="s1">'Distances chosen by the CP from the variogram ranges of this synthetic deposit.'</span><span class="p">,</span>
+    <span class="n">convention_label</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">smoothing</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fallback</span><span class="o">=</span><span class="n">rr</span><span class="o">.</span><span class="n">Category</span><span class="o">.</span><span class="n">UNCLASSIFIED</span><span class="p">)</span>
+<span class="n">classification</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">assign_categories</span><span class="p">(</span><span class="n">indicators</span><span class="p">,</span> <span class="n">criteria</span><span class="p">,</span> <span class="n">block_model</span><span class="o">=</span><span class="n">bm</span><span class="p">)</span>
+<span class="n">record</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">classification</span><span class="p">)</span>                                 <span class="c1"># T1-4.4(i)</span>
+
+<span class="n">params</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">rpeee</span><span class="o">.</span><span class="n">EconomicParameters</span><span class="p">(</span>                         <span class="c1"># all values CP-defined for this synthetic example</span>
+    <span class="n">price</span><span class="o">=</span><span class="mf">9000.0</span><span class="p">,</span> <span class="n">recovery</span><span class="o">=</span><span class="mf">0.85</span><span class="p">,</span> <span class="n">mining_cost</span><span class="o">=</span><span class="mf">2.5</span><span class="p">,</span> <span class="n">processing_cost</span><span class="o">=</span><span class="mf">12.0</span><span class="p">,</span> <span class="n">selling_cost</span><span class="o">=</span><span class="mf">500.0</span><span class="p">,</span>
+    <span class="n">revenue_factor</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">slope_deg</span><span class="o">=</span><span class="mf">45.0</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">'USD real 2026; price per t Cu; costs per t rock'</span><span class="p">)</span>
+<span class="n">value</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">rpeee</span><span class="o">.</span><span class="n">block_value</span><span class="p">(</span><span class="n">bm</span><span class="p">,</span> <span class="s1">'cu'</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">density</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">grade_factor</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>  <span class="c1"># % grade priced per t Cu</span>
+<span class="n">shell</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">rpeee</span><span class="o">.</span><span class="n">compute_pit_shell</span><span class="p">(</span><span class="n">bm</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">slopes</span><span class="o">=</span><span class="n">params</span><span class="o">.</span><span class="n">slope_deg</span><span class="p">)</span>
+<span class="n">cutoff</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">apply_cutoff</span><span class="p">(</span><span class="n">bm</span><span class="p">,</span> <span class="n">rr</span><span class="o">.</span><span class="n">CutoffRule</span><span class="p">(</span><span class="s1">'cu'</span><span class="p">,</span> <span class="s1">'&gt;='</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'%'</span><span class="p">,</span>      <span class="c1"># CP-defined for this synthetic example</span>
+                                           <span class="n">basis</span><span class="o">=</span><span class="s1">'CP-defined for this synthetic example'</span><span class="p">))</span>
+<span class="n">extraction</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">combine</span><span class="p">(</span><span class="n">cutoff</span><span class="p">,</span> <span class="n">shell</span><span class="p">)</span>                        <span class="c1"># the shell alone also holds waste</span>
+<span class="n">record</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">extraction</span><span class="p">)</span>                                     <span class="c1"># T1-4.3</span>
+
+<span class="n">inferred</span> <span class="o">=</span> <span class="p">(</span><span class="n">classification</span><span class="o">.</span><span class="n">category</span> <span class="o">==</span> <span class="n">rr</span><span class="o">.</span><span class="n">Category</span><span class="o">.</span><span class="n">INFERRED</span><span class="o">.</span><span class="n">code</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">extraction</span><span class="o">.</span><span class="n">mask</span>
+<span class="n">extrapolation</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">assess_extrapolation</span><span class="p">(</span><span class="n">bm</span><span class="p">,</span> <span class="n">samples</span><span class="o">.</span><span class="n">xyz</span><span class="p">,</span> <span class="n">inferred</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">'distance'</span><span class="p">,</span>
+                                        <span class="n">nominal_spacing</span><span class="o">=</span><span class="n">spacing</span><span class="p">,</span>
+                                        <span class="n">factor</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>           <span class="c1"># CP-defined for this synthetic example</span>
+<span class="n">record</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">extrapolation</span><span class="p">)</span>                                  <span class="c1"># C6.7, T1-4.2(ii)</span>
+
+<span class="n">statement</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">build_statement</span><span class="p">(</span><span class="n">bm</span><span class="p">,</span> <span class="n">classification</span><span class="p">,</span> <span class="n">extraction</span><span class="p">,</span> <span class="p">{</span><span class="s1">'cu'</span><span class="p">:</span> <span class="s1">'%'</span><span class="p">},</span> <span class="n">by</span><span class="o">=</span><span class="p">(</span><span class="s1">'category'</span><span class="p">,),</span>
+                               <span class="n">reference_point</span><span class="o">=</span><span class="s1">'in situ'</span><span class="p">,</span> <span class="n">density_basis</span><span class="o">=</span><span class="s1">'dry'</span><span class="p">)</span>
+<span class="n">record</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">statement</span><span class="p">)</span>                                      <span class="c1"># T1-4.5(v), T1-4.5(vi), T1-4.5(vii)</span>
+<span class="n">table</span> <span class="o">=</span> <span class="n">format_statement</span><span class="p">(</span><span class="n">statement</span><span class="p">,</span> <span class="n">sf</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>                     <span class="c1"># CP-defined for this synthetic example</span>
+<span class="n">record</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">table</span><span class="p">)</span>                                          <span class="c1"># C6.19, C6.22, C6.15, C6.16</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">to_markdown</span><span class="p">())</span>
+
+<span class="n">record</span><span class="o">.</span><span class="n">to_json</span><span class="p">(</span><span class="s1">'run_record.json'</span><span class="p">)</span>
+<span class="n">record</span><span class="o">.</span><span class="n">to_markdown</span><span class="p">(</span><span class="s1">'run_record.md'</span><span class="p">)</span>
+<span class="n">index</span> <span class="o">=</span> <span class="n">evidence_index</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>                                <span class="c1"># Table 1 ID -&gt; evidence items</span>
+</pre></div>
+</div>
+<p>The sketch has no <code class="docutils literal notranslate"><span class="pre">below_topography</span></code> step because the synthetic model has no
+topography. It also leaves out validation and the minimum-contiguous-volume step;
+the tutorial series shows both (pages 6 and 11). <code class="docutils literal notranslate"><span class="pre">below_topography</span></code> needs a block model built from a model with
+topography; otherwise use <code class="docutils literal notranslate"><span class="pre">mask_from_surface(...,</span> <span class="pre">keep='below',</span> <span class="pre">...)</span></code>.</p>
+<p>The <a class="reference internal" href="#resource-tutorial-series"><span class="std std-ref">The tutorial series</span></a> goes through the whole workflow on synthetic
+data, one step per page.</p>
+<p><a class="reference external" href="https://github.com/gempy-project/gempy_plugins/blob/main/gempy_plugins/resource_reporting/evaluation/RESULTS.md">RESULTS.md</a>
+in the <code class="docutils literal notranslate"><span class="pre">gempy_plugins</span></code> repository reports how the workflow performs against synthetic
+truths, generated from an actual run (see <a class="reference internal" href="#limitations-and-caveats">Limitations and caveats</a> for its main
+findings). Read it before relying on any interval or indicator.
+All three paths are relative to <code class="docutils literal notranslate"><span class="pre">gempy_plugins/resource_reporting/</span></code>.</p>
+</section>
+<section id="the-tutorial-series">
+<span id="resource-tutorial-series"></span><h2>The tutorial series<a class="headerlink" href="#the-tutorial-series" title="Link to this heading">#</a></h2>
+<p>The gallery section
+<a class="reference internal" href="tutorials/g_resource_estimation/index.html#sphx-glr-tutorials-g-resource-estimation"><span class="std std-ref">Resource estimation and reporting</span></a> takes one synthetic, faulted copper
+deposit from drillhole tables to a Mineral Resource statement and a report. Each page
+teaches one step, shows a figure after each part of it, and ends with the choices it
+made, what changes with real data, and a couple of exercises.</p>
+<p><strong>How the pages fit together.</strong> Gallery pages cannot share variables, so each page
+first rebuilds the steps before it with one call,
+<code class="docutils literal notranslate"><span class="pre">copper_project(upto=...)</span></code> from <code class="docutils literal notranslate"><span class="pre">gempy_plugins.resource_reporting.examples.tutorial_project</span></code>,
+then performs its own step in full. The module’s <code class="docutils literal notranslate"><span class="pre">CHOICES</span></code> lists, once, every
+modelling choice and threshold the series uses; each page prints the ones it uses.</p>
+<p>The pages follow the order a reader learns in, not the order of the stages. Page 2
+builds the block model before page 3 explains compositing, so it borrows page 3’s
+composites (its density needs them). Page 14 is standalone: it builds its own
+industrial-minerals project and estimates with GSTools kriging instead.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 6.0%" />
+<col style="width: 24.0%" />
+<col style="width: 22.0%" />
+<col style="width: 48.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Page</p></th>
+<th class="head"><p>Step</p></th>
+<th class="head"><p>Starts from <code class="docutils literal notranslate"><span class="pre">upto=</span></code></p></th>
+<th class="head"><p>Performs in the open; evidence (item IDs)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Drillhole data</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'tables'</span></code></p></td>
+<td><p>desurveying (the <code class="docutils literal notranslate"><span class="pre">samples</span></code> stage); –</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Domains and block model</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'composites'</span></code></p></td>
+<td><p>the block model; <code class="docutils literal notranslate"><span class="pre">T1-4.1(i)</span></code>, <code class="docutils literal notranslate"><span class="pre">T1-3.7(i)</span></code>, <code class="docutils literal notranslate"><span class="pre">T1-3.7(iv)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Compositing, capping, declustering</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'samples'</span></code></p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">composites</span></code> stage and declustering; <code class="docutils literal notranslate"><span class="pre">T1-4.2(ii)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Spatial continuity</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'block_model'</span></code></p></td>
+<td><p>geological coordinates and variograms; <code class="docutils literal notranslate"><span class="pre">T1-4.2(ii)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>Estimation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'block_model'</span></code></p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">estimate</span></code> stage; <code class="docutils literal notranslate"><span class="pre">T1-4.2(ii)</span></code>, <code class="docutils literal notranslate"><span class="pre">T1-4.2(iv)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>Validation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'estimate'</span></code></p></td>
+<td><p>swath plots and cross-validation; <code class="docutils literal notranslate"><span class="pre">T1-4.2(v)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>Simulation and uncertainty</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'estimate'</span></code></p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">realizations</span></code> stage; <code class="docutils literal notranslate"><span class="pre">T1-4.2(ii)</span></code>, <code class="docutils literal notranslate"><span class="pre">T1-4.4(i)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>Geological uncertainty</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'block_model'</span></code></p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">ensemble</span></code> stage; <code class="docutils literal notranslate"><span class="pre">T1-4.1(v)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>Confidence indicators</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'ensemble'</span></code></p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">indicators</span></code> stage; <code class="docutils literal notranslate"><span class="pre">T1-3.1(vi)</span></code>, <code class="docutils literal notranslate"><span class="pre">T1-4.4(i)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>Classification</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'indicators'</span></code></p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">classification</span></code> stage; <code class="docutils literal notranslate"><span class="pre">T1-4.4(i)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>11</p></td>
+<td><p>Economic extraction</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'classification'</span></code></p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">extraction</span></code> stage; <code class="docutils literal notranslate"><span class="pre">T1-4.3</span></code>, <code class="docutils literal notranslate"><span class="pre">T1-4.3(i)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>12</p></td>
+<td><p>Extrapolation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'extraction'</span></code></p></td>
+<td><p>the clause 6.7 assessment; <code class="docutils literal notranslate"><span class="pre">C6.7</span></code>, <code class="docutils literal notranslate"><span class="pre">T1-4.2(ii)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>13</p></td>
+<td><p>Statement and run record</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'extraction'</span></code></p></td>
+<td><p>rounding, wording and the evidence index; <code class="docutils literal notranslate"><span class="pre">T1-4.5(v)</span></code> to <code class="docutils literal notranslate"><span class="pre">(vii)</span></code>,
+<code class="docutils literal notranslate"><span class="pre">C6.15</span></code> to <code class="docutils literal notranslate"><span class="pre">C6.22</span></code>, <code class="docutils literal notranslate"><span class="pre">T1-4.2(iv)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>14</p></td>
+<td><p>Industrial minerals</p></td>
+<td><p>–</p></td>
+<td><p>everything, for two products; <code class="docutils literal notranslate"><span class="pre">T1-4.2(iii)</span></code>, <code class="docutils literal notranslate"><span class="pre">T1-4.3</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>15</p></td>
+<td><p>The resource model in 3D</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'extraction'</span></code></p></td>
+<td><p>3D views; –</p></td>
+</tr>
+<tr class="row-odd"><td><p>16</p></td>
+<td><p>Anisotropy and the estimate</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'estimate'</span></code></p></td>
+<td><p>Euclidean, single-ratio and local-map estimates against the synthetic truth; –</p></td>
+</tr>
+<tr class="row-even"><td><p>17</p></td>
+<td><p>The resource report</p></td>
+<td><p>nothing</p></td>
+<td><p>every step, then the report (Markdown, HTML and PDF); all of the above</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Scope.</strong> Sampling QA/QC, the CP’s sign-off and anything beyond Mineral Resources
+(technical studies, ESG) are out of scope for the whole series.</p>
+<p><strong>A synthetic deposit.</strong> Because the truth is known, some pages compare their results
+with it. Each such comparison says so, because no real study can make it. The truth
+comes from the same family of Gaussian-field simulators as the estimator, so agreement
+with it is partly circular. To limit that, the series gives the estimator a different
+basis seed and size, and adds noise to the assays. The GemPy fault is the plane
+x = 50 m, but the fault blocks of the block model meet at the cell face x = 52 m;
+page 2 explains why, and every figure draws that fault-block boundary.</p>
+<p><strong>Glossary.</strong></p>
+<ul class="simple">
+<li><p><em>Composite</em>: samples regularised to a common length.</p></li>
+<li><p><em>Cell</em> and <em>block</em>: a cell is one 4 m block-model cell; “block” is kept for a fault
+block (the west and east blocks).</p></li>
+<li><p><em>Domain</em>: a volume estimated separately; here, a fault block of the mineralised unit.</p></li>
+<li><p><em>Declustering</em>: weights that correct for clustered drilling.</p></li>
+<li><p><em>Practical range</em>: the distance at which the variogram reaches 95 % of its sill.</p></li>
+<li><p><em>Normal scores</em>: data transformed to a standard normal distribution for simulation.</p></li>
+<li><p><em>Kriging variance</em>, <em>kriging efficiency</em>, <em>slope of regression</em>: measures of
+estimation quality under the assumed model.</p></li>
+<li><p><em>Realization</em>: one equally likely simulated grade field.</p></li>
+<li><p><em>Panel</em>: a group of cells; the support at which uncertainty is reported.</p></li>
+<li><p><em>RPEEE</em>: reasonable prospects for eventual economic extraction, tested here by a
+cut-off and a constraining shell.</p></li>
+</ul>
+</section>
+<section id="table-1-items-and-clauses">
+<h2>Table 1 items and clauses<a class="headerlink" href="#table-1-items-and-clauses" title="Link to this heading">#</a></h2>
+<p>The table lists every item in <code class="docutils literal notranslate"><span class="pre">standards.perc_2021.TABLE1_ITEMS</span></code>. The
+paraphrases are short descriptions written for this package, not text of the
+standard. <em>Status</em> means:</p>
+<ul class="simple">
+<li><p><strong>evidence</strong>: the named functions or reports record evidence under this ID.
+The CP still decides whether it is enough and writes the disclosure.</p></li>
+<li><p><strong>CP to complete</strong>: in scope, but no function records evidence. Add a CP note
+with <code class="docutils literal notranslate"><span class="pre">RunRecord.add</span></code>.</p></li>
+<li><p><strong>out of scope</strong>: the package does not address the item (see
+<a class="reference internal" href="#out-of-scope">Out of scope</a>).</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">T1-</span></code> IDs are Table 1 items (an ID without a roman suffix stands for a whole
+section) and <code class="docutils literal notranslate"><span class="pre">C</span></code> IDs are clauses. The prefixes keep Table 1 section 6 apart from
+clauses 6.1 to 6.4.</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id2">
+<caption><span class="caption-text">Table 1 items and clauses, with the GemPy functions that record evidence</span><a class="headerlink" href="#id2" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 13.0%" />
+<col style="width: 30.0%" />
+<col style="width: 42.0%" />
+<col style="width: 15.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ID</p></th>
+<th class="head"><p>Paraphrase (our wording)</p></th>
+<th class="head"><p>Evidence from</p></th>
+<th class="head"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">T1-3.1(vi)</span></code></p></td>
+<td><p>Drill spacing adequacy for continuity and categories</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">spacing.SpacingResult</span></code> from <code class="docutils literal notranslate"><span class="pre">nominal_spacing</span></code>; <code class="docutils literal notranslate"><span class="pre">local_spacing</span></code></p></td>
+<td><p>evidence</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">T1-3.6</span></code></p></td>
+<td><p>QA/QC checks on sampling and assays</p></td>
+<td><p>none</p></td>
+<td><p>out of scope</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">T1-3.7(i)</span></code></p></td>
+<td><p>How density was measured and sampled</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tonnage.TonnageGrade</span></code>; <code class="docutils literal notranslate"><span class="pre">BlockModel.set_density</span></code> (the measurement
+programme itself is for the CP to describe)</p></td>
+<td><p>evidence, CP to complete</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">T1-3.7(iv)</span></code></p></td>
+<td><p>Density basis: moisture, voids, dry or wet</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tonnage.TonnageGrade</span></code>; <code class="docutils literal notranslate"><span class="pre">BlockModel.set_density(basis=...)</span></code></p></td>
+<td><p>evidence</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">T1-4.1(i)</span></code></p></td>
+<td><p>Geological model build and its assumptions</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gempy.compute_model</span></code> builds the model; no report emits this ID</p></td>
+<td><p>CP to complete</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">T1-4.1(v)</span></code></p></td>
+<td><p>Other geological interpretations and their impact</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">geological_uncertainty.DomainEnsemble</span></code> (<code class="docutils literal notranslate"><span class="pre">run_perturbed_ensemble</span></code>,
+<code class="docutils literal notranslate"><span class="pre">from_gempy_probability</span></code>)</p></td>
+<td><p>evidence</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">T1-4.2(ii)</span></code></p></td>
+<td><p>Estimation choices: capping, compositing, domains, extrapolation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">capping.CappingReport</span></code>, <code class="docutils literal notranslate"><span class="pre">compositing.CompositingReport</span></code>,
+<code class="docutils literal notranslate"><span class="pre">tonnage.TonnageGrade</span></code>, <code class="docutils literal notranslate"><span class="pre">extrapolation.ExtrapolationReport</span></code></p></td>
+<td><p>evidence</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">T1-4.2(iii)</span></code></p></td>
+<td><p>Assumed relations between estimated variables</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">multivariate.PropertyFieldSet</span></code>, <code class="docutils literal notranslate"><span class="pre">DerivedAggregate</span></code>,
+<code class="docutils literal notranslate"><span class="pre">CorrelationReport</span></code></p></td>
+<td><p>evidence</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">T1-4.2(iv)</span></code></p></td>
+<td><p>Software used, versions and run parameters</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RunRecord.software_versions</span></code></p></td>
+<td><p>evidence</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">T1-4.2(v)</span></code></p></td>
+<td><p>Model checked against samples and production</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">validation.GlobalMeanCheck</span></code>, <code class="docutils literal notranslate"><span class="pre">CrossValidationResult</span></code>,
+<code class="docutils literal notranslate"><span class="pre">SwathResult</span></code> (reconciliation with production is for the CP)</p></td>
+<td><p>evidence, CP to complete</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">T1-4.3</span></code></p></td>
+<td><p>Basis for eventual economic extraction prospects</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">contracts.RPEEEResult</span></code> from every extraction step (cut-off, quality
+specs, shapes, contiguity, constraining shell, <code class="docutils literal notranslate"><span class="pre">combine</span></code>) and
+<code class="docutils literal notranslate"><span class="pre">BreakevenCutoff</span></code></p></td>
+<td><p>evidence</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">T1-4.3(i)</span></code></p></td>
+<td><p>Geological inputs to the extraction test</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tonnage.GradeTonnageCurve</span></code></p></td>
+<td><p>evidence</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">T1-4.4(i)</span></code></p></td>
+<td><p>Grounds for assigning confidence categories</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ConfidenceIndicators</span></code>, <code class="docutils literal notranslate"><span class="pre">PanelIntervals</span></code>,
+<code class="docutils literal notranslate"><span class="pre">contracts.ClassificationResult</span></code></p></td>
+<td><p>evidence</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">T1-4.5(v)</span></code></p></td>
+<td><p>Statement split by mining source</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ResourceStatement</span></code> (<code class="docutils literal notranslate"><span class="pre">build_statement(source_masks=...)</span></code>)</p></td>
+<td><p>evidence</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">T1-4.5(vi)</span></code></p></td>
+<td><p>Change versus the previous estimate</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ResourceStatement.diff</span></code>; without it the statement records that none was
+compared. Reasons for the change are for the CP</p></td>
+<td><p>evidence, CP to complete</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">T1-4.5(vii)</span></code></p></td>
+<td><p>Point at which tonnes are reported</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ResourceStatement</span></code> (required <code class="docutils literal notranslate"><span class="pre">reference_point</span></code>)</p></td>
+<td><p>evidence</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">T1-4.5(ix)</span></code></p></td>
+<td><p>Metal equivalent formula basis</p></td>
+<td><p>none</p></td>
+<td><p>out of scope</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">T1-5.5</span></code></p></td>
+<td><p>Environmental, social and governance matters</p></td>
+<td><p>none</p></td>
+<td><p>out of scope</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">T1-6.1</span></code></p></td>
+<td><p>Reserve estimate derived from the resource model</p></td>
+<td><p>none</p></td>
+<td><p>out of scope</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">T1-9.1</span></code></p></td>
+<td><p>Competent Person details and sign-off</p></td>
+<td><p>none</p></td>
+<td><p>out of scope</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">C6.7</span></code></p></td>
+<td><p>Inferred extrapolation: distance, share, basis, diagram</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">extrapolation.ExtrapolationReport</span></code> (<code class="docutils literal notranslate"><span class="pre">assess_extrapolation</span></code>);
+figure from <code class="docutils literal notranslate"><span class="pre">plot_extrapolation</span></code> and <code class="docutils literal notranslate"><span class="pre">figure_evidence</span></code></p></td>
+<td><p>evidence</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">C6.19</span></code></p></td>
+<td><p>Words to avoid when stating resources</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wording.check_terms</span></code>; <code class="docutils literal notranslate"><span class="pre">format_statement</span></code> checks the free text
+given to it, including the CP’s notes</p></td>
+<td><p>evidence</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">C6.22</span></code></p></td>
+<td><p>Rounding and qualifying the reported estimates</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rounding</span></code> (<code class="docutils literal notranslate"><span class="pre">round_sig</span></code>, <code class="docutils literal notranslate"><span class="pre">qualify_inferred</span></code>, <code class="docutils literal notranslate"><span class="pre">sum_note</span></code>);
+<code class="docutils literal notranslate"><span class="pre">format_statement</span></code></p></td>
+<td><p>evidence</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">C6.15</span></code></p></td>
+<td><p>Combined categories shown beside individual figures</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">profile.format_statement</span></code> (refuses a combined total without its
+categories)</p></td>
+<td><p>evidence</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">C6.16</span></code></p></td>
+<td><p>Contained content stated with tonnes and grades</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">profile.format_statement</span></code> (refuses contained content without tonnes
+and grades)</p></td>
+<td><p>evidence</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Notes on the table:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">T1-4.3</span></code> evidence is recorded at section level. The extraction steps do not
+yet split their evidence into the roman items of section 4.3. The step records
+(cut-off, quality limits, strip ratio, slopes, prices, costs, recovery, licence)
+are all in the payload.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">plotting.figure_evidence</span></code> records a figure under the first ID of the report
+it shows. It adds no new IDs.</p></li>
+<li><p>Synthetic evaluation results are recorded under <code class="docutils literal notranslate"><span class="pre">X-evaluation-metrics</span></code>, which
+has no counterpart in the standard. Extend a <code class="docutils literal notranslate"><span class="pre">RunRecord</span></code> with the
+<code class="docutils literal notranslate"><span class="pre">MetricsReport</span></code> only, not also with each metric result, or the evidence is
+duplicated.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">evidence_index(record)</span></code> returns every ID above with the evidence recorded
+for it, so missing items are easy to spot. Matching is on the exact ID.</p></li>
+<li><p>Appendix 4 items (industrial minerals) are not in <code class="docutils literal notranslate"><span class="pre">TABLE1_ITEMS</span></code> yet. IDs such
+as <code class="docutils literal notranslate"><span class="pre">T1-A4.1(iv)</span></code> are valid; record CP notes under them with <code class="docutils literal notranslate"><span class="pre">RunRecord.add</span></code>
+and list them with <code class="docutils literal notranslate"><span class="pre">RunRecord.by_item</span></code>, as the industrial-minerals tutorial (page 14) does.
+<code class="docutils literal notranslate"><span class="pre">evidence_index</span></code> does not show them.</p></li>
+</ul>
+</section>
+<section id="out-of-scope">
+<h2>Out of scope<a class="headerlink" href="#out-of-scope" title="Link to this heading">#</a></h2>
+<p>The package does not produce evidence for, and does not help with:</p>
+<ul class="simple">
+<li><p><strong>The CP certificate</strong>: the CP’s details, experience, independence and
+sign-off (<code class="docutils literal notranslate"><span class="pre">T1-9.1</span></code>).</p></li>
+<li><p><strong>Sampling QA/QC</strong> (<code class="docutils literal notranslate"><span class="pre">T1-3.6</span></code>): standards, blanks, duplicates, assay
+laboratory checks and the data verification behind the drillhole tables.</p></li>
+<li><p><strong>ESG, permitting and pricing studies</strong> (<code class="docutils literal notranslate"><span class="pre">T1-5.5</span></code>). The extraction test
+takes prices, costs and recoveries as CP inputs. It does not justify them.</p></li>
+<li><p><strong>Mineral Reserves and technical studies</strong> (<code class="docutils literal notranslate"><span class="pre">T1-6.1</span></code>): mine design,
+scheduling, modifying factors and feasibility work. The constraining shell is a
+screening shape for the extraction test, not a pit design.</p></li>
+<li><p><strong>Metal equivalents</strong> (<code class="docutils literal notranslate"><span class="pre">T1-4.5(ix)</span></code>): no equivalent-grade formula or
+reporting.</p></li>
+</ul>
+<p>Other gaps: there is no stope optimisation, and block-wise quality tests ignore
+blending (see <a class="reference internal" href="#limitations-and-caveats">Limitations and caveats</a>).</p>
+</section>
+<section id="conventions">
+<h2>Conventions<a class="headerlink" href="#conventions" title="Link to this heading">#</a></h2>
+<dl class="simple">
+<dt>Units and cell order</dt><dd><p>Lengths and coordinates are in m, volumes in m3, density in t/m3 and mass in t.
+Every grade carries a unit string such as <code class="docutils literal notranslate"><span class="pre">'%'</span></code>, <code class="docutils literal notranslate"><span class="pre">'g/t'</span></code> or <code class="docutils literal notranslate"><span class="pre">'ppm'</span></code>
+(<code class="docutils literal notranslate"><span class="pre">BlockModel.add_field(...,</span> <span class="pre">unit=...)</span></code>). Per-cell arrays are flat
+<code class="docutils literal notranslate"><span class="pre">(n_cells,)</span></code> in the order of <code class="docutils literal notranslate"><span class="pre">geo_model.grid.regular_grid.values</span></code>: C order
+over <code class="docutils literal notranslate"><span class="pre">(nx,</span> <span class="pre">ny,</span> <span class="pre">nz)</span></code>, with x slowest and z fastest. Category arrays store
+<code class="docutils literal notranslate"><span class="pre">Category.code</span></code>: Measured 1, Indicated 2, Inferred 3. Code 0 holds
+unclassified material, cells without data and cells above topography, and is
+never reported as a category.</p>
+</dd>
+<dt>Contained content</dt><dd><p><code class="docutils literal notranslate"><span class="pre">build_statement</span></code> converts grade times tonnes as follows. <code class="docutils literal notranslate"><span class="pre">'%'</span></code> gives t
+(factor 0.01). <code class="docutils literal notranslate"><span class="pre">'g/t'</span></code> and <code class="docutils literal notranslate"><span class="pre">'ppm'</span></code> give g, <code class="docutils literal notranslate"><span class="pre">'kg/t'</span></code> gives kg, and
+<code class="docutils literal notranslate"><span class="pre">'ppb'</span></code> gives mg (ppm and ppb are read as mass ratios). Any other unit needs
+<code class="docutils literal notranslate"><span class="pre">contained_units=</span></code>. Contained content is computed from unrounded tonnes and
+grades.</p>
+</dd>
+<dt>Drillhole surveys</dt><dd><p>Azimuth is in degrees clockwise from +y (grid north). Dip is in degrees from
+horizontal and negative downward, so -90 is vertical down. Datasets that record
+dip positive downward must flip the sign before <code class="docutils literal notranslate"><span class="pre">from_tables</span></code>. Desurvey uses
+minimum curvature, and the collar and survey tables are kept in
+<code class="docutils literal notranslate"><span class="pre">metadata</span></code>. Shell slope sectors use the same azimuth convention.</p>
+</dd>
+<dt>Cut-off</dt><dd><p>A cell is above a cut-off when <code class="docutils literal notranslate"><span class="pre">grade</span> <span class="pre">&gt;=</span> <span class="pre">cut-off</span></code>, so pass <code class="docutils literal notranslate"><span class="pre">op='&gt;='</span></code> to
+<code class="docutils literal notranslate"><span class="pre">CutoffRule</span></code>. <code class="docutils literal notranslate"><span class="pre">PropertyRealizations.probability_above</span></code> is strict by
+default, so pass <code class="docutils literal notranslate"><span class="pre">inclusive=True</span></code> when the threshold is a cut-off.
+<code class="docutils literal notranslate"><span class="pre">rpeee.probability_passing</span></code> picks the strictness from the rule’s operator.</p>
+</dd>
+<dt>Density basis and reference point</dt><dd><p><code class="docutils literal notranslate"><span class="pre">set_density</span></code> requires <code class="docutils literal notranslate"><span class="pre">basis='dry'</span></code> or <code class="docutils literal notranslate"><span class="pre">'wet'</span></code>, and so does
+<code class="docutils literal notranslate"><span class="pre">build_statement</span></code> (<code class="docutils literal notranslate"><span class="pre">density_basis</span></code>). A density passed directly to
+<code class="docutils literal notranslate"><span class="pre">tonnage_grade</span></code> needs a basis too when the block model has none. A basis that
+contradicts the block model raises an error. A density given per domain is applied per domain in mixed
+contact cells. Missing density gives NaN tonnes and is never treated as zero.
+<code class="docutils literal notranslate"><span class="pre">build_statement</span></code> also requires <code class="docutils literal notranslate"><span class="pre">reference_point</span></code> (for example
+<code class="docutils literal notranslate"><span class="pre">'in</span> <span class="pre">situ'</span></code> or <code class="docutils literal notranslate"><span class="pre">'plant</span> <span class="pre">feed'</span></code>).</p>
+</dd>
+<dt>Domains and cell membership</dt><dd><p>A domain is a <code class="docutils literal notranslate"><span class="pre">(lith_id,</span> <span class="pre">fault_block_id)</span></code> pair. Shape masks test the cell
+centre. Above a surface means <code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">&gt;</span> <span class="pre">surface</span></code>, and below means
+<code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">&lt;=</span> <span class="pre">surface</span></code>. Quality bounds and the cut-off are inclusive, and cells with
+a NaN grade fail.</p>
+</dd>
+<dt>Rounding</dt><dd><p>Statements are unrounded. Only <code class="docutils literal notranslate"><span class="pre">standards.perc_2021</span></code> rounds, at presentation
+time. <code class="docutils literal notranslate"><span class="pre">round_sig</span></code> rounds to significant figures with <code class="docutils literal notranslate"><span class="pre">decimal</span></code> ROUND_HALF_UP,
+not numpy’s round-half-even. For example, 10,863,000 t at 8.23 % becomes 11 Mt at
+8.2 % with 2 significant figures. <code class="docutils literal notranslate"><span class="pre">format_statement</span></code> requires <code class="docutils literal notranslate"><span class="pre">sf</span></code> and accepts
+a separate <code class="docutils literal notranslate"><span class="pre">inferred_sf</span></code>. Inferred figures, and totals that include them, are
+qualified with “approximately” unless the CP passes another <code class="docutils literal notranslate"><span class="pre">qualifier</span></code>. A
+total that includes Inferred is shown only beside the individual categories.
+Rounded rows may not add up to the rounded total, and a note says so.</p>
+</dd>
+<dt>Randomness</dt><dd><p>Every stochastic function takes an explicit <code class="docutils literal notranslate"><span class="pre">seed</span></code> and records it. Units
+simulated separately get their own seeds from
+<code class="docutils literal notranslate"><span class="pre">realizations.spawn_unit_seeds</span></code>.</p>
+</dd>
+</dl>
+</section>
+<section id="limitations-and-caveats">
+<h2>Limitations and caveats<a class="headerlink" href="#limitations-and-caveats" title="Link to this heading">#</a></h2>
+<dl class="simple">
+<dt>Estimation and uncertainty</dt><dd><ul class="simple">
+<li><p>The in-house engine approximates the covariance with a finite set of features.
+The size of the set (<code class="docutils literal notranslate"><span class="pre">n_features</span></code>) is recorded. Results approach exact
+kriging as the set grows but are not identical to it.</p></li>
+<li><p>When the observations of a component approach <code class="docutils literal notranslate"><span class="pre">n_frequencies</span></code> and the noise
+is small, the data pin down much of that finite basis and conditional variances
+become too small. Each component’s conditioning diagnostics record
+<code class="docutils literal notranslate"><span class="pre">observations_per_frequency</span></code> and <code class="docutils literal notranslate"><span class="pre">effective_observations_per_frequency</span></code>
+(the effective count shrinks as noise grows), and a <code class="docutils literal notranslate"><span class="pre">FiniteBasisWarning</span></code> (a
+<code class="docutils literal notranslate"><span class="pre">UserWarning</span></code>) is issued when the effective ratio exceeds
+<code class="docutils literal notranslate"><span class="pre">basis_warning_ratio</span></code> (default 0.2; <code class="docutils literal notranslate"><span class="pre">None</span></code> switches it off). That value is a
+numerical-health rule of thumb, not a resource threshold: milder under-coverage
+occurs below it. Increase <code class="docutils literal notranslate"><span class="pre">n_frequencies</span></code> when it fires.</p></li>
+<li><p>Simulate normal scores on the known-mean path (mean 0,
+<code class="docutils literal notranslate"><span class="pre">unknown_mean_variance=None</span></code>). The library does not check this. A component
+without observations under an unknown mean returns the prior mean with the
+variance inflated by <code class="docutils literal notranslate"><span class="pre">unknown_mean_variance</span></code>.</p></li>
+<li><p>Variogram uncertainty is not propagated. Panel intervals and realizations use
+one fixed variogram and fixed domains, so they reflect only the spread of the
+realizations and are likely too narrow. See <code class="docutils literal notranslate"><span class="pre">RESULTS.md</span></code> for the
+coverage measured on synthetic data.</p></li>
+<li><p>Each variable is estimated independently (no co-kriging). A derived variable
+(a ratio or a modulus) has NaN variance by design. Independent per-variable
+realizations misstate the uncertainty of derived quantities where the variables
+are correlated.</p></li>
+<li><p>Under simple kriging (known mean) the slope of regression is always 1 and
+carries no information, so it is stored as NaN. Check <code class="docutils literal notranslate"><span class="pre">estimation_method</span></code>.
+Classification rules never treat NaN as a pass.</p></li>
+<li><p>Kriged estimates are smoothed. A grade-tonnage curve from the estimate
+overstates tonnes above high cut-offs compared with selective units. Curves
+from realizations are at point (cell-centre) support with no change of support,
+which also overstates selectivity. The curve records which source it used.</p></li>
+<li><p>Normal-score tails are clamped to the data range by default. Pass explicit
+<code class="docutils literal notranslate"><span class="pre">tails=</span></code> where values beyond the data are needed.</p></li>
+</ul>
+</dd>
+<dt>Geometry and tonnage</dt><dd><ul class="simple">
+<li><p>On a regular grid, <code class="docutils literal notranslate"><span class="pre">supersample=1</span></code> gives stair-step 0/1 domain indicators.
+Thin units and contacts therefore carry a volume error that shrinks with
+supersampling or a finer grid. With <code class="docutils literal notranslate"><span class="pre">supersample</span> <span class="pre">&gt;</span> <span class="pre">1</span></code> a cell centre lying on a
+surface keeps its <code class="docutils literal notranslate"><span class="pre">lith_block</span></code> unit; the count is in
+<code class="docutils literal notranslate"><span class="pre">metadata['centres_on_surface_from_lith_block']</span></code>. Cross-check volumes against a tetrahedral mesh
+(<code class="docutils literal notranslate"><span class="pre">volume_mesh</span></code>) where it matters;
+<a class="reference internal" href="tutorials/d_meshing/e05_volumes_and_tonnage.html#sphx-glr-tutorials-d-meshing-e05-volumes-and-tonnage-py"><span class="std std-ref">Volumes and tonnage</span></a> does this for the
+tutorial deposit.</p></li>
+<li><p>Geological ensembles perturb the inputs the CP chooses
+(<code class="docutils literal notranslate"><span class="pre">surface_point_jitter</span></code> or a custom function). They cover only that
+uncertainty, not alternative structural concepts.</p></li>
+</ul>
+</dd>
+<dt>Indicators and classification</dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">local_spacing</span></code> (mean distance to the nearest <code class="docutils literal notranslate"><span class="pre">n_holes</span></code> holes) is about
+0.7 to 0.75 of a square drill spacing for <code class="docutils literal notranslate"><span class="pre">n_holes=4</span></code>. It is not on the same
+scale as <code class="docutils literal notranslate"><span class="pre">nominal_spacing</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">n_holes</span></code> is NaN on the in-house engine path, which knows no hole ids. Use a
+<code class="docutils literal notranslate"><span class="pre">run_kriging</span></code> estimate or <code class="docutils literal notranslate"><span class="pre">dist_nth_hole</span></code> for rules on hole counts.</p></li>
+<li><p>On the in-house engine path <code class="docutils literal notranslate"><span class="pre">n_samples</span></code> counts every observation of the
+cell’s geological component, not a neighbourhood. It is constant over a domain
+of one component and carries no local information there.</p></li>
+<li><p>When several inputs supply the same indicator, the engine wins for the whole
+key. If the engine covers only part of the estimate’s cells, a
+<code class="docutils literal notranslate"><span class="pre">UserWarning</span></code> reports the cells dropped. Give consistent inputs (one engine
+per unit, or one pre-scattered mapping) to avoid it.</p></li>
+<li><p>The majority filter changes a cell when a strict majority of its voting
+neighbours agree. A cell with a single voting neighbour can therefore flip on
+that one neighbour.</p></li>
+<li><p>Smoothing and the fallback category can give a cell a category whose rules it
+failed. Both are recorded in the transitions of the classification record.</p></li>
+<li><p>Panel block keys (<code class="docutils literal notranslate"><span class="pre">block_variance</span></code>, <code class="docutils literal notranslate"><span class="pre">x_panel_*</span></code>) weight active nodes
+equally, while <code class="docutils literal notranslate"><span class="pre">sim_cv_panel</span></code> and <code class="docutils literal notranslate"><span class="pre">panel_intervals</span></code> weight by tonnes. They
+differ slightly in supersampled contact cells or with variable density.</p></li>
+</ul>
+</dd>
+<dt>Extraction test and statement</dt><dd><ul class="simple">
+<li><p>The constraining shell includes waste inside the shell. Always <code class="docutils literal notranslate"><span class="pre">combine</span></code> it
+with a cut-off step, or the statement reports classified waste. Build the block
+model with the waste domains included, so that shell cells without material
+cost nothing to mine.</p></li>
+<li><p>After <code class="docutils literal notranslate"><span class="pre">combine</span></code>, each step’s record sits under <code class="docutils literal notranslate"><span class="pre">record['parts'][i]['record']</span></code>
+(for example the shell’s strip ratio and economic parameters).</p></li>
+<li><p>Quality specifications are tested block by block and ignore blending. A cell
+that meets several products takes the one with the lowest <code class="docutils literal notranslate"><span class="pre">priority</span></code> value.</p></li>
+<li><p>For the clause 6.7 disclosure and figure, pass the Inferred cells that pass the
+extraction test to both <code class="docutils literal notranslate"><span class="pre">assess_extrapolation</span></code> and <code class="docutils literal notranslate"><span class="pre">plot_extrapolation</span></code>.</p></li>
+<li><p>A variable marked non-additive (a ratio or a modulus) is refused by
+<code class="docutils literal notranslate"><span class="pre">build_statement</span></code>. Report it per row with <code class="docutils literal notranslate"><span class="pre">multivariate.aggregate_derived</span></code>,
+which recomputes it from aggregated components.</p></li>
+</ul>
+</dd>
+<dt>Evaluation</dt><dd><ul class="simple">
+<li><p>The synthetic truths come from the same simulator family as the estimator, so
+coverage results are optimistic. Different basis seeds and assay noise reduce
+this; see <code class="docutils literal notranslate"><span class="pre">RESULTS.md</span></code>.</p></li>
+<li><p>Intervals reflect the realizations only: fixed variogram, fixed domains and
+the chosen transform.</p></li>
+<li><p>Panel intervals under-cover at their nominal levels in that study. In the run
+recorded when this guide was written, 90 % intervals of the headline arm (true
+domain, true variogram) covered about 0.79 to 0.86 of the panels depending on
+the drilling design; see <code class="docutils literal notranslate"><span class="pre">RESULTS.md</span></code> for the current run. Two
+causes dominate. With sparse drilling the normal-score transform is estimated
+from few samples (the oracle-transform arm gains most there). With dense
+drilling the observations approach <code class="docutils literal notranslate"><span class="pre">n_frequencies</span></code> and the finite basis
+takes over (the denser-basis and matched-basis arms gain most there). A
+control with the truth’s own basis and law comes within about 0.01 of nominal
+at the 90 % level, so the gap is in these two inputs, not in the interval
+computation.</p></li>
+<li><p>The geological ensemble only tilts orientations with the contacts fixed. Its
+domain probabilities are under-dispersed, and panel content intervals stay
+mostly below nominal coverage even with it.</p></li>
+</ul>
+</dd>
+</dl>
+</section>
+<section id="citing-software-versions">
+<h2>Citing software versions<a class="headerlink" href="#citing-software-versions" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">RunRecord.software_versions()</span></code> records the installed versions of gempy,
+gempy_engine, gempy_plugins, gempy_viewer, gempy_probability, numpy, scipy, torch
+and gstools, plus the Python version and platform. It records them under
+<code class="docutils literal notranslate"><span class="pre">T1-4.2(iv)</span></code> with kind <code class="docutils literal notranslate"><span class="pre">software</span></code>. Pass <code class="docutils literal notranslate"><span class="pre">packages=[...]</span></code> to record a different
+list. A package that is not installed is recorded with version <code class="docutils literal notranslate"><span class="pre">None</span></code>. Versions
+are read from package metadata, so nothing is imported.</p>
+<p>Installed metadata can lag the code in use with editable (development) installs.
+For every listed package whose module is already imported, the item therefore also
+records the module’s <code class="docutils literal notranslate"><span class="pre">__version__</span></code> and source folder in <code class="docutils literal notranslate"><span class="pre">payload['imported']</span></code>
+(nothing new is imported), and <code class="docutils literal notranslate"><span class="pre">payload['version_mismatch']</span></code> names the packages
+whose imported version differs from the metadata (ignoring local <code class="docutils literal notranslate"><span class="pre">+...</span></code> labels);
+the item summary repeats them. Cite the imported version when they differ.
+<code class="docutils literal notranslate"><span class="pre">gempy_plugins.__version__</span></code> is the plugin’s installed version; in an editable
+checkout it is frozen at install time, so reinstall (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">.</span></code>) to refresh it.</p>
+<p>Each record also carries <code class="docutils literal notranslate"><span class="pre">metadata['created_utc']</span></code> (ISO 8601) and
+<code class="docutils literal notranslate"><span class="pre">metadata['run_id']</span></code>, a random identifier set when the record is created.
+Figure captions quote the run id, so a figure can be matched to its record.
+<code class="docutils literal notranslate"><span class="pre">RunRecord.from_json</span></code> restores both. Because the run id is random, leave it out
+when comparing two records or approving test output.</p>
+<p>To cite the software in a report, quote the versions from the record and the run
+id. For example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">item</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">by_item</span><span class="p">(</span><span class="s1">'T1-4.2(iv)'</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="n">versions</span> <span class="o">=</span> <span class="n">item</span><span class="o">.</span><span class="n">payload</span><span class="p">[</span><span class="s1">'packages'</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Estimated with gempy </span><span class="si">{</span><span class="n">versions</span><span class="p">[</span><span class="s1">'gempy'</span><span class="p">]</span><span class="si">}</span><span class="s2">, gempy_engine </span><span class="si">{</span><span class="n">versions</span><span class="p">[</span><span class="s1">'gempy_engine'</span><span class="p">]</span><span class="si">}</span><span class="s2"> and "</span>
+      <span class="sa">f</span><span class="s2">"gempy_plugins </span><span class="si">{</span><span class="n">versions</span><span class="p">[</span><span class="s1">'gempy_plugins'</span><span class="p">]</span><span class="si">}</span><span class="s2"> (resource_reporting, alpha); "</span>
+      <span class="sa">f</span><span class="s2">"run </span><span class="si">{</span><span class="n">record</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s1">'run_id'</span><span class="p">]</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="n">record</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s1">'created_utc'</span><span class="p">]</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Keep <code class="docutils literal notranslate"><span class="pre">run_record.json</span></code> with the report files. <code class="docutils literal notranslate"><span class="pre">to_markdown</span></code> gives a readable
+version grouped by item ID.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="meshing_and_field_queries.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Meshing options and fixed-weight field queries</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="numerical_robustness.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Numerical robustness</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#purpose-and-disclaimer">Purpose and disclaimer</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#requirements">Requirements</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#workflow-overview">Workflow overview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-tutorial-series">The tutorial series</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#table-1-items-and-clauses">Table 1 items and clauses</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#out-of-scope">Out of scope</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conventions">Conventions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limitations-and-caveats">Limitations and caveats</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#citing-software-versions">Citing software versions</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2017-2026, Gempy Developers.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

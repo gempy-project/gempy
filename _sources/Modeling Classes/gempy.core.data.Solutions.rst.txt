@@ -31,8 +31,10 @@
    
       ~Solutions.block_solution_resolution
       ~Solutions.debug_input_data
+      ~Solutions.faults_relations
       ~Solutions.gravity
       ~Solutions.magnetics
+      ~Solutions.micro_point_results
       ~Solutions.raw_arrays
       ~Solutions.root_output
       ~Solutions.scalar_field_at_surface_points

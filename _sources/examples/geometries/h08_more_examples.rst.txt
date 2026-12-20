@@ -27,7 +27,7 @@ A set of more complex examples
 
 Importing gempy
 
-.. GENERATED FROM PYTHON SOURCE LINES 11-18
+.. GENERATED FROM PYTHON SOURCE LINES 11-17
 
 .. code-block:: Python
 
@@ -35,7 +35,6 @@ Importing gempy
     import gempy_viewer as gpv
 
     # Aux imports
-    import numpy as np
     import os
 
 
@@ -45,7 +44,7 @@ Importing gempy
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 19-38
+.. GENERATED FROM PYTHON SOURCE LINES 18-37
 
 Choose a model and load the corresponding data set in the line below
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -67,12 +66,20 @@ Model 8: Similar to Model 5
 Model 9: Parallel flat dipping layers
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 40-44
+.. GENERATED FROM PYTHON SOURCE LINES 39-41
+
+The data sets of these models ship with the GemPy examples. Their file names end in
+the number of the model.
+
+.. GENERATED FROM PYTHON SOURCE LINES 41-49
 
 .. code-block:: Python
 
 
     data_path = os.path.abspath('../..')
+    LISA_DATA = data_path + "/data/input_data/lisa_models/"
+    MODELS = ['Model 1', 'Model 2', 'Model 3', 'Model 4', 'Model 5',
+              'Model 6', 'Model 7', 'Model 8', 'Model 9']
 
 
 
@@ -82,95 +89,149 @@ Model 9: Parallel flat dipping layers
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 45-140
+
+.. GENERATED FROM PYTHON SOURCE LINES 62-63
+
+The first helper checks the name of the model and loads its data into a ``GeoModel``.
+
+.. GENERATED FROM PYTHON SOURCE LINES 63-85
 
 .. code-block:: Python
 
-    def create_example(name_model, plot_section=True):
-        """
-        Create an inter_data from one of the examples data_set
-    
-        Attr:
-            name_model (str): name of the model that you want to generate. It has to be in ['Model 1' ,'Model 2', 'Model 3', 'Model 4','Model 5' 'Model 6','Model 7',
-                              'Model 8', 'Model 9']
-            save_pickle (bool, str): Save to a pickle the interp_data object. You can pass the path as a string otherwse
-                                    the default name will be given
-            plot_section (bool)
-    
-        """
-        name_list = np.array(['Model 1', 'Model 2', 'Model 3', 'Model 4', 'Model 5', 'Model 6', 'Model 7', 'Model 8', 'Model 9'])
-        assert name_model in name_list, 'Name model must be in the following list: ' + str(name_list)
-        # Extract number of the model
-        n_model = name_model[-1]
 
-        # # Load right gempy geodata
-        geo_model = gp.create_geomodel(
+
+    def load_example(name_model):
+        """Create a GeoModel from one of the example data sets; the name is in MODELS."""
+        assert name_model in MODELS, f'Name model must be in the following list: {MODELS}'
+        n_model = name_model[-1]  # Extract number of the model
+
+        # Load the right gempy geodata
+        return gp.create_geomodel(
             project_name=name_model,
             extent=[0, 2000, 0, 2000, 0, 1600],
             resolution=[50, 50, 50],
-            refinement=6,  # * For this model is better not to use octrees because we want to see what is happening in the scalar fields
+            # For this model it is better not to use octrees, because we want to see what
+            # is happening in the scalar fields
+            refinement=6,
             importer_helper=gp.data.ImporterHelper(
-                path_to_orientations=data_path + "/data/input_data/lisa_models/foliations" + n_model + ".csv",
-                path_to_surface_points=data_path + "/data/input_data/lisa_models/interfaces" + n_model + ".csv",
+                path_to_orientations=LISA_DATA + "foliations" + n_model + ".csv",
+                path_to_surface_points=LISA_DATA + "interfaces" + n_model + ".csv",
             )
         )
 
-        # Set the right sequential pile
-        subset_list_1 = np.array(['Model 1'])
-        subset_list_2 = np.array(['Model 5', 'Model 8'])
-        subset_list_3 = np.array(['Model 2', 'Model 3', 'Model 9', 'Model 6'])
-        subset_list_4 = np.array(['Model 7'])
-    
-        ### Model 1 - Discordant layering ###
-        if name_model in subset_list_1:
-            gp.map_stack_to_surfaces(
-                gempy_model=geo_model,
-                mapping_object={
-                    "Strat_Series_1": ('Sandstone', 'Siltstone', 'Shale'),
-                    "Strat_Series_2": ('Sandstone2', 'Siltstone2', 'Shale2')
-                },
-            )
-        ### Model 5 - One normal Fault ###
-        ### Model 8 - ###
-        elif name_model in subset_list_2:
-            gp.map_stack_to_surfaces(
-                gempy_model=geo_model,
-                mapping_object={
-                "Fault_Series": 'Main_Fault',
-                "Strat_Series": ('Sandstone', 'Siltstone', 'Shale', 'Sandstone_2', 'Schist', 'Gneiss')
-                },
-            )
-        
-            gp.set_is_fault(geo_model, ['Fault_Series'])
-        
-        elif name_model in subset_list_3:
-            ### Model 2 - Aufwölbung (durch Salzstock?) ###
-            ### Model 3+9 - Parallele NNE Schichtung ohne Verwerfung ###
-            ### Model 6 - Mulde ###
-            gp.map_stack_to_surfaces(
-                gempy_model=geo_model,
-                mapping_object={
-                "Strat_Series": ('Sandstone', 'Siltstone', 'Shale', 'Sandstone_2', 'Schist', 'Gneiss')
-                },
-            )
-        elif name_model in subset_list_4:
-            ### Model 7 - Graben ###
-            gp.map_stack_to_surfaces(
-                gempy_model=geo_model,
-                mapping_object={
-                "Fault_1": 'Fault_1', "Fault_2": 'Fault_2',
-                "Strat_Series": ('Sandstone', 'Siltstone', 'Shale', 'Sandstone_2', 'Schist', 'Gneiss')
-                },
-            )
-        
-            gp.set_is_fault(geo_model, ['Fault_1', 'Fault_2'])
-        else:
-            print('You would never reach this point. Look for the bug')
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 86-91
+
+Each model needs its sequential pile: which surfaces form which series. Model 1 has
+two discordant series. Models 5 and 8 have one normal fault and Model 7, a graben,
+has two. Models 2, 3, 6 and 9 share a single series: Model 2 is an uplift (perhaps
+over a salt dome), Models 3 and 9 are parallel NNE layering without a fault and
+Model 6 is a syncline.
+
+.. GENERATED FROM PYTHON SOURCE LINES 91-101
+
+.. code-block:: Python
+
+
+    strata = ('Sandstone', 'Siltstone', 'Shale', 'Sandstone_2', 'Schist', 'Gneiss')
+    discordant = {
+        "Strat_Series_1": ('Sandstone', 'Siltstone', 'Shale'),
+        "Strat_Series_2": ('Sandstone2', 'Siltstone2', 'Shale2'),
+    }
+    one_fault = {"Fault_Series": 'Main_Fault', "Strat_Series": strata}
+    graben = {"Fault_1": 'Fault_1', "Fault_2": 'Fault_2', "Strat_Series": strata}
+    one_series = {"Strat_Series": strata}
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 102-103
+
+Each model then gets its pile and the list of its fault series.
+
+.. GENERATED FROM PYTHON SOURCE LINES 103-115
+
+.. code-block:: Python
+
+
+    PILES = {
+        'Model 1': (discordant, []),
+        'Model 2': (one_series, []),
+        'Model 3': (one_series, []),
+        'Model 5': (one_fault, ['Fault_Series']),
+        'Model 6': (one_series, []),
+        'Model 7': (graben, ['Fault_1', 'Fault_2']),
+        'Model 8': (one_fault, ['Fault_Series']),
+        'Model 9': (one_series, []),
+    }
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 116-117
+
+``set_pile`` maps the series of a model to its surfaces and marks its faults.
+
+.. GENERATED FROM PYTHON SOURCE LINES 117-129
+
+.. code-block:: Python
+
+
+
+    def set_pile(geo_model, name_model):
+        """Set the right sequential pile of one example model."""
+        if name_model not in PILES:
+            raise ValueError('You would never reach this point. Look for the bug')
+        mapping, faults = PILES[name_model]
+        gp.map_stack_to_surfaces(gempy_model=geo_model, mapping_object=mapping)
+        if faults:
+            gp.set_is_fault(geo_model, faults)
+
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 130-132
+
+``create_example`` loads a model, sets its pile and computes it. With
+``plot_section=True`` it also plots the middle section and the 3D view.
+
+.. GENERATED FROM PYTHON SOURCE LINES 132-155
+
+.. code-block:: Python
+
+
+
+    def create_example(name_model, plot_section=True):
+        """Compute one example model and, if asked, plot it."""
+        geo_model = load_example(name_model)
+        set_pile(geo_model, name_model)
 
         # Interpolation and Computation
         gp.compute_model(
             gempy_model=geo_model,
-            engine_config=gp.data.GemPyEngineConfig(backend=gp.data.AvailableBackends.PYTORCH)
+            engine_config=gp.data.GemPyEngineConfig(
+                backend=gp.data.AvailableBackends.PYTORCH
+            )
         )
 
         if plot_section is True:
@@ -188,12 +249,12 @@ Model 9: Parallel flat dipping layers
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 141-143
+.. GENERATED FROM PYTHON SOURCE LINES 159-161
 
 Discordant layering 1
 =====================
 
-.. GENERATED FROM PYTHON SOURCE LINES 143-146
+.. GENERATED FROM PYTHON SOURCE LINES 161-164
 
 .. code-block:: Python
 
@@ -203,24 +264,38 @@ Discordant layering 1
 
 
 
-.. image-sg:: /examples/geometries/images/sphx_glr_h08_more_examples_001.png
-   :alt: h08 more examples
-   :srcset: /examples/geometries/images/sphx_glr_h08_more_examples_001.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /examples/geometries/images/sphx_glr_h08_more_examples_001.png
+        :alt: h08 more examples
+        :srcset: /examples/geometries/images/sphx_glr_h08_more_examples_001.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/examples/geometries/images/sphx_glr_h08_more_examples_001.vtksz
+
 
 .. image-sg:: /examples/geometries/images/sphx_glr_h08_more_examples_002.png
    :alt: Cell Number: mid Direction: y
    :srcset: /examples/geometries/images/sphx_glr_h08_more_examples_002.png
    :class: sphx-glr-single-img
 
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
 
 
 .. raw:: html
@@ -288,12 +363,12 @@ Discordant layering 1
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 147-149
+.. GENERATED FROM PYTHON SOURCE LINES 165-167
 
 Discordant layering 2
 =====================
 
-.. GENERATED FROM PYTHON SOURCE LINES 149-152
+.. GENERATED FROM PYTHON SOURCE LINES 167-170
 
 .. code-block:: Python
 
@@ -303,10 +378,32 @@ Discordant layering 2
 
 
 
-.. image-sg:: /examples/geometries/images/sphx_glr_h08_more_examples_003.png
-   :alt: h08 more examples
-   :srcset: /examples/geometries/images/sphx_glr_h08_more_examples_003.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /examples/geometries/images/sphx_glr_h08_more_examples_003.png
+        :alt: h08 more examples
+        :srcset: /examples/geometries/images/sphx_glr_h08_more_examples_003.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/examples/geometries/images/sphx_glr_h08_more_examples_003.vtksz
+
 
 .. image-sg:: /examples/geometries/images/sphx_glr_h08_more_examples_004.png
    :alt: Cell Number: mid Direction: y
@@ -318,9 +415,6 @@ Discordant layering 2
 
  .. code-block:: none
 
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
     Chunking done: 6 chunks
     Chunking done: 9 chunks
 
@@ -383,12 +477,12 @@ Discordant layering 2
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 153-155
+.. GENERATED FROM PYTHON SOURCE LINES 171-173
 
 Discordant layering 3
 =====================
 
-.. GENERATED FROM PYTHON SOURCE LINES 155-158
+.. GENERATED FROM PYTHON SOURCE LINES 173-176
 
 .. code-block:: Python
 
@@ -398,10 +492,32 @@ Discordant layering 3
 
 
 
-.. image-sg:: /examples/geometries/images/sphx_glr_h08_more_examples_005.png
-   :alt: h08 more examples
-   :srcset: /examples/geometries/images/sphx_glr_h08_more_examples_005.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /examples/geometries/images/sphx_glr_h08_more_examples_005.png
+        :alt: h08 more examples
+        :srcset: /examples/geometries/images/sphx_glr_h08_more_examples_005.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/examples/geometries/images/sphx_glr_h08_more_examples_005.vtksz
+
 
 .. image-sg:: /examples/geometries/images/sphx_glr_h08_more_examples_006.png
    :alt: Cell Number: mid Direction: y
@@ -413,9 +529,6 @@ Discordant layering 3
 
  .. code-block:: none
 
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
     Chunking done: 6 chunks
 
 
@@ -477,12 +590,12 @@ Discordant layering 3
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 159-161
+.. GENERATED FROM PYTHON SOURCE LINES 177-179
 
 One normal Fault 1
 ==================
 
-.. GENERATED FROM PYTHON SOURCE LINES 161-164
+.. GENERATED FROM PYTHON SOURCE LINES 179-182
 
 .. code-block:: Python
 
@@ -492,10 +605,32 @@ One normal Fault 1
 
 
 
-.. image-sg:: /examples/geometries/images/sphx_glr_h08_more_examples_007.png
-   :alt: h08 more examples
-   :srcset: /examples/geometries/images/sphx_glr_h08_more_examples_007.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /examples/geometries/images/sphx_glr_h08_more_examples_007.png
+        :alt: h08 more examples
+        :srcset: /examples/geometries/images/sphx_glr_h08_more_examples_007.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/examples/geometries/images/sphx_glr_h08_more_examples_007.vtksz
+
 
 .. image-sg:: /examples/geometries/images/sphx_glr_h08_more_examples_008.png
    :alt: Cell Number: mid Direction: y
@@ -507,9 +642,6 @@ One normal Fault 1
 
  .. code-block:: none
 
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
     Chunking done: 7 chunks
 
 
@@ -583,12 +715,12 @@ One normal Fault 1
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 165-167
+.. GENERATED FROM PYTHON SOURCE LINES 183-185
 
 Fold
 ====
 
-.. GENERATED FROM PYTHON SOURCE LINES 167-170
+.. GENERATED FROM PYTHON SOURCE LINES 185-188
 
 .. code-block:: Python
 
@@ -598,10 +730,32 @@ Fold
 
 
 
-.. image-sg:: /examples/geometries/images/sphx_glr_h08_more_examples_009.png
-   :alt: h08 more examples
-   :srcset: /examples/geometries/images/sphx_glr_h08_more_examples_009.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /examples/geometries/images/sphx_glr_h08_more_examples_009.png
+        :alt: h08 more examples
+        :srcset: /examples/geometries/images/sphx_glr_h08_more_examples_009.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/examples/geometries/images/sphx_glr_h08_more_examples_009.vtksz
+
 
 .. image-sg:: /examples/geometries/images/sphx_glr_h08_more_examples_010.png
    :alt: Cell Number: mid Direction: y
@@ -613,9 +767,6 @@ Fold
 
  .. code-block:: none
 
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
     Chunking done: 7 chunks
     Chunking done: 7 chunks
 
@@ -678,12 +829,12 @@ Fold
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 171-173
+.. GENERATED FROM PYTHON SOURCE LINES 189-191
 
 Graben
 ======
 
-.. GENERATED FROM PYTHON SOURCE LINES 173-176
+.. GENERATED FROM PYTHON SOURCE LINES 191-194
 
 .. code-block:: Python
 
@@ -693,10 +844,32 @@ Graben
 
 
 
-.. image-sg:: /examples/geometries/images/sphx_glr_h08_more_examples_011.png
-   :alt: h08 more examples
-   :srcset: /examples/geometries/images/sphx_glr_h08_more_examples_011.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /examples/geometries/images/sphx_glr_h08_more_examples_011.png
+        :alt: h08 more examples
+        :srcset: /examples/geometries/images/sphx_glr_h08_more_examples_011.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/examples/geometries/images/sphx_glr_h08_more_examples_011.vtksz
+
 
 .. image-sg:: /examples/geometries/images/sphx_glr_h08_more_examples_012.png
    :alt: Cell Number: mid Direction: y
@@ -708,9 +881,6 @@ Graben
 
  .. code-block:: none
 
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
     Chunking done: 19 chunks
     Chunking done: 21 chunks
     Chunking done: 10 chunks
@@ -798,12 +968,12 @@ Graben
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 177-179
+.. GENERATED FROM PYTHON SOURCE LINES 195-197
 
 One normal Fault 2
 ===================
 
-.. GENERATED FROM PYTHON SOURCE LINES 179-182
+.. GENERATED FROM PYTHON SOURCE LINES 197-200
 
 .. code-block:: Python
 
@@ -813,10 +983,32 @@ One normal Fault 2
 
 
 
-.. image-sg:: /examples/geometries/images/sphx_glr_h08_more_examples_013.png
-   :alt: h08 more examples
-   :srcset: /examples/geometries/images/sphx_glr_h08_more_examples_013.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /examples/geometries/images/sphx_glr_h08_more_examples_013.png
+        :alt: h08 more examples
+        :srcset: /examples/geometries/images/sphx_glr_h08_more_examples_013.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/examples/geometries/images/sphx_glr_h08_more_examples_013.vtksz
+
 
 .. image-sg:: /examples/geometries/images/sphx_glr_h08_more_examples_014.png
    :alt: Cell Number: mid Direction: y
@@ -828,9 +1020,6 @@ One normal Fault 2
 
  .. code-block:: none
 
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
     Chunking done: 11 chunks
     Chunking done: 13 chunks
     Chunking done: 7 chunks
@@ -906,12 +1095,12 @@ One normal Fault 2
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 183-185
+.. GENERATED FROM PYTHON SOURCE LINES 201-203
 
 Horizontal tilted
 =================
 
-.. GENERATED FROM PYTHON SOURCE LINES 185-188
+.. GENERATED FROM PYTHON SOURCE LINES 203-206
 
 .. code-block:: Python
 
@@ -921,10 +1110,32 @@ Horizontal tilted
 
 
 
-.. image-sg:: /examples/geometries/images/sphx_glr_h08_more_examples_015.png
-   :alt: h08 more examples
-   :srcset: /examples/geometries/images/sphx_glr_h08_more_examples_015.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /examples/geometries/images/sphx_glr_h08_more_examples_015.png
+        :alt: h08 more examples
+        :srcset: /examples/geometries/images/sphx_glr_h08_more_examples_015.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/examples/geometries/images/sphx_glr_h08_more_examples_015.vtksz
+
 
 .. image-sg:: /examples/geometries/images/sphx_glr_h08_more_examples_016.png
    :alt: Cell Number: mid Direction: y
@@ -936,9 +1147,6 @@ Horizontal tilted
 
  .. code-block:: none
 
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
     Chunking done: 6 chunks
 
 
@@ -1000,7 +1208,7 @@ Horizontal tilted
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 189-193
+.. GENERATED FROM PYTHON SOURCE LINES 207-212
 
 .. code-block:: Python
 
@@ -1016,9 +1224,10 @@ Horizontal tilted
 
 
 
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 26.999 seconds)
+   **Total running time of the script:** (0 minutes 26.578 seconds)
 
 
 .. _sphx_glr_download_examples_geometries_h08_more_examples.py:

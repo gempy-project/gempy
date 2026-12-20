@@ -42,6 +42,8 @@
       ~StructuralGroup.id
       ~StructuralGroup.is_fault
       ~StructuralGroup.is_lithology
+      ~StructuralGroup.mesh_source
+      ~StructuralGroup.null_space
       ~StructuralGroup.number_of_elements
       ~StructuralGroup.number_of_orientations
       ~StructuralGroup.number_of_points

@@ -23,10 +23,10 @@ Model 3 - Recumbent Fold
 
 Modeling a recumbent fold
 
-This script demonstrates how to create a geological model of a recumbent fold using GemPy,
-a Python-based, open-source library for implicit geological modeling.
+This script demonstrates how to create a geological model of a recumbent fold using
+GemPy, a Python-based, open-source library for implicit geological modeling.
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-17
+.. GENERATED FROM PYTHON SOURCE LINES 10-16
 
 .. code-block:: Python
 
@@ -35,7 +35,6 @@ a Python-based, open-source library for implicit geological modeling.
     import gempy as gp
     import gempy_viewer as gpv
 
-    # sphinx_gallery_thumbnail_number = 2
 
 
 
@@ -44,13 +43,13 @@ a Python-based, open-source library for implicit geological modeling.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-21
+.. GENERATED FROM PYTHON SOURCE LINES 17-20
 
 Generate the model
 -------------------
 Define the path to the input data
 
-.. GENERATED FROM PYTHON SOURCE LINES 21-45
+.. GENERATED FROM PYTHON SOURCE LINES 20-35
 
 .. code-block:: Python
 
@@ -69,7 +68,28 @@ Define the path to the input data
         )
     )
 
-    # Map geological series to surfaces
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Surface points hash:  16bd39d19892d9a70aa41b1141f130894de6a36910f27e98ec712351f9373ce2
+    Orientations hash:  1d12a150cd6f3faa81b8bbebc167ba69de4ac85fc524b771bd97ce94eb2a3e60
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 36-37
+
+Map the geological series to surfaces, then compute the model.
+
+.. GENERATED FROM PYTHON SOURCE LINES 37-45
+
+.. code-block:: Python
+
     gp.map_stack_to_surfaces(
         gempy_model=geo_model,
         mapping_object={"Strat_Series": ('rock2', 'rock1')}
@@ -86,11 +106,6 @@ Define the path to the input data
 
  .. code-block:: none
 
-    Surface points hash:  16bd39d19892d9a70aa41b1141f130894de6a36910f27e98ec712351f9373ce2
-    Orientations hash:  1d12a150cd6f3faa81b8bbebc167ba69de4ac85fc524b771bd97ce94eb2a3e60
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
     Chunking done: 29 chunks
     Chunking done: 14 chunks
     Chunking done: 6 chunks
@@ -130,7 +145,7 @@ Plot the initial input data in the y direction, without computed results
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a2815bf50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fda21ac10d0>
 
 
 
@@ -158,7 +173,7 @@ Plot the computed result in the y direction, with data
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a193b52d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fda20425ed0>
 
 
 
@@ -168,17 +183,41 @@ Plot the computed result in the y direction, with data
 -----------------
 Display the computed model in 3D
 
-.. GENERATED FROM PYTHON SOURCE LINES 59-59
+.. GENERATED FROM PYTHON SOURCE LINES 59-61
 
 .. code-block:: Python
 
     gpv.plot_3d(geo_model, show_lith=True, show_boundaries=True, ve=None)
 
 
-.. image-sg:: /examples/geometries/images/sphx_glr_c03_recumbent_fold_003.png
-   :alt: c03 recumbent fold
-   :srcset: /examples/geometries/images/sphx_glr_c03_recumbent_fold_003.png
-   :class: sphx-glr-single-img
+
+
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /examples/geometries/images/sphx_glr_c03_recumbent_fold_003.png
+        :alt: c03 recumbent fold
+        :srcset: /examples/geometries/images/sphx_glr_c03_recumbent_fold_003.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/examples/geometries/images/sphx_glr_c03_recumbent_fold_003.vtksz
+
 
 
 .. rst-class:: sphx-glr-script-out
@@ -186,14 +225,14 @@ Display the computed model in 3D
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f99f72a7930>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fda2066d390>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.830 seconds)
+   **Total running time of the script:** (0 minutes 4.897 seconds)
 
 
 .. _sphx_glr_download_examples_geometries_c03_recumbent_fold.py:

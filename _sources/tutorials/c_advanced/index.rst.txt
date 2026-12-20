@@ -5,8 +5,15 @@
 Advanced
 --------
 
-Tutorials on GemPy plugins and examples of using GemPy for specific workflows, building
-on the Fundamentals section.
+What else a GemPy model can do: centered grids and forward gravity, topology, gradients
+on the PyTorch backend, finite faults, field queries without a new solve, data exchange
+with ``subsurface``, and a MODFLOW 6 simulation.
+
+.. container:: gp-section-meta
+
+   **Needs:** core GemPy for most pages; the others list ``gempy_plugins``,
+   ``subsurface`` or ``flopy`` in their Requirements box.
+
 
 .. raw:: html
 
@@ -55,23 +62,6 @@ on the Fundamentals section.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Domain-aware kriging and simulation with GSTools, respecting a model&#x27;s lithology and fault-block boundaries.">
-
-.. only:: html
-
-  .. image:: /tutorials/c_advanced/images/thumb/sphx_glr_c03_kriging_thumb.png
-    :alt:
-
-  :doc:`/tutorials/c_advanced/c03_kriging`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Populating a Structural Model with Properties</div>
-    </div>
-
-
-.. raw:: html
-
     <div class="sphx-glr-thumbcontainer" tooltip="Extracting adjacency graphs and topology relationships from a computed model">
 
 .. only:: html
@@ -87,6 +77,91 @@ on the Fundamentals section.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="GemPy can compute a model with PyTorch and return the derivatives of any result with respect to the input data. This page computes the depth of a contact in a well. It finds the input points that control it, and moves one so the contact meets a logged depth. Gradients are the basis of model fitting, sensitivity studies and Bayesian inference.">
+
+.. only:: html
+
+  .. image:: /tutorials/c_advanced/images/thumb/sphx_glr_e05_gradients_and_pytorch_thumb.png
+    :alt:
+
+  :doc:`/tutorials/c_advanced/e05_gradients_and_pytorch`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Gradients with the PyTorch backend</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A GemPy fault normally cuts the whole model, with the same offset everywhere. Real faults end: their throw dies out toward a tip line. This page builds one synthetic normal fault twice, as an infinite and as a finite fault (``gp.data.FiniteFault``). It shows how the offset fades, the taper options, the slip multiplier and the limits of the method.">
+
+.. only:: html
+
+  .. image:: /tutorials/c_advanced/images/thumb/sphx_glr_f06_finite_faults_thumb.png
+    :alt:
+
+  :doc:`/tutorials/c_advanced/f06_finite_faults`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Finite faults</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="After gp.compute_model the interpolation weights are known. gp.prepare_field_evaluator keeps them and evaluates the fields at any points you give it, without changing the grid or solving again. This page classifies drillhole samples, a fine section and random points that way. It checks the answers against the model and times them against a new solve.">
+
+.. only:: html
+
+  .. image:: /tutorials/c_advanced/images/thumb/sphx_glr_g07_field_queries_thumb.png
+    :alt:
+
+  :doc:`/tutorials/c_advanced/g07_field_queries`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Querying fields without a new solve</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="GemPy reads drillholes and writes results through subsurface, a library of geoscience data structures. This page takes logged drillholes to a GemPy model and out to files that other tools open. It reads each file back, so you see what survives the round trip.">
+
+.. only:: html
+
+  .. image:: /tutorials/c_advanced/images/thumb/sphx_glr_h08_subsurface_io_thumb.png
+    :alt:
+
+  :doc:`/tutorials/c_advanced/h08_subsurface_io`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Data exchange with subsurface</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A groundwater model needs the geology of every cell. This page turns a small faulted GemPy model into a steady-state MODFLOW 6 simulation with flopy, runs it, and reads heads and flow. It shows how the throw of a fault controls the flow across it, and exports a tetrahedral mesh of the model for unstructured simulators.">
+
+.. only:: html
+
+  .. image:: /tutorials/c_advanced/images/thumb/sphx_glr_i09_meshes_to_modflow_thumb.png
+    :alt:
+
+  :doc:`/tutorials/c_advanced/i09_meshes_to_modflow`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">From a GemPy model to a MODFLOW 6 simulation</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -99,6 +174,10 @@ on the Fundamentals section.
 
    /tutorials/c_advanced/a01_cell_selection
    /tutorials/c_advanced/b02_gravity
-   /tutorials/c_advanced/c03_kriging
    /tutorials/c_advanced/d04_topology
+   /tutorials/c_advanced/e05_gradients_and_pytorch
+   /tutorials/c_advanced/f06_finite_faults
+   /tutorials/c_advanced/g07_field_queries
+   /tutorials/c_advanced/h08_subsurface_io
+   /tutorials/c_advanced/i09_meshes_to_modflow
 

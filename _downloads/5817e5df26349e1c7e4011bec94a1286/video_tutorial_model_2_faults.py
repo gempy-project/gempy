@@ -5,16 +5,19 @@ Video Tutorial "code-along": Faults
 
 
 # %%
-# This tutorial demonstrates step-by-step how to add faults to our geological models created with `gempy`.
-# It follows the Video tutorial series available on the [gempy YouTube channel](https://www.youtube.com/@GemPy3D).
-# Please follow the first part of the tutorial to learn the basics of modeling with gempy before diving into this tutorial.
+# This tutorial demonstrates step-by-step how to add faults to our geological models
+# created with `gempy`. It follows the Video tutorial series available on the
+# `gempy YouTube channel <https://www.youtube.com/@GemPy3D>`_. Please follow the first
+# part of the tutorial to learn the basics of modeling with gempy before diving into
+# this tutorial.
 
 
 # %%
 # Video tutorial faults: Introduction
 # """"""""""""""""""""""""""""""""""""
 #
-# The first video introduces the concept of modeling faults with GemPy - please view online before starting the tutorial.
+# The first video introduces the concept of modeling faults with GemPy - please view
+# online before starting the tutorial.
 #
 # 
 
@@ -38,6 +41,17 @@ import gempy as gp
 import gempy_viewer as gpv
 import numpy as np
 
+# sphinx_gallery_start_ignore
+import matplotlib.pyplot as plt
+
+
+def legend_outside():
+    """Move the input-data legend of the last 2D plot to the right of the section."""
+    legend = plt.gcf().axes[0].get_legend()
+    legend.set_loc("upper left")
+    legend.set_bbox_to_anchor((1.01, 1.0))
+# sphinx_gallery_end_ignore
+
 
 # %%
 
@@ -55,7 +69,9 @@ geo_model = gp.create_geomodel(
     resolution=[90,30,30],
     importer_helper=gp.data.ImporterHelper(
         path_to_orientations=path_to_data + "tutorial_model_faults_1_orientations.csv",
-        path_to_surface_points=path_to_data + "tutorial_model_faults_1_surface_points.csv"
+        path_to_surface_points=(
+            path_to_data + "tutorial_model_faults_1_surface_points.csv"
+        )
     )
 )
 
@@ -114,7 +130,7 @@ gpv.plot_2d(geo_model, show_scalar=True, show_lith=False, series_n=2)
 
 # %%
 # Video tutorial 9: Fault relations
-# """"""""""""""""""""""""""""
+# """""""""""""""""""""""""""""""""
 
 # %%
 # .. raw:: html
@@ -129,31 +145,52 @@ gpv.plot_2d(geo_model, show_scalar=True, show_lith=False, series_n=2)
 # 
 # 
 
-# ***Warning***: In the following section we will make several changes to the existing model. This includes adding new elements, groups, surface points and orientation and reordering the structural frame. Executing these cells more than once can lead to errors as things will be added twice. 
+# %%
+# .. warning::
+#    In the following section we will make several changes to the existing model.
+#    This includes adding new elements, groups, surface points and orientation and
+#    reordering the structural frame. Executing these cells more than once can lead to
+#    errors as things will be added twice.
 
 # %%
 
 
-# Creating a new strucutral element with surface point and orientation data
+# First, the surface points and the orientation of a new fault element
+fault0_points = gp.data.SurfacePointsTable.from_arrays(
+    x=np.array([2750, 2750, 2750]),
+    y=np.array([0, 500, 1000]),
+    z=np.array([400, 400, 400]),
+    names=['fault0']*3
+)
+
+fault0_orientation = gp.data.OrientationsTable.from_arrays(
+    x=np.array([2750]),
+    y=np.array([500]),
+    z=np.array([400]),
+    G_x=np.array([0.8]),
+    G_y=np.array([0]),
+    G_z=np.array([0.6]),
+    names=['fault0']
+)
+
+# %%
+# They are combined into a new structural element.
+
+# %%
+
+# Creating a new structural element with surface point and orientation data
 new_element = gp.data.StructuralElement(
     name='fault0',
     color=next(geo_model.structural_frame.color_generator),
-    surface_points=gp.data.SurfacePointsTable.from_arrays(
-        x=np.array([2750, 2750, 2750]),
-        y=np.array([0, 500, 1000]),
-        z=np.array([400, 400, 400]),
-        names=['fault0']*3
-    ),
-    orientations=gp.data.OrientationsTable.from_arrays(
-        x=np.array([2750]),
-        y=np.array([500]),
-        z=np.array([400]),
-        G_x=np.array([0.8]),
-        G_y=np.array([0]),
-        G_z=np.array([0.6]),
-        names=['fault0']
-        )
+    surface_points=fault0_points,
+    orientations=fault0_orientation
 )
+
+# %%
+# Next, a new structural group that contains the new element, inserted into the
+# structural frame at first position (index 0).
+
+# %%
 
 # Creating a new structural group that contains the new element
 group_fault0 = gp.data.StructuralGroup(
@@ -176,7 +213,7 @@ gp.set_is_fault(geo_model, ["Fault_Series0"])
 # %%
 
 
-# Add additional information for exisitng elements on other side of fault
+# Add additional information for existing elements on other side of fault
 gp.add_surface_points(
     geo_model=geo_model,
     x=[2950, 2950, 2950],
@@ -185,6 +222,12 @@ gp.add_surface_points(
     elements_names=['rock2']*3
 );
 
+# %%
+# The same for the two other elements.
+
+# %%
+
+# ... for rock1
 gp.add_surface_points(
     geo_model=geo_model,
     x=[2950, 2950, 2950],
@@ -193,6 +236,9 @@ gp.add_surface_points(
     elements_names=['rock1']*3
 );
 
+# %%
+
+# ... for rock3
 gp.add_surface_points(
     geo_model=geo_model,
     x=[2950, 2950, 2950],
@@ -205,8 +251,12 @@ gp.add_surface_points(
 # %%
 
 
-# Display input data with the new fault and the additional input data for the other elements
+# Display input data with the new fault and the additional input data
+# for the other elements
 gpv.plot_2d(geo_model, show_data=True, show_boundaries=False, show_lith=False)
+# sphinx_gallery_start_ignore
+legend_outside()
+# sphinx_gallery_end_ignore
 
 
 # %%
@@ -221,6 +271,9 @@ gp.compute_model(geo_model)
 
 # Display the new result
 gpv.plot_2d(geo_model)
+# sphinx_gallery_start_ignore
+legend_outside()
+# sphinx_gallery_end_ignore
 
 
 # %%
@@ -253,6 +306,9 @@ gp.compute_model(geo_model)
 
 # Display the new result
 gpv.plot_2d(geo_model)
+# sphinx_gallery_start_ignore
+legend_outside()
+# sphinx_gallery_end_ignore
 
 
 # %%
@@ -283,11 +339,14 @@ gp.compute_model(geo_model)
 
 # Display result
 gpv.plot_2d(geo_model)
+# sphinx_gallery_start_ignore
+legend_outside()
+# sphinx_gallery_end_ignore
 
 
 # %%
 # Video tutorial 10: Fault groups and cross-cutting faults
-# """"""""""""""""""""""""""""""""""""
+# """"""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 # %%
 # .. raw:: html
@@ -312,7 +371,9 @@ geo_model_cross = gp.create_geomodel(
     resolution=[50,25,50],
     importer_helper=gp.data.ImporterHelper(
         path_to_orientations=path_to_data + "tutorial_model_faults_2_orientations.csv",
-        path_to_surface_points=path_to_data + "tutorial_model_faults_2_surface_points.csv"
+        path_to_surface_points=(
+            path_to_data + "tutorial_model_faults_2_surface_points.csv"
+        )
     )
 )
 
@@ -378,9 +439,7 @@ gp.compute_model(geo_model_cross)
 # %%
 
 
-# Display reusult on cross section
+# Display result on cross section
 gpv.plot_2d(geo_model_cross)
 
-
-# sphinx_gallery_thumbnail_number = -1
-
+# sphinx_gallery_thumbnail_number = 2

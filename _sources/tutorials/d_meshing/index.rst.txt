@@ -1,0 +1,129 @@
+
+
+.. _sphx_glr_tutorials_d_meshing:
+
+Meshes from GemPy models
+------------------------
+
+How GemPy turns its scalar fields into meshes: the octree the model is evaluated on,
+surface meshes from dual contouring, watertight and joint meshes, tetrahedral volume
+meshes, and the volumes and tonnages they give.
+
+.. container:: gp-section-meta
+
+   **Needs:** core GemPy; the volume meshes use ``gempy_plugins`` (``mmgpy`` for
+   remeshing). **Reference:** :doc:`/meshing_and_field_queries`.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Before any mesh exists, GemPy evaluates the model on an octree. Coarse cells cover the whole extent, and only cells that touch a contact or a fault are split into eight. This page builds the octree of a small faulted model level by level. It shows which cells refine and why, what each level costs, and how the result compares with a regular grid.">
+
+.. only:: html
+
+  .. image:: /tutorials/d_meshing/images/thumb/sphx_glr_a01_octrees_thumb.png
+    :alt:
+
+  :doc:`/tutorials/d_meshing/a01_octrees`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Octrees: how GemPy evaluates a model</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="GemPy turns every scalar field into a triangle mesh by dual contouring on an octree. This page builds those meshes step by step on a small folded, faulted model. It covers octree levels, the refinement, triangulation and masking options, triangle quality, and marching cubes for comparison. Contact meshes bound the resource domains, so their accuracy reaches every domain volume.">
+
+.. only:: html
+
+  .. image:: /tutorials/d_meshing/images/thumb/sphx_glr_b02_surface_meshes_thumb.png
+    :alt:
+
+  :doc:`/tutorials/d_meshing/b02_surface_meshes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Surface meshes by dual contouring</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A horizon mesh is useful for volumes only if it meets the fault and the model boundary without gaps. This page compares GemPy&#x27;s five overlap modes on a faulted layered model. It counts the open edges of every surface and reads the extraction reports. It then closes the meshes into shells and measures the volume of a unit: the number that becomes tonnes in a resource estimate.">
+
+.. only:: html
+
+  .. image:: /tutorials/d_meshing/images/thumb/sphx_glr_c03_watertight_and_joint_meshes_thumb.png
+    :alt:
+
+  :doc:`/tutorials/d_meshing/c03_watertight_and_joint_meshes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Watertight and joint meshes</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A simulation, a geomechanical study or a check of unit volumes needs closed volumes, not surfaces. This page builds a conforming tetrahedral mesh of the copper model, step by step. A background grid is cut by the fault, then by the horizons, then optionally improved by MMG. Every tetrahedron knows its unit and fault block. The mesh therefore gives domain volumes to check a block model against.">
+
+.. only:: html
+
+  .. image:: /tutorials/d_meshing/images/thumb/sphx_glr_d04_tetrahedral_volume_meshes_thumb.png
+    :alt:
+
+  :doc:`/tutorials/d_meshing/d04_tetrahedral_volume_meshes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Tetrahedral volume meshes</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Tonnes are volume times density, so every resource number starts from a volume. This page measures the volume of each unit of the synthetic copper project on two supports, tetrahedra and block-model cells, with closed shells as a closure check. It shows where the cell volumes differ and how large that difference is in tonnes and contained Cu above the CP&#x27;s cut-off.">
+
+.. only:: html
+
+  .. image:: /tutorials/d_meshing/images/thumb/sphx_glr_e05_volumes_and_tonnage_thumb.png
+    :alt:
+
+  :doc:`/tutorials/d_meshing/e05_volumes_and_tonnage`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Volumes and tonnage</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /tutorials/d_meshing/a01_octrees
+   /tutorials/d_meshing/b02_surface_meshes
+   /tutorials/d_meshing/c03_watertight_and_joint_meshes
+   /tutorials/d_meshing/d04_tetrahedral_volume_meshes
+   /tutorials/d_meshing/e05_volumes_and_tonnage
+

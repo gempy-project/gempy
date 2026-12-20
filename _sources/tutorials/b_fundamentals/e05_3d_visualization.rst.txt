@@ -55,12 +55,29 @@ This model is a graben: two parallel normal faults offsetting the same stack of
 stratigraphic layers, producing a down-dropped block between them -- a distinctly
 3D structure that's worth looking at from more than one angle.
 
-.. GENERATED FROM PYTHON SOURCE LINES 30-57
+.. GENERATED FROM PYTHON SOURCE LINES 30-35
 
 .. code-block:: Python
 
     data_path = 'https://raw.githubusercontent.com/cgre-aachen/gempy_data/master/'
     path_to_data = data_path + "/data/input_data/lisa_models/"
+    hash_points = "8c72af50fc56389b620c6458a6af23915b121b5e655b3ce179a790636dc529a5"
+    hash_orientations = "87cf30b08b5be03b38c5e6d288fa7bb8855263704efb62c7c3cd77673eaae96d"
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 36-37
+
+``create_geomodel`` downloads both CSV files and checks them against the hashes:
+
+.. GENERATED FROM PYTHON SOURCE LINES 39-52
+
+.. code-block:: Python
 
     geo_model = gp.create_geomodel(
         project_name="Graben",
@@ -70,21 +87,10 @@ stratigraphic layers, producing a down-dropped block between them -- a distinctl
         importer_helper=gp.data.ImporterHelper(
             path_to_orientations=path_to_data + "foliations7.csv",
             path_to_surface_points=path_to_data + "interfaces7.csv",
-            hash_surface_points="8c72af50fc56389b620c6458a6af23915b121b5e655b3ce179a790636dc529a5",
-            hash_orientations="87cf30b08b5be03b38c5e6d288fa7bb8855263704efb62c7c3cd77673eaae96d"
+            hash_surface_points=hash_points,
+            hash_orientations=hash_orientations,
         )
     )
-
-    gp.map_stack_to_surfaces(
-        gempy_model=geo_model,
-        mapping_object={
-            "Fault_1"     : 'Fault_1',
-            "Fault_2"     : 'Fault_2',
-            "Strat_Series": ('Sandstone', 'Siltstone', 'Shale', 'Sandstone_2', 'Schist', 'Gneiss')
-        }
-    )
-
-    gp.set_is_fault(geo_model, ['Fault_1', 'Fault_2'])
 
 
 
@@ -96,6 +102,34 @@ stratigraphic layers, producing a down-dropped block between them -- a distinctl
 
     Surface points hash:  8c72af50fc56389b620c6458a6af23915b121b5e655b3ce179a790636dc529a5
     Orientations hash:  87cf30b08b5be03b38c5e6d288fa7bb8855263704efb62c7c3cd77673eaae96d
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 53-54
+
+The two faults get a series each, above the stratigraphic series:
+
+.. GENERATED FROM PYTHON SOURCE LINES 56-69
+
+.. code-block:: Python
+
+    gp.map_stack_to_surfaces(
+        gempy_model=geo_model,
+        mapping_object={
+            "Fault_1"     : 'Fault_1',
+            "Fault_2"     : 'Fault_2',
+            "Strat_Series": (
+                'Sandstone', 'Siltstone', 'Shale', 'Sandstone_2', 'Schist', 'Gneiss'
+            ),
+        }
+    )
+
+    gp.set_is_fault(geo_model, ['Fault_1', 'Fault_2'])
+
+
+
+
 
 
 .. raw:: html
@@ -180,12 +214,12 @@ stratigraphic layers, producing a down-dropped block between them -- a distinctl
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 58-60
+.. GENERATED FROM PYTHON SOURCE LINES 70-72
 
 A random topography gives the 3D view a real surface to drape the geological map
 over, and something for the boreholes to start from later on:
 
-.. GENERATED FROM PYTHON SOURCE LINES 62-71
+.. GENERATED FROM PYTHON SOURCE LINES 74-83
 
 .. code-block:: Python
 
@@ -207,9 +241,6 @@ over, and something for the boreholes to start from later on:
  .. code-block:: none
 
     Active grids: GridTypes.DENSE|TOPOGRAPHY|NONE
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
     Chunking done: 19 chunks
     Chunking done: 21 chunks
     Chunking done: 10 chunks
@@ -223,7 +254,7 @@ over, and something for the boreholes to start from later on:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 72-78
+.. GENERATED FROM PYTHON SOURCE LINES 84-90
 
 Plotting the model
 --------------------
@@ -232,7 +263,7 @@ other PyVista plot. With no other arguments it shows the lithology volume, the
 layer-boundary surfaces, the input data, and -- since this model now has a
 topography -- the geological map draped over it:
 
-.. GENERATED FROM PYTHON SOURCE LINES 80-82
+.. GENERATED FROM PYTHON SOURCE LINES 92-94
 
 .. code-block:: Python
 
@@ -241,10 +272,32 @@ topography -- the geological map draped over it:
 
 
 
-.. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_e05_3d_visualization_001.png
-   :alt: e05 3d visualization
-   :srcset: /tutorials/b_fundamentals/images/sphx_glr_e05_3d_visualization_001.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_e05_3d_visualization_001.png
+        :alt: e05 3d visualization
+        :srcset: /tutorials/b_fundamentals/images/sphx_glr_e05_3d_visualization_001.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/tutorials/b_fundamentals/images/sphx_glr_e05_3d_visualization_001.vtksz
+
 
 
 .. rst-class:: sphx-glr-script-out
@@ -252,11 +305,11 @@ topography -- the geological map draped over it:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f9a071d1d30>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdaa8182cf0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 83-88
+.. GENERATED FROM PYTHON SOURCE LINES 95-100
 
 Data only
 ~~~~~~~~~
@@ -264,19 +317,47 @@ Set ``show_lith=False`` and ``show_boundaries=False`` to see just the input data
 surface points as spheres and orientations as arrows, both colored per structural
 element, with no surfaces or topography in the way:
 
-.. GENERATED FROM PYTHON SOURCE LINES 90-92
+.. GENERATED FROM PYTHON SOURCE LINES 102-110
 
 .. code-block:: Python
 
-    gpv.plot_3d(geo_model, show_lith=False, show_boundaries=False, show_data=True, show_topography=False)
+    gpv.plot_3d(
+        geo_model,
+        show_lith=False,
+        show_boundaries=False,
+        show_data=True,
+        show_topography=False,
+    )
 
 
 
 
-.. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_e05_3d_visualization_002.png
-   :alt: e05 3d visualization
-   :srcset: /tutorials/b_fundamentals/images/sphx_glr_e05_3d_visualization_002.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_e05_3d_visualization_002.png
+        :alt: e05 3d visualization
+        :srcset: /tutorials/b_fundamentals/images/sphx_glr_e05_3d_visualization_002.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/tutorials/b_fundamentals/images/sphx_glr_e05_3d_visualization_002.vtksz
+
 
 
 .. rst-class:: sphx-glr-script-out
@@ -284,11 +365,11 @@ element, with no surfaces or topography in the way:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f9a071d09f0>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdaa8180ad0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 93-98
+.. GENERATED FROM PYTHON SOURCE LINES 111-116
 
 Volume vs. surfaces
 ~~~~~~~~~~~~~~~~~~~~
@@ -296,19 +377,47 @@ Volume vs. surfaces
 same model. ``show_lith`` renders the solid, semi-transparent lithology volume --
 useful for seeing the layering through the outside of the block:
 
-.. GENERATED FROM PYTHON SOURCE LINES 100-102
+.. GENERATED FROM PYTHON SOURCE LINES 118-126
 
 .. code-block:: Python
 
-    gpv.plot_3d(geo_model, show_lith=True, show_boundaries=False, show_data=False, show_topography=False)
+    gpv.plot_3d(
+        geo_model,
+        show_lith=True,
+        show_boundaries=False,
+        show_data=False,
+        show_topography=False,
+    )
 
 
 
 
-.. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_e05_3d_visualization_003.png
-   :alt: e05 3d visualization
-   :srcset: /tutorials/b_fundamentals/images/sphx_glr_e05_3d_visualization_003.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_e05_3d_visualization_003.png
+        :alt: e05 3d visualization
+        :srcset: /tutorials/b_fundamentals/images/sphx_glr_e05_3d_visualization_003.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/tutorials/b_fundamentals/images/sphx_glr_e05_3d_visualization_003.vtksz
+
 
 
 .. rst-class:: sphx-glr-script-out
@@ -316,28 +425,56 @@ useful for seeing the layering through the outside of the block:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f9a071d1d30>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdaa8182cf0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 103-105
+.. GENERATED FROM PYTHON SOURCE LINES 127-129
 
 ``show_boundaries`` instead renders just the layer-boundary surfaces on their own,
 with nothing filling the space between them:
 
-.. GENERATED FROM PYTHON SOURCE LINES 107-109
+.. GENERATED FROM PYTHON SOURCE LINES 131-139
 
 .. code-block:: Python
 
-    gpv.plot_3d(geo_model, show_lith=False, show_boundaries=True, show_data=False, show_topography=False)
+    gpv.plot_3d(
+        geo_model,
+        show_lith=False,
+        show_boundaries=True,
+        show_data=False,
+        show_topography=False,
+    )
 
 
 
 
-.. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_e05_3d_visualization_004.png
-   :alt: e05 3d visualization
-   :srcset: /tutorials/b_fundamentals/images/sphx_glr_e05_3d_visualization_004.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_e05_3d_visualization_004.png
+        :alt: e05 3d visualization
+        :srcset: /tutorials/b_fundamentals/images/sphx_glr_e05_3d_visualization_004.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/tutorials/b_fundamentals/images/sphx_glr_e05_3d_visualization_004.vtksz
+
 
 
 .. rst-class:: sphx-glr-script-out
@@ -345,11 +482,11 @@ with nothing filling the space between them:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f9a071d09f0>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdaa8180ad0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 110-117
+.. GENERATED FROM PYTHON SOURCE LINES 140-147
 
 Scalar field
 ~~~~~~~~~~~~
@@ -359,7 +496,7 @@ In 3D it's addressed by name rather than index: ``active_scalar_field='sf_N'``, 
 three series -- ``sf_0`` (``Fault_1``), ``sf_1`` (``Fault_2``), and ``sf_2``
 (``Strat_Series``, the stratigraphic layers, the more interesting one to look at):
 
-.. GENERATED FROM PYTHON SOURCE LINES 119-127
+.. GENERATED FROM PYTHON SOURCE LINES 149-157
 
 .. code-block:: Python
 
@@ -374,10 +511,32 @@ three series -- ``sf_0`` (``Fault_1``), ``sf_1`` (``Fault_2``), and ``sf_2``
 
 
 
-.. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_e05_3d_visualization_005.png
-   :alt: e05 3d visualization
-   :srcset: /tutorials/b_fundamentals/images/sphx_glr_e05_3d_visualization_005.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_e05_3d_visualization_005.png
+        :alt: e05 3d visualization
+        :srcset: /tutorials/b_fundamentals/images/sphx_glr_e05_3d_visualization_005.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/tutorials/b_fundamentals/images/sphx_glr_e05_3d_visualization_005.vtksz
+
 
 
 .. rst-class:: sphx-glr-script-out
@@ -385,11 +544,11 @@ three series -- ``sf_0`` (``Fault_1``), ``sf_1`` (``Fault_2``), and ``sf_2``
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f9a071d1d30>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdaa8182cf0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 128-137
+.. GENERATED FROM PYTHON SOURCE LINES 158-167
 
 Overlaying custom data: boreholes in 3D
 ------------------------------------------
@@ -401,7 +560,7 @@ final ``.show()`` then opens the same real interactive view as every other plot 
 this tutorial, boreholes included. Each borehole below is a vertical line from the
 model's top down to its own depth, drawn as a tube with a sphere at the collar:
 
-.. GENERATED FROM PYTHON SOURCE LINES 139-158
+.. GENERATED FROM PYTHON SOURCE LINES 169-187
 
 .. code-block:: Python
 
@@ -423,14 +582,35 @@ model's top down to its own depth, drawn as a tube with a sphere at the collar:
 
     p.p.show()
 
-    # sphinx_gallery_thumbnail_number = -1
 
 
 
-.. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_e05_3d_visualization_006.png
-   :alt: e05 3d visualization
-   :srcset: /tutorials/b_fundamentals/images/sphx_glr_e05_3d_visualization_006.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_e05_3d_visualization_006.png
+        :alt: e05 3d visualization
+        :srcset: /tutorials/b_fundamentals/images/sphx_glr_e05_3d_visualization_006.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/tutorials/b_fundamentals/images/sphx_glr_e05_3d_visualization_006.vtksz
+
 
 
 
@@ -439,7 +619,7 @@ model's top down to its own depth, drawn as a tube with a sphere at the collar:
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 8.904 seconds)
+   **Total running time of the script:** (0 minutes 7.590 seconds)
 
 
 .. _sphx_glr_download_tutorials_b_fundamentals_e05_3d_visualization.py:

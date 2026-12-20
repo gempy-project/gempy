@@ -4,8 +4,9 @@ Claudius, Queensland, Australia
 
 A geomodeling benchmark dataset located in northern Queensland, Australia
 
-This model is part of a geomodeling benchmarking effort; a full publication describing the
-benchmark suite is still pending. It combines four stratigraphic surfaces with a single fault.
+This model is part of a geomodeling benchmarking effort; a full publication describing
+the benchmark suite is still pending. It combines four stratigraphic surfaces with a
+single fault.
 """
 
 # %%
@@ -18,6 +19,28 @@ import gempy_viewer as gpv
 # Aux imports
 import numpy as np
 import pandas as pn
+
+# sphinx_gallery_start_ignore
+import matplotlib.pyplot as plt
+
+
+def legend_outside():
+    """Move the data legend of each open section to the right of its axes."""
+    for num in plt.get_fignums():
+        for ax in plt.figure(num).axes:
+            legend = ax.get_legend()
+            if legend is None:
+                continue
+            labels = [text.get_text() for text in legend.get_texts()]
+            ax.legend(
+                legend.legend_handles,
+                labels,
+                loc='upper left',
+                bbox_to_anchor=(1.01, 1.0),
+                ncols=2 if len(labels) > 8 else 1,
+                frameon=False
+            )
+# sphinx_gallery_end_ignore
 
 # %%
 # Loading data from repository:
@@ -44,7 +67,10 @@ for letter in 'ABCD':
         )[::reduce_data_by]
     )
 
-# Add fault:
+# %%
+# Add fault: its points come from a separate file and are appended to the list.
+
+# %%
 dfs.append(
     pn.read_csv(
         filepath_or_buffer=f"{data_path}/Fault.csv",
@@ -84,8 +110,8 @@ for surf in ['0', '330']:
         header=1
     )
 
-    # Orientation needs to belong to a surface. This is mainly to categorize to which series belong and to
-    # use the same color
+    # Orientation needs to belong to a surface. This is mainly to categorize to which
+    # series belong and to use the same color
     o['surface'] = surf
     dfs.append(o)
 orientations = pn.concat(dfs, sort=True)
@@ -110,6 +136,10 @@ orientations.dtypes
 # Number of voxels:
 np.array([38, 55, 30]).prod()
 
+# %%
+# The points and orientations go into GemPy tables, which share one name-to-id map:
+
+# %%
 surface_points_table = gp.data.SurfacePointsTable.from_arrays(
     x=surface_points['X'].values,
     y=surface_points['Y'].values,
@@ -117,6 +147,10 @@ surface_points_table = gp.data.SurfacePointsTable.from_arrays(
     names=surface_points['surface'].values
 )
 
+# %%
+# The orientations table reuses the map of the surface points table:
+
+# %%
 orientations_table = gp.data.OrientationsTable.from_arrays(
     x=orientations['X'].values,
     y=orientations['Y'].values,
@@ -125,9 +159,14 @@ orientations_table = gp.data.OrientationsTable.from_arrays(
     G_y=orientations['G_y'].values,
     G_z=orientations['G_z'].values,
     names=orientations['surface'].values,
-    name_id_map=surface_points_table.name_id_map  # ! Make sure that ids and names are shared
+    # ! Make sure that ids and names are shared
+    name_id_map=surface_points_table.name_id_map
 )
 
+# %%
+# The tables build the structural frame, and the frame builds the model:
+
+# %%
 structural_frame = gp.data.StructuralFrame.from_data_tables(
     surface_points=surface_points_table,
     orientations=orientations_table
@@ -141,6 +180,10 @@ geo_model = gp.create_geomodel(
     structural_frame=structural_frame
 )
 
+# %%
+# The fault element moves out of the default group into a group of its own:
+
+# %%
 group_fault = gp.data.StructuralGroup(
     name='Fault1',
     elements=[geo_model.structural_frame.structural_elements.pop(-2)],
@@ -153,14 +196,24 @@ geo_model.structural_frame.get_group_by_name("default_formation").elements.pop(-
 # Insert the fault group into the structural frame:
 geo_model.structural_frame.insert_group(0, group_fault)
 
-gp.set_is_fault(geo_model, [geo_model.structural_frame.get_group_by_name('Fault1')])
-
-print(geo_model)
+# %%
+# Mark the new group as a fault and look at the structural frame:
 
 # %%
-# We are going to increase the smoothness (nugget) of the data to increase
-# the conditional number of the matrix:
-# 
+gp.set_is_fault(
+    geo_model,
+    [geo_model.structural_frame.get_group_by_name('Fault1')]
+)
+
+geo_model.structural_frame
+
+# %%
+# We increase the nugget of the surface points to 0.01. This smooths the
+# surfaces: the points no longer have to be honoured exactly, which suits
+# uncertain or noisy picks. A larger nugget also lowers the condition number
+# of the matrix, but that is not a reason to raise it: the condition number
+# does not show whether a model is accurate (see :doc:`/numerical_robustness`).
+#
 
 # %% 
 gp.modify_surface_points(geo_model, nugget=0.01)
@@ -193,6 +246,9 @@ gp.add_orientations(
 
 # %% 
 gpv.plot_2d(geo_model, direction='y')
+# sphinx_gallery_start_ignore
+legend_outside()
+# sphinx_gallery_end_ignore
 
 # %%
 # We need to specify which surface belongs to each series:
@@ -211,7 +267,10 @@ gp.map_stack_to_surfaces(
 #
 
 # %%
-gp.set_is_fault(geo_model, [geo_model.structural_frame.get_group_by_name('Fault')])
+gp.set_is_fault(
+    geo_model,
+    [geo_model.structural_frame.get_group_by_name('Fault')]
+)
 
 geo_model.structural_frame
 
@@ -230,17 +289,29 @@ gp.compute_model(
 sect = ['mid']
 
 gpv.plot_2d(geo_model, cell_number=sect, series_n=1, show_scalar=True, direction='x')
+# sphinx_gallery_start_ignore
+legend_outside()
+# sphinx_gallery_end_ignore
 
 # %% 
 gpv.plot_2d(geo_model, cell_number=sect, show_data=True, direction='x')
+# sphinx_gallery_start_ignore
+legend_outside()
+# sphinx_gallery_end_ignore
 
 # %% 
 gpv.plot_2d(geo_model, cell_number=[28], series_n=0, direction='y', show_scalar=True)
 gpv.plot_2d(geo_model, cell_number=[28], series_n=1, direction='y', show_scalar=True)
 gpv.plot_2d(geo_model, cell_number=[28], series_n=2, direction='y', show_scalar=True)
+# sphinx_gallery_start_ignore
+legend_outside()
+# sphinx_gallery_end_ignore
 
 # %% 
 gpv.plot_2d(geo_model, cell_number=[28], show_data=True, direction='y')
+# sphinx_gallery_start_ignore
+legend_outside()
+# sphinx_gallery_end_ignore
 
 # %%
 

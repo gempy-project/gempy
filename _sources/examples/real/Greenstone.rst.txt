@@ -23,11 +23,11 @@ Sandstone Greenstone Belt, Western Australia
 
 An Archean greenstone belt model from the Yilgarn Craton, WA
 
-This model covers the Sandstone Greenstone Belt in the Yilgarn Craton of Western Australia,
-combining an early granite intrusion, banded iron formation (BIF), and mafic units above a
-basement.
+This model covers the Sandstone Greenstone Belt in the Yilgarn Craton of Western
+Australia, combining an early granite intrusion, banded iron formation (BIF), and mafic
+units above a basement.
 
-.. GENERATED FROM PYTHON SOURCE LINES 11-17
+.. GENERATED FROM PYTHON SOURCE LINES 11-18
 
 .. code-block:: Python
 
@@ -44,7 +44,8 @@ basement.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-34
+
+.. GENERATED FROM PYTHON SOURCE LINES 40-58
 
 .. code-block:: Python
 
@@ -53,9 +54,11 @@ basement.
     # Importing the data from csv
     geo_model = gp.create_geomodel(
         project_name='Greenstone',
-        extent=[696000, 747000, 6863000, 6930000, -20000, 200],  # * Here we define the extent of the model
+        # * Here we define the extent of the model
+        extent=[696000, 747000, 6863000, 6930000, -20000, 200],
         refinement=6,
-        # * Here we define the number of octree levels. If octree levels are defined, the resolution is ignored.
+        # * Here we define the number of octree levels. If octree levels are defined, the
+        #   resolution is ignored.
         importer_helper=gp.data.ImporterHelper(
             path_to_orientations=data_path + "/SandStone_Foliations.csv",
             path_to_surface_points=data_path + "/SandStone_Points.csv",
@@ -71,7 +74,7 @@ basement.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 35-37
+.. GENERATED FROM PYTHON SOURCE LINES 59-61
 
 .. code-block:: Python
 
@@ -86,16 +89,10 @@ basement.
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f995c11b2d0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-47
+.. GENERATED FROM PYTHON SOURCE LINES 65-74
 
 .. code-block:: Python
 
@@ -181,7 +178,7 @@ basement.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 48-50
+.. GENERATED FROM PYTHON SOURCE LINES 75-77
 
 .. code-block:: Python
 
@@ -195,9 +192,6 @@ basement.
 
  .. code-block:: none
 
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
     Chunking done: 9 chunks
     Chunking done: 10 chunks
     Chunking done: 6 chunks
@@ -217,7 +211,7 @@ basement.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 51-53
+.. GENERATED FROM PYTHON SOURCE LINES 78-80
 
 .. code-block:: Python
 
@@ -237,11 +231,11 @@ basement.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a071c6250>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fda21408750>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-56
+.. GENERATED FROM PYTHON SOURCE LINES 81-83
 
 .. code-block:: Python
 
@@ -256,20 +250,10 @@ basement.
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f995c11b2d0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 57-58
-
-sphinx_gallery_thumbnail_number = -1
-
-.. GENERATED FROM PYTHON SOURCE LINES 58-59
+.. GENERATED FROM PYTHON SOURCE LINES 87-89
 
 .. code-block:: Python
 
@@ -277,10 +261,33 @@ sphinx_gallery_thumbnail_number = -1
 
 
 
-.. image-sg:: /examples/real/images/sphx_glr_Greenstone_004.png
-   :alt: Greenstone
-   :srcset: /examples/real/images/sphx_glr_Greenstone_004.png
-   :class: sphx-glr-single-img
+
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /examples/real/images/sphx_glr_Greenstone_004.png
+        :alt: Greenstone
+        :srcset: /examples/real/images/sphx_glr_Greenstone_004.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/examples/real/images/sphx_glr_Greenstone_004.vtksz
+
 
 
 .. rst-class:: sphx-glr-script-out
@@ -288,14 +295,14 @@ sphinx_gallery_thumbnail_number = -1
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f99740692b0>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fda22492890>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 8.911 seconds)
+   **Total running time of the script:** (0 minutes 15.521 seconds)
 
 
 .. _sphx_glr_download_examples_real_Greenstone.py:

@@ -23,10 +23,11 @@ Claudius, Queensland, Australia
 
 A geomodeling benchmark dataset located in northern Queensland, Australia
 
-This model is part of a geomodeling benchmarking effort; a full publication describing the
-benchmark suite is still pending. It combines four stratigraphic surfaces with a single fault.
+This model is part of a geomodeling benchmarking effort; a full publication describing
+the benchmark suite is still pending. It combines four stratigraphic surfaces with a
+single fault.
 
-.. GENERATED FROM PYTHON SOURCE LINES 12-22
+.. GENERATED FROM PYTHON SOURCE LINES 13-24
 
 .. code-block:: Python
 
@@ -47,7 +48,8 @@ benchmark suite is still pending. It combines four stratigraphic surfaces with a
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 23-29
+
+.. GENERATED FROM PYTHON SOURCE LINES 46-52
 
 Loading data from repository:
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -56,7 +58,7 @@ With pandas we can do it directly from the web and with the right args
 we can directly tidy the data in gempy style:
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 31-62
+.. GENERATED FROM PYTHON SOURCE LINES 54-70
 
 .. code-block:: Python
 
@@ -76,7 +78,21 @@ we can directly tidy the data in gempy style:
             )[::reduce_data_by]
         )
 
-    # Add fault:
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 71-72
+
+Add fault: its points come from a separate file and are appended to the list.
+
+.. GENERATED FROM PYTHON SOURCE LINES 74-88
+
+.. code-block:: Python
+
     dfs.append(
         pn.read_csv(
             filepath_or_buffer=f"{data_path}/Fault.csv",
@@ -129,45 +145,45 @@ we can directly tidy the data in gempy style:
         <tr>
           <th>755</th>
           <td>88</td>
-          <td>551099.25</td>
-          <td>7.82e+06</td>
-          <td>-10466.86</td>
+          <td>551099.251</td>
+          <td>7.818e+06</td>
+          <td>-10466.863</td>
           <td>NaN</td>
           <td>Claudius_fault</td>
         </tr>
         <tr>
           <th>756</th>
           <td>89</td>
-          <td>551160.81</td>
-          <td>7.82e+06</td>
-          <td>-10356.46</td>
+          <td>551160.807</td>
+          <td>7.818e+06</td>
+          <td>-10356.464</td>
           <td>NaN</td>
           <td>Claudius_fault</td>
         </tr>
         <tr>
           <th>757</th>
           <td>90</td>
-          <td>551131.90</td>
-          <td>7.82e+06</td>
-          <td>-10383.32</td>
+          <td>551131.898</td>
+          <td>7.818e+06</td>
+          <td>-10383.323</td>
           <td>NaN</td>
           <td>Claudius_fault</td>
         </tr>
         <tr>
           <th>758</th>
           <td>91</td>
-          <td>551164.41</td>
-          <td>7.82e+06</td>
-          <td>-10299.96</td>
+          <td>551164.412</td>
+          <td>7.818e+06</td>
+          <td>-10299.957</td>
           <td>NaN</td>
           <td>Claudius_fault</td>
         </tr>
         <tr>
           <th>759</th>
           <td>92</td>
-          <td>551197.19</td>
-          <td>7.82e+06</td>
-          <td>-10216.82</td>
+          <td>551197.192</td>
+          <td>7.818e+06</td>
+          <td>-10216.820</td>
           <td>NaN</td>
           <td>Claudius_fault</td>
         </tr>
@@ -178,7 +194,7 @@ we can directly tidy the data in gempy style:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 63-65
+.. GENERATED FROM PYTHON SOURCE LINES 89-91
 
 .. code-block:: Python
 
@@ -203,12 +219,12 @@ we can directly tidy the data in gempy style:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 66-68
+.. GENERATED FROM PYTHON SOURCE LINES 92-94
 
 How many points are per surface
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 70-72
+.. GENERATED FROM PYTHON SOURCE LINES 96-98
 
 .. code-block:: Python
 
@@ -303,12 +319,12 @@ How many points are per surface
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 73-75
+.. GENERATED FROM PYTHON SOURCE LINES 99-101
 
 Now we do the same with the orientations:
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 77-96
+.. GENERATED FROM PYTHON SOURCE LINES 103-122
 
 .. code-block:: Python
 
@@ -322,8 +338,8 @@ Now we do the same with the orientations:
             header=1
         )
 
-        # Orientation needs to belong to a surface. This is mainly to categorize to which series belong and to
-        # use the same color
+        # Orientation needs to belong to a surface. This is mainly to categorize to which
+        # series belong and to use the same color
         o['surface'] = surf
         dfs.append(o)
     orientations = pn.concat(dfs, sort=True)
@@ -372,61 +388,61 @@ Now we do the same with the orientations:
         <tr>
           <th>43</th>
           <td>19</td>
-          <td>0.98</td>
-          <td>0.19</td>
-          <td>0.14</td>
-          <td>-0.97</td>
-          <td>550989.31</td>
-          <td>7.82e+06</td>
-          <td>-9782.97</td>
+          <td>0.977</td>
+          <td>0.187</td>
+          <td>0.138</td>
+          <td>-0.973</td>
+          <td>550989.311</td>
+          <td>7.817e+06</td>
+          <td>-9782.968</td>
           <td>330</td>
         </tr>
         <tr>
           <th>44</th>
           <td>20</td>
-          <td>0.25</td>
-          <td>-0.08</td>
-          <td>-0.04</td>
-          <td>-1.00</td>
-          <td>550939.31</td>
-          <td>7.82e+06</td>
-          <td>-9958.43</td>
+          <td>0.248</td>
+          <td>-0.081</td>
+          <td>-0.043</td>
+          <td>-0.996</td>
+          <td>550939.311</td>
+          <td>7.821e+06</td>
+          <td>-9958.426</td>
           <td>330</td>
         </tr>
         <tr>
           <th>45</th>
           <td>21</td>
-          <td>0.65</td>
-          <td>-0.16</td>
-          <td>0.08</td>
-          <td>-0.98</td>
-          <td>549276.81</td>
-          <td>7.82e+06</td>
-          <td>-9985.13</td>
+          <td>0.649</td>
+          <td>-0.161</td>
+          <td>0.075</td>
+          <td>-0.984</td>
+          <td>549276.811</td>
+          <td>7.821e+06</td>
+          <td>-9985.126</td>
           <td>330</td>
         </tr>
         <tr>
           <th>46</th>
           <td>22</td>
-          <td>0.05</td>
-          <td>-0.01</td>
-          <td>-0.15</td>
-          <td>-0.99</td>
-          <td>548976.81</td>
-          <td>7.82e+06</td>
-          <td>-9974.27</td>
+          <td>0.050</td>
+          <td>-0.012</td>
+          <td>-0.153</td>
+          <td>-0.988</td>
+          <td>548976.811</td>
+          <td>7.820e+06</td>
+          <td>-9974.266</td>
           <td>330</td>
         </tr>
         <tr>
           <th>47</th>
           <td>23</td>
-          <td>0.76</td>
-          <td>0.37</td>
-          <td>-0.19</td>
-          <td>-0.91</td>
-          <td>549764.31</td>
-          <td>7.82e+06</td>
-          <td>-9901.21</td>
+          <td>0.759</td>
+          <td>0.369</td>
+          <td>-0.187</td>
+          <td>-0.910</td>
+          <td>549764.311</td>
+          <td>7.820e+06</td>
+          <td>-9901.209</td>
           <td>330</td>
         </tr>
       </tbody>
@@ -436,7 +452,7 @@ Now we do the same with the orientations:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 97-99
+.. GENERATED FROM PYTHON SOURCE LINES 123-125
 
 .. code-block:: Python
 
@@ -464,7 +480,7 @@ Now we do the same with the orientations:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 100-108
+.. GENERATED FROM PYTHON SOURCE LINES 126-134
 
 Data initialization:
 ~~~~~~~~~~~~~~~~~~~~
@@ -475,15 +491,36 @@ Suggested size of the axis-aligned modeling box: Origin: 548800 7816600
 Suggested resolution: 100m x 100m x -90m (grid size 38 x 55 x 30)
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 110-111
+.. GENERATED FROM PYTHON SOURCE LINES 136-137
 
 Number of voxels:
 
-.. GENERATED FROM PYTHON SOURCE LINES 111-160
+.. GENERATED FROM PYTHON SOURCE LINES 137-139
 
 .. code-block:: Python
 
     np.array([38, 55, 30]).prod()
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    np.int64(62700)
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 140-141
+
+The points and orientations go into GemPy tables, which share one name-to-id map:
+
+.. GENERATED FROM PYTHON SOURCE LINES 143-150
+
+.. code-block:: Python
 
     surface_points_table = gp.data.SurfacePointsTable.from_arrays(
         x=surface_points['X'].values,
@@ -491,6 +528,21 @@ Number of voxels:
         z=surface_points['Z'].values,
         names=surface_points['surface'].values
     )
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 151-152
+
+The orientations table reuses the map of the surface points table:
+
+.. GENERATED FROM PYTHON SOURCE LINES 154-166
+
+.. code-block:: Python
 
     orientations_table = gp.data.OrientationsTable.from_arrays(
         x=orientations['X'].values,
@@ -500,8 +552,24 @@ Number of voxels:
         G_y=orientations['G_y'].values,
         G_z=orientations['G_z'].values,
         names=orientations['surface'].values,
-        name_id_map=surface_points_table.name_id_map  # ! Make sure that ids and names are shared
+        # ! Make sure that ids and names are shared
+        name_id_map=surface_points_table.name_id_map
     )
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 167-168
+
+The tables build the structural frame, and the frame builds the model:
+
+.. GENERATED FROM PYTHON SOURCE LINES 170-183
+
+.. code-block:: Python
 
     structural_frame = gp.data.StructuralFrame.from_data_tables(
         surface_points=surface_points_table,
@@ -516,6 +584,21 @@ Number of voxels:
         structural_frame=structural_frame
     )
 
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 184-185
+
+The fault element moves out of the default group into a group of its own:
+
+.. GENERATED FROM PYTHON SOURCE LINES 187-199
+
+.. code-block:: Python
+
     group_fault = gp.data.StructuralGroup(
         name='Fault1',
         elements=[geo_model.structural_frame.structural_elements.pop(-2)],
@@ -528,91 +611,103 @@ Number of voxels:
     # Insert the fault group into the structural frame:
     geo_model.structural_frame.insert_group(0, group_fault)
 
-    gp.set_is_fault(geo_model, [geo_model.structural_frame.get_group_by_name('Fault1')])
-
-    print(geo_model)
 
 
 
 
 
-.. rst-class:: sphx-glr-script-out
 
- .. code-block:: none
 
-    meta=GeoModelMeta(name='Claudius', creation_date='2026-09-18T10:15:33.281444', last_modification_date=None, owner=None) structural_frame=StructuralFrame(
-            structural_groups=[
-    StructuralGroup(
-            name=Fault1,
-            structural_relation=StackRelationType.FAULT,
-            elements=[
-    Element(
-            name=Claudius_fault,
-            color=#527682,
-            is_active=True
+.. GENERATED FROM PYTHON SOURCE LINES 200-201
+
+Mark the new group as a fault and look at the structural frame:
+
+.. GENERATED FROM PYTHON SOURCE LINES 203-210
+
+.. code-block:: Python
+
+    gp.set_is_fault(
+        geo_model,
+        [geo_model.structural_frame.get_group_by_name('Fault1')]
     )
-    ]
-    ),
-    StructuralGroup(
-            name=default_formation,
-            structural_relation=StackRelationType.ERODE,
-            elements=[
-    Element(
-            name=0,
-            color=#015482,
-            is_active=True
-    ),
-    Element(
-            name=250,
-            color=#9f0052,
-            is_active=True
-    ),
-    Element(
-            name=330,
-            color=#ffbe00,
-            is_active=True
-    ),
-    Element(
-            name=60,
-            color=#728f02,
-            is_active=True
-    )
-    ]
-    )
-    ],
-            fault_relations=
-    [[False,  True],
-     [False, False]],
-     grid=Grid(values=array([[ 548848.68421053, 7816649.09090909,  -10966.5       ],
-           [ 548848.68421053, 7816649.09090909,  -10879.5       ],
-           [ 548848.68421053, 7816649.09090909,  -10792.5       ],
-           ...,
-           [ 552451.31578947, 7821950.90909091,   -8617.5       ],
-           [ 552451.31578947, 7821950.90909091,   -8530.5       ],
-           [ 552451.31578947, 7821950.90909091,   -8443.5       ]],
-          shape=(62700, 3)), length=array([], dtype=float64), _octree_grid=None, _dense_grid=RegularGrid(resolution=array([38, 55, 30]), extent=array([ 548800.,  552500., 7816600., 7822000.,  -11010.,   -8400.]), values=array([[ 548848.68421053, 7816649.09090909,  -10966.5       ],
-           [ 548848.68421053, 7816649.09090909,  -10879.5       ],
-           [ 548848.68421053, 7816649.09090909,  -10792.5       ],
-           ...,
-           [ 552451.31578947, 7821950.90909091,   -8617.5       ],
-           [ 552451.31578947, 7821950.90909091,   -8530.5       ],
-           [ 552451.31578947, 7821950.90909091,   -8443.5       ]],
-          shape=(62700, 3)), mask_topo=array([], shape=(0, 3), dtype=bool), _transform=None, _base_resolution=array([2, 2, 2])), _custom_grid=None, _topography=None, _sections=None, _centered_grid=None, _transform=None, _octree_levels=-1) geophysics_input=None input_transform={'_cached_pivot': None,
-     '_is_default_transform': False,
-     'position': array([ -550658.0605    , -7819213.97425586,     9824.6748045 ]),
-     'rotation': array([0., 0., 0.]),
-     'scale': array([9.56397917e-05, 9.56397917e-05, 9.56397917e-05])} interpolation_grid=None interpolation_options=InterpolationOptions(kernel_options=KernelOptions(range=1.7, c_o=10.0, uni_degree=1, i_res=4.0, gi_res=2.0, number_dimensions=3, kernel_function=AvailableKernelFunctions.cubic, kernel_solver=Solvers.DEFAULT, compute_condition_number=False, optimizing_condition_number=False, condition_number=None, condition_number_before=None, condition_number_after=None, fault_drift_equilibration=True, fault_drift_regularization=0.001, symmetric_equilibration_method=none, symmetric_equilibration_max_iterations=10, symmetric_equilibration_tolerance=0.01, nugget_implementation=NuggetImplementation.LEGACY, drift_diagnostics=False, drift_rank_policy=warn, drift_rank_rcond=None, drift_warning_rcond=None), evaluation_options=EvaluationOptions(_number_octree_levels=5, _number_octree_levels_surface=4, octree_curvature_threshold=-1.0, octree_error_threshold=1.0, octree_min_level=2, mesh_extraction=True, mesh_extraction_masking_options=<MeshExtractionMaskingOptions.INTERSECT: 3>, mesh_extraction_fancy=True, evaluation_chunk_size=500000, micro_anisotropic=MicroAnisotropicOptions(enabled=False, points=None, residuals=None, anisotropy_matrices=None, weights=None, kernel_range=1.0, kernel_type='matern_5_2', nugget=0.0, preserve_macro_points=True, strength=1.0), compute_scalar=True, compute_scalar_gradient=False, verbose=False), debug=False, cache_mode=<CacheMode.IN_MEMORY_CACHE: 3>, cache_model_name='Claudius', block_solutions_type=<BlockSolutionType.DENSE_GRID: 2>, sigmoid_slope=5000000)
+
+    geo_model.structural_frame
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 161-164
-
-We are going to increase the smoothness (nugget) of the data to increase
-the conditional number of the matrix:
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 166-168
+.. raw:: html
+
+    <div class="output_subarea output_html rendered_html output_result">
+
+            <table>
+              <tr><td>Structural Groups:</td><td>
+        <table style="border-left:1.2px solid black;>
+          <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
+          <tr><td>Name:</td><td>Fault1</td></tr>
+          <tr><td>Structural Relation:</td><td>StackRelationType.FAULT</td></tr>
+          <tr><td>Elements:</td><td>
+        <table width="50%" style="border-left:15px solid #527682;">
+          <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+          <tr><td>Name:</td><td>Claudius_fault</td></tr>
+        </table>
+            </td></tr>
+        </table>
+            <br>
+        <table style="border-left:1.2px solid black;>
+          <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
+          <tr><td>Name:</td><td>default_formation</td></tr>
+          <tr><td>Structural Relation:</td><td>StackRelationType.ERODE</td></tr>
+          <tr><td>Elements:</td><td>
+        <table width="50%" style="border-left:15px solid #015482;">
+          <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+          <tr><td>Name:</td><td>0</td></tr>
+        </table>
+            <br>
+        <table width="50%" style="border-left:15px solid #9f0052;">
+          <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+          <tr><td>Name:</td><td>250</td></tr>
+        </table>
+            <br>
+        <table width="50%" style="border-left:15px solid #ffbe00;">
+          <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+          <tr><td>Name:</td><td>330</td></tr>
+        </table>
+            <br>
+        <table width="50%" style="border-left:15px solid #728f02;">
+          <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+          <tr><td>Name:</td><td>60</td></tr>
+        </table>
+            </td></tr>
+        </table>
+            </td></tr>
+              <tr><td>Fault Relations:</td><td><table style="border-collapse: collapse; table-layout: fixed;"><th></th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Fault1</th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">default_fo...</th><tr><th>Fault1</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></td></tr><tr><th>default_formation</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td></tr></table></td></tr>
+              <tr><td></td><td>
+            <table>
+              <tr>
+                <td><div style="display: inline-block; background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></div> True</td>
+                <td><div style="display: inline-block; background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></div> False</td>
+              </tr>
+            </table>
+            </td></tr>
+            </table>
+        
+    </div>
+    <br />
+    <br />
+
+.. GENERATED FROM PYTHON SOURCE LINES 211-217
+
+We increase the nugget of the surface points to 0.01. This smooths the
+surfaces: the points no longer have to be honoured exactly, which suits
+uncertain or noisy picks. A larger nugget also lowers the condition number
+of the matrix, but that is not a reason to raise it: the condition number
+does not show whether a model is accurate (see :doc:`/numerical_robustness`).
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 219-221
 
 .. code-block:: Python
 
@@ -683,13 +778,13 @@ the conditional number of the matrix:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 169-172
+.. GENERATED FROM PYTHON SOURCE LINES 222-225
 
 Also the original poles are pointing downwards. We can change the
 direction by calling the following:
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 174-176
+.. GENERATED FROM PYTHON SOURCE LINES 227-229
 
 .. code-block:: Python
 
@@ -760,13 +855,13 @@ direction by calling the following:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 177-180
+.. GENERATED FROM PYTHON SOURCE LINES 230-233
 
 We need an orientation per series/fault. Faults do not have an orientation,
 so the easiest approach is to create one from the surface points available:
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 180-194
+.. GENERATED FROM PYTHON SOURCE LINES 233-247
 
 .. code-block:: Python
 
@@ -849,7 +944,7 @@ so the easiest approach is to create one from the surface points available:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 195-197
+.. GENERATED FROM PYTHON SOURCE LINES 248-250
 
 .. code-block:: Python
 
@@ -864,21 +959,15 @@ so the easiest approach is to create one from the surface points available:
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f997403cf50>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 198-200
+.. GENERATED FROM PYTHON SOURCE LINES 254-256
 
 We need to specify which surface belongs to each series:
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 200-209
+.. GENERATED FROM PYTHON SOURCE LINES 256-265
 
 .. code-block:: Python
 
@@ -963,16 +1052,19 @@ We need to specify which surface belongs to each series:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 210-212
+.. GENERATED FROM PYTHON SOURCE LINES 266-268
 
 So far we have not specified which series/faults are actual faults:
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 214-218
+.. GENERATED FROM PYTHON SOURCE LINES 270-277
 
 .. code-block:: Python
 
-    gp.set_is_fault(geo_model, [geo_model.structural_frame.get_group_by_name('Fault')])
+    gp.set_is_fault(
+        geo_model,
+        [geo_model.structural_frame.get_group_by_name('Fault')]
+    )
 
     geo_model.structural_frame
 
@@ -1048,7 +1140,7 @@ So far we have not specified which series/faults are actual faults:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 219-229
+.. GENERATED FROM PYTHON SOURCE LINES 278-288
 
 .. code-block:: Python
 
@@ -1070,7 +1162,6 @@ So far we have not specified which series/faults are actual faults:
 
  .. code-block:: none
 
-    Setting Backend To: AvailableBackends.numpy
     Chunking done: 73 chunks
     Chunking done: 13 chunks
     Chunking done: 31 chunks
@@ -1080,7 +1171,7 @@ So far we have not specified which series/faults are actual faults:
     Chunking done: 14 chunks
     Chunking done: 19 chunks
     Chunking done: 8 chunks
-    Chunking done: 11 chunks
+    Chunking done: 10 chunks
 
 
 .. raw:: html
@@ -1091,7 +1182,7 @@ So far we have not specified which series/faults are actual faults:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 230-234
+.. GENERATED FROM PYTHON SOURCE LINES 289-293
 
 .. code-block:: Python
 
@@ -1108,16 +1199,10 @@ So far we have not specified which series/faults are actual faults:
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f997403cf50>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 235-237
+.. GENERATED FROM PYTHON SOURCE LINES 297-299
 
 .. code-block:: Python
 
@@ -1132,16 +1217,10 @@ So far we have not specified which series/faults are actual faults:
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f99f72e3ed0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 238-242
+.. GENERATED FROM PYTHON SOURCE LINES 303-307
 
 .. code-block:: Python
 
@@ -1177,16 +1256,10 @@ So far we have not specified which series/faults are actual faults:
          :class: sphx-glr-multi-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f99f72e1ed0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 243-245
+.. GENERATED FROM PYTHON SOURCE LINES 311-313
 
 .. code-block:: Python
 
@@ -1201,29 +1274,44 @@ So far we have not specified which series/faults are actual faults:
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f995c7003d0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 246-249
+.. GENERATED FROM PYTHON SOURCE LINES 317-319
 
 .. code-block:: Python
 
 
-    # sphinx_gallery_thumbnail_number = 8
     gpv.plot_3d(geo_model, show_lith=True, show_data=True, show_boundaries=True)
 
 
 
-.. image-sg:: /examples/real/images/sphx_glr_Claudius_008.png
-   :alt: Claudius
-   :srcset: /examples/real/images/sphx_glr_Claudius_008.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /examples/real/images/sphx_glr_Claudius_008.png
+        :alt: Claudius
+        :srcset: /examples/real/images/sphx_glr_Claudius_008.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/examples/real/images/sphx_glr_Claudius_008.vtksz
+
 
 
 .. rst-class:: sphx-glr-script-out
@@ -1231,14 +1319,14 @@ So far we have not specified which series/faults are actual faults:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f99f7271b70>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fda2c5c26d0>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 50.876 seconds)
+   **Total running time of the script:** (0 minutes 56.646 seconds)
 
 
 .. _sphx_glr_download_examples_real_Claudius.py:

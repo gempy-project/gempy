@@ -5,8 +5,13 @@
 Fundamentals
 ------------
 
-A deeper, written companion to the Getting Started video tutorials, covering GemPy's
-core modeling and visualization workflow in more technical detail.
+The written companion to the videos: GemPy's data classes and modeling API, a model
+built from scratch, grids, 2D and 3D visualization, saving and loading, and
+micro-anisotropic surfaces.
+
+.. container:: gp-section-meta
+
+   **Needs:** core GemPy.
 
 
 .. raw:: html
@@ -122,6 +127,23 @@ core modeling and visualization workflow in more technical detail.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A drillhole can log a contact tens of meters away from the modeled surface. GemPy&#x27;s micro-anisotropic correction bends the surfaces to such local contacts. Each contact has a support: how far, and in which directions, it should reach. This page builds supports, sweeps the options, states the current limits and compares unit volumes with and without it.">
+
+.. only:: html
+
+  .. image:: /tutorials/b_fundamentals/images/thumb/sphx_glr_g07_micro_anisotropy_thumb.png
+    :alt:
+
+  :doc:`/tutorials/b_fundamentals/g07_micro_anisotropy`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Micro-anisotropic surfaces</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -138,4 +160,5 @@ core modeling and visualization workflow in more technical detail.
    /tutorials/b_fundamentals/d04_2d_visualization
    /tutorials/b_fundamentals/e05_3d_visualization
    /tutorials/b_fundamentals/f06_save_load
+   /tutorials/b_fundamentals/g07_micro_anisotropy
 

@@ -34,6 +34,7 @@
       ~StructuralElement.id
       ~StructuralElement.index
       ~StructuralElement.is_basement
+      ~StructuralElement.mesh
       ~StructuralElement.number_of_micro_points
       ~StructuralElement.number_of_orientations
       ~StructuralElement.number_of_points

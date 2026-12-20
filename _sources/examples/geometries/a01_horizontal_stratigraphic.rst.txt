@@ -23,10 +23,11 @@ Model 1 - Horizontal Stratigraphy
 
 Simple model of horizontally stacked layers
 
-This script demonstrates how to create a geological model with horizontally stacked layers using GemPy,
-a Python-based, open-source library for implicit geological modeling.
+This script demonstrates how to create a geological model with horizontally stacked
+layers using GemPy, a Python-based, open-source library for implicit geological
+modeling.
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-17
+.. GENERATED FROM PYTHON SOURCE LINES 11-17
 
 .. code-block:: Python
 
@@ -35,7 +36,6 @@ a Python-based, open-source library for implicit geological modeling.
     import gempy as gp
     import gempy_viewer as gpv
 
-    # sphinx_gallery_thumbnail_number = 2
 
 
 
@@ -44,13 +44,13 @@ a Python-based, open-source library for implicit geological modeling.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-21
+.. GENERATED FROM PYTHON SOURCE LINES 19-22
 
 Generate the model
 -------------------
 Define the path to the input data
 
-.. GENERATED FROM PYTHON SOURCE LINES 21-44
+.. GENERATED FROM PYTHON SOURCE LINES 22-36
 
 .. code-block:: Python
 
@@ -68,7 +68,28 @@ Define the path to the input data
         )
     )
 
-    # Map geological series to surfaces
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Surface points hash:  6f1a39ed77e87a4057f03629c946b1876b87e24409cadfe0e1cf7ab1488f69e4
+    Orientations hash:  04c307ae23f70252fe54144a2fb95ca7d96584a2d497ea539ed32dfd23e7cd5d
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 37-38
+
+Map the geological series to surfaces, then compute the model.
+
+.. GENERATED FROM PYTHON SOURCE LINES 38-46
+
+.. code-block:: Python
+
     gp.map_stack_to_surfaces(
         gempy_model=geo_model,
         mapping_object={"Strat_Series": ('rock2', 'rock1')}
@@ -81,16 +102,6 @@ Define the path to the input data
 
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Surface points hash:  6f1a39ed77e87a4057f03629c946b1876b87e24409cadfe0e1cf7ab1488f69e4
-    Orientations hash:  04c307ae23f70252fe54144a2fb95ca7d96584a2d497ea539ed32dfd23e7cd5d
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
-
 
 .. raw:: html
 
@@ -100,13 +111,13 @@ Define the path to the input data
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 45-48
+.. GENERATED FROM PYTHON SOURCE LINES 47-50
 
 2D visualization
 -----------------
 Plot the initial input data in the y direction, without computed results
 
-.. GENERATED FROM PYTHON SOURCE LINES 48-50
+.. GENERATED FROM PYTHON SOURCE LINES 50-52
 
 .. code-block:: Python
 
@@ -126,15 +137,15 @@ Plot the initial input data in the y direction, without computed results
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a193b52d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fda21b0c7d0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 51-52
+.. GENERATED FROM PYTHON SOURCE LINES 53-54
 
 Plot the computed result in the x and y directions, with data
 
-.. GENERATED FROM PYTHON SOURCE LINES 52-55
+.. GENERATED FROM PYTHON SOURCE LINES 54-57
 
 .. code-block:: Python
 
@@ -167,17 +178,17 @@ Plot the computed result in the x and y directions, with data
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a28127150>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fda22444250>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 56-59
+.. GENERATED FROM PYTHON SOURCE LINES 58-61
 
 3D visualization
 -----------------
 Display the computed model in 3D
 
-.. GENERATED FROM PYTHON SOURCE LINES 59-60
+.. GENERATED FROM PYTHON SOURCE LINES 61-62
 
 .. code-block:: Python
 
@@ -185,10 +196,32 @@ Display the computed model in 3D
 
 
 
-.. image-sg:: /examples/geometries/images/sphx_glr_a01_horizontal_stratigraphic_004.png
-   :alt: a01 horizontal stratigraphic
-   :srcset: /examples/geometries/images/sphx_glr_a01_horizontal_stratigraphic_004.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /examples/geometries/images/sphx_glr_a01_horizontal_stratigraphic_004.png
+        :alt: a01 horizontal stratigraphic
+        :srcset: /examples/geometries/images/sphx_glr_a01_horizontal_stratigraphic_004.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/examples/geometries/images/sphx_glr_a01_horizontal_stratigraphic_004.vtksz
+
 
 
 .. rst-class:: sphx-glr-script-out
@@ -196,14 +229,9 @@ Display the computed model in 3D
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f99f727ac10>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fda2067baf0>
 
 
-
-
-.. rst-class:: sphx-glr-timing
-
-   **Total running time of the script:** (0 minutes 1.883 seconds)
 
 
 .. _sphx_glr_download_examples_geometries_a01_horizontal_stratigraphic.py:

@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**08:45.684** total execution time for 6 files **from examples/real**:
+**07:29.274** total execution time for 6 files **from examples/real**:
 
 .. container::
 
@@ -32,21 +32,21 @@ Computation times
    * - Example
      - Time
      - Mem (MB)
-   * - :ref:`sphx_glr_examples_real_Alesmodel.py` (``Alesmodel.py``)
-     - 05:13.844
-     - 0.0
    * - :ref:`sphx_glr_examples_real_Perth_basin.py` (``Perth_basin.py``)
-     - 01:40.010
-     - 0.0
-   * - :ref:`sphx_glr_examples_real_Claudius.py` (``Claudius.py``)
-     - 00:50.876
+     - 02:47.882
      - 0.0
    * - :ref:`sphx_glr_examples_real_Hecho.py` (``Hecho.py``)
-     - 00:41.097
+     - 01:36.936
      - 0.0
    * - :ref:`sphx_glr_examples_real_Moureze.py` (``Moureze.py``)
-     - 00:10.946
+     - 01:07.734
+     - 0.0
+   * - :ref:`sphx_glr_examples_real_Claudius.py` (``Claudius.py``)
+     - 00:56.646
+     - 0.0
+   * - :ref:`sphx_glr_examples_real_Alesmodel.py` (``Alesmodel.py``)
+     - 00:44.554
      - 0.0
    * - :ref:`sphx_glr_examples_real_Greenstone.py` (``Greenstone.py``)
-     - 00:08.911
+     - 00:15.521
      - 0.0

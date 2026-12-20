@@ -23,10 +23,10 @@ Model 2 - Anticline
 
 Simple model of an anticline
 
-This script demonstrates how to create a geological model of an anticline structure using GemPy,
-a Python-based, open-source library for implicit geological modeling.
+This script demonstrates how to create a geological model of an anticline structure
+using GemPy, a Python-based, open-source library for implicit geological modeling.
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-17
+.. GENERATED FROM PYTHON SOURCE LINES 10-16
 
 .. code-block:: Python
 
@@ -35,7 +35,6 @@ a Python-based, open-source library for implicit geological modeling.
     import gempy as gp
     import gempy_viewer as gpv
 
-    # sphinx_gallery_thumbnail_number = 2
 
 
 
@@ -44,13 +43,13 @@ a Python-based, open-source library for implicit geological modeling.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-21
+.. GENERATED FROM PYTHON SOURCE LINES 17-20
 
 Generate the model
 -------------------
 Define the path to the input data
 
-.. GENERATED FROM PYTHON SOURCE LINES 21-44
+.. GENERATED FROM PYTHON SOURCE LINES 20-34
 
 .. code-block:: Python
 
@@ -68,7 +67,28 @@ Define the path to the input data
         )
     )
 
-    # Map geological series to surfaces
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Surface points hash:  2790bb25dce52b1a99e4a95e3e9dc276a842dbcc863051d0a4cf4169a8de9a6e
+    Orientations hash:  26fda5d7c0a74291d5fa18f880aeb84c106af0b771f95af103a025e4e80c4669
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 35-36
+
+Map the geological series to surfaces, then compute the model.
+
+.. GENERATED FROM PYTHON SOURCE LINES 36-44
+
+.. code-block:: Python
+
     gp.map_stack_to_surfaces(
         gempy_model=geo_model,
         mapping_object={"Strat_Series": ('rock2', 'rock1')}
@@ -85,11 +105,6 @@ Define the path to the input data
 
  .. code-block:: none
 
-    Surface points hash:  2790bb25dce52b1a99e4a95e3e9dc276a842dbcc863051d0a4cf4169a8de9a6e
-    Orientations hash:  26fda5d7c0a74291d5fa18f880aeb84c106af0b771f95af103a025e4e80c4669
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
     Chunking done: 7 chunks
 
 
@@ -127,7 +142,7 @@ Plot the initial input data in the y direction, without computed results
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a071c4650>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fda201d8650>
 
 
 
@@ -168,7 +183,7 @@ Plot the computed result in the y and x directions, with data
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a0744a1d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fda20429a50>
 
 
 
@@ -178,7 +193,7 @@ Plot the computed result in the y and x directions, with data
 -----------------
 Display the computed model in 3D
 
-.. GENERATED FROM PYTHON SOURCE LINES 59-60
+.. GENERATED FROM PYTHON SOURCE LINES 59-61
 
 .. code-block:: Python
 
@@ -186,10 +201,33 @@ Display the computed model in 3D
 
 
 
-.. image-sg:: /examples/geometries/images/sphx_glr_b02_fold_004.png
-   :alt: b02 fold
-   :srcset: /examples/geometries/images/sphx_glr_b02_fold_004.png
-   :class: sphx-glr-single-img
+
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /examples/geometries/images/sphx_glr_b02_fold_004.png
+        :alt: b02 fold
+        :srcset: /examples/geometries/images/sphx_glr_b02_fold_004.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/examples/geometries/images/sphx_glr_b02_fold_004.vtksz
+
 
 
 .. rst-class:: sphx-glr-script-out
@@ -197,14 +235,14 @@ Display the computed model in 3D
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f99f73beb30>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fda206797f0>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.072 seconds)
+   **Total running time of the script:** (0 minutes 1.865 seconds)
 
 
 .. _sphx_glr_download_examples_geometries_b02_fold.py:

@@ -79,6 +79,7 @@
       ~InterpolationOptions.uni_degree
       ~InterpolationOptions.kernel_options
       ~InterpolationOptions.evaluation_options
+      ~InterpolationOptions.micro_options
       ~InterpolationOptions.debug
       ~InterpolationOptions.cache_mode
       ~InterpolationOptions.cache_model_name

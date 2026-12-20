@@ -28,7 +28,7 @@ fault model but going into more technical depth: the data classes gempy is built
 constructing structural elements and groups directly rather than through a CSV import,
 inspecting a computed model's solutions and meshes, and saving a model to disk.
 
-.. GENERATED FROM PYTHON SOURCE LINES 14-19
+.. GENERATED FROM PYTHON SOURCE LINES 14-20
 
 .. code-block:: Python
 
@@ -44,7 +44,8 @@ inspecting a computed model's solutions and meshes, and saving a model to disk.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 20-37
+
+.. GENERATED FROM PYTHON SOURCE LINES 31-48
 
 gempy's data classes
 -----------------------
@@ -64,7 +65,7 @@ more ``StructuralElement`` objects -- a lithological unit or a fault surface, de
 by a ``SurfacePointsTable`` and an ``OrientationsTable``. The rest of this tutorial
 builds up a model through these classes and looks at each one along the way.
 
-.. GENERATED FROM PYTHON SOURCE LINES 39-50
+.. GENERATED FROM PYTHON SOURCE LINES 50-61
 
 Model setup
 -------------
@@ -78,21 +79,24 @@ should enclose all the input data. ``refinement`` sets the number of octree leve
 used to extract smooth surfaces (see the Grids tutorial for the full explanation of
 how this interacts with ``resolution``).
 
-.. GENERATED FROM PYTHON SOURCE LINES 52-66
+.. GENERATED FROM PYTHON SOURCE LINES 63-80
 
 .. code-block:: Python
 
     data_path = 'https://raw.githubusercontent.com/cgre-aachen/gempy_data/master/'
+    input_dir = data_path + "/data/input_data/getting_started/"
+    points_hash = "4cdd54cd510cf345a583610585f2206a2936a05faaae05595b61febfc0191563"
+    orientations_hash = "7ba1de060fc8df668d411d0207a326bc94a6cdca9f5fe2ed511fd4db6b3f3526"
 
     geo_model = gp.create_geomodel(
         project_name='Tutorial_Basics',
         extent=[0, 2000, 0, 2000, 0, 750],
         refinement=6,
         importer_helper=gp.data.ImporterHelper(
-            path_to_orientations=data_path + "/data/input_data/getting_started/simple_fault_model_orientations.csv",
-            path_to_surface_points=data_path + "/data/input_data/getting_started/simple_fault_model_points.csv",
-            hash_surface_points="4cdd54cd510cf345a583610585f2206a2936a05faaae05595b61febfc0191563",
-            hash_orientations="7ba1de060fc8df668d411d0207a326bc94a6cdca9f5fe2ed511fd4db6b3f3526"
+            path_to_orientations=input_dir + "simple_fault_model_orientations.csv",
+            path_to_surface_points=input_dir + "simple_fault_model_points.csv",
+            hash_surface_points=points_hash,
+            hash_orientations=orientations_hash,
         )
     )
 
@@ -110,7 +114,7 @@ how this interacts with ``resolution``).
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 67-75
+.. GENERATED FROM PYTHON SOURCE LINES 81-89
 
 ``ImporterHelper`` bundles everything needed to import data from various sources --
 here, CSV files fetched over HTTP and verified against a known hash, matching every
@@ -121,7 +125,7 @@ Reviewing the imported data
 The raw imported points and orientations are available as ``surface_points_copy`` and
 ``orientations_copy``:
 
-.. GENERATED FROM PYTHON SOURCE LINES 77-79
+.. GENERATED FROM PYTHON SOURCE LINES 91-93
 
 .. code-block:: Python
 
@@ -140,7 +144,7 @@ The raw imported points and orientations are available as ``surface_points_copy`
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 80-82
+.. GENERATED FROM PYTHON SOURCE LINES 94-96
 
 .. code-block:: Python
 
@@ -159,14 +163,26 @@ The raw imported points and orientations are available as ``surface_points_copy`
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 83-87
+.. GENERATED FROM PYTHON SOURCE LINES 97-106
+
+Each orientation constrains the gradient of its group's scalar field at one place.
+Two kinds of input contradict each other:
+
+- two orientations at the same location in one group;
+- close orientations of different surfaces of one group that disagree.
+
+One field cannot have two dips at one place. Such input makes the interpolation
+weights large and the model fragile in float32, so check for it before modelling.
+The ``nugget`` column is not a fix for it (see :doc:`/numerical_robustness`).
+
+.. GENERATED FROM PYTHON SOURCE LINES 108-112
 
 Each structural element is internally tracked by a numeric ID. Note these aren't the
 small, sequential IDs used to color the lithology block in plots -- they're derived
 directly from each element's name and used for tracking identity regardless of
 reordering. ``element_id_name_map`` looks up which ID corresponds to which element:
 
-.. GENERATED FROM PYTHON SOURCE LINES 89-91
+.. GENERATED FROM PYTHON SOURCE LINES 114-116
 
 .. code-block:: Python
 
@@ -185,7 +201,7 @@ reordering. ``element_id_name_map`` looks up which ID corresponds to which eleme
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 92-106
+.. GENERATED FROM PYTHON SOURCE LINES 117-131
 
 Structural groups and series
 -------------------------------
@@ -202,7 +218,7 @@ relationship (the first entry is the youngest).
 
 This model has one fault and four stratigraphic layers, assigned to two groups:
 
-.. GENERATED FROM PYTHON SOURCE LINES 108-116
+.. GENERATED FROM PYTHON SOURCE LINES 133-141
 
 .. code-block:: Python
 
@@ -279,13 +295,13 @@ This model has one fault and four stratigraphic layers, assigned to two groups:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 117-120
+.. GENERATED FROM PYTHON SOURCE LINES 142-145
 
 ``map_stack_to_surfaces`` doesn't yet mark ``Fault_Series`` as a fault -- every group
 defaults to an ``ERODE`` relation (the next section explains what that means).
 ``set_is_fault`` does that:
 
-.. GENERATED FROM PYTHON SOURCE LINES 122-124
+.. GENERATED FROM PYTHON SOURCE LINES 147-149
 
 .. code-block:: Python
 
@@ -356,13 +372,13 @@ defaults to an ``ERODE`` relation (the next section explains what that means).
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 125-128
+.. GENERATED FROM PYTHON SOURCE LINES 150-153
 
 Setting a group as a fault also populates ``fault_relations``: a boolean matrix of
 which groups each fault offsets. Here, ``Fault_Series`` (row 0) affects
 ``Strat_Series`` (column 1), and nothing affects the fault itself:
 
-.. GENERATED FROM PYTHON SOURCE LINES 130-132
+.. GENERATED FROM PYTHON SOURCE LINES 155-157
 
 .. code-block:: Python
 
@@ -382,7 +398,15 @@ which groups each fault offsets. Here, ``Fault_Series`` (row 0) affects
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 133-141
+.. GENERATED FROM PYTHON SOURCE LINES 158-163
+
+Let a fault offset only the groups it actually cuts, that is, groups with data on both
+of its sides: where all of a group's data lie on one side, the result is numerically
+fragile today and changes with pending GemPy releases. Keep surface points clear of the fault
+surface, more than about 1e-4 of the model size away: in float32 a point closer than
+that can end up on the wrong side of the fault (see :doc:`/numerical_robustness`).
+
+.. GENERATED FROM PYTHON SOURCE LINES 165-173
 
 Building structural elements and groups directly
 ---------------------------------------------------
@@ -393,7 +417,7 @@ model up incrementally (the next tutorial does exactly this, one borehole readin
 a time). A new element needs at least two surface points and one orientation
 somewhere in its group before a model can be computed:
 
-.. GENERATED FROM PYTHON SOURCE LINES 143-156
+.. GENERATED FROM PYTHON SOURCE LINES 175-188
 
 .. code-block:: Python
 
@@ -428,12 +452,12 @@ somewhere in its group before a model can be computed:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 157-159
+.. GENERATED FROM PYTHON SOURCE LINES 189-191
 
 A ``StructuralGroup`` is likewise just a name, a list of elements, and a relation
 type:
 
-.. GENERATED FROM PYTHON SOURCE LINES 161-168
+.. GENERATED FROM PYTHON SOURCE LINES 193-200
 
 .. code-block:: Python
 
@@ -469,7 +493,7 @@ type:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 169-181
+.. GENERATED FROM PYTHON SOURCE LINES 201-213
 
 Adding either of these to a live model is a matter of inserting them into the
 structural frame -- ``existing_group.append_element(...)`` for an element joining an
@@ -484,7 +508,7 @@ With the data imported and organized into groups, it can be checked visually bef
 computing anything. ``plot_2d`` projects the input data onto a plane along a chosen
 ``direction`` (``'x'``, ``'y'``, or ``'z'``, default ``'y'``):
 
-.. GENERATED FROM PYTHON SOURCE LINES 183-185
+.. GENERATED FROM PYTHON SOURCE LINES 215-217
 
 .. code-block:: Python
 
@@ -499,20 +523,14 @@ computing anything. ``plot_2d`` projects the input data onto a plane along a cho
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a0758f0d0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 186-187
+.. GENERATED FROM PYTHON SOURCE LINES 221-222
 
 and ``plot_3d`` shows the same data in an interactive 3D view:
 
-.. GENERATED FROM PYTHON SOURCE LINES 189-191
+.. GENERATED FROM PYTHON SOURCE LINES 224-226
 
 .. code-block:: Python
 
@@ -521,10 +539,32 @@ and ``plot_3d`` shows the same data in an interactive 3D view:
 
 
 
-.. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_a01_basics_002.png
-   :alt: a01 basics
-   :srcset: /tutorials/b_fundamentals/images/sphx_glr_a01_basics_002.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_a01_basics_002.png
+        :alt: a01 basics
+        :srcset: /tutorials/b_fundamentals/images/sphx_glr_a01_basics_002.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/tutorials/b_fundamentals/images/sphx_glr_a01_basics_002.vtksz
+
 
 
 .. rst-class:: sphx-glr-script-out
@@ -532,11 +572,11 @@ and ``plot_3d`` shows the same data in an interactive 3D view:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f9a076f8c30>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdac47550f0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 192-197
+.. GENERATED FROM PYTHON SOURCE LINES 227-232
 
 Computing the model
 ----------------------
@@ -544,7 +584,7 @@ The interpolation parameters live in ``interpolation_options``, with sensible
 defaults (see the Grids tutorial for what ``number_octree_levels`` specifically
 controls) -- change them only if you understand the implications:
 
-.. GENERATED FROM PYTHON SOURCE LINES 199-201
+.. GENERATED FROM PYTHON SOURCE LINES 234-236
 
 .. code-block:: Python
 
@@ -559,16 +599,16 @@ controls) -- change them only if you understand the implications:
  .. code-block:: none
 
 
-    InterpolationOptions(kernel_options=KernelOptions(range=1.7, c_o=10.0, uni_degree=1, i_res=4.0, gi_res=2.0, number_dimensions=3, kernel_function=AvailableKernelFunctions.cubic, kernel_solver=Solvers.DEFAULT, compute_condition_number=False, optimizing_condition_number=False, condition_number=None, condition_number_before=None, condition_number_after=None, fault_drift_equilibration=True, fault_drift_regularization=0.001, symmetric_equilibration_method=none, symmetric_equilibration_max_iterations=10, symmetric_equilibration_tolerance=0.01, nugget_implementation=NuggetImplementation.LEGACY, drift_diagnostics=False, drift_rank_policy=warn, drift_rank_rcond=None, drift_warning_rcond=None), evaluation_options=EvaluationOptions(_number_octree_levels=6, _number_octree_levels_surface=4, octree_curvature_threshold=-1.0, octree_error_threshold=1.0, octree_min_level=2, mesh_extraction=True, mesh_extraction_masking_options=<MeshExtractionMaskingOptions.INTERSECT: 3>, mesh_extraction_fancy=True, evaluation_chunk_size=500000, micro_anisotropic=MicroAnisotropicOptions(enabled=False, points=None, residuals=None, anisotropy_matrices=None, weights=None, kernel_range=1.0, kernel_type='matern_5_2', nugget=0.0, preserve_macro_points=True, strength=1.0), compute_scalar=True, compute_scalar_gradient=False, verbose=False), debug=False, cache_mode=<CacheMode.IN_MEMORY_CACHE: 3>, cache_model_name='Tutorial_Basics', block_solutions_type=<BlockSolutionType.OCTREE: 1>, sigmoid_slope=5000000)
+    InterpolationOptions(kernel_options=KernelOptions(range=1.7, c_o=10.0, uni_degree=1, i_res=4.0, gi_res=2.0, number_dimensions=3, kernel_function=AvailableKernelFunctions.cubic, kernel_solver=Solvers.DEFAULT, compute_condition_number=False, optimizing_condition_number=False, condition_number=None, condition_number_before=None, condition_number_after=None, fault_drift_equilibration=True, fault_drift_regularization=0.001, symmetric_equilibration_method=none, symmetric_equilibration_max_iterations=10, symmetric_equilibration_tolerance=0.01, nugget_implementation=NuggetImplementation.LEGACY, drift_diagnostics=False, drift_rank_policy=warn, drift_rank_rcond=None, drift_warning_rcond=None), evaluation_options=EvaluationOptions(_number_octree_levels=6, _number_octree_levels_surface=4, octree_curvature_threshold=-1.0, octree_error_threshold=1.0, octree_min_level=2, octree_refinement_mode=<OctreeRefinementMode.FAST: 'fast'>, deduplicate_octree_corners=False, triangulation_method=<TriangulationMethod.LEGACY: 'legacy'>, mesh_extraction=True, mesh_extraction_snap_to_extent=True, mesh_extraction_masking_options=<MeshExtractionMaskingOptions.INTERSECT: 3>, mesh_extraction_fancy=True, evaluation_chunk_size=500000, compute_scalar=True, compute_scalar_gradient=False, verbose=False, mesh_extraction_overlap=None), micro_options=MicroAnisotropicOptions(enabled=False, align_to_macro=True, kernel_range=1.0, kernel_type='matern_3_2', nugget=1e-06, preserve_macro_points=True, strength=1.0), debug=False, cache_mode=<CacheMode.IN_MEMORY_CACHE: 3>, cache_model_name='Tutorial_Basics', block_solutions_type=<BlockSolutionType.OCTREE: 1>, sigmoid_slope=5000000)
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 202-204
+.. GENERATED FROM PYTHON SOURCE LINES 237-239
 
 ``compute_model`` runs the interpolation and returns a ``Solutions`` object, which is
 also stored on the model itself as ``geo_model.solutions`` for later reference:
 
-.. GENERATED FROM PYTHON SOURCE LINES 206-209
+.. GENERATED FROM PYTHON SOURCE LINES 241-244
 
 .. code-block:: Python
 
@@ -583,9 +623,6 @@ also stored on the model itself as ``geo_model.solutions`` for later reference:
 
  .. code-block:: none
 
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
     Chunking done: 18 chunks
     Chunking done: 16 chunks
     Chunking done: 89 chunks
@@ -602,14 +639,14 @@ also stored on the model itself as ``geo_model.solutions`` for later reference:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 210-214
+.. GENERATED FROM PYTHON SOURCE LINES 245-249
 
 Visualizing the result
 --------------------------
 The computed lithology block plots the same way as the input data, by default showing
 a section through the middle of the model:
 
-.. GENERATED FROM PYTHON SOURCE LINES 216-218
+.. GENERATED FROM PYTHON SOURCE LINES 251-253
 
 .. code-block:: Python
 
@@ -624,21 +661,15 @@ a section through the middle of the model:
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a14af10d0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 219-221
+.. GENERATED FROM PYTHON SOURCE LINES 257-259
 
 Each structural group has its own scalar field, selectable via ``series_n`` (its
 position in ``map_stack_to_surfaces``, 0-indexed) -- series 0 is the fault:
 
-.. GENERATED FROM PYTHON SOURCE LINES 223-225
+.. GENERATED FROM PYTHON SOURCE LINES 261-263
 
 .. code-block:: Python
 
@@ -658,15 +689,15 @@ position in ``map_stack_to_surfaces``, 0-indexed) -- series 0 is the fault:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a29ec5850>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae5a65850>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 226-227
+.. GENERATED FROM PYTHON SOURCE LINES 264-265
 
 and series 1 is the stratigraphy, visibly offset by the fault:
 
-.. GENERATED FROM PYTHON SOURCE LINES 229-231
+.. GENERATED FROM PYTHON SOURCE LINES 267-269
 
 .. code-block:: Python
 
@@ -686,15 +717,15 @@ and series 1 is the stratigraphy, visibly offset by the fault:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a29edba50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae5805b50>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 232-233
+.. GENERATED FROM PYTHON SOURCE LINES 270-271
 
 The same result in 3D, with the surfaces extracted via dual contouring:
 
-.. GENERATED FROM PYTHON SOURCE LINES 235-237
+.. GENERATED FROM PYTHON SOURCE LINES 273-275
 
 .. code-block:: Python
 
@@ -703,10 +734,32 @@ The same result in 3D, with the surfaces extracted via dual contouring:
 
 
 
-.. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_a01_basics_006.png
-   :alt: a01 basics
-   :srcset: /tutorials/b_fundamentals/images/sphx_glr_a01_basics_006.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_a01_basics_006.png
+        :alt: a01 basics
+        :srcset: /tutorials/b_fundamentals/images/sphx_glr_a01_basics_006.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/tutorials/b_fundamentals/images/sphx_glr_a01_basics_006.vtksz
+
 
 
 .. rst-class:: sphx-glr-script-out
@@ -714,11 +767,11 @@ The same result in 3D, with the surfaces extracted via dual contouring:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f9a076f8c30>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdac4755350>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 238-243
+.. GENERATED FROM PYTHON SOURCE LINES 276-281
 
 Adding topography
 --------------------
@@ -726,7 +779,7 @@ gempy supports several other grid types for different purposes -- the Grids tuto
 covers all of them in depth. A quick, practical one to see here is topography, which
 lets a model's surfaces be intersected with real (or, as below, synthetic) terrain:
 
-.. GENERATED FROM PYTHON SOURCE LINES 245-255
+.. GENERATED FROM PYTHON SOURCE LINES 283-293
 
 .. code-block:: Python
 
@@ -754,9 +807,6 @@ lets a model's surfaces be intersected with real (or, as below, synthetic) terra
  .. code-block:: none
 
     Active grids: GridTypes.OCTREE|TOPOGRAPHY|NONE
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
     Chunking done: 18 chunks
     Chunking done: 16 chunks
     Chunking done: 89 chunks
@@ -764,11 +814,10 @@ lets a model's surfaces be intersected with real (or, as below, synthetic) terra
     Chunking done: 41 chunks
     Chunking done: 7 chunks
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a14e26d50>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 256-258
+.. GENERATED FROM PYTHON SOURCE LINES 297-299
 
 .. code-block:: Python
 
@@ -777,10 +826,32 @@ lets a model's surfaces be intersected with real (or, as below, synthetic) terra
 
 
 
-.. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_a01_basics_008.png
-   :alt: a01 basics
-   :srcset: /tutorials/b_fundamentals/images/sphx_glr_a01_basics_008.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_a01_basics_008.png
+        :alt: a01 basics
+        :srcset: /tutorials/b_fundamentals/images/sphx_glr_a01_basics_008.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/tutorials/b_fundamentals/images/sphx_glr_a01_basics_008.vtksz
+
 
 
 .. rst-class:: sphx-glr-script-out
@@ -788,11 +859,11 @@ lets a model's surfaces be intersected with real (or, as below, synthetic) terra
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f9a1942d130>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdae5a8e330>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 259-265
+.. GENERATED FROM PYTHON SOURCE LINES 300-306
 
 Extracting solutions
 ------------------------
@@ -801,7 +872,7 @@ for further analysis or export. ``dc_meshes`` is a list of the extracted surface
 meshes, in the same order as the structural frame -- index ``0`` is the youngest
 element, the fault:
 
-.. GENERATED FROM PYTHON SOURCE LINES 267-271
+.. GENERATED FROM PYTHON SOURCE LINES 308-312
 
 .. code-block:: Python
 
@@ -818,17 +889,17 @@ element, the fault:
  .. code-block:: none
 
 
-    ((1656, 3), (3179, 3))
+    ((1656, 3), (3171, 3))
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 272-275
+.. GENERATED FROM PYTHON SOURCE LINES 313-316
 
 These vertex coordinates are in gempy's internal, rescaled coordinate system rather
 than the model's real-world extent. ``input_transform`` (the same transform used to
 normalize input data before interpolation) maps them back:
 
-.. GENERATED FROM PYTHON SOURCE LINES 277-279
+.. GENERATED FROM PYTHON SOURCE LINES 318-320
 
 .. code-block:: Python
 
@@ -843,23 +914,23 @@ normalize input data before interpolation) maps them back:
  .. code-block:: none
 
 
-    array([[4.14962628e+02, 2.09349265e+01, 1.89621196e+00],
-           [4.14810780e+02, 6.25974383e+01, 2.05674592e+00],
-           [4.14659464e+02, 1.04260007e+02, 2.21678183e+00],
+    array([[ 413.7169112 ,    0.        ,    0.        ],
+           [ 412.85338049,   62.4999995 ,    0.        ],
+           [ 412.55068017,  104.16666653,    0.        ],
            ...,
-           [1.11106592e+03, 1.97907262e+03, 7.17182139e+02],
-           [1.13428542e+03, 1.93741013e+03, 7.40676218e+02],
-           [1.13433491e+03, 1.97907265e+03, 7.40615851e+02]], shape=(1656, 3))
+           [1111.12728693, 2000.        ,  717.16839547],
+           [1143.61586449, 1937.50000362,  750.        ],
+           [1140.26274164, 2000.        ,  750.        ]], shape=(1656, 3))
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 280-283
+.. GENERATED FROM PYTHON SOURCE LINES 321-324
 
 ``raw_arrays`` holds the underlying arrays directly -- the lithology block
 (``lith_block``), for instance, comes back as a flat array that needs reshaping to
 the grid's actual resolution to index into as a volume:
 
-.. GENERATED FROM PYTHON SOURCE LINES 285-288
+.. GENERATED FROM PYTHON SOURCE LINES 326-329
 
 .. code-block:: Python
 
@@ -879,7 +950,7 @@ the grid's actual resolution to index into as a volume:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 289-291
+.. GENERATED FROM PYTHON SOURCE LINES 330-332
 
 .. code-block:: Python
 
@@ -898,14 +969,14 @@ the grid's actual resolution to index into as a volume:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 292-296
+.. GENERATED FROM PYTHON SOURCE LINES 333-337
 
 Saving and loading a model
 ------------------------------
 A ``GeoModel`` can be saved to a single file and reloaded later, without needing to
 redo the setup above:
 
-.. GENERATED FROM PYTHON SOURCE LINES 298-300
+.. GENERATED FROM PYTHON SOURCE LINES 339-341
 
 .. code-block:: Python
 
@@ -919,14 +990,14 @@ redo the setup above:
 
  .. code-block:: none
 
-    /opt/buildAgent/work/3a8738c25f60c3c9/examples/tutorials/b_fundamentals/a01_basics.py:298: UserWarning: GemPy model serialization is still in development, and compatibility across GemPy versions is not guaranteed. .gempy files include version metadata to help identify the GemPy version used to save the model.
+    /opt/buildAgent/work/3a8738c25f60c3c9/examples/tutorials/b_fundamentals/a01_basics.py:339: UserWarning: GemPy model serialization is still in development, and compatibility across GemPy versions is not guaranteed. .gempy files include version metadata to help identify the GemPy version used to save the model.
       gp.save_model(geo_model, path='tutorial_basics_model.gempy')
 
     'tutorial_basics_model.gempy'
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 301-304
+.. GENERATED FROM PYTHON SOURCE LINES 342-345
 
 .. code-block:: Python
 
@@ -941,7 +1012,7 @@ redo the setup above:
 
  .. code-block:: none
 
-    /opt/buildAgent/work/3a8738c25f60c3c9/examples/tutorials/b_fundamentals/a01_basics.py:301: UserWarning: GemPy model serialization is still in development, and compatibility across GemPy versions is not guaranteed. .gempy files include version metadata to help identify the GemPy version used to save the model.
+    /opt/buildAgent/work/3a8738c25f60c3c9/examples/tutorials/b_fundamentals/a01_basics.py:342: UserWarning: GemPy model serialization is still in development, and compatibility across GemPy versions is not guaranteed. .gempy files include version metadata to help identify the GemPy version used to save the model.
       reloaded_model = gp.load_model('tutorial_basics_model.gempy')
 
 
@@ -1005,30 +1076,17 @@ redo the setup above:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 305-309
+.. GENERATED FROM PYTHON SOURCE LINES 346-350
 
 .. note::
    Model serialization is still marked as under active development in gempy (you'll
    see a ``UserWarning`` when saving/loading) -- it works, but the format may still
    change in a future release.
 
-.. GENERATED FROM PYTHON SOURCE LINES 309-311
-
-.. code-block:: Python
-
-
-    # sphinx_gallery_thumbnail_number = -3
-
-
-
-
-
-
-
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 34.952 seconds)
+   **Total running time of the script:** (0 minutes 37.381 seconds)
 
 
 .. _sphx_glr_download_tutorials_b_fundamentals_a01_basics.py:

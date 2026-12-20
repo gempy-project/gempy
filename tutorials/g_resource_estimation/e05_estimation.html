@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>5. Estimation on geological coordinates &#8212; GemPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=89773a00" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=a1254998"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'tutorials/g_resource_estimation/e05_estimation';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/gempy.js?v=f15e78af"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="6. Validating the estimate against the composites" href="f06_validation.html" />
+    <link rel="prev" title="4. Spatial continuity on geological coordinates" href="d04_spatial_continuity.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.2.0a1.dev11+g9c0f4e665.d20261026" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../_static/gempy.png" class="logo__image only-light" alt="GemPy - Home"/>
+    <img src="../../_static/gempy_dark.png" class="logo__image only-dark pst-js-only" alt="GemPy - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    GemPy Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../external/external_examples.html">
+    External Examples
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../api_reference.html">
+    Code
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../meshing_and_field_queries.html">
+    Meshing options and fixed-weight field queries
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../resource_reporting.html">
+    Resource reporting with GemPy
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../numerical_robustness.html">
+    Numerical robustness
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    GemPy Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../external/external_examples.html">
+    External Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../meshing_and_field_queries.html">
+    Meshing options and fixed-weight field queries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../resource_reporting.html">
+    Resource reporting with GemPy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../numerical_robustness.html">
+    Numerical robustness
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../a_getting_started/index.html">Getting Started (Video Tutorials)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_1.html">Video Tutorial “code-along”: Modeling step by step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_2_faults.html">Video Tutorial “code-along”: Faults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_3_onlap.html">Video Tutorial “code-along”: Onlap relations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../b_fundamentals/index.html">Fundamentals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/a01_basics.html">Basics: Data Classes and Modeling API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/b02_cross_section.html">Building a Model from Scratch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/c03_grids.html">Grids: Regular, Octree, and Custom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/d04_2d_visualization.html">2D Visualization: Sections and Custom Plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/e05_3d_visualization.html">3D Visualization: Interactive Model and Custom Plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/f06_save_load.html">Saving and Loading gempy Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/g07_micro_anisotropy.html">Micro-anisotropic surfaces</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../d_meshing/index.html">Meshes from GemPy models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/a01_octrees.html">Octrees: how GemPy evaluates a model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/b02_surface_meshes.html">Surface meshes by dual contouring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/c03_watertight_and_joint_meshes.html">Watertight and joint meshes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/d04_tetrahedral_volume_meshes.html">Tetrahedral volume meshes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/e05_volumes_and_tonnage.html">Volumes and tonnage</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../e_geological_space/index.html">Geological space and local anisotropy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../e_geological_space/a01_geological_metric.html">The geological metric</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../e_geological_space/b02_local_anisotropy_maps.html">Local anisotropy maps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../e_geological_space/c03_embeddings_and_tetrahedra.html">Embeddings and tetrahedra</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../f_interpolation/index.html">Interpolating properties</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../f_interpolation/a01_kriging.html">Populating a Structural Model with Properties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../f_interpolation/b02_gaussian_simulation.html">Gaussian simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../f_interpolation/c03_conditional_simulation.html">Conditional simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../f_interpolation/d04_facies.html">Facies</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Resource estimation and reporting</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="a01_drillhole_data.html">1. Drillhole data: what the Competent Person receives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="b02_domains_and_block_model.html">2. Domains and the block model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c03_compositing_capping_declustering.html">3. Compositing, capping and declustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="d04_spatial_continuity.html">4. Spatial continuity on geological coordinates</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">5. Estimation on geological coordinates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="f06_validation.html">6. Validating the estimate against the composites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="g07_simulation.html">7. Simulation and uncertainty</a></li>
+<li class="toctree-l2"><a class="reference internal" href="h08_geological_uncertainty.html">8. Geological uncertainty</a></li>
+<li class="toctree-l2"><a class="reference internal" href="i09_confidence_indicators.html">9. Confidence indicators and drill spacing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j10_classification.html">10. Classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="k11_economic_extraction.html">11. Economic extraction: cut-off and constraining shell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="l12_extrapolation.html">12. Extrapolation of Inferred material</a></li>
+<li class="toctree-l2"><a class="reference internal" href="m13_statement_and_run_record.html">13. The statement and the run record</a></li>
+<li class="toctree-l2"><a class="reference internal" href="n14_industrial_minerals.html">14. Industrial minerals: two products from quality specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="o15_3d_resource_model.html">15. The resource model in 3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p16_anisotropy_and_the_estimate.html">16. Anisotropy and the estimate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="q17_resource_report.html">17. The resource report</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../c_advanced/index.html">Advanced</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/a01_cell_selection.html">Centered Grids for Geophysics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/b02_gravity.html">Forward Gravity Modeling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/d04_topology.html">Analyzing Geomodel Topology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/e05_gradients_and_pytorch.html">Gradients with the PyTorch backend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/f06_finite_faults.html">Finite faults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/g07_field_queries.html">Querying fields without a new solve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/h08_subsurface_io.html">Data exchange with subsurface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/i09_meshes_to_modflow.html">From a GemPy model to a MODFLOW 6 simulation</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">GemPy Tutorials</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Resource estimation and reporting</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">5. Estimation on geological coordinates</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-tutorials-g-resource-estimation-e05-estimation-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="estimation-on-geological-coordinates">
+<span id="sphx-glr-tutorials-g-resource-estimation-e05-estimation-py"></span><h1>5. Estimation on geological coordinates<a class="headerlink" href="#estimation-on-geological-coordinates" title="Link to this heading">#</a></h1>
+<p>This page estimates the Cu grade of every block-model cell from the capped
+composites. The estimator conditions a Gaussian field with an unknown local mean,
+which is close to ordinary kriging. Distances follow the bedding and stop at the
+fault. We look inside the estimate: the weights of one cell, and the diagnostics that
+later inform the CP’s confidence categories.</p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm gp-requirements docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Requirements</div>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">alpha</span>
+<span class="sd-sphinx-override sd-badge sd-outline-secondary sd-text-secondary">runs in about 2 s</span>
+<span class="sd-sphinx-override sd-badge sd-outline-secondary sd-text-secondary">maintained in gempy_plugins</span></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"gempy_plugins[resource-reporting,resource-reporting-viz]"</span>
+</pre></div>
+</div>
+<p class="sd-card-text"><strong>Beyond core GemPy:</strong> <code class="docutils literal notranslate"><span class="pre">gempy_plugins</span></code> (block model, geological coordinates and
+the Gaussian-field engine), <code class="docutils literal notranslate"><span class="pre">torch</span></code> (the spectral engine), <code class="docutils literal notranslate"><span class="pre">scipy</span></code>
+(nearest-cell search), <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> (figures), <code class="docutils literal notranslate"><span class="pre">pyvista</span></code> (the 3D view)</p>
+</div>
+</div>
+<div class="tip admonition">
+<p class="admonition-title">So far</p>
+<p><code class="docutils literal notranslate"><span class="pre">copper_project(upto='block_model')</span></code> rebuilds three earlier steps: the drillhole
+tables (<a class="reference internal" href="a01_drillhole_data.html#sphx-glr-tutorials-g-resource-estimation-a01-drillhole-data-py"><span class="std std-ref">1. Drillhole data: what the Competent Person receives</span></a>),
+the domains and block model
+(<a class="reference internal" href="b02_domains_and_block_model.html#sphx-glr-tutorials-g-resource-estimation-b02-domains-and-block-model-py"><span class="std std-ref">2. Domains and the block model</span></a>) and
+the capped, declustered composites
+(<a class="reference internal" href="c03_compositing_capping_declustering.html#sphx-glr-tutorials-g-resource-estimation-c03-compositing-capping-declustering-py"><span class="std std-ref">3. Compositing, capping and declustering</span></a>).
+The continuity parameters come from
+<a class="reference internal" href="d04_spatial_continuity.html#sphx-glr-tutorials-g-resource-estimation-d04-spatial-continuity-py"><span class="std std-ref">4. Spatial continuity on geological coordinates</span></a>.</p>
+</div>
+<section id="rebuild-the-project-up-to-the-block-model">
+<h2>Rebuild the project up to the block model<a class="headerlink" href="#rebuild-the-project-up-to-the-block-model" title="Link to this heading">#</a></h2>
+<p>The estimate needs the block model, the domains and the capped composites.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span><span class="w">
+</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">resource_reporting</span><span class="nn">.</span><span class="nn">examples</span><span class="nn">.</span><span class="nn">tutorial_project</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="w">
+</span>    <span class="n">CHOICES</span><span class="p">,</span> <span class="n">DOMAIN_COLORS</span><span class="p">,</span> <span class="n">EAST</span><span class="p">,</span> <span class="n">FAULT_BLOCK_BOUNDARY_X_M</span><span class="p">,</span> <span class="n">SAMPLE_WINDOW_M</span><span class="p">,</span> <span class="n">SECTION</span><span class="p">,</span><span class="w">
+</span>    <span class="n">WEST</span><span class="p">,</span> <span class="n">copper_project</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">project</span> <span class="o">=</span> <span class="n">copper_project</span><span class="p">(</span><span class="n">upto</span><span class="o">=</span><span class="s1">'</span><span class="s1">block_model</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">block_model</span><span class="p">,</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">block_model</span><span class="p">,</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">project</span><span class="o">.</span><span class="n">geo_model</span></a><span class="w">
+</span><span class="c1"># fault block of each cell; the two blocks meet at x = 52 m (see page 2)</span><span class="w">
+</span><span class="n">fault_id</span> <span class="o">=</span> <span class="n">block_model</span><span class="o">.</span><span class="n">fault</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>The table lists the choices this page uses; all are CP-defined, none a default.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">shown</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'</span><span class="s1">cap_pct</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">anisotropy_ratio</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">length_scale_m</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">nugget_fraction</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>         <span class="s1">'</span><span class="s1">unknown_mean_factor</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">n_frequencies</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">embedding</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">basis_seed</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">CHOICES</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">shown</span><span class="p">}</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="s1">'</span><span class="s1">value</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>cap_pct</th>
+      <td>2.1</td>
+    </tr>
+    <tr>
+      <th>anisotropy_ratio</th>
+      <td>2.0</td>
+    </tr>
+    <tr>
+      <th>length_scale_m</th>
+      <td>9.0</td>
+    </tr>
+    <tr>
+      <th>nugget_fraction</th>
+      <td>0.3</td>
+    </tr>
+    <tr>
+      <th>unknown_mean_factor</th>
+      <td>10.0</td>
+    </tr>
+    <tr>
+      <th>n_frequencies</th>
+      <td>1024</td>
+    </tr>
+    <tr>
+      <th>embedding</th>
+      <td>{'stencil_radius': 2, 'landmarks': 32, 'dimensions': 3}</td>
+    </tr>
+    <tr>
+      <th>basis_seed</th>
+      <td>101</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /></section>
+<section id="one-estimator-per-domain">
+<h2>One estimator per domain<a class="headerlink" href="#one-estimator-per-domain" title="Link to this heading">#</a></h2>
+<p>Each fault block of the <code class="docutils literal notranslate"><span class="pre">lower</span></code> unit is its own domain. The loop first builds its
+geological coordinates, as explained on
+<a class="reference internal" href="d04_spatial_continuity.html#sphx-glr-tutorials-g-resource-estimation-d04-spatial-continuity-py"><span class="std std-ref">4. Spatial continuity on geological coordinates</span></a>. Then it
+conditions a Gaussian field on the composites of that domain only. The neighbourhood
+is global: every composite of the domain informs every cell. Three choices set the
+covariance:</p>
+<ul class="simple">
+<li><p>the total variance (sill) is the declustered variance of the composites;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nugget_fraction</span></code> of it is a nugget (noise); the rest is structured;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">unknown_mean_factor</span></code> times the sill is the prior variance of the local mean.</p></li>
+</ul>
+<p>We write each step of the loop as a small function. The first builds the geological
+coordinates of the lower unit in one fault block.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">property_estimation</span><span class="nn">.</span><span class="nn">geological_coordinates</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="w">
+</span>    <span class="n">AnisotropicGraph</span><span class="p">,</span> <span class="n">GeologicalEmbedding</span><span class="p">,</span> <span class="n">GeologicalMetricField</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">geological_embedding</span><span class="p">(</span><span class="n">fault_block</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Geological coordinates of the lower unit in one fault block (see page 4).&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">metric</span> <span class="o">=</span> <span class="n">GeologicalMetricField</span><span class="o">.</span><span class="n">from_gempy</span><span class="p">(</span><span class="w">
+</span>        <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="s1">'</span><span class="s1">lower</span><span class="s1">'</span><span class="p">,</span> <span class="n">fault_block</span><span class="o">=</span><span class="n">fault_block</span><span class="p">,</span><span class="w">
+</span>        <span class="n">anisotropy_ratio</span><span class="o">=</span><span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">anisotropy_ratio</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="n">settings</span> <span class="o">=</span> <span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">embedding</span><span class="s1">'</span><span class="p">]</span><span class="w">
+</span>    <span class="n">graph</span> <span class="o">=</span> <span class="n">AnisotropicGraph</span><span class="o">.</span><span class="n">from_metric</span><span class="p">(</span><span class="w">
+</span>        <span class="n">metric</span><span class="p">,</span> <span class="n">stencil_radius</span><span class="o">=</span><span class="n">settings</span><span class="p">[</span><span class="s1">'</span><span class="s1">stencil_radius</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="n">embedding</span> <span class="o">=</span> <span class="n">GeologicalEmbedding</span><span class="o">.</span><span class="n">from_graph</span><span class="p">(</span><span class="w">
+</span>        <span class="n">graph</span><span class="p">,</span> <span class="n">landmarks</span><span class="o">=</span><span class="n">settings</span><span class="p">[</span><span class="s1">'</span><span class="s1">landmarks</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">dimensions</span><span class="o">=</span><span class="n">settings</span><span class="p">[</span><span class="s1">'</span><span class="s1">dimensions</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">embedding</span><span class="p">,</span> <span class="n">graph</span><span class="p">,</span> <span class="n">metric</span><span class="w">
+</span></pre></div></div>
+<p>Each composite is attached to the active node of the cell that holds it. A
+nearest-cell search finds that cell.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="nn">.</span><span class="nn">spatial</span><span class="w"> </span><span class="kn">import</span> <span class="n">cKDTree</span><span class="w">
+</span><span class="w">
+</span><span class="n">cell_tree</span> <span class="o">=</span> <span class="n">cKDTree</span><span class="p">(</span><span class="n">block_model</span><span class="o">.</span><span class="n">cell_centers</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">composite_nodes</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">embedding</span><span class="p">,</span> <span class="n">xyz</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Position, among the embedded nodes, of the cell that holds each composite.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">cells</span> <span class="o">=</span> <span class="n">cell_tree</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">xyz</span><span class="p">)</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w">
+</span>    <span class="n">nodes</span> <span class="o">=</span> <span class="n">embedding</span><span class="o">.</span><span class="n">node_indices</span><span class="w">
+</span>    <span class="n">position</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">cells</span><span class="p">)</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">nodes</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span><span class="w">
+</span>    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">nodes</span><span class="p">[</span><span class="n">position</span><span class="p">]</span> <span class="o">==</span> <span class="n">cells</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">: composites fall outside the embedded unit</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">position</span><span class="w">
+</span></pre></div></div>
+<p>The Gaussian field of one domain takes the declustered mean and variance of its
+composites. Only the structured part of the sill goes into the covariance.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">property_estimation</span><span class="nn">.</span><span class="nn">declustering</span><span class="w"> </span><span class="kn">import</span> <span class="n">declustered_mean</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">property_estimation</span><span class="nn">.</span><span class="nn">gaussian_fields</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="w">
+</span>    <span class="n">GaussianCovariance</span><span class="p">,</span> <span class="n">GaussianFieldSimulator</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">domain_simulator</span><span class="p">(</span><span class="n">embedding</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">weights</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;The Gaussian field of one domain, with its declustered mean and sill.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">mean</span> <span class="o">=</span> <span class="n">declustered_mean</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">weights</span><span class="p">)</span><span class="w">
+</span>    <span class="n">sill</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">cov</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">aweights</span><span class="o">=</span><span class="n">weights</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="c1"># the nugget is a share of the sill, not added on top</span><span class="w">
+</span>    <span class="n">structured</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1.</span> <span class="o">-</span> <span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">nugget_fraction</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span> <span class="o">*</span> <span class="n">sill</span><span class="w">
+</span>    <span class="n">simulator</span> <span class="o">=</span> <span class="n">GaussianFieldSimulator</span><span class="p">(</span><span class="w">
+</span>        <span class="n">embedding</span><span class="p">,</span> <span class="n">GaussianCovariance</span><span class="p">(</span><span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">length_scale_m</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">structured</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="n">dtype</span><span class="o">=</span><span class="s1">'</span><span class="s1">float64</span><span class="s1">'</span><span class="p">,</span> <span class="n">n_frequencies</span><span class="o">=</span><span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">n_frequencies</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>        <span class="n">basis_seed</span><span class="o">=</span><span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">basis_seed</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">simulator</span><span class="p">,</span> <span class="n">mean</span><span class="p">,</span> <span class="n">sill</span><span class="w">
+</span></pre></div></div>
+<p>The loop runs the three steps for each domain and conditions the field on the
+composites: the nugget is the noise variance, and <code class="docutils literal notranslate"><span class="pre">unknown_mean_factor</span></code> sets the
+prior variance of the local mean.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">engines</span><span class="p">,</span> <span class="n">estimators</span> <span class="o">=</span> <span class="p">{</span><span class="p">}</span><span class="p">,</span> <span class="p">{</span><span class="p">}</span><span class="w">
+</span><span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">project</span><span class="o">.</span><span class="n">domains</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">subset</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">by_domain</span><span class="p">[</span><span class="n">label</span><span class="p">]</span><span class="w">
+</span>    <span class="n">embedding</span><span class="p">,</span> <span class="n">graph</span><span class="p">,</span> <span class="n">metric</span> <span class="o">=</span> <span class="n">geological_embedding</span><span class="p">(</span><span class="n">fault_block</span><span class="o">=</span><span class="n">key</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="n">position</span> <span class="o">=</span> <span class="n">composite_nodes</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">embedding</span><span class="p">,</span> <span class="n">subset</span><span class="o">.</span><span class="n">xyz</span><span class="p">)</span><span class="w">
+</span>    <span class="n">simulator</span><span class="p">,</span> <span class="n">mean</span><span class="p">,</span> <span class="n">sill</span> <span class="o">=</span> <span class="n">domain_simulator</span><span class="p">(</span><span class="n">embedding</span><span class="p">,</span> <span class="n">subset</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">subset</span><span class="o">.</span><span class="n">weights</span><span class="p">)</span><span class="w">
+</span>    <span class="n">estimators</span><span class="p">[</span><span class="n">label</span><span class="p">]</span> <span class="o">=</span> <span class="n">simulator</span><span class="o">.</span><span class="n">condition</span><span class="p">(</span><span class="w">
+</span>        <span class="n">position</span><span class="p">,</span> <span class="n">subset</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">mean</span><span class="o">=</span><span class="n">mean</span><span class="p">,</span><span class="w">
+</span>        <span class="n">noise_variance</span><span class="o">=</span><span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">nugget_fraction</span><span class="s1">'</span><span class="p">]</span> <span class="o">*</span> <span class="n">sill</span><span class="p">,</span><span class="w">
+</span>        <span class="n">unknown_mean_variance</span><span class="o">=</span><span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">unknown_mean_factor</span><span class="s1">'</span><span class="p">]</span> <span class="o">*</span> <span class="n">sill</span><span class="p">)</span><span class="w">
+</span>    <span class="n">engines</span><span class="p">[</span><span class="n">label</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">simulator</span><span class="o">=</span><span class="n">simulator</span><span class="p">,</span> <span class="n">embedding</span><span class="o">=</span><span class="n">embedding</span><span class="p">,</span> <span class="n">graph</span><span class="o">=</span><span class="n">graph</span><span class="p">,</span><span class="w">
+</span>                          <span class="n">metric</span><span class="o">=</span><span class="n">metric</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="n">position</span><span class="p">,</span> <span class="n">mean</span><span class="o">=</span><span class="n">mean</span><span class="p">,</span> <span class="n">sill</span><span class="o">=</span><span class="n">sill</span><span class="p">,</span><span class="w">
+</span>                          <span class="n">cell_tree</span><span class="o">=</span><span class="n">cell_tree</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>One row per domain: its data, its cells, the mean and sill it was given, and the
+method the engine reports.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="p">{</span><span class="w">
+</span>    <span class="n">label</span><span class="p">:</span> <span class="p">{</span><span class="s1">'</span><span class="s1">composites</span><span class="s1">'</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">engine</span><span class="p">[</span><span class="s1">'</span><span class="s1">nodes</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>            <span class="s1">'</span><span class="s1">cells</span><span class="s1">'</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">engine</span><span class="p">[</span><span class="s1">'</span><span class="s1">embedding</span><span class="s1">'</span><span class="p">]</span><span class="o">.</span><span class="n">node_indices</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>            <span class="s1">'</span><span class="s1">declustered mean (</span><span class="s1">%</span><span class="s1"> Cu)</span><span class="s1">'</span><span class="p">:</span> <span class="n">engine</span><span class="p">[</span><span class="s1">'</span><span class="s1">mean</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>            <span class="s1">'</span><span class="s1">sill (</span><span class="s1">%</span><span class="s1">^2)</span><span class="s1">'</span><span class="p">:</span> <span class="n">engine</span><span class="p">[</span><span class="s1">'</span><span class="s1">sill</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>            <span class="s1">'</span><span class="s1">method</span><span class="s1">'</span><span class="p">:</span> <span class="n">estimators</span><span class="p">[</span><span class="n">label</span><span class="p">]</span><span class="o">.</span><span class="n">estimation_method</span><span class="p">}</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">engine</span> <span class="ow">in</span> <span class="n">engines</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="p">}</span><span class="p">,</span> <span class="n">orient</span><span class="o">=</span><span class="s1">'</span><span class="s1">index</span><span class="s1">'</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>composites</th>
+      <th>cells</th>
+      <th>declustered mean (% Cu)</th>
+      <th>sill (%^2)</th>
+      <th>method</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>lower unit, west block</th>
+      <td>52</td>
+      <td>980</td>
+      <td>1.170</td>
+      <td>0.262</td>
+      <td>finite_feature_unknown_mean_kriging</td>
+    </tr>
+    <tr>
+      <th>lower unit, east block</th>
+      <td>42</td>
+      <td>906</td>
+      <td>0.449</td>
+      <td>0.056</td>
+      <td>finite_feature_unknown_mean_kriging</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The posterior mean of each domain is the estimate, and its posterior variance the
+kriging variance. Both go from the embedded nodes onto the block-model cells.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">property_estimation</span><span class="nn">.</span><span class="nn">block_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">scatter_active_nodes</span><span class="w">
+</span><span class="w">
+</span><span class="n">n_cells</span> <span class="o">=</span> <span class="n">block_model</span><span class="o">.</span><span class="n">n_cells</span><span class="w">
+</span><span class="n">posterior</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n_cells</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'</span><span class="s1">mean</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">variance</span><span class="s1">'</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">estimator</span> <span class="ow">in</span> <span class="n">estimators</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">moments</span> <span class="o">=</span> <span class="n">estimator</span><span class="o">.</span><span class="n">moments</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="n">node_indices</span> <span class="o">=</span> <span class="n">engines</span><span class="p">[</span><span class="n">label</span><span class="p">]</span><span class="p">[</span><span class="s1">'</span><span class="s1">embedding</span><span class="s1">'</span><span class="p">]</span><span class="o">.</span><span class="n">node_indices</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">array</span> <span class="ow">in</span> <span class="p">(</span><span class="p">(</span><span class="s1">'</span><span class="s1">mean</span><span class="s1">'</span><span class="p">,</span> <span class="n">moments</span><span class="o">.</span><span class="n">mean</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="s1">'</span><span class="s1">variance</span><span class="s1">'</span><span class="p">,</span> <span class="n">moments</span><span class="o">.</span><span class="n">variance</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">cell_values</span> <span class="o">=</span> <span class="n">scatter_active_nodes</span><span class="p">(</span><span class="n">array</span><span class="o">.</span><span class="n">numpy</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">node_indices</span><span class="p">,</span> <span class="n">n_cells</span><span class="p">)</span><span class="w">
+</span>        <span class="n">posterior</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">posterior</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="p">)</span><span class="p">,</span> <span class="n">posterior</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                                   <span class="n">cell_values</span><span class="p">)</span><span class="w">
+</span><span class="n">block_model</span><span class="o">.</span><span class="n">add_field</span><span class="p">(</span><span class="s1">'</span><span class="s1">cu</span><span class="s1">'</span><span class="p">,</span> <span class="n">posterior</span><span class="p">[</span><span class="s1">'</span><span class="s1">mean</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'</span><span class="s1">%</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">block_model</span><span class="o">.</span><span class="n">add_field</span><span class="p">(</span><span class="s1">'</span><span class="s1">cu_kriging_variance</span><span class="s1">'</span><span class="p">,</span> <span class="n">posterior</span><span class="p">[</span><span class="s1">'</span><span class="s1">variance</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'</span><span class="s1">%</span><span class="s1">^2</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+</section>
+<section id="the-estimate-beside-the-truth">
+<h2>The estimate beside the truth<a class="headerlink" href="#the-estimate-beside-the-truth" title="Link to this heading">#</a></h2>
+<p><strong>Support.</strong> The estimate is the value at the cell centre (point support). The
+statement uses it as the grade of the whole 4 m cell; pages 7, 11 and 13 return to it.</p>
+<p>This comparison is only possible because the deposit is synthetic. Both are values at
+cell centres. The estimate is smoother because kriging pulls each value towards the
+local mean; it does not reproduce the variability of the truth. The dashed line is the
+fault-block boundary of the block model, x = 52 m (see page 2). Colours end at the
+cap. One composite plots below the unit, which is deeper where it was drilled.</p>
+<p>A small helper draws one block-model field on the section, with the fault-block
+boundary taken from the cells.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">resource_reporting</span><span class="nn">.</span><span class="nn">plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">section_slice</span><span class="w">
+</span><span class="w">
+</span><span class="n">SECTION_AT</span> <span class="o">=</span> <span class="n">section_slice</span><span class="p">(</span><span class="n">block_model</span><span class="p">,</span> <span class="n">block_model</span><span class="o">.</span><span class="n">cell_centers</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">SECTION</span><span class="p">)</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">show_section</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">extend</span><span class="o">=</span><span class="s1">'</span><span class="s1">neither</span><span class="s1">'</span><span class="p">,</span> <span class="o">*</span><span class="o">*</span><span class="n">kwargs</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;One field on the section, its colour bar and the fault-block boundary.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">array</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">section_slice</span><span class="p">(</span><span class="n">block_model</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">SECTION</span><span class="p">)</span><span class="w">
+</span>    <span class="n">image</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">masked_invalid</span><span class="p">(</span><span class="n">array</span><span class="p">)</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'</span><span class="s1">lower</span><span class="s1">'</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">s</span><span class="o">.</span><span class="n">extent</span><span class="p">,</span><span class="w">
+</span>                      <span class="o">*</span><span class="o">*</span><span class="n">kwargs</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">x (m)</span><span class="s1">'</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">z (m)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>    <span class="n">fault</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">section_slice</span><span class="p">(</span><span class="n">block_model</span><span class="p">,</span> <span class="n">fault_id</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="p">,</span> <span class="n">SECTION</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">contour</span><span class="p">(</span><span class="n">fault</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="p">[</span><span class="mf">.5</span><span class="p">]</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'</span><span class="s1">lower</span><span class="s1">'</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">s</span><span class="o">.</span><span class="n">extent</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="s1">'</span><span class="s1">k</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>               <span class="n">linewidths</span><span class="o">=</span><span class="mf">.8</span><span class="p">,</span> <span class="n">linestyles</span><span class="o">=</span><span class="s1">'</span><span class="s1">--</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="p">[</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="p">]</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">k</span><span class="s1">'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">.8</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'</span><span class="s1">--</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>            <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">fault-block boundary</span><span class="s1">'</span><span class="p">)</span>  <span class="c1"># legend entry</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">figure</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">.8</span><span class="p">,</span> <span class="n">extend</span><span class="o">=</span><span class="n">extend</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">image</span><span class="w">
+</span></pre></div></div>
+<p>The composites within a few metres of the section are drawn on both panels, on the
+same colour scale.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">lower_samples</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">lower_samples</span><span class="w">
+</span><span class="n">near</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">lower_samples</span><span class="o">.</span><span class="n">y</span> <span class="o">-</span> <span class="n">SECTION_AT</span><span class="o">.</span><span class="n">coordinate</span><span class="p">)</span> <span class="o">&lt;</span><span class="o">=</span> <span class="n">SAMPLE_WINDOW_M</span><span class="w">
+</span><span class="n">vmax</span> <span class="o">=</span> <span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">cap_pct</span><span class="s1">'</span><span class="p">]</span><span class="w">
+</span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="w">
+</span><span class="n">show_section</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">block_model</span><span class="o">.</span><span class="n">fields</span><span class="p">[</span><span class="s1">'</span><span class="s1">cu</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Estimate (unknown-mean conditioning)</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>             <span class="s1">'</span><span class="s1">Cu (</span><span class="s1">%</span><span class="s1">)</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">max</span><span class="s1">'</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">vmax</span><span class="p">)</span><span class="w">
+</span><span class="n">show_section</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">,</span> <span class="n">project</span><span class="o">.</span><span class="n">truth</span><span class="o">.</span><span class="n">grade</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Truth (synthetic only)</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Cu (</span><span class="s1">%</span><span class="s1">)</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">max</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>             <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">vmax</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">:</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">lower_samples</span><span class="o">.</span><span class="n">x</span><span class="p">[</span><span class="n">near</span><span class="p">]</span><span class="p">,</span> <span class="n">lower_samples</span><span class="o">.</span><span class="n">z</span><span class="p">[</span><span class="n">near</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>               <span class="n">c</span><span class="o">=</span><span class="n">lower_samples</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="n">near</span><span class="p">]</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">vmax</span><span class="p">,</span> <span class="n">edgecolors</span><span class="o">=</span><span class="s1">'</span><span class="s1">k</span><span class="s1">'</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span><span class="w">
+</span>               <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">'</span><span class="s1">composites within </span><span class="si">{</span><span class="n">SAMPLE_WINDOW_M</span><span class="si">:</span><span class="s1">g</span><span class="si">}</span><span class="s1"> m</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="s1">Cu grade on the </span><span class="si">{</span><span class="n">SECTION_AT</span><span class="o">.</span><span class="n">label</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_e05_estimation_001.png" srcset="../../_images/sphx_glr_e05_estimation_001.png" alt="Cu grade on the section y = 22 m, Estimate (unknown-mean conditioning), Truth (synthetic only)" class = "sphx-glr-single-img"/><p>The estimate in 3D. <code class="docutils literal notranslate"><span class="pre">threshold(0.)</span></code> keeps the estimated cells (the lower unit) and
+drops the NaN ones. A clip at y = 22 m keeps whole cells north of it (<code class="docutils literal notranslate"><span class="pre">crinkle</span></code>),
+so the cut face is the estimate section above. The composites south of the cut are
+spheres on the same colour scale.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">pyvista</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pv</span><span class="w">
+</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">resource_reporting</span><span class="nn">.</span><span class="nn">plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_pyvista_grid</span><span class="w">
+</span><span class="w">
+</span><span class="n">grid</span> <span class="o">=</span> <span class="n">to_pyvista_grid</span><span class="p">(</span><span class="n">block_model</span><span class="p">,</span> <span class="p">{</span><span class="s1">'</span><span class="s1">cu</span><span class="s1">'</span><span class="p">:</span> <span class="n">block_model</span><span class="o">.</span><span class="n">fields</span><span class="p">[</span><span class="s1">'</span><span class="s1">cu</span><span class="s1">'</span><span class="p">]</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="n">estimated</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">threshold</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="n">scalars</span><span class="o">=</span><span class="s1">'</span><span class="s1">cu</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">clipped</span> <span class="o">=</span> <span class="n">estimated</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">normal</span><span class="o">=</span><span class="s1">'</span><span class="s1">y</span><span class="s1">'</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="n">SECTION_AT</span><span class="o">.</span><span class="n">coordinate</span><span class="p">,</span> <span class="mf">0.</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                         <span class="n">invert</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">crinkle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><span class="n">front</span> <span class="o">=</span> <span class="n">lower_samples</span><span class="o">.</span><span class="n">y</span> <span class="o">&lt;</span> <span class="n">SECTION_AT</span><span class="o">.</span><span class="n">coordinate</span><span class="w">
+</span><span class="n">composites</span> <span class="o">=</span> <span class="n">pv</span><span class="o">.</span><span class="n">PolyData</span><span class="p">(</span><span class="n">lower_samples</span><span class="o">.</span><span class="n">xyz</span><span class="p">[</span><span class="n">front</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">composites</span><span class="p">[</span><span class="s1">'</span><span class="s1">cu</span><span class="s1">'</span><span class="p">]</span> <span class="o">=</span> <span class="n">lower_samples</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="n">front</span><span class="p">]</span><span class="w">
+</span><span class="n">boundary</span> <span class="o">=</span> <span class="n">pv</span><span class="o">.</span><span class="n">Plane</span><span class="p">(</span><span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="n">FAULT_BLOCK_BOUNDARY_X_M</span><span class="p">,</span> <span class="mf">20.</span><span class="p">,</span> <span class="mf">50.</span><span class="p">)</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="p">(</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                    <span class="n">i_size</span><span class="o">=</span><span class="mf">100.</span><span class="p">,</span> <span class="n">j_size</span><span class="o">=</span><span class="mf">40.</span><span class="p">)</span><span class="o">.</span><span class="n">extract_feature_edges</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p><code class="docutils literal notranslate"><span class="pre">lighting=False</span></code> keeps the colours true to the bar, so no face darkens.
+<a class="reference internal" href="o15_3d_resource_model.html#sphx-glr-tutorials-g-resource-estimation-o15-3d-resource-model-py"><span class="std std-ref">Page 15</span></a>
+explains each PyVista call.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">cu_style</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">scalars</span><span class="o">=</span><span class="s1">'</span><span class="s1">cu</span><span class="s1">'</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'</span><span class="s1">viridis</span><span class="s1">'</span><span class="p">,</span> <span class="n">clim</span><span class="o">=</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="n">vmax</span><span class="p">)</span><span class="p">,</span> <span class="n">lighting</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span> <span class="o">=</span> <span class="n">pv</span><span class="o">.</span><span class="n">Plotter</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span><span class="o">.</span><span class="n">add_mesh</span><span class="p">(</span><span class="n">clipped</span><span class="p">,</span> <span class="n">show_edges</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">edge_color</span><span class="o">=</span><span class="s1">'</span><span class="s1">#4d4d4d</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>                 <span class="n">scalar_bar_args</span><span class="o">=</span><span class="n">CU_BAR</span><span class="p">,</span> <span class="o">*</span><span class="o">*</span><span class="n">cu_style</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span><span class="o">.</span><span class="n">add_mesh</span><span class="p">(</span><span class="n">composites</span><span class="p">,</span> <span class="n">show_scalar_bar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">point_size</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span><span class="w">
+</span>                 <span class="n">render_points_as_spheres</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">*</span><span class="o">*</span><span class="n">cu_style</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span><span class="o">.</span><span class="n">add_mesh</span><span class="p">(</span><span class="n">pv</span><span class="o">.</span><span class="n">Box</span><span class="p">(</span><span class="n">block_model</span><span class="o">.</span><span class="n">extent</span><span class="p">)</span><span class="o">.</span><span class="n">outline</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">#4d4d4d</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span><span class="o">.</span><span class="n">add_mesh</span><span class="p">(</span><span class="n">boundary</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">k</span><span class="s1">'</span><span class="p">,</span> <span class="n">line_width</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">fault-block boundary</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span><span class="o">.</span><span class="n">add_title</span><span class="p">(</span><span class="s1">'</span><span class="s1">Cu estimate clipped at y = 22 m, with composites</span><span class="s1">'</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" for="sd-tab-item-0">
+Static Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
+<img src="../../_images/sphx_glr_e05_estimation_002.png" srcset="../../_images/sphx_glr_e05_estimation_002.png" alt="e05 estimation" class = "sphx-glr-single-img"/></div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" for="sd-tab-item-1">
+Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
+<iframe src='../../_static/static_viewer.html?fileURL=../_images/tutorials/g_resource_estimation/images/sphx_glr_e05_estimation_002.vtksz' width='100%%' height='400px' frameborder='0'></iframe></div>
+</div>
+</section>
+<section id="inside-the-estimate-the-weights-of-one-cell">
+<h2>Inside the estimate: the weights of one cell<a class="headerlink" href="#inside-the-estimate-the-weights-of-one-cell" title="Link to this heading">#</a></h2>
+<p>The estimate of a cell is <code class="docutils literal notranslate"><span class="pre">mean</span> <span class="pre">+</span> <span class="pre">weights</span> <span class="pre">&#64;</span> <span class="pre">(values</span> <span class="pre">-</span> <span class="pre">mean)</span></code>. Each weight says
+how much one composite counts for that cell. We pick a west-block cell on the
+section, west of the drill line, and draw every composite with its weight.</p>
+<p>CP-defined for this synthetic example (a cell chosen for illustration)</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">CHOSEN_XYZ</span> <span class="o">=</span> <span class="p">(</span><span class="mf">34.</span><span class="p">,</span> <span class="mf">22.</span><span class="p">,</span> <span class="mf">50.</span><span class="p">)</span><span class="w">
+</span><span class="n">engine</span><span class="p">,</span> <span class="n">estimator</span><span class="p">,</span> <span class="n">subset</span> <span class="o">=</span> <span class="n">engines</span><span class="p">[</span><span class="n">WEST</span><span class="p">]</span><span class="p">,</span> <span class="n">estimators</span><span class="p">[</span><span class="n">WEST</span><span class="p">]</span><span class="p">,</span> <span class="n">project</span><span class="o">.</span><span class="n">by_domain</span><span class="p">[</span><span class="n">WEST</span><span class="p">]</span><span class="w">
+</span><span class="n">cell</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">cell_tree</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">CHOSEN_XYZ</span><span class="p">)</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">node</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">engine</span><span class="p">[</span><span class="s1">'</span><span class="s1">embedding</span><span class="s1">'</span><span class="p">]</span><span class="o">.</span><span class="n">node_indices</span><span class="p">,</span> <span class="n">cell</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="k">assert</span> <span class="n">engine</span><span class="p">[</span><span class="s1">'</span><span class="s1">embedding</span><span class="s1">'</span><span class="p">]</span><span class="o">.</span><span class="n">node_indices</span><span class="p">[</span><span class="n">node</span><span class="p">]</span> <span class="o">==</span> <span class="n">cell</span><span class="p">,</span> \
+    <span class="s1">'</span><span class="s1">the chosen cell is outside the west domain</span><span class="s1">'</span><span class="w">
+</span><span class="n">weights</span> <span class="o">=</span> <span class="n">estimator</span><span class="o">.</span><span class="n">weights</span><span class="p">(</span><span class="p">[</span><span class="n">node</span><span class="p">]</span><span class="p">)</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w">
+</span><span class="n">by_hand</span> <span class="o">=</span> <span class="n">engine</span><span class="p">[</span><span class="s1">'</span><span class="s1">mean</span><span class="s1">'</span><span class="p">]</span> <span class="o">+</span> <span class="n">weights</span> <span class="o">&#64;</span> <span class="p">(</span><span class="n">subset</span><span class="o">.</span><span class="n">values</span> <span class="o">-</span> <span class="n">engine</span><span class="p">[</span><span class="s1">'</span><span class="s1">mean</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>The estimate by hand matches the block model, and a few composites carry most of
+the weight:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="p">{</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">cell centre (m)</span><span class="s1">'</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">block_model</span><span class="o">.</span><span class="n">cell_centers</span><span class="p">[</span><span class="n">cell</span><span class="p">]</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">estimate by hand (</span><span class="s1">%</span><span class="s1"> Cu)</span><span class="s1">'</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">by_hand</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">estimate in the block model (</span><span class="s1">%</span><span class="s1"> Cu)</span><span class="s1">'</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">block_model</span><span class="o">.</span><span class="n">fields</span><span class="p">[</span><span class="s1">'</span><span class="s1">cu</span><span class="s1">'</span><span class="p">]</span><span class="p">[</span><span class="n">cell</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">sum of weights</span><span class="s1">'</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">weights</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">negative weights</span><span class="s1">'</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="p">(</span><span class="n">weights</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">weights</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">share of the five largest weights</span><span class="s1">'</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">weights</span><span class="p">)</span><span class="p">[</span><span class="o">-</span><span class="mi">5</span><span class="p">:</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="s1">'</span><span class="s1">value</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>cell centre (m)</th>
+      <td>(np.float64(34.0), np.float64(22.0), np.float64(50.0))</td>
+    </tr>
+    <tr>
+      <th>estimate by hand (% Cu)</th>
+      <td>1.0148</td>
+    </tr>
+    <tr>
+      <th>estimate in the block model (% Cu)</th>
+      <td>1.0148</td>
+    </tr>
+    <tr>
+      <th>sum of weights</th>
+      <td>1.002</td>
+    </tr>
+    <tr>
+      <th>negative weights</th>
+      <td>23 of 52</td>
+    </tr>
+    <tr>
+      <th>share of the five largest weights</th>
+      <td>74%</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The first figure projects the composites onto the x-z plane; colour is the signed
+weight, size its magnitude. East-block composites (hollow) do not enter this
+estimator: weight 0. Many weights are slightly negative: nearer composites screen
+the ones behind them.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">east</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">by_domain</span><span class="p">[</span><span class="n">EAST</span><span class="p">]</span><span class="w">
+</span><span class="n">limit</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">weights</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">east</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">east</span><span class="o">.</span><span class="n">z</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">facecolors</span><span class="o">=</span><span class="s1">'</span><span class="s1">none</span><span class="s1">'</span><span class="p">,</span> <span class="n">edgecolors</span><span class="o">=</span><span class="s1">'</span><span class="s1">0.6</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>           <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">composites, east fault block (weight 0)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">points</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">subset</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">subset</span><span class="o">.</span><span class="n">z</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="n">weights</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'</span><span class="s1">RdBu_r</span><span class="s1">'</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="o">-</span><span class="n">limit</span><span class="p">,</span><span class="w">
+</span>                    <span class="n">vmax</span><span class="o">=</span><span class="n">limit</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">20</span> <span class="o">+</span> <span class="mi">600</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">weights</span><span class="p">)</span> <span class="o">/</span> <span class="n">limit</span><span class="p">,</span> <span class="n">edgecolors</span><span class="o">=</span><span class="s1">'</span><span class="s1">k</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>                    <span class="n">linewidths</span><span class="o">=</span><span class="mf">.4</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">composites, west fault block</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">*</span><span class="n">block_model</span><span class="o">.</span><span class="n">cell_centers</span><span class="p">[</span><span class="n">cell</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="p">]</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'</span><span class="s1">*</span><span class="s1">'</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">250</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s1">'</span><span class="s1">gold</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>           <span class="n">edgecolors</span><span class="o">=</span><span class="s1">'</span><span class="s1">k</span><span class="s1">'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">estimated cell</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">FAULT_BLOCK_BOUNDARY_X_M</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">k</span><span class="s1">'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">.8</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'</span><span class="s1">--</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>           <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">fault-block boundary</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s1">'</span><span class="s1">Kriging weights of one cell (x-z projection)</span><span class="s1">'</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">x (m)</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>       <span class="n">ylabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">z (m)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">weight (-)</span><span class="s1">'</span><span class="p">,</span> <span class="n">location</span><span class="o">=</span><span class="s1">'</span><span class="s1">bottom</span><span class="s1">'</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">.7</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_e05_estimation_003.png" srcset="../../_images/sphx_glr_e05_estimation_003.png" alt="Kriging weights of one cell (x-z projection)" class = "sphx-glr-single-img"/><p>The second figure draws each weight against two distances from the cell. Against
+the geological (embedding) distance the weights decay cleanly; against the straight
+line they scatter more. The embedding counts a metre along bedding as half a metre
+(<code class="docutils literal notranslate"><span class="pre">anisotropy_ratio</span></code> 2), so its unit is across-bedding metres.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">coords</span> <span class="o">=</span> <span class="n">engine</span><span class="p">[</span><span class="s1">'</span><span class="s1">embedding</span><span class="s1">'</span><span class="p">]</span><span class="o">.</span><span class="n">coordinates</span><span class="w">
+</span><span class="n">geological</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">coords</span><span class="p">[</span><span class="n">engine</span><span class="p">[</span><span class="s1">'</span><span class="s1">nodes</span><span class="s1">'</span><span class="p">]</span><span class="p">]</span> <span class="o">-</span> <span class="n">coords</span><span class="p">[</span><span class="n">node</span><span class="p">]</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="n">euclidean</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">subset</span><span class="o">.</span><span class="n">xyz</span> <span class="o">-</span> <span class="n">block_model</span><span class="o">.</span><span class="n">cell_centers</span><span class="p">[</span><span class="n">cell</span><span class="p">]</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">geological</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">22</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">DOMAIN_COLORS</span><span class="p">[</span><span class="n">WEST</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>           <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">geological distance (across-bedding m)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">euclidean</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">22</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'</span><span class="s1">x</span><span class="s1">'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">0.35</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>           <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">Euclidean distance</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">0.5</span><span class="s1">'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">.8</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s1">'</span><span class="s1">Weight against distance from the cell</span><span class="s1">'</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">distance (m)</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>       <span class="n">ylabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">weight (-)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_e05_estimation_004.png" srcset="../../_images/sphx_glr_e05_estimation_004.png" alt="Weight against distance from the cell" class = "sphx-glr-single-img"/></section>
+<section id="kriging-variance-kriging-efficiency-and-slope-of-regression">
+<h2>Kriging variance, kriging efficiency and slope of regression<a class="headerlink" href="#kriging-variance-kriging-efficiency-and-slope-of-regression" title="Link to this heading">#</a></h2>
+<p>The engine gives three point-support diagnostics for every cell:</p>
+<ul class="simple">
+<li><p><strong>kriging variance</strong>: the expected squared error at the cell centre;</p></li>
+<li><p><strong>kriging efficiency</strong> (KE): one minus that variance over the structured prior
+variance; near 1 where data are dense. It turns negative far from data, where the
+kriging variance (which includes the uncertainty of the local mean) exceeds it;</p></li>
+<li><p><strong>slope of regression</strong>: of the true grade on the estimate; near 1 means little
+conditional bias.</p></li>
+</ul>
+<p>We collect KE and the slope on the cells of each domain; the table summarises them.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">diagnostics</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">block_model</span><span class="o">.</span><span class="n">n_cells</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span><span class="w">
+</span>               <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'</span><span class="s1">kriging_efficiency</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">slope_of_regression</span><span class="s1">'</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="n">spread</span> <span class="o">=</span> <span class="p">{</span><span class="p">}</span><span class="w">
+</span><span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">estimator</span> <span class="ow">in</span> <span class="n">estimators</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">nodes</span> <span class="o">=</span> <span class="n">engines</span><span class="p">[</span><span class="n">label</span><span class="p">]</span><span class="p">[</span><span class="s1">'</span><span class="s1">embedding</span><span class="s1">'</span><span class="p">]</span><span class="o">.</span><span class="n">node_indices</span><span class="w">
+</span>    <span class="n">result</span> <span class="o">=</span> <span class="n">estimator</span><span class="o">.</span><span class="n">diagnostics_for</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">nodes</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">diagnostics</span><span class="p">:</span><span class="w">
+</span>        <span class="n">diagnostics</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="p">[</span><span class="n">nodes</span><span class="p">]</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="w">
+</span>    <span class="n">efficiency</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s1">'</span><span class="s1">kriging_efficiency</span><span class="s1">'</span><span class="p">]</span><span class="w">
+</span>    <span class="n">spread</span><span class="p">[</span><span class="n">label</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'</span><span class="s1">KE, 5th percentile</span><span class="s1">'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">nanpercentile</span><span class="p">(</span><span class="n">efficiency</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                     <span class="s1">'</span><span class="s1">KE, 50th percentile</span><span class="s1">'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">efficiency</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                     <span class="s1">'</span><span class="s1">slope, median</span><span class="s1">'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s1">'</span><span class="s1">slope_of_regression</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">spread</span><span class="p">,</span> <span class="n">orient</span><span class="o">=</span><span class="s1">'</span><span class="s1">index</span><span class="s1">'</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>KE, 5th percentile</th>
+      <th>KE, 50th percentile</th>
+      <th>slope, median</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>lower unit, west block</th>
+      <td>-0.01</td>
+      <td>0.74</td>
+      <td>0.94</td>
+    </tr>
+    <tr>
+      <th>lower unit, east block</th>
+      <td>0.52</td>
+      <td>0.82</td>
+      <td>0.98</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The three diagnostics on the section:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="w">
+</span><span class="n">show_section</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">block_model</span><span class="o">.</span><span class="n">fields</span><span class="p">[</span><span class="s1">'</span><span class="s1">cu_kriging_variance</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Kriging variance</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>             <span class="s1">'</span><span class="s1">variance (</span><span class="s1">%</span><span class="s1">$^2$)</span><span class="s1">'</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'</span><span class="s1">magma_r</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">show_section</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">,</span> <span class="n">diagnostics</span><span class="p">[</span><span class="s1">'</span><span class="s1">kriging_efficiency</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Kriging efficiency</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>             <span class="s1">'</span><span class="s1">KE (-)</span><span class="s1">'</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'</span><span class="s1">viridis</span><span class="s1">'</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="o">-</span><span class="mf">.2</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="n">show_section</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="p">,</span> <span class="n">diagnostics</span><span class="p">[</span><span class="s1">'</span><span class="s1">slope_of_regression</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Slope of regression</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>             <span class="s1">'</span><span class="s1">slope (-)</span><span class="s1">'</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'</span><span class="s1">viridis</span><span class="s1">'</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mf">.2</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mf">1.1</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">:</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">lower_samples</span><span class="o">.</span><span class="n">x</span><span class="p">[</span><span class="n">near</span><span class="p">]</span><span class="p">,</span> <span class="n">lower_samples</span><span class="o">.</span><span class="n">z</span><span class="p">[</span><span class="n">near</span><span class="p">]</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s1">'</span><span class="s1">w</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>               <span class="n">edgecolors</span><span class="o">=</span><span class="s1">'</span><span class="s1">k</span><span class="s1">'</span><span class="p">,</span> <span class="n">linewidths</span><span class="o">=</span><span class="mf">.4</span><span class="p">,</span><span class="w">
+</span>               <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">'</span><span class="s1">composites within </span><span class="si">{</span><span class="n">SAMPLE_WINDOW_M</span><span class="si">:</span><span class="s1">g</span><span class="si">}</span><span class="s1"> m</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="s1">Point-support diagnostics on the </span><span class="si">{</span><span class="n">SECTION_AT</span><span class="o">.</span><span class="n">label</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_e05_estimation_005.png" srcset="../../_images/sphx_glr_e05_estimation_005.png" alt="Point-support diagnostics on the section y = 22 m, Kriging variance, Kriging efficiency, Slope of regression" class = "sphx-glr-single-img"/><p>Read these with care:</p>
+<ul class="simple">
+<li><p>The kriging variance depends on the data positions and the assumed covariance,
+not on the grade. It misses the proportional effect: richer zones look no more
+uncertain. Within each domain its correlation with the estimate is near zero
+(below). The west block is higher only because its sill is higher.</p></li>
+<li><p>KE and the slope also follow from the assumed model: another length scale or
+nugget share changes them with the same data.</p></li>
+</ul>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">correlation</span> <span class="o">=</span> <span class="p">{</span><span class="p">}</span><span class="w">
+</span><span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">project</span><span class="o">.</span><span class="n">domains</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">inside</span> <span class="o">=</span> <span class="n">block_model</span><span class="o">.</span><span class="n">volume_fraction</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="w">
+</span>    <span class="n">correlation</span><span class="p">[</span><span class="n">label</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">corrcoef</span><span class="p">(</span><span class="n">block_model</span><span class="o">.</span><span class="n">fields</span><span class="p">[</span><span class="s1">'</span><span class="s1">cu</span><span class="s1">'</span><span class="p">]</span><span class="p">[</span><span class="n">inside</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                                     <span class="n">block_model</span><span class="o">.</span><span class="n">fields</span><span class="p">[</span><span class="s1">'</span><span class="s1">cu_kriging_variance</span><span class="s1">'</span><span class="p">]</span><span class="p">[</span><span class="n">inside</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="p">{</span><span class="n">label</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">correlation</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span>          <span class="n">name</span><span class="o">=</span><span class="s1">'</span><span class="s1">correlation of kriging variance with the estimate</span><span class="s1">'</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>correlation of kriging variance with the estimate</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>lower unit, west block</th>
+      <td>-0.07</td>
+    </tr>
+    <tr>
+      <th>lower unit, east block</th>
+      <td>-0.03</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /></section>
+<section id="how-much-does-the-unknown-mean-matter">
+<h2>How much does the unknown mean matter?<a class="headerlink" href="#how-much-does-the-unknown-mean-matter" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">unknown_mean_factor</span></code> sets the prior variance of the local mean. A small factor
+pins the mean near the declustered mean (simple kriging); a large one lets the data
+decide (ordinary kriging). We re-condition each domain for a few factors.</p>
+<p>CP-defined for this synthetic example (factors compared)</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">FACTORS</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">3.</span><span class="p">,</span> <span class="mf">10.</span><span class="p">,</span> <span class="mf">100.</span><span class="p">,</span> <span class="mf">1000.</span><span class="p">)</span><span class="w">
+</span><span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span><span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">engine</span> <span class="ow">in</span> <span class="n">engines</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">subset</span><span class="p">,</span> <span class="n">sill</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">by_domain</span><span class="p">[</span><span class="n">label</span><span class="p">]</span><span class="p">,</span> <span class="n">engine</span><span class="p">[</span><span class="s1">'</span><span class="s1">sill</span><span class="s1">'</span><span class="p">]</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">factor</span> <span class="ow">in</span> <span class="n">FACTORS</span><span class="p">:</span><span class="w">
+</span>        <span class="n">field</span> <span class="o">=</span> <span class="n">engine</span><span class="p">[</span><span class="s1">'</span><span class="s1">simulator</span><span class="s1">'</span><span class="p">]</span><span class="o">.</span><span class="n">condition</span><span class="p">(</span><span class="w">
+</span>            <span class="n">engine</span><span class="p">[</span><span class="s1">'</span><span class="s1">nodes</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">subset</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">mean</span><span class="o">=</span><span class="n">engine</span><span class="p">[</span><span class="s1">'</span><span class="s1">mean</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>            <span class="n">noise_variance</span><span class="o">=</span><span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">nugget_fraction</span><span class="s1">'</span><span class="p">]</span> <span class="o">*</span> <span class="n">sill</span><span class="p">,</span><span class="w">
+</span>            <span class="n">unknown_mean_variance</span><span class="o">=</span><span class="n">factor</span> <span class="o">*</span> <span class="n">sill</span><span class="p">)</span><span class="w">
+</span>        <span class="n">result</span> <span class="o">=</span> <span class="n">field</span><span class="o">.</span><span class="n">diagnostics_for</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">engine</span><span class="p">[</span><span class="s1">'</span><span class="s1">embedding</span><span class="s1">'</span><span class="p">]</span><span class="o">.</span><span class="n">node_indices</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>        <span class="n">slope</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s1">'</span><span class="s1">slope_of_regression</span><span class="s1">'</span><span class="p">]</span><span class="w">
+</span>        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="p">{</span><span class="s1">'</span><span class="s1">domain</span><span class="s1">'</span><span class="p">:</span> <span class="n">label</span><span class="p">,</span> <span class="s1">'</span><span class="s1">factor</span><span class="s1">'</span><span class="p">:</span> <span class="n">factor</span><span class="p">,</span> <span class="s1">'</span><span class="s1">median</span><span class="s1">'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">slope</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                     <span class="s1">'</span><span class="s1">10th percentile</span><span class="s1">'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">slope</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                     <span class="s1">'</span><span class="s1">sum of weights</span><span class="s1">'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s1">'</span><span class="s1">sum_of_weights</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="n">sweep</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'</span><span class="s1">factor</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>As the factor grows, the sum of weights moves to 1. The median slope changes
+little. Far from the data (10th percentile) it falls: the estimate leans on distant
+composites instead of the declustered mean. With a known mean the slope is
+identically 1 and carries no information, so the engine stores NaN.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">ax_slope</span><span class="p">,</span> <span class="n">ax_sum</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">stats</span> <span class="ow">in</span> <span class="n">sweep</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">'</span><span class="s1">domain</span><span class="s1">'</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">color</span> <span class="o">=</span> <span class="n">DOMAIN_COLORS</span><span class="p">[</span><span class="n">label</span><span class="p">]</span><span class="w">
+</span>    <span class="n">ax_slope</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">stats</span><span class="p">[</span><span class="s1">'</span><span class="s1">median</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="s1">'</span><span class="s1">o-</span><span class="s1">'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s1">, median</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax_slope</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">stats</span><span class="p">[</span><span class="s1">'</span><span class="s1">10th percentile</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="s1">'</span><span class="s1">s--</span><span class="s1">'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span><span class="w">
+</span>                  <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s1">, 10th percentile</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax_sum</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">stats</span><span class="p">[</span><span class="s1">'</span><span class="s1">sum of weights</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="s1">'</span><span class="s1">o-</span><span class="s1">'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="p">(</span><span class="n">ax_slope</span><span class="p">,</span> <span class="n">ax_sum</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">unknown_mean_factor</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">0.4</span><span class="s1">'</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'</span><span class="s1">:</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>               <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">value used (CHOICES)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xscale</span><span class="o">=</span><span class="s1">'</span><span class="s1">log</span><span class="s1">'</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">unknown_mean_factor (prior mean variance / sill)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax_slope</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s1">'</span><span class="s1">Slope of regression over the cells</span><span class="s1">'</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">slope (-)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax_sum</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s1">'</span><span class="s1">Sum of kriging weights (median)</span><span class="s1">'</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">sum of weights (-)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_e05_estimation_006.png" srcset="../../_images/sphx_glr_e05_estimation_006.png" alt="Slope of regression over the cells, Sum of kriging weights (median)" class = "sphx-glr-single-img"/><p>The estimate on this page is the one the statement reports. Its method, mean and
+sill per domain are estimation evidence (<code class="docutils literal notranslate"><span class="pre">T1-4.2(ii)</span></code>); the software and run
+parameters belong to <code class="docutils literal notranslate"><span class="pre">T1-4.2(iv)</span></code>. The next page checks the estimate against the
+composites: <a class="reference internal" href="f06_validation.html#sphx-glr-tutorials-g-resource-estimation-f06-validation-py"><span class="std std-ref">6. Validating the estimate against the composites</span></a>.</p>
+</section>
+<section id="choices-made-here">
+<h2>Choices made here<a class="headerlink" href="#choices-made-here" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>One estimator per fault block, on geological coordinates (<code class="docutils literal notranslate"><span class="pre">anisotropy_ratio</span></code> 2).
+<a class="reference internal" href="p16_anisotropy_and_the_estimate.html#sphx-glr-tutorials-g-resource-estimation-p16-anisotropy-and-the-estimate-py"><span class="std std-ref">16. Anisotropy and the estimate</span></a>
+compares this with a Euclidean metric and a local anisotropy map.</p></li>
+<li><p>Global neighbourhood: all composites of the domain inform every cell.</p></li>
+<li><p>Gaussian covariance, length scale 9 m, assumed and not fitted (see page 4).</p></li>
+<li><p>Sill from the declustered variance; nugget 30 % of it.</p></li>
+<li><p>Unknown mean with prior variance 10 times the sill.</p></li>
+</ul>
+</section>
+<section id="with-real-data">
+<h2>With real data<a class="headerlink" href="#with-real-data" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>The covariance would be fitted to experimental variograms and justified.</p></li>
+<li><p>A large domain might need a restricted search neighbourhood for speed.</p></li>
+<li><p>The CP’s geological model would differ from the truth, and so would the domains.</p></li>
+<li><p>There is no truth section; the next page’s checks replace it.</p></li>
+</ul>
+</section>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">CHOICES['length_scale_m']</span> <span class="pre">=</span> <span class="pre">4.</span></code> before the estimation cell and re-run.
+KE falls everywhere, most away from the infill holes near the fault.</p></li>
+<li><p>Move <code class="docutils literal notranslate"><span class="pre">CHOSEN_XYZ</span></code> next to the fault, to x = 46 m. Do the east-block composites
+just across it get any weight?</p></li>
+</ul>
+</section>
+<section id="built-with">
+<h2>Built with<a class="headerlink" href="#built-with" title="Link to this heading">#</a></h2>
+<p>The package versions this page was generated with. Plugin APIs can change
+independently of core GemPy, so compare these against your own environment. Each
+row shows the installed metadata (<code class="docutils literal notranslate"><span class="pre">importlib.metadata</span></code>) and the module actually
+imported (its <code class="docutils literal notranslate"><span class="pre">__version__</span></code> and folder); with editable installs the two can
+differ, and the imported one is the code that ran.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">importlib</span><span class="nn">.</span><span class="nn">metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">PackageNotFoundError</span><span class="p">,</span> <span class="n">version</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">package_row</span><span class="p">(</span><span class="n">package</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Installed metadata and imported module of one package.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="k">try</span><span class="p">:</span><span class="w">
+</span>        <span class="n">installed</span> <span class="o">=</span> <span class="n">version</span><span class="p">(</span><span class="n">package</span><span class="p">)</span><span class="w">
+</span>    <span class="k">except</span> <span class="n">PackageNotFoundError</span><span class="p">:</span><span class="w">
+</span>        <span class="n">installed</span> <span class="o">=</span> <span class="s1">'</span><span class="s1">not installed</span><span class="s1">'</span><span class="w">
+</span>    <span class="n">module</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">package</span><span class="p">)</span><span class="w">
+</span>    <span class="n">source</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="s1">'</span><span class="s1">__file__</span><span class="s1">'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span><span class="w">
+</span>    <span class="n">imported</span> <span class="o">=</span> <span class="s1">'</span><span class="s1">not imported</span><span class="s1">'</span> <span class="k">if</span> <span class="n">module</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="s1">'</span><span class="s1">__version__</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">?</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>    <span class="n">folder</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">source</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span> <span class="k">if</span> <span class="n">source</span> <span class="k">else</span> <span class="s1">'</span><span class="s1">no file</span><span class="s1">'</span><span class="w">
+</span>    <span class="k">return</span> <span class="p">{</span><span class="s1">'</span><span class="s1">installed metadata</span><span class="s1">'</span><span class="p">:</span> <span class="n">installed</span><span class="p">,</span> <span class="s1">'</span><span class="s1">imported</span><span class="s1">'</span><span class="p">:</span> <span class="n">imported</span><span class="p">,</span> <span class="s1">'</span><span class="s1">folder</span><span class="s1">'</span><span class="p">:</span> <span class="n">folder</span><span class="p">}</span><span class="w">
+</span></pre></div></div>
+<p>One row per package.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">packages</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'</span><span class="s1">gempy</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">gempy_engine</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">gempy_plugins</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">numpy</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">scipy</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">torch</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>            <span class="s1">'</span><span class="s1">pandas</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">matplotlib</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">pyvista</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">{</span><span class="n">package</span><span class="p">:</span> <span class="n">package_row</span><span class="p">(</span><span class="n">package</span><span class="p">)</span> <span class="k">for</span> <span class="n">package</span> <span class="ow">in</span> <span class="n">packages</span><span class="p">}</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>installed metadata</th>
+      <th>imported</th>
+      <th>folder</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>gempy</th>
+      <td>not installed</td>
+      <td>2026.2.0a1.dev11+g9c0f4e665.d20261026</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/gempy</td>
+    </tr>
+    <tr>
+      <th>gempy_engine</th>
+      <td>2026.2.1</td>
+      <td>2026.2.1</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/gempy_engine</td>
+    </tr>
+    <tr>
+      <th>gempy_plugins</th>
+      <td>2026.2.0</td>
+      <td>2026.2.0</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/gempy_plugins</td>
+    </tr>
+    <tr>
+      <th>numpy</th>
+      <td>2.6.0rc1</td>
+      <td>2.6.0rc1</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/numpy</td>
+    </tr>
+    <tr>
+      <th>scipy</th>
+      <td>1.18.1</td>
+      <td>1.18.1</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/scipy</td>
+    </tr>
+    <tr>
+      <th>torch</th>
+      <td>2.16.0</td>
+      <td>2.16.0+cu132</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/torch</td>
+    </tr>
+    <tr>
+      <th>pandas</th>
+      <td>2.3.3</td>
+      <td>2.3.3</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pandas</td>
+    </tr>
+    <tr>
+      <th>matplotlib</th>
+      <td>3.11.2</td>
+      <td>3.11.2</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/matplotlib</td>
+    </tr>
+    <tr>
+      <th>pyvista</th>
+      <td>0.49.3</td>
+      <td>0.49.3</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 1.350 seconds)</p>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-tutorials-g-resource-estimation-e05-estimation-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/106399271c4d6a6a261081454e797981/e05_estimation.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">e05_estimation.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/2cb99fe4eb204c9a0b456a2b081273eb/e05_estimation.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">e05_estimation.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/f674c81552d09ad41e27d146465e9a77/e05_estimation.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">e05_estimation.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="d04_spatial_continuity.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">4. Spatial continuity on geological coordinates</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="f06_validation.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">6. Validating the estimate against the composites</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rebuild-the-project-up-to-the-block-model">Rebuild the project up to the block model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-estimator-per-domain">One estimator per domain</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-estimate-beside-the-truth">The estimate beside the truth</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inside-the-estimate-the-weights-of-one-cell">Inside the estimate: the weights of one cell</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kriging-variance-kriging-efficiency-and-slope-of-regression">Kriging variance, kriging efficiency and slope of regression</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-much-does-the-unknown-mean-matter">How much does the unknown mean matter?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choices-made-here">Choices made here</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#with-real-data">With real data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#built-with">Built with</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+
+  <div class="sphx-glr-sidebar-component">
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-python-sidebar" title="e05_estimation.py">
+          <a download href="../../_downloads/2cb99fe4eb204c9a0b456a2b081273eb/e05_estimation.py">
+            <i class="fa-solid fa-download"></i>
+            Download source code
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-jupyter-sidebar" title="e05_estimation.ipynb">
+          <a download href="../../_downloads/106399271c4d6a6a261081454e797981/e05_estimation.ipynb">
+            <i class="fa-solid fa-download"></i>
+            Download Jupyter notebook
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-zip-sidebar" title="e05_estimation.zip">
+          <a download href="../../_downloads/f674c81552d09ad41e27d146465e9a77/e05_estimation.zip">
+            <i class="fa-solid fa-download"></i>
+            Download zipped
+          </a>
+        </div>
+      
+    
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2017-2026, Gempy Developers.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

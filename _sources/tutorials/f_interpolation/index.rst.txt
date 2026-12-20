@@ -1,0 +1,111 @@
+
+
+.. _sphx_glr_tutorials_f_interpolation:
+
+Interpolating properties
+------------------------
+
+Once GemPy has built the geometry, the properties inside each unit still have to be
+filled in. These pages krige and simulate grades and facies inside the units and fault
+blocks of a model, with GSTools or the plugin's Gaussian-field simulators.
+
+.. container:: gp-section-meta
+
+   **Needs:** ``gempy_plugins``. **Next:** the resource series applies these methods to
+   one deposit.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Domain-aware kriging and simulation with GSTools, respecting a model&#x27;s lithology and fault-block boundaries.">
+
+.. only:: html
+
+  .. image:: /tutorials/f_interpolation/images/thumb/sphx_glr_a01_kriging_thumb.png
+    :alt:
+
+  :doc:`/tutorials/f_interpolation/a01_kriging`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Populating a Structural Model with Properties</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A Gaussian random field is a property that varies smoothly in space, with a chosen covariance. This page draws unconditional Gaussian fields inside one unit of a GemPy model. It covers the covariance model, its length scale and anisotropy, the finite feature basis, seeds, and the statistics of many realizations. Simulations like these carry the spatial uncertainty of grades, porosity or density into every later step.">
+
+.. only:: html
+
+  .. image:: /tutorials/f_interpolation/images/thumb/sphx_glr_b02_gaussian_simulation_thumb.png
+    :alt:
+
+  :doc:`/tutorials/f_interpolation/b02_gaussian_simulation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Gaussian simulation</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An unconditional Gaussian field has the right continuity but ignores the samples. This page conditions such fields to drillhole data inside one unit of a GemPy model. It compares the kriging mean with the realizations and shows the spread shrinking near the data. It treats measurement error as noise and checks what the realizations reproduce. Finally, a fault block stays closed to data from the other side.">
+
+.. only:: html
+
+  .. image:: /tutorials/f_interpolation/images/thumb/sphx_glr_c03_conditional_simulation_thumb.png
+    :alt:
+
+  :doc:`/tutorials/f_interpolation/c03_conditional_simulation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Conditional simulation</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Facies are categories, not numbers: an average of shale and sandstone means nothing. This page builds facies by truncating a Gaussian field: thresholds turn one latent field into ordered facies with target proportions. It then conditions the facies to drillhole logs and lets continuity vary in space. That last step is still provisional, so this page is alpha while the Gaussian pages are beta.">
+
+.. only:: html
+
+  .. image:: /tutorials/f_interpolation/images/thumb/sphx_glr_d04_facies_thumb.png
+    :alt:
+
+  :doc:`/tutorials/f_interpolation/d04_facies`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Facies</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /tutorials/f_interpolation/a01_kriging
+   /tutorials/f_interpolation/b02_gaussian_simulation
+   /tutorials/f_interpolation/c03_conditional_simulation
+   /tutorials/f_interpolation/d04_facies
+

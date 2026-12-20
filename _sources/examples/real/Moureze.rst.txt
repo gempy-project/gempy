@@ -23,9 +23,9 @@ Mourèze, France
 
 A karst/dolomite terrain model from the Cirque de Mourèze, Hérault, southern France
 
-This model is part of a geomodeling benchmarking effort; a full publication describing the
-benchmark suite is still pending. It is built from a dense point cloud, split into surface
-points and orientations by their gradient values.
+This model is part of a geomodeling benchmarking effort; a full publication describing
+the benchmark suite is still pending. It is built from a dense point cloud, split into
+surface points and orientations by their gradient values.
 
 .. GENERATED FROM PYTHON SOURCE LINES 11-22
 
@@ -58,7 +58,7 @@ With pandas we can do it directly from the web and with the right args
 we can directly tidy the data in gempy style:
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 31-52
+.. GENERATED FROM PYTHON SOURCE LINES 31-40
 
 .. code-block:: Python
 
@@ -70,6 +70,21 @@ we can directly tidy the data in gempy style:
         names=['X', 'Y', 'Z', 'G_x', 'G_y', 'G_z', '_'],
         header=0,
     )
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 41-42
+
+The two section files are read the same way and the empty rows dropped:
+
+.. GENERATED FROM PYTHON SOURCE LINES 44-56
+
+.. code-block:: Python
 
     Sections_EW = pd.read_csv(
         filepath_or_buffer=data_path + '/Sections_EW.csv',
@@ -90,12 +105,12 @@ we can directly tidy the data in gempy style:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 53-55
+.. GENERATED FROM PYTHON SOURCE LINES 57-59
 
 Extracting the orientations:
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 57-61
+.. GENERATED FROM PYTHON SOURCE LINES 61-65
 
 .. code-block:: Python
 
@@ -110,12 +125,12 @@ Extracting the orientations:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 62-64
+.. GENERATED FROM PYTHON SOURCE LINES 66-68
 
 Giving an arbitrary value name to the surface
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 66-69
+.. GENERATED FROM PYTHON SOURCE LINES 70-73
 
 .. code-block:: Python
 
@@ -129,7 +144,7 @@ Giving an arbitrary value name to the surface
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 70-72
+.. GENERATED FROM PYTHON SOURCE LINES 74-76
 
 .. code-block:: Python
 
@@ -174,57 +189,57 @@ Giving an arbitrary value name to the surface
       <tbody>
         <tr>
           <th>3370</th>
-          <td>224.00</td>
-          <td>65.34</td>
-          <td>-120.00</td>
+          <td>224.000</td>
+          <td>65.335</td>
+          <td>-120.000</td>
           <td>-99999.0</td>
           <td>-99999.0</td>
           <td>-99999.0</td>
-          <td>0.67</td>
+          <td>0.671</td>
           <td>0</td>
         </tr>
         <tr>
           <th>3386</th>
-          <td>232.00</td>
-          <td>20.00</td>
-          <td>-85.10</td>
+          <td>232.000</td>
+          <td>20.000</td>
+          <td>-85.101</td>
           <td>-99999.0</td>
           <td>-99999.0</td>
           <td>-99999.0</td>
-          <td>0.70</td>
+          <td>0.700</td>
           <td>0</td>
         </tr>
         <tr>
           <th>3396</th>
-          <td>135.94</td>
-          <td>154.31</td>
-          <td>-154.02</td>
+          <td>135.939</td>
+          <td>154.308</td>
+          <td>-154.021</td>
           <td>-99999.0</td>
           <td>-99999.0</td>
           <td>-99999.0</td>
-          <td>0.35</td>
+          <td>0.352</td>
           <td>0</td>
         </tr>
         <tr>
           <th>3411</th>
-          <td>296.00</td>
-          <td>378.00</td>
-          <td>-156.41</td>
+          <td>296.000</td>
+          <td>378.000</td>
+          <td>-156.405</td>
           <td>-99999.0</td>
           <td>-99999.0</td>
           <td>-99999.0</td>
-          <td>0.85</td>
+          <td>0.853</td>
           <td>0</td>
         </tr>
         <tr>
           <th>3424</th>
-          <td>91.96</td>
-          <td>151.81</td>
-          <td>-83.26</td>
+          <td>91.961</td>
+          <td>151.813</td>
+          <td>-83.259</td>
           <td>-99999.0</td>
           <td>-99999.0</td>
           <td>-99999.0</td>
-          <td>0.95</td>
+          <td>0.951</td>
           <td>0</td>
         </tr>
       </tbody>
@@ -234,7 +249,7 @@ Giving an arbitrary value name to the surface
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 73-75
+.. GENERATED FROM PYTHON SOURCE LINES 77-79
 
 .. code-block:: Python
 
@@ -279,57 +294,57 @@ Giving an arbitrary value name to the surface
       <tbody>
         <tr>
           <th>3186</th>
-          <td>139.94</td>
-          <td>207.71</td>
-          <td>-154.77</td>
-          <td>-0.03</td>
-          <td>0.07</td>
-          <td>1.00</td>
-          <td>0.05</td>
+          <td>139.937</td>
+          <td>207.713</td>
+          <td>-154.766</td>
+          <td>-0.034</td>
+          <td>0.069</td>
+          <td>0.997</td>
+          <td>0.051</td>
           <td>0</td>
         </tr>
         <tr>
           <th>3254</th>
-          <td>109.93</td>
-          <td>47.65</td>
-          <td>-135.34</td>
-          <td>0.35</td>
-          <td>-0.77</td>
-          <td>-0.54</td>
-          <td>0.94</td>
+          <td>109.926</td>
+          <td>47.650</td>
+          <td>-135.337</td>
+          <td>0.352</td>
+          <td>-0.766</td>
+          <td>-0.538</td>
+          <td>0.943</td>
           <td>0</td>
         </tr>
         <tr>
           <th>3315</th>
-          <td>158.34</td>
-          <td>211.32</td>
-          <td>-147.31</td>
-          <td>0.05</td>
-          <td>0.14</td>
-          <td>0.99</td>
-          <td>0.05</td>
+          <td>158.342</td>
+          <td>211.321</td>
+          <td>-147.312</td>
+          <td>0.054</td>
+          <td>0.143</td>
+          <td>0.988</td>
+          <td>0.053</td>
           <td>0</td>
         </tr>
         <tr>
           <th>3371</th>
-          <td>0.73</td>
-          <td>90.00</td>
-          <td>-100.00</td>
-          <td>0.76</td>
-          <td>0.53</td>
-          <td>0.38</td>
-          <td>0.17</td>
+          <td>0.734</td>
+          <td>90.000</td>
+          <td>-100.000</td>
+          <td>0.757</td>
+          <td>0.534</td>
+          <td>0.377</td>
+          <td>0.171</td>
           <td>0</td>
         </tr>
         <tr>
           <th>3409</th>
-          <td>47.97</td>
-          <td>129.89</td>
-          <td>-132.01</td>
-          <td>-0.45</td>
-          <td>-0.85</td>
-          <td>0.27</td>
-          <td>0.02</td>
+          <td>47.971</td>
+          <td>129.886</td>
+          <td>-132.010</td>
+          <td>-0.454</td>
+          <td>-0.849</td>
+          <td>0.270</td>
+          <td>0.017</td>
           <td>0</td>
         </tr>
       </tbody>
@@ -339,7 +354,7 @@ Giving an arbitrary value name to the surface
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 76-87
+.. GENERATED FROM PYTHON SOURCE LINES 80-91
 
 Data initialization:
 ~~~~~~~~~~~~~~~~~~~~
@@ -353,17 +368,17 @@ Maximum: 305 405 -50
 Suggested resolution: 2m (grid size 156 x 206 x 76)
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 90-93
+.. GENERATED FROM PYTHON SOURCE LINES 94-97
 
 Only using one orientation, otherwise it gets messy
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 95-96
+.. GENERATED FROM PYTHON SOURCE LINES 99-100
 
 Number voxels
 
-.. GENERATED FROM PYTHON SOURCE LINES 96-98
+.. GENERATED FROM PYTHON SOURCE LINES 100-102
 
 .. code-block:: Python
 
@@ -382,7 +397,7 @@ Number voxels
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 99-135
+.. GENERATED FROM PYTHON SOURCE LINES 103-107
 
 .. code-block:: Python
 
@@ -391,12 +406,42 @@ Number voxels
     resolution_low = [45, 51, 38]
 
 
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 108-109
+
+The surface points go into a gempy table:
+
+.. GENERATED FROM PYTHON SOURCE LINES 111-118
+
+.. code-block:: Python
+
     surface_points_table = gp.data.SurfacePointsTable.from_arrays(
         x=surface_points['X'].values,
         y=surface_points['Y'].values,
         z=surface_points['Z'].values,
         names=surface_points['surface'].values.astype(str)
     )
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 119-121
+
+The orientations go into a second table that reuses the name-to-id map of the
+surface points:
+
+.. GENERATED FROM PYTHON SOURCE LINES 123-135
+
+.. code-block:: Python
 
     orientations_table = gp.data.OrientationsTable.from_arrays(
         x=orientations['X'].values,
@@ -406,8 +451,24 @@ Number voxels
         G_y=orientations['G_y'].values,
         G_z=orientations['G_z'].values,
         names=orientations['surface'].values.astype(str),
-        name_id_map=surface_points_table.name_id_map  # ! Make sure that ids and names are shared
+        # ! Make sure that ids and names are shared
+        name_id_map=surface_points_table.name_id_map
     )
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 136-137
+
+The tables build the structural frame, and the frame builds the model:
+
+.. GENERATED FROM PYTHON SOURCE LINES 139-152
+
+.. code-block:: Python
 
     structural_frame = gp.data.StructuralFrame.from_data_tables(
         surface_points=surface_points_table,
@@ -429,12 +490,12 @@ Number voxels
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 136-138
+.. GENERATED FROM PYTHON SOURCE LINES 153-155
 
 Now we can see how the data looks so far:
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 140-143
+.. GENERATED FROM PYTHON SOURCE LINES 157-160
 
 .. code-block:: Python
 
@@ -455,18 +516,24 @@ Now we can see how the data looks so far:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9974002f50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fda20b4c2d0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 144-148
+.. GENERATED FROM PYTHON SOURCE LINES 161-171
 
-The default range is always the diagonal of the extent. Since in this
-model data is very close we will need to reduce the range to 5-10% of
-that value:
+The default range is long compared with the distances between the data.
+Here we choose a shorter range, 20% of the default, so that the field
+follows the closely spaced data more locally. This is a modelling choice
+and it changes the model; it is not a fix for numerical precision. In
+float64 a short range is safe. This example computes in float32 (below),
+where a range much shorter than the distances between the data can fail
+with the default cubic kernel; if the result looks broken, use the
+``cubic_cut`` kernel, which stays safe down to about half the largest
+distance between the data (see :doc:`/numerical_robustness`).
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 150-155
+.. GENERATED FROM PYTHON SOURCE LINES 173-178
 
 .. code-block:: Python
 
@@ -482,7 +549,7 @@ that value:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 156-166
+.. GENERATED FROM PYTHON SOURCE LINES 179-189
 
 .. code-block:: Python
 
@@ -504,7 +571,6 @@ that value:
 
  .. code-block:: none
 
-    Setting Backend To: AvailableBackends.PYTORCH
     Chunking done: 27 chunks
     Chunking done: 114 chunks
     Chunking done: 494 chunks
@@ -519,7 +585,7 @@ that value:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 167-192
+.. GENERATED FROM PYTHON SOURCE LINES 190-215
 
 Time
 ~~~~
@@ -547,7 +613,7 @@ Time
    loop each)
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 194-196
+.. GENERATED FROM PYTHON SOURCE LINES 217-219
 
 .. code-block:: Python
 
@@ -567,11 +633,11 @@ Time
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f99f7299bd0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fda24d6b1d0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 197-199
+.. GENERATED FROM PYTHON SOURCE LINES 220-222
 
 .. code-block:: Python
 
@@ -591,26 +657,45 @@ Time
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f995c108b50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fda20728cd0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 200-201
-
-sphinx_gallery_thumbnail_number = 4
-
-.. GENERATED FROM PYTHON SOURCE LINES 201-202
+.. GENERATED FROM PYTHON SOURCE LINES 223-225
 
 .. code-block:: Python
+
 
     gpv.plot_3d(geo_model, show_lith=True, show_boundaries=True, ve=None)
 
 
 
-.. image-sg:: /examples/real/images/sphx_glr_Moureze_004.png
-   :alt: Moureze
-   :srcset: /examples/real/images/sphx_glr_Moureze_004.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /examples/real/images/sphx_glr_Moureze_004.png
+        :alt: Moureze
+        :srcset: /examples/real/images/sphx_glr_Moureze_004.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/examples/real/images/sphx_glr_Moureze_004.vtksz
+
 
 
 .. rst-class:: sphx-glr-script-out
@@ -618,14 +703,14 @@ sphinx_gallery_thumbnail_number = 4
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f995c16c130>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fda2066c050>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 10.946 seconds)
+   **Total running time of the script:** (1 minutes 7.734 seconds)
 
 
 .. _sphx_glr_download_examples_real_Moureze.py:

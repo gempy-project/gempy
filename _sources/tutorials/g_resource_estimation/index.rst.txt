@@ -1,0 +1,347 @@
+
+
+.. _sphx_glr_tutorials_g_resource_estimation:
+
+Resource estimation and reporting
+---------------------------------
+
+From drillhole tables to a Mineral Resource statement and a report, one step per page, on
+one synthetic, faulted copper deposit. The pages record evidence for a disclosure
+oriented to the PERC Reporting Standard 2021; they are **not a compliance tool**:
+classification and every threshold remain the Competent Person's decision.
+
+.. container:: gp-section-meta
+
+   **Needs:** ``gempy_plugins`` (alpha). **Reference:** :ref:`resource_tutorial_series`
+   (how the pages fit together, the evidence each records, a glossary) and
+   :doc:`/resource_reporting`.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A resource estimate starts from drillhole tables, not from a model. This page opens the four tables of a synthetic copper project: collar, survey, assay and lithology. It loads them into a subsurface ``BoreholeSet``, which desurveys the holes and carries the assays and logged contacts along them. It then builds positioned samples from the set and checks that they equal DrillholeSamples.from_tables, the samples that the later pages use.">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_a01_drillhole_data_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/a01_drillhole_data`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">1. Drillhole data: what the Competent Person receives</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An estimate is made domain by domain: a volume whose samples belong to one population. This page takes the domains from the CP&#x27;s GemPy model and builds the block model that carries them. It measures how much of each cell lies in each domain. It gives every domain a density with a stated basis. Tonnes, and so every later number, depend on it.">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_b02_domains_and_block_model_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/b02_domains_and_block_model`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">2. Domains and the block model</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Before any estimate, the Competent Person (CP) turns raw assay intervals into statistics that can be trusted. This page composites the samples to equal length, looks at the grades of each domain, caps the upper tail and computes declustering weights. Each step is a choice the CP records, because each one changes the grades that reach the statement.">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_c03_compositing_capping_declustering_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/c03_compositing_capping_declustering`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">3. Compositing, capping and declustering</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An estimate spreads each composite&#x27;s grade over its neighbours; the variogram says how far. This page builds the geological coordinates the engine measures distance in, then draws experimental variograms per domain, a downhole variogram for the nugget and the model the series assumes. The deposit is synthetic, so the true variogram is drawn too.">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_d04_spatial_continuity_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/d04_spatial_continuity`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">4. Spatial continuity on geological coordinates</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This page estimates the Cu grade of every block-model cell from the capped composites. The estimator conditions a Gaussian field with an unknown local mean, which is close to ordinary kriging. Distances follow the bedding and stop at the fault. We look inside the estimate: the weights of one cell, and the diagnostics that later inform the CP&#x27;s confidence categories.">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_e05_estimation_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/e05_estimation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">5. Estimation on geological coordinates</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An estimate is only as good as its checks against the data. This page runs three of them: a swath plot, the global mean per domain and hole-out cross-validation. None applies a tolerance; judging them is the Competent Person&#x27;s (CP&#x27;s) job. The results are evidence for T1-4.2(v) (model checked against the data).">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_f06_validation_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/f06_validation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">6. Validating the estimate against the composites</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An estimate gives one smoothed grade per cell. Conditional simulation draws many equally likely grade fields that honour the composites and the assumed continuity. This page builds them, checks what they reproduce and turns them into panel intervals and grade-tonnage curves. The estimate still feeds the statement; the realizations describe its uncertainty.">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_g07_simulation_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/g07_simulation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">7. Simulation and uncertainty</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Every domain so far comes from one GemPy model. Another geologist, or the same one with more drilling, could place the contacts a little differently. This page perturbs the model&#x27;s input contacts, recomputes it a dozen times and measures how stable the domain of each cell is. The result is evidence on alternative interpretations (``T1-4.1(v)``) and an indicator for classification.">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_h08_geological_uncertainty_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/h08_geological_uncertainty`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">8. Geological uncertainty</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Before any category is assigned, the CP looks at measurements of confidence in every cell. This page computes them per domain and merges them. They cover data density, estimation quality, simulated uncertainty and domain stability. It also measures the drill spacing of the regular campaign.">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_i09_confidence_indicators_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/i09_confidence_indicators`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">9. Confidence indicators and drill spacing</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The CP turns the confidence indicators into Measured, Indicated and Inferred. This page writes the CP&#x27;s criteria as rules, applies them cell by cell, smooths the result and adds one override. Each step is recorded, because the category drives what the statement may say.">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_j10_classification_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/j10_classification`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">10. Classification</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A classified estimate is not yet a Mineral Resource. Only material with reasonable prospects for eventual economic extraction (RPEEE) is reported. This page builds that test step by step: a cut-off, cell values, a constraining shell, nested shells, a contiguity check and the grade-tonnage curve that informs the cut-off.">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_k11_economic_extraction_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/k11_economic_extraction`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">11. Economic extraction: cut-off and constraining shell</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Inferred material may lie some way beyond the drilling. Clause 6.7 (``C6.7``) asks the CP to disclose how far, and how much of it. This page measures the nominal drill spacing, defines &quot;extrapolated&quot; on a stated basis, reports the extrapolated share of the reported Inferred tonnes and draws the diagram that goes with it.">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_l12_extrapolation_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/l12_extrapolation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">12. Extrapolation of Inferred material</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Every earlier step ends here: the classified cells that pass the economic-extraction test become a resource statement. This page builds it, rounds and words it, and compares it with a previous statement. It then collects the evidence of the whole study into a run record indexed by Table 1 item.">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_m13_statement_and_run_record_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/m13_statement_and_run_record`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">13. The statement and the run record</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Industrial minerals are sold to a product specification, so the material is judged on several quality variables rather than one grade. This page estimates five oxides of a synthetic limestone and marl deposit and derives the cement moduli. It then tests two products cell by cell and writes a statement per product. Appendix 4 of the PERC Reporting Standard 2021 covers industrial minerals.">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_n14_industrial_minerals_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/n14_industrial_minerals`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">14. Industrial minerals: two products from quality specifications</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Sections show one layer of cells at a time; a resource is a volume. This page draws the synthetic copper project in 3D with PyVista, one piece at a time. The pieces are holes, surfaces, block model, estimate, categories, shell and extrapolated cells. Each step explains the PyVista call it uses, so you can draw your own model the same way.">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_o15_3d_resource_model_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/o15_3d_resource_model`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">15. The resource model in 3D</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The same composites, covariance and estimator give different grades when the distance between them changes. This page re-runs the copper estimate with three geometries: isotropic, the project&#x27;s single anisotropy ratio, and a local ratio map near the fault. It follows each one down to tonnes and metal above the cut-off, and records the chosen ratio with its sensitivity.">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_p16_anisotropy_and_the_estimate_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/p16_anisotropy_and_the_estimate`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">16. Anisotropy and the estimate</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Pages 1 to 16 each teach one step. This page runs the whole copper workflow in one call and ends where a study ends: a report the Competent Person (CP) can review. It rebuilds the statement and the run record of page 13 and adds the evidence figures. build_report then writes the report as Markdown, HTML and PDF.">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_q17_resource_report_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/q17_resource_report`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">17. The resource report</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /tutorials/g_resource_estimation/a01_drillhole_data
+   /tutorials/g_resource_estimation/b02_domains_and_block_model
+   /tutorials/g_resource_estimation/c03_compositing_capping_declustering
+   /tutorials/g_resource_estimation/d04_spatial_continuity
+   /tutorials/g_resource_estimation/e05_estimation
+   /tutorials/g_resource_estimation/f06_validation
+   /tutorials/g_resource_estimation/g07_simulation
+   /tutorials/g_resource_estimation/h08_geological_uncertainty
+   /tutorials/g_resource_estimation/i09_confidence_indicators
+   /tutorials/g_resource_estimation/j10_classification
+   /tutorials/g_resource_estimation/k11_economic_extraction
+   /tutorials/g_resource_estimation/l12_extrapolation
+   /tutorials/g_resource_estimation/m13_statement_and_run_record
+   /tutorials/g_resource_estimation/n14_industrial_minerals
+   /tutorials/g_resource_estimation/o15_3d_resource_model
+   /tutorials/g_resource_estimation/p16_anisotropy_and_the_estimate
+   /tutorials/g_resource_estimation/q17_resource_report
+

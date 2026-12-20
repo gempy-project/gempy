@@ -10,6 +10,15 @@ comparing the resulting gravity response against the model's lithology.
 """
 
 # %%
+
+# sphinx_gallery_start_ignore
+import sys
+
+import matplotlib
+
+if not (hasattr(sys, "ps1") or sys.flags.interactive):
+    matplotlib.use("Agg")  # no window when run as a script or by sphinx-gallery
+# sphinx_gallery_end_ignore
 # Importing gempy
 import gempy as gp
 import gempy_viewer as gpv
@@ -31,8 +40,11 @@ data_path = os.path.abspath('../../data/input_data/tut_SandStone')
 
 geo_model = gp.create_geomodel(
     project_name='Greenstone',
-    extent=[696000, 747000, 6863000, 6930000, -20000, 200],  # * Here we define the extent of the model
-    refinement=5,  # * Here we define the number of octree levels. If octree levels are defined, the resolution is ignored.
+    # * Here we define the extent of the model
+    extent=[696000, 747000, 6863000, 6930000, -20000, 200],
+    # * Here we define the number of octree levels. If octree levels are defined,
+    # * the resolution is ignored.
+    refinement=5,
     importer_helper=gp.data.ImporterHelper(
         path_to_orientations=data_path + "/SandStone_Foliations.csv",
         path_to_surface_points=data_path + "/SandStone_Points.csv",
@@ -121,7 +133,7 @@ geo_model.geophysics_input = gp.data.GeophysicsInput(
 # model as follows:
 # 
 
-# %% 
+# %%
 geo_model.interpolation_options.mesh_extraction = False
 sol = gp.compute_model(
     gempy_model=geo_model,
@@ -140,14 +152,25 @@ gpv.plot_2d(geo_model, cell_number=[-1], direction=['z'], show_data=False)
 # %% 
 gpv.plot_2d(geo_model, cell_number=['mid'], direction='x')
 
+# %%
+# The gravity map is drawn on the area spanned by the device locations, extended by
+# half a station spacing on each side:
+
+# %%
+dx = xy_ravel[0, 0] - xy_ravel[1, 0]
+dy = xy_ravel[0, 1] - xy_ravel[30, 1]
+gravity_extent = (
+    xy_ravel[:, 0].min() + dx / 2,
+    xy_ravel[:, 0].max() - dx / 2,
+    xy_ravel[:, 1].min() + dy / 2,
+    xy_ravel[:, 1].max() - dy / 2,
+)
+
 # %% 
-gpv.plot_2d(geo_model, direction=['z'], height=7, show_results=False, show_data=True, show=False)
+gpv.plot_2d(geo_model, direction=['z'], show_results=False, show_data=True, show=False)
 plt.scatter(xy_ravel[:, 0], xy_ravel[:, 1], s=1)
 plt.imshow(sol.gravity.reshape(grav_res, grav_res),
-           extent=(xy_ravel[:, 0].min() + (xy_ravel[0, 0] - xy_ravel[1, 0]) / 2,
-                   xy_ravel[:, 0].max() - (xy_ravel[0, 0] - xy_ravel[1, 0]) / 2,
-                   xy_ravel[:, 1].min() + (xy_ravel[0, 1] - xy_ravel[30, 1]) / 2,
-                   xy_ravel[:, 1].max() - (xy_ravel[0, 1] - xy_ravel[30, 1]) / 2),
+           extent=gravity_extent,
            cmap='viridis_r', origin='lower')
 plt.show()
 
@@ -166,15 +189,17 @@ plt.show()
 # 
 
 # %%
-gpv.plot_2d(geo_model, cell_number=[-1], direction=['z'], show=False,
-            kwargs_regular_grid={'alpha': .5})
+gpv.plot_2d(
+    geo_model,
+    cell_number=[-1],
+    direction=['z'],
+    show=False,
+    kwargs_regular_grid={'alpha': .5}
+)
 
 plt.scatter(xy_ravel[:, 0], xy_ravel[:, 1], s=1)
 plt.imshow(grav.reshape(grav_res, grav_res),
-           extent=(xy_ravel[:, 0].min() + (xy_ravel[0, 0] - xy_ravel[1, 0]) / 2,
-                   xy_ravel[:, 0].max() - (xy_ravel[0, 0] - xy_ravel[1, 0]) / 2,
-                   xy_ravel[:, 1].min() + (xy_ravel[0, 1] - xy_ravel[30, 1]) / 2,
-                   xy_ravel[:, 1].max() - (xy_ravel[0, 1] - xy_ravel[30, 1]) / 2),
+           extent=gravity_extent,
            cmap='viridis_r', origin='lower', alpha=.8)
 cbar = plt.colorbar()
 cbar.set_label(r'$\mu$gal')

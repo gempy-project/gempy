@@ -167,25 +167,48 @@ unit in the cross-section is a limestone, shown in blue:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 74-79
+.. GENERATED FROM PYTHON SOURCE LINES 74-81
 
 Reading points off the cross-section
 ---------------------------------------
 With the model set up, surface points can be added by simply reading their
 coordinates off the image. Overlaying the model's own (currently empty) 2D plot on
-top of the cross-section, with a grid for reference, makes this easy:
+top of the cross-section, with a grid for reference, makes this easy. The overlay is
+needed after every step below, so it goes into a small helper: ``imshow`` places the
+image at the extent of the data, under the model's own 2D plot.
 
-.. GENERATED FROM PYTHON SOURCE LINES 81-89
+.. GENERATED FROM PYTHON SOURCE LINES 83-94
+
+.. code-block:: Python
+
+    def overlay_section(p2d):
+        """Draw the cross-section image and a reference grid under a 2D plot."""
+        ax = p2d.axes[0]
+        ax.imshow(img, origin='upper', alpha=.8, extent=(0, 780, -582, 0))
+        ax.grid(which='both')
+        ax.minorticks_on()
+        ax.grid(which='major', linestyle='--', linewidth='0.8', color='gray')
+        ax.grid(which='minor', linestyle=':', linewidth='0.4', color='gray')
+        plt.show()
+
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 103-104
+
+Here is the empty model over the cross-section:
+
+.. GENERATED FROM PYTHON SOURCE LINES 106-109
 
 .. code-block:: Python
 
     p2d = gpv.plot_2d(geo_model, show=False)
-    p2d.axes[0].imshow(img, origin='upper', alpha=.8, extent=(0, 780, -582, 0))
-    p2d.axes[0].grid(which='both')
-    p2d.axes[0].minorticks_on()
-    p2d.axes[0].grid(which='major', linestyle='--', linewidth='0.8', color='gray')
-    p2d.axes[0].grid(which='minor', linestyle=':', linewidth='0.4', color='gray')
-    plt.show()
+    overlay_section(p2d)
 
 
 
@@ -199,25 +222,24 @@ top of the cross-section, with a grid for reference, makes this easy:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 90-93
+.. GENERATED FROM PYTHON SOURCE LINES 110-113
 
 The first borehole's limestone contact (the top boundary shown as a blue dot) reads
 at roughly X=225, 95 m deep. Since each surface in gempy marks the *bottom* of a
 unit, and we're assuming no variation in Y, this becomes:
 
-.. GENERATED FROM PYTHON SOURCE LINES 95-105
+.. GENERATED FROM PYTHON SOURCE LINES 115-124
 
 .. code-block:: Python
 
-    gp.add_surface_points(geo_model=geo_model, x=[225], y=[0], z=[-95], elements_names=['Limestone'])
+    gp.add_surface_points(
+        geo_model=geo_model,
+        x=[225], y=[0], z=[-95],
+        elements_names=['Limestone'],
+    )
 
     p2d = gpv.plot_2d(geo_model, show=False)
-    p2d.axes[0].imshow(img, origin='upper', alpha=.8, extent=(0, 780, -582, 0))
-    p2d.axes[0].grid(which='both')
-    p2d.axes[0].minorticks_on()
-    p2d.axes[0].grid(which='major', linestyle='--', linewidth='0.8', color='gray')
-    p2d.axes[0].grid(which='minor', linestyle=':', linewidth='0.4', color='gray')
-    plt.show()
+    overlay_section(p2d)
 
 
 
@@ -231,25 +253,24 @@ unit, and we're assuming no variation in Y, this becomes:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 106-109
+.. GENERATED FROM PYTHON SOURCE LINES 125-128
 
 The point sits right on top of the borehole dot, as expected. The same call adds
 several points at once, so the other two boreholes' limestone contacts can be added
 together:
 
-.. GENERATED FROM PYTHON SOURCE LINES 111-121
+.. GENERATED FROM PYTHON SOURCE LINES 130-139
 
 .. code-block:: Python
 
-    gp.add_surface_points(geo_model=geo_model, x=[460, 617], y=[0, 0], z=[-100, -10], elements_names=['Limestone', 'Limestone'])
+    gp.add_surface_points(
+        geo_model=geo_model,
+        x=[460, 617], y=[0, 0], z=[-100, -10],
+        elements_names=['Limestone', 'Limestone'],
+    )
 
     p2d = gpv.plot_2d(geo_model, show=False)
-    p2d.axes[0].imshow(img, origin='upper', alpha=.8, extent=(0, 780, -582, 0))
-    p2d.axes[0].grid(which='both')
-    p2d.axes[0].minorticks_on()
-    p2d.axes[0].grid(which='major', linestyle='--', linewidth='0.8', color='gray')
-    p2d.axes[0].grid(which='minor', linestyle=':', linewidth='0.4', color='gray')
-    plt.show()
+    overlay_section(p2d)
 
 
 
@@ -263,7 +284,7 @@ together:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 122-137
+.. GENERATED FROM PYTHON SOURCE LINES 140-155
 
 How much data is actually needed?
 ------------------------------------
@@ -281,7 +302,7 @@ So: one orientation is still missing. Between the first two limestone points, a
 roughly horizontal orientation is a reasonable assumption (there's no real Y-direction
 data to say otherwise):
 
-.. GENERATED FROM PYTHON SOURCE LINES 139-156
+.. GENERATED FROM PYTHON SOURCE LINES 157-169
 
 .. code-block:: Python
 
@@ -295,12 +316,7 @@ data to say otherwise):
     )
 
     p2d = gpv.plot_2d(geo_model, show=False)
-    p2d.axes[0].imshow(img, origin='upper', alpha=.8, extent=(0, 780, -582, 0))
-    p2d.axes[0].grid(which='both')
-    p2d.axes[0].minorticks_on()
-    p2d.axes[0].grid(which='major', linestyle='--', linewidth='0.8', color='gray')
-    p2d.axes[0].grid(which='minor', linestyle=':', linewidth='0.4', color='gray')
-    plt.show()
+    overlay_section(p2d)
 
 
 
@@ -314,13 +330,13 @@ data to say otherwise):
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 157-160
+.. GENERATED FROM PYTHON SOURCE LINES 170-173
 
 Computing the first version
 ------------------------------
 That's enough to compute a first version of the model:
 
-.. GENERATED FROM PYTHON SOURCE LINES 162-165
+.. GENERATED FROM PYTHON SOURCE LINES 175-178
 
 .. code-block:: Python
 
@@ -331,14 +347,6 @@ That's enough to compute a first version of the model:
 
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
-
 
 .. raw:: html
 
@@ -348,7 +356,7 @@ That's enough to compute a first version of the model:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 166-168
+.. GENERATED FROM PYTHON SOURCE LINES 179-181
 
 .. code-block:: Python
 
@@ -368,26 +376,21 @@ That's enough to compute a first version of the model:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a070f5bd0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdab0117050>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 169-171
+.. GENERATED FROM PYTHON SOURCE LINES 182-184
 
 Overlaid on the original cross-section, the computed interface runs right through
 the three points, shaped by the one orientation:
 
-.. GENERATED FROM PYTHON SOURCE LINES 173-181
+.. GENERATED FROM PYTHON SOURCE LINES 186-189
 
 .. code-block:: Python
 
     p2d = gpv.plot_2d(geo_model, show=False)
-    p2d.axes[0].imshow(img, origin='upper', alpha=.8, extent=(0, 780, -582, 0))
-    p2d.axes[0].grid(which='both')
-    p2d.axes[0].minorticks_on()
-    p2d.axes[0].grid(which='major', linestyle='--', linewidth='0.8', color='gray')
-    p2d.axes[0].grid(which='minor', linestyle=':', linewidth='0.4', color='gray')
-    plt.show()
+    overlay_section(p2d)
 
 
 
@@ -401,7 +404,7 @@ the three points, shaped by the one orientation:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 182-184
+.. GENERATED FROM PYTHON SOURCE LINES 190-192
 
 .. code-block:: Python
 
@@ -410,10 +413,32 @@ the three points, shaped by the one orientation:
 
 
 
-.. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_008.png
-   :alt: b02 cross section
-   :srcset: /tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_008.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_008.png
+        :alt: b02 cross section
+        :srcset: /tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_008.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_008.vtksz
+
 
 
 .. rst-class:: sphx-glr-script-out
@@ -421,17 +446,17 @@ the three points, shaped by the one orientation:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f9a07545f20>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdae5ad4e20>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 185-188
+.. GENERATED FROM PYTHON SOURCE LINES 193-196
 
 One lithological interface down. The scalar field behind it -- the continuous
 function whose isosurface *is* this interface -- is worth a look before adding more
 data, to get a feel for how it responds as new units and points are added:
 
-.. GENERATED FROM PYTHON SOURCE LINES 190-192
+.. GENERATED FROM PYTHON SOURCE LINES 198-200
 
 .. code-block:: Python
 
@@ -451,11 +476,11 @@ data, to get a feel for how it responds as new units and points are added:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a07517d50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae3066450>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 193-199
+.. GENERATED FROM PYTHON SOURCE LINES 201-207
 
 Adding a second lithological unit
 ------------------------------------
@@ -464,7 +489,7 @@ points to a unit that already exists (see the Basics tutorial for the class itse
 Let's assume the next unit down is a siltstone, colored to match the cross-section,
 and append it to the same group as the limestone:
 
-.. GENERATED FROM PYTHON SOURCE LINES 201-224
+.. GENERATED FROM PYTHON SOURCE LINES 209-222
 
 .. code-block:: Python
 
@@ -481,15 +506,25 @@ and append it to the same group as the limestone:
     )
     geo_model.structural_frame.structural_groups[0].append_element(element2)
 
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 223-224
+
+Recomputing shows the new unit against the cross-section:
+
+.. GENERATED FROM PYTHON SOURCE LINES 226-231
+
+.. code-block:: Python
+
     gp.compute_model(geo_model)
 
     p2d = gpv.plot_2d(geo_model, cell_number='mid', show=False)
-    p2d.axes[0].imshow(img, origin='upper', alpha=.8, extent=(0, 780, -582, 0))
-    p2d.axes[0].grid(which='both')
-    p2d.axes[0].minorticks_on()
-    p2d.axes[0].grid(which='major', linestyle='--', linewidth='0.8', color='gray')
-    p2d.axes[0].grid(which='minor', linestyle=':', linewidth='0.4', color='gray')
-    plt.show()
+    overlay_section(p2d)
 
 
 
@@ -500,29 +535,76 @@ and append it to the same group as the limestone:
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
 
 
 
-
-.. GENERATED FROM PYTHON SOURCE LINES 225-229
+.. GENERATED FROM PYTHON SOURCE LINES 232-236
 
 With only one point so far, the siltstone's bottom interface simply follows the
 limestone's shape and orientation -- a direct consequence of both sharing one scalar
 field. It already lines up reasonably well with the first borehole. Let's add the
 missing point, plus a third unit while we're at it:
 
-.. GENERATED FROM PYTHON SOURCE LINES 231-256
+.. GENERATED FROM PYTHON SOURCE LINES 238-244
 
 .. code-block:: Python
 
-    gp.add_surface_points(geo_model=geo_model, x=[225], y=[0], z=[-270], elements_names=['Siltstone'])
+    gp.add_surface_points(
+        geo_model=geo_model,
+        x=[225], y=[0], z=[-270],
+        elements_names=['Siltstone'],
+    )
+
+
+
+
+
+
+.. raw:: html
+
+    <div class="output_subarea output_html rendered_html output_result">
+
+            <table>
+              <tr><td>Structural Groups:</td><td>
+        <table style="border-left:1.2px solid black;>
+          <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
+          <tr><td>Name:</td><td>Deposit_Series</td></tr>
+          <tr><td>Structural Relation:</td><td>StackRelationType.ERODE</td></tr>
+          <tr><td>Elements:</td><td>
+        <table width="50%" style="border-left:15px solid #33ABFF;">
+          <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+          <tr><td>Name:</td><td>Limestone</td></tr>
+        </table>
+            <br>
+        <table width="50%" style="border-left:15px solid #FFA833;">
+          <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+          <tr><td>Name:</td><td>Siltstone</td></tr>
+        </table>
+            </td></tr>
+        </table>
+            </td></tr>
+              <tr><td>Fault Relations:</td><td><table style="border-collapse: collapse; table-layout: fixed;"><th></th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Deposit_Se...</th><tr><th>Deposit_Series</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td></tr></table></td></tr>
+              <tr><td></td><td>
+            <table>
+              <tr>
+                <td><div style="display: inline-block; background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></div> True</td>
+                <td><div style="display: inline-block; background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></div> False</td>
+              </tr>
+            </table>
+            </td></tr>
+            </table>
+        
+    </div>
+    <br />
+    <br />
+
+.. GENERATED FROM PYTHON SOURCE LINES 245-246
+
+The third unit, a sandstone, starts with two points of its own:
+
+.. GENERATED FROM PYTHON SOURCE LINES 248-261
+
+.. code-block:: Python
 
     element3 = gp.data.StructuralElement(
         name='Sandstone',
@@ -537,15 +619,25 @@ missing point, plus a third unit while we're at it:
     )
     geo_model.structural_frame.structural_groups[0].append_element(element3)
 
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 262-263
+
+Recomputing shows all three units against the cross-section:
+
+.. GENERATED FROM PYTHON SOURCE LINES 265-270
+
+.. code-block:: Python
+
     gp.compute_model(geo_model)
 
     p2d = gpv.plot_2d(geo_model, show=False)
-    p2d.axes[0].imshow(img, origin='upper', alpha=.8, extent=(0, 780, -582, 0))
-    p2d.axes[0].grid(which='both')
-    p2d.axes[0].minorticks_on()
-    p2d.axes[0].grid(which='major', linestyle='--', linewidth='0.8', color='gray')
-    p2d.axes[0].grid(which='minor', linestyle=':', linewidth='0.4', color='gray')
-    plt.show()
+    overlay_section(p2d)
 
 
 
@@ -556,18 +648,10 @@ missing point, plus a third unit while we're at it:
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
 
 
 
-
-.. GENERATED FROM PYTHON SOURCE LINES 257-259
+.. GENERATED FROM PYTHON SOURCE LINES 271-273
 
 .. code-block:: Python
 
@@ -576,10 +660,32 @@ missing point, plus a third unit while we're at it:
 
 
 
-.. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_012.png
-   :alt: b02 cross section
-   :srcset: /tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_012.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_012.png
+        :alt: b02 cross section
+        :srcset: /tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_012.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_012.vtksz
+
 
 
 .. rst-class:: sphx-glr-script-out
@@ -587,11 +693,11 @@ missing point, plus a third unit while we're at it:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f9a193e1480>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdae5ad4e20>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 260-269
+.. GENERATED FROM PYTHON SOURCE LINES 274-284
 
 Discontinuities: combining scalar fields
 --------------------------------------------
@@ -601,30 +707,18 @@ separate structural groups -- each with its own scalar field -- interact with ea
 other, which is exactly what's needed for the sparse, ambiguous data on the right
 side of the cross-section.
 
-Let's define one more element there to explore this:
+Let's define one more element there to explore this, starting with its two
+surface points:
 
-.. GENERATED FROM PYTHON SOURCE LINES 271-291
+.. GENERATED FROM PYTHON SOURCE LINES 286-293
 
 .. code-block:: Python
 
-    element_discont = gp.data.StructuralElement(
-        name='Discont_Surface',
-        color='#990000',
-        surface_points=gp.data.SurfacePointsTable.from_arrays(
-            x=np.array([550, 650]),
-            y=np.array([0, 0]),
-            z=np.array([-30, -200]),
-            names='Discont_Surface'
-        ),
-        orientations=gp.data.OrientationsTable.from_arrays(
-            x=np.array([600]),
-            y=np.array([0]),
-            z=np.array([-100]),
-            G_x=np.array([.3]),
-            G_y=np.array([0]),
-            G_z=np.array([.3]),
-            names='Discont_Surface'
-        )
+    discont_points = gp.data.SurfacePointsTable.from_arrays(
+        x=np.array([550, 650]),
+        y=np.array([0, 0]),
+        z=np.array([-30, -200]),
+        names='Discont_Surface'
     )
 
 
@@ -634,12 +728,59 @@ Let's define one more element there to explore this:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 292-294
+.. GENERATED FROM PYTHON SOURCE LINES 294-295
+
+Then one orientation between them:
+
+.. GENERATED FROM PYTHON SOURCE LINES 297-307
+
+.. code-block:: Python
+
+    discont_orientation = gp.data.OrientationsTable.from_arrays(
+        x=np.array([600]),
+        y=np.array([0]),
+        z=np.array([-100]),
+        G_x=np.array([.3]),
+        G_y=np.array([0]),
+        G_z=np.array([.3]),
+        names='Discont_Surface'
+    )
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 308-309
+
+Together they make up the element:
+
+.. GENERATED FROM PYTHON SOURCE LINES 311-318
+
+.. code-block:: Python
+
+    element_discont = gp.data.StructuralElement(
+        name='Discont_Surface',
+        color='#990000',
+        surface_points=discont_points,
+        orientations=discont_orientation,
+    )
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 319-321
 
 Placing it in its own group, inserted above the existing one, keeps it in a separate
 scalar field entirely:
 
-.. GENERATED FROM PYTHON SOURCE LINES 296-304
+.. GENERATED FROM PYTHON SOURCE LINES 323-331
 
 .. code-block:: Python
 
@@ -711,12 +852,12 @@ scalar field entirely:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 305-307
+.. GENERATED FROM PYTHON SOURCE LINES 332-334
 
 Two groups, two independent scalar fields -- computing the model now lets us look at
 each on its own:
 
-.. GENERATED FROM PYTHON SOURCE LINES 309-311
+.. GENERATED FROM PYTHON SOURCE LINES 336-338
 
 .. code-block:: Python
 
@@ -725,14 +866,6 @@ each on its own:
 
 
 
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
 
 
 .. raw:: html
@@ -743,7 +876,7 @@ each on its own:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 312-314
+.. GENERATED FROM PYTHON SOURCE LINES 339-341
 
 .. code-block:: Python
 
@@ -763,11 +896,11 @@ each on its own:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a073af350>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdab01ac4d0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 315-317
+.. GENERATED FROM PYTHON SOURCE LINES 342-344
 
 .. code-block:: Python
 
@@ -787,11 +920,11 @@ each on its own:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a0758db50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdab01ae6d0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 318-332
+.. GENERATED FROM PYTHON SOURCE LINES 345-359
 
 How two structural groups combine depends on (1) their order and (2) the younger
 group's ``StackRelationType`` -- how it relates to everything below it:
@@ -808,17 +941,12 @@ Erosive contact
 ~~~~~~~~~~~~~~~~~
 Nothing needs to change for this one; it's already the default:
 
-.. GENERATED FROM PYTHON SOURCE LINES 334-342
+.. GENERATED FROM PYTHON SOURCE LINES 361-364
 
 .. code-block:: Python
 
     p2d = gpv.plot_2d(geo_model, show=False)
-    p2d.axes[0].imshow(img, origin='upper', alpha=.8, extent=(0, 780, -582, 0))
-    p2d.axes[0].grid(which='both')
-    p2d.axes[0].minorticks_on()
-    p2d.axes[0].grid(which='major', linestyle='--', linewidth='0.8', color='gray')
-    p2d.axes[0].grid(which='minor', linestyle=':', linewidth='0.4', color='gray')
-    plt.show()
+    overlay_section(p2d)
 
 
 
@@ -832,7 +960,7 @@ Nothing needs to change for this one; it's already the default:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 343-345
+.. GENERATED FROM PYTHON SOURCE LINES 365-367
 
 .. code-block:: Python
 
@@ -841,10 +969,32 @@ Nothing needs to change for this one; it's already the default:
 
 
 
-.. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_016.png
-   :alt: b02 cross section
-   :srcset: /tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_016.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_016.png
+        :alt: b02 cross section
+        :srcset: /tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_016.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_016.vtksz
+
 
 
 .. rst-class:: sphx-glr-script-out
@@ -852,11 +1002,11 @@ Nothing needs to change for this one; it's already the default:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f9a0759d550>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdac4747950>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 346-352
+.. GENERATED FROM PYTHON SOURCE LINES 368-374
 
 Every older unit stops dead at the discontinuity -- but that doesn't fit the third
 borehole's own point at all. Worth trying another relation type.
@@ -865,20 +1015,17 @@ Onlap
 ~~~~~~
 %%
 
-.. GENERATED FROM PYTHON SOURCE LINES 352-363
+.. GENERATED FROM PYTHON SOURCE LINES 374-382
 
 .. code-block:: Python
 
-    geo_model.structural_frame.structural_groups[0].structural_relation = gp.data.StackRelationType.ONLAP
+    geo_model.structural_frame.structural_groups[0].structural_relation = (
+        gp.data.StackRelationType.ONLAP
+    )
     gp.compute_model(geo_model)
 
     p2d = gpv.plot_2d(geo_model, show=False)
-    p2d.axes[0].imshow(img, origin='upper', alpha=.8, extent=(0, 780, -582, 0))
-    p2d.axes[0].grid(which='both')
-    p2d.axes[0].minorticks_on()
-    p2d.axes[0].grid(which='major', linestyle='--', linewidth='0.8', color='gray')
-    p2d.axes[0].grid(which='minor', linestyle=':', linewidth='0.4', color='gray')
-    plt.show()
+    overlay_section(p2d)
 
 
 
@@ -889,18 +1036,10 @@ Onlap
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
 
 
 
-
-.. GENERATED FROM PYTHON SOURCE LINES 364-366
+.. GENERATED FROM PYTHON SOURCE LINES 383-385
 
 .. code-block:: Python
 
@@ -909,10 +1048,32 @@ Onlap
 
 
 
-.. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_018.png
-   :alt: b02 cross section
-   :srcset: /tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_018.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_018.png
+        :alt: b02 cross section
+        :srcset: /tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_018.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_018.vtksz
+
 
 
 .. rst-class:: sphx-glr-script-out
@@ -920,11 +1081,11 @@ Onlap
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f9a074c6e50>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdae57f7a50>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 367-373
+.. GENERATED FROM PYTHON SOURCE LINES 386-392
 
 Now the discontinuity's own unit onlaps onto the uppermost surface below and stops
 there -- plausible, but still not a great match for the data. One relation type left.
@@ -933,21 +1094,18 @@ Fault
 ~~~~~~
 A fault additionally needs ``set_is_fault``, exactly as in the Basics tutorial:
 
-.. GENERATED FROM PYTHON SOURCE LINES 375-387
+.. GENERATED FROM PYTHON SOURCE LINES 394-403
 
 .. code-block:: Python
 
-    geo_model.structural_frame.structural_groups[0].structural_relation = gp.data.StackRelationType.FAULT
+    geo_model.structural_frame.structural_groups[0].structural_relation = (
+        gp.data.StackRelationType.FAULT
+    )
     gp.set_is_fault(geo_model, ["Discontinuity"])
     gp.compute_model(geo_model)
 
     p2d = gpv.plot_2d(geo_model, show=False)
-    p2d.axes[0].imshow(img, origin='upper', alpha=.8, extent=(0, 780, -582, 0))
-    p2d.axes[0].grid(which='both')
-    p2d.axes[0].minorticks_on()
-    p2d.axes[0].grid(which='major', linestyle='--', linewidth='0.8', color='gray')
-    p2d.axes[0].grid(which='minor', linestyle=':', linewidth='0.4', color='gray')
-    plt.show()
+    overlay_section(p2d)
 
 
 
@@ -958,18 +1116,10 @@ A fault additionally needs ``set_is_fault``, exactly as in the Basics tutorial:
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
 
 
 
-
-.. GENERATED FROM PYTHON SOURCE LINES 388-390
+.. GENERATED FROM PYTHON SOURCE LINES 404-406
 
 .. code-block:: Python
 
@@ -978,10 +1128,32 @@ A fault additionally needs ``set_is_fault``, exactly as in the Basics tutorial:
 
 
 
-.. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_020.png
-   :alt: b02 cross section
-   :srcset: /tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_020.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_020.png
+        :alt: b02 cross section
+        :srcset: /tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_020.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_020.vtksz
+
 
 
 .. rst-class:: sphx-glr-script-out
@@ -989,11 +1161,11 @@ A fault additionally needs ``set_is_fault``, exactly as in the Basics tutorial:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f9a29e3cd70>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdae59aaf30>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 391-398
+.. GENERATED FROM PYTHON SOURCE LINES 407-414
 
 This one fits: instead of a large syncline bending the whole deposit series upward, a
 reverse fault offsets otherwise near-horizontal layers, explaining the shallower
@@ -1003,7 +1175,7 @@ assumes a very large offset.
 
 The deposit series' scalar field itself now visibly reflects the fault's offset:
 
-.. GENERATED FROM PYTHON SOURCE LINES 400-402
+.. GENERATED FROM PYTHON SOURCE LINES 416-418
 
 .. code-block:: Python
 
@@ -1023,11 +1195,11 @@ The deposit series' scalar field itself now visibly reflects the fault's offset:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a0758d6d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae2d579d0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 403-410
+.. GENERATED FROM PYTHON SOURCE LINES 419-426
 
 Topography and geological maps
 ---------------------------------
@@ -1037,7 +1209,7 @@ geological map of whatever crops out at the surface. A synthetic topography stan
 in for real data below (real rasters are supported too, via
 ``set_topography_from_file``):
 
-.. GENERATED FROM PYTHON SOURCE LINES 412-421
+.. GENERATED FROM PYTHON SOURCE LINES 428-437
 
 .. code-block:: Python
 
@@ -1065,11 +1237,11 @@ in for real data below (real rasters are supported too, via
 
     Active grids: GridTypes.DENSE|TOPOGRAPHY|NONE
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a29ed4b50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae5ab58d0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 422-424
+.. GENERATED FROM PYTHON SOURCE LINES 438-440
 
 .. code-block:: Python
 
@@ -1078,10 +1250,32 @@ in for real data below (real rasters are supported too, via
 
 
 
-.. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_023.png
-   :alt: b02 cross section
-   :srcset: /tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_023.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_023.png
+        :alt: b02 cross section
+        :srcset: /tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_023.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_023.vtksz
+
 
 
 .. rst-class:: sphx-glr-script-out
@@ -1089,23 +1283,28 @@ in for real data below (real rasters are supported too, via
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f9a29e3fa70>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdacc970320>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 425-428
+.. GENERATED FROM PYTHON SOURCE LINES 441-444
 
 Recomputing now intersects the topography with the model, so the units outcropping
 at the surface can be read directly as a geological map -- a top-down view via
 ``section_names=['topography']``:
 
-.. GENERATED FROM PYTHON SOURCE LINES 430-434
+.. GENERATED FROM PYTHON SOURCE LINES 446-455
 
 .. code-block:: Python
 
     gp.compute_model(geo_model)
 
-    gpv.plot_2d(geo_model, section_names=['topography'], show_topography=True, show_boundaries=False)
+    gpv.plot_2d(
+        geo_model,
+        section_names=['topography'],
+        show_topography=True,
+        show_boundaries=False,
+    )
 
 
 
@@ -1120,15 +1319,12 @@ at the surface can be read directly as a geological map -- a top-down view via
 
  .. code-block:: none
 
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a14e26c50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae2e57d50>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 435-437
+.. GENERATED FROM PYTHON SOURCE LINES 456-458
 
 .. code-block:: Python
 
@@ -1137,10 +1333,32 @@ at the surface can be read directly as a geological map -- a top-down view via
 
 
 
-.. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_025.png
-   :alt: b02 cross section
-   :srcset: /tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_025.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_025.png
+        :alt: b02 cross section
+        :srcset: /tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_025.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/tutorials/b_fundamentals/images/sphx_glr_b02_cross_section_025.vtksz
+
 
 
 .. rst-class:: sphx-glr-script-out
@@ -1148,33 +1366,20 @@ at the surface can be read directly as a geological map -- a top-down view via
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f9a072f4590>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdacc98b3f0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 438-441
+.. GENERATED FROM PYTHON SOURCE LINES 459-462
 
 From three borehole readings and a hand-drawn cross-section, this is now a complete
 3D model, complete with a fault, a geological map, and a surface topography -- built
 up one decision at a time rather than handed over in a CSV file.
 
-.. GENERATED FROM PYTHON SOURCE LINES 441-443
-
-.. code-block:: Python
-
-
-    # sphinx_gallery_thumbnail_number = 19
-
-
-
-
-
-
-
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 20.008 seconds)
+   **Total running time of the script:** (0 minutes 11.801 seconds)
 
 
 .. _sphx_glr_download_tutorials_b_fundamentals_b02_cross_section.py:

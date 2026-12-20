@@ -1,48 +1,461 @@
 <!DOCTYPE html>
 
-<html lang="en" data-content_root="./">
+
+<html lang="en" data-content_root="./" data-theme="light">
+
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Computation times &#8212; GemPy 2024.2.0.3.dev0+gf344a731.d20240626 documentation</title>
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
-    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=e15417cb" />
+    <title>Computation times &#8212; GemPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
-    <script src="_static/documentation_options.js?v=bd57e1ea"></script>
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/gempy.css?v=89773a00" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="_static/documentation_options.js?v=a1254998"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
-    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'sg_execution_times';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="_static/gempy.js?v=f15e78af"></script>
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-   
-  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.2.0a1.dev11+g9c0f4e665.d20261026" />
   
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
 
   
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
   
 
-  </head><body>
+<a class="navbar-brand logo" href="index.html">
   
+  
+  
+  
+  
+    
+    
+    
+    <img src="_static/gempy.png" class="logo__image only-light" alt="GemPy - Home"/>
+    <img src="_static/gempy_dark.png" class="logo__image only-dark pst-js-only" alt="GemPy - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="installation.html">
+    Installation
+  </a>
+</li>
 
-    <div class="document">
-      <div class="documentwrapper">
-        <div class="bodywrapper">
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tutorials/index.html">
+    GemPy Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="external/external_examples.html">
+    External Examples
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="api_reference.html">
+    Code
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="meshing_and_field_queries.html">
+    Meshing options and fixed-weight field queries
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="resource_reporting.html">
+    Resource reporting with GemPy
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="numerical_robustness.html">
+    Numerical robustness
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
           
 
-          <div class="body" role="main">
-            
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tutorials/index.html">
+    GemPy Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="external/external_examples.html">
+    External Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api_reference.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="meshing_and_field_queries.html">
+    Meshing options and fixed-weight field queries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="resource_reporting.html">
+    Resource reporting with GemPy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="numerical_robustness.html">
+    Numerical robustness
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Computation times</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
   <section id="computation-times">
-<span id="sphx-glr-sg-execution-times"></span><h1>Computation times<a class="headerlink" href="#computation-times" title="Link to this heading">¶</a></h1>
-<p><strong>13:07.826</strong> total execution time for 27 files <strong>from all galleries</strong>:</p>
+<span id="sphx-glr-sg-execution-times"></span><h1>Computation times<a class="headerlink" href="#computation-times" title="Link to this heading">#</a></h1>
+<p><strong>16:06.541</strong> total execution time for 61 files <strong>from all galleries</strong>:</p>
 <div class="docutils container">
 <style scoped>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
@@ -55,7 +468,7 @@
 $(document).ready( function () {
     $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
 } );
-</script><table class="table table-striped sg-datatable docutils align-default">
+</script><div class="pst-scrollable-table-container"><table class="table table-striped sg-datatable">
 <thead>
 <tr class="row-odd"><th class="head"><p>Example</p></th>
 <th class="head"><p>Time</p></th>
@@ -63,207 +476,308 @@ $(document).ready( function () {
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="examples/real/Alesmodel.html#sphx-glr-examples-real-alesmodel-py"><span class="std std-ref">Alès Basin, France</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/examples/real/Alesmodel.py</span></code>)</p></td>
-<td><p>05:13.844</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="examples/real/Perth_basin.html#sphx-glr-examples-real-perth-basin-py"><span class="std std-ref">Perth Basin, Western Australia</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/examples/real/Perth_basin.py</span></code>)</p></td>
+<td><p>02:47.882</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="examples/real/Perth_basin.html#sphx-glr-examples-real-perth-basin-py"><span class="std std-ref">Perth Basin, Western Australia</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/examples/real/Perth_basin.py</span></code>)</p></td>
-<td><p>01:40.010</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="examples/real/Hecho.html#sphx-glr-examples-real-hecho-py"><span class="std std-ref">Hecho, Spanish Pyrenees</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/examples/real/Hecho.py</span></code>)</p></td>
+<td><p>01:36.936</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="tutorials/c_advanced/b02_gravity.html#sphx-glr-tutorials-c-advanced-b02-gravity-py"><span class="std std-ref">Forward Gravity Modeling</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/c_advanced/b02_gravity.py</span></code>)</p></td>
-<td><p>00:54.014</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="examples/real/Moureze.html#sphx-glr-examples-real-moureze-py"><span class="std std-ref">Mourèze, France</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/examples/real/Moureze.py</span></code>)</p></td>
+<td><p>01:07.734</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="examples/real/Claudius.html#sphx-glr-examples-real-claudius-py"><span class="std std-ref">Claudius, Queensland, Australia</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/examples/real/Claudius.py</span></code>)</p></td>
-<td><p>00:50.876</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="tutorials/c_advanced/b02_gravity.html#sphx-glr-tutorials-c-advanced-b02-gravity-py"><span class="std std-ref">Forward Gravity Modeling</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/c_advanced/b02_gravity.py</span></code>)</p></td>
+<td><p>01:04.359</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="examples/real/Hecho.html#sphx-glr-examples-real-hecho-py"><span class="std std-ref">Hecho, Spanish Pyrenees</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/examples/real/Hecho.py</span></code>)</p></td>
-<td><p>00:41.097</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="examples/real/Claudius.html#sphx-glr-examples-real-claudius-py"><span class="std std-ref">Claudius, Queensland, Australia</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/examples/real/Claudius.py</span></code>)</p></td>
+<td><p>00:56.646</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="tutorials/b_fundamentals/a01_basics.html#sphx-glr-tutorials-b-fundamentals-a01-basics-py"><span class="std std-ref">Basics: Data Classes and Modeling API</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/b_fundamentals/a01_basics.py</span></code>)</p></td>
-<td><p>00:34.952</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="examples/real/Alesmodel.html#sphx-glr-examples-real-alesmodel-py"><span class="std std-ref">Alès Basin, France</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/examples/real/Alesmodel.py</span></code>)</p></td>
+<td><p>00:44.554</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="examples/geometries/h08_more_examples.html#sphx-glr-examples-geometries-h08-more-examples-py"><span class="std std-ref">Set of more complex examples</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/examples/geometries/h08_more_examples.py</span></code>)</p></td>
-<td><p>00:26.999</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="tutorials/b_fundamentals/a01_basics.html#sphx-glr-tutorials-b-fundamentals-a01-basics-py"><span class="std std-ref">Basics: Data Classes and Modeling API</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/b_fundamentals/a01_basics.py</span></code>)</p></td>
+<td><p>00:37.381</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="tutorials/a_getting_started/video_tutorial_model_2_faults.html#sphx-glr-tutorials-a-getting-started-video-tutorial-model-2-faults-py"><span class="std std-ref">Video Tutorial “code-along”: Faults</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/a_getting_started/video_tutorial_model_2_faults.py</span></code>)</p></td>
-<td><p>00:23.485</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="examples/geometries/h08_more_examples.html#sphx-glr-examples-geometries-h08-more-examples-py"><span class="std std-ref">Set of more complex examples</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/examples/geometries/h08_more_examples.py</span></code>)</p></td>
+<td><p>00:26.578</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="tutorials/d_meshing/d04_tetrahedral_volume_meshes.html#sphx-glr-tutorials-d-meshing-d04-tetrahedral-volume-meshes-py"><span class="std std-ref">Tetrahedral volume meshes</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/d_meshing/d04_tetrahedral_volume_meshes.py</span></code>)</p></td>
+<td><p>00:25.598</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="tutorials/d_meshing/b02_surface_meshes.html#sphx-glr-tutorials-d-meshing-b02-surface-meshes-py"><span class="std std-ref">Surface meshes by dual contouring</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/d_meshing/b02_surface_meshes.py</span></code>)</p></td>
+<td><p>00:24.078</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="tutorials/d_meshing/e05_volumes_and_tonnage.html#sphx-glr-tutorials-d-meshing-e05-volumes-and-tonnage-py"><span class="std std-ref">Volumes and tonnage</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/d_meshing/e05_volumes_and_tonnage.py</span></code>)</p></td>
+<td><p>00:21.058</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="tutorials/b_fundamentals/g07_micro_anisotropy.html#sphx-glr-tutorials-b-fundamentals-g07-micro-anisotropy-py"><span class="std std-ref">Micro-anisotropic surfaces</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/b_fundamentals/g07_micro_anisotropy.py</span></code>)</p></td>
+<td><p>00:21.053</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="tutorials/c_advanced/f06_finite_faults.html#sphx-glr-tutorials-c-advanced-f06-finite-faults-py"><span class="std std-ref">Finite faults</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/c_advanced/f06_finite_faults.py</span></code>)</p></td>
+<td><p>00:21.025</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="tutorials/e_geological_space/c03_embeddings_and_tetrahedra.html#sphx-glr-tutorials-e-geological-space-c03-embeddings-and-tetrahedra-py"><span class="std std-ref">Embeddings and tetrahedra</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/e_geological_space/c03_embeddings_and_tetrahedra.py</span></code>)</p></td>
+<td><p>00:20.152</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="tutorials/c_advanced/i09_meshes_to_modflow.html#sphx-glr-tutorials-c-advanced-i09-meshes-to-modflow-py"><span class="std std-ref">From a GemPy model to a MODFLOW 6 simulation</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/c_advanced/i09_meshes_to_modflow.py</span></code>)</p></td>
+<td><p>00:19.538</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="tutorials/f_interpolation/a01_kriging.html#sphx-glr-tutorials-f-interpolation-a01-kriging-py"><span class="std std-ref">Populating a Structural Model with Properties</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/f_interpolation/a01_kriging.py</span></code>)</p></td>
+<td><p>00:19.494</p></td>
 <td><p>0.0</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="tutorials/a_getting_started/video_tutorial_model_1.html#sphx-glr-tutorials-a-getting-started-video-tutorial-model-1-py"><span class="std std-ref">Video Tutorial “code-along”: Modeling step by step</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/a_getting_started/video_tutorial_model_1.py</span></code>)</p></td>
-<td><p>00:20.050</p></td>
+<td><p>00:16.307</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="examples/real/Greenstone.html#sphx-glr-examples-real-greenstone-py"><span class="std std-ref">Sandstone Greenstone Belt, Western Australia</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/examples/real/Greenstone.py</span></code>)</p></td>
+<td><p>00:15.521</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="tutorials/d_meshing/a01_octrees.html#sphx-glr-tutorials-d-meshing-a01-octrees-py"><span class="std std-ref">Octrees: how GemPy evaluates a model</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/d_meshing/a01_octrees.py</span></code>)</p></td>
+<td><p>00:13.216</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="tutorials/a_getting_started/video_tutorial_model_2_faults.html#sphx-glr-tutorials-a-getting-started-video-tutorial-model-2-faults-py"><span class="std std-ref">Video Tutorial “code-along”: Faults</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/a_getting_started/video_tutorial_model_2_faults.py</span></code>)</p></td>
+<td><p>00:12.947</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="tutorials/c_advanced/g07_field_queries.html#sphx-glr-tutorials-c-advanced-g07-field-queries-py"><span class="std std-ref">Querying fields without a new solve</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/c_advanced/g07_field_queries.py</span></code>)</p></td>
+<td><p>00:12.859</p></td>
 <td><p>0.0</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="tutorials/b_fundamentals/b02_cross_section.html#sphx-glr-tutorials-b-fundamentals-b02-cross-section-py"><span class="std std-ref">Building a Model from Scratch</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/b_fundamentals/b02_cross_section.py</span></code>)</p></td>
-<td><p>00:20.008</p></td>
+<td><p>00:11.801</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="tutorials/c_advanced/c03_kriging.html#sphx-glr-tutorials-c-advanced-c03-kriging-py"><span class="std std-ref">Populating a Structural Model with Properties</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/c_advanced/c03_kriging.py</span></code>)</p></td>
-<td><p>00:16.377</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="tutorials/d_meshing/c03_watertight_and_joint_meshes.html#sphx-glr-tutorials-d-meshing-c03-watertight-and-joint-meshes-py"><span class="std std-ref">Watertight and joint meshes</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/d_meshing/c03_watertight_and_joint_meshes.py</span></code>)</p></td>
+<td><p>00:10.014</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="tutorials/a_getting_started/video_tutorial_model_3_onlap.html#sphx-glr-tutorials-a-getting-started-video-tutorial-model-3-onlap-py"><span class="std std-ref">Video Tutorial “code-along”: Onlap relations</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/a_getting_started/video_tutorial_model_3_onlap.py</span></code>)</p></td>
-<td><p>00:12.072</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="tutorials/f_interpolation/c03_conditional_simulation.html#sphx-glr-tutorials-f-interpolation-c03-conditional-simulation-py"><span class="std std-ref">Conditional simulation</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/f_interpolation/c03_conditional_simulation.py</span></code>)</p></td>
+<td><p>00:09.643</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="tutorials/b_fundamentals/c03_grids.html#sphx-glr-tutorials-b-fundamentals-c03-grids-py"><span class="std std-ref">Grids: Regular, Octree, and Custom</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/b_fundamentals/c03_grids.py</span></code>)</p></td>
-<td><p>00:11.439</p></td>
-<td><p>0.0</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="examples/real/Moureze.html#sphx-glr-examples-real-moureze-py"><span class="std std-ref">Mourèze, France</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/examples/real/Moureze.py</span></code>)</p></td>
-<td><p>00:10.946</p></td>
-<td><p>0.0</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="examples/real/Greenstone.html#sphx-glr-examples-real-greenstone-py"><span class="std std-ref">Sandstone Greenstone Belt, Western Australia</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/examples/real/Greenstone.py</span></code>)</p></td>
-<td><p>00:08.911</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="tutorials/a_getting_started/video_tutorial_model_3_onlap.html#sphx-glr-tutorials-a-getting-started-video-tutorial-model-3-onlap-py"><span class="std std-ref">Video Tutorial “code-along”: Onlap relations</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/a_getting_started/video_tutorial_model_3_onlap.py</span></code>)</p></td>
+<td><p>00:07.817</p></td>
 <td><p>0.0</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="tutorials/b_fundamentals/e05_3d_visualization.html#sphx-glr-tutorials-b-fundamentals-e05-3d-visualization-py"><span class="std std-ref">3D Visualization: Interactive Model and Custom Plots</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/b_fundamentals/e05_3d_visualization.py</span></code>)</p></td>
-<td><p>00:08.904</p></td>
+<td><p>00:07.590</p></td>
 <td><p>0.0</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="examples/geometries/g07_combination.html#sphx-glr-examples-geometries-g07-combination-py"><span class="std std-ref">Model 7 - Combination</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/examples/geometries/g07_combination.py</span></code>)</p></td>
-<td><p>00:06.663</p></td>
+<td><p>00:07.200</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="tutorials/b_fundamentals/f06_save_load.html#sphx-glr-tutorials-b-fundamentals-f06-save-load-py"><span class="std std-ref">Saving and Loading gempy Models</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/b_fundamentals/f06_save_load.py</span></code>)</p></td>
-<td><p>00:05.378</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="tutorials/e_geological_space/a01_geological_metric.html#sphx-glr-tutorials-e-geological-space-a01-geological-metric-py"><span class="std std-ref">The geological metric</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/e_geological_space/a01_geological_metric.py</span></code>)</p></td>
+<td><p>00:06.400</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="tutorials/f_interpolation/d04_facies.html#sphx-glr-tutorials-f-interpolation-d04-facies-py"><span class="std std-ref">Facies</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/f_interpolation/d04_facies.py</span></code>)</p></td>
+<td><p>00:06.147</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="tutorials/g_resource_estimation/o15_3d_resource_model.html#sphx-glr-tutorials-g-resource-estimation-o15-3d-resource-model-py"><span class="std std-ref">15. The resource model in 3D</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/g_resource_estimation/o15_3d_resource_model.py</span></code>)</p></td>
+<td><p>00:06.001</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="tutorials/g_resource_estimation/n14_industrial_minerals.html#sphx-glr-tutorials-g-resource-estimation-n14-industrial-minerals-py"><span class="std std-ref">14. Industrial minerals: two products from quality specifications</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/g_resource_estimation/n14_industrial_minerals.py</span></code>)</p></td>
+<td><p>00:05.873</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="tutorials/g_resource_estimation/q17_resource_report.html#sphx-glr-tutorials-g-resource-estimation-q17-resource-report-py"><span class="std std-ref">17. The resource report</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/g_resource_estimation/q17_resource_report.py</span></code>)</p></td>
+<td><p>00:05.872</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="examples/geometries/c03_recumbent_fold.html#sphx-glr-examples-geometries-c03-recumbent-fold-py"><span class="std std-ref">Model 3 - Recumbent Fold</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/examples/geometries/c03_recumbent_fold.py</span></code>)</p></td>
+<td><p>00:04.897</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="tutorials/e_geological_space/b02_local_anisotropy_maps.html#sphx-glr-tutorials-e-geological-space-b02-local-anisotropy-maps-py"><span class="std std-ref">Local anisotropy maps</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/e_geological_space/b02_local_anisotropy_maps.py</span></code>)</p></td>
+<td><p>00:04.816</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="tutorials/b_fundamentals/c03_grids.html#sphx-glr-tutorials-b-fundamentals-c03-grids-py"><span class="std std-ref">Grids: Regular, Octree, and Custom</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/b_fundamentals/c03_grids.py</span></code>)</p></td>
+<td><p>00:04.809</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="tutorials/f_interpolation/b02_gaussian_simulation.html#sphx-glr-tutorials-f-interpolation-b02-gaussian-simulation-py"><span class="std std-ref">Gaussian simulation</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/f_interpolation/b02_gaussian_simulation.py</span></code>)</p></td>
+<td><p>00:04.732</p></td>
 <td><p>0.0</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="tutorials/b_fundamentals/d04_2d_visualization.html#sphx-glr-tutorials-b-fundamentals-d04-2d-visualization-py"><span class="std std-ref">2D Visualization: Sections and Custom Plots</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/b_fundamentals/d04_2d_visualization.py</span></code>)</p></td>
-<td><p>00:04.452</p></td>
+<td><p>00:04.711</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="tutorials/g_resource_estimation/b02_domains_and_block_model.html#sphx-glr-tutorials-g-resource-estimation-b02-domains-and-block-model-py"><span class="std std-ref">2. Domains and the block model</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/g_resource_estimation/b02_domains_and_block_model.py</span></code>)</p></td>
+<td><p>00:04.658</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="tutorials/g_resource_estimation/k11_economic_extraction.html#sphx-glr-tutorials-g-resource-estimation-k11-economic-extraction-py"><span class="std std-ref">11. Economic extraction: cut-off and constraining shell</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/g_resource_estimation/k11_economic_extraction.py</span></code>)</p></td>
+<td><p>00:04.450</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="tutorials/g_resource_estimation/j10_classification.html#sphx-glr-tutorials-g-resource-estimation-j10-classification-py"><span class="std std-ref">10. Classification</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/g_resource_estimation/j10_classification.py</span></code>)</p></td>
+<td><p>00:04.204</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="tutorials/g_resource_estimation/i09_confidence_indicators.html#sphx-glr-tutorials-g-resource-estimation-i09-confidence-indicators-py"><span class="std std-ref">9. Confidence indicators and drill spacing</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/g_resource_estimation/i09_confidence_indicators.py</span></code>)</p></td>
+<td><p>00:04.141</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="tutorials/g_resource_estimation/l12_extrapolation.html#sphx-glr-tutorials-g-resource-estimation-l12-extrapolation-py"><span class="std std-ref">12. Extrapolation of Inferred material</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/g_resource_estimation/l12_extrapolation.py</span></code>)</p></td>
+<td><p>00:04.078</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="tutorials/g_resource_estimation/h08_geological_uncertainty.html#sphx-glr-tutorials-g-resource-estimation-h08-geological-uncertainty-py"><span class="std std-ref">8. Geological uncertainty</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/g_resource_estimation/h08_geological_uncertainty.py</span></code>)</p></td>
+<td><p>00:03.975</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="tutorials/g_resource_estimation/m13_statement_and_run_record.html#sphx-glr-tutorials-g-resource-estimation-m13-statement-and-run-record-py"><span class="std std-ref">13. The statement and the run record</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/g_resource_estimation/m13_statement_and_run_record.py</span></code>)</p></td>
+<td><p>00:03.833</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="tutorials/g_resource_estimation/p16_anisotropy_and_the_estimate.html#sphx-glr-tutorials-g-resource-estimation-p16-anisotropy-and-the-estimate-py"><span class="std std-ref">16. Anisotropy and the estimate</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/g_resource_estimation/p16_anisotropy_and_the_estimate.py</span></code>)</p></td>
+<td><p>00:02.797</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="tutorials/c_advanced/e05_gradients_and_pytorch.html#sphx-glr-tutorials-c-advanced-e05-gradients-and-pytorch-py"><span class="std std-ref">Gradients with the PyTorch backend</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/c_advanced/e05_gradients_and_pytorch.py</span></code>)</p></td>
+<td><p>00:02.763</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="examples/geometries/b02_fold.html#sphx-glr-examples-geometries-b02-fold-py"><span class="std std-ref">Model 2 - Anticline</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/examples/geometries/b02_fold.py</span></code>)</p></td>
+<td><p>00:01.865</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="examples/geometries/d04_pinchout.html#sphx-glr-examples-geometries-d04-pinchout-py"><span class="std std-ref">Model 4 - Pinchout</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/examples/geometries/d04_pinchout.py</span></code>)</p></td>
+<td><p>00:01.787</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="tutorials/g_resource_estimation/g07_simulation.html#sphx-glr-tutorials-g-resource-estimation-g07-simulation-py"><span class="std std-ref">7. Simulation and uncertainty</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/g_resource_estimation/g07_simulation.py</span></code>)</p></td>
+<td><p>00:01.783</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="examples/geometries/e05_fault.html#sphx-glr-examples-geometries-e05-fault-py"><span class="std std-ref">Model 5 - Fault</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/examples/geometries/e05_fault.py</span></code>)</p></td>
+<td><p>00:01.578</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="tutorials/g_resource_estimation/a01_drillhole_data.html#sphx-glr-tutorials-g-resource-estimation-a01-drillhole-data-py"><span class="std std-ref">1. Drillhole data: what the Competent Person receives</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/g_resource_estimation/a01_drillhole_data.py</span></code>)</p></td>
+<td><p>00:01.574</p></td>
 <td><p>0.0</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="examples/geometries/f06_unconformity.html#sphx-glr-examples-geometries-f06-unconformity-py"><span class="std std-ref">Model 6 - Unconformity</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/examples/geometries/f06_unconformity.py</span></code>)</p></td>
-<td><p>00:03.624</p></td>
+<td><p>00:01.572</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="examples/geometries/e05_fault.html#sphx-glr-examples-geometries-e05-fault-py"><span class="std std-ref">Model 5 - Fault</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/examples/geometries/e05_fault.py</span></code>)</p></td>
-<td><p>00:03.597</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="tutorials/c_advanced/h08_subsurface_io.html#sphx-glr-tutorials-c-advanced-h08-subsurface-io-py"><span class="std std-ref">Data exchange with subsurface</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/c_advanced/h08_subsurface_io.py</span></code>)</p></td>
+<td><p>00:01.508</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="examples/geometries/c03_recumbent_fold.html#sphx-glr-examples-geometries-c03-recumbent-fold-py"><span class="std std-ref">Model 3 - Recumbent Fold</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/examples/geometries/c03_recumbent_fold.py</span></code>)</p></td>
-<td><p>00:02.830</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="tutorials/g_resource_estimation/e05_estimation.html#sphx-glr-tutorials-g-resource-estimation-e05-estimation-py"><span class="std std-ref">5. Estimation on geological coordinates</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/g_resource_estimation/e05_estimation.py</span></code>)</p></td>
+<td><p>00:01.350</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="examples/geometries/d04_pinchout.html#sphx-glr-examples-geometries-d04-pinchout-py"><span class="std std-ref">Model 4 - Pinchout</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/examples/geometries/d04_pinchout.py</span></code>)</p></td>
-<td><p>00:02.079</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="tutorials/g_resource_estimation/d04_spatial_continuity.html#sphx-glr-tutorials-g-resource-estimation-d04-spatial-continuity-py"><span class="std std-ref">4. Spatial continuity on geological coordinates</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/g_resource_estimation/d04_spatial_continuity.py</span></code>)</p></td>
+<td><p>00:01.180</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="examples/geometries/b02_fold.html#sphx-glr-examples-geometries-b02-fold-py"><span class="std std-ref">Model 2 - Anticline</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/examples/geometries/b02_fold.py</span></code>)</p></td>
-<td><p>00:02.072</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="tutorials/g_resource_estimation/f06_validation.html#sphx-glr-tutorials-g-resource-estimation-f06-validation-py"><span class="std std-ref">6. Validating the estimate against the composites</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/g_resource_estimation/f06_validation.py</span></code>)</p></td>
+<td><p>00:00.916</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="examples/geometries/a01_horizontal_stratigraphic.html#sphx-glr-examples-geometries-a01-horizontal-stratigraphic-py"><span class="std std-ref">Model 1 - Horizontal Stratigraphy</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/examples/geometries/a01_horizontal_stratigraphic.py</span></code>)</p></td>
-<td><p>00:01.883</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="tutorials/g_resource_estimation/c03_compositing_capping_declustering.html#sphx-glr-tutorials-g-resource-estimation-c03-compositing-capping-declustering-py"><span class="std std-ref">3. Compositing, capping and declustering</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/g_resource_estimation/c03_compositing_capping_declustering.py</span></code>)</p></td>
+<td><p>00:00.893</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="examples/geometries/a01_horizontal_stratigraphic.html#sphx-glr-examples-geometries-a01-horizontal-stratigraphic-py"><span class="std std-ref">Model 1 - Horizontal Stratigraphy</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/examples/geometries/a01_horizontal_stratigraphic.py</span></code>)</p></td>
+<td><p>00:00.824</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="tutorials/b_fundamentals/f06_save_load.html#sphx-glr-tutorials-b-fundamentals-f06-save-load-py"><span class="std std-ref">Saving and Loading gempy Models</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/b_fundamentals/f06_save_load.py</span></code>)</p></td>
+<td><p>00:00.772</p></td>
 <td><p>0.0</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="tutorials/c_advanced/d04_topology.html#sphx-glr-tutorials-c-advanced-d04-topology-py"><span class="std std-ref">Analyzing Geomodel Topology</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/c_advanced/d04_topology.py</span></code>)</p></td>
-<td><p>00:00.803</p></td>
+<td><p>00:00.548</p></td>
 <td><p>0.0</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="tutorials/c_advanced/a01_cell_selection.html#sphx-glr-tutorials-c-advanced-a01-cell-selection-py"><span class="std std-ref">Centered Grids for Geophysics</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tutorials/c_advanced/a01_cell_selection.py</span></code>)</p></td>
-<td><p>00:00.462</p></td>
+<td><p>00:00.249</p></td>
 <td><p>0.0</p></td>
 </tr>
 </tbody>
 </table>
 </div>
+</div>
 </section>
 
 
-          </div>
-          
-        </div>
-      </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="Main">
-        <div class="sphinxsidebarwrapper">
-<p class="logo">
-  <a href="index.html">
-    <img class="logo" src="_static/logos/gempy.png" alt="Logo" />
-    
-  </a>
-</p>
-
-
-
-
-
-
-<p>
-<iframe src="https://ghbtns.com/github-btn.html?user=gempy-project&repo=gempy&type=star&count=true&size=large&v=2"
-  allowtransparency="true" frameborder="0" scrolling="0" width="200px" height="35px"></iframe>
-</p>
-
-
-
-
-
-<h3>Navigation</h3>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="index.html">About</a></li>
-<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
-</ul>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">GemPy Tutorials</a></li>
-<li class="toctree-l1"><a class="reference internal" href="examples/index.html">Examples</a></li>
-</ul>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="external/external_examples.html">External Examples</a></li>
-</ul>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="api_reference.html">Code</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api_reference.html#data-classes">Data Classes</a></li>
-</ul>
-
-<div class="relations">
-<h3>Related Topics</h3>
-<ul>
-  <li><a href="index.html">Documentation overview</a><ul>
-  </ul></li>
-</ul>
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
 </div>
-<search id="searchbox" style="display: none" role="search">
-  <h3 id="searchlabel">Quick search</h3>
-    <div class="searchformwrapper">
-    <form class="search" action="search.html" method="get">
-      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
-      <input type="submit" value="Go" />
-    </form>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
     </div>
-</search>
-<script>document.getElementById('searchbox').style.display = "block"</script>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
-
-
-
-
-
-
-
-        </div>
-      </div>
-      <div class="clearer"></div>
-    </div>
-    <div class="footer">
-      &#169;2017-2026, Gempy Developers.
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
       
-      |
-      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.0</a>
-      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2017-2026, Gempy Developers.
+      <br/>
+    
+  </p>
+</div>
       
-      |
-      <a href="_sources/sg_execution_times.rst.txt"
-          rel="nofollow">Page source</a>
     </div>
+  
+  
+  
+</div>
 
-    
-
-    
+  </footer>
   </body>
 </html>

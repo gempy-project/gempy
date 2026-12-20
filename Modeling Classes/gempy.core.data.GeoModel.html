@@ -1,55 +1,553 @@
 <!DOCTYPE html>
 
-<html lang="en" data-content_root="../">
+
+<html lang="en" data-content_root="../" data-theme="light">
+
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>gempy.core.data.GeoModel &#8212; GemPy 2024.2.0.3.dev0+gf344a731.d20240626 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
-    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=e15417cb" />
+    <title>gempy.core.data.GeoModel &#8212; GemPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
-    <script src="../_static/documentation_options.js?v=bd57e1ea"></script>
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/gempy.css?v=89773a00" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=a1254998"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Modeling Classes/gempy.core.data.GeoModel';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/gempy.js?v=f15e78af"></script>
     <link rel="icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="gempy.core.data.StructuralFrame" href="gempy.core.data.StructuralFrame.html" />
     <link rel="prev" title="gempy_viewer.plot_3d" href="../Plot/gempy_viewer.plot_3d.html" />
-   
-  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.2.0a1.dev11+g9c0f4e665.d20261026" />
   
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
 
   
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
   
 
-  </head><body>
+<a class="navbar-brand logo" href="../index.html">
   
+  
+  
+  
+  
+    
+    
+    
+    <img src="../_static/gempy.png" class="logo__image only-light" alt="GemPy - Home"/>
+    <img src="../_static/gempy_dark.png" class="logo__image only-dark pst-js-only" alt="GemPy - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../installation.html">
+    Installation
+  </a>
+</li>
 
-    <div class="document">
-      <div class="documentwrapper">
-        <div class="bodywrapper">
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    GemPy Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../external/external_examples.html">
+    External Examples
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="../api_reference.html">
+    Code
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../meshing_and_field_queries.html">
+    Meshing options and fixed-weight field queries
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../resource_reporting.html">
+    Resource reporting with GemPy
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../numerical_robustness.html">
+    Numerical robustness
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
           
 
-          <div class="body" role="main">
-            
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    GemPy Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../external/external_examples.html">
+    External Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../api_reference.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../meshing_and_field_queries.html">
+    Meshing options and fixed-weight field queries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../resource_reporting.html">
+    Resource reporting with GemPy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../numerical_robustness.html">
+    Numerical robustness
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../GemPy%20API/gempy.compute_model.html">gempy.compute_model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GemPy%20API/gempy.create_geomodel.html">gempy.create_geomodel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GemPy%20API/gempy.save_model.html">gempy.save_model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GemPy%20API/gempy.load_model.html">gempy.load_model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GemPy%20API/gempy.map_stack_to_surfaces.html">gempy.map_stack_to_surfaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GemPy%20API/gempy.structural_elements_from_borehole_set.html">gempy.structural_elements_from_borehole_set</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GemPy%20API/gempy.set_section_grid.html">gempy.set_section_grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GemPy%20API/gempy.set_active_grid.html">gempy.set_active_grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GemPy%20API/gempy.set_topography_from_random.html">gempy.set_topography_from_random</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GemPy%20API/gempy.set_topography_from_file.html">gempy.set_topography_from_file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GemPy%20API/gempy.set_topography_from_subsurface_structured_grid.html">gempy.set_topography_from_subsurface_structured_grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GemPy%20API/gempy.set_topography_from_arrays.html">gempy.set_topography_from_arrays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GemPy%20API/gempy.set_custom_grid.html">gempy.set_custom_grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GemPy%20API/gempy.set_centered_grid.html">gempy.set_centered_grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GemPy%20API/gempy.generate_example_model.html">gempy.generate_example_model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GemPy%20API/gempy.set_fault_relation.html">gempy.set_fault_relation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GemPy%20API/gempy.set_is_fault.html">gempy.set_is_fault</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GemPy%20API/gempy.set_is_finite_fault.html">gempy.set_is_finite_fault</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GemPy%20API/gempy.add_surface_points.html">gempy.add_surface_points</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GemPy%20API/gempy.add_orientations.html">gempy.add_orientations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GemPy%20API/gempy.delete_surface_points.html">gempy.delete_surface_points</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GemPy%20API/gempy.delete_orientations.html">gempy.delete_orientations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GemPy%20API/gempy.create_orientations_from_surface_points_coords.html">gempy.create_orientations_from_surface_points_coords</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GemPy%20API/gempy.modify_surface_points.html">gempy.modify_surface_points</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GemPy%20API/gempy.modify_orientations.html">gempy.modify_orientations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GemPy%20API/gempy.add_structural_group.html">gempy.add_structural_group</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GemPy%20API/gempy.remove_structural_group_by_index.html">gempy.remove_structural_group_by_index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GemPy%20API/gempy.remove_structural_group_by_name.html">gempy.remove_structural_group_by_name</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GemPy%20API/gempy.remove_element_by_name.html">gempy.remove_element_by_name</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GemPy%20API/gempy.calculate_gravity_gradient.html">gempy.calculate_gravity_gradient</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Plot/gempy_viewer.plot_2d.html">gempy_viewer.plot_2d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Plot/gempy_viewer.plot_3d.html">gempy_viewer.plot_3d</a></li>
+</ul>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">gempy.core.data.GeoModel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gempy.core.data.StructuralFrame.html">gempy.core.data.StructuralFrame</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gempy.core.data.StructuralGroup.html">gempy.core.data.StructuralGroup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gempy.core.data.StructuralElement.html">gempy.core.data.StructuralElement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gempy.core.data.SurfacePointsTable.html">gempy.core.data.SurfacePointsTable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gempy.core.data.OrientationsTable.html">gempy.core.data.OrientationsTable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gempy.core.data.InterpolationOptions.html">gempy.core.data.InterpolationOptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gempy.core.data.Grid.html">gempy.core.data.Grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gempy.core.data.Topography.html">gempy.core.data.Topography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gempy.core.data.Solutions.html">gempy.core.data.Solutions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gempy.core.data.RawArraysSolution.html">gempy.core.data.RawArraysSolution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gempy.core.data.FaultsData.html">gempy.core.data.FaultsData</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gempy.core.data.GeophysicsInput.html">gempy.core.data.GeophysicsInput</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gempy.core.data.Transform.html">gempy.core.data.Transform</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Helper%20Classes/gempy.core.data.ImporterHelper.html">gempy.core.data.ImporterHelper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html">gempy.core.data.GemPyEngineConfig</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Helper%20Classes/gempy.core.data.ColorsGenerator.html">gempy.core.data.ColorsGenerator</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="gempy.core.data.StackRelationType.html">gempy.core.data.StackRelationType</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gempy.core.data.GlobalAnisotropy.html">gempy.core.data.GlobalAnisotropy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gempy.core.data.AvailableBackends.html">gempy.core.data.AvailableBackends</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gempy.core.data.FaultsRelationSpecialCase.html">gempy.core.data.FaultsRelationSpecialCase</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../api_reference.html" class="nav-link">Code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">gempy.core.data.GeoModel</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
   <section id="gempy-core-data-geomodel">
-<h1>gempy.core.data.GeoModel<a class="headerlink" href="#gempy-core-data-geomodel" title="Link to this heading">¶</a></h1>
+<h1>gempy.core.data.GeoModel<a class="headerlink" href="#gempy-core-data-geomodel" title="Link to this heading">#</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="gempy.core.data.GeoModel">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gempy.core.data.</span></span><span class="sig-name descname"><span class="pre">GeoModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">meta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">GeoModelMeta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">structural_frame</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame" title="gempy.core.data.structural_frame.StructuralFrame"><span class="pre">StructuralFrame</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="gempy.core.data.Grid.html#gempy.core.data.Grid" title="gempy.core.data.grid.Grid"><span class="pre">Grid</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">geophysics_input</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="gempy.core.data.GeophysicsInput.html#gempy.core.data.GeophysicsInput" title="gempy_engine.core.data.geophysics_input.GeophysicsInput"><span class="pre">GeophysicsInput</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_transform</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="gempy.core.data.Transform.html#gempy.core.data.Transform" title="gempy_engine.core.data.transforms.Transform"><span class="pre">Transform</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interpolation_grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">EngineGrid</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gempy/core/data/geo_model.html#GeoModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gempy.core.data.GeoModel" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gempy.core.data.</span></span><span class="sig-name descname"><span class="pre">GeoModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">meta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">GeoModelMeta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">structural_frame</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame" title="gempy.core.data.structural_frame.StructuralFrame"><span class="pre">StructuralFrame</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="gempy.core.data.Grid.html#gempy.core.data.Grid" title="gempy.core.data.grid.Grid"><span class="pre">Grid</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">geophysics_input</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="gempy.core.data.GeophysicsInput.html#gempy.core.data.GeophysicsInput" title="gempy_engine.core.data.geophysics_input.GeophysicsInput"><span class="pre">GeophysicsInput</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_transform</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="gempy.core.data.Transform.html#gempy.core.data.Transform" title="gempy_engine.core.data.transforms.Transform"><span class="pre">Transform</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interpolation_grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">EngineGrid</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gempy/core/data/geo_model.html#GeoModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gempy.core.data.GeoModel" title="Link to this definition">#</a></dt>
 <dd><p>Class representing a geological model.</p>
 <section id="examples-using-gempy-core-data-geomodel">
-<h2>Examples using <code class="docutils literal notranslate"><span class="pre">gempy.core.data.GeoModel</span></code><a class="headerlink" href="#examples-using-gempy-core-data-geomodel" title="Link to this heading">¶</a></h2>
+<h2>Examples using <code class="docutils literal notranslate"><span class="pre">gempy.core.data.GeoModel</span></code><a class="headerlink" href="#examples-using-gempy-core-data-geomodel" title="Link to this heading">#</a></h2>
 <div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Video Tutorial &quot;code-along&quot;: Modeling step by step"><img alt="" src="../_images/sphx_glr_video_tutorial_model_1_thumb.png" />
 <p><a class="reference internal" href="../tutorials/a_getting_started/video_tutorial_model_1.html"><span class="doc">Video Tutorial “code-along”: Modeling step by step</span></a></p>
   <div class="sphx-glr-thumbnail-title">Video Tutorial "code-along": Modeling step by step</div>
@@ -77,15 +575,93 @@
 </div><div class="sphx-glr-thumbcontainer" tooltip="Serializing a configured model to disk, and loading it back in a later session"><img alt="" src="../_images/sphx_glr_f06_save_load_thumb.png" />
 <p><a class="reference internal" href="../tutorials/b_fundamentals/f06_save_load.html"><span class="doc">Saving and Loading gempy Models</span></a></p>
   <div class="sphx-glr-thumbnail-title">Saving and Loading gempy Models</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A drillhole can log a contact tens of meters away from the modeled surface. GemPy&#x27;s micro-anisotropic correction bends the surfaces to such local contacts. Each contact has a support: how far, and in which directions, it should reach. This page builds supports, sweeps the options, states the current limits and compares unit volumes with and without it."><img alt="" src="../_images/sphx_glr_g07_micro_anisotropy_thumb.png" />
+<p><a class="reference internal" href="../tutorials/b_fundamentals/g07_micro_anisotropy.html"><span class="doc">Micro-anisotropic surfaces</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Micro-anisotropic surfaces</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Before any mesh exists, GemPy evaluates the model on an octree. Coarse cells cover the whole extent, and only cells that touch a contact or a fault are split into eight. This page builds the octree of a small faulted model level by level. It shows which cells refine and why, what each level costs, and how the result compares with a regular grid."><img alt="" src="../_images/sphx_glr_a01_octrees_thumb.png" />
+<p><a class="reference internal" href="../tutorials/d_meshing/a01_octrees.html"><span class="doc">Octrees: how GemPy evaluates a model</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Octrees: how GemPy evaluates a model</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="GemPy turns every scalar field into a triangle mesh by dual contouring on an octree. This page builds those meshes step by step on a small folded, faulted model. It covers octree levels, the refinement, triangulation and masking options, triangle quality, and marching cubes for comparison. Contact meshes bound the resource domains, so their accuracy reaches every domain volume."><img alt="" src="../_images/sphx_glr_b02_surface_meshes_thumb.png" />
+<p><a class="reference internal" href="../tutorials/d_meshing/b02_surface_meshes.html"><span class="doc">Surface meshes by dual contouring</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Surface meshes by dual contouring</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A horizon mesh is useful for volumes only if it meets the fault and the model boundary without gaps. This page compares GemPy&#x27;s five overlap modes on a faulted layered model. It counts the open edges of every surface and reads the extraction reports. It then closes the meshes into shells and measures the volume of a unit: the number that becomes tonnes in a resource estimate."><img alt="" src="../_images/sphx_glr_c03_watertight_and_joint_meshes_thumb.png" />
+<p><a class="reference internal" href="../tutorials/d_meshing/c03_watertight_and_joint_meshes.html"><span class="doc">Watertight and joint meshes</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Watertight and joint meshes</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A simulation, a geomechanical study or a check of unit volumes needs closed volumes, not surfaces. This page builds a conforming tetrahedral mesh of the copper model, step by step. A background grid is cut by the fault, then by the horizons, then optionally improved by MMG. Every tetrahedron knows its unit and fault block. The mesh therefore gives domain volumes to check a block model against."><img alt="" src="../_images/sphx_glr_d04_tetrahedral_volume_meshes_thumb.png" />
+<p><a class="reference internal" href="../tutorials/d_meshing/d04_tetrahedral_volume_meshes.html"><span class="doc">Tetrahedral volume meshes</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Tetrahedral volume meshes</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Tonnes are volume times density, so every resource number starts from a volume. This page measures the volume of each unit of the synthetic copper project on two supports, tetrahedra and block-model cells, with closed shells as a closure check. It shows where the cell volumes differ and how large that difference is in tonnes and contained Cu above the CP&#x27;s cut-off."><img alt="" src="../_images/sphx_glr_e05_volumes_and_tonnage_thumb.png" />
+<p><a class="reference internal" href="../tutorials/d_meshing/e05_volumes_and_tonnage.html"><span class="doc">Volumes and tonnage</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Volumes and tonnage</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Grades stay similar along a bed and change quickly across it. This page turns the gradient of a GemPy scalar field into a metric. The metric says how long a step is, given its direction relative to the bedding. Shortest paths in that metric give a geological distance that follows folds and stops at faults. The resource series sets its covariance, and so its kriging weights, in an approximation of this distance (sphx_glr_tutorials_e_geological_space_c03_embeddings_and_tetrahedra.py)."><img alt="" src="../_images/sphx_glr_a01_geological_metric_thumb.png" />
+<p><a class="reference internal" href="../tutorials/e_geological_space/a01_geological_metric.html"><span class="doc">The geological metric</span></a></p>
+  <div class="sphx-glr-thumbnail-title">The geological metric</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A single anisotropy ratio says grades run the same distance along the layering everywhere. Real folds and faults change that from place to place. This page builds full-grid maps of the anisotropy ratio and the continuity scale and passes them to the geological metric. It then shows what they do to distances, simulated fields and directional variograms: the distances that set an estimate&#x27;s covariance and so its kriging weights."><img alt="" src="../_images/sphx_glr_b02_local_anisotropy_maps_thumb.png" />
+<p><a class="reference internal" href="../tutorials/e_geological_space/b02_local_anisotropy_maps.html"><span class="doc">Local anisotropy maps</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Local anisotropy maps</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The estimate and the simulations of the resource series do not use the geological metric directly. They use coordinates computed from it, an embedding, and a finite spectral basis for the Gaussian field. This page tests each numerical setting of that chain, runs the same field model on a tetrahedral mesh and measures that mesh&#x27;s distance bias. Then it measures how far each setting moves a resource estimate."><img alt="" src="../_images/sphx_glr_c03_embeddings_and_tetrahedra_thumb.png" />
+<p><a class="reference internal" href="../tutorials/e_geological_space/c03_embeddings_and_tetrahedra.html"><span class="doc">Embeddings and tetrahedra</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Embeddings and tetrahedra</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Domain-aware kriging and simulation with GSTools, respecting a model&#x27;s lithology and fault-block boundaries."><img alt="" src="../_images/sphx_glr_a01_kriging_thumb.png" />
+<p><a class="reference internal" href="../tutorials/f_interpolation/a01_kriging.html"><span class="doc">Populating a Structural Model with Properties</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Populating a Structural Model with Properties</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A Gaussian random field is a property that varies smoothly in space, with a chosen covariance. This page draws unconditional Gaussian fields inside one unit of a GemPy model. It covers the covariance model, its length scale and anisotropy, the finite feature basis, seeds, and the statistics of many realizations. Simulations like these carry the spatial uncertainty of grades, porosity or density into every later step."><img alt="" src="../_images/sphx_glr_b02_gaussian_simulation_thumb.png" />
+<p><a class="reference internal" href="../tutorials/f_interpolation/b02_gaussian_simulation.html"><span class="doc">Gaussian simulation</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Gaussian simulation</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="An unconditional Gaussian field has the right continuity but ignores the samples. This page conditions such fields to drillhole data inside one unit of a GemPy model. It compares the kriging mean with the realizations and shows the spread shrinking near the data. It treats measurement error as noise and checks what the realizations reproduce. Finally, a fault block stays closed to data from the other side."><img alt="" src="../_images/sphx_glr_c03_conditional_simulation_thumb.png" />
+<p><a class="reference internal" href="../tutorials/f_interpolation/c03_conditional_simulation.html"><span class="doc">Conditional simulation</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Conditional simulation</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Facies are categories, not numbers: an average of shale and sandstone means nothing. This page builds facies by truncating a Gaussian field: thresholds turn one latent field into ordered facies with target proportions. It then conditions the facies to drillhole logs and lets continuity vary in space. That last step is still provisional, so this page is alpha while the Gaussian pages are beta."><img alt="" src="../_images/sphx_glr_d04_facies_thumb.png" />
+<p><a class="reference internal" href="../tutorials/f_interpolation/d04_facies.html"><span class="doc">Facies</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Facies</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A resource estimate starts from drillhole tables, not from a model. This page opens the four tables of a synthetic copper project: collar, survey, assay and lithology. It loads them into a subsurface ``BoreholeSet``, which desurveys the holes and carries the assays and logged contacts along them. It then builds positioned samples from the set and checks that they equal DrillholeSamples.from_tables, the samples that the later pages use."><img alt="" src="../_images/sphx_glr_a01_drillhole_data_thumb.png" />
+<p><a class="reference internal" href="../tutorials/g_resource_estimation/a01_drillhole_data.html"><span class="doc">1. Drillhole data: what the Competent Person receives</span></a></p>
+  <div class="sphx-glr-thumbnail-title">1. Drillhole data: what the Competent Person receives</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="An estimate is made domain by domain: a volume whose samples belong to one population. This page takes the domains from the CP&#x27;s GemPy model and builds the block model that carries them. It measures how much of each cell lies in each domain. It gives every domain a density with a stated basis. Tonnes, and so every later number, depend on it."><img alt="" src="../_images/sphx_glr_b02_domains_and_block_model_thumb.png" />
+<p><a class="reference internal" href="../tutorials/g_resource_estimation/b02_domains_and_block_model.html"><span class="doc">2. Domains and the block model</span></a></p>
+  <div class="sphx-glr-thumbnail-title">2. Domains and the block model</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Before any estimate, the Competent Person (CP) turns raw assay intervals into statistics that can be trusted. This page composites the samples to equal length, looks at the grades of each domain, caps the upper tail and computes declustering weights. Each step is a choice the CP records, because each one changes the grades that reach the statement."><img alt="" src="../_images/sphx_glr_c03_compositing_capping_declustering_thumb.png" />
+<p><a class="reference internal" href="../tutorials/g_resource_estimation/c03_compositing_capping_declustering.html"><span class="doc">3. Compositing, capping and declustering</span></a></p>
+  <div class="sphx-glr-thumbnail-title">3. Compositing, capping and declustering</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="An estimate spreads each composite&#x27;s grade over its neighbours; the variogram says how far. This page builds the geological coordinates the engine measures distance in, then draws experimental variograms per domain, a downhole variogram for the nugget and the model the series assumes. The deposit is synthetic, so the true variogram is drawn too."><img alt="" src="../_images/sphx_glr_d04_spatial_continuity_thumb.png" />
+<p><a class="reference internal" href="../tutorials/g_resource_estimation/d04_spatial_continuity.html"><span class="doc">4. Spatial continuity on geological coordinates</span></a></p>
+  <div class="sphx-glr-thumbnail-title">4. Spatial continuity on geological coordinates</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="This page estimates the Cu grade of every block-model cell from the capped composites. The estimator conditions a Gaussian field with an unknown local mean, which is close to ordinary kriging. Distances follow the bedding and stop at the fault. We look inside the estimate: the weights of one cell, and the diagnostics that later inform the CP&#x27;s confidence categories."><img alt="" src="../_images/sphx_glr_e05_estimation_thumb.png" />
+<p><a class="reference internal" href="../tutorials/g_resource_estimation/e05_estimation.html"><span class="doc">5. Estimation on geological coordinates</span></a></p>
+  <div class="sphx-glr-thumbnail-title">5. Estimation on geological coordinates</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Every domain so far comes from one GemPy model. Another geologist, or the same one with more drilling, could place the contacts a little differently. This page perturbs the model&#x27;s input contacts, recomputes it a dozen times and measures how stable the domain of each cell is. The result is evidence on alternative interpretations (``T1-4.1(v)``) and an indicator for classification."><img alt="" src="../_images/sphx_glr_h08_geological_uncertainty_thumb.png" />
+<p><a class="reference internal" href="../tutorials/g_resource_estimation/h08_geological_uncertainty.html"><span class="doc">8. Geological uncertainty</span></a></p>
+  <div class="sphx-glr-thumbnail-title">8. Geological uncertainty</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Industrial minerals are sold to a product specification, so the material is judged on several quality variables rather than one grade. This page estimates five oxides of a synthetic limestone and marl deposit and derives the cement moduli. It then tests two products cell by cell and writes a statement per product. Appendix 4 of the PERC Reporting Standard 2021 covers industrial minerals."><img alt="" src="../_images/sphx_glr_n14_industrial_minerals_thumb.png" />
+<p><a class="reference internal" href="../tutorials/g_resource_estimation/n14_industrial_minerals.html"><span class="doc">14. Industrial minerals: two products from quality specifications</span></a></p>
+  <div class="sphx-glr-thumbnail-title">14. Industrial minerals: two products from quality specifications</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Sections show one layer of cells at a time; a resource is a volume. This page draws the synthetic copper project in 3D with PyVista, one piece at a time. The pieces are holes, surfaces, block model, estimate, categories, shell and extrapolated cells. Each step explains the PyVista call it uses, so you can draw your own model the same way."><img alt="" src="../_images/sphx_glr_o15_3d_resource_model_thumb.png" />
+<p><a class="reference internal" href="../tutorials/g_resource_estimation/o15_3d_resource_model.html"><span class="doc">15. The resource model in 3D</span></a></p>
+  <div class="sphx-glr-thumbnail-title">15. The resource model in 3D</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The same composites, covariance and estimator give different grades when the distance between them changes. This page re-runs the copper estimate with three geometries: isotropic, the project&#x27;s single anisotropy ratio, and a local ratio map near the fault. It follows each one down to tonnes and metal above the cut-off, and records the chosen ratio with its sensitivity."><img alt="" src="../_images/sphx_glr_p16_anisotropy_and_the_estimate_thumb.png" />
+<p><a class="reference internal" href="../tutorials/g_resource_estimation/p16_anisotropy_and_the_estimate.html"><span class="doc">16. Anisotropy and the estimate</span></a></p>
+  <div class="sphx-glr-thumbnail-title">16. Anisotropy and the estimate</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Computing a simple gravity response for a greenstone belt model"><img alt="" src="../_images/sphx_glr_b02_gravity_thumb.png" />
 <p><a class="reference internal" href="../tutorials/c_advanced/b02_gravity.html"><span class="doc">Forward Gravity Modeling</span></a></p>
   <div class="sphx-glr-thumbnail-title">Forward Gravity Modeling</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Domain-aware kriging and simulation with GSTools, respecting a model&#x27;s lithology and fault-block boundaries."><img alt="" src="../_images/sphx_glr_c03_kriging_thumb.png" />
-<p><a class="reference internal" href="../tutorials/c_advanced/c03_kriging.html"><span class="doc">Populating a Structural Model with Properties</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Populating a Structural Model with Properties</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Extracting adjacency graphs and topology relationships from a computed model"><img alt="" src="../_images/sphx_glr_d04_topology_thumb.png" />
 <p><a class="reference internal" href="../tutorials/c_advanced/d04_topology.html"><span class="doc">Analyzing Geomodel Topology</span></a></p>
   <div class="sphx-glr-thumbnail-title">Analyzing Geomodel Topology</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="GemPy can compute a model with PyTorch and return the derivatives of any result with respect to the input data. This page computes the depth of a contact in a well. It finds the input points that control it, and moves one so the contact meets a logged depth. Gradients are the basis of model fitting, sensitivity studies and Bayesian inference."><img alt="" src="../_images/sphx_glr_e05_gradients_and_pytorch_thumb.png" />
+<p><a class="reference internal" href="../tutorials/c_advanced/e05_gradients_and_pytorch.html"><span class="doc">Gradients with the PyTorch backend</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Gradients with the PyTorch backend</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A GemPy fault normally cuts the whole model, with the same offset everywhere. Real faults end: their throw dies out toward a tip line. This page builds one synthetic normal fault twice, as an infinite and as a finite fault (``gp.data.FiniteFault``). It shows how the offset fades, the taper options, the slip multiplier and the limits of the method."><img alt="" src="../_images/sphx_glr_f06_finite_faults_thumb.png" />
+<p><a class="reference internal" href="../tutorials/c_advanced/f06_finite_faults.html"><span class="doc">Finite faults</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Finite faults</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="After gp.compute_model the interpolation weights are known. gp.prepare_field_evaluator keeps them and evaluates the fields at any points you give it, without changing the grid or solving again. This page classifies drillhole samples, a fine section and random points that way. It checks the answers against the model and times them against a new solve."><img alt="" src="../_images/sphx_glr_g07_field_queries_thumb.png" />
+<p><a class="reference internal" href="../tutorials/c_advanced/g07_field_queries.html"><span class="doc">Querying fields without a new solve</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Querying fields without a new solve</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="GemPy reads drillholes and writes results through subsurface, a library of geoscience data structures. This page takes logged drillholes to a GemPy model and out to files that other tools open. It reads each file back, so you see what survives the round trip."><img alt="" src="../_images/sphx_glr_h08_subsurface_io_thumb.png" />
+<p><a class="reference internal" href="../tutorials/c_advanced/h08_subsurface_io.html"><span class="doc">Data exchange with subsurface</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Data exchange with subsurface</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A groundwater model needs the geology of every cell. This page turns a small faulted GemPy model into a steady-state MODFLOW 6 simulation with flopy, runs it, and reads heads and flow. It shows how the throw of a fault controls the flow across it, and exports a tetrahedral mesh of the model for unstructured simulators."><img alt="" src="../_images/sphx_glr_i09_meshes_to_modflow_thumb.png" />
+<p><a class="reference internal" href="../tutorials/c_advanced/i09_meshes_to_modflow.html"><span class="doc">From a GemPy model to a MODFLOW 6 simulation</span></a></p>
+  <div class="sphx-glr-thumbnail-title">From a GemPy model to a MODFLOW 6 simulation</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Simple model of horizontally stacked layers"><img alt="" src="../_images/sphx_glr_a01_horizontal_stratigraphic_thumb.png" />
 <p><a class="reference internal" href="../examples/geometries/a01_horizontal_stratigraphic.html"><span class="doc">Model 1 - Horizontal Stratigraphy</span></a></p>
   <div class="sphx-glr-thumbnail-title">Model 1 - Horizontal Stratigraphy</div>
@@ -126,7 +702,7 @@
 <p><a class="reference internal" href="../examples/real/Perth_basin.html"><span class="doc">Perth Basin, Western Australia</span></a></p>
   <div class="sphx-glr-thumbnail-title">Perth Basin, Western Australia</div>
 </div></div><div class="sphx-glr-clear"></div><p class="rubric">Methods</p>
-<table class="autosummary longtable docutils align-default">
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code>(**data)</p></td>
 <td><p>Create a new model by parsing and validating input data from keyword arguments.</p></td>
@@ -214,8 +790,9 @@
 </tr>
 </tbody>
 </table>
+</div>
 <p class="rubric">Attributes</p>
-<table class="autosummary longtable docutils align-default">
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">extent_transformed_transformed_by_input</span></code></p></td>
 <td><p></p></td>
@@ -297,57 +874,58 @@
 </tr>
 </tbody>
 </table>
+</div>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="gempy.core.data.GeoModel.meta">
-<span class="sig-name descname"><span class="pre">meta</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">GeoModelMeta</span></span><a class="headerlink" href="#gempy.core.data.GeoModel.meta" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">meta</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">GeoModelMeta</span></span><a class="headerlink" href="#gempy.core.data.GeoModel.meta" title="Link to this definition">#</a></dt>
 <dd><p>Meta-information about the geological model, like its name, creation and modification dates, and owner.</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="gempy.core.data.GeoModel.structural_frame">
-<span class="sig-name descname"><span class="pre">structural_frame</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame" title="gempy.core.data.structural_frame.StructuralFrame"><span class="pre">StructuralFrame</span></a></span><a class="headerlink" href="#gempy.core.data.GeoModel.structural_frame" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">structural_frame</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame" title="gempy.core.data.structural_frame.StructuralFrame"><span class="pre">StructuralFrame</span></a></span><a class="headerlink" href="#gempy.core.data.GeoModel.structural_frame" title="Link to this definition">#</a></dt>
 <dd><p>The structural information of the geological model.</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="gempy.core.data.GeoModel.grid">
-<span class="sig-name descname"><span class="pre">grid</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="gempy.core.data.Grid.html#gempy.core.data.Grid" title="gempy.core.data.grid.Grid"><span class="pre">Grid</span></a></span><a class="headerlink" href="#gempy.core.data.GeoModel.grid" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">grid</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="gempy.core.data.Grid.html#gempy.core.data.Grid" title="gempy.core.data.grid.Grid"><span class="pre">Grid</span></a></span><a class="headerlink" href="#gempy.core.data.GeoModel.grid" title="Link to this definition">#</a></dt>
 <dd><p>The general grid used in the geological model.</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="gempy.core.data.GeoModel.geophysics_input">
-<span class="sig-name descname"><span class="pre">geophysics_input</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="gempy.core.data.GeophysicsInput.html#gempy.core.data.GeophysicsInput" title="gempy_engine.core.data.geophysics_input.GeophysicsInput"><span class="pre">GeophysicsInput</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#gempy.core.data.GeoModel.geophysics_input" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">geophysics_input</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="gempy.core.data.GeophysicsInput.html#gempy.core.data.GeophysicsInput" title="gempy_engine.core.data.geophysics_input.GeophysicsInput"><span class="pre">GeophysicsInput</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#gempy.core.data.GeoModel.geophysics_input" title="Link to this definition">#</a></dt>
 <dd><p>The geophysics input of the geological model.</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="gempy.core.data.GeoModel.input_transform">
-<span class="sig-name descname"><span class="pre">input_transform</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="gempy.core.data.Transform.html#gempy.core.data.Transform" title="gempy_engine.core.data.transforms.Transform"><span class="pre">Transform</span></a></span><a class="headerlink" href="#gempy.core.data.GeoModel.input_transform" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">input_transform</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="gempy.core.data.Transform.html#gempy.core.data.Transform" title="gempy_engine.core.data.transforms.Transform"><span class="pre">Transform</span></a></span><a class="headerlink" href="#gempy.core.data.GeoModel.input_transform" title="Link to this definition">#</a></dt>
 <dd><p>The transformation used in the geological model for input points.</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="gempy.core.data.GeoModel.interpolation_grid">
-<span class="sig-name descname"><span class="pre">interpolation_grid</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">EngineGrid</span></span><a class="headerlink" href="#gempy.core.data.GeoModel.interpolation_grid" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">interpolation_grid</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">EngineGrid</span></span><a class="headerlink" href="#gempy.core.data.GeoModel.interpolation_grid" title="Link to this definition">#</a></dt>
 <dd><p>ptional grid used for interpolation. Can be seen as a cache field.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="gempy.core.data.GeoModel.surface_points_copy">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">surface_points_copy</span></span><a class="headerlink" href="#gempy.core.data.GeoModel.surface_points_copy" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">surface_points_copy</span></span><a class="headerlink" href="#gempy.core.data.GeoModel.surface_points_copy" title="Link to this definition">#</a></dt>
 <dd><p>This is a copy! Returns a SurfacePointsTable for all surface points across the structural elements</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="gempy.core.data.GeoModel.orientations_copy">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">orientations_copy</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="gempy.core.data.OrientationsTable.html#gempy.core.data.OrientationsTable" title="gempy.core.data.orientations.OrientationsTable"><span class="pre">OrientationsTable</span></a></span><a class="headerlink" href="#gempy.core.data.GeoModel.orientations_copy" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">orientations_copy</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="gempy.core.data.OrientationsTable.html#gempy.core.data.OrientationsTable" title="gempy.core.data.orientations.OrientationsTable"><span class="pre">OrientationsTable</span></a></span><a class="headerlink" href="#gempy.core.data.GeoModel.orientations_copy" title="Link to this definition">#</a></dt>
 <dd><p>This is a copy! Returns a OrientationsTable for all orientations across the structural elements</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="gempy.core.data.GeoModel.update_transform">
-<span class="sig-name descname"><span class="pre">update_transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">auto_anisotropy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="gempy.core.data.GlobalAnisotropy.html#gempy.core.data.GlobalAnisotropy" title="gempy_engine.core.data.transforms.GlobalAnisotropy"><span class="pre">GlobalAnisotropy</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">GlobalAnisotropy.NONE</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anisotropy_limit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gempy/core/data/geo_model.html#GeoModel.update_transform"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gempy.core.data.GeoModel.update_transform" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">update_transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">auto_anisotropy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="gempy.core.data.GlobalAnisotropy.html#gempy.core.data.GlobalAnisotropy" title="gempy_engine.core.data.transforms.GlobalAnisotropy"><span class="pre">GlobalAnisotropy</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">GlobalAnisotropy.NONE</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anisotropy_limit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gempy/core/data/geo_model.html#GeoModel.update_transform"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gempy.core.data.GeoModel.update_transform" title="Link to this definition">#</a></dt>
 <dd><p>Update the transformation of the geological model.</p>
 <p>This function updates the transformation of the geological model using the provided surface points and orientations.
 It also applies anisotropy based on the specified type and limit.</p>
@@ -363,7 +941,7 @@ It also applies anisotropy based on the specified type and limit.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="gempy.core.data.GeoModel.model_post_init">
-<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#gempy.core.data.GeoModel.model_post_init" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#gempy.core.data.GeoModel.model_post_init" title="Link to this definition">#</a></dt>
 <dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
 <p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
 <dl class="field-list simple">
@@ -378,13 +956,13 @@ It also applies anisotropy based on the specified type and limit.</p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="gempy.core.data.GeoModel.model_config">
-<span class="sig-name descname"><span class="pre">model_config</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'arbitrary_types_allowed':</span> <span class="pre">True,</span> <span class="pre">'json_encoders':</span> <span class="pre">{&lt;class</span> <span class="pre">'numpy.ndarray'&gt;:</span> <span class="pre">&lt;function</span> <span class="pre">encode_numpy_array&gt;},</span> <span class="pre">'use_enum_values':</span> <span class="pre">False}</span></span><a class="headerlink" href="#gempy.core.data.GeoModel.model_config" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">model_config</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'arbitrary_types_allowed':</span> <span class="pre">True,</span> <span class="pre">'json_encoders':</span> <span class="pre">{&lt;class</span> <span class="pre">'numpy.ndarray'&gt;:</span> <span class="pre">&lt;function</span> <span class="pre">encode_numpy_array&gt;},</span> <span class="pre">'use_enum_values':</span> <span class="pre">False}</span></span><a class="headerlink" href="#gempy.core.data.GeoModel.model_config" title="Link to this definition">#</a></dt>
 <dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="gempy.core.data.GeoModel.validate">
-<span class="sig-name descname"><span class="pre">validate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/gempy/core/data/geo_model.html#GeoModel.validate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gempy.core.data.GeoModel.validate" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">validate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/gempy/core/data/geo_model.html#GeoModel.validate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gempy.core.data.GeoModel.validate" title="Link to this definition">#</a></dt>
 <dd><p>Run semantic validation checks on the model.</p>
 <p>Raises ModelValidationError on the first violation found.</p>
 </dd></dl>
@@ -395,97 +973,107 @@ It also applies anisotropy based on the specified type and limit.</p>
 </section>
 
 
-          </div>
-          
-        </div>
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../Plot/gempy_viewer.plot_3d.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">gempy_viewer.plot_3d</p>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="Main">
-        <div class="sphinxsidebarwrapper">
-<p class="logo">
-  <a href="../index.html">
-    <img class="logo" src="../_static/logos/gempy.png" alt="Logo" />
-    
-  </a>
-</p>
-
-
-
-
-
-
-<p>
-<iframe src="https://ghbtns.com/github-btn.html?user=gempy-project&repo=gempy&type=star&count=true&size=large&v=2"
-  allowtransparency="true" frameborder="0" scrolling="0" width="200px" height="35px"></iframe>
-</p>
-
-
-
-
-
-<h3>Navigation</h3>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../index.html">About</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
-</ul>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">GemPy Tutorials</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
-</ul>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../external/external_examples.html">External Examples</a></li>
-</ul>
-<ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../api_reference.html">Code</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../api_reference.html#data-classes">Data Classes</a></li>
-</ul>
-
-<div class="relations">
-<h3>Related Topics</h3>
-<ul>
-  <li><a href="../index.html">Documentation overview</a><ul>
-  <li><a href="../api_reference.html">Code</a><ul>
-      <li>Previous: <a href="../Plot/gempy_viewer.plot_3d.html" title="previous chapter">gempy_viewer.plot_3d</a></li>
-      <li>Next: <a href="gempy.core.data.StructuralFrame.html" title="next chapter">gempy.core.data.StructuralFrame</a></li>
-  </ul></li>
-  </ul></li>
-</ul>
+    </a>
+    <a class="right-next"
+       href="gempy.core.data.StructuralFrame.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">gempy.core.data.StructuralFrame</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
 </div>
-<search id="searchbox" style="display: none" role="search">
-  <h3 id="searchlabel">Quick search</h3>
-    <div class="searchformwrapper">
-    <form class="search" action="../search.html" method="get">
-      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
-      <input type="submit" value="Go" />
-    </form>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gempy.core.data.GeoModel"><code class="docutils literal notranslate"><span class="pre">GeoModel</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gempy.core.data.GeoModel.meta"><code class="docutils literal notranslate"><span class="pre">GeoModel.meta</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gempy.core.data.GeoModel.structural_frame"><code class="docutils literal notranslate"><span class="pre">GeoModel.structural_frame</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gempy.core.data.GeoModel.grid"><code class="docutils literal notranslate"><span class="pre">GeoModel.grid</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gempy.core.data.GeoModel.geophysics_input"><code class="docutils literal notranslate"><span class="pre">GeoModel.geophysics_input</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gempy.core.data.GeoModel.input_transform"><code class="docutils literal notranslate"><span class="pre">GeoModel.input_transform</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gempy.core.data.GeoModel.interpolation_grid"><code class="docutils literal notranslate"><span class="pre">GeoModel.interpolation_grid</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gempy.core.data.GeoModel.surface_points_copy"><code class="docutils literal notranslate"><span class="pre">GeoModel.surface_points_copy</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gempy.core.data.GeoModel.orientations_copy"><code class="docutils literal notranslate"><span class="pre">GeoModel.orientations_copy</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gempy.core.data.GeoModel.update_transform"><code class="docutils literal notranslate"><span class="pre">GeoModel.update_transform()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gempy.core.data.GeoModel.model_post_init"><code class="docutils literal notranslate"><span class="pre">GeoModel.model_post_init()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gempy.core.data.GeoModel.model_config"><code class="docutils literal notranslate"><span class="pre">GeoModel.model_config</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gempy.core.data.GeoModel.validate"><code class="docutils literal notranslate"><span class="pre">GeoModel.validate()</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
     </div>
-</search>
-<script>document.getElementById('searchbox').style.display = "block"</script>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
-
-
-
-
-
-
-
-        </div>
-      </div>
-      <div class="clearer"></div>
-    </div>
-    <div class="footer">
-      &#169;2017-2026, Gempy Developers.
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
       
-      |
-      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.0</a>
-      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2017-2026, Gempy Developers.
+      <br/>
+    
+  </p>
+</div>
       
-      |
-      <a href="../_sources/Modeling Classes/gempy.core.data.GeoModel.rst.txt"
-          rel="nofollow">Page source</a>
     </div>
+  
+  
+  
+</div>
 
-    
-
-    
+  </footer>
   </body>
 </html>

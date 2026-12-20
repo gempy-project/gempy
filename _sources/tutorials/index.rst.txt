@@ -3,9 +3,14 @@
 GemPy Tutorials
 ===============
 
-Here you will find a selection of examples showing what you can do and how
-you can do it in GemPy.
+Step-by-step pages, from a first model to meshes, property estimation and resource
+reporting. Each section builds on the ones before it.
 
+.. container:: gp-section-meta
+
+   Pages that need more than core GemPy open with a **Requirements** box (the
+   ``pip install`` line, the extra packages and their maturity) and end with a
+   **Built with** cell. See :ref:`optional_plugins` for the plugin extras.
 
 
 .. raw:: html
@@ -26,10 +31,14 @@ you can do it in GemPy.
     </div>
 
 Getting Started (Video Tutorials)
-----------------------------------
+---------------------------------
 
-This section mirrors the tutorial series on the `GemPy YouTube channel
-<https://www.youtube.com/@GemPy3D>`_, so you can follow along with the videos.
+Three code-along models from the `GemPy YouTube channel
+<https://www.youtube.com/@GemPy3D>`_: a first model step by step, a fault, and an onlap.
+
+.. container:: gp-section-meta
+
+   **Needs:** core GemPy.
 
 
 .. raw:: html
@@ -103,8 +112,13 @@ This section mirrors the tutorial series on the `GemPy YouTube channel
 Fundamentals
 ------------
 
-A deeper, written companion to the Getting Started video tutorials, covering GemPy's
-core modeling and visualization workflow in more technical detail.
+The written companion to the videos: GemPy's data classes and modeling API, a model
+built from scratch, grids, 2D and 3D visualization, saving and loading, and
+micro-anisotropic surfaces.
+
+.. container:: gp-section-meta
+
+   **Needs:** core GemPy.
 
 
 .. raw:: html
@@ -220,6 +234,641 @@ core modeling and visualization workflow in more technical detail.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A drillhole can log a contact tens of meters away from the modeled surface. GemPy&#x27;s micro-anisotropic correction bends the surfaces to such local contacts. Each contact has a support: how far, and in which directions, it should reach. This page builds supports, sweeps the options, states the current limits and compares unit volumes with and without it.">
+
+.. only:: html
+
+  .. image:: /tutorials/b_fundamentals/images/thumb/sphx_glr_g07_micro_anisotropy_thumb.png
+    :alt:
+
+  :doc:`/tutorials/b_fundamentals/g07_micro_anisotropy`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Micro-anisotropic surfaces</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Meshes from GemPy models
+------------------------
+
+How GemPy turns its scalar fields into meshes: the octree the model is evaluated on,
+surface meshes from dual contouring, watertight and joint meshes, tetrahedral volume
+meshes, and the volumes and tonnages they give.
+
+.. container:: gp-section-meta
+
+   **Needs:** core GemPy; the volume meshes use ``gempy_plugins`` (``mmgpy`` for
+   remeshing). **Reference:** :doc:`/meshing_and_field_queries`.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Before any mesh exists, GemPy evaluates the model on an octree. Coarse cells cover the whole extent, and only cells that touch a contact or a fault are split into eight. This page builds the octree of a small faulted model level by level. It shows which cells refine and why, what each level costs, and how the result compares with a regular grid.">
+
+.. only:: html
+
+  .. image:: /tutorials/d_meshing/images/thumb/sphx_glr_a01_octrees_thumb.png
+    :alt:
+
+  :doc:`/tutorials/d_meshing/a01_octrees`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Octrees: how GemPy evaluates a model</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="GemPy turns every scalar field into a triangle mesh by dual contouring on an octree. This page builds those meshes step by step on a small folded, faulted model. It covers octree levels, the refinement, triangulation and masking options, triangle quality, and marching cubes for comparison. Contact meshes bound the resource domains, so their accuracy reaches every domain volume.">
+
+.. only:: html
+
+  .. image:: /tutorials/d_meshing/images/thumb/sphx_glr_b02_surface_meshes_thumb.png
+    :alt:
+
+  :doc:`/tutorials/d_meshing/b02_surface_meshes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Surface meshes by dual contouring</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A horizon mesh is useful for volumes only if it meets the fault and the model boundary without gaps. This page compares GemPy&#x27;s five overlap modes on a faulted layered model. It counts the open edges of every surface and reads the extraction reports. It then closes the meshes into shells and measures the volume of a unit: the number that becomes tonnes in a resource estimate.">
+
+.. only:: html
+
+  .. image:: /tutorials/d_meshing/images/thumb/sphx_glr_c03_watertight_and_joint_meshes_thumb.png
+    :alt:
+
+  :doc:`/tutorials/d_meshing/c03_watertight_and_joint_meshes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Watertight and joint meshes</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A simulation, a geomechanical study or a check of unit volumes needs closed volumes, not surfaces. This page builds a conforming tetrahedral mesh of the copper model, step by step. A background grid is cut by the fault, then by the horizons, then optionally improved by MMG. Every tetrahedron knows its unit and fault block. The mesh therefore gives domain volumes to check a block model against.">
+
+.. only:: html
+
+  .. image:: /tutorials/d_meshing/images/thumb/sphx_glr_d04_tetrahedral_volume_meshes_thumb.png
+    :alt:
+
+  :doc:`/tutorials/d_meshing/d04_tetrahedral_volume_meshes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Tetrahedral volume meshes</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Tonnes are volume times density, so every resource number starts from a volume. This page measures the volume of each unit of the synthetic copper project on two supports, tetrahedra and block-model cells, with closed shells as a closure check. It shows where the cell volumes differ and how large that difference is in tonnes and contained Cu above the CP&#x27;s cut-off.">
+
+.. only:: html
+
+  .. image:: /tutorials/d_meshing/images/thumb/sphx_glr_e05_volumes_and_tonnage_thumb.png
+    :alt:
+
+  :doc:`/tutorials/d_meshing/e05_volumes_and_tonnage`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Volumes and tonnage</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Geological space and local anisotropy
+-------------------------------------
+
+Properties are continuous along the layering and change quickly across it. These pages
+measure distance in *geological space*: a metric from the scalar-field gradients, with
+an anisotropy that can vary from place to place, and embeddings that carry it to any
+estimator.
+
+.. container:: gp-section-meta
+
+   **Needs:** ``gempy_plugins``. **Related:**
+   :ref:`sphx_glr_tutorials_b_fundamentals_g07_micro_anisotropy.py` (the engine's
+   correction of the surfaces) and
+   :ref:`sphx_glr_tutorials_g_resource_estimation_p16_anisotropy_and_the_estimate.py`.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Grades stay similar along a bed and change quickly across it. This page turns the gradient of a GemPy scalar field into a metric. The metric says how long a step is, given its direction relative to the bedding. Shortest paths in that metric give a geological distance that follows folds and stops at faults. The resource series sets its covariance, and so its kriging weights, in an approximation of this distance (sphx_glr_tutorials_e_geological_space_c03_embeddings_and_tetrahedra.py).">
+
+.. only:: html
+
+  .. image:: /tutorials/e_geological_space/images/thumb/sphx_glr_a01_geological_metric_thumb.png
+    :alt:
+
+  :doc:`/tutorials/e_geological_space/a01_geological_metric`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The geological metric</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A single anisotropy ratio says grades run the same distance along the layering everywhere. Real folds and faults change that from place to place. This page builds full-grid maps of the anisotropy ratio and the continuity scale and passes them to the geological metric. It then shows what they do to distances, simulated fields and directional variograms: the distances that set an estimate&#x27;s covariance and so its kriging weights.">
+
+.. only:: html
+
+  .. image:: /tutorials/e_geological_space/images/thumb/sphx_glr_b02_local_anisotropy_maps_thumb.png
+    :alt:
+
+  :doc:`/tutorials/e_geological_space/b02_local_anisotropy_maps`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Local anisotropy maps</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The estimate and the simulations of the resource series do not use the geological metric directly. They use coordinates computed from it, an embedding, and a finite spectral basis for the Gaussian field. This page tests each numerical setting of that chain, runs the same field model on a tetrahedral mesh and measures that mesh&#x27;s distance bias. Then it measures how far each setting moves a resource estimate.">
+
+.. only:: html
+
+  .. image:: /tutorials/e_geological_space/images/thumb/sphx_glr_c03_embeddings_and_tetrahedra_thumb.png
+    :alt:
+
+  :doc:`/tutorials/e_geological_space/c03_embeddings_and_tetrahedra`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Embeddings and tetrahedra</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Interpolating properties
+------------------------
+
+Once GemPy has built the geometry, the properties inside each unit still have to be
+filled in. These pages krige and simulate grades and facies inside the units and fault
+blocks of a model, with GSTools or the plugin's Gaussian-field simulators.
+
+.. container:: gp-section-meta
+
+   **Needs:** ``gempy_plugins``. **Next:** the resource series applies these methods to
+   one deposit.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Domain-aware kriging and simulation with GSTools, respecting a model&#x27;s lithology and fault-block boundaries.">
+
+.. only:: html
+
+  .. image:: /tutorials/f_interpolation/images/thumb/sphx_glr_a01_kriging_thumb.png
+    :alt:
+
+  :doc:`/tutorials/f_interpolation/a01_kriging`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Populating a Structural Model with Properties</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A Gaussian random field is a property that varies smoothly in space, with a chosen covariance. This page draws unconditional Gaussian fields inside one unit of a GemPy model. It covers the covariance model, its length scale and anisotropy, the finite feature basis, seeds, and the statistics of many realizations. Simulations like these carry the spatial uncertainty of grades, porosity or density into every later step.">
+
+.. only:: html
+
+  .. image:: /tutorials/f_interpolation/images/thumb/sphx_glr_b02_gaussian_simulation_thumb.png
+    :alt:
+
+  :doc:`/tutorials/f_interpolation/b02_gaussian_simulation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Gaussian simulation</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An unconditional Gaussian field has the right continuity but ignores the samples. This page conditions such fields to drillhole data inside one unit of a GemPy model. It compares the kriging mean with the realizations and shows the spread shrinking near the data. It treats measurement error as noise and checks what the realizations reproduce. Finally, a fault block stays closed to data from the other side.">
+
+.. only:: html
+
+  .. image:: /tutorials/f_interpolation/images/thumb/sphx_glr_c03_conditional_simulation_thumb.png
+    :alt:
+
+  :doc:`/tutorials/f_interpolation/c03_conditional_simulation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Conditional simulation</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Facies are categories, not numbers: an average of shale and sandstone means nothing. This page builds facies by truncating a Gaussian field: thresholds turn one latent field into ordered facies with target proportions. It then conditions the facies to drillhole logs and lets continuity vary in space. That last step is still provisional, so this page is alpha while the Gaussian pages are beta.">
+
+.. only:: html
+
+  .. image:: /tutorials/f_interpolation/images/thumb/sphx_glr_d04_facies_thumb.png
+    :alt:
+
+  :doc:`/tutorials/f_interpolation/d04_facies`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Facies</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Resource estimation and reporting
+---------------------------------
+
+From drillhole tables to a Mineral Resource statement and a report, one step per page, on
+one synthetic, faulted copper deposit. The pages record evidence for a disclosure
+oriented to the PERC Reporting Standard 2021; they are **not a compliance tool**:
+classification and every threshold remain the Competent Person's decision.
+
+.. container:: gp-section-meta
+
+   **Needs:** ``gempy_plugins`` (alpha). **Reference:** :ref:`resource_tutorial_series`
+   (how the pages fit together, the evidence each records, a glossary) and
+   :doc:`/resource_reporting`.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A resource estimate starts from drillhole tables, not from a model. This page opens the four tables of a synthetic copper project: collar, survey, assay and lithology. It loads them into a subsurface ``BoreholeSet``, which desurveys the holes and carries the assays and logged contacts along them. It then builds positioned samples from the set and checks that they equal DrillholeSamples.from_tables, the samples that the later pages use.">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_a01_drillhole_data_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/a01_drillhole_data`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">1. Drillhole data: what the Competent Person receives</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An estimate is made domain by domain: a volume whose samples belong to one population. This page takes the domains from the CP&#x27;s GemPy model and builds the block model that carries them. It measures how much of each cell lies in each domain. It gives every domain a density with a stated basis. Tonnes, and so every later number, depend on it.">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_b02_domains_and_block_model_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/b02_domains_and_block_model`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">2. Domains and the block model</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Before any estimate, the Competent Person (CP) turns raw assay intervals into statistics that can be trusted. This page composites the samples to equal length, looks at the grades of each domain, caps the upper tail and computes declustering weights. Each step is a choice the CP records, because each one changes the grades that reach the statement.">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_c03_compositing_capping_declustering_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/c03_compositing_capping_declustering`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">3. Compositing, capping and declustering</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An estimate spreads each composite&#x27;s grade over its neighbours; the variogram says how far. This page builds the geological coordinates the engine measures distance in, then draws experimental variograms per domain, a downhole variogram for the nugget and the model the series assumes. The deposit is synthetic, so the true variogram is drawn too.">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_d04_spatial_continuity_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/d04_spatial_continuity`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">4. Spatial continuity on geological coordinates</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This page estimates the Cu grade of every block-model cell from the capped composites. The estimator conditions a Gaussian field with an unknown local mean, which is close to ordinary kriging. Distances follow the bedding and stop at the fault. We look inside the estimate: the weights of one cell, and the diagnostics that later inform the CP&#x27;s confidence categories.">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_e05_estimation_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/e05_estimation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">5. Estimation on geological coordinates</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An estimate is only as good as its checks against the data. This page runs three of them: a swath plot, the global mean per domain and hole-out cross-validation. None applies a tolerance; judging them is the Competent Person&#x27;s (CP&#x27;s) job. The results are evidence for T1-4.2(v) (model checked against the data).">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_f06_validation_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/f06_validation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">6. Validating the estimate against the composites</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An estimate gives one smoothed grade per cell. Conditional simulation draws many equally likely grade fields that honour the composites and the assumed continuity. This page builds them, checks what they reproduce and turns them into panel intervals and grade-tonnage curves. The estimate still feeds the statement; the realizations describe its uncertainty.">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_g07_simulation_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/g07_simulation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">7. Simulation and uncertainty</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Every domain so far comes from one GemPy model. Another geologist, or the same one with more drilling, could place the contacts a little differently. This page perturbs the model&#x27;s input contacts, recomputes it a dozen times and measures how stable the domain of each cell is. The result is evidence on alternative interpretations (``T1-4.1(v)``) and an indicator for classification.">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_h08_geological_uncertainty_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/h08_geological_uncertainty`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">8. Geological uncertainty</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Before any category is assigned, the CP looks at measurements of confidence in every cell. This page computes them per domain and merges them. They cover data density, estimation quality, simulated uncertainty and domain stability. It also measures the drill spacing of the regular campaign.">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_i09_confidence_indicators_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/i09_confidence_indicators`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">9. Confidence indicators and drill spacing</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The CP turns the confidence indicators into Measured, Indicated and Inferred. This page writes the CP&#x27;s criteria as rules, applies them cell by cell, smooths the result and adds one override. Each step is recorded, because the category drives what the statement may say.">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_j10_classification_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/j10_classification`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">10. Classification</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A classified estimate is not yet a Mineral Resource. Only material with reasonable prospects for eventual economic extraction (RPEEE) is reported. This page builds that test step by step: a cut-off, cell values, a constraining shell, nested shells, a contiguity check and the grade-tonnage curve that informs the cut-off.">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_k11_economic_extraction_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/k11_economic_extraction`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">11. Economic extraction: cut-off and constraining shell</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Inferred material may lie some way beyond the drilling. Clause 6.7 (``C6.7``) asks the CP to disclose how far, and how much of it. This page measures the nominal drill spacing, defines &quot;extrapolated&quot; on a stated basis, reports the extrapolated share of the reported Inferred tonnes and draws the diagram that goes with it.">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_l12_extrapolation_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/l12_extrapolation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">12. Extrapolation of Inferred material</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Every earlier step ends here: the classified cells that pass the economic-extraction test become a resource statement. This page builds it, rounds and words it, and compares it with a previous statement. It then collects the evidence of the whole study into a run record indexed by Table 1 item.">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_m13_statement_and_run_record_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/m13_statement_and_run_record`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">13. The statement and the run record</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Industrial minerals are sold to a product specification, so the material is judged on several quality variables rather than one grade. This page estimates five oxides of a synthetic limestone and marl deposit and derives the cement moduli. It then tests two products cell by cell and writes a statement per product. Appendix 4 of the PERC Reporting Standard 2021 covers industrial minerals.">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_n14_industrial_minerals_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/n14_industrial_minerals`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">14. Industrial minerals: two products from quality specifications</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Sections show one layer of cells at a time; a resource is a volume. This page draws the synthetic copper project in 3D with PyVista, one piece at a time. The pieces are holes, surfaces, block model, estimate, categories, shell and extrapolated cells. Each step explains the PyVista call it uses, so you can draw your own model the same way.">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_o15_3d_resource_model_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/o15_3d_resource_model`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">15. The resource model in 3D</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The same composites, covariance and estimator give different grades when the distance between them changes. This page re-runs the copper estimate with three geometries: isotropic, the project&#x27;s single anisotropy ratio, and a local ratio map near the fault. It follows each one down to tonnes and metal above the cut-off, and records the chosen ratio with its sensitivity.">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_p16_anisotropy_and_the_estimate_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/p16_anisotropy_and_the_estimate`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">16. Anisotropy and the estimate</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Pages 1 to 16 each teach one step. This page runs the whole copper workflow in one call and ends where a study ends: a report the Competent Person (CP) can review. It rebuilds the statement and the run record of page 13 and adds the evidence figures. build_report then writes the report as Markdown, HTML and PDF.">
+
+.. only:: html
+
+  .. image:: /tutorials/g_resource_estimation/images/thumb/sphx_glr_q17_resource_report_thumb.png
+    :alt:
+
+  :doc:`/tutorials/g_resource_estimation/q17_resource_report`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">17. The resource report</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -229,8 +878,15 @@ core modeling and visualization workflow in more technical detail.
 Advanced
 --------
 
-Tutorials on GemPy plugins and examples of using GemPy for specific workflows, building
-on the Fundamentals section.
+What else a GemPy model can do: centered grids and forward gravity, topology, gradients
+on the PyTorch backend, finite faults, field queries without a new solve, data exchange
+with ``subsurface``, and a MODFLOW 6 simulation.
+
+.. container:: gp-section-meta
+
+   **Needs:** core GemPy for most pages; the others list ``gempy_plugins``,
+   ``subsurface`` or ``flopy`` in their Requirements box.
+
 
 .. raw:: html
 
@@ -279,23 +935,6 @@ on the Fundamentals section.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Domain-aware kriging and simulation with GSTools, respecting a model&#x27;s lithology and fault-block boundaries.">
-
-.. only:: html
-
-  .. image:: /tutorials/c_advanced/images/thumb/sphx_glr_c03_kriging_thumb.png
-    :alt:
-
-  :doc:`/tutorials/c_advanced/c03_kriging`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Populating a Structural Model with Properties</div>
-    </div>
-
-
-.. raw:: html
-
     <div class="sphx-glr-thumbcontainer" tooltip="Extracting adjacency graphs and topology relationships from a computed model">
 
 .. only:: html
@@ -308,6 +947,91 @@ on the Fundamentals section.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Analyzing Geomodel Topology</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="GemPy can compute a model with PyTorch and return the derivatives of any result with respect to the input data. This page computes the depth of a contact in a well. It finds the input points that control it, and moves one so the contact meets a logged depth. Gradients are the basis of model fitting, sensitivity studies and Bayesian inference.">
+
+.. only:: html
+
+  .. image:: /tutorials/c_advanced/images/thumb/sphx_glr_e05_gradients_and_pytorch_thumb.png
+    :alt:
+
+  :doc:`/tutorials/c_advanced/e05_gradients_and_pytorch`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Gradients with the PyTorch backend</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A GemPy fault normally cuts the whole model, with the same offset everywhere. Real faults end: their throw dies out toward a tip line. This page builds one synthetic normal fault twice, as an infinite and as a finite fault (``gp.data.FiniteFault``). It shows how the offset fades, the taper options, the slip multiplier and the limits of the method.">
+
+.. only:: html
+
+  .. image:: /tutorials/c_advanced/images/thumb/sphx_glr_f06_finite_faults_thumb.png
+    :alt:
+
+  :doc:`/tutorials/c_advanced/f06_finite_faults`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Finite faults</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="After gp.compute_model the interpolation weights are known. gp.prepare_field_evaluator keeps them and evaluates the fields at any points you give it, without changing the grid or solving again. This page classifies drillhole samples, a fine section and random points that way. It checks the answers against the model and times them against a new solve.">
+
+.. only:: html
+
+  .. image:: /tutorials/c_advanced/images/thumb/sphx_glr_g07_field_queries_thumb.png
+    :alt:
+
+  :doc:`/tutorials/c_advanced/g07_field_queries`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Querying fields without a new solve</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="GemPy reads drillholes and writes results through subsurface, a library of geoscience data structures. This page takes logged drillholes to a GemPy model and out to files that other tools open. It reads each file back, so you see what survives the round trip.">
+
+.. only:: html
+
+  .. image:: /tutorials/c_advanced/images/thumb/sphx_glr_h08_subsurface_io_thumb.png
+    :alt:
+
+  :doc:`/tutorials/c_advanced/h08_subsurface_io`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Data exchange with subsurface</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A groundwater model needs the geology of every cell. This page turns a small faulted GemPy model into a steady-state MODFLOW 6 simulation with flopy, runs it, and reads heads and flow. It shows how the throw of a fault controls the flow across it, and exports a tetrahedral mesh of the model for unstructured simulators.">
+
+.. only:: html
+
+  .. image:: /tutorials/c_advanced/images/thumb/sphx_glr_i09_meshes_to_modflow_thumb.png
+    :alt:
+
+  :doc:`/tutorials/c_advanced/i09_meshes_to_modflow`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">From a GemPy model to a MODFLOW 6 simulation</div>
     </div>
 
 
@@ -325,6 +1049,10 @@ on the Fundamentals section.
 
    /tutorials/a_getting_started/index.rst
    /tutorials/b_fundamentals/index.rst
+   /tutorials/d_meshing/index.rst
+   /tutorials/e_geological_space/index.rst
+   /tutorials/f_interpolation/index.rst
+   /tutorials/g_resource_estimation/index.rst
    /tutorials/c_advanced/index.rst
 
 

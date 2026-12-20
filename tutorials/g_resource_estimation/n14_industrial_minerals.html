@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>14. Industrial minerals: two products from quality specifications &#8212; GemPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=89773a00" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=a1254998"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'tutorials/g_resource_estimation/n14_industrial_minerals';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/gempy.js?v=f15e78af"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="15. The resource model in 3D" href="o15_3d_resource_model.html" />
+    <link rel="prev" title="13. The statement and the run record" href="m13_statement_and_run_record.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.2.0a1.dev11+g9c0f4e665.d20261026" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../_static/gempy.png" class="logo__image only-light" alt="GemPy - Home"/>
+    <img src="../../_static/gempy_dark.png" class="logo__image only-dark pst-js-only" alt="GemPy - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    GemPy Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../external/external_examples.html">
+    External Examples
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../api_reference.html">
+    Code
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../meshing_and_field_queries.html">
+    Meshing options and fixed-weight field queries
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../resource_reporting.html">
+    Resource reporting with GemPy
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../numerical_robustness.html">
+    Numerical robustness
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    GemPy Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../external/external_examples.html">
+    External Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../meshing_and_field_queries.html">
+    Meshing options and fixed-weight field queries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../resource_reporting.html">
+    Resource reporting with GemPy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../numerical_robustness.html">
+    Numerical robustness
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../a_getting_started/index.html">Getting Started (Video Tutorials)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_1.html">Video Tutorial “code-along”: Modeling step by step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_2_faults.html">Video Tutorial “code-along”: Faults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_3_onlap.html">Video Tutorial “code-along”: Onlap relations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../b_fundamentals/index.html">Fundamentals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/a01_basics.html">Basics: Data Classes and Modeling API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/b02_cross_section.html">Building a Model from Scratch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/c03_grids.html">Grids: Regular, Octree, and Custom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/d04_2d_visualization.html">2D Visualization: Sections and Custom Plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/e05_3d_visualization.html">3D Visualization: Interactive Model and Custom Plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/f06_save_load.html">Saving and Loading gempy Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/g07_micro_anisotropy.html">Micro-anisotropic surfaces</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../d_meshing/index.html">Meshes from GemPy models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/a01_octrees.html">Octrees: how GemPy evaluates a model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/b02_surface_meshes.html">Surface meshes by dual contouring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/c03_watertight_and_joint_meshes.html">Watertight and joint meshes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/d04_tetrahedral_volume_meshes.html">Tetrahedral volume meshes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/e05_volumes_and_tonnage.html">Volumes and tonnage</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../e_geological_space/index.html">Geological space and local anisotropy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../e_geological_space/a01_geological_metric.html">The geological metric</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../e_geological_space/b02_local_anisotropy_maps.html">Local anisotropy maps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../e_geological_space/c03_embeddings_and_tetrahedra.html">Embeddings and tetrahedra</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../f_interpolation/index.html">Interpolating properties</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../f_interpolation/a01_kriging.html">Populating a Structural Model with Properties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../f_interpolation/b02_gaussian_simulation.html">Gaussian simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../f_interpolation/c03_conditional_simulation.html">Conditional simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../f_interpolation/d04_facies.html">Facies</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Resource estimation and reporting</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="a01_drillhole_data.html">1. Drillhole data: what the Competent Person receives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="b02_domains_and_block_model.html">2. Domains and the block model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c03_compositing_capping_declustering.html">3. Compositing, capping and declustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="d04_spatial_continuity.html">4. Spatial continuity on geological coordinates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="e05_estimation.html">5. Estimation on geological coordinates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="f06_validation.html">6. Validating the estimate against the composites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="g07_simulation.html">7. Simulation and uncertainty</a></li>
+<li class="toctree-l2"><a class="reference internal" href="h08_geological_uncertainty.html">8. Geological uncertainty</a></li>
+<li class="toctree-l2"><a class="reference internal" href="i09_confidence_indicators.html">9. Confidence indicators and drill spacing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j10_classification.html">10. Classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="k11_economic_extraction.html">11. Economic extraction: cut-off and constraining shell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="l12_extrapolation.html">12. Extrapolation of Inferred material</a></li>
+<li class="toctree-l2"><a class="reference internal" href="m13_statement_and_run_record.html">13. The statement and the run record</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">14. Industrial minerals: two products from quality specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="o15_3d_resource_model.html">15. The resource model in 3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p16_anisotropy_and_the_estimate.html">16. Anisotropy and the estimate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="q17_resource_report.html">17. The resource report</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../c_advanced/index.html">Advanced</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/a01_cell_selection.html">Centered Grids for Geophysics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/b02_gravity.html">Forward Gravity Modeling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/d04_topology.html">Analyzing Geomodel Topology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/e05_gradients_and_pytorch.html">Gradients with the PyTorch backend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/f06_finite_faults.html">Finite faults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/g07_field_queries.html">Querying fields without a new solve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/h08_subsurface_io.html">Data exchange with subsurface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/i09_meshes_to_modflow.html">From a GemPy model to a MODFLOW 6 simulation</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">GemPy Tutorials</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Resource estimation and reporting</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">14. Industrial minerals: two products from quality specifications</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-tutorials-g-resource-estimation-n14-industrial-minerals-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="industrial-minerals-two-products-from-quality-specifications">
+<span id="sphx-glr-tutorials-g-resource-estimation-n14-industrial-minerals-py"></span><h1>14. Industrial minerals: two products from quality specifications<a class="headerlink" href="#industrial-minerals-two-products-from-quality-specifications" title="Link to this heading">#</a></h1>
+<p>Industrial minerals are sold to a product specification, so the material is judged on
+several quality variables rather than one grade. This page estimates five oxides of a
+synthetic limestone and marl deposit and derives the cement moduli. It then tests two
+products cell by cell and writes a statement per product. Appendix 4 of the PERC
+Reporting Standard 2021 covers industrial minerals.</p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm gp-requirements docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Requirements</div>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">alpha</span> <span class="sd-sphinx-override sd-badge sd-outline-secondary sd-text-secondary">runs in about 6 s</span>
+<span class="sd-sphinx-override sd-badge sd-outline-secondary sd-text-secondary">maintained in gempy_plugins</span></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"gempy_plugins[resource-reporting,resource-reporting-viz]"</span>
+</pre></div>
+</div>
+<p class="sd-card-text"><strong>Beyond core GemPy:</strong> <code class="docutils literal notranslate"><span class="pre">gempy_plugins</span></code> (drillholes, compositing, block model,
+multivariate estimation and the resource-reporting helpers), <code class="docutils literal notranslate"><span class="pre">gstools</span></code> (variogram
+models and kriging), <code class="docutils literal notranslate"><span class="pre">torch</span></code> (loaded when <code class="docutils literal notranslate"><span class="pre">gempy_plugins</span></code> is imported), <code class="docutils literal notranslate"><span class="pre">scipy</span></code>
+(neighbour searches and connected components), <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> (figures)</p>
+</div>
+</div>
+<div class="tip admonition">
+<p class="admonition-title">So far</p>
+<p>This page stands alone: it does not use <code class="docutils literal notranslate"><span class="pre">copper_project</span></code>. It builds its own deposit
+and estimates with ordinary kriging through GSTools (<code class="docutils literal notranslate"><span class="pre">run_kriging_set</span></code>), not the
+geological-coordinate engine of the copper series. The concepts come from
+<a class="reference internal" href="c03_compositing_capping_declustering.html#sphx-glr-tutorials-g-resource-estimation-c03-compositing-capping-declustering-py"><span class="std std-ref">3. Compositing, capping and declustering</span></a>
+(compositing), <a class="reference internal" href="j10_classification.html#sphx-glr-tutorials-g-resource-estimation-j10-classification-py"><span class="std std-ref">10. Classification</span></a>
+(classification), <a class="reference internal" href="k11_economic_extraction.html#sphx-glr-tutorials-g-resource-estimation-k11-economic-extraction-py"><span class="std std-ref">11. Economic extraction: cut-off and constraining shell</span></a>
+(extraction test) and <a class="reference internal" href="m13_statement_and_run_record.html#sphx-glr-tutorials-g-resource-estimation-m13-statement-and-run-record-py"><span class="std std-ref">13. The statement and the run record</span></a>
+(statement and run record).</p>
+</div>
+<section id="a-standalone-page-and-what-the-helpers-do">
+<h2>A standalone page, and what the helpers do<a class="headerlink" href="#a-standalone-page-and-what-the-helpers-do" title="Link to this heading">#</a></h2>
+<p>This page builds its own deposit and kriges it with GSTools; it does not use the
+copper project. The helpers record evidence for a Competent Person (CP) preparing a
+disclosure oriented to the PERC Reporting Standard 2021 and are <strong>not a compliance
+tool</strong>.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">gstools</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gs</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">colors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ListedColormap</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">lines</span><span class="w"> </span><span class="kn">import</span> <span class="n">Line2D</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">Patch</span><span class="w">
+</span></pre></div></div>
+<p>The plugin imports come next.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="w"> </span><span class="kn">import</span> <span class="n">resource_reporting</span> <span class="k">as</span> <span class="n">rr</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">property_estimation</span><span class="w"> </span><span class="kn">import</span> <span class="n">multivariate</span> <span class="k">as</span> <span class="n">mv</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">property_estimation</span><span class="nn">.</span><span class="nn">block_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">BlockModel</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">property_estimation</span><span class="nn">.</span><span class="nn">compositing</span><span class="w"> </span><span class="kn">import</span> <span class="n">composite</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">property_estimation</span><span class="nn">.</span><span class="nn">domains</span><span class="w"> </span><span class="kn">import</span> <span class="n">compute_domains</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">property_estimation</span><span class="nn">.</span><span class="nn">drillholes</span><span class="w"> </span><span class="kn">import</span> <span class="n">DrillholeSamples</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">property_estimation</span><span class="nn">.</span><span class="nn">kriging</span><span class="w"> </span><span class="kn">import</span> <span class="n">KrigingDomainConfig</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">property_estimation</span><span class="nn">.</span><span class="nn">neighborhood</span><span class="w"> </span><span class="kn">import</span> <span class="n">Neighborhood</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">resource_reporting</span><span class="w"> </span><span class="kn">import</span> <span class="n">rpeee</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">resource_reporting</span><span class="nn">.</span><span class="nn">evaluation</span><span class="nn">.</span><span class="nn">drilling</span><span class="w"> </span><span class="kn">import</span> <span class="n">drill_regular</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">resource_reporting</span><span class="nn">.</span><span class="nn">evaluation</span><span class="nn">.</span><span class="nn">synthetic_truth</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="w">
+</span>    <span class="n">make_quality_truth</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>The series figure section and sample window are shared with the other pages; nothing
+else is.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">resource_reporting</span><span class="nn">.</span><span class="nn">examples</span><span class="nn">.</span><span class="nn">tutorial_project</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="w">
+</span>    <span class="n">SAMPLE_WINDOW_M</span><span class="p">,</span> <span class="n">SECTION</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">resource_reporting</span><span class="nn">.</span><span class="nn">plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">SERIES_COLORS</span><span class="p">,</span> <span class="n">section_slice</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">resource_reporting</span><span class="nn">.</span><span class="nn">standards</span><span class="nn">.</span><span class="nn">perc_2021</span><span class="w"> </span><span class="kn">import</span> <span class="n">format_statement</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">resource_reporting</span><span class="nn">.</span><span class="nn">statement</span><span class="w"> </span><span class="kn">import</span> <span class="n">ResourceStatement</span><span class="w">
+</span><span class="w">
+</span><span class="n">SEED</span> <span class="o">=</span> <span class="mi">2021</span>  <span class="c1"># every random step is keyed by this seed</span><span class="w">
+</span><span class="n">OXIDES</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'</span><span class="s1">CaO</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">MgO</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">SiO2</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Al2O3</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Fe2O3</span><span class="s1">'</span><span class="p">]</span><span class="w">
+</span></pre></div></div>
+</section>
+<section id="a-synthetic-deposit-and-its-drillholes">
+<h2>A synthetic deposit and its drillholes<a class="headerlink" href="#a-synthetic-deposit-and-its-drillholes" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">make_quality_truth</span></code> builds a dipping layer cake: a <strong>marl</strong> unit (clay-rich
+limestone) above a cleaner <strong>limestone</strong>, with basement as waste. Five correlated
+oxide fields fill both units. These are parameters of the synthetic world, unknown to
+the CP. Vertical holes are drilled on a 10 m grid in the west and a 20 m grid in the
+east.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">marl</span><span class="p">,</span> <span class="n">limestone</span><span class="p">,</span> <span class="n">basement</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>     <span class="c1"># (lith id, fault block)</span><span class="w">
+</span><span class="n">quality_variables</span> <span class="o">=</span> <span class="p">{</span>      <span class="c1"># parameters of the synthetic world, unknown to the CP</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">CaO</span><span class="s1">'</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">distribution</span><span class="o">=</span><span class="s1">'</span><span class="s1">normal</span><span class="s1">'</span><span class="p">,</span> <span class="n">mean</span><span class="o">=</span><span class="p">{</span><span class="n">marl</span><span class="p">:</span> <span class="mf">43.0</span><span class="p">,</span> <span class="n">limestone</span><span class="p">:</span> <span class="mf">51.0</span><span class="p">}</span><span class="p">,</span> <span class="n">std</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span><span class="w">
+</span>                <span class="n">unit</span><span class="o">=</span><span class="s1">'</span><span class="s1">%</span><span class="s1">'</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">MgO</span><span class="s1">'</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">distribution</span><span class="o">=</span><span class="s1">'</span><span class="s1">lognormal</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>                <span class="n">mean</span><span class="o">=</span><span class="p">{</span><span class="n">marl</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mf">1.6</span><span class="p">)</span><span class="p">,</span> <span class="n">limestone</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mf">1.5</span><span class="p">)</span><span class="p">}</span><span class="p">,</span> <span class="n">std</span><span class="o">=</span><span class="mf">0.40</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'</span><span class="s1">%</span><span class="s1">'</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">SiO2</span><span class="s1">'</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">distribution</span><span class="o">=</span><span class="s1">'</span><span class="s1">lognormal</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>                 <span class="n">mean</span><span class="o">=</span><span class="p">{</span><span class="n">marl</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mf">12.5</span><span class="p">)</span><span class="p">,</span> <span class="n">limestone</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mf">4.0</span><span class="p">)</span><span class="p">}</span><span class="p">,</span> <span class="n">std</span><span class="o">=</span><span class="mf">0.30</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'</span><span class="s1">%</span><span class="s1">'</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">Al2O3</span><span class="s1">'</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">distribution</span><span class="o">=</span><span class="s1">'</span><span class="s1">lognormal</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>                  <span class="n">mean</span><span class="o">=</span><span class="p">{</span><span class="n">marl</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mf">3.4</span><span class="p">)</span><span class="p">,</span> <span class="n">limestone</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span><span class="p">}</span><span class="p">,</span> <span class="n">std</span><span class="o">=</span><span class="mf">0.30</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'</span><span class="s1">%</span><span class="s1">'</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">Fe2O3</span><span class="s1">'</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">distribution</span><span class="o">=</span><span class="s1">'</span><span class="s1">lognormal</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>                  <span class="n">mean</span><span class="o">=</span><span class="p">{</span><span class="n">marl</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mf">1.7</span><span class="p">)</span><span class="p">,</span> <span class="n">limestone</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span><span class="p">}</span><span class="p">,</span> <span class="n">std</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'</span><span class="s1">%</span><span class="s1">'</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></pre></div></div>
+<p>The oxides are correlated, in the order of <code class="docutils literal notranslate"><span class="pre">OXIDES</span></code>. The truth is built from these
+parameters.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">correlation</span> <span class="o">=</span> <span class="p">[</span><span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.4</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.7</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.6</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.4</span><span class="p">]</span><span class="p">,</span>      <span class="c1"># synthetic world (order of OXIDES)</span><span class="w">
+</span>               <span class="p">[</span><span class="o">-</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>               <span class="p">[</span><span class="o">-</span><span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>               <span class="p">[</span><span class="o">-</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>               <span class="p">[</span><span class="o">-</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]</span><span class="p">]</span><span class="w">
+</span><span class="n">truth</span> <span class="o">=</span> <span class="n">make_quality_truth</span><span class="p">(</span><span class="s1">'</span><span class="s1">dipping</span><span class="s1">'</span><span class="p">,</span> <span class="p">(</span><span class="mi">25</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">25</span><span class="p">)</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">SEED</span><span class="p">,</span> <span class="n">range_m</span><span class="o">=</span><span class="mf">40.</span><span class="p">,</span><span class="w">
+</span>                           <span class="n">anisotropy</span><span class="o">=</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">)</span><span class="p">,</span> <span class="n">variables</span><span class="o">=</span><span class="n">quality_variables</span><span class="p">,</span><span class="w">
+</span>                           <span class="n">correlation</span><span class="o">=</span><span class="n">correlation</span><span class="p">,</span> <span class="n">density_mean</span><span class="o">=</span><span class="mf">2.6</span><span class="p">,</span> <span class="n">density_std</span><span class="o">=</span><span class="mf">0.04</span><span class="p">,</span><span class="w">
+</span>                           <span class="n">density_correlation</span><span class="o">=</span><span class="p">{</span><span class="s1">'</span><span class="s1">CaO</span><span class="s1">'</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">}</span><span class="p">,</span> <span class="n">density_basis</span><span class="o">=</span><span class="s1">'</span><span class="s1">dry</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>                           <span class="n">mineralised_unit</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="s1">upper</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">lower</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">truth</span><span class="o">.</span><span class="n">geo_model</span></a><span class="w">
+</span><span class="c1"># GemPy element colours: marl, limestone, basement</span><span class="w">
+</span><span class="n">unit_colours</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-property reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame.elements_colors" title="gempy.core.data.StructuralFrame.elements_colors"><span class="n">geo_model</span><span class="o">.</span><span class="n">structural_frame</span><span class="o">.</span><span class="n">elements_colors</span></a><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>The drilling campaign adds a little assay noise to the synthetic world. Holes are then
+kept on a 10 m grid in the west and a 20 m grid in the east, and composited to 4 m.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># drilling campaign and synthetic-world noise; not thresholds</span><span class="w">
+</span><span class="n">campaign</span> <span class="o">=</span> <span class="n">drill_regular</span><span class="p">(</span><span class="n">truth</span><span class="p">,</span> <span class="mf">10.</span><span class="p">,</span> <span class="n">sample_length</span><span class="o">=</span><span class="mf">2.</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">SEED</span><span class="p">,</span> <span class="n">azimuth</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">dip</span><span class="o">=</span><span class="o">-</span><span class="mf">90.</span><span class="p">,</span><span class="w">
+</span>                         <span class="n">jitter</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">assay_noise</span><span class="o">=</span><span class="mf">0.03</span><span class="p">)</span><span class="w">
+</span><span class="n">collar</span> <span class="o">=</span> <span class="n">campaign</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s1">'</span><span class="s1">collar</span><span class="s1">'</span><span class="p">]</span><span class="w">
+</span><span class="n">column</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">collar</span><span class="p">[</span><span class="s1">'</span><span class="s1">x</span><span class="s1">'</span><span class="p">]</span> <span class="o">/</span> <span class="mf">10.</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="w">
+</span><span class="n">row</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">collar</span><span class="p">[</span><span class="s1">'</span><span class="s1">y</span><span class="s1">'</span><span class="p">]</span> <span class="o">/</span> <span class="mf">10.</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="w">
+</span><span class="n">kept</span> <span class="o">=</span> <span class="n">collar</span><span class="p">[</span><span class="s1">'</span><span class="s1">hole_id</span><span class="s1">'</span><span class="p">]</span><span class="p">[</span><span class="p">(</span><span class="n">column</span> <span class="o">&lt;</span> <span class="mi">5</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="p">(</span><span class="n">column</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">row</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="n">tables</span> <span class="o">=</span> <span class="p">[</span><span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="s1">'</span><span class="s1">hole_id</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">kept</span><span class="p">)</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">t</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span>          <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="p">(</span><span class="n">collar</span><span class="p">,</span> <span class="n">campaign</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s1">'</span><span class="s1">survey</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">campaign</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s1">'</span><span class="s1">assay</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="n">tables</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'</span><span class="s1">density</span><span class="s1">'</span><span class="p">)</span>      <span class="c1"># density is set per unit below, not estimated</span><span class="w">
+</span><span class="n">samples</span> <span class="o">=</span> <span class="n">DrillholeSamples</span><span class="o">.</span><span class="n">from_tables</span><span class="p">(</span><span class="o">*</span><span class="n">tables</span><span class="p">,</span> <span class="n">domain_column</span><span class="o">=</span><span class="s1">'</span><span class="s1">lith</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="c1"># 4 m composites, CP-defined for this synthetic example</span><span class="w">
+</span><span class="n">composites</span><span class="p">,</span> <span class="n">compositing_report</span> <span class="o">=</span> <span class="n">composite</span><span class="p">(</span><span class="n">samples</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">,</span> <span class="n">min_fraction</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span><span class="w">
+</span>                                           <span class="n">break_on_domain</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">kept</span><span class="p">)</span><span class="si">}</span><span class="s2"> holes; </span><span class="si">{</span><span class="n">compositing_report</span><span class="o">.</span><span class="n">to_evidence</span><span class="p">(</span><span class="p">)</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">summary</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>26 holes; Composited 1300 intervals into 650 composites of 4 m, breaking at logged domain contacts, length weighted; residuals below 0.5 of the length: 0 merged, 0 dropped.
+</pre></div>
+</div>
+</section>
+<section id="estimating-each-oxide">
+<h2>Estimating each oxide<a class="headerlink" href="#estimating-each-oxide" title="Link to this heading">#</a></h2>
+<p>Each oxide is kriged on its own, per unit, with contacts as hard boundaries. There is
+<strong>no co-kriging</strong>: the cross-correlation between oxides is not modelled. The spherical
+variogram and the neighbourhood are assumed here; a real study fits them per oxide
+and per unit. The estimates go to a block model of 4 m cells; as in the copper pages,
+“cell” means one cell of the block model.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">lith_array</span><span class="p">,</span> <span class="n">fault_array</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">compute_domains</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">)</span><span class="w">
+</span><span class="c1"># variogram ranges (m) and nugget share: CP-defined for this synthetic example</span><span class="w">
+</span><span class="n">ranges_m</span><span class="p">,</span> <span class="n">nugget_share</span> <span class="o">=</span> <span class="p">[</span><span class="mf">40.</span><span class="p">,</span> <span class="mf">40.</span><span class="p">,</span> <span class="mf">16.</span><span class="p">]</span><span class="p">,</span> <span class="mf">0.05</span><span class="w">
+</span><span class="c1"># neighbourhood: CP-defined for this synthetic example</span><span class="w">
+</span><span class="n">neighbourhood</span> <span class="o">=</span> <span class="n">Neighborhood</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s1">'</span><span class="s1">n_closest</span><span class="s1">'</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">max_per_hole</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>One kriging configuration per oxide and unit, with the sill taken from the variance
+of the composites of that unit.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">data</span><span class="p">,</span> <span class="n">configs</span> <span class="o">=</span> <span class="p">{</span><span class="p">}</span><span class="p">,</span> <span class="p">{</span><span class="p">}</span><span class="w">
+</span><span class="k">for</span> <span class="n">oxide</span> <span class="ow">in</span> <span class="n">OXIDES</span><span class="p">:</span><span class="w">
+</span>    <span class="n">data</span><span class="p">[</span><span class="n">oxide</span><span class="p">]</span> <span class="o">=</span> <span class="n">composites</span><span class="o">.</span><span class="n">to_conditioning_data</span><span class="p">(</span><span class="n">oxide</span><span class="p">)</span><span class="w">
+</span>    <span class="n">data</span><span class="p">[</span><span class="n">oxide</span><span class="p">]</span><span class="o">.</span><span class="n">assign_domains</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">lith_array</span><span class="p">,</span> <span class="n">fault_array</span><span class="p">)</span><span class="w">
+</span>    <span class="n">configs</span><span class="p">[</span><span class="n">oxide</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="p">}</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">unit</span> <span class="ow">in</span> <span class="p">(</span><span class="n">marl</span><span class="p">,</span> <span class="n">limestone</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">sill</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">oxide</span><span class="p">]</span><span class="o">.</span><span class="n">for_domain</span><span class="p">(</span><span class="n">unit</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>        <span class="n">model</span> <span class="o">=</span> <span class="n">gs</span><span class="o">.</span><span class="n">Spherical</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">var</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">nugget_share</span><span class="p">)</span> <span class="o">*</span> <span class="n">sill</span><span class="p">,</span><span class="w">
+</span>                             <span class="n">nugget</span><span class="o">=</span><span class="n">nugget_share</span> <span class="o">*</span> <span class="n">sill</span><span class="p">,</span> <span class="n">len_scale</span><span class="o">=</span><span class="n">ranges_m</span><span class="p">)</span><span class="w">
+</span>        <span class="n">configs</span><span class="p">[</span><span class="n">oxide</span><span class="p">]</span><span class="p">[</span><span class="n">unit</span><span class="p">]</span> <span class="o">=</span> <span class="n">KrigingDomainConfig</span><span class="p">(</span><span class="w">
+</span>            <span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span> <span class="n">krige_class</span><span class="o">=</span><span class="n">gs</span><span class="o">.</span><span class="n">krige</span><span class="o">.</span><span class="n">Ordinary</span><span class="p">,</span> <span class="n">neighborhood</span><span class="o">=</span><span class="n">neighbourhood</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>Kriging runs for all oxides together, and the block model gets a dry density per unit.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">units</span> <span class="o">=</span> <span class="p">{</span><span class="n">oxide</span><span class="p">:</span> <span class="s1">'</span><span class="s1">%</span><span class="s1">'</span> <span class="k">for</span> <span class="n">oxide</span> <span class="ow">in</span> <span class="n">OXIDES</span><span class="p">}</span><span class="w">
+</span><span class="n">field_set</span> <span class="o">=</span> <span class="n">mv</span><span class="o">.</span><span class="n">run_kriging_set</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">configs</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="n">units</span><span class="p">)</span><span class="w">
+</span><span class="n">block_model</span> <span class="o">=</span> <span class="n">BlockModel</span><span class="o">.</span><span class="n">from_geo_model</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">supersample</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="c1"># t/m3, CP-defined for this synthetic example</span><span class="w">
+</span><span class="n">dry_density</span> <span class="o">=</span> <span class="p">{</span><span class="n">marl</span><span class="p">:</span> <span class="mf">2.45</span><span class="p">,</span> <span class="n">limestone</span><span class="p">:</span> <span class="mf">2.65</span><span class="p">,</span> <span class="n">basement</span><span class="p">:</span> <span class="mf">2.70</span><span class="p">}</span><span class="w">
+</span><span class="n">block_model</span><span class="o">.</span><span class="n">set_density</span><span class="p">(</span><span class="n">dry_density</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">'</span><span class="s1">dry</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>Each oxide map below shows the estimate on one section with the composites near it,
+coloured on the same scale. CaO is high in the limestone; SiO2, Al2O3 and Fe2O3 are
+high in the marl. The contact is sharp because each unit is estimated on its own.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">field_set</span><span class="o">.</span><span class="n">to_block_model</span><span class="p">(</span><span class="n">block_model</span><span class="p">)</span><span class="w">
+</span><span class="n">xyz</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s1">'</span><span class="s1">CaO</span><span class="s1">'</span><span class="p">]</span><span class="o">.</span><span class="n">xyz</span><span class="w">
+</span><span class="n">_</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">section_slice</span><span class="p">(</span><span class="n">block_model</span><span class="p">,</span> <span class="n">block_model</span><span class="o">.</span><span class="n">lith</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="p">,</span> <span class="n">SECTION</span><span class="p">)</span><span class="w">
+</span><span class="c1"># composites near the layer centre</span><span class="w">
+</span><span class="n">near</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">xyz</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">s</span><span class="o">.</span><span class="n">coordinate</span><span class="p">)</span> <span class="o">&lt;</span><span class="o">=</span> <span class="n">SAMPLE_WINDOW_M</span><span class="w">
+</span></pre></div></div>
+<p>Five oxide maps, and the units of the GemPy model in the last panel:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">oxide</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="o">.</span><span class="n">flat</span><span class="p">,</span> <span class="n">OXIDES</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">array</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">section_slice</span><span class="p">(</span><span class="n">block_model</span><span class="p">,</span> <span class="n">block_model</span><span class="o">.</span><span class="n">fields</span><span class="p">[</span><span class="n">oxide</span><span class="p">]</span><span class="p">,</span> <span class="n">SECTION</span><span class="p">)</span><span class="w">
+</span>    <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nanpercentile</span><span class="p">(</span><span class="n">array</span><span class="p">,</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">98</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="n">image</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">array</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'</span><span class="s1">lower</span><span class="s1">'</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">s</span><span class="o">.</span><span class="n">extent</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'</span><span class="s1">viridis</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>                      <span class="n">vmin</span><span class="o">=</span><span class="n">lo</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">hi</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">xyz</span><span class="p">[</span><span class="n">near</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">xyz</span><span class="p">[</span><span class="n">near</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="n">oxide</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="n">near</span><span class="p">]</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'</span><span class="s1">viridis</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>               <span class="n">vmin</span><span class="o">=</span><span class="n">lo</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">hi</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">edgecolors</span><span class="o">=</span><span class="s1">'</span><span class="s1">k</span><span class="s1">'</span><span class="p">,</span> <span class="n">linewidths</span><span class="o">=</span><span class="mf">.4</span><span class="p">)</span><span class="w">
+</span>    <span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">oxide</span><span class="si">}</span><span class="s1"> (%)</span><span class="s1">'</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">.85</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">oxide</span><span class="si">}</span><span class="s1"> estimate</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">lith</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">section_slice</span><span class="p">(</span><span class="n">block_model</span><span class="p">,</span> <span class="n">block_model</span><span class="o">.</span><span class="n">lith</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="p">,</span> <span class="n">SECTION</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">lith</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'</span><span class="s1">lower</span><span class="s1">'</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">s</span><span class="o">.</span><span class="n">extent</span><span class="p">,</span><span class="w">
+</span>                  <span class="n">cmap</span><span class="o">=</span><span class="n">ListedColormap</span><span class="p">(</span><span class="n">unit_colours</span><span class="p">)</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mf">.5</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mf">3.5</span><span class="p">)</span><span class="w">
+</span><span class="n">_</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Estimated oxides, </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">label</span><span class="si">}</span><span class="s2">; </span><span class="s2">&quot;</span><span class="w">
+</span>                 <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">dots are composites within </span><span class="si">{</span><span class="n">SAMPLE_WINDOW_M</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> m</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_n14_industrial_minerals_001.png" srcset="../../_images/sphx_glr_n14_industrial_minerals_001.png" alt="Estimated oxides, section y = 22 m; dots are composites within 6 m, CaO estimate, MgO estimate, SiO2 estimate, Al2O3 estimate, Fe2O3 estimate, Units of the GemPy model" class = "sphx-glr-single-img"/></section>
+<section id="how-the-oxides-relate">
+<h2>How the oxides relate<a class="headerlink" href="#how-the-oxides-relate" title="Link to this heading">#</a></h2>
+<p>The composites show a limestone diluted by clay: CaO falls as SiO2 rises. Much of this
+comes from the contrast between the units. The estimates inherit it from the shared
+holes and the geology, not from a modelled relation. Kriging smooths each oxide, so
+their correlations come out a little stronger. <code class="docutils literal notranslate"><span class="pre">correlation_report</span></code> records both as
+evidence for <code class="docutils literal notranslate"><span class="pre">T1-4.2(iii)</span></code>.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">report</span> <span class="o">=</span> <span class="n">mv</span><span class="o">.</span><span class="n">correlation_report</span><span class="p">(</span><span class="n">composites</span><span class="p">,</span> <span class="n">OXIDES</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="s1">'</span><span class="s1">length</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>                               <span class="n">field_set</span><span class="o">=</span><span class="n">field_set</span><span class="p">)</span><span class="w">
+</span><span class="n">pair</span> <span class="o">=</span> <span class="n">report</span><span class="o">.</span><span class="n">pair</span><span class="p">(</span><span class="s1">'</span><span class="s1">CaO</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">SiO2</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">{</span><span class="s1">'</span><span class="s1">corr(CaO, SiO2)</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="n">pair</span><span class="p">[</span><span class="s1">'</span><span class="s1">pearson</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">pair</span><span class="p">[</span><span class="s1">'</span><span class="s1">estimate_pearson</span><span class="s1">'</span><span class="p">]</span><span class="p">]</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span>             <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="s1">composites</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">estimated cells</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>corr(CaO, SiO2)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>composites</th>
+      <td>-0.88</td>
+    </tr>
+    <tr>
+      <th>estimated cells</th>
+      <td>-0.91</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The composites by unit, and the correlation matrices of the composites and of the
+estimated cells:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="w">
+</span><span class="n">logged</span> <span class="o">=</span> <span class="n">composites</span><span class="o">.</span><span class="n">logged_domain</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">unit</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">colour</span> <span class="ow">in</span> <span class="p">(</span><span class="p">(</span><span class="n">marl</span><span class="p">,</span> <span class="s1">'</span><span class="s1">marl</span><span class="s1">'</span><span class="p">,</span> <span class="n">unit_colours</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                           <span class="p">(</span><span class="n">limestone</span><span class="p">,</span> <span class="s1">'</span><span class="s1">limestone</span><span class="s1">'</span><span class="p">,</span> <span class="n">unit_colours</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">pick</span> <span class="o">=</span> <span class="n">logged</span> <span class="o">==</span> <span class="n">unit</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w">
+</span>    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">composites</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s1">'</span><span class="s1">SiO2</span><span class="s1">'</span><span class="p">]</span><span class="p">[</span><span class="n">pick</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                    <span class="n">composites</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s1">'</span><span class="s1">CaO</span><span class="s1">'</span><span class="p">]</span><span class="p">[</span><span class="n">pick</span><span class="p">]</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="n">colour</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">name</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">SiO2 (</span><span class="s1">%</span><span class="s1">)</span><span class="s1">'</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">CaO (</span><span class="s1">%</span><span class="s1">)</span><span class="s1">'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'</span><span class="s1">Composites by unit</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">matrices</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'</span><span class="s1">Composites</span><span class="s1">'</span><span class="p">:</span> <span class="n">report</span><span class="o">.</span><span class="n">pearson</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Estimated cells</span><span class="s1">'</span><span class="p">:</span> <span class="n">report</span><span class="o">.</span><span class="n">estimate_pearson</span><span class="p">}</span><span class="w">
+</span><span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">matrix</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="p">]</span><span class="p">,</span> <span class="n">matrices</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">image</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'</span><span class="s1">RdBu_r</span><span class="s1">'</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="s1">Pearson correlation: </span><span class="si">{</span><span class="n">title</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">_</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="p">]</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">Pearson correlation (-)</span><span class="s1">'</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">.85</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_n14_industrial_minerals_002.png" srcset="../../_images/sphx_glr_n14_industrial_minerals_002.png" alt="Composites by unit, Pearson correlation: Composites, Pearson correlation: Estimated cells" class = "sphx-glr-single-img"/></section>
+<section id="derived-ratios-the-cement-moduli">
+<h2>Derived ratios: the cement moduli<a class="headerlink" href="#derived-ratios-the-cement-moduli" title="Link to this heading">#</a></h2>
+<p>The lime saturation factor (LSF) and silica modulus (SM) are ratios of oxides (an
+industry convention, used for illustration only). Ratios are <strong>not additive</strong>: the LSF
+of a stockpile is not the tonnage-weighted mean of cell LSF values. <code class="docutils literal notranslate"><span class="pre">derive</span></code> marks
+them so, and their variance is NaN: without cross-covariances it cannot be given.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">field_set</span><span class="o">.</span><span class="n">derive</span><span class="p">(</span><span class="s1">'</span><span class="s1">LSF</span><span class="s1">'</span><span class="p">,</span> <span class="n">mv</span><span class="o">.</span><span class="n">lime_saturation_factor</span><span class="p">,</span> <span class="p">[</span><span class="s1">'</span><span class="s1">CaO</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">SiO2</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Al2O3</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Fe2O3</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                 <span class="n">additive</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'</span><span class="s1">%</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>                 <span class="n">description</span><span class="o">=</span><span class="s1">'</span><span class="s1">100 CaO / (2.8 SiO2 + 1.18 Al2O3 + 0.65 Fe2O3)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">field_set</span><span class="o">.</span><span class="n">derive</span><span class="p">(</span><span class="s1">'</span><span class="s1">SM</span><span class="s1">'</span><span class="p">,</span> <span class="n">mv</span><span class="o">.</span><span class="n">silica_modulus</span><span class="p">,</span> <span class="p">[</span><span class="s1">'</span><span class="s1">SiO2</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Al2O3</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Fe2O3</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                 <span class="n">additive</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'</span><span class="s1">-</span><span class="s1">'</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s1">'</span><span class="s1">SiO2 / (Al2O3 + Fe2O3)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">field_set</span><span class="o">.</span><span class="n">to_block_model</span><span class="p">(</span><span class="n">block_model</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>Both moduli on the section:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">unit</span> <span class="ow">in</span> <span class="p">(</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="s1">'</span><span class="s1">LSF</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">%</span><span class="s1">'</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">,</span> <span class="s1">'</span><span class="s1">SM</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">-</span><span class="s1">'</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">array</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">section_slice</span><span class="p">(</span><span class="n">block_model</span><span class="p">,</span> <span class="n">block_model</span><span class="o">.</span><span class="n">fields</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="p">,</span> <span class="n">SECTION</span><span class="p">)</span><span class="w">
+</span>    <span class="n">image</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">array</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'</span><span class="s1">lower</span><span class="s1">'</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">s</span><span class="o">.</span><span class="n">extent</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'</span><span class="s1">magma</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>    <span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1"> (</span><span class="si">{</span><span class="n">unit</span><span class="si">}</span><span class="s1">)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1"> per cell, </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">label</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">x (m)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">_</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'</span><span class="s1">z (m)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_n14_industrial_minerals_003.png" srcset="../../_images/sphx_glr_n14_industrial_minerals_003.png" alt="LSF per cell, section y = 22 m, SM per cell, section y = 22 m" class = "sphx-glr-single-img"/></section>
+<section id="two-products-limit-by-limit">
+<h2>Two products, limit by limit<a class="headerlink" href="#two-products-limit-by-limit" title="Link to this heading">#</a></h2>
+<p>Two products are tested on every cell (limits CP-defined for this synthetic example):
+<strong>high-calcium limestone</strong> (priority 1) and <strong>raw-mix feed</strong> (priority 2). Both use
+the <code class="docutils literal notranslate"><span class="pre">'as-mined'</span></code> basis: in situ quality, no processing. The test is cell by cell,
+so blending is ignored. First, each limit on its own.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># Limits and priorities: CP-defined for this synthetic example</span><span class="w">
+</span><span class="n">products</span> <span class="o">=</span> <span class="p">[</span><span class="w">
+</span>    <span class="n">rpeee</span><span class="o">.</span><span class="n">QualitySpec</span><span class="p">(</span><span class="s1">'</span><span class="s1">high-calcium limestone</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>                      <span class="n">limits</span><span class="o">=</span><span class="p">{</span><span class="s1">'</span><span class="s1">CaO</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="mf">50.0</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span><span class="p">,</span> <span class="s1">'</span><span class="s1">MgO</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                              <span class="s1">'</span><span class="s1">SiO2</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">)</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span>                      <span class="n">priority</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">'</span><span class="s1">as-mined</span><span class="s1">'</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">rpeee</span><span class="o">.</span><span class="n">QualitySpec</span><span class="p">(</span><span class="s1">'</span><span class="s1">raw-mix feed</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>                      <span class="n">limits</span><span class="o">=</span><span class="p">{</span><span class="s1">'</span><span class="s1">CaO</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="mf">42.0</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span><span class="p">,</span> <span class="s1">'</span><span class="s1">MgO</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                              <span class="s1">'</span><span class="s1">LSF</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="mf">90.0</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span><span class="p">,</span> <span class="s1">'</span><span class="s1">SM</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="mf">2.0</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span>                      <span class="n">priority</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">'</span><span class="s1">as-mined</span><span class="s1">'</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">]</span><span class="w">
+</span><span class="n">quality</span> <span class="o">=</span> <span class="n">rpeee</span><span class="o">.</span><span class="n">apply_quality_specs</span><span class="p">(</span><span class="n">block_model</span><span class="p">,</span> <span class="n">products</span><span class="p">)</span><span class="w">
+</span><span class="n">material</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">block_model</span><span class="o">.</span><span class="n">fields</span><span class="p">[</span><span class="s1">'</span><span class="s1">CaO</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span>    <span class="c1"># cells of marl or limestone</span><span class="w">
+</span></pre></div></div>
+<p>Each limit is a pass-or-fail map. A missing value (NaN) fails, as in
+<code class="docutils literal notranslate"><span class="pre">QualitySpec.passes</span></code>.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">tests</span> <span class="o">=</span> <span class="p">{</span><span class="p">}</span><span class="w">
+</span><span class="k">for</span> <span class="n">spec</span> <span class="ow">in</span> <span class="n">products</span><span class="p">:</span><span class="w">
+</span>    <span class="n">tests</span><span class="p">[</span><span class="n">spec</span><span class="o">.</span><span class="n">product</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">variable</span><span class="p">,</span> <span class="p">(</span><span class="n">lower</span><span class="p">,</span> <span class="n">upper</span><span class="p">)</span> <span class="ow">in</span> <span class="n">spec</span><span class="o">.</span><span class="n">limits</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">values</span> <span class="o">=</span> <span class="n">block_model</span><span class="o">.</span><span class="n">fields</span><span class="p">[</span><span class="n">variable</span><span class="p">]</span><span class="w">
+</span>        <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">invalid</span><span class="o">=</span><span class="s1">'</span><span class="s1">ignore</span><span class="s1">'</span><span class="p">)</span><span class="p">:</span>        <span class="c1"># one-sided limits here</span><span class="w">
+</span>            <span class="n">ok</span> <span class="o">=</span> <span class="n">values</span> <span class="o">&gt;</span><span class="o">=</span> <span class="n">lower</span> <span class="k">if</span> <span class="n">lower</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">values</span> <span class="o">&lt;</span><span class="o">=</span> <span class="n">upper</span><span class="w">
+</span>        <span class="n">sign</span><span class="p">,</span> <span class="n">limit</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'</span><span class="s1">&gt;=</span><span class="s1">'</span><span class="p">,</span> <span class="n">lower</span><span class="p">)</span> <span class="k">if</span> <span class="n">lower</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">(</span><span class="s1">'</span><span class="s1">&lt;=</span><span class="s1">'</span><span class="p">,</span> <span class="n">upper</span><span class="p">)</span><span class="w">
+</span>        <span class="n">tests</span><span class="p">[</span><span class="n">spec</span><span class="o">.</span><span class="n">product</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">variable</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">sign</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">limit</span><span class="si">:</span><span class="s1">g</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="n">ok</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>A cell passes a product when it passes every limit. The count below is checked against
+the plugin’s own record.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">for</span> <span class="n">spec</span> <span class="ow">in</span> <span class="n">products</span><span class="p">:</span><span class="w">
+</span>    <span class="n">every</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logical_and</span><span class="o">.</span><span class="n">reduce</span><span class="p">(</span><span class="p">[</span><span class="n">ok</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">ok</span> <span class="ow">in</span> <span class="n">tests</span><span class="p">[</span><span class="n">spec</span><span class="o">.</span><span class="n">product</span><span class="p">]</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="k">assert</span> <span class="n">every</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span> <span class="o">==</span> <span class="n">quality</span><span class="o">.</span><span class="n">record</span><span class="p">[</span><span class="s1">'</span><span class="s1">cells_meeting_limits</span><span class="s1">'</span><span class="p">]</span><span class="p">[</span><span class="n">spec</span><span class="o">.</span><span class="n">product</span><span class="p">]</span><span class="w">
+</span>    <span class="n">padding</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="mi">4</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">tests</span><span class="p">[</span><span class="n">spec</span><span class="o">.</span><span class="n">product</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">tests</span><span class="p">[</span><span class="n">spec</span><span class="o">.</span><span class="n">product</span><span class="p">]</span> <span class="o">+</span><span class="o">=</span> <span class="n">padding</span> <span class="o">+</span> <span class="p">[</span><span class="p">(</span><span class="s1">'</span><span class="s1">all limits pass</span><span class="s1">'</span><span class="p">,</span> <span class="n">every</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">{</span><span class="s1">'</span><span class="s1">meeting the specification</span><span class="s1">'</span><span class="p">:</span> <span class="n">quality</span><span class="o">.</span><span class="n">record</span><span class="p">[</span><span class="s1">'</span><span class="s1">cells_meeting_limits</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>              <span class="s1">'</span><span class="s1">assigned by priority</span><span class="s1">'</span><span class="p">:</span> <span class="n">quality</span><span class="o">.</span><span class="n">record</span><span class="p">[</span><span class="s1">'</span><span class="s1">assigned_cells</span><span class="s1">'</span><span class="p">]</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>meeting the specification</th>
+      <th>assigned by priority</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>high-calcium limestone</th>
+      <td>1247</td>
+      <td>1247</td>
+    </tr>
+    <tr>
+      <th>raw-mix feed</th>
+      <td>2997</td>
+      <td>1892</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>Each limit, and all limits together, on the section; one row per product:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">pass_fail</span> <span class="o">=</span> <span class="n">ListedColormap</span><span class="p">(</span><span class="p">[</span><span class="s1">'</span><span class="s1">#dddddd</span><span class="s1">'</span><span class="p">,</span> <span class="n">SERIES_COLORS</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">ax_row</span><span class="p">,</span> <span class="n">spec</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="n">products</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">test</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">ax_row</span><span class="p">,</span> <span class="n">tests</span><span class="p">[</span><span class="n">spec</span><span class="o">.</span><span class="n">product</span><span class="p">]</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="k">if</span> <span class="n">test</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span><span class="w">
+</span>            <span class="n">ax</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>            <span class="k">continue</span><span class="w">
+</span>        <span class="n">passed</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">material</span><span class="p">,</span> <span class="n">test</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span><span class="w">
+</span>        <span class="n">array</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">section_slice</span><span class="p">(</span><span class="n">block_model</span><span class="p">,</span> <span class="n">passed</span><span class="p">,</span> <span class="n">SECTION</span><span class="p">)</span><span class="w">
+</span>        <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">array</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'</span><span class="s1">lower</span><span class="s1">'</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">s</span><span class="o">.</span><span class="n">extent</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">pass_fail</span><span class="p">,</span><span class="w">
+</span>                  <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span>        <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">test</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax_row</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">spec</span><span class="o">.</span><span class="n">product</span><span class="si">}</span><span class="se">\n</span><span class="s1">z (m)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="s1">Cells passing each limit (green) or failing (grey), </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">label</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_n14_industrial_minerals_004.png" srcset="../../_images/sphx_glr_n14_industrial_minerals_004.png" alt="Cells passing each limit (green) or failing (grey), section y = 22 m, CaO >= 50, MgO <= 2.5, SiO2 <= 5, all limits pass, CaO >= 42, MgO <= 3, LSF >= 90, SM >= 2, all limits pass" class = "sphx-glr-single-img"/></section>
+<section id="product-per-cell-then-the-extraction-test">
+<h2>Product per cell, then the extraction test<a class="headerlink" href="#product-per-cell-then-the-extraction-test" title="Link to this heading">#</a></h2>
+<p>A cell meeting both specifications goes to priority 1. Two more steps follow, both
+CP-defined for this synthetic example. A permitted area leaves out the easternmost
+10 m, and a minimum contiguous volume of 2000 m3 applies to each product.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">permitted</span> <span class="o">=</span> <span class="n">rpeee</span><span class="o">.</span><span class="n">licence_mask</span><span class="p">(</span><span class="w">
+</span>    <span class="n">block_model</span><span class="p">,</span> <span class="p">[</span><span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="mf">90.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="mf">90.</span><span class="p">,</span> <span class="mf">40.</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">40.</span><span class="p">]</span><span class="p">]</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'</span><span class="s1">permitted area</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>    <span class="n">basis</span><span class="o">=</span><span class="s1">'</span><span class="s1">synthetic permitted area (CP-defined for this synthetic example)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">in_permit</span> <span class="o">=</span> <span class="n">rpeee</span><span class="o">.</span><span class="n">combine</span><span class="p">(</span><span class="n">quality</span><span class="p">,</span> <span class="n">permitted</span><span class="p">)</span><span class="w">
+</span><span class="n">parts</span> <span class="o">=</span> <span class="p">{</span><span class="n">spec</span><span class="o">.</span><span class="n">product</span><span class="p">:</span> <span class="n">rpeee</span><span class="o">.</span><span class="n">min_contiguous_volume</span><span class="p">(</span><span class="w">
+</span>             <span class="n">in_permit</span><span class="o">.</span><span class="n">product_id</span> <span class="o">==</span> <span class="n">k</span><span class="p">,</span> <span class="n">block_model</span><span class="p">,</span> <span class="n">volume_m3</span><span class="o">=</span><span class="mf">2000.</span><span class="p">,</span><span class="w">
+</span>             <span class="n">connectivity</span><span class="o">=</span><span class="s1">'</span><span class="s1">face</span><span class="s1">'</span><span class="p">)</span>         <span class="c1"># CP-defined for this synthetic example</span><span class="w">
+</span>         <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">spec</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">products</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span></pre></div></div>
+<p>The parts of both products are merged into one contiguity step, and the extraction
+combines the three steps. The table counts the cells kept after each step.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">contiguity</span> <span class="o">=</span> <span class="n">rpeee</span><span class="o">.</span><span class="n">from_mask</span><span class="p">(</span><span class="w">
+</span>    <span class="n">np</span><span class="o">.</span><span class="n">logical_or</span><span class="o">.</span><span class="n">reduce</span><span class="p">(</span><span class="p">[</span><span class="n">part</span><span class="o">.</span><span class="n">mask</span> <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">parts</span><span class="o">.</span><span class="n">values</span><span class="p">(</span><span class="p">)</span><span class="p">]</span><span class="p">)</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="s1">'</span><span class="s1">contiguity</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>    <span class="n">basis</span><span class="o">=</span><span class="s1">'</span><span class="s1">minimum contiguous volume, applied to each product separately</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>    <span class="n">parameters</span><span class="o">=</span><span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">part</span><span class="o">.</span><span class="n">record</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">parts</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="n">extraction</span> <span class="o">=</span> <span class="n">rpeee</span><span class="o">.</span><span class="n">combine</span><span class="p">(</span><span class="n">quality</span><span class="p">,</span> <span class="n">permitted</span><span class="p">,</span> <span class="n">contiguity</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">extraction</span><span class="o">.</span><span class="n">record</span><span class="p">[</span><span class="s1">'</span><span class="s1">step_retained_cells</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'</span><span class="s1">cells retained</span><span class="s1">'</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>cells retained</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>quality</th>
+      <td>3139</td>
+    </tr>
+    <tr>
+      <th>permitted area</th>
+      <td>5500</td>
+    </tr>
+    <tr>
+      <th>contiguity</th>
+      <td>2788</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The product of every cell, before and after the permit and contiguity steps:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">colours</span> <span class="o">=</span> <span class="n">ListedColormap</span><span class="p">(</span><span class="p">[</span><span class="s1">'</span><span class="s1">#dddddd</span><span class="s1">'</span><span class="p">,</span> <span class="n">SERIES_COLORS</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">,</span> <span class="n">SERIES_COLORS</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><span class="n">results</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'</span><span class="s1">Quality test only</span><span class="s1">'</span><span class="p">:</span> <span class="n">quality</span><span class="p">,</span> <span class="s1">'</span><span class="s1">After permit and contiguity</span><span class="s1">'</span><span class="p">:</span> <span class="n">extraction</span><span class="p">}</span><span class="w">
+</span><span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">product</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">mask</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">product_id</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="mf">1.</span><span class="w">
+</span>    <span class="n">array</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">section_slice</span><span class="p">(</span><span class="n">block_model</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">material</span><span class="p">,</span> <span class="n">product</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span><span class="p">,</span> <span class="n">SECTION</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">array</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'</span><span class="s1">lower</span><span class="s1">'</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">s</span><span class="o">.</span><span class="n">extent</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">colours</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="o">-</span><span class="mf">.5</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mf">2.5</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">x (m)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mf">90.</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">k</span><span class="s1">'</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">'</span><span class="s1">--</span><span class="s1">'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="n">_</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="s1">Product per cell, </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">label</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_n14_industrial_minerals_005.png" srcset="../../_images/sphx_glr_n14_industrial_minerals_005.png" alt="Product per cell, section y = 22 m, Quality test only, After permit and contiguity" class = "sphx-glr-single-img"/></section>
+<section id="classification">
+<h2>Classification<a class="headerlink" href="#classification" title="Link to this heading">#</a></h2>
+<p>All oxides were assayed on the same intervals, so geometric indicators serve every
+estimate. We use the distances to the nearest composite and to the third nearest
+hole. The field set also holds a kriging variance for each oxide. We choose not to
+use it here: five variances could give five conflicting rules. The rules are
+CP-defined for this synthetic example. The classification page explains them
+(<a class="reference internal" href="j10_classification.html#sphx-glr-tutorials-g-resource-estimation-j10-classification-py"><span class="std std-ref">10. Classification</span></a>).</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">indicators</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">compute_indicators</span><span class="p">(</span><span class="n">block_model</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="s1">'</span><span class="s1">CaO</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">(</span><span class="n">marl</span><span class="p">,</span> <span class="n">limestone</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                                   <span class="n">nth_hole</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>   <span class="c1"># CP-defined for this synthetic example</span><span class="w">
+</span><span class="n">rules</span> <span class="o">=</span> <span class="p">{</span>    <span class="c1"># m, CP-defined for this synthetic example</span><span class="w">
+</span>    <span class="n">rr</span><span class="o">.</span><span class="n">Category</span><span class="o">.</span><span class="n">MEASURED</span><span class="p">:</span> <span class="p">[</span><span class="n">rr</span><span class="o">.</span><span class="n">Rule</span><span class="p">(</span><span class="s1">'</span><span class="s1">dist_nth_hole</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">&lt;=</span><span class="s1">'</span><span class="p">,</span> <span class="mf">12.0</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                           <span class="n">rr</span><span class="o">.</span><span class="n">Rule</span><span class="p">(</span><span class="s1">'</span><span class="s1">dist_nearest</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">&lt;=</span><span class="s1">'</span><span class="p">,</span> <span class="mf">7.0</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">rr</span><span class="o">.</span><span class="n">Category</span><span class="o">.</span><span class="n">INDICATED</span><span class="p">:</span> <span class="p">[</span><span class="n">rr</span><span class="o">.</span><span class="n">Rule</span><span class="p">(</span><span class="s1">'</span><span class="s1">dist_nth_hole</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">&lt;=</span><span class="s1">'</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">rr</span><span class="o">.</span><span class="n">Category</span><span class="o">.</span><span class="n">INFERRED</span><span class="p">:</span> <span class="p">[</span><span class="n">rr</span><span class="o">.</span><span class="n">Rule</span><span class="p">(</span><span class="s1">'</span><span class="s1">dist_nearest</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">&lt;=</span><span class="s1">'</span><span class="p">,</span> <span class="mf">25.0</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></pre></div></div>
+<p>The criteria add a rationale and one smoothing pass. The categories are then
+assigned and drawn on the section:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">criteria</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">ClassificationCriteria</span><span class="p">(</span><span class="w">
+</span>    <span class="n">rules</span><span class="o">=</span><span class="n">rules</span><span class="p">,</span><span class="w">
+</span>    <span class="n">rationale</span><span class="o">=</span><span class="p">(</span><span class="s1">'</span><span class="s1">Synthetic example: drill density by the distance to the third nearest </span><span class="s1">'</span><span class="w">
+</span>               <span class="s1">'</span><span class="s1">hole and the nearest composite.</span><span class="s1">'</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">convention_label</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fallback</span><span class="o">=</span><span class="n">rr</span><span class="o">.</span><span class="n">Category</span><span class="o">.</span><span class="n">UNCLASSIFIED</span><span class="p">,</span><span class="w">
+</span>    <span class="c1"># one majority-filter pass over face neighbours: CP-defined for this example</span><span class="w">
+</span>    <span class="n">smoothing</span><span class="o">=</span><span class="n">rr</span><span class="o">.</span><span class="n">Smoothing</span><span class="p">(</span><span class="p">(</span><span class="n">rr</span><span class="o">.</span><span class="n">MajorityFilter</span><span class="p">(</span><span class="n">connectivity</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">passes</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="w">
+</span>                                              <span class="n">include_unclassified</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="p">,</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">classification</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">assign_categories</span><span class="p">(</span><span class="n">indicators</span><span class="p">,</span> <span class="n">criteria</span><span class="p">,</span> <span class="n">block_model</span><span class="o">=</span><span class="n">block_model</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">plot_categories_section</span><span class="p">(</span><span class="n">classification</span><span class="p">,</span> <span class="n">block_model</span><span class="p">,</span> <span class="n">section</span><span class="o">=</span><span class="n">SECTION</span><span class="p">,</span><span class="w">
+</span>                                    <span class="n">samples</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="s1">'</span><span class="s1">CaO</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">sample_window</span><span class="o">=</span><span class="n">SAMPLE_WINDOW_M</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_n14_industrial_minerals_006.png" srcset="../../_images/sphx_glr_n14_industrial_minerals_006.png" alt="Categories under convention 'CP-defined', section y = 22 m" class = "sphx-glr-single-img"/></section>
+<section id="statement-per-product">
+<h2>Statement per product<a class="headerlink" href="#statement-per-product" title="Link to this heading">#</a></h2>
+<p>The statement reports classified cells that pass every step, split by category,
+unit and product, with tonnage-weighted oxide qualities. Asking for LSF is
+<strong>refused</strong>: a weighted mean of cell ratios is not the ratio of the material.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">how</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">reference_point</span><span class="o">=</span><span class="s1">'</span><span class="s1">in situ, as-mined quality (no processing)</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>           <span class="n">density_basis</span><span class="o">=</span><span class="s1">'</span><span class="s1">dry</span><span class="s1">'</span><span class="p">,</span> <span class="n">by</span><span class="o">=</span><span class="p">(</span><span class="s1">'</span><span class="s1">category</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">domain</span><span class="s1">'</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>           <span class="n">domains</span><span class="o">=</span><span class="p">{</span><span class="s1">'</span><span class="s1">marl</span><span class="s1">'</span><span class="p">:</span> <span class="n">marl</span><span class="p">,</span> <span class="s1">'</span><span class="s1">limestone</span><span class="s1">'</span><span class="p">:</span> <span class="n">limestone</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="k">try</span><span class="p">:</span><span class="w">
+</span>    <span class="n">rr</span><span class="o">.</span><span class="n">build_statement</span><span class="p">(</span><span class="n">block_model</span><span class="p">,</span> <span class="n">classification</span><span class="p">,</span> <span class="n">extraction</span><span class="p">,</span><span class="w">
+</span>                       <span class="p">{</span><span class="s1">'</span><span class="s1">CaO</span><span class="s1">'</span><span class="p">:</span> <span class="s1">'</span><span class="s1">%</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">LSF</span><span class="s1">'</span><span class="p">:</span> <span class="s1">'</span><span class="s1">%</span><span class="s1">'</span><span class="p">}</span><span class="p">,</span> <span class="o">*</span><span class="o">*</span><span class="n">how</span><span class="p">)</span><span class="w">
+</span><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="s1">refused as expected:</span><span class="s1">'</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span><span class="w">
+</span><span class="n">statement</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">build_statement</span><span class="p">(</span><span class="n">block_model</span><span class="p">,</span> <span class="n">classification</span><span class="p">,</span> <span class="n">extraction</span><span class="p">,</span> <span class="n">units</span><span class="p">,</span> <span class="o">*</span><span class="o">*</span><span class="n">how</span><span class="p">)</span><span class="w">
+</span><span class="n">names</span> <span class="o">=</span> <span class="n">extraction</span><span class="o">.</span><span class="n">record</span><span class="p">[</span><span class="s1">'</span><span class="s1">products</span><span class="s1">'</span><span class="p">]</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>refused as expected: variable 'LSF' is not mass-additive (block_model.metadata marks it non-additive); a tonnage-weighted mean of its cell values would misstate it. Tabulate its additive components and evaluate it per row with multivariate.aggregate_derived
+</pre></div>
+</div>
+<p>One row per category, unit and product, with the LSF of the row and the mean LSF of
+its cells:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span><span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">statement</span><span class="o">.</span><span class="n">rows</span><span class="p">:</span><span class="w">
+</span>    <span class="n">unit</span> <span class="o">=</span> <span class="n">marl</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">domain</span> <span class="o">==</span> <span class="s1">'</span><span class="s1">marl</span><span class="s1">'</span> <span class="k">else</span> <span class="n">limestone</span><span class="w">
+</span>    <span class="n">cells</span> <span class="o">=</span> <span class="p">(</span><span class="n">extraction</span><span class="o">.</span><span class="n">mask</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">classification</span><span class="o">.</span><span class="n">category</span> <span class="o">==</span> <span class="n">r</span><span class="o">.</span><span class="n">category</span><span class="o">.</span><span class="n">code</span><span class="p">)</span><span class="w">
+</span>             <span class="o">&amp;</span> <span class="p">(</span><span class="n">extraction</span><span class="o">.</span><span class="n">product_id</span> <span class="o">==</span> <span class="n">names</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">product</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">in_unit</span> <span class="o">=</span> <span class="n">cells</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">block_model</span><span class="o">.</span><span class="n">domain_volume_fraction</span><span class="p">(</span><span class="n">unit</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="w">
+</span>    <span class="n">moduli</span> <span class="o">=</span> <span class="n">mv</span><span class="o">.</span><span class="n">aggregate_derived</span><span class="p">(</span><span class="n">field_set</span><span class="p">,</span> <span class="n">block_model</span><span class="p">,</span> <span class="n">in_unit</span><span class="p">,</span><span class="w">
+</span>                                  <span class="p">[</span><span class="s1">'</span><span class="s1">LSF</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">SM</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">unit</span><span class="p">)</span><span class="w">
+</span>    <span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">moduli</span><span class="o">.</span><span class="n">tonnes</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">tonnes</span><span class="p">)</span>    <span class="c1"># the same cells as the statement row</span><span class="w">
+</span>    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="p">{</span><span class="s1">'</span><span class="s1">category</span><span class="s1">'</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">category</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="s1">'</span><span class="s1">unit</span><span class="s1">'</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">domain</span><span class="p">,</span> <span class="s1">'</span><span class="s1">product</span><span class="s1">'</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">product</span><span class="p">,</span><span class="w">
+</span>                 <span class="s1">'</span><span class="s1">tonnes</span><span class="s1">'</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">tonnes</span><span class="p">,</span> <span class="s1">'</span><span class="s1">CaO (</span><span class="s1">%</span><span class="s1">)</span><span class="s1">'</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">grades</span><span class="p">[</span><span class="s1">'</span><span class="s1">CaO</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                 <span class="s1">'</span><span class="s1">LSF</span><span class="s1">'</span><span class="p">:</span> <span class="n">moduli</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="s1">'</span><span class="s1">LSF</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                 <span class="s1">'</span><span class="s1">LSF, mean of cells</span><span class="s1">'</span><span class="p">:</span> <span class="n">moduli</span><span class="o">.</span><span class="n">mean_of_cell_values</span><span class="p">[</span><span class="s1">'</span><span class="s1">LSF</span><span class="s1">'</span><span class="p">]</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="p">{</span><span class="s1">'</span><span class="s1">tonnes</span><span class="s1">'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'</span><span class="s1">CaO (</span><span class="s1">%</span><span class="s1">)</span><span class="s1">'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'</span><span class="s1">LSF</span><span class="s1">'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span><span class="w">
+</span>                          <span class="s1">'</span><span class="s1">LSF, mean of cells</span><span class="s1">'</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>category</th>
+      <th>unit</th>
+      <th>product</th>
+      <th>tonnes</th>
+      <th>CaO (%)</th>
+      <th>LSF</th>
+      <th>LSF, mean of cells</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Measured</td>
+      <td>marl</td>
+      <td>raw-mix feed</td>
+      <td>106467.0</td>
+      <td>44.7</td>
+      <td>115.9</td>
+      <td>118.5</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Measured</td>
+      <td>limestone</td>
+      <td>high-calcium limestone</td>
+      <td>83104.0</td>
+      <td>51.7</td>
+      <td>465.2</td>
+      <td>480.6</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Measured</td>
+      <td>limestone</td>
+      <td>raw-mix feed</td>
+      <td>44605.0</td>
+      <td>49.3</td>
+      <td>304.3</td>
+      <td>312.6</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Indicated</td>
+      <td>marl</td>
+      <td>raw-mix feed</td>
+      <td>65542.0</td>
+      <td>44.3</td>
+      <td>119.1</td>
+      <td>122.5</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Indicated</td>
+      <td>limestone</td>
+      <td>high-calcium limestone</td>
+      <td>79882.0</td>
+      <td>52.5</td>
+      <td>459.8</td>
+      <td>471.1</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>Indicated</td>
+      <td>limestone</td>
+      <td>raw-mix feed</td>
+      <td>18995.0</td>
+      <td>50.9</td>
+      <td>302.7</td>
+      <td>307.3</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>Inferred</td>
+      <td>marl</td>
+      <td>raw-mix feed</td>
+      <td>16307.0</td>
+      <td>43.6</td>
+      <td>114.9</td>
+      <td>119.3</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>Inferred</td>
+      <td>limestone</td>
+      <td>high-calcium limestone</td>
+      <td>33411.0</td>
+      <td>53.2</td>
+      <td>463.3</td>
+      <td>472.3</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>Inferred</td>
+      <td>limestone</td>
+      <td>raw-mix feed</td>
+      <td>9158.0</td>
+      <td>53.2</td>
+      <td>303.2</td>
+      <td>304.8</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The moduli above are recomputed from the aggregated oxides (<code class="docutils literal notranslate"><span class="pre">aggregate_derived</span></code>).
+The mean of the cell values differs, which is why it is never reported. Each product
+gets its own rounded table, so tonnes of different products are never added together.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">note</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'</span><span class="s1">Tonnes and qualities are in situ and as mined (dry basis); no processing or </span><span class="s1">'</span><span class="w">
+</span>       <span class="s1">'</span><span class="s1">saleable-product yield is applied. Product limits were tested cell by cell, </span><span class="s1">'</span><span class="w">
+</span>       <span class="s1">'</span><span class="s1">without blending.</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">statements</span> <span class="o">=</span> <span class="p">{</span><span class="p">}</span><span class="w">
+</span><span class="k">for</span> <span class="n">product</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span><span class="w">
+</span>    <span class="n">product_rows</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">statement</span><span class="o">.</span><span class="n">rows</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">product</span> <span class="o">==</span> <span class="n">product</span><span class="p">]</span><span class="w">
+</span>    <span class="k">if</span> <span class="n">product_rows</span><span class="p">:</span><span class="w">
+</span>        <span class="c1"># 3 and 2 significant figures: an industry convention, used for</span><span class="w">
+</span>        <span class="c1"># illustration only</span><span class="w">
+</span>        <span class="n">table</span> <span class="o">=</span> <span class="n">format_statement</span><span class="p">(</span><span class="w">
+</span>            <span class="n">ResourceStatement</span><span class="o">.</span><span class="n">from_rows</span><span class="p">(</span><span class="n">product_rows</span><span class="p">,</span> <span class="n">metadata</span><span class="o">=</span><span class="n">statement</span><span class="o">.</span><span class="n">metadata</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>            <span class="n">sf</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">inferred_sf</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">(</span><span class="s1">'</span><span class="s1">tonnes</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">grades</span><span class="s1">'</span><span class="p">)</span><span class="p">,</span> <span class="n">value_label</span><span class="o">=</span><span class="s1">'</span><span class="s1">quality</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>            <span class="n">notes</span><span class="o">=</span><span class="p">[</span><span class="n">note</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>        <span class="n">statements</span><span class="p">[</span><span class="n">product</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">table</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">statements</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="s1">Product</span><span class="s1">'</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th></th>
+      <th>Category</th>
+      <th>Domain</th>
+      <th>Product</th>
+      <th>Tonnes</th>
+      <th>CaO quality</th>
+      <th>MgO quality</th>
+      <th>SiO2 quality</th>
+      <th>Al2O3 quality</th>
+      <th>Fe2O3 quality</th>
+    </tr>
+    <tr>
+      <th>Product</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th rowspan="4" valign="top">high-calcium limestone</th>
+      <th>0</th>
+      <td>Measured</td>
+      <td>limestone</td>
+      <td>high-calcium limestone</td>
+      <td>83.1 kt</td>
+      <td>51.7 %</td>
+      <td>1.29 %</td>
+      <td>3.52 %</td>
+      <td>0.829 %</td>
+      <td>0.441 %</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Indicated</td>
+      <td>limestone</td>
+      <td>high-calcium limestone</td>
+      <td>79.9 kt</td>
+      <td>52.5 %</td>
+      <td>1.18 %</td>
+      <td>3.61 %</td>
+      <td>0.829 %</td>
+      <td>0.505 %</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Inferred</td>
+      <td>limestone</td>
+      <td>high-calcium limestone</td>
+      <td>approximately 33 kt</td>
+      <td>approximately 53 %</td>
+      <td>approximately 1.3 %</td>
+      <td>approximately 3.6 %</td>
+      <td>approximately 0.86 %</td>
+      <td>approximately 0.56 %</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Total</td>
+      <td></td>
+      <td></td>
+      <td>approximately 200 kt</td>
+      <td>approximately 52 %</td>
+      <td>approximately 1.2 %</td>
+      <td>approximately 3.6 %</td>
+      <td>approximately 0.83 %</td>
+      <td>approximately 0.49 %</td>
+    </tr>
+    <tr>
+      <th rowspan="10" valign="top">raw-mix feed</th>
+      <th>0</th>
+      <td>Measured</td>
+      <td>marl</td>
+      <td>raw-mix feed</td>
+      <td>106 kt</td>
+      <td>44.7 %</td>
+      <td>1.31 %</td>
+      <td>12.0 %</td>
+      <td>3.10 %</td>
+      <td>1.78 %</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Measured</td>
+      <td>limestone</td>
+      <td>raw-mix feed</td>
+      <td>44.6 kt</td>
+      <td>49.3 %</td>
+      <td>1.99 %</td>
+      <td>5.25 %</td>
+      <td>1.01 %</td>
+      <td>0.484 %</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Measured total</td>
+      <td></td>
+      <td></td>
+      <td>151 kt</td>
+      <td>46.0 %</td>
+      <td>1.51 %</td>
+      <td>10.0 %</td>
+      <td>2.48 %</td>
+      <td>1.39 %</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Indicated</td>
+      <td>marl</td>
+      <td>raw-mix feed</td>
+      <td>65.5 kt</td>
+      <td>44.3 %</td>
+      <td>1.45 %</td>
+      <td>11.7 %</td>
+      <td>2.92 %</td>
+      <td>1.66 %</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Indicated</td>
+      <td>limestone</td>
+      <td>raw-mix feed</td>
+      <td>19.0 kt</td>
+      <td>50.9 %</td>
+      <td>1.42 %</td>
+      <td>5.42 %</td>
+      <td>1.11 %</td>
+      <td>0.513 %</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>Indicated total</td>
+      <td></td>
+      <td></td>
+      <td>84.5 kt</td>
+      <td>45.8 %</td>
+      <td>1.45 %</td>
+      <td>10.3 %</td>
+      <td>2.51 %</td>
+      <td>1.40 %</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>Inferred</td>
+      <td>marl</td>
+      <td>raw-mix feed</td>
+      <td>approximately 16 kt</td>
+      <td>approximately 44 %</td>
+      <td>approximately 1.7 %</td>
+      <td>approximately 12 %</td>
+      <td>approximately 2.9 %</td>
+      <td>approximately 1.6 %</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>Inferred</td>
+      <td>limestone</td>
+      <td>raw-mix feed</td>
+      <td>approximately 9.2 kt</td>
+      <td>approximately 53 %</td>
+      <td>approximately 0.93 %</td>
+      <td>approximately 5.6 %</td>
+      <td>approximately 1.2 %</td>
+      <td>approximately 0.55 %</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>Inferred total</td>
+      <td></td>
+      <td></td>
+      <td>approximately 25 kt</td>
+      <td>approximately 47 %</td>
+      <td>approximately 1.4 %</td>
+      <td>approximately 9.7 %</td>
+      <td>approximately 2.3 %</td>
+      <td>approximately 1.2 %</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>Total</td>
+      <td></td>
+      <td></td>
+      <td>approximately 260 kt</td>
+      <td>approximately 46 %</td>
+      <td>approximately 1.5 %</td>
+      <td>approximately 10 %</td>
+      <td>approximately 2.5 %</td>
+      <td>approximately 1.4 %</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The note that travels with each product table:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">{</span><span class="s1">'</span><span class="s1">notes of the statement</span><span class="s1">'</span><span class="p">:</span> <span class="n">table</span><span class="o">.</span><span class="n">notes</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>notes of the statement</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Tonnes are reported at the reference point 'in situ, as-mined quality (no processing)' on a dry density basis.</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Quality values are tonnage-weighted.</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Figures are rounded to 3 significant figures; Inferred figures, and totals that include them, are rounded to 2 and m...</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Totals may not add up because of rounding.</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Tonnes and qualities are in situ and as mined (dry basis); no processing or saleable-product yield is applied. Produ...</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /></section>
+<section id="choices-made-here">
+<h2>Choices made here<a class="headerlink" href="#choices-made-here" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Composites of 4 m breaking at contacts.</p></li>
+<li><p>Spherical variograms (40/40/16 m, 5 % nugget) and 16-composite neighbourhoods per
+oxide and unit, all assumed.</p></li>
+<li><p>Independent kriging of each oxide; moduli derived per cell and re-aggregated per
+row.</p></li>
+<li><p>No declustering: the sill is the unweighted variance of the composites, although the
+10 m west and 20 m east drilling clusters them. Ordinary kriging is robust to this;
+<a class="reference internal" href="c03_compositing_capping_declustering.html#sphx-glr-tutorials-g-resource-estimation-c03-compositing-capping-declustering-py"><span class="std std-ref">3. Compositing, capping and declustering</span></a>
+shows declustering weights.</p></li>
+<li><p>Geometric indicators only for classification.</p></li>
+<li><p>Two products with CP-defined limits and priorities, on the as-mined basis.</p></li>
+<li><p>A permitted area, a 2000 m3 minimum contiguous volume and distance-based categories.</p></li>
+<li><p>Rounding to 3 figures, 2 for Inferred (an industry convention, used for
+illustration only).</p></li>
+</ul>
+</section>
+<section id="with-real-data">
+<h2>With real data<a class="headerlink" href="#with-real-data" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Limits come from customer specifications and the plant, often with two-sided bounds.</p></li>
+<li><p>Variograms are fitted per oxide and unit; co-kriging may keep the oxide relations.</p></li>
+<li><p>A saleable-basis statement needs beneficiated quality fields, yields and a note.</p></li>
+<li><p>Permitting status and the products’ markets are evidence the CP supplies.</p></li>
+</ul>
+</section>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Raise the high-calcium CaO limit to 52 % and watch cells move to raw-mix feed.</p></li>
+<li><p>Swap the priorities of the two products and compare the statement tonnes.</p></li>
+</ul>
+</section>
+<section id="built-with">
+<h2>Built with<a class="headerlink" href="#built-with" title="Link to this heading">#</a></h2>
+<p>The package versions this page was generated with. Plugin APIs can change
+independently of core GemPy, so compare these against your own environment. Each
+row shows the installed metadata (<code class="docutils literal notranslate"><span class="pre">importlib.metadata</span></code>) and the module actually
+imported (its <code class="docutils literal notranslate"><span class="pre">__version__</span></code> and folder); with editable installs the two can
+differ, and the imported one is the code that ran.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">importlib</span><span class="nn">.</span><span class="nn">metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">PackageNotFoundError</span><span class="p">,</span> <span class="n">version</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">built_with</span><span class="p">(</span><span class="n">package</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;The installed metadata version, and the version and folder of the module.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="k">try</span><span class="p">:</span><span class="w">
+</span>        <span class="n">installed</span> <span class="o">=</span> <span class="n">version</span><span class="p">(</span><span class="n">package</span><span class="p">)</span><span class="w">
+</span>    <span class="k">except</span> <span class="n">PackageNotFoundError</span><span class="p">:</span><span class="w">
+</span>        <span class="n">installed</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">not installed</span><span class="s2">&quot;</span><span class="w">
+</span>    <span class="n">module</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">package</span><span class="p">)</span><span class="w">
+</span>    <span class="n">source</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="s1">'</span><span class="s1">__file__</span><span class="s1">'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span><span class="w">
+</span>    <span class="n">imported</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="s1">'</span><span class="s1">__version__</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">?</span><span class="s1">'</span><span class="p">)</span> <span class="k">if</span> <span class="n">module</span> <span class="k">else</span> <span class="s1">'</span><span class="s1">not imported</span><span class="s1">'</span><span class="w">
+</span>    <span class="k">return</span> <span class="p">{</span><span class="s1">'</span><span class="s1">installed metadata</span><span class="s1">'</span><span class="p">:</span> <span class="n">installed</span><span class="p">,</span> <span class="s1">'</span><span class="s1">imported</span><span class="s1">'</span><span class="p">:</span> <span class="n">imported</span><span class="p">,</span><span class="w">
+</span>            <span class="s1">'</span><span class="s1">imported from</span><span class="s1">'</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">source</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span> <span class="k">if</span> <span class="n">source</span> <span class="k">else</span> <span class="s1">'</span><span class="s1">no file</span><span class="s1">'</span><span class="p">}</span><span class="w">
+</span></pre></div></div>
+<p>One row per package:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">packages</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">gempy</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">gempy_engine</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">gempy_plugins</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">numpy</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">scipy</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">torch</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>            <span class="s2">&quot;</span><span class="s2">gstools</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">matplotlib</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">{</span><span class="n">package</span><span class="p">:</span> <span class="n">built_with</span><span class="p">(</span><span class="n">package</span><span class="p">)</span> <span class="k">for</span> <span class="n">package</span> <span class="ow">in</span> <span class="n">packages</span><span class="p">}</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>installed metadata</th>
+      <th>imported</th>
+      <th>imported from</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>gempy</th>
+      <td>not installed</td>
+      <td>2026.2.0a1.dev11+g9c0f4e665.d20261026</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/gempy</td>
+    </tr>
+    <tr>
+      <th>gempy_engine</th>
+      <td>2026.2.1</td>
+      <td>2026.2.1</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/gempy_engine</td>
+    </tr>
+    <tr>
+      <th>gempy_plugins</th>
+      <td>2026.2.0</td>
+      <td>2026.2.0</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/gempy_plugins</td>
+    </tr>
+    <tr>
+      <th>numpy</th>
+      <td>2.6.0rc1</td>
+      <td>2.6.0rc1</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/numpy</td>
+    </tr>
+    <tr>
+      <th>scipy</th>
+      <td>1.18.1</td>
+      <td>1.18.1</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/scipy</td>
+    </tr>
+    <tr>
+      <th>torch</th>
+      <td>2.16.0</td>
+      <td>2.16.0+cu132</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/torch</td>
+    </tr>
+    <tr>
+      <th>gstools</th>
+      <td>1.7.0</td>
+      <td>1.7.0</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/gstools</td>
+    </tr>
+    <tr>
+      <th>matplotlib</th>
+      <td>3.11.2</td>
+      <td>3.11.2</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/matplotlib</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 5.873 seconds)</p>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-tutorials-g-resource-estimation-n14-industrial-minerals-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/7746ee94b48e7cd74a4eaa1c60c95e18/n14_industrial_minerals.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">n14_industrial_minerals.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/d7709659979fa0998671255bb76ef169/n14_industrial_minerals.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">n14_industrial_minerals.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/3b529acc45d11e1ce938f484df92f4ff/n14_industrial_minerals.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">n14_industrial_minerals.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="m13_statement_and_run_record.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">13. The statement and the run record</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="o15_3d_resource_model.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">15. The resource model in 3D</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-standalone-page-and-what-the-helpers-do">A standalone page, and what the helpers do</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-synthetic-deposit-and-its-drillholes">A synthetic deposit and its drillholes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#estimating-each-oxide">Estimating each oxide</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-the-oxides-relate">How the oxides relate</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#derived-ratios-the-cement-moduli">Derived ratios: the cement moduli</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-products-limit-by-limit">Two products, limit by limit</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#product-per-cell-then-the-extraction-test">Product per cell, then the extraction test</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classification">Classification</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#statement-per-product">Statement per product</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choices-made-here">Choices made here</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#with-real-data">With real data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#built-with">Built with</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+
+  <div class="sphx-glr-sidebar-component">
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-python-sidebar" title="n14_industrial_minerals.py">
+          <a download href="../../_downloads/d7709659979fa0998671255bb76ef169/n14_industrial_minerals.py">
+            <i class="fa-solid fa-download"></i>
+            Download source code
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-jupyter-sidebar" title="n14_industrial_minerals.ipynb">
+          <a download href="../../_downloads/7746ee94b48e7cd74a4eaa1c60c95e18/n14_industrial_minerals.ipynb">
+            <i class="fa-solid fa-download"></i>
+            Download Jupyter notebook
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-zip-sidebar" title="n14_industrial_minerals.zip">
+          <a download href="../../_downloads/3b529acc45d11e1ce938f484df92f4ff/n14_industrial_minerals.zip">
+            <i class="fa-solid fa-download"></i>
+            Download zipped
+          </a>
+        </div>
+      
+    
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2017-2026, Gempy Developers.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

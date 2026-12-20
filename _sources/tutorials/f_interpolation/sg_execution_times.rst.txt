@@ -1,0 +1,46 @@
+
+:orphan:
+
+.. _sphx_glr_tutorials_f_interpolation_sg_execution_times:
+
+
+Computation times
+=================
+**00:40.017** total execution time for 4 files **from tutorials/f_interpolation**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_tutorials_f_interpolation_a01_kriging.py` (``a01_kriging.py``)
+     - 00:19.494
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_f_interpolation_c03_conditional_simulation.py` (``c03_conditional_simulation.py``)
+     - 00:09.643
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_f_interpolation_d04_facies.py` (``d04_facies.py``)
+     - 00:06.147
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_f_interpolation_b02_gaussian_simulation.py` (``b02_gaussian_simulation.py``)
+     - 00:04.732
+     - 0.0

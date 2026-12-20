@@ -16,6 +16,17 @@ import numpy as np
 import gempy as gp
 import gempy_viewer as gpv
 
+# sphinx_gallery_start_ignore
+import matplotlib.pyplot as plt
+
+
+def legend_outside():
+    """Move the input-data legend of the last 2D plot to the right of the section."""
+    legend = plt.gcf().axes[0].get_legend()
+    legend.set_loc("upper left")
+    legend.set_bbox_to_anchor((1.01, 1.0))
+# sphinx_gallery_end_ignore
+
 # %%
 # gempy's data classes
 # -----------------------
@@ -50,16 +61,19 @@ import gempy_viewer as gpv
 
 # %%
 data_path = 'https://raw.githubusercontent.com/cgre-aachen/gempy_data/master/'
+input_dir = data_path + "/data/input_data/getting_started/"
+points_hash = "4cdd54cd510cf345a583610585f2206a2936a05faaae05595b61febfc0191563"
+orientations_hash = "7ba1de060fc8df668d411d0207a326bc94a6cdca9f5fe2ed511fd4db6b3f3526"
 
 geo_model = gp.create_geomodel(
     project_name='Tutorial_Basics',
     extent=[0, 2000, 0, 2000, 0, 750],
     refinement=6,
     importer_helper=gp.data.ImporterHelper(
-        path_to_orientations=data_path + "/data/input_data/getting_started/simple_fault_model_orientations.csv",
-        path_to_surface_points=data_path + "/data/input_data/getting_started/simple_fault_model_points.csv",
-        hash_surface_points="4cdd54cd510cf345a583610585f2206a2936a05faaae05595b61febfc0191563",
-        hash_orientations="7ba1de060fc8df668d411d0207a326bc94a6cdca9f5fe2ed511fd4db6b3f3526"
+        path_to_orientations=input_dir + "simple_fault_model_orientations.csv",
+        path_to_surface_points=input_dir + "simple_fault_model_points.csv",
+        hash_surface_points=points_hash,
+        hash_orientations=orientations_hash,
     )
 )
 
@@ -78,6 +92,17 @@ geo_model.surface_points_copy
 
 # %%
 geo_model.orientations_copy
+
+# %%
+# Each orientation constrains the gradient of its group's scalar field at one place.
+# Two kinds of input contradict each other:
+#
+# - two orientations at the same location in one group;
+# - close orientations of different surfaces of one group that disagree.
+#
+# One field cannot have two dips at one place. Such input makes the interpolation
+# weights large and the model fragile in float32, so check for it before modelling.
+# The ``nugget`` column is not a fix for it (see :doc:`/numerical_robustness`).
 
 # %%
 # Each structural element is internally tracked by a numeric ID. Note these aren't the
@@ -128,6 +153,13 @@ gp.set_is_fault(geo_model, ["Fault_Series"])
 
 # %%
 geo_model.structural_frame.fault_relations
+
+# %%
+# Let a fault offset only the groups it actually cuts, that is, groups with data on both
+# of its sides: where all of a group's data lie on one side, the result is numerically
+# fragile today and changes with pending GemPy releases. Keep surface points clear of the fault
+# surface, more than about 1e-4 of the model size away: in float32 a point closer than
+# that can end up on the wrong side of the fault (see :doc:`/numerical_robustness`).
 
 # %%
 # Building structural elements and groups directly
@@ -181,6 +213,9 @@ new_group
 
 # %%
 gpv.plot_2d(geo_model, show_lith=False, show_boundaries=False)
+# sphinx_gallery_start_ignore
+legend_outside()
+# sphinx_gallery_end_ignore
 
 # %%
 # and ``plot_3d`` shows the same data in an interactive 3D view:
@@ -214,6 +249,9 @@ geo_model.solutions
 
 # %%
 gpv.plot_2d(geo_model, show_data=True, cell_number="mid", direction='y')
+# sphinx_gallery_start_ignore
+legend_outside()
+# sphinx_gallery_end_ignore
 
 # %%
 # Each structural group has its own scalar field, selectable via ``series_n`` (its
@@ -251,6 +289,9 @@ gp.set_topography_from_random(
 
 gp.compute_model(geo_model)
 gpv.plot_2d(geo_model, show_topography=True)
+# sphinx_gallery_start_ignore
+legend_outside()
+# sphinx_gallery_end_ignore
 
 # %%
 gpv.plot_3d(geo_model, show_lith=True, show_topography=True)
@@ -307,4 +348,4 @@ reloaded_model.structural_frame
 #    see a ``UserWarning`` when saving/loading) -- it works, but the format may still
 #    change in a future release.
 
-# sphinx_gallery_thumbnail_number = -3
+# sphinx_gallery_thumbnail_number = 3

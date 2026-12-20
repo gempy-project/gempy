@@ -30,11 +30,7 @@ a "grid". This tutorial explains why several different grid types exist side by 
 a fixed-resolution volume, an adaptively refined version of the same volume, arbitrary
 custom points, and a few special-purpose ones -- and how to use each.
 
-.. GENERATED FROM PYTHON SOURCE LINES 16-17
-
-sphinx_gallery_thumbnail_number = 4
-
-.. GENERATED FROM PYTHON SOURCE LINES 17-25
+.. GENERATED FROM PYTHON SOURCE LINES 16-24
 
 .. code-block:: Python
 
@@ -53,20 +49,78 @@ sphinx_gallery_thumbnail_number = 4
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 26-31
+.. GENERATED FROM PYTHON SOURCE LINES 25-31
 
 Model setup
 -----------
 The model below is the same simple fault model used throughout these tutorials. This
 section demonstrates several different grid configurations, so building it is wrapped
-in a small helper to avoid repeating the same setup for each one:
+in a small helper to avoid repeating the same setup for each one. The helper comes in
+three pieces; the first fetches the model's CSV files:
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-63
+.. GENERATED FROM PYTHON SOURCE LINES 33-51
 
 .. code-block:: Python
 
     data_path = 'https://raw.githubusercontent.com/cgre-aachen/gempy_data/master/'
+    input_dir = data_path + "/data/input_data/getting_started/"
 
+
+    def simple_fault_importer():
+        """The CSV files of the simple fault model, fetched and verified by hash."""
+        return gp.data.ImporterHelper(
+            path_to_orientations=input_dir + "simple_fault_model_orientations.csv",
+            path_to_surface_points=input_dir + "simple_fault_model_points.csv",
+            hash_surface_points=(
+                "4cdd54cd510cf345a583610585f2206a2936a05faaae05595b61febfc0191563"
+            ),
+            hash_orientations=(
+                "7ba1de060fc8df668d411d0207a326bc94a6cdca9f5fe2ed511fd4db6b3f3526"
+            ),
+        )
+
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 52-53
+
+A second helper groups the elements into a fault and a stratigraphic series:
+
+.. GENERATED FROM PYTHON SOURCE LINES 55-67
+
+.. code-block:: Python
+
+    def set_up_groups(geo_model):
+        """Map the elements to a fault group and a stratigraphic group."""
+        gp.map_stack_to_surfaces(
+            gempy_model=geo_model,
+            mapping_object={
+                "Fault_Series": 'Main_Fault',
+                "Strat_Series": ('Sandstone_2', 'Siltstone', 'Shale', 'Sandstone_1'),
+            },
+        )
+        gp.set_is_fault(geo_model, ["Fault_Series"])
+
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 68-69
+
+The model builder then creates the model with the requested grid settings:
+
+.. GENERATED FROM PYTHON SOURCE LINES 71-86
+
+.. code-block:: Python
 
     def build_model(project_name, resolution, refinement):
         """Build the simple fault model with a given resolution/refinement, so the
@@ -77,21 +131,9 @@ in a small helper to avoid repeating the same setup for each one:
             extent=[0, 2000, 0, 2000, 0, 750],
             resolution=resolution,
             refinement=refinement,
-            importer_helper=gp.data.ImporterHelper(
-                path_to_orientations=data_path + "/data/input_data/getting_started/simple_fault_model_orientations.csv",
-                path_to_surface_points=data_path + "/data/input_data/getting_started/simple_fault_model_points.csv",
-                hash_surface_points="4cdd54cd510cf345a583610585f2206a2936a05faaae05595b61febfc0191563",
-                hash_orientations="7ba1de060fc8df668d411d0207a326bc94a6cdca9f5fe2ed511fd4db6b3f3526"
-            )
+            importer_helper=simple_fault_importer(),
         )
-        gp.map_stack_to_surfaces(
-            gempy_model=geo_model,
-            mapping_object={
-                "Fault_Series": 'Main_Fault',
-                "Strat_Series": ('Sandstone_2', 'Siltstone', 'Shale', 'Sandstone_1')
-            }
-        )
-        gp.set_is_fault(geo_model, ["Fault_Series"])
+        set_up_groups(geo_model)
         return geo_model
 
 
@@ -102,7 +144,7 @@ in a small helper to avoid repeating the same setup for each one:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 64-67
+.. GENERATED FROM PYTHON SOURCE LINES 87-90
 
 .. code-block:: Python
 
@@ -119,9 +161,6 @@ in a small helper to avoid repeating the same setup for each one:
 
     Surface points hash:  4cdd54cd510cf345a583610585f2206a2936a05faaae05595b61febfc0191563
     Orientations hash:  7ba1de060fc8df668d411d0207a326bc94a6cdca9f5fe2ed511fd4db6b3f3526
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
 
 
 .. raw:: html
@@ -132,7 +171,7 @@ in a small helper to avoid repeating the same setup for each one:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 68-73
+.. GENERATED FROM PYTHON SOURCE LINES 91-96
 
 Regular grid vs. octree grid
 -------------------------------
@@ -140,7 +179,7 @@ Regular grid vs. octree grid
 own points to the coordinates that actually get interpolated. Which ones are
 currently contributing is shown by ``active_grids``:
 
-.. GENERATED FROM PYTHON SOURCE LINES 75-77
+.. GENERATED FROM PYTHON SOURCE LINES 98-100
 
 .. code-block:: Python
 
@@ -159,14 +198,14 @@ currently contributing is shown by ``active_grids``:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 78-82
+.. GENERATED FROM PYTHON SOURCE LINES 101-105
 
 Passing an explicit ``resolution=[nx, ny, nz]`` to ``create_geomodel``, as above, gives
 you the **regular grid**: a literal, fixed voxel grid spanning the model's extent at
 exactly that resolution. ``geo_model.grid.regular_grid`` is this dense grid, and the
 lithology block returned by ``compute_model`` matches its shape exactly:
 
-.. GENERATED FROM PYTHON SOURCE LINES 84-86
+.. GENERATED FROM PYTHON SOURCE LINES 107-109
 
 .. code-block:: Python
 
@@ -185,7 +224,7 @@ lithology block returned by ``compute_model`` matches its shape exactly:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 87-89
+.. GENERATED FROM PYTHON SOURCE LINES 110-112
 
 .. code-block:: Python
 
@@ -204,14 +243,14 @@ lithology block returned by ``compute_model`` matches its shape exactly:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 90-94
+.. GENERATED FROM PYTHON SOURCE LINES 113-117
 
 Leaving ``resolution=None`` instead gives you the **octree grid** -- an adaptively
 refined grid that concentrates resolution near surface contacts rather than spreading
 it evenly, controlled by ``refinement`` (the number of octree levels) instead of an
 explicit resolution:
 
-.. GENERATED FROM PYTHON SOURCE LINES 96-99
+.. GENERATED FROM PYTHON SOURCE LINES 119-122
 
 .. code-block:: Python
 
@@ -233,14 +272,14 @@ explicit resolution:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 100-104
+.. GENERATED FROM PYTHON SOURCE LINES 123-127
 
 Its effective resolution is derived, not given directly: gempy picks a coarse base
 resolution from the extent's aspect ratio, then doubles it per axis for each
 additional octree level beyond the first. For this cubic-ish extent and
 ``refinement=4``, that works out to:
 
-.. GENERATED FROM PYTHON SOURCE LINES 106-108
+.. GENERATED FROM PYTHON SOURCE LINES 129-131
 
 .. code-block:: Python
 
@@ -259,7 +298,7 @@ additional octree level beyond the first. For this cubic-ish extent and
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 109-124
+.. GENERATED FROM PYTHON SOURCE LINES 132-147
 
 A model can only ever have one of the two active at a time -- passing a real
 ``resolution`` always selects the regular grid, full stop. This matters because every
@@ -277,21 +316,45 @@ contouring) -- entirely independently of the regular grid's resolution. A higher
 at the cost of more computation. Compare a low and a high value with the resolution
 held fixed:
 
-.. GENERATED FROM PYTHON SOURCE LINES 126-130
+.. GENERATED FROM PYTHON SOURCE LINES 149-155
 
 .. code-block:: Python
 
-    geo_model_coarse = build_model('grids_coarse_mesh', resolution=[20, 20, 20], refinement=2)
+    geo_model_coarse = build_model(
+        'grids_coarse_mesh', resolution=[20, 20, 20], refinement=2
+    )
     gp.compute_model(geo_model_coarse)
     gpv.plot_3d(geo_model_coarse, show_data=False)
 
 
 
 
-.. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_c03_grids_001.png
-   :alt: c03 grids
-   :srcset: /tutorials/b_fundamentals/images/sphx_glr_c03_grids_001.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_c03_grids_001.png
+        :alt: c03 grids
+        :srcset: /tutorials/b_fundamentals/images/sphx_glr_c03_grids_001.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/tutorials/b_fundamentals/images/sphx_glr_c03_grids_001.vtksz
+
 
 
 .. rst-class:: sphx-glr-script-out
@@ -300,15 +363,12 @@ held fixed:
 
     Surface points hash:  4cdd54cd510cf345a583610585f2206a2936a05faaae05595b61febfc0191563
     Orientations hash:  7ba1de060fc8df668d411d0207a326bc94a6cdca9f5fe2ed511fd4db6b3f3526
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f9a29efdc50>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdae2ef6dd0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 131-135
+.. GENERATED FROM PYTHON SOURCE LINES 156-160
 
 .. code-block:: Python
 
@@ -319,10 +379,32 @@ held fixed:
 
 
 
-.. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_c03_grids_002.png
-   :alt: c03 grids
-   :srcset: /tutorials/b_fundamentals/images/sphx_glr_c03_grids_002.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_c03_grids_002.png
+        :alt: c03 grids
+        :srcset: /tutorials/b_fundamentals/images/sphx_glr_c03_grids_002.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/tutorials/b_fundamentals/images/sphx_glr_c03_grids_002.vtksz
+
 
 
 .. rst-class:: sphx-glr-script-out
@@ -331,17 +413,14 @@ held fixed:
 
     Surface points hash:  4cdd54cd510cf345a583610585f2206a2936a05faaae05595b61febfc0191563
     Orientations hash:  7ba1de060fc8df668d411d0207a326bc94a6cdca9f5fe2ed511fd4db6b3f3526
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
     Chunking done: 13 chunks
     Chunking done: 7 chunks
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f9a29efcf30>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdae2ef6350>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 136-144
+.. GENERATED FROM PYTHON SOURCE LINES 161-169
 
 Both models have the exact same 20x20x20 lithology block -- only the extracted surface
 mesh changes.
@@ -352,7 +431,7 @@ levels in that case rather than erroring. Passing ``refinement=1`` (or omitting 
 entirely, as most examples in this documentation do) therefore already gets you that
 floor, not a literal single level:
 
-.. GENERATED FROM PYTHON SOURCE LINES 146-148
+.. GENERATED FROM PYTHON SOURCE LINES 171-173
 
 .. code-block:: Python
 
@@ -371,7 +450,7 @@ floor, not a literal single level:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 149-154
+.. GENERATED FROM PYTHON SOURCE LINES 174-179
 
 Custom grid
 -------------
@@ -379,7 +458,7 @@ A custom grid is an arbitrary set of XYZ points -- useful for querying the model
 specific locations that don't line up with a regular grid at all, such as borehole
 positions:
 
-.. GENERATED FROM PYTHON SOURCE LINES 156-164
+.. GENERATED FROM PYTHON SOURCE LINES 181-189
 
 .. code-block:: Python
 
@@ -405,14 +484,14 @@ positions:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 165-169
+.. GENERATED FROM PYTHON SOURCE LINES 190-194
 
 Setting a custom grid, like any other grid type, requires recomputing before its
 values are available. The interpolated lithology at each custom grid point then shows
 up in its own dedicated array, ``solutions.raw_arrays.custom`` -- one value per point,
 in the same order they were given:
 
-.. GENERATED FROM PYTHON SOURCE LINES 171-174
+.. GENERATED FROM PYTHON SOURCE LINES 196-199
 
 .. code-block:: Python
 
@@ -427,20 +506,17 @@ in the same order they were given:
 
  .. code-block:: none
 
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
 
     array([2., 6., 6.])
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 175-177
+.. GENERATED FROM PYTHON SOURCE LINES 200-202
 
 The three points sit along a vertical line -- exactly what a borehole looks like --
 each colored here by its interpolated lithology:
 
-.. GENERATED FROM PYTHON SOURCE LINES 179-190
+.. GENERATED FROM PYTHON SOURCE LINES 204-215
 
 .. code-block:: Python
 
@@ -467,7 +543,7 @@ each colored here by its interpolated lithology:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 191-198
+.. GENERATED FROM PYTHON SOURCE LINES 220-227
 
 Centered grid
 ---------------
@@ -477,7 +553,7 @@ where the influence of a source falls off with distance, such as gravity. See
 :doc:`../c_advanced/a01_cell_selection` for the full worked example (precomputing
 the gravity kernel):
 
-.. GENERATED FROM PYTHON SOURCE LINES 200-210
+.. GENERATED FROM PYTHON SOURCE LINES 229-239
 
 .. code-block:: Python
 
@@ -500,9 +576,6 @@ the gravity kernel):
  .. code-block:: none
 
     Active grids: GridTypes.DENSE|CUSTOM|CENTERED|NONE
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
 
 
 .. raw:: html
@@ -513,13 +586,13 @@ the gravity kernel):
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 211-214
+.. GENERATED FROM PYTHON SOURCE LINES 240-243
 
 Resolution and radius create a geometrically spaced kernel (blue) around each center
 point (red), coarsening with distance rather than staying uniform like the regular
 grid:
 
-.. GENERATED FROM PYTHON SOURCE LINES 216-230
+.. GENERATED FROM PYTHON SOURCE LINES 245-259
 
 .. code-block:: Python
 
@@ -549,7 +622,7 @@ grid:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 231-238
+.. GENERATED FROM PYTHON SOURCE LINES 264-272
 
 Topography and section grids
 -------------------------------
@@ -563,7 +636,7 @@ plotting options for them, in :doc:`d04_2d_visualization`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 11.439 seconds)
+   **Total running time of the script:** (0 minutes 4.809 seconds)
 
 
 .. _sphx_glr_download_tutorials_b_fundamentals_c03_grids.py:

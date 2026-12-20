@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**01:11.656** total execution time for 4 files **from tutorials/c_advanced**:
+**02:02.848** total execution time for 8 files **from tutorials/c_advanced**:
 
 .. container::
 
@@ -33,14 +33,26 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_tutorials_c_advanced_b02_gravity.py` (``b02_gravity.py``)
-     - 00:54.014
+     - 01:04.359
      - 0.0
-   * - :ref:`sphx_glr_tutorials_c_advanced_c03_kriging.py` (``c03_kriging.py``)
-     - 00:16.377
+   * - :ref:`sphx_glr_tutorials_c_advanced_f06_finite_faults.py` (``f06_finite_faults.py``)
+     - 00:21.025
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_c_advanced_i09_meshes_to_modflow.py` (``i09_meshes_to_modflow.py``)
+     - 00:19.538
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_c_advanced_g07_field_queries.py` (``g07_field_queries.py``)
+     - 00:12.859
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_c_advanced_e05_gradients_and_pytorch.py` (``e05_gradients_and_pytorch.py``)
+     - 00:02.763
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_c_advanced_h08_subsurface_io.py` (``h08_subsurface_io.py``)
+     - 00:01.508
      - 0.0
    * - :ref:`sphx_glr_tutorials_c_advanced_d04_topology.py` (``d04_topology.py``)
-     - 00:00.803
+     - 00:00.548
      - 0.0
    * - :ref:`sphx_glr_tutorials_c_advanced_a01_cell_selection.py` (``a01_cell_selection.py``)
-     - 00:00.462
+     - 00:00.249
      - 0.0

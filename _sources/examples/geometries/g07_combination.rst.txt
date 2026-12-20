@@ -26,7 +26,7 @@ Combining faults and unconformities
 This script creates a folded domain featuring an unconformity and a fault using GemPy,
 an open-source, Python-based library for building implicit geological models.
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-17
+.. GENERATED FROM PYTHON SOURCE LINES 10-16
 
 .. code-block:: Python
 
@@ -35,7 +35,6 @@ an open-source, Python-based library for building implicit geological models.
     import gempy as gp
     import gempy_viewer as gpv
 
-    # sphinx_gallery_thumbnail_number = 2
 
 
 
@@ -50,7 +49,7 @@ Generate the model
 -------------------
 Define the path to the input data
 
-.. GENERATED FROM PYTHON SOURCE LINES 21-55
+.. GENERATED FROM PYTHON SOURCE LINES 21-36
 
 .. code-block:: Python
 
@@ -69,7 +68,28 @@ Define the path to the input data
         )
     )
 
-    # Map geological series to surfaces
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Surface points hash:  dd7b2f714c1c20cb7ce615c5c47ecc4cf3ca2ee3419e4090b2f11fbf633d459f
+    Orientations hash:  4043b59bbfa7012abd818f04f74e2b0667ba970dd71c781512289bc073f5a6d5
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 37-38
+
+Map the geological series to surfaces, then compute the model.
+
+.. GENERATED FROM PYTHON SOURCE LINES 38-56
+
+.. code-block:: Python
+
     gp.map_stack_to_surfaces(
         gempy_model=geo_model,
         mapping_object={
@@ -96,11 +116,8 @@ Define the path to the input data
 
  .. code-block:: none
 
-    Surface points hash:  dd7b2f714c1c20cb7ce615c5c47ecc4cf3ca2ee3419e4090b2f11fbf633d459f
-    Orientations hash:  4043b59bbfa7012abd818f04f74e2b0667ba970dd71c781512289bc073f5a6d5
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
+    /opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/gempy_engine/core/data/options/interpolation_options.py:291: DeprecationWarning: The number_octree_levels_surface attribute is deprecated and will be removed in the future. Useevaluation_options.number_octree_levels_surface instead.
+      warnings.warn("The number_octree_levels_surface attribute is deprecated and will be removed in the future. Use"
     Chunking done: 6 chunks
     Chunking done: 26 chunks
     Chunking done: 13 chunks
@@ -115,13 +132,13 @@ Define the path to the input data
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 56-59
+.. GENERATED FROM PYTHON SOURCE LINES 57-60
 
 2D visualization
 -----------------
 Plot the initial input data in the y direction, without computed results
 
-.. GENERATED FROM PYTHON SOURCE LINES 59-61
+.. GENERATED FROM PYTHON SOURCE LINES 60-62
 
 .. code-block:: Python
 
@@ -141,15 +158,15 @@ Plot the initial input data in the y direction, without computed results
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a29ed5b50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fda217792d0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 62-63
+.. GENERATED FROM PYTHON SOURCE LINES 63-64
 
 Plot the computed result in the y and x directions, with data
 
-.. GENERATED FROM PYTHON SOURCE LINES 63-66
+.. GENERATED FROM PYTHON SOURCE LINES 64-67
 
 .. code-block:: Python
 
@@ -182,15 +199,15 @@ Plot the computed result in the y and x directions, with data
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a29ed8e50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fda217795d0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 67-68
+.. GENERATED FROM PYTHON SOURCE LINES 68-69
 
 Plot the lithology blocks accounting for fault offsets
 
-.. GENERATED FROM PYTHON SOURCE LINES 68-75
+.. GENERATED FROM PYTHON SOURCE LINES 69-76
 
 .. code-block:: Python
 
@@ -215,17 +232,17 @@ Plot the lithology blocks accounting for fault offsets
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f99f7241750>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fda2177add0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 76-79
+.. GENERATED FROM PYTHON SOURCE LINES 77-80
 
 3D visualization
 -----------------
 Display the computed model in 3D
 
-.. GENERATED FROM PYTHON SOURCE LINES 79-80
+.. GENERATED FROM PYTHON SOURCE LINES 80-81
 
 .. code-block:: Python
 
@@ -233,10 +250,32 @@ Display the computed model in 3D
 
 
 
-.. image-sg:: /examples/geometries/images/sphx_glr_g07_combination_005.png
-   :alt: g07 combination
-   :srcset: /examples/geometries/images/sphx_glr_g07_combination_005.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /examples/geometries/images/sphx_glr_g07_combination_005.png
+        :alt: g07 combination
+        :srcset: /examples/geometries/images/sphx_glr_g07_combination_005.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/examples/geometries/images/sphx_glr_g07_combination_005.vtksz
+
 
 
 .. rst-class:: sphx-glr-script-out
@@ -244,14 +283,14 @@ Display the computed model in 3D
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f99f415e430>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fda224d4750>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 6.663 seconds)
+   **Total running time of the script:** (0 minutes 7.200 seconds)
 
 
 .. _sphx_glr_download_examples_geometries_g07_combination.py:

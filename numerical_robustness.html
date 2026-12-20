@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Numerical robustness &#8212; GemPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/gempy.css?v=89773a00" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="_static/documentation_options.js?v=a1254998"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'numerical_robustness';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="_static/gempy.js?v=f15e78af"></script>
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Resource reporting with GemPy" href="resource_reporting.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.2.0a1.dev11+g9c0f4e665.d20261026" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="_static/gempy.png" class="logo__image only-light" alt="GemPy - Home"/>
+    <img src="_static/gempy_dark.png" class="logo__image only-dark pst-js-only" alt="GemPy - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tutorials/index.html">
+    GemPy Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="external/external_examples.html">
+    External Examples
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="api_reference.html">
+    Code
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="meshing_and_field_queries.html">
+    Meshing options and fixed-weight field queries
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="resource_reporting.html">
+    Resource reporting with GemPy
+  </a>
+</li>
+
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
+    Numerical robustness
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tutorials/index.html">
+    GemPy Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="external/external_examples.html">
+    External Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api_reference.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="meshing_and_field_queries.html">
+    Meshing options and fixed-weight field queries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="resource_reporting.html">
+    Resource reporting with GemPy
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Numerical robustness
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Numerical robustness</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="numerical-robustness">
+<h1>Numerical robustness<a class="headerlink" href="#numerical-robustness" title="Link to this heading">#</a></h1>
+<p>This page explains what makes a model numerically fragile, how to recognise it,
+and what GemPy does about it.</p>
+<p>GemPy interpolates each group (a <em>stack</em>: the surfaces that share one scalar
+field) by universal co-kriging. It solves one linear system per group and
+evaluates the resulting field on the grid. In float64, the default precision of
+the GemPy engine, the problems below rarely show. In float32 they can. Float32
+is the precision used for real-time computation on the GPU, for example by the
+GemPy server or with <code class="docutils literal notranslate"><span class="pre">GemPyEngineConfig(dtype=&quot;float32&quot;)</span></code>. There, some inputs
+make a few per cent of the cells change unit.</p>
+<p>The numbers on this page come from a study of 18 test models, six of them of
+real size, computed in float32 and compared with a float64 reference. Some
+terms used throughout:</p>
+<ul class="simple">
+<li><p><em>Flipped cells</em> is the share of cells whose unit differs from that reference.</p></li>
+<li><p><em>Model size</em> is the diagonal of the model extent.</p></li>
+<li><p><em>c_o</em> is the kernel amplitude (<code class="docutils literal notranslate"><span class="pre">kernel_options.c_o</span></code>).</p></li>
+</ul>
+<p>The numbers are measurements on those models, not guarantees for yours.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Where the behaviour lives.</strong> Part of what this page describes is done by
+the GemPy server’s native backend, not by <code class="docutils literal notranslate"><span class="pre">gp.compute_model</span></code> on your
+machine. Part of it arrives with engine and server changes that are not
+released yet. Such statements are marked:</p>
+<ul class="simple">
+<li><p><strong>[server]</strong>: done by the GemPy server’s native backend once its pending
+numerical changes are released. Warnings are returned in the
+<code class="docutils literal notranslate"><span class="pre">&quot;model</span> <span class="pre">warnings&quot;</span></code> entry of the final mesh header. A local
+<code class="docutils literal notranslate"><span class="pre">gp.compute_model</span></code> run does not produce these warnings.</p></li>
+<li><p><strong>[engine]</strong>: arrives with a pending GemPy Engine release, and then also
+applies to <code class="docutils literal notranslate"><span class="pre">gp.compute_model</span></code>.</p></li>
+</ul>
+<p>Unmarked statements describe GemPy as it is.</p>
+</div>
+<section id="the-condition-number-is-not-the-measure">
+<h2>The condition number is not the measure<a class="headerlink" href="#the-condition-number-is-not-the-measure" title="Link to this heading">#</a></h2>
+<p>The condition number of the kriging matrix
+(<code class="docutils literal notranslate"><span class="pre">kernel_options.compute_condition_number</span> <span class="pre">=</span> <span class="pre">True</span></code>) is useful for one thing:
+above about 1e12 the system is close to singular, even in float64. Below that
+it says little:</p>
+<ul class="simple">
+<li><p>With the default nuggets it is about 1e6 to 1e8 for any model with 100 or
+more data, and it grows with the amount of data.</p></li>
+<li><p>It cannot see conflicting data. Only the positions of the data enter the
+matrix; the orientation values and the point elevations go to the right-hand
+side.</p></li>
+<li><p>None of the causes on this page shows in it.</p></li>
+</ul>
+<p>Do not change the range or the nuggets to lower it.</p>
+</section>
+<section id="where-float32-error-comes-from">
+<h2>Where float32 error comes from<a class="headerlink" href="#where-float32-error-comes-from" title="Link to this heading">#</a></h2>
+<p>Most of it comes from data that contradict each other at nearly the same place.
+Such data get large kriging weights of opposite sign. Evaluating the field then
+subtracts large, nearly equal numbers, and float32 keeps too few digits for
+that.</p>
+<p>The remedy is in the data, not in the interpolation settings:</p>
+<ul class="simple">
+<li><p>Scaling the matrix or changing <code class="docutils literal notranslate"><span class="pre">c_o</span></code> does not remove it.</p></li>
+<li><p>A larger orientation nugget lowers it only by making the model ignore the
+orientations, which changes the model.</p></li>
+</ul>
+<p>The rest of this page goes through the inputs that cause it.</p>
+</section>
+<section id="orientations">
+<h2>Orientations<a class="headerlink" href="#orientations" title="Link to this heading">#</a></h2>
+<p><strong>Never put two orientations at the same location in one group.</strong> One scalar
+field has one gradient at a point. Two orientations at one place that agree add
+nothing. Two that disagree produce large opposite weights. On one real model,
+merging its exactly coincident orientations cut float32 flipped cells from
+3.47% to 2.08% without changing the float64 model.</p>
+<ul>
+<li><p><strong>[server]</strong> The server merges exactly coincident orientations of a group
+before the solve. The merged orientation takes the mean gradient and the
+nugget divided by the number of orientations merged, which gives the same
+float64 model. It warns with <code class="docutils literal notranslate"><span class="pre">orientations_merged</span></code> (how many were merged)
+and <code class="docutils literal notranslate"><span class="pre">orientations_conflict</span></code> (merged orientations whose gradients differ,
+with their rows and surfaces).</p></li>
+<li><p>A local <code class="docutils literal notranslate"><span class="pre">gp.compute_model</span></code> does not merge. Remove the duplicates yourself.
+This lists the rows of orientations that share a location with another row;
+check which group each one belongs to:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="n">geo_model</span><span class="o">.</span><span class="n">orientations_copy</span><span class="o">.</span><span class="n">data</span>
+<span class="n">xyz</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">data</span><span class="p">[</span><span class="s2">"X"</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="s2">"Y"</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="s2">"Z"</span><span class="p">]],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">_</span><span class="p">,</span> <span class="n">inverse</span><span class="p">,</span> <span class="n">counts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">xyz</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">return_inverse</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">return_counts</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">duplicated_rows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">counts</span><span class="p">[</span><span class="n">inverse</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+</ul>
+<p><strong>Check close orientations of different surfaces in one group that
+disagree.</strong> Two surfaces of one group with orientations a few metres apart and
+dips more than 30 degrees apart are contradictory input. One scalar field
+cannot have two dips at one place, so either one of them is wrong or the
+surfaces belong in separate groups.</p>
+<ul class="simple">
+<li><p>On one real model, five such orientations in two clusters, 1 to 2.2 m apart,
+held 35% of the float32 cancellation.</p></li>
+<li><p>Averaging them cut flipped cells from 2.17% to 1.40% but changed 2.9% of the
+cells.</p></li>
+<li><p>GemPy therefore does not merge them automatically. Which dip is right is a
+geological decision.</p></li>
+<li><p><strong>[server]</strong> The server warns with <code class="docutils literal notranslate"><span class="pre">orientations_disagree</span></code>, naming the pair.</p></li>
+</ul>
+<p><strong>The orientation nugget is an absolute number</strong> (default 0.01) whose effect
+scales with the range squared. The same 0.01 therefore means very different
+things in different models: across four real models its relative weight
+differed by a factor of 216. Use it to express how uncertain the measurements
+are. Do not raise it to fix precision. On conflicting orientations a larger
+nugget cut the float32 error 10 to 40 times, but only by ignoring the
+orientations: 4 to 16% of the cells changed.</p>
+<p><strong>One nugget value is stored per orientation, but not every path uses it.</strong></p>
+<ul class="simple">
+<li><p>With the engine’s default <code class="docutils literal notranslate"><span class="pre">kernel_options.nugget_implementation</span></code>
+(<code class="docutils literal notranslate"><span class="pre">LEGACY</span></code>), <code class="docutils literal notranslate"><span class="pre">gp.compute_model</span></code> uses the nugget of the first orientation
+of each group for all orientations of that group.</p></li>
+<li><p>The other implementations (<code class="docutils literal notranslate"><span class="pre">DIAGONAL_REF_REST</span></code>, <code class="docutils literal notranslate"><span class="pre">FULL_POINT_COVARIANCE</span></code>)
+use each orientation’s own value. They also treat the surface point nugget
+differently, so switching changes the model.</p></li>
+<li><p><strong>[server]</strong> The server’s native backend uses each orientation’s own value.</p></li>
+</ul>
+</section>
+<section id="faults">
+<h2>Faults<a class="headerlink" href="#faults" title="Link to this heading">#</a></h2>
+<p><strong>Keep surface points clear of fault surfaces.</strong> In float32 a point very close
+to a fault can end up on the wrong side of it.</p>
+<ul class="simple">
+<li><p>One flipped side changed 0.4 to 0.6% of the cells of a synthetic model.</p></li>
+<li><p>Side flips were seen up to 1.9e-5 of the model size on a real model, and up
+to 3.4e-5 on synthetic models.</p></li>
+<li><p>Which point flips changes with the range. A point that is fine today can flip
+after a change of settings.</p></li>
+</ul>
+<p>Keep points more than about 1e-4 of the model size from any fault surface, for
+example 3 m in a model 30 km across. If a point lies on the fault because it
+was digitised there, move it to the side where it belongs.</p>
+<ul class="simple">
+<li><p><strong>[server]</strong> The server warns with <code class="docutils literal notranslate"><span class="pre">point_near_fault</span></code>, naming the point and
+the fault.</p></li>
+</ul>
+<p><strong>A fault acts on a group through that group’s data on both of its sides.</strong>
+Today, when all of a group’s data lie on one side of a fault that offsets the
+group, the layers end at the fault. That result rests on a fragile numerical
+mechanism:</p>
+<ul class="simple">
+<li><p>It depends on <code class="docutils literal notranslate"><span class="pre">c_o</span></code>: on one real model 38% of the cells changed when
+<code class="docutils literal notranslate"><span class="pre">c_o</span></code> was divided by 10.</p></li>
+<li><p>It fails in float32 for some values of <code class="docutils literal notranslate"><span class="pre">c_o</span></code>.</p></li>
+</ul>
+<p><strong>[engine] [server]</strong> Such a fault relation is dropped for that group, and its
+layers continue across the fault. The server warns with <code class="docutils literal notranslate"><span class="pre">fault_one_sided</span></code>.
+This changes models that relied on the old behaviour: on two of the test
+models, about a third of the cells changed. GemPy has no explicit option yet to
+end a group’s layers at a fault when the group has data on one side only.
+Check <code class="docutils literal notranslate"><span class="pre">structural_frame.fault_relations</span></code>: a fault should offset the groups it
+cuts.</p>
+</section>
+<section id="range">
+<h2>Range<a class="headerlink" href="#range" title="Link to this heading">#</a></h2>
+<p><strong>Keep the default range.</strong> The range is a modelling parameter. A shorter
+range makes the field follow the data more locally, and it changes the model,
+often a lot: moving the range to the largest distance between data changed
+19 to 42% of the cells of three real models. Shorten it only when the
+geology calls for it.</p>
+<p>A shorter range is not a precision fix. Below the largest data distance the
+cubic kernel matrix becomes indefinite, and below about half of it float32
+computation fails.</p>
+<p><strong>[engine] [server]</strong> The cubic kernel is computed without its constant term,
+which cancels exactly, so the float64 model stays the same. The float32 gain
+is largest when the range exceeds the largest data distance, as the default
+does: float32 error then no longer grows with the range, and the long default
+range is the most accurate one. On three real models flipped cells fell from
+2.25% to 0.49%, from 0.64% to 0.035%, and from 0.24% to 0.10% (Perth). Below
+the largest data distance there is no gain, possibly a small loss.</p>
+<p>The gain assumes that coincident orientations are removed, which the server
+does and a local run does not (see Orientations). On one real model with
+coincident orientations, the change alone made float32 results 1.9 times
+worse; with the merge it was better than before. On Hecho, with all changes
+together, it was slightly worse (0.101% to 0.111% flipped cells, with a 14%
+lower field error).</p>
+</section>
+<section id="kernels">
+<h2>Kernels<a class="headerlink" href="#kernels" title="Link to this heading">#</a></h2>
+<p>The kernel is set with <code class="docutils literal notranslate"><span class="pre">kernel_options.kernel_function</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_engine.core.data.kernel_classes.kernel_functions</span><span class="w"> </span><span class="kn">import</span> <span class="n">AvailableKernelFunctions</span>
+
+<span class="n">geo_model</span><span class="o">.</span><span class="n">interpolation_options</span><span class="o">.</span><span class="n">kernel_options</span><span class="o">.</span><span class="n">kernel_function</span> <span class="o">=</span> <span class="n">AvailableKernelFunctions</span><span class="o">.</span><span class="n">cubic</span>
+</pre></div>
+</div>
+<ul>
+<li><p><strong>cubic</strong>: the default for GemPy models and the recommended kernel. No other
+kernel tested beat the cubic (computed without its constant, see Range) in
+float32 at equal accuracy.</p></li>
+<li><p><strong>matern_5_2</strong> and <strong>exponential</strong>: avoid them with many orientations. In the
+current engine their orientation term is wrong when orientations are dense,
+and the exponential’s formula is wrong as well. Matérn 5/2 flipped 77% of the
+cells of the Hecho model in float32.</p>
+<p><strong>[engine] [server]</strong> Both are fixed. Even fixed, they lost to the cubic in
+float32 on every real model tested; Matérn 5/2 had 10 to 100 times its
+float32 error.</p>
+</li>
+<li><p><strong>[engine] [server]</strong> Two new compact kernels, as options and not defaults:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">cubic_cut</span></code>: the cubic cut off at the range. Its matrix is never
+indefinite, but it changes the model (1.5% of the cells of Hecho, 1.15% and
+20% on two other test models). Where no data lie within one range the field
+falls back to the drift. It is not a float32 fix.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wendland_c4</span></code>: a compact Wendland kernel. It was 30 to 40% more accurate
+on smooth, sparse synthetic data, but had 10 to 100 times the float32 error
+of the cubic.</p></li>
+</ul>
+</li>
+</ul>
+<p>The fine level of micro points has its own kernel (see below).</p>
+</section>
+<section id="model-health">
+<h2>Model health<a class="headerlink" href="#model-health" title="Link to this heading">#</a></h2>
+<p><strong>[server]</strong> The server reports a <em>model health</em> value per model, the largest
+over its groups. It is returned as <code class="docutils literal notranslate"><span class="pre">&quot;model</span> <span class="pre">health&quot;</span></code> in the mesh header, next
+to the condition number. It estimates the share of the thinnest layer by which
+float32 evaluation can move a surface:</p>
+<ul class="simple">
+<li><p>below 0.05: healthy;</p></li>
+<li><p>0.05 to 0.5: watch;</p></li>
+<li><p>above 0.5: float32 unreliable, and the server warns with
+<code class="docutils literal notranslate"><span class="pre">model_health_unreliable</span></code>.</p></li>
+</ul>
+<p>Measured values:</p>
+<ul class="simple">
+<li><p>small models: below 0.002 (no flipped cells);</p></li>
+<li><p>Hecho: 0.007 (0.11% flipped cells);</p></li>
+<li><p>Perth: 0.04 (0.10%);</p></li>
+<li><p>an orientation-heavy real model with conflicting orientations: 6.8 (2 to 7%).</p></li>
+</ul>
+<p>It is a bound, not a prediction.</p>
+<p>If a model is unhealthy, look first for coincident or conflicting orientations
+and for points near faults (see above). Some orientation-heavy models with
+conflicting data keep 1.4 to 2.3% flipped cells after every fix. Float32
+evaluation alone leaves most of that, so a float64 solve would not remove it
+either. For a final model, compute in float64 (<code class="docutils literal notranslate"><span class="pre">dtype=&quot;float64&quot;</span></code>), the
+reference these numbers are measured against.</p>
+</section>
+<section id="micro-points">
+<h2>Micro points<a class="headerlink" href="#micro-points" title="Link to this heading">#</a></h2>
+<p>Micro points (<code class="docutils literal notranslate"><span class="pre">gp.data.MicroPointsTable</span></code>, options in
+<code class="docutils literal notranslate"><span class="pre">interpolation_options.micro_options</span></code>) split a group’s points into a coarse
+level and a fine level. The fine level adds a local correction around each micro
+point.</p>
+<p>What they do:</p>
+<ul class="simple">
+<li><p><strong>They change the model.</strong> They changed 0.4 to 3% of the cells of Hecho,
+about 8% and 30% of two other test models, and 30 to 70% of an
+orientation-heavy one. The change comes mostly from the thinner coarse level
+and hardly depends on the fine settings.</p></li>
+<li><p><strong>They are not a precision tool.</strong> On models dominated by surface points,
+float32 errors fall because the coarse system is smaller. On models dominated
+by orientations they do not help, because orientations stay on the coarse
+level: on the one such model tested, every two-level setting gave more
+float32 errors than the single level, in 7 of 7 runs.</p></li>
+</ul>
+<p>Settings that worked on the three models tested, with no tuning:</p>
+<ul class="simple">
+<li><p><strong>A smooth fine kernel</strong>: <code class="docutils literal notranslate"><span class="pre">micro_options.kernel_type</span> <span class="pre">=</span> <span class="pre">&quot;matern_3_2&quot;</span></code>.
+Matérn 5/2 (the current engine default) gave 50 to 93% flipped cells with
+hundreds of micro points; it is safe only for a few dozen. The exponential
+kernel is rough: it leaves kinks at the micro points.</p></li>
+<li><p><strong>A small nugget</strong>: <code class="docutils literal notranslate"><span class="pre">micro_options.nugget</span></code> between 1e-6 and 1e-5 (the current
+engine default is 0). Above 1e-4 the
+fine level misses the data by up to 16% of the thinnest layer, with no
+float32 gain.</p></li>
+<li><p><strong>Round supports, or supports that are not too flat.</strong> The support size and
+shape are set by each micro point’s support transform. Keep the support at
+about 4 point spacings; 16 spacings failed, and 8 lost the gain on one model.
+With <code class="docutils literal notranslate"><span class="pre">align_to_macro</span></code> (on by default), flat supports are turned to the
+layering at each micro point. Where the layering bends by more than about 20
+degrees inside one support, the fine system becomes invalid. Use round
+supports there.</p></li>
+<li><p><strong>The share of fine points</strong> sets the trade-off. 80% fine worked on all three
+models. 95% fine gave fewer float32 errors but more model change; 50% fine
+gave less of both.</p></li>
+</ul>
+<p>Never put one location on two surfaces of a group that has micro points: it
+makes the fine system singular.</p>
+<ul class="simple">
+<li><p><strong>[engine] [server]</strong> The micro nugget is also put on the preserved coarse
+points, so coarse points that share a location no longer make the fine
+system singular.</p></li>
+<li><p><strong>[server]</strong> The server refuses a model with one location on two surfaces
+and a fine micro point there (error <code class="docutils literal notranslate"><span class="pre">micro_shared_location</span></code>).</p></li>
+<li><p><strong>[server]</strong> It warns with <code class="docutils literal notranslate"><span class="pre">micro_coarse_shared_location</span></code> for coarse
+points that share a location.</p></li>
+<li><p><strong>[server]</strong> It warns with <code class="docutils literal notranslate"><span class="pre">micro_fit_singular</span></code> when the fine fit is
+singular and its correction cannot be trusted.</p></li>
+</ul>
+<p>The engine’s micro defaults are being revised in a pending release. Check
+<code class="docutils literal notranslate"><span class="pre">MicroAnisotropicOptions</span></code> in your installed GemPy Engine before relying on
+them.</p>
+</section>
+<section id="summary-of-server-warnings">
+<h2>Summary of server warnings<a class="headerlink" href="#summary-of-server-warnings" title="Link to this heading">#</a></h2>
+<p><strong>[server]</strong> All of these arrive with the pending server changes. All are
+warnings except <code class="docutils literal notranslate"><span class="pre">micro_shared_location</span></code>, which is an error.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Code</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">orientations_merged</span></code></p></td>
+<td><p>Exactly coincident orientations of a group were merged (mean gradient).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">orientations_conflict</span></code></p></td>
+<td><p>Merged orientations had different gradients; check the listed rows.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">orientations_disagree</span></code></p></td>
+<td><p>Close orientations of different surfaces of one group are more than 30
+degrees apart.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">point_near_fault</span></code></p></td>
+<td><p>A surface point lies very close to a fault surface and may land on the
+wrong side in float32.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fault_one_sided</span></code></p></td>
+<td><p>A fault leaves all of a group’s data on one side. The relation is
+dropped for that group, so the fault no longer ends its layers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">model_health_unreliable</span></code></p></td>
+<td><p>The model health value is above 0.5: float32 results are unreliable.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">micro_shared_location</span></code></p></td>
+<td><p>Error: one location on two surfaces with a fine micro point.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">micro_coarse_shared_location</span></code></p></td>
+<td><p>Coarse points of the micro fit share a location.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">micro_fit_singular</span></code></p></td>
+<td><p>The fine-level fit is singular; its correction cannot be trusted.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="resource_reporting.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Resource reporting with GemPy</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-condition-number-is-not-the-measure">The condition number is not the measure</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-float32-error-comes-from">Where float32 error comes from</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#orientations">Orientations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#faults">Faults</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#range">Range</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kernels">Kernels</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-health">Model health</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#micro-points">Micro points</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-of-server-warnings">Summary of server warnings</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2017-2026, Gempy Developers.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

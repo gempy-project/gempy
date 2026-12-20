@@ -1,0 +1,49 @@
+
+:orphan:
+
+.. _sphx_glr_tutorials_d_meshing_sg_execution_times:
+
+
+Computation times
+=================
+**01:33.964** total execution time for 5 files **from tutorials/d_meshing**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_tutorials_d_meshing_d04_tetrahedral_volume_meshes.py` (``d04_tetrahedral_volume_meshes.py``)
+     - 00:25.598
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_d_meshing_b02_surface_meshes.py` (``b02_surface_meshes.py``)
+     - 00:24.078
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_d_meshing_e05_volumes_and_tonnage.py` (``e05_volumes_and_tonnage.py``)
+     - 00:21.058
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_d_meshing_a01_octrees.py` (``a01_octrees.py``)
+     - 00:13.216
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_d_meshing_c03_watertight_and_joint_meshes.py` (``c03_watertight_and_joint_meshes.py``)
+     - 00:10.014
+     - 0.0

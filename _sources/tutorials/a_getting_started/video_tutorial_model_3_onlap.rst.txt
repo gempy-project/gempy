@@ -21,18 +21,20 @@
 Video Tutorial "code-along": Onlap relations
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. GENERATED FROM PYTHON SOURCE LINES 8-11
+.. GENERATED FROM PYTHON SOURCE LINES 8-13
 
-This tutorial demonstrates step-by-step how to incorporate onlap relations to our geological models created with gempy.
-It follows the Video tutorial series available on the [gempy YouTube channel](https://www.youtube.com/@GemPy3D).
-Please follow the first and second part of the tutorials to learn the basics of modeling with gempy before diving into this tutorial.
+This tutorial demonstrates step-by-step how to incorporate onlap relations to our
+geological models created with gempy. It follows the Video tutorial series available
+on the `gempy YouTube channel <https://www.youtube.com/@GemPy3D>`_. Please follow the
+first and second part of the tutorials to learn the basics of modeling with gempy
+before diving into this tutorial.
 
-.. GENERATED FROM PYTHON SOURCE LINES 13-15
+.. GENERATED FROM PYTHON SOURCE LINES 15-17
 
 Video tutorial 11: Basic onlap scenario
-""""""""""""""""""""""""""""""""""""
+""""""""""""""""""""""""""""""""""""""""
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-29
+.. GENERATED FROM PYTHON SOURCE LINES 20-31
 
 .. raw:: html
 
@@ -46,7 +48,7 @@ Video tutorial 11: Basic onlap scenario
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 31-37
+.. GENERATED FROM PYTHON SOURCE LINES 33-39
 
 .. code-block:: Python
 
@@ -63,7 +65,7 @@ Video tutorial 11: Basic onlap scenario
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-43
+.. GENERATED FROM PYTHON SOURCE LINES 40-45
 
 .. code-block:: Python
 
@@ -79,7 +81,7 @@ Video tutorial 11: Basic onlap scenario
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 44-57
+.. GENERATED FROM PYTHON SOURCE LINES 46-59
 
 .. code-block:: Python
 
@@ -110,7 +112,7 @@ Video tutorial 11: Basic onlap scenario
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 58-78
+.. GENERATED FROM PYTHON SOURCE LINES 60-80
 
 .. code-block:: Python
 
@@ -194,7 +196,7 @@ Video tutorial 11: Basic onlap scenario
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 79-83
+.. GENERATED FROM PYTHON SOURCE LINES 81-85
 
 .. code-block:: Python
 
@@ -216,11 +218,11 @@ Video tutorial 11: Basic onlap scenario
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a075d16d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae5994af0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 84-88
+.. GENERATED FROM PYTHON SOURCE LINES 86-90
 
 .. code-block:: Python
 
@@ -236,9 +238,6 @@ Video tutorial 11: Basic onlap scenario
 
  .. code-block:: none
 
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
     Chunking done: 10 chunks
     Chunking done: 19 chunks
 
@@ -251,7 +250,7 @@ Video tutorial 11: Basic onlap scenario
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 89-93
+.. GENERATED FROM PYTHON SOURCE LINES 91-95
 
 .. code-block:: Python
 
@@ -273,18 +272,19 @@ Video tutorial 11: Basic onlap scenario
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a075d16d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdc28389b30>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 94-99
+.. GENERATED FROM PYTHON SOURCE LINES 96-102
 
 .. code-block:: Python
 
 
     # Set the relation of the youngest group to Onlap
     from gempy_engine.core.data.stack_relation_type import StackRelationType
-    geo_model_onlap.structural_frame.structural_groups[0].structural_relation = StackRelationType.ONLAP
+    onlap_groups = geo_model_onlap.structural_frame.structural_groups
+    onlap_groups[0].structural_relation = StackRelationType.ONLAP
 
 
 
@@ -293,12 +293,12 @@ Video tutorial 11: Basic onlap scenario
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 100-104
+.. GENERATED FROM PYTHON SOURCE LINES 103-107
 
 .. code-block:: Python
 
 
-    # Display updated strucutral frame
+    # Display updated structural frame
     geo_model_onlap.structural_frame
 
 
@@ -361,7 +361,7 @@ Video tutorial 11: Basic onlap scenario
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 105-109
+.. GENERATED FROM PYTHON SOURCE LINES 108-112
 
 .. code-block:: Python
 
@@ -377,9 +377,6 @@ Video tutorial 11: Basic onlap scenario
 
  .. code-block:: none
 
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
     Chunking done: 10 chunks
     Chunking done: 19 chunks
 
@@ -392,7 +389,7 @@ Video tutorial 11: Basic onlap scenario
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 110-114
+.. GENERATED FROM PYTHON SOURCE LINES 113-117
 
 .. code-block:: Python
 
@@ -414,16 +411,16 @@ Video tutorial 11: Basic onlap scenario
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a193f2de0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae5a93ad0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 115-117
+.. GENERATED FROM PYTHON SOURCE LINES 118-120
 
 Video tutorial 12: Advanced onlap - Subduction zone
-""""""""""""""""""""""""""""
+"""""""""""""""""""""""""""""""""""""""""""""""""""
 
-.. GENERATED FROM PYTHON SOURCE LINES 119-130
+.. GENERATED FROM PYTHON SOURCE LINES 122-133
 
 .. raw:: html
 
@@ -437,7 +434,7 @@ Video tutorial 12: Advanced onlap - Subduction zone
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 132-144
+.. GENERATED FROM PYTHON SOURCE LINES 135-147
 
 .. code-block:: Python
 
@@ -467,7 +464,7 @@ Video tutorial 12: Advanced onlap - Subduction zone
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 145-149
+.. GENERATED FROM PYTHON SOURCE LINES 148-152
 
 .. code-block:: Python
 
@@ -489,11 +486,11 @@ Video tutorial 12: Advanced onlap - Subduction zone
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a0732cc50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdac6fa8f50>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 150-161
+.. GENERATED FROM PYTHON SOURCE LINES 153-164
 
 .. code-block:: Python
 
@@ -580,14 +577,15 @@ Video tutorial 12: Advanced onlap - Subduction zone
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 162-167
+.. GENERATED FROM PYTHON SOURCE LINES 165-171
 
 .. code-block:: Python
 
 
-    # Set the realtion of the youngest and second youngest group to Onlap
-    geo_model_subduction.structural_frame.structural_groups[0].structural_relation = StackRelationType.ONLAP
-    geo_model_subduction.structural_frame.structural_groups[1].structural_relation = StackRelationType.ONLAP
+    # Set the relation of the youngest and second youngest group to Onlap
+    subduction_groups = geo_model_subduction.structural_frame.structural_groups
+    subduction_groups[0].structural_relation = StackRelationType.ONLAP
+    subduction_groups[1].structural_relation = StackRelationType.ONLAP
 
 
 
@@ -596,7 +594,7 @@ Video tutorial 12: Advanced onlap - Subduction zone
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 168-172
+.. GENERATED FROM PYTHON SOURCE LINES 172-176
 
 .. code-block:: Python
 
@@ -676,7 +674,7 @@ Video tutorial 12: Advanced onlap - Subduction zone
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 173-193
+.. GENERATED FROM PYTHON SOURCE LINES 177-198
 
 .. code-block:: Python
 
@@ -687,8 +685,9 @@ Video tutorial 12: Advanced onlap - Subduction zone
     spacing = 20
 
     # Generate grid
-    x = np.arange(geo_model_subduction.grid.regular_grid.extent[0], geo_model_subduction.grid.regular_grid.extent[1] + spacing, spacing)
-    y = np.arange(geo_model_subduction.grid.regular_grid.extent[2], geo_model_subduction.grid.regular_grid.extent[3] + spacing, spacing)
+    extent = geo_model_subduction.grid.regular_grid.extent
+    x = np.arange(extent[0], extent[1] + spacing, spacing)
+    y = np.arange(extent[2], extent[3] + spacing, spacing)
     X, Y = np.meshgrid(x, y)
 
     # Define elevation (z) based on x, creating a simple mountain range
@@ -707,13 +706,16 @@ Video tutorial 12: Advanced onlap - Subduction zone
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 194-198
+.. GENERATED FROM PYTHON SOURCE LINES 199-206
 
 .. code-block:: Python
 
 
     # Set topography from numpy array
-    gp.set_topography_from_arrays(grid=geo_model_subduction.grid, xyz_vertices=topography_points)
+    gp.set_topography_from_arrays(
+        grid=geo_model_subduction.grid,
+        xyz_vertices=topography_points
+    )
 
 
 
@@ -790,7 +792,7 @@ Video tutorial 12: Advanced onlap - Subduction zone
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 199-203
+.. GENERATED FROM PYTHON SOURCE LINES 207-211
 
 .. code-block:: Python
 
@@ -806,9 +808,6 @@ Video tutorial 12: Advanced onlap - Subduction zone
 
  .. code-block:: none
 
-    Setting Backend To: AvailableBackends.PYTORCH
-    GPU requested but unavailable; falling back to CPU (GEMPY_GPU_FALLBACK=True)
-    Setting Backend To: AvailableBackends.PYTORCH
     Chunking done: 14 chunks
     Chunking done: 10 chunks
     Chunking done: 12 chunks
@@ -822,7 +821,7 @@ Video tutorial 12: Advanced onlap - Subduction zone
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 204-208
+.. GENERATED FROM PYTHON SOURCE LINES 212-216
 
 .. code-block:: Python
 
@@ -844,32 +843,48 @@ Video tutorial 12: Advanced onlap - Subduction zone
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9a0744bcd0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae58ad3d0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 209-215
+.. GENERATED FROM PYTHON SOURCE LINES 217-222
 
 .. code-block:: Python
 
 
     # Display 3d plot of final model
-    gpv.plot_3d(geo_model_subduction, show_topography=True, image=True)
-
-    # sphinx_gallery_thumbnail_number = -1
+    gpv.plot_3d(geo_model_subduction, show_topography=True)
 
 
 
 
-.. image-sg:: /tutorials/a_getting_started/images/sphx_glr_video_tutorial_model_3_onlap_006.png
-   :alt: video tutorial model 3 onlap
-   :srcset: /tutorials/a_getting_started/images/sphx_glr_video_tutorial_model_3_onlap_006.png
-   :class: sphx-glr-single-img
 
-.. image-sg:: /tutorials/a_getting_started/images/sphx_glr_video_tutorial_model_3_onlap_007.png
-   :alt: video tutorial model 3 onlap
-   :srcset: /tutorials/a_getting_started/images/sphx_glr_video_tutorial_model_3_onlap_007.png
-   :class: sphx-glr-single-img
+
+
+
+
+.. tab-set::
+
+
+
+   .. tab-item:: Static Scene
+
+
+
+            
+     .. image-sg:: /tutorials/a_getting_started/images/sphx_glr_video_tutorial_model_3_onlap_006.png
+        :alt: video tutorial model 3 onlap
+        :srcset: /tutorials/a_getting_started/images/sphx_glr_video_tutorial_model_3_onlap_006.png
+        :class: sphx-glr-single-img
+     
+
+
+   .. tab-item:: Interactive Scene
+
+
+
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/tutorials/a_getting_started/images/sphx_glr_video_tutorial_model_3_onlap_006.vtksz
+
 
 
 .. rst-class:: sphx-glr-script-out
@@ -877,14 +892,14 @@ Video tutorial 12: Advanced onlap - Subduction zone
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f9a0757a490>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdac46dc190>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 12.072 seconds)
+   **Total running time of the script:** (0 minutes 7.817 seconds)
 
 
 .. _sphx_glr_download_tutorials_a_getting_started_video_tutorial_model_3_onlap.py:

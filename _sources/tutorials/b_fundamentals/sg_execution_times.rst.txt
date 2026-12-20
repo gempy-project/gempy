@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**01:25.133** total execution time for 6 files **from tutorials/b_fundamentals**:
+**01:28.117** total execution time for 7 files **from tutorials/b_fundamentals**:
 
 .. container::
 
@@ -33,20 +33,23 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_tutorials_b_fundamentals_a01_basics.py` (``a01_basics.py``)
-     - 00:34.952
+     - 00:37.381
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_b_fundamentals_g07_micro_anisotropy.py` (``g07_micro_anisotropy.py``)
+     - 00:21.053
      - 0.0
    * - :ref:`sphx_glr_tutorials_b_fundamentals_b02_cross_section.py` (``b02_cross_section.py``)
-     - 00:20.008
-     - 0.0
-   * - :ref:`sphx_glr_tutorials_b_fundamentals_c03_grids.py` (``c03_grids.py``)
-     - 00:11.439
+     - 00:11.801
      - 0.0
    * - :ref:`sphx_glr_tutorials_b_fundamentals_e05_3d_visualization.py` (``e05_3d_visualization.py``)
-     - 00:08.904
+     - 00:07.590
      - 0.0
-   * - :ref:`sphx_glr_tutorials_b_fundamentals_f06_save_load.py` (``f06_save_load.py``)
-     - 00:05.378
+   * - :ref:`sphx_glr_tutorials_b_fundamentals_c03_grids.py` (``c03_grids.py``)
+     - 00:04.809
      - 0.0
    * - :ref:`sphx_glr_tutorials_b_fundamentals_d04_2d_visualization.py` (``d04_2d_visualization.py``)
-     - 00:04.452
+     - 00:04.711
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_b_fundamentals_f06_save_load.py` (``f06_save_load.py``)
+     - 00:00.772
      - 0.0

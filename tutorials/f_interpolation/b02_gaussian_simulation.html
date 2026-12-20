@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Gaussian simulation &#8212; GemPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=89773a00" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=a1254998"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'tutorials/f_interpolation/b02_gaussian_simulation';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/gempy.js?v=f15e78af"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Conditional simulation" href="c03_conditional_simulation.html" />
+    <link rel="prev" title="Populating a Structural Model with Properties" href="a01_kriging.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.2.0a1.dev11+g9c0f4e665.d20261026" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../_static/gempy.png" class="logo__image only-light" alt="GemPy - Home"/>
+    <img src="../../_static/gempy_dark.png" class="logo__image only-dark pst-js-only" alt="GemPy - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    GemPy Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../external/external_examples.html">
+    External Examples
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../api_reference.html">
+    Code
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../meshing_and_field_queries.html">
+    Meshing options and fixed-weight field queries
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../resource_reporting.html">
+    Resource reporting with GemPy
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../numerical_robustness.html">
+    Numerical robustness
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    GemPy Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../external/external_examples.html">
+    External Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../meshing_and_field_queries.html">
+    Meshing options and fixed-weight field queries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../resource_reporting.html">
+    Resource reporting with GemPy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../numerical_robustness.html">
+    Numerical robustness
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../a_getting_started/index.html">Getting Started (Video Tutorials)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_1.html">Video Tutorial “code-along”: Modeling step by step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_2_faults.html">Video Tutorial “code-along”: Faults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_3_onlap.html">Video Tutorial “code-along”: Onlap relations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../b_fundamentals/index.html">Fundamentals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/a01_basics.html">Basics: Data Classes and Modeling API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/b02_cross_section.html">Building a Model from Scratch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/c03_grids.html">Grids: Regular, Octree, and Custom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/d04_2d_visualization.html">2D Visualization: Sections and Custom Plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/e05_3d_visualization.html">3D Visualization: Interactive Model and Custom Plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/f06_save_load.html">Saving and Loading gempy Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/g07_micro_anisotropy.html">Micro-anisotropic surfaces</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../d_meshing/index.html">Meshes from GemPy models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/a01_octrees.html">Octrees: how GemPy evaluates a model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/b02_surface_meshes.html">Surface meshes by dual contouring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/c03_watertight_and_joint_meshes.html">Watertight and joint meshes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/d04_tetrahedral_volume_meshes.html">Tetrahedral volume meshes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/e05_volumes_and_tonnage.html">Volumes and tonnage</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../e_geological_space/index.html">Geological space and local anisotropy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../e_geological_space/a01_geological_metric.html">The geological metric</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../e_geological_space/b02_local_anisotropy_maps.html">Local anisotropy maps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../e_geological_space/c03_embeddings_and_tetrahedra.html">Embeddings and tetrahedra</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Interpolating properties</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="a01_kriging.html">Populating a Structural Model with Properties</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Gaussian simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c03_conditional_simulation.html">Conditional simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="d04_facies.html">Facies</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../g_resource_estimation/index.html">Resource estimation and reporting</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/a01_drillhole_data.html">1. Drillhole data: what the Competent Person receives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/b02_domains_and_block_model.html">2. Domains and the block model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/c03_compositing_capping_declustering.html">3. Compositing, capping and declustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/d04_spatial_continuity.html">4. Spatial continuity on geological coordinates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/e05_estimation.html">5. Estimation on geological coordinates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/f06_validation.html">6. Validating the estimate against the composites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/g07_simulation.html">7. Simulation and uncertainty</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/h08_geological_uncertainty.html">8. Geological uncertainty</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/i09_confidence_indicators.html">9. Confidence indicators and drill spacing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/j10_classification.html">10. Classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/k11_economic_extraction.html">11. Economic extraction: cut-off and constraining shell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/l12_extrapolation.html">12. Extrapolation of Inferred material</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/m13_statement_and_run_record.html">13. The statement and the run record</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/n14_industrial_minerals.html">14. Industrial minerals: two products from quality specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/o15_3d_resource_model.html">15. The resource model in 3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/p16_anisotropy_and_the_estimate.html">16. Anisotropy and the estimate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/q17_resource_report.html">17. The resource report</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../c_advanced/index.html">Advanced</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/a01_cell_selection.html">Centered Grids for Geophysics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/b02_gravity.html">Forward Gravity Modeling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/d04_topology.html">Analyzing Geomodel Topology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/e05_gradients_and_pytorch.html">Gradients with the PyTorch backend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/f06_finite_faults.html">Finite faults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/g07_field_queries.html">Querying fields without a new solve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/h08_subsurface_io.html">Data exchange with subsurface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/i09_meshes_to_modflow.html">From a GemPy model to a MODFLOW 6 simulation</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">GemPy Tutorials</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Interpolating properties</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Gaussian simulation</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-tutorials-f-interpolation-b02-gaussian-simulation-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="gaussian-simulation">
+<span id="sphx-glr-tutorials-f-interpolation-b02-gaussian-simulation-py"></span><h1>Gaussian simulation<a class="headerlink" href="#gaussian-simulation" title="Link to this heading">#</a></h1>
+<p>A Gaussian random field is a property that varies smoothly in space, with a chosen
+covariance. This page draws unconditional Gaussian fields inside one unit of a GemPy
+model. It covers the covariance model, its length scale and anisotropy, the finite
+feature basis, seeds, and the statistics of many realizations. Simulations like these
+carry the spatial uncertainty of grades, porosity or density into every later step.</p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm gp-requirements docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Requirements</div>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">beta</span> <span class="sd-sphinx-override sd-badge sd-outline-secondary sd-text-secondary">runs in about 6 s</span>
+<span class="sd-sphinx-override sd-badge sd-outline-secondary sd-text-secondary">maintained in gempy_plugins</span></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"gempy_plugins[geological-simulation,geological-simulation-viz]"</span>
+</pre></div>
+</div>
+<p class="sd-card-text"><strong>Beyond core GemPy:</strong> <code class="docutils literal notranslate"><span class="pre">gempy_plugins</span></code> (the example model, the coordinates and
+<code class="docutils literal notranslate"><span class="pre">GaussianFieldSimulator</span></code>), <code class="docutils literal notranslate"><span class="pre">torch</span></code> (the simulator’s arrays), <code class="docutils literal notranslate"><span class="pre">scipy</span></code> (the
+graph behind the coordinates), <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> (2D figures), <code class="docutils literal notranslate"><span class="pre">pyvista</span></code> (3D
+figures), <code class="docutils literal notranslate"><span class="pre">pandas</span></code> (the result tables)</p>
+</div>
+</div>
+<div class="tip admonition">
+<p class="admonition-title">Before this page</p>
+<p><a class="reference internal" href="a01_kriging.html#sphx-glr-tutorials-f-interpolation-a01-kriging-py"><span class="std std-ref">Populating a Structural Model with Properties</span></a> fills the units of a model
+with GSTools. <a class="reference internal" href="../e_geological_space/a01_geological_metric.html#sphx-glr-tutorials-e-geological-space-a01-geological-metric-py"><span class="std std-ref">The geological metric</span></a>
+explains the geological distance used in the last section.</p>
+</div>
+<section id="a-folded-unit-to-fill">
+<h2>A folded unit to fill<a class="headerlink" href="#a-folded-unit-to-fill" title="Link to this heading">#</a></h2>
+<p>The model is the small anticline of the geological-space pages: two horizons over a
+basement, 100 m by 40 m by 100 m. We fill the <code class="docutils literal notranslate"><span class="pre">lower</span></code> unit, 30 m thick. Small
+helpers draw x-z sections and 3D cell views. Simulated values come back on the full
+grid, in C order over <code class="docutils literal notranslate"><span class="pre">(nx,</span> <span class="pre">ny,</span> <span class="pre">nz)</span></code>, with NaN outside the unit. The figure is the
+section at mid y: the <code class="docutils literal notranslate"><span class="pre">lower</span></code> unit in its color, the others faded, and the window of
+every later section dashed.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">pyvista</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pv</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">colors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ListedColormap</span><span class="w">
+</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">property_estimation</span><span class="nn">.</span><span class="nn">examples</span><span class="nn">.</span><span class="nn">geological_models</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="w">
+</span>    <span class="n">make_geological_model</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">property_estimation</span><span class="nn">.</span><span class="nn">gaussian_fields</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="w">
+</span>    <span class="n">GaussianCovariance</span><span class="p">,</span> <span class="n">GaussianFieldSimulator</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_plugins</span><span class="nn">.</span><span class="nn">property_estimation</span><span class="nn">.</span><span class="nn">geological_coordinates</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="w">
+</span>    <span class="n">AnisotropicGraph</span><span class="p">,</span> <span class="n">GeologicalEmbedding</span><span class="p">,</span> <span class="n">GeologicalMetricField</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>Every choice of the page sits in one dictionary; the table lists them.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">CHOICES</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="w">
+</span>    <span class="n">resolution</span><span class="o">=</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'</span><span class="s1">lower</span><span class="s1">'</span><span class="p">,</span>      <span class="c1"># cells of 2 m x 3.3 m x 2 m</span><span class="w">
+</span>    <span class="n">length_scale_m</span><span class="o">=</span><span class="mf">6.</span><span class="p">,</span>          <span class="c1"># L of the covariance, the page's main field</span><span class="w">
+</span>    <span class="n">n_frequencies</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span>          <span class="c1"># size of the finite feature basis</span><span class="w">
+</span>    <span class="n">basis_seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span>       <span class="c1"># draw the basis frequencies, then the realizations</span><span class="w">
+</span>    <span class="n">realizations</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span>           <span class="c1"># for the statistics</span><span class="w">
+</span>    <span class="n">anisotropy_ratio</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>  <span class="c1"># horizontal range / vertical range in the anisotropy section</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">L</span><span class="p">,</span> <span class="n">N_FREQ</span> <span class="o">=</span> <span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">length_scale_m</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">n_frequencies</span><span class="s1">'</span><span class="p">]</span><span class="w">
+</span><span class="n">SEED</span><span class="p">,</span> <span class="n">RATIO</span> <span class="o">=</span> <span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">seed</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">anisotropy_ratio</span><span class="s1">'</span><span class="p">]</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">CHOICES</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'</span><span class="s1">value</span><span class="s1">'</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>resolution</th>
+      <td>(50, 12, 50)</td>
+    </tr>
+    <tr>
+      <th>unit</th>
+      <td>lower</td>
+    </tr>
+    <tr>
+      <th>length_scale_m</th>
+      <td>6.0</td>
+    </tr>
+    <tr>
+      <th>n_frequencies</th>
+      <td>512</td>
+    </tr>
+    <tr>
+      <th>basis_seed</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>seed</th>
+      <td>7</td>
+    </tr>
+    <tr>
+      <th>realizations</th>
+      <td>200</td>
+    </tr>
+    <tr>
+      <th>anisotropy_ratio</th>
+      <td>4</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>Build the model and read its grid: the shape, the extent and the cell size. <code class="docutils literal notranslate"><span class="pre">J</span></code> is
+the mid-y row of cells, the section of every 2D figure.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a> <span class="o">=</span> <span class="n">make_geological_model</span><span class="p">(</span><span class="s1">'</span><span class="s1">folded</span><span class="s1">'</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">resolution</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">dense</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">dense_grid</span><span class="w">
+</span><span class="n">shape</span><span class="p">,</span> <span class="n">extent</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">dense</span><span class="o">.</span><span class="n">resolution</span><span class="p">)</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dense</span><span class="o">.</span><span class="n">extent</span><span class="p">)</span><span class="w">
+</span><span class="n">spacing</span> <span class="o">=</span> <span class="p">(</span><span class="n">extent</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="p">:</span><span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="n">extent</span><span class="p">[</span><span class="p">:</span><span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="p">)</span> <span class="o">/</span> <span class="n">shape</span><span class="w">
+</span><span class="n">J</span> <span class="o">=</span> <span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span><span class="o">/</span> <span class="mi">2</span>                                    <span class="c1"># the section of every 2D figure</span><span class="w">
+</span><span class="n">y_section</span> <span class="o">=</span> <span class="n">extent</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="n">J</span> <span class="o">+</span> <span class="mf">.5</span><span class="p">)</span> <span class="o">*</span> <span class="n">spacing</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w">
+</span><span class="n">XZ</span> <span class="o">=</span> <span class="n">extent</span><span class="p">[</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span><span class="p">]</span><span class="w">
+</span></pre></div></div>
+<p><code class="docutils literal notranslate"><span class="pre">cell_grid</span></code> turns one full-grid field into PyVista cells of the unit, for the 3D
+views. The 2D helpers <code class="docutils literal notranslate"><span class="pre">show_section</span></code> (one x-z section with the unit outlined) and
+<code class="docutils literal notranslate"><span class="pre">panels</span></code> (sections side by side with one color bar), and the 3D <code class="docutils literal notranslate"><span class="pre">finish</span></code> (title,
+axes, camera), are hidden here and kept in the downloaded script.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">cell_grid</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;PyVista cells of the unit holding one field; other cells removed.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">image</span> <span class="o">=</span> <span class="n">pv</span><span class="o">.</span><span class="n">ImageData</span><span class="p">(</span><span class="n">dimensions</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">spacing</span><span class="o">=</span><span class="n">spacing</span><span class="p">,</span><span class="w">
+</span>                         <span class="n">origin</span><span class="o">=</span><span class="n">extent</span><span class="p">[</span><span class="p">:</span><span class="p">:</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="n">offset</span><span class="p">)</span><span class="w">
+</span>    <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan_to_num</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span><span class="p">,</span> <span class="n">nan</span><span class="o">=</span><span class="o">-</span><span class="mf">99.</span><span class="p">)</span><span class="w">
+</span>    <span class="n">image</span><span class="o">.</span><span class="n">cell_data</span><span class="p">[</span><span class="s1">'</span><span class="s1">value</span><span class="s1">'</span><span class="p">]</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">order</span><span class="o">=</span><span class="s1">'</span><span class="s1">F</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">image</span><span class="o">.</span><span class="n">threshold</span><span class="p">(</span><span class="o">-</span><span class="mf">98.</span><span class="p">,</span> <span class="n">scalars</span><span class="o">=</span><span class="s1">'</span><span class="s1">value</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>The section of the model’s lithology at mid y, with the <code class="docutils literal notranslate"><span class="pre">lower</span></code> unit picked out.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">elements</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-property reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame.structural_elements" title="gempy.core.data.StructuralFrame.structural_elements"><span class="n">model</span><span class="o">.</span><span class="n">structural_frame</span><span class="o">.</span><span class="n">structural_elements</span></a><span class="w">
+</span><span class="n">lith_block</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="o">.</span><span class="n">solutions</span><span class="o">.</span><span class="n">raw_arrays</span><span class="o">.</span><span class="n">lith_block</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span><span class="w">
+</span><span class="n">lith</span> <span class="o">=</span> <span class="n">lith_block</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="n">J</span><span class="p">,</span> <span class="p">:</span><span class="p">]</span><span class="o">.</span><span class="n">T</span>                    <span class="c1"># unit ids 1, 2, 3 from the top</span><span class="w">
+</span><span class="n">chosen</span> <span class="o">=</span> <span class="n">lith</span> <span class="o">==</span> <span class="mi">1</span> <span class="o">+</span> <span class="p">[</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralElement.html#gempy.core.data.StructuralElement" title="gempy.core.data.StructuralElement"><span class="n">element</span></a><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralElement.html#gempy.core.data.StructuralElement" title="gempy.core.data.StructuralElement"><span class="n">element</span></a> <span class="ow">in</span> <span class="n">elements</span><span class="p">]</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">unit</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">lith</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'</span><span class="s1">lower</span><span class="s1">'</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">XZ</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">chosen</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">.3</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>          <span class="n">interpolation</span><span class="o">=</span><span class="s1">'</span><span class="s1">nearest</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>          <span class="n">cmap</span><span class="o">=</span><span class="n">ListedColormap</span><span class="p">(</span><span class="p">[</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralElement.html#gempy.core.data.StructuralElement" title="gempy.core.data.StructuralElement"><span class="n">element</span></a><span class="o">.</span><span class="n">color</span> <span class="k">for</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralElement.html#gempy.core.data.StructuralElement" title="gempy.core.data.StructuralElement"><span class="n">element</span></a> <span class="ow">in</span> <span class="n">elements</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">contour</span><span class="p">(</span><span class="n">chosen</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="p">[</span><span class="mf">.5</span><span class="p">]</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'</span><span class="s1">lower</span><span class="s1">'</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">XZ</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="s1">'</span><span class="s1">k</span><span class="s1">'</span><span class="p">,</span> <span class="n">linewidths</span><span class="o">=</span><span class="mf">.8</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="mi">26</span><span class="p">,</span> <span class="mi">26</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">26</span><span class="p">]</span><span class="p">,</span> <span class="s1">'</span><span class="s1">k--</span><span class="s1">'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="w">
+</span>        <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">window of later sections</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">x (m)</span><span class="s1">'</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">z (m)</span><span class="s1">'</span><span class="p">,</span> <span class="n">aspect</span><span class="o">=</span><span class="s1">'</span><span class="s1">equal</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>       <span class="n">title</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">The folded model, section y = </span><span class="si">{</span><span class="n">y_section</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> m, </span><span class="s2">&quot;</span><span class="w">
+</span>             <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">'</span><span class="si">{</span><span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">unit</span><span class="s1">'</span><span class="p">]</span><span class="si">}</span><span class="s2">'</span><span class="s2"> unit highlighted</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_b02_gaussian_simulation_001.png" srcset="../../_images/sphx_glr_b02_gaussian_simulation_001.png" alt="The folded model, section y = 21.7 m, 'lower' unit highlighted" class = "sphx-glr-single-img"/></section>
+<section id="the-covariance-model">
+<h2>The covariance model<a class="headerlink" href="#the-covariance-model" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">GaussianCovariance</span></code> is the Gaussian model <code class="docutils literal notranslate"><span class="pre">C(h)</span> <span class="pre">=</span> <span class="pre">variance</span> <span class="pre">*</span> <span class="pre">exp(-h^2</span> <span class="pre">/</span> <span class="pre">(2</span> <span class="pre">L^2))</span></code>.
+<code class="docutils literal notranslate"><span class="pre">L</span></code> is a length scale, not a range: the covariance drops to 5 % at about
+<code class="docutils literal notranslate"><span class="pre">2.45</span> <span class="pre">L</span></code>. GSTools writes <code class="docutils literal notranslate"><span class="pre">exp(-(pi/4)</span> <span class="pre">(h/len_scale)^2)</span></code>, so its <code class="docutils literal notranslate"><span class="pre">len_scale</span></code>
+is <code class="docutils literal notranslate"><span class="pre">1.25</span> <span class="pre">L</span></code>. The fields here have mean 0 and variance 1; rescale them for a real
+property.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">h</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">40.</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">scale</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="p">(</span><span class="mf">3.</span><span class="p">,</span> <span class="n">L</span><span class="p">,</span> <span class="mf">12.</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="s1">'</span><span class="s1">C3</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">C0</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">C4</span><span class="s1">'</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">GaussianCovariance</span><span class="p">(</span><span class="n">length_scale</span><span class="o">=</span><span class="n">scale</span><span class="p">)</span><span class="p">(</span><span class="n">h</span><span class="p">)</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span><span class="w">
+</span>            <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">'</span><span class="s1">L = </span><span class="si">{</span><span class="n">scale</span><span class="si">:</span><span class="s1">g</span><span class="si">}</span><span class="s1"> m</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span><span class="p">)</span> <span class="o">*</span> <span class="n">scale</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">'</span><span class="s1">:</span><span class="s1">'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mf">.05</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">grey</span><span class="s1">'</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">'</span><span class="s1">--</span><span class="s1">'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">.8</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">5 </span><span class="si">% o</span><span class="s1">f the variance</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">separation h (m)</span><span class="s1">'</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">covariance C(h) (standard units squared)</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>       <span class="n">title</span><span class="o">=</span><span class="s1">'</span><span class="s1">Gaussian covariance for three length scales (dotted: practical range)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">_</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_b02_gaussian_simulation_002.png" srcset="../../_images/sphx_glr_b02_gaussian_simulation_002.png" alt="Gaussian covariance for three length scales (dotted: practical range)" class = "sphx-glr-single-img"/></section>
+<section id="euclidean-coordinates-for-the-unit">
+<h2>Euclidean coordinates for the unit<a class="headerlink" href="#euclidean-coordinates-for-the-unit" title="Link to this heading">#</a></h2>
+<p>The simulator draws values at a list of points, one per unit cell, given their
+coordinates. Here the coordinates are plain x, y, z in meters. With
+<code class="docutils literal notranslate"><span class="pre">anisotropy_ratio=1</span></code> the metric is isotropic, and <code class="docutils literal notranslate"><span class="pre">from_constant_metric</span></code> returns
+the cell centers, shifted to their mean. Distances in them are Euclidean.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">metric</span> <span class="o">=</span> <span class="n">GeologicalMetricField</span><span class="o">.</span><span class="n">from_gempy</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">unit</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">anisotropy_ratio</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="n">graph</span> <span class="o">=</span> <span class="n">AnisotropicGraph</span><span class="o">.</span><span class="n">from_metric</span><span class="p">(</span><span class="n">metric</span><span class="p">)</span><span class="w">
+</span><span class="n">euclidean</span> <span class="o">=</span> <span class="n">GeologicalEmbedding</span><span class="o">.</span><span class="n">from_constant_metric</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span><span class="w">
+</span><span class="n">span</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ptp</span><span class="p">(</span><span class="n">euclidean</span><span class="o">.</span><span class="n">coordinates</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="n">centered</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">positions</span> <span class="o">-</span> <span class="n">graph</span><span class="o">.</span><span class="n">positions</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="p">{</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">unit cells</span><span class="s1">'</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">euclidean</span><span class="o">.</span><span class="n">coordinates</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">connected piece(s)</span><span class="s1">'</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">euclidean</span><span class="o">.</span><span class="n">component_ids</span><span class="p">)</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">coordinate span x, y, z (m)</span><span class="s1">'</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">span</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">equal to centered cell centers</span><span class="s1">'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">euclidean</span><span class="o">.</span><span class="n">coordinates</span><span class="p">,</span> <span class="n">centered</span><span class="p">,</span><span class="w">
+</span>                                                  <span class="n">atol</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'</span><span class="s1">value</span><span class="s1">'</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>unit cells</th>
+      <td>8996</td>
+    </tr>
+    <tr>
+      <th>connected piece(s)</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>coordinate span x, y, z (m)</th>
+      <td>(98.0, 36.7, 44.0)</td>
+    </tr>
+    <tr>
+      <th>equal to centered cell centers</th>
+      <td>True</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /></section>
+<section id="one-realization">
+<h2>One realization<a class="headerlink" href="#one-realization" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">GaussianFieldSimulator</span></code> takes the coordinates and the covariance. <code class="docutils literal notranslate"><span class="pre">simulate</span></code>
+returns a <code class="docutils literal notranslate"><span class="pre">torch</span></code> tensor of shape <code class="docutils literal notranslate"><span class="pre">(realizations,</span> <span class="pre">cells)</span></code>. <code class="docutils literal notranslate"><span class="pre">to_grid</span></code> puts one
+realization back on the model grid. The 3D view cuts the same realization open at the
+section: the field is continuous in all three directions, including y.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">simulator</span> <span class="o">=</span> <span class="n">GaussianFieldSimulator</span><span class="p">(</span><span class="w">
+</span>    <span class="n">euclidean</span><span class="p">,</span> <span class="n">GaussianCovariance</span><span class="p">(</span><span class="n">length_scale</span><span class="o">=</span><span class="n">L</span><span class="p">)</span><span class="p">,</span> <span class="n">n_frequencies</span><span class="o">=</span><span class="n">N_FREQ</span><span class="p">,</span><span class="w">
+</span>    <span class="n">basis_seed</span><span class="o">=</span><span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">basis_seed</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">first</span> <span class="o">=</span> <span class="n">simulator</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="n">realizations</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">SEED</span><span class="p">)</span><span class="w">
+</span><span class="n">field</span> <span class="o">=</span> <span class="n">first</span><span class="o">.</span><span class="n">to_grid</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="p">{</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">values</span><span class="s1">'</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">first</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">grid</span><span class="s1">'</span><span class="p">:</span> <span class="n">field</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">range</span><span class="s1">'</span><span class="p">:</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">nanmin</span><span class="p">(</span><span class="n">field</span><span class="p">)</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> to </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">nanmax</span><span class="p">(</span><span class="n">field</span><span class="p">)</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'</span><span class="s1">shape or value</span><span class="s1">'</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>shape or value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>values</th>
+      <td>(1, 8996)</td>
+    </tr>
+    <tr>
+      <th>grid</th>
+      <td>(50, 12, 50)</td>
+    </tr>
+    <tr>
+      <th>range</th>
+      <td>-3.42 to 3.40</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The realization on the section at mid y.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">image</span> <span class="o">=</span> <span class="n">show_section</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">field</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="s1">One realization, L = </span><span class="si">{</span><span class="n">L</span><span class="si">:</span><span class="s1">g</span><span class="si">}</span><span class="s1"> m, </span><span class="s1">'</span><span class="w">
+</span>                                <span class="sa">f</span><span class="s1">'</span><span class="s1">section y = </span><span class="si">{</span><span class="n">y_section</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> m</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">_</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">.8</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">simulated value (standard units)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_b02_gaussian_simulation_003.png" srcset="../../_images/sphx_glr_b02_gaussian_simulation_003.png" alt="One realization, L = 6 m, section y = 21.7 m" class = "sphx-glr-single-img"/><p>The same realization in 3D, cut open at y = 20 m.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">unit_cells</span> <span class="o">=</span> <span class="n">cell_grid</span><span class="p">(</span><span class="n">field</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span> <span class="o">=</span> <span class="n">pv</span><span class="o">.</span><span class="n">Plotter</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span><span class="o">.</span><span class="n">add_mesh</span><span class="p">(</span><span class="n">unit_cells</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">normal</span><span class="o">=</span><span class="s1">'</span><span class="s1">y</span><span class="s1">'</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">20.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">)</span><span class="p">,</span> <span class="n">invert</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="w">
+</span>                                 <span class="n">crinkle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                 <span class="n">scalars</span><span class="o">=</span><span class="s1">'</span><span class="s1">value</span><span class="s1">'</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'</span><span class="s1">RdBu_r</span><span class="s1">'</span><span class="p">,</span> <span class="n">clim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">2.5</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">)</span><span class="p">,</span> <span class="n">lighting</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="w">
+</span>                 <span class="n">scalar_bar_args</span><span class="o">=</span><span class="n">BAR</span><span class="p">)</span><span class="w">
+</span><span class="n">finish</span><span class="p">(</span><span class="n">plotter</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">One realization in the </span><span class="s2">'</span><span class="si">{</span><span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">unit</span><span class="s1">'</span><span class="p">]</span><span class="si">}</span><span class="s2">'</span><span class="s2"> unit, cut at y = 20 m</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>       <span class="p">(</span><span class="o">-</span><span class="mf">75.</span><span class="p">,</span> <span class="o">-</span><span class="mf">150.</span><span class="p">,</span> <span class="mf">140.</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mf">50.</span><span class="p">,</span> <span class="mf">30.</span><span class="p">,</span> <span class="mf">50.</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" for="sd-tab-item-0">
+Static Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
+<img src="../../_images/sphx_glr_b02_gaussian_simulation_004.png" srcset="../../_images/sphx_glr_b02_gaussian_simulation_004.png" alt="b02 gaussian simulation" class = "sphx-glr-single-img"/></div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" for="sd-tab-item-1">
+Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
+<iframe src='../../_static/static_viewer.html?fileURL=../_images/tutorials/f_interpolation/images/sphx_glr_b02_gaussian_simulation_004.vtksz' width='100%%' height='400px' frameborder='0'></iframe></div>
+</div>
+</section>
+<section id="the-length-scale">
+<h2>The length scale<a class="headerlink" href="#the-length-scale" title="Link to this heading">#</a></h2>
+<p>The basis frequencies are random draws divided by <code class="docutils literal notranslate"><span class="pre">L</span></code>. With the same seeds, a
+larger <code class="docutils literal notranslate"><span class="pre">L</span></code> gives the same pattern stretched about the center of the unit. Only
+the size of the patches changes.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">scales</span> <span class="o">=</span> <span class="p">(</span><span class="mf">3.</span><span class="p">,</span> <span class="n">L</span><span class="p">,</span> <span class="mf">12.</span><span class="p">)</span><span class="w">
+</span><span class="n">fields</span> <span class="o">=</span> <span class="p">[</span><span class="w">
+</span>    <span class="n">GaussianFieldSimulator</span><span class="p">(</span><span class="n">euclidean</span><span class="p">,</span> <span class="n">GaussianCovariance</span><span class="p">(</span><span class="n">length_scale</span><span class="o">=</span><span class="n">scale</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                           <span class="n">n_frequencies</span><span class="o">=</span><span class="n">N_FREQ</span><span class="p">)</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">SEED</span><span class="p">)</span><span class="o">.</span><span class="n">to_grid</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">scale</span> <span class="ow">in</span> <span class="n">scales</span><span class="w">
+</span><span class="p">]</span><span class="w">
+</span><span class="n">_</span> <span class="o">=</span> <span class="n">panels</span><span class="p">(</span><span class="n">fields</span><span class="p">,</span> <span class="p">[</span><span class="sa">f</span><span class="s1">'</span><span class="s1">L = </span><span class="si">{</span><span class="n">scale</span><span class="si">:</span><span class="s1">g</span><span class="si">}</span><span class="s1"> m</span><span class="s1">'</span> <span class="k">for</span> <span class="n">scale</span> <span class="ow">in</span> <span class="n">scales</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>           <span class="sa">f</span><span class="s1">'</span><span class="s1">Same seeds, three length scales, section y = </span><span class="si">{</span><span class="n">y_section</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> m</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_b02_gaussian_simulation_005.png" srcset="../../_images/sphx_glr_b02_gaussian_simulation_005.png" alt="Same seeds, three length scales, section y = 21.7 m, L = 3 m, L = 6 m, L = 12 m" class = "sphx-glr-single-img"/></section>
+<section id="anisotropy">
+<h2>Anisotropy<a class="headerlink" href="#anisotropy" title="Link to this heading">#</a></h2>
+<p>Anisotropy is a stretch of the coordinates. A metric with a vertical normal
+everywhere and <code class="docutils literal notranslate"><span class="pre">anisotropy_ratio</span></code> 4 divides x and y by 4. The covariance then
+reaches <code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">L</span></code> horizontally and <code class="docutils literal notranslate"><span class="pre">L</span></code> vertically. This direction is fixed: it
+ignores the fold. In 3D, cells above one standard deviation form high-value bodies:
+compact when isotropic, flat sheets (long in x and y, thin in z) when anisotropic.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">vertical</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">tile</span><span class="p">(</span><span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">]</span><span class="p">,</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">metric</span><span class="o">.</span><span class="n">positions</span><span class="p">)</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">flat_metric</span> <span class="o">=</span> <span class="n">GeologicalMetricField</span><span class="o">.</span><span class="n">from_gradients</span><span class="p">(</span><span class="w">
+</span>    <span class="n">metric</span><span class="o">.</span><span class="n">positions</span><span class="p">,</span> <span class="n">vertical</span><span class="p">,</span> <span class="n">metric</span><span class="o">.</span><span class="n">active_mask</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">anisotropy_ratio</span><span class="o">=</span><span class="n">RATIO</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">flat_graph</span> <span class="o">=</span> <span class="n">AnisotropicGraph</span><span class="o">.</span><span class="n">from_metric</span><span class="p">(</span><span class="n">flat_metric</span><span class="p">)</span><span class="w">
+</span><span class="n">flat</span> <span class="o">=</span> <span class="n">GeologicalEmbedding</span><span class="o">.</span><span class="n">from_constant_metric</span><span class="p">(</span><span class="n">flat_graph</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ptp</span><span class="p">(</span><span class="n">flat</span><span class="o">.</span><span class="n">coordinates</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="s1">x</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">y</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">z</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>          <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">'</span><span class="s1">coordinate span (m), x and y divided by </span><span class="si">{</span><span class="n">RATIO</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>coordinate span (m), x and y divided by 4</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>x</th>
+      <td>24.5</td>
+    </tr>
+    <tr>
+      <th>y</th>
+      <td>9.2</td>
+    </tr>
+    <tr>
+      <th>z</th>
+      <td>44.0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The same seeds on the stretched coordinates, against the isotropic field above.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">flat_sim</span> <span class="o">=</span> <span class="n">GaussianFieldSimulator</span><span class="p">(</span><span class="n">flat</span><span class="p">,</span> <span class="n">GaussianCovariance</span><span class="p">(</span><span class="n">length_scale</span><span class="o">=</span><span class="n">L</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                                  <span class="n">n_frequencies</span><span class="o">=</span><span class="n">N_FREQ</span><span class="p">)</span><span class="w">
+</span><span class="n">flat_field</span> <span class="o">=</span> <span class="n">flat_sim</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">SEED</span><span class="p">)</span><span class="o">.</span><span class="n">to_grid</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w">
+</span><span class="n">_</span> <span class="o">=</span> <span class="n">panels</span><span class="p">(</span><span class="p">[</span><span class="n">field</span><span class="p">,</span> <span class="n">flat_field</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="s1">'</span><span class="s1">isotropic</span><span class="s1">'</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="s1">horizontal </span><span class="si">{</span><span class="n">RATIO</span><span class="si">}</span><span class="s1">:1</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>           <span class="sa">f</span><span class="s1">'</span><span class="s1">Isotropic against horizontal anisotropy, L = </span><span class="si">{</span><span class="n">L</span><span class="si">:</span><span class="s1">g</span><span class="si">}</span><span class="s1"> m, same seeds</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_b02_gaussian_simulation_006.png" srcset="../../_images/sphx_glr_b02_gaussian_simulation_006.png" alt="Isotropic against horizontal anisotropy, L = 6 m, same seeds, isotropic, horizontal 4:1" class = "sphx-glr-single-img"/><p>In 3D, the cells above +1 of both fields, side by side (the anisotropic unit shifted
+115 m in x), inside a faint shell of the unit.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">plotter</span> <span class="o">=</span> <span class="n">pv</span><span class="o">.</span><span class="n">Plotter</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">values</span><span class="p">,</span> <span class="n">dx</span><span class="p">,</span> <span class="n">label</span> <span class="ow">in</span> <span class="p">(</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="s1">'</span><span class="s1">isotropic</span><span class="s1">'</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                          <span class="p">(</span><span class="n">flat_field</span><span class="p">,</span> <span class="mf">115.</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="s1">horizontal </span><span class="si">{</span><span class="n">RATIO</span><span class="si">}</span><span class="s1">:1</span><span class="s1">'</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">cells</span> <span class="o">=</span> <span class="n">cell_grid</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="n">dx</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">plotter</span><span class="o">.</span><span class="n">add_mesh</span><span class="p">(</span><span class="n">cells</span><span class="o">.</span><span class="n">threshold</span><span class="p">(</span><span class="mf">1.</span><span class="p">,</span> <span class="n">scalars</span><span class="o">=</span><span class="s1">'</span><span class="s1">value</span><span class="s1">'</span><span class="p">)</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">#c0392b</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>                     <span class="n">show_edges</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">edge_color</span><span class="o">=</span><span class="s1">'</span><span class="s1">#6e1f17</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>                     <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">cells above +1 (standard units)</span><span class="s1">'</span> <span class="k">if</span> <span class="n">dx</span> <span class="o">==</span> <span class="mf">0.</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span><span class="w">
+</span>    <span class="n">plotter</span><span class="o">.</span><span class="n">add_mesh</span><span class="p">(</span><span class="n">cells</span><span class="o">.</span><span class="n">extract_surface</span><span class="p">(</span><span class="n">algorithm</span><span class="o">=</span><span class="s1">'</span><span class="s1">dataset_surface</span><span class="s1">'</span><span class="p">)</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">grey</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>                     <span class="n">opacity</span><span class="o">=</span><span class="mf">.12</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">'</span><span class="s2">lower</span><span class="s2">'</span><span class="s2"> unit</span><span class="s2">&quot;</span> <span class="k">if</span> <span class="n">dx</span> <span class="o">==</span> <span class="mf">0.</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span><span class="w">
+</span><span class="n">finish</span><span class="p">(</span><span class="n">plotter</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Cells above one standard deviation (each unit 100 m by 40 m)</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>       <span class="p">(</span><span class="mf">107.</span><span class="p">,</span> <span class="o">-</span><span class="mf">250.</span><span class="p">,</span> <span class="mf">170.</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mf">107.</span><span class="p">,</span> <span class="mf">20.</span><span class="p">,</span> <span class="mf">52.</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-2-content" class="sd-tab-label" for="sd-tab-item-2">
+Static Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
+<img src="../../_images/sphx_glr_b02_gaussian_simulation_007.png" srcset="../../_images/sphx_glr_b02_gaussian_simulation_007.png" alt="b02 gaussian simulation" class = "sphx-glr-single-img"/></div>
+<input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-3-content" class="sd-tab-label" for="sd-tab-item-3">
+Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
+<iframe src='../../_static/static_viewer.html?fileURL=../_images/tutorials/f_interpolation/images/sphx_glr_b02_gaussian_simulation_007.vtksz' width='100%%' height='400px' frameborder='0'></iframe></div>
+</div>
+</section>
+<section id="the-finite-feature-basis">
+<h2>The finite feature basis<a class="headerlink" href="#the-finite-feature-basis" title="Link to this heading">#</a></h2>
+<p>The simulator sums <code class="docutils literal notranslate"><span class="pre">n_frequencies</span></code> cosine and sine waves with random directions
+and random weights. This is exact only for infinitely many waves. A small basis
+leaves visible stripes.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">counts</span> <span class="o">=</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">1024</span><span class="p">)</span><span class="w">
+</span><span class="n">fields</span> <span class="o">=</span> <span class="p">[</span><span class="w">
+</span>    <span class="n">GaussianFieldSimulator</span><span class="p">(</span><span class="n">euclidean</span><span class="p">,</span> <span class="n">GaussianCovariance</span><span class="p">(</span><span class="n">length_scale</span><span class="o">=</span><span class="n">L</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                           <span class="n">n_frequencies</span><span class="o">=</span><span class="n">count</span><span class="p">)</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">SEED</span><span class="p">)</span><span class="o">.</span><span class="n">to_grid</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">count</span> <span class="ow">in</span> <span class="n">counts</span><span class="w">
+</span><span class="p">]</span><span class="w">
+</span><span class="n">_</span> <span class="o">=</span> <span class="n">panels</span><span class="p">(</span><span class="n">fields</span><span class="p">,</span> <span class="p">[</span><span class="sa">f</span><span class="s1">'</span><span class="s1">n_frequencies = </span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">count</span> <span class="ow">in</span> <span class="n">counts</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>           <span class="sa">f</span><span class="s1">'</span><span class="s1">Three basis sizes, L = </span><span class="si">{</span><span class="n">L</span><span class="si">:</span><span class="s1">g</span><span class="si">}</span><span class="s1"> m, section y = </span><span class="si">{</span><span class="n">y_section</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> m</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_b02_gaussian_simulation_008.png" srcset="../../_images/sphx_glr_b02_gaussian_simulation_008.png" alt="Three basis sizes, L = 6 m, section y = 21.7 m, n_frequencies = 8, n_frequencies = 64, n_frequencies = 1024" class = "sphx-glr-single-img"/><p><code class="docutils literal notranslate"><span class="pre">finite_covariance</span></code> returns the covariance a given basis actually produces. It
+depends on the separation vector, direction included, so a finite basis is slightly
+anisotropic. That is the scatter at a fixed distance below. More frequencies shrink
+it; <code class="docutils literal notranslate"><span class="pre">basis_seed</span></code> moves it. The variance at zero separation is exactly 1 for every
+basis. Each four times more frequencies cut the RMS error by about 35 to 60 %.</p>
+<p>The check compares the covariance of the cell nearest the unit center with every cell
+within 25 m of it.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">coords</span> <span class="o">=</span> <span class="n">euclidean</span><span class="o">.</span><span class="n">coordinates</span><span class="w">
+</span><span class="n">center</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="p">)</span><span class="p">)</span>  <span class="c1"># cell nearest the unit center</span><span class="w">
+</span><span class="n">distance</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">coords</span> <span class="o">-</span> <span class="n">coords</span><span class="p">[</span><span class="n">center</span><span class="p">]</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="n">pick</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">distance</span> <span class="o">&lt;</span> <span class="mf">25.</span><span class="p">)</span><span class="w">
+</span><span class="n">target</span> <span class="o">=</span> <span class="n">GaussianCovariance</span><span class="p">(</span><span class="n">length_scale</span><span class="o">=</span><span class="n">L</span><span class="p">)</span><span class="p">(</span><span class="n">distance</span><span class="p">[</span><span class="n">pick</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>Four basis sizes, two basis seeds each, against the model covariance.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">rows</span><span class="p">,</span> <span class="n">actual</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="p">,</span> <span class="p">{</span><span class="p">}</span><span class="w">
+</span><span class="k">for</span> <span class="n">count</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="mi">512</span><span class="p">,</span> <span class="mi">2048</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">basis_seed</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">sim</span> <span class="o">=</span> <span class="n">GaussianFieldSimulator</span><span class="p">(</span><span class="w">
+</span>            <span class="n">euclidean</span><span class="p">,</span> <span class="n">GaussianCovariance</span><span class="p">(</span><span class="n">length_scale</span><span class="o">=</span><span class="n">L</span><span class="p">)</span><span class="p">,</span> <span class="n">n_frequencies</span><span class="o">=</span><span class="n">count</span><span class="p">,</span><span class="w">
+</span>            <span class="n">basis_seed</span><span class="o">=</span><span class="n">basis_seed</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">'</span><span class="s1">float64</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>        <span class="p">)</span><span class="w">
+</span>        <span class="n">basis</span> <span class="o">=</span> <span class="n">sim</span><span class="o">.</span><span class="n">finite_covariance</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="n">center</span><span class="p">]</span><span class="p">)</span><span class="p">,</span> <span class="n">pick</span><span class="p">)</span><span class="o">.</span><span class="n">numpy</span><span class="p">(</span><span class="p">)</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w">
+</span>        <span class="n">actual</span><span class="p">[</span><span class="n">count</span><span class="p">,</span> <span class="n">basis_seed</span><span class="p">]</span><span class="p">,</span> <span class="n">error</span> <span class="o">=</span> <span class="n">basis</span><span class="p">,</span> <span class="n">basis</span> <span class="o">-</span> <span class="n">target</span><span class="w">
+</span>        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="p">{</span><span class="s1">'</span><span class="s1">n_frequencies</span><span class="s1">'</span><span class="p">:</span> <span class="n">count</span><span class="p">,</span> <span class="s1">'</span><span class="s1">basis_seed</span><span class="s1">'</span><span class="p">:</span> <span class="n">basis_seed</span><span class="p">,</span><span class="w">
+</span>                     <span class="s1">'</span><span class="s1">RMS error</span><span class="s1">'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">error</span> <span class="o">*</span><span class="o">*</span> <span class="mi">2</span><span class="p">)</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                     <span class="s1">'</span><span class="s1">max |error|</span><span class="s1">'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                     <span class="s1">'</span><span class="s1">variance at h = 0</span><span class="s1">'</span><span class="p">:</span> <span class="n">basis</span><span class="p">[</span><span class="n">distance</span><span class="p">[</span><span class="n">pick</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="p">[</span><span class="s1">'</span><span class="s1">n_frequencies</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">basis_seed</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th></th>
+      <th>RMS error</th>
+      <th>max |error|</th>
+      <th>variance at h = 0</th>
+    </tr>
+    <tr>
+      <th>n_frequencies</th>
+      <th>basis_seed</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th rowspan="2" valign="top">32</th>
+      <th>0</th>
+      <td>0.136</td>
+      <td>0.336</td>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>0.116</td>
+      <td>0.340</td>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <th rowspan="2" valign="top">128</th>
+      <th>0</th>
+      <td>0.060</td>
+      <td>0.192</td>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>0.071</td>
+      <td>0.226</td>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <th rowspan="2" valign="top">512</th>
+      <th>0</th>
+      <td>0.025</td>
+      <td>0.070</td>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>0.031</td>
+      <td>0.085</td>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <th rowspan="2" valign="top">2048</th>
+      <th>0</th>
+      <td>0.016</td>
+      <td>0.059</td>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>0.017</td>
+      <td>0.046</td>
+      <td>1.0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The covariance of the smallest and the largest basis, cell by cell, against the
+model.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">count</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="p">(</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="s1">'</span><span class="s1">C2</span><span class="s1">'</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">2048</span><span class="p">,</span> <span class="s1">'</span><span class="s1">C3</span><span class="s1">'</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">distance</span><span class="p">[</span><span class="n">pick</span><span class="p">]</span><span class="p">,</span> <span class="n">actual</span><span class="p">[</span><span class="n">count</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">.4</span><span class="p">,</span><span class="w">
+</span>               <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">'</span><span class="s1">basis, n_frequencies = </span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">h</span><span class="p">[</span><span class="n">h</span> <span class="o">&lt;</span> <span class="mi">25</span><span class="p">]</span><span class="p">,</span> <span class="n">GaussianCovariance</span><span class="p">(</span><span class="n">length_scale</span><span class="o">=</span><span class="n">L</span><span class="p">)</span><span class="p">(</span><span class="n">h</span><span class="p">[</span><span class="n">h</span> <span class="o">&lt;</span> <span class="mi">25</span><span class="p">]</span><span class="p">)</span><span class="p">,</span> <span class="s1">'</span><span class="s1">k</span><span class="s1">'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="w">
+</span>        <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">model C(h)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">separation from the center cell (m)</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>       <span class="n">ylabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">covariance (standard units squared)</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>       <span class="n">title</span><span class="o">=</span><span class="sa">f</span><span class="s1">'</span><span class="s1">Covariance of a finite basis against the model, L = </span><span class="si">{</span><span class="n">L</span><span class="si">:</span><span class="s1">g</span><span class="si">}</span><span class="s1"> m</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">_</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">markerscale</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_b02_gaussian_simulation_009.png" srcset="../../_images/sphx_glr_b02_gaussian_simulation_009.png" alt="Covariance of a finite basis against the model, L = 6 m" class = "sphx-glr-single-img"/></section>
+<section id="seeds-and-realizations">
+<h2>Seeds and realizations<a class="headerlink" href="#seeds-and-realizations" title="Link to this heading">#</a></h2>
+<p>Two seeds act separately. <code class="docutils literal notranslate"><span class="pre">basis_seed</span></code> fixes the frequencies, once per simulator.
+<code class="docutils literal notranslate"><span class="pre">seed</span></code> draws the weights of each realization. Each realization is keyed by
+<code class="docutils literal notranslate"><span class="pre">(seed,</span> <span class="pre">piece,</span> <span class="pre">realization</span> <span class="pre">number)</span></code>, so batch sizes do not change results. The
+differences below are float32 rounding. The four realizations in 3D share the
+covariance and differ only in where the patches fall.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">R</span> <span class="o">=</span> <span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">realizations</span><span class="s1">'</span><span class="p">]</span><span class="w">
+</span><span class="n">many</span> <span class="o">=</span> <span class="n">simulator</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="n">realizations</span><span class="o">=</span><span class="n">R</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">SEED</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">numpy</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">three</span> <span class="o">=</span> <span class="n">simulator</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="n">realizations</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">SEED</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">numpy</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">other</span> <span class="o">=</span> <span class="n">simulator</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="n">realizations</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">SEED</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">numpy</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="p">{</span><span class="w">
+</span>    <span class="sa">f</span><span class="s1">'</span><span class="s1">first 3 of </span><span class="si">{</span><span class="n">R</span><span class="si">}</span><span class="s1"> against a run of 3: max difference</span><span class="s1">'</span><span class="p">:</span><span class="w">
+</span>        <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">many</span><span class="p">[</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">three</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span><span class="si">:</span><span class="s1">.1e</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>    <span class="sa">f</span><span class="s1">'</span><span class="s1">correlation with seed </span><span class="si">{</span><span class="n">SEED</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s1">'</span><span class="p">:</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">corrcoef</span><span class="p">(</span><span class="n">many</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">,</span><span class="w"> </span><span class="n">other</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s1">+.2f</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'</span><span class="s1">value</span><span class="s1">'</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>first 3 of 200 against a run of 3: max difference</th>
+      <td>2.1e-06</td>
+    </tr>
+    <tr>
+      <th>correlation with seed 8</th>
+      <td>-0.01</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>Four realizations side by side in 3D, each cut open at y = 20 m.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">grids</span> <span class="o">=</span> <span class="n">simulator</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="n">realizations</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">SEED</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span> <span class="o">=</span> <span class="n">pv</span><span class="o">.</span><span class="n">Plotter</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="p">(</span><span class="n">dx</span><span class="p">,</span> <span class="n">dz</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="p">(</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">70.</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mf">120.</span><span class="p">,</span> <span class="mf">70.</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mf">120.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">cells</span> <span class="o">=</span> <span class="n">cell_grid</span><span class="p">(</span><span class="n">grids</span><span class="o">.</span><span class="n">to_grid</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="n">dx</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="n">dz</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">plotter</span><span class="o">.</span><span class="n">add_mesh</span><span class="p">(</span><span class="n">cells</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">normal</span><span class="o">=</span><span class="s1">'</span><span class="s1">y</span><span class="s1">'</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">20.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">)</span><span class="p">,</span> <span class="n">invert</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="w">
+</span>                                <span class="n">crinkle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                     <span class="n">scalars</span><span class="o">=</span><span class="s1">'</span><span class="s1">value</span><span class="s1">'</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'</span><span class="s1">RdBu_r</span><span class="s1">'</span><span class="p">,</span> <span class="n">clim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">2.5</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">)</span><span class="p">,</span> <span class="n">lighting</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="w">
+</span>                     <span class="n">scalar_bar_args</span><span class="o">=</span><span class="n">BAR</span><span class="p">)</span><span class="w">
+</span><span class="n">finish</span><span class="p">(</span><span class="n">plotter</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="s1">Four realizations, seed </span><span class="si">{</span><span class="n">SEED</span><span class="si">}</span><span class="s1">, cut at y = 20 m </span><span class="s1">'</span><span class="w">
+</span>                <span class="sa">f</span><span class="s1">'</span><span class="s1">(each unit 100 m long)</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>       <span class="p">(</span><span class="o">-</span><span class="mf">10.</span><span class="p">,</span> <span class="o">-</span><span class="mf">310.</span><span class="p">,</span> <span class="mf">290.</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mf">135.</span><span class="p">,</span> <span class="mf">30.</span><span class="p">,</span> <span class="mf">72.</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-4" name="sd-tab-set-2" type="radio">
+<label aria-controls="sd-tab-item-4-content" class="sd-tab-label" for="sd-tab-item-4">
+Static Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-4-content">
+<img src="../../_images/sphx_glr_b02_gaussian_simulation_010.png" srcset="../../_images/sphx_glr_b02_gaussian_simulation_010.png" alt="b02 gaussian simulation" class = "sphx-glr-single-img"/></div>
+<input id="sd-tab-item-5" name="sd-tab-set-2" type="radio">
+<label aria-controls="sd-tab-item-5-content" class="sd-tab-label" for="sd-tab-item-5">
+Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-5-content">
+<iframe src='../../_static/static_viewer.html?fileURL=../_images/tutorials/f_interpolation/images/sphx_glr_b02_gaussian_simulation_010.vtksz' width='100%%' height='400px' frameborder='0'></iframe></div>
+</div>
+</section>
+<section id="statistics-over-realizations">
+<h2>Statistics over realizations<a class="headerlink" href="#statistics-over-realizations" title="Link to this heading">#</a></h2>
+<p>Over many realizations, every cell should have mean 0 and variance 1. With 200
+realizations, Monte Carlo noise is about <code class="docutils literal notranslate"><span class="pre">1/sqrt(200)</span> <span class="pre">=</span> <span class="pre">0.07</span></code> on a mean and
+<code class="docutils literal notranslate"><span class="pre">sqrt(2/200)</span> <span class="pre">=</span> <span class="pre">0.10</span></code> on a variance. That noise is correlated over about one range,
+so it shows as patches, not speckle. One realization need not behave: the unit is
+only a few ranges wide, so its mean and variance scatter, more so for larger <code class="docutils literal notranslate"><span class="pre">L</span></code>.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">mean_cell</span><span class="p">,</span> <span class="n">var_cell</span> <span class="o">=</span> <span class="n">many</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="p">,</span> <span class="n">many</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">{</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">average</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="n">mean_cell</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">var_cell</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">std over cells</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="n">mean_cell</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">var_cell</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">expected std</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">R</span><span class="p">)</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span> <span class="o">/</span> <span class="n">R</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span><span class="p">[</span><span class="s1">'</span><span class="s1">per-cell mean</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">per-cell variance</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">R</span><span class="si">}</span><span class="s1"> realizations</span><span class="s1">'</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>average</th>
+      <th>std over cells</th>
+      <th>expected std</th>
+    </tr>
+    <tr>
+      <th>200 realizations</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>per-cell mean</th>
+      <td>0.003</td>
+      <td>0.069</td>
+      <td>0.071</td>
+    </tr>
+    <tr>
+      <th>per-cell variance</th>
+      <td>0.989</td>
+      <td>0.106</td>
+      <td>0.100</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>One realization’s unit mean and variance, 5th to 95th percentiles over the
+realizations, for the three length scales.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">rows</span> <span class="o">=</span> <span class="p">{</span><span class="p">}</span><span class="w">
+</span><span class="k">for</span> <span class="n">scale</span> <span class="ow">in</span> <span class="n">scales</span><span class="p">:</span><span class="w">
+</span>    <span class="n">sim</span> <span class="o">=</span> <span class="n">GaussianFieldSimulator</span><span class="p">(</span><span class="n">euclidean</span><span class="p">,</span> <span class="n">GaussianCovariance</span><span class="p">(</span><span class="n">length_scale</span><span class="o">=</span><span class="n">scale</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                                 <span class="n">n_frequencies</span><span class="o">=</span><span class="n">N_FREQ</span><span class="p">)</span><span class="w">
+</span>    <span class="n">draws</span> <span class="o">=</span> <span class="n">sim</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="n">realizations</span><span class="o">=</span><span class="n">R</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">SEED</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">numpy</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="p">(</span><span class="n">m5</span><span class="p">,</span> <span class="n">v5</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="n">m95</span><span class="p">,</span> <span class="n">v95</span><span class="p">)</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="p">[</span><span class="n">draws</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="p">,</span> <span class="n">draws</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">95</span><span class="p">]</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span>    <span class="n">rows</span><span class="p">[</span><span class="sa">f</span><span class="s1">'</span><span class="s1">L = </span><span class="si">{</span><span class="n">scale</span><span class="si">:</span><span class="s1">g</span><span class="si">}</span><span class="s1"> m</span><span class="s1">'</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'</span><span class="s1">unit mean, 5 </span><span class="s1">%</span><span class="s1">'</span><span class="p">:</span> <span class="n">m5</span><span class="p">,</span> <span class="s1">'</span><span class="s1">unit mean, 95 </span><span class="s1">%</span><span class="s1">'</span><span class="p">:</span> <span class="n">m95</span><span class="p">,</span><span class="w">
+</span>                                <span class="s1">'</span><span class="s1">unit variance, 5 </span><span class="s1">%</span><span class="s1">'</span><span class="p">:</span> <span class="n">v5</span><span class="p">,</span> <span class="s1">'</span><span class="s1">unit variance, 95 </span><span class="s1">%</span><span class="s1">'</span><span class="p">:</span> <span class="n">v95</span><span class="p">}</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>unit mean, 5 %</th>
+      <th>unit mean, 95 %</th>
+      <th>unit variance, 5 %</th>
+      <th>unit variance, 95 %</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>L = 3 m</th>
+      <td>-0.06</td>
+      <td>0.08</td>
+      <td>0.89</td>
+      <td>1.11</td>
+    </tr>
+    <tr>
+      <th>L = 6 m</th>
+      <td>-0.20</td>
+      <td>0.22</td>
+      <td>0.79</td>
+      <td>1.19</td>
+    </tr>
+    <tr>
+      <th>L = 12 m</th>
+      <td>-0.53</td>
+      <td>0.50</td>
+      <td>0.54</td>
+      <td>1.36</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The per-cell mean and variance on the section.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">on_grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">middle</span><span class="p">,</span> <span class="n">label</span> <span class="ow">in</span> <span class="p">(</span><span class="w">
+</span>        <span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">mean_cell</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="s1">mean of </span><span class="si">{</span><span class="n">R</span><span class="si">}</span><span class="s1"> realizations</span><span class="s1">'</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="s1">'</span><span class="s1">mean (standard units)</span><span class="s1">'</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">,</span> <span class="n">var_cell</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="s1">variance of </span><span class="si">{</span><span class="n">R</span><span class="si">}</span><span class="s1"> realizations</span><span class="s1">'</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span><span class="w">
+</span>         <span class="s1">'</span><span class="s1">variance (standard units squared)</span><span class="s1">'</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">on_grid</span><span class="p">[</span><span class="n">euclidean</span><span class="o">.</span><span class="n">node_indices</span><span class="p">]</span> <span class="o">=</span> <span class="n">values</span><span class="w">
+</span>    <span class="n">image</span> <span class="o">=</span> <span class="n">show_section</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">on_grid</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">clim</span><span class="o">=</span><span class="p">(</span><span class="n">middle</span> <span class="o">-</span> <span class="mf">.4</span><span class="p">,</span> <span class="n">middle</span> <span class="o">+</span> <span class="mf">.4</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                         <span class="n">cmap</span><span class="o">=</span><span class="s1">'</span><span class="s1">PuOr_r</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>    <span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">.8</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">)</span><span class="w">
+</span><span class="n">_</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="s1">Ensemble statistics, L = </span><span class="si">{</span><span class="n">L</span><span class="si">:</span><span class="s1">g</span><span class="si">}</span><span class="s1"> m, section y = </span><span class="si">{</span><span class="n">y_section</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> m</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_b02_gaussian_simulation_011.png" srcset="../../_images/sphx_glr_b02_gaussian_simulation_011.png" alt="Ensemble statistics, L = 6 m, section y = 21.7 m, mean of 200 realizations, variance of 200 realizations" class = "sphx-glr-single-img"/></section>
+<section id="the-experimental-variogram">
+<h2>The experimental variogram<a class="headerlink" href="#the-experimental-variogram" title="Link to this heading">#</a></h2>
+<p>The variogram <code class="docutils literal notranslate"><span class="pre">gamma(h)</span> <span class="pre">=</span> <span class="pre">variance</span> <span class="pre">-</span> <span class="pre">C(h)</span></code> is the usual check. We pair unit cells
+along x up to 30 m apart, and along z up to 20 m (the unit is 30 m thick). Half the
+mean squared difference over all pairs and realizations is the experimental
+variogram. Dashed lines are the finite basis’s own variogram, from
+<code class="docutils literal notranslate"><span class="pre">finite_covariance</span></code>. The points follow the dashed curves, which sit close to the
+model. More realizations bring them to the dashed curves, not to the model; only more
+<code class="docutils literal notranslate"><span class="pre">n_frequencies</span></code> closes that gap. The isotropic x and z model curves coincide;
+anisotropic x rises four times slower.</p>
+<p><code class="docutils literal notranslate"><span class="pre">basis_variogram</span></code> evaluates the basis at one cell pair per lag.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">basis_variogram</span><span class="p">(</span><span class="n">sim</span><span class="p">,</span> <span class="n">embedding</span><span class="p">,</span> <span class="n">axis</span><span class="p">,</span> <span class="n">lags</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;1 - finite_covariance for one cell pair per lag (for a given basis it depends
+    only on the lag).&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">ijk</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unravel_index</span><span class="p">(</span><span class="n">embedding</span><span class="o">.</span><span class="n">node_indices</span><span class="p">,</span> <span class="n">shape</span><span class="p">)</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="w">
+</span>    <span class="n">node_of</span><span class="p">,</span> <span class="n">step</span> <span class="o">=</span> <span class="p">{</span><span class="nb">tuple</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="p">:</span> <span class="n">n</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ijk</span><span class="p">)</span><span class="p">}</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span><span class="p">[</span><span class="n">axis</span><span class="p">]</span><span class="w">
+</span>    <span class="n">pairs</span> <span class="o">=</span> <span class="p">[</span><span class="nb">next</span><span class="p">(</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">node_of</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ijk</span><span class="p">)</span><span class="w">
+</span>                  <span class="k">if</span> <span class="p">(</span><span class="n">k</span> <span class="o">:=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">v</span> <span class="o">+</span> <span class="n">lag</span> <span class="o">*</span> <span class="n">step</span><span class="p">)</span><span class="p">)</span> <span class="ow">in</span> <span class="n">node_of</span><span class="p">)</span><span class="w">
+</span>             <span class="k">for</span> <span class="n">lag</span> <span class="ow">in</span> <span class="n">lags</span><span class="p">]</span><span class="w">
+</span>    <span class="n">covariance</span> <span class="o">=</span> <span class="p">[</span><span class="n">sim</span><span class="o">.</span><span class="n">finite_covariance</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="n">a</span><span class="p">]</span><span class="p">)</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="n">b</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="w">
+</span>                  <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">]</span><span class="w">
+</span>    <span class="k">return</span> <span class="mf">1.</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">covariance</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p><code class="docutils literal notranslate"><span class="pre">experimental_variogram</span></code> averages over all cell pairs of the realizations.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">experimental_variogram</span><span class="p">(</span><span class="n">grids</span><span class="p">,</span> <span class="n">axis</span><span class="p">,</span> <span class="n">lags</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Half the mean squared difference of cells ``lag`` apart along ``axis``.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">along</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">moveaxis</span><span class="p">(</span><span class="n">grids</span><span class="p">,</span> <span class="n">axis</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>                  <span class="c1"># this axis last</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="mf">.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmean</span><span class="p">(</span><span class="p">(</span><span class="n">along</span><span class="p">[</span><span class="o">.</span><span class="o">.</span><span class="o">.</span><span class="p">,</span> <span class="n">lag</span><span class="p">:</span><span class="p">]</span> <span class="o">-</span> <span class="n">along</span><span class="p">[</span><span class="o">.</span><span class="o">.</span><span class="o">.</span><span class="p">,</span> <span class="p">:</span><span class="o">-</span><span class="n">lag</span><span class="p">]</span><span class="p">)</span> <span class="o">*</span><span class="o">*</span> <span class="mi">2</span><span class="p">)</span><span class="w">
+</span>                     <span class="k">for</span> <span class="n">lag</span> <span class="ow">in</span> <span class="n">lags</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>Both variograms for the isotropic and the anisotropic simulator, along x and z.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">cases</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'</span><span class="s1">isotropic</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="n">simulator</span><span class="p">,</span> <span class="n">euclidean</span><span class="p">,</span> <span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">L</span><span class="p">)</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>         <span class="sa">f</span><span class="s1">'</span><span class="s1">horizontal </span><span class="si">{</span><span class="n">RATIO</span><span class="si">}</span><span class="s1">:1</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="n">flat_sim</span><span class="p">,</span> <span class="n">flat</span><span class="p">,</span> <span class="p">(</span><span class="n">RATIO</span> <span class="o">*</span> <span class="n">L</span><span class="p">,</span> <span class="n">L</span><span class="p">)</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="n">LAGS</span> <span class="o">=</span> <span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">)</span><span class="p">}</span>       <span class="c1"># the unit is 15 cells thick</span><span class="w">
+</span><span class="n">curves</span> <span class="o">=</span> <span class="p">{</span><span class="p">}</span><span class="w">
+</span><span class="k">for</span> <span class="n">title</span><span class="p">,</span> <span class="p">(</span><span class="n">sim</span><span class="p">,</span> <span class="n">embedding</span><span class="p">,</span> <span class="n">_</span><span class="p">)</span> <span class="ow">in</span> <span class="n">cases</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">result</span> <span class="o">=</span> <span class="n">sim</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="n">realizations</span><span class="o">=</span><span class="n">R</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">SEED</span><span class="p">)</span><span class="w">
+</span>    <span class="c1"># (realizations, nx, ny, nz)</span><span class="w">
+</span>    <span class="n">grids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="p">[</span><span class="n">result</span><span class="o">.</span><span class="n">to_grid</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">R</span><span class="p">)</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">axis</span><span class="p">,</span> <span class="n">lags</span> <span class="ow">in</span> <span class="n">LAGS</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">curves</span><span class="p">[</span><span class="n">title</span><span class="p">,</span> <span class="n">axis</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">experimental_variogram</span><span class="p">(</span><span class="n">grids</span><span class="p">,</span> <span class="n">axis</span><span class="p">,</span> <span class="n">lags</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                               <span class="n">basis_variogram</span><span class="p">(</span><span class="n">sim</span><span class="p">,</span> <span class="n">embedding</span><span class="p">,</span> <span class="n">axis</span><span class="p">,</span> <span class="n">lags</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>The model, the finite basis and the experimental points, per direction.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">axis_scales</span><span class="p">)</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="n">cases</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">for</span> <span class="p">(</span><span class="n">axis</span><span class="p">,</span> <span class="n">lags</span><span class="p">)</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="n">scale</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">LAGS</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="s1">'</span><span class="s1">C0</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">C2</span><span class="s1">'</span><span class="p">)</span><span class="p">,</span> <span class="n">axis_scales</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">name</span><span class="p">,</span> <span class="n">experimental</span><span class="p">,</span> <span class="n">basis</span> <span class="o">=</span> <span class="s1">'</span><span class="s1">xyz</span><span class="s1">'</span><span class="p">[</span><span class="n">axis</span><span class="p">]</span><span class="p">,</span> <span class="o">*</span><span class="n">curves</span><span class="p">[</span><span class="n">title</span><span class="p">,</span> <span class="n">axis</span><span class="p">]</span><span class="w">
+</span>        <span class="n">model_gamma</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">GaussianCovariance</span><span class="p">(</span><span class="n">length_scale</span><span class="o">=</span><span class="n">scale</span><span class="p">)</span><span class="p">(</span><span class="n">h</span><span class="p">[</span><span class="n">h</span> <span class="o">&lt;</span> <span class="mi">31</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">h</span><span class="p">[</span><span class="n">h</span> <span class="o">&lt;</span> <span class="mi">31</span><span class="p">]</span><span class="p">,</span> <span class="n">model_gamma</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span><span class="w">
+</span>                <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">'</span><span class="s1">model along </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1"> (scale </span><span class="si">{</span><span class="n">scale</span><span class="si">:</span><span class="s1">g</span><span class="si">}</span><span class="s1"> m)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">lags</span> <span class="o">*</span> <span class="n">spacing</span><span class="p">[</span><span class="n">axis</span><span class="p">]</span><span class="p">,</span> <span class="n">basis</span><span class="p">,</span> <span class="s1">'</span><span class="s1">--</span><span class="s1">'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="w">
+</span>                <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">'</span><span class="s1">finite basis along </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">lags</span> <span class="o">*</span> <span class="n">spacing</span><span class="p">[</span><span class="n">axis</span><span class="p">]</span><span class="p">,</span> <span class="n">experimental</span><span class="p">,</span> <span class="s1">'</span><span class="s1">o</span><span class="s1">'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span><span class="w">
+</span>                <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">'</span><span class="s1">experimental along </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">lag (m)</span><span class="s1">'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'</span><span class="s1">semivariance (standard units squared)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">_</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="s1">Variograms of </span><span class="si">{</span><span class="n">R</span><span class="si">}</span><span class="s1"> realizations against the model, L = </span><span class="si">{</span><span class="n">L</span><span class="si">:</span><span class="s1">g</span><span class="si">}</span><span class="s1"> m</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_b02_gaussian_simulation_012.png" srcset="../../_images/sphx_glr_b02_gaussian_simulation_012.png" alt="Variograms of 200 realizations against the model, L = 6 m, isotropic, horizontal 4:1" class = "sphx-glr-single-img"/></section>
+<section id="the-same-field-on-geological-coordinates">
+<h2>The same field on geological coordinates<a class="headerlink" href="#the-same-field-on-geological-coordinates" title="Link to this heading">#</a></h2>
+<p>The fixed horizontal stretch ignores the fold, so on the limbs it cuts across the
+beds. <a class="reference internal" href="../e_geological_space/a01_geological_metric.html#sphx-glr-tutorials-e-geological-space-a01-geological-metric-py"><span class="std std-ref">The geological metric</span></a> builds a
+distance that follows the bedding. <code class="docutils literal notranslate"><span class="pre">GeologicalEmbedding.from_gempy</span></code> turns it into
+coordinates for the same simulator. They have six dimensions, so the draws differ
+from the Euclidean ones, with the same covariance and seeds. Dotted lines are
+bedding form lines from the GemPy scalar field. On the right the patches bend with
+them; on the left they stay horizontal and cut across the dipping limbs.</p>
+<p>The table holds the projection diagnostics, one row per connected piece.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">geological</span> <span class="o">=</span> <span class="n">GeologicalEmbedding</span><span class="o">.</span><span class="n">from_gempy</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">unit</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                                            <span class="n">anisotropy_ratio</span><span class="o">=</span><span class="n">RATIO</span><span class="p">,</span> <span class="n">stencil_radius</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">geological</span><span class="o">.</span><span class="n">diagnostics</span><span class="p">)</span><span class="o">.</span><span class="n">rename_axis</span><span class="p">(</span><span class="s1">'</span><span class="s1">connected piece</span><span class="s1">'</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>effective_dimensions</th>
+      <th>retained_positive_fraction</th>
+      <th>negative_spectrum_fraction</th>
+    </tr>
+    <tr>
+      <th>connected piece</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>6</td>
+      <td>0.983</td>
+      <td>0.038</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>Two realizations on each set of coordinates, and the form lines: the two horizons
+and four levels of the scalar field between them.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">geo_sim</span> <span class="o">=</span> <span class="n">GaussianFieldSimulator</span><span class="p">(</span><span class="n">geological</span><span class="p">,</span> <span class="n">GaussianCovariance</span><span class="p">(</span><span class="n">length_scale</span><span class="o">=</span><span class="n">L</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                                 <span class="n">n_frequencies</span><span class="o">=</span><span class="n">N_FREQ</span><span class="p">)</span><span class="w">
+</span><span class="n">geo_fields</span> <span class="o">=</span> <span class="n">geo_sim</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="n">realizations</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">SEED</span><span class="p">)</span><span class="w">
+</span><span class="n">flat_fields</span> <span class="o">=</span> <span class="n">flat_sim</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="n">realizations</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">SEED</span><span class="p">)</span><span class="w">
+</span><span class="n">output</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="o">.</span><span class="n">solutions</span><span class="o">.</span><span class="n">octrees_output</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">outputs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>   <span class="c1"># the stratigraphic scalar field</span><span class="w">
+</span><span class="n">scalar</span> <span class="o">=</span> <span class="n">output</span><span class="o">.</span><span class="n">exported_fields_dense_grid</span><span class="o">.</span><span class="n">scalar_field</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="n">J</span><span class="p">,</span> <span class="p">:</span><span class="p">]</span><span class="o">.</span><span class="n">T</span><span class="w">
+</span><span class="n">form_lines</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">output</span><span class="o">.</span><span class="n">scalar_field_at_sp</span><span class="p">)</span><span class="p">[</span><span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>Euclidean on the left, geological on the right, with the form lines dotted.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">kinds</span> <span class="o">=</span> <span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="s1">Euclidean, horizontal </span><span class="si">{</span><span class="n">RATIO</span><span class="si">}</span><span class="s1">:1</span><span class="s1">'</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="s1">geological, </span><span class="si">{</span><span class="n">RATIO</span><span class="si">}</span><span class="s1">:1 along bedding</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span> <span class="o">=</span> <span class="n">panels</span><span class="p">(</span><span class="p">[</span><span class="n">f</span><span class="o">.</span><span class="n">to_grid</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="p">(</span><span class="n">flat_fields</span><span class="p">,</span> <span class="n">geo_fields</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>              <span class="p">[</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s1">, realization </span><span class="si">{</span><span class="n">r</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">kind</span> <span class="ow">in</span> <span class="n">kinds</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>              <span class="sa">f</span><span class="s1">'</span><span class="s1">Same covariance and seeds, L = </span><span class="si">{</span><span class="n">L</span><span class="si">:</span><span class="s1">g</span><span class="si">}</span><span class="s1"> m, y = </span><span class="si">{</span><span class="n">y_section</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> m, </span><span class="s1">'</span><span class="w">
+</span>              <span class="sa">f</span><span class="s1">'</span><span class="s1">dotted: bedding form lines</span><span class="s1">'</span><span class="p">,</span> <span class="n">rows</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="o">.</span><span class="n">flat</span><span class="p">:</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">contour</span><span class="p">(</span><span class="n">scalar</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="n">form_lines</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'</span><span class="s1">lower</span><span class="s1">'</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">XZ</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="s1">'</span><span class="s1">k</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>               <span class="n">linewidths</span><span class="o">=</span><span class="mf">.6</span><span class="p">,</span> <span class="n">linestyles</span><span class="o">=</span><span class="s1">'</span><span class="s1">:</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_b02_gaussian_simulation_013.png" srcset="../../_images/sphx_glr_b02_gaussian_simulation_013.png" alt="Same covariance and seeds, L = 6 m, y = 21.7 m, dotted: bedding form lines, Euclidean, horizontal 4:1, realization 0, geological, 4:1 along bedding, realization 0, Euclidean, horizontal 4:1, realization 1, geological, 4:1 along bedding, realization 1" class = "sphx-glr-single-img"/></section>
+<section id="choices-made-here">
+<h2>Choices made here<a class="headerlink" href="#choices-made-here" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">lower</span></code> unit of the example fold, on a 50 x 12 x 50 grid.</p></li>
+<li><p>Mean 0 and variance 1, a Gaussian covariance with <code class="docutils literal notranslate"><span class="pre">L</span> <span class="pre">=</span> <span class="pre">6</span> <span class="pre">m</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">n_frequencies</span> <span class="pre">=</span> <span class="pre">512</span></code> from the basis check above; <code class="docutils literal notranslate"><span class="pre">basis_seed</span> <span class="pre">=</span> <span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">=</span> <span class="pre">7</span></code>.</p></li>
+<li><p>Anisotropy ratio 4, first as a fixed horizontal stretch, then along bedding.</p></li>
+<li><p>200 realizations; the section and the 3D threshold are figure choices.</p></li>
+</ul>
+</section>
+<section id="with-real-data">
+<h2>With real data<a class="headerlink" href="#with-real-data" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Real properties are rarely Gaussian. Transform the data to normal scores, simulate,
+then back-transform each realization.</p></li>
+<li><p>The variogram, its range and its anisotropy come from the data, per domain. The
+Gaussian model is the only one this simulator supports today.</p></li>
+<li><p>Unconditional fields ignore the samples. Conditioning the simulator on them is the
+next step: <a class="reference internal" href="c03_conditional_simulation.html#sphx-glr-tutorials-f-interpolation-c03-conditional-simulation-py"><span class="std std-ref">Conditional simulation</span></a>.</p></li>
+<li><p>Check the basis error at the lags that matter.</p></li>
+</ul>
+</section>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">n_frequencies</span> <span class="pre">=</span> <span class="pre">16</span></code> and redraw the variograms. Which lags go wrong?</p></li>
+<li><p>Change <code class="docutils literal notranslate"><span class="pre">basis_seed</span></code> and keep <code class="docutils literal notranslate"><span class="pre">seed</span></code>. Does the first realization change?</p></li>
+<li><p>Set the anisotropy ratio to 10. How flat are the high-value bodies in 3D?</p></li>
+</ul>
+</section>
+<section id="built-with">
+<h2>Built with<a class="headerlink" href="#built-with" title="Link to this heading">#</a></h2>
+<p>The package versions this page was generated with. Plugin APIs can change
+independently of core GemPy, so compare these against your own environment. Each
+line shows the installed metadata (<code class="docutils literal notranslate"><span class="pre">importlib.metadata</span></code>) and the module actually
+imported (its <code class="docutils literal notranslate"><span class="pre">__version__</span></code> and folder); with editable installs the two can
+differ, and the imported one is the code that ran.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">importlib</span><span class="nn">.</span><span class="nn">metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">PackageNotFoundError</span><span class="p">,</span> <span class="n">version</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">package_row</span><span class="p">(</span><span class="n">package</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Installed metadata and imported module of one package.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="k">try</span><span class="p">:</span><span class="w">
+</span>        <span class="n">installed</span> <span class="o">=</span> <span class="n">version</span><span class="p">(</span><span class="n">package</span><span class="p">)</span><span class="w">
+</span>    <span class="k">except</span> <span class="n">PackageNotFoundError</span><span class="p">:</span><span class="w">
+</span>        <span class="n">installed</span> <span class="o">=</span> <span class="s1">'</span><span class="s1">not installed</span><span class="s1">'</span><span class="w">
+</span>    <span class="n">module</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">package</span><span class="p">)</span><span class="w">
+</span>    <span class="n">source</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="s1">'</span><span class="s1">__file__</span><span class="s1">'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span><span class="w">
+</span>    <span class="n">imported</span> <span class="o">=</span> <span class="s1">'</span><span class="s1">not imported</span><span class="s1">'</span> <span class="k">if</span> <span class="n">module</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="s1">'</span><span class="s1">__version__</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">?</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>    <span class="n">folder</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">source</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span> <span class="k">if</span> <span class="n">source</span> <span class="k">else</span> <span class="s1">'</span><span class="s1">no file</span><span class="s1">'</span><span class="w">
+</span>    <span class="k">return</span> <span class="p">{</span><span class="s1">'</span><span class="s1">installed metadata</span><span class="s1">'</span><span class="p">:</span> <span class="n">installed</span><span class="p">,</span> <span class="s1">'</span><span class="s1">imported</span><span class="s1">'</span><span class="p">:</span> <span class="n">imported</span><span class="p">,</span> <span class="s1">'</span><span class="s1">folder</span><span class="s1">'</span><span class="p">:</span> <span class="n">folder</span><span class="p">}</span><span class="w">
+</span></pre></div></div>
+<p>One row per package.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">packages</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'</span><span class="s1">gempy</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">gempy_engine</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">gempy_plugins</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">torch</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">numpy</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">scipy</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>            <span class="s1">'</span><span class="s1">pandas</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">matplotlib</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">pyvista</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">{</span><span class="n">package</span><span class="p">:</span> <span class="n">package_row</span><span class="p">(</span><span class="n">package</span><span class="p">)</span> <span class="k">for</span> <span class="n">package</span> <span class="ow">in</span> <span class="n">packages</span><span class="p">}</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>installed metadata</th>
+      <th>imported</th>
+      <th>folder</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>gempy</th>
+      <td>not installed</td>
+      <td>2026.2.0a1.dev11+g9c0f4e665.d20261026</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/gempy</td>
+    </tr>
+    <tr>
+      <th>gempy_engine</th>
+      <td>2026.2.1</td>
+      <td>2026.2.1</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/gempy_engine</td>
+    </tr>
+    <tr>
+      <th>gempy_plugins</th>
+      <td>2026.2.0</td>
+      <td>2026.2.0</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/gempy_plugins</td>
+    </tr>
+    <tr>
+      <th>torch</th>
+      <td>2.16.0</td>
+      <td>2.16.0+cu132</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/torch</td>
+    </tr>
+    <tr>
+      <th>numpy</th>
+      <td>2.6.0rc1</td>
+      <td>2.6.0rc1</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/numpy</td>
+    </tr>
+    <tr>
+      <th>scipy</th>
+      <td>1.18.1</td>
+      <td>1.18.1</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/scipy</td>
+    </tr>
+    <tr>
+      <th>pandas</th>
+      <td>2.3.3</td>
+      <td>2.3.3</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pandas</td>
+    </tr>
+    <tr>
+      <th>matplotlib</th>
+      <td>3.11.2</td>
+      <td>3.11.2</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/matplotlib</td>
+    </tr>
+    <tr>
+      <th>pyvista</th>
+      <td>0.49.3</td>
+      <td>0.49.3</td>
+      <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 4.732 seconds)</p>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-tutorials-f-interpolation-b02-gaussian-simulation-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/36be891856d07f0628883b849924cbe1/b02_gaussian_simulation.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">b02_gaussian_simulation.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/41f014284af8fa89f985fb0284cad854/b02_gaussian_simulation.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">b02_gaussian_simulation.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/3523b1e2414a344ddddc216b0c64adbb/b02_gaussian_simulation.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">b02_gaussian_simulation.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="a01_kriging.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Populating a Structural Model with Properties</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="c03_conditional_simulation.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Conditional simulation</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-folded-unit-to-fill">A folded unit to fill</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-covariance-model">The covariance model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#euclidean-coordinates-for-the-unit">Euclidean coordinates for the unit</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-realization">One realization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-length-scale">The length scale</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anisotropy">Anisotropy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-finite-feature-basis">The finite feature basis</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seeds-and-realizations">Seeds and realizations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#statistics-over-realizations">Statistics over realizations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-experimental-variogram">The experimental variogram</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-same-field-on-geological-coordinates">The same field on geological coordinates</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choices-made-here">Choices made here</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#with-real-data">With real data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#built-with">Built with</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+
+  <div class="sphx-glr-sidebar-component">
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-python-sidebar" title="b02_gaussian_simulation.py">
+          <a download href="../../_downloads/41f014284af8fa89f985fb0284cad854/b02_gaussian_simulation.py">
+            <i class="fa-solid fa-download"></i>
+            Download source code
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-jupyter-sidebar" title="b02_gaussian_simulation.ipynb">
+          <a download href="../../_downloads/36be891856d07f0628883b849924cbe1/b02_gaussian_simulation.ipynb">
+            <i class="fa-solid fa-download"></i>
+            Download Jupyter notebook
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-zip-sidebar" title="b02_gaussian_simulation.zip">
+          <a download href="../../_downloads/3523b1e2414a344ddddc216b0c64adbb/b02_gaussian_simulation.zip">
+            <i class="fa-solid fa-download"></i>
+            Download zipped
+          </a>
+        </div>
+      
+    
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2017-2026, Gempy Developers.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

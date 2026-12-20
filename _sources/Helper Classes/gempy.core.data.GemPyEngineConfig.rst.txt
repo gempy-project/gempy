@@ -32,6 +32,7 @@
       ~GemPyEngineConfig.compute_grads
       ~GemPyEngineConfig.dtype
       ~GemPyEngineConfig.use_gpu
+      ~GemPyEngineConfig.use_pykeops
    
    
 
