@@ -141,10 +141,16 @@ gpv.plot_2d(geo_model, direction='y')
 
 
 # %%
-# The default range is always the diagonal of the extent. Since in this
-# model data is very close we will need to reduce the range to 5-10% of
-# that value:
-# 
+# The default range is long compared with the distances between the data.
+# Here we choose a shorter range, 20% of the default, so that the field
+# follows the closely spaced data more locally. This is a modelling choice
+# and it changes the model; it is not a fix for numerical precision. In
+# float64 a short range is safe. This example computes in float32 (below),
+# where a range much shorter than the distances between the data can fail
+# with the default cubic kernel; if the result looks broken, use the
+# ``cubic_cut`` kernel, which stays safe down to about half the largest
+# distance between the data (see :doc:`/numerical_robustness`).
+#
 
 # %% 
 geo_model.interpolation_options.kernel_options.range *= 0.2

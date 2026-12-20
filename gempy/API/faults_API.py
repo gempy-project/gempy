@@ -20,6 +20,12 @@ def set_is_fault(frame: Union[GeoModel, StructuralFrame], fault_groups: Union[li
 
     Returns:
         StructuralFrame: The updated StructuralFrame object.
+
+    Note:
+        Keep surface points of the offset groups more than about 1e-4 of the model size (the diagonal of the
+        extent) away from the fault surfaces. In float32 a point closer than that can end up on the wrong side
+        of the fault. Let a fault offset only the groups that have data on both of its sides (see
+        ``set_fault_relation``). See the "Numerical robustness" page of the documentation.
     """
     if isinstance(frame, GeoModel):
         frame = frame.structural_frame
@@ -72,6 +78,13 @@ def set_fault_relation(frame: Union[GeoModel, StructuralFrame], rel_matrix: np.n
 
     Returns:
         StructuralFrame: The updated StructuralFrame object.
+
+    Note:
+        Let a fault offset only the groups it cuts, that is, groups with data on both of its sides. When all of
+        a group's data lie on one side of a fault, GemPy currently makes that group's layers end at the
+        fault through a numerically fragile mechanism: the result depends on ``c_o`` and can fail in float32.
+        Pending engine and server changes drop such a relation for that group, and the layers then continue
+        across the fault. See the "Numerical robustness" page of the documentation.
     """
 
     if isinstance(frame, GeoModel):
