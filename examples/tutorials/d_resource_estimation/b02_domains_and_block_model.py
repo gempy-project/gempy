@@ -13,7 +13,7 @@ domain a density with a stated basis. Tonnes, and so every later number, depend 
    :Install: ``pip install "gempy_plugins[resource-reporting,resource-reporting-viz]"``
    :Beyond core GemPy: ``gempy_plugins`` (the synthetic project, ``BlockModel``, domain
                        assignment and tonnage), ``gempy_viewer`` (the GemPy section),
-                       ``matplotlib`` (figures)
+                       ``matplotlib`` (figures), ``pyvista`` (the 3D view)
    :Maturity: alpha
    :Maintained in: the ``gempy_plugins`` repository, not core GemPy
 
@@ -197,6 +197,38 @@ ax.legend(handles=list(units_legend.values()) +
           loc='upper center', bbox_to_anchor=(.5, -.1), ncol=2, title='domain (lith id, fault block id)')
 
 # %%
+# The same domains in 3D. ``to_pyvista_grid`` turns the block model into a PyVista
+# grid with the domain code as cell data; ``threshold`` picks one domain at a time.
+# Every domain is clipped at the section (y = 22 m), keeping whole cells north of it
+# (``crinkle``); waste is translucent. The dots are the composites south of the cut, in
+# the colour of their domain.
+# :ref:`Page 15 <sphx_glr_tutorials_d_resource_estimation_o15_3d_resource_model.py>` explains each PyVista call.
+
+# %%
+import pyvista as pv
+
+from gempy_plugins.resource_reporting.plotting import to_pyvista_grid
+
+grid = to_pyvista_grid(block_model, {'domain': domain_code})
+plotter = pv.Plotter(window_size=(900, 600))
+for code, (key, color) in enumerate(zip(keys, colors)):
+    cells = grid.threshold((code - .5, code + .5), scalars='domain').clip(
+        normal='y', origin=(0., SECTION[1], 0.), invert=False, crinkle=True)
+    mineralised = key in by_domain
+    plotter.add_mesh(cells, color=color, opacity=1. if mineralised else .35, show_edges=mineralised,
+                     edge_color='#4d4d4d', label=f"{key} {by_domain[key]}" if mineralised else None)
+    front = (sample_code == code) & (data.y < SECTION[1])
+    if front.any():
+        plotter.add_mesh(pv.PolyData(data.xyz[front]), color=color, point_size=11, render_points_as_spheres=True)
+plotter.add_mesh(pv.Plane(center=(FAULT_BLOCK_BOUNDARY_X_M, 20., 50.), direction=(1., 0., 0.), i_size=100.,
+                          j_size=40.).extract_feature_edges(), color='k', line_width=2, label='fault-block boundary')
+plotter.add_legend(bcolor='w', face='rectangle', loc='upper left', size=(.36, .13)).SetPosition(.01, .78)
+plotter.add_title('Domains clipped at y = 22 m (waste translucent), with composites', font_size=11)
+plotter.show_axes()
+plotter.camera_position = [(225., -190., 195.), (50., 20., 48.), (0., 0., 1.)]   # position, focal point, up
+plotter.show()
+
+# %%
 # Volume fractions at contacts
 # ----------------------------
 # A cell crossed by a contact holds two domains. With ``supersample=1`` the whole cell
@@ -315,7 +347,7 @@ import sys
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
-for package in ("gempy", "gempy_engine", "gempy_plugins", "gempy_viewer", "numpy", "matplotlib"):
+for package in ("gempy", "gempy_engine", "gempy_plugins", "gempy_viewer", "numpy", "matplotlib", "pyvista"):
     try:
         installed = version(package)
     except PackageNotFoundError:

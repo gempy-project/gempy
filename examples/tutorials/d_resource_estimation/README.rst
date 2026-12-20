@@ -2,9 +2,10 @@ Resource estimation and reporting
 ---------------------------------
 
 A step-by-step series from drillhole tables to a Mineral Resource statement, on one
-synthetic, faulted copper deposit, plus a standalone page on industrial minerals. Each
-page teaches one step and shows a figure after each part of it. It ends with the
-choices it made, what changes with real data, and a couple of exercises.
+synthetic, faulted copper deposit, plus a standalone page on industrial minerals and a
+last page that draws the copper model in 3D. Each page teaches one step and shows a
+figure after each part of it. It ends with the choices it made, what changes with real
+data, and a couple of exercises.
 
 The evidence these pages record is organised for a disclosure oriented to the PERC
 Reporting Standard 2021. These tools are **not a compliance tool**: classification and
@@ -72,6 +73,9 @@ industrial-minerals project and estimates with GSTools kriging instead.
    * - 14
      - --
      - everything, for an industrial mineral
+   * - 15
+     - ``'extraction'``
+     - 3D views (no new stage)
 
 .. list-table:: The series
    :header-rows: 1
@@ -137,6 +141,10 @@ industrial-minerals project and estimates with GSTools kriging instead.
      - Industrial minerals
      - Products from quality specifications on several variables (standalone; GSTools kriging)
      - ``T1-4.2(iii)``, ``T1-4.3``
+   * - 15
+     - The resource model in 3D
+     - Drillholes, surfaces, domains, estimate, categories, shell and extrapolated cells in PyVista
+     - --
 
 **Scope.** Sampling QA/QC, the CP's sign-off and anything beyond Mineral Resources
 (Reserves, technical studies, ESG) are out of scope for the whole series.

@@ -14,7 +14,8 @@ later inform the CP's confidence categories.
    :Install: ``pip install "gempy_plugins[resource-reporting,resource-reporting-viz]"``
    :Beyond core GemPy: ``gempy_plugins`` (block model, geological coordinates and the
                        Gaussian-field engine), ``torch`` (the spectral engine),
-                       ``scipy`` (nearest-cell search), ``matplotlib`` (figures)
+                       ``scipy`` (nearest-cell search), ``matplotlib`` (figures),
+                       ``pyvista`` (the 3D view)
    :Maturity: alpha
    :Maintained in: the ``gempy_plugins`` repository, not core GemPy
 
@@ -154,6 +155,39 @@ for ax in axes:
                edgecolors='k', s=25, label=f'composites within {SAMPLE_WINDOW_M:g} m')
     ax.legend(loc='lower left', fontsize=8)
 fig.suptitle(f'Cu grade on the {SECTION_AT.label}')
+
+# %%
+# The estimate in 3D. ``threshold(0.)`` keeps the estimated cells (the lower unit) and
+# drops the NaN ones. A clip at y = 22 m keeps whole cells north of it (``crinkle``),
+# so the cut face is the estimate section above. The composites south of the cut are
+# spheres on the same colour scale. ``lighting=False`` keeps the colours true to the
+# bar, so no face darkens. :ref:`Page 15 <sphx_glr_tutorials_d_resource_estimation_o15_3d_resource_model.py>`
+# explains each PyVista call.
+
+# %%
+import pyvista as pv
+
+from gempy_plugins.resource_reporting.plotting import to_pyvista_grid
+
+estimated = to_pyvista_grid(bm, {'cu': bm.fields['cu']}).threshold(0., scalars='cu')
+front = lower_samples.y < SECTION_AT.coordinate
+composites = pv.PolyData(lower_samples.xyz[front])
+composites['cu'] = lower_samples.values[front]
+cu_style = dict(scalars='cu', cmap='viridis', clim=(0., vmax), lighting=False, scalar_bar_args=dict(
+    title='Cu (%)', vertical=True, position_x=.87, position_y=.42, height=.46, fmt='%.1f'))
+plotter = pv.Plotter(window_size=(900, 600))
+plotter.add_mesh(estimated.clip(normal='y', origin=(0., SECTION_AT.coordinate, 0.), invert=False, crinkle=True),
+                 show_edges=True, edge_color='#4d4d4d', **cu_style)
+plotter.add_mesh(composites, **cu_style, show_scalar_bar=False, point_size=11, render_points_as_spheres=True)
+plotter.add_mesh(pv.Box(bm.extent).outline(), color='#4d4d4d')
+plotter.add_mesh(pv.Plane(center=(FAULT_BLOCK_BOUNDARY_X_M, 20., 50.), direction=(1., 0., 0.), i_size=100.,
+                          j_size=40.).extract_feature_edges(), color='k', line_width=2,
+                 label='fault-block boundary')
+plotter.add_legend(bcolor='w', face='rectangle', loc='upper left', size=(.25, .06)).SetPosition(.01, .85)
+plotter.add_title('Cu estimate clipped at y = 22 m, with composites', font_size=11)
+plotter.show_axes()
+plotter.camera_position = [(225., -190., 195.), (50., 20., 48.), (0., 0., 1.)]   # position, focal point, up
+plotter.show()
 
 # %%
 # Inside the estimate: the weights of one cell
@@ -304,6 +338,8 @@ ax_sum.set(title='Sum of kriging weights (median)', ylabel='sum of weights (-)')
 # Choices made here
 # -----------------
 # * One estimator per fault block, on geological coordinates (``anisotropy_ratio`` 2).
+#   :ref:`sphx_glr_tutorials_f_geological_space_d04_anisotropy_and_the_estimate.py`
+#   compares this with a Euclidean metric and a local anisotropy map.
 # * Global neighbourhood: all composites of the domain inform every cell.
 # * Gaussian covariance, length scale 9 m, assumed and not fitted (see page 4).
 # * Sill from the declustered variance; nugget 30 % of it.
@@ -338,7 +374,7 @@ ax_sum.set(title='Sum of kriging weights (median)', ylabel='sum of weights (-)')
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
-for package in ("gempy", "gempy_engine", "gempy_plugins", "numpy", "scipy", "torch", "matplotlib"):
+for package in ("gempy", "gempy_engine", "gempy_plugins", "numpy", "scipy", "torch", "matplotlib", "pyvista"):
     try:
         installed = version(package)
     except PackageNotFoundError:
