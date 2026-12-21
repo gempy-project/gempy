@@ -2,11 +2,9 @@
 Model 4 - Pinchout
 ====================
 
-Modeling of a pinchout: combining scalar fields
+Two surfaces that converge until the unit between them is thin.
 
-This script demonstrates how to create a geological model with a layer of varying
-thickness (pinchout) using GemPy, a Python-based, open-source library for implicit
-geological modeling.
+The thinning comes from two surfaces that tilt toward each other inside one group.
 """
 
 # Import necessary libraries
@@ -14,6 +12,20 @@ import gempy as gp
 import gempy_viewer as gpv
 
 # sphinx_gallery_thumbnail_number = 3
+
+# %%
+# What makes this geometry
+# -------------------------
+# The input is 12 surface points and 6 orientations. ``rock2`` runs from z = 700 at x = 0 down to z = 550
+# at x = 1000, and ``rock1`` runs from z = 300 up to z = 450 over the same range, so the unit between them
+# thins from about 400 m to about 100 m. Each surface has three orientations at y = 200, 500 and 800,
+# dipping 8.54 degrees in opposite senses (8.54 and 351.46; 351.46 is 8.54 tilted the other way, so the
+# horizontal part of the gradient flips and both still point up) to match the converging trend. Both surfaces are in one group: the contacts then come from
+# one scalar field and cannot cross, so the unit gets thin but does not disappear inside this extent. A
+# true pinchout needs the top of the unit in a separate group with an erode or onlap relation.
+#
+# To try it, download ``model4_surface_points.csv``, set the Z of the ``rock1`` points at x = 1000 from 450
+# to 500 and point ``path_to_data`` at your copy. The unit should thin to about 50 m at the east edge.
 
 # %%
 # Generate the model
@@ -35,7 +47,7 @@ geo_model = gp.create_geomodel(
 )
 
 # %%
-# Map the geological series to surfaces, then compute the model.
+# Map the surfaces to groups, then compute the model.
 gp.map_stack_to_surfaces(
     gempy_model=geo_model,
     mapping_object={"Strat_Series": ('rock2', 'rock1')}
