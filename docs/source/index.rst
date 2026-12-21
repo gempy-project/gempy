@@ -83,6 +83,12 @@ Where to start
 
       From drillholes to a reported estimate, on one synthetic copper deposit.
 
+   .. grid-item-card:: :octicon:`checklist;1.2em` How-to guides
+      :link: sphx_glr_tutorials_h_how_to
+      :link-type: ref
+
+      Recipes: intrusions, field maps, boreholes, Monte Carlo, export.
+
    .. grid-item-card:: :octicon:`tools;1.2em` Advanced
       :link: sphx_glr_tutorials_c_advanced
       :link-type: ref

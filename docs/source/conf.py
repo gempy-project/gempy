@@ -169,6 +169,7 @@ sphinx_gallery_conf = {
                 "../../examples/tutorials/e_geological_space",
                 "../../examples/tutorials/f_interpolation",
                 "../../examples/tutorials/g_resource_estimation",
+                "../../examples/tutorials/h_how_to",
                 "../../examples/tutorials/c_advanced",
                 "*",
         ],
