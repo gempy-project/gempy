@@ -2,10 +2,10 @@
 Basics: Data Classes and Modeling API
 ========================================
 
-A closer look at gempy's data classes and modeling API
+A closer look at GemPy's data classes and modeling API
 
 This tutorial is a written companion to the video tutorials, covering the same simple
-fault model but going into more technical depth: the data classes gempy is built on,
+fault model but going into more technical depth: the data classes GemPy is built on,
 constructing structural elements and groups directly rather than through a CSV import,
 inspecting a computed model's solutions and meshes, and saving a model to disk.
 """
@@ -28,9 +28,9 @@ def legend_outside():
 # sphinx_gallery_end_ignore
 
 # %%
-# gempy's data classes
+# GemPy's data classes
 # -----------------------
-# gempy uses a small set of Python classes to store everything that goes into a model:
+# GemPy uses a small set of Python classes to store everything that goes into a model:
 #
 #     -  :obj:`gempy.core.data.GeoModel`
 #     -  :obj:`gempy.core.data.StructuralFrame`
@@ -41,9 +41,11 @@ def legend_outside():
 #     -  :obj:`gempy.core.data.Grid`
 #
 # A ``GeoModel`` holds one ``StructuralFrame``, which is an ordered list of
-# ``StructuralGroup`` objects (also called series or stacks), each containing one or
+# ``StructuralGroup`` objects ("group" for short), each containing one or
 # more ``StructuralElement`` objects -- a lithological unit or a fault surface, defined
-# by a ``SurfacePointsTable`` and an ``OrientationsTable``. The rest of this tutorial
+# by a ``SurfacePointsTable`` and an ``OrientationsTable``. Older pages and API names
+# such as ``map_stack_to_surfaces`` call groups "series" or "stacks"; see
+# :doc:`/guides/glossary`. The rest of this tutorial
 # builds up a model through these classes and looks at each one along the way.
 
 # %%
@@ -94,15 +96,8 @@ geo_model.surface_points_copy
 geo_model.orientations_copy
 
 # %%
-# Each orientation constrains the gradient of its group's scalar field at one place.
-# Two kinds of input contradict each other:
-#
-# - two orientations at the same location in one group;
-# - close orientations of different surfaces of one group that disagree.
-#
-# One field cannot have two dips at one place. Such input makes the interpolation
-# weights large and the model fragile in float32, so check for it before modelling.
-# The ``nugget`` column is not a fix for it (see :doc:`/numerical_robustness`).
+# Each orientation constrains the gradient of its group's scalar field at one place,
+# so contradicting orientations should be avoided (see the note below).
 
 # %%
 # Each structural element is internally tracked by a numeric ID. Note these aren't the
@@ -114,10 +109,10 @@ geo_model.orientations_copy
 geo_model.structural_frame.element_id_name_map
 
 # %%
-# Structural groups and series
-# -------------------------------
+# Structural groups
+# ---------------------
 # Geological units need to appear in the correct chronological order -- a sequence of
-# deposition, unconformities, intrusions, and so on. In gempy this is expressed by
+# deposition, unconformities, intrusions, and so on. In GemPy this is expressed by
 # assigning each unit (and each fault) to a **structural group**, using
 # ``map_stack_to_surfaces``. Units in the same group share one continuous scalar field,
 # so the order *within* a group only affects the default color; the order *between*
@@ -133,33 +128,46 @@ geo_model.structural_frame.element_id_name_map
 gp.map_stack_to_surfaces(
     gempy_model=geo_model,
     mapping_object={
-        "Fault_Series": 'Main_Fault',
-        "Strat_Series": ('Sandstone_2', 'Siltstone', 'Shale', 'Sandstone_1')
+        "Fault_Group": 'Main_Fault',
+        "Strat_Group": ('Sandstone_2', 'Siltstone', 'Shale', 'Sandstone_1')
     }
 )
 
 # %%
-# ``map_stack_to_surfaces`` doesn't yet mark ``Fault_Series`` as a fault -- every group
+# ``map_stack_to_surfaces`` doesn't yet mark ``Fault_Group`` as a fault -- every group
 # defaults to an ``ERODE`` relation (the next section explains what that means).
 # ``set_is_fault`` does that:
 
 # %%
-gp.set_is_fault(geo_model, ["Fault_Series"])
+gp.set_is_fault(geo_model, ["Fault_Group"])
 
 # %%
 # Setting a group as a fault also populates ``fault_relations``: a boolean matrix of
-# which groups each fault offsets. Here, ``Fault_Series`` (row 0) affects
-# ``Strat_Series`` (column 1), and nothing affects the fault itself:
+# which groups each fault offsets. Here, ``Fault_Group`` (row 0) affects
+# ``Strat_Group`` (column 1), and nothing affects the fault itself:
 
 # %%
 geo_model.structural_frame.fault_relations
 
 # %%
-# Let a fault offset only the groups it actually cuts, that is, groups with data on both
-# of its sides: where all of a group's data lie on one side, the result is numerically
-# fragile today and changes with pending GemPy releases. Keep surface points clear of the fault
-# surface, more than about 1e-4 of the model size away: in float32 a point closer than
-# that can end up on the wrong side of the fault (see :doc:`/numerical_robustness`).
+# .. note::
+#    **Robustness caveats.** The first two problems below show mainly in float32 (for
+#    example on the GemPy server); the default float64 rarely shows them. The third
+#    can occur in any precision. Details and remedies are in :doc:`/numerical_robustness`.
+#
+#    - *Contradicting orientations.* One scalar field cannot have two dips at one place.
+#      Avoid two orientations at the same location in one group, and close orientations
+#      of different surfaces of one group that disagree. Such input makes the
+#      interpolation weights large and the model fragile in float32. The ``nugget``
+#      column is not a fix for it.
+#    - *Points near a fault.* Keep surface points more than about 1e-4 of the model size
+#      away from a fault surface. In float32 a closer point can end up on the wrong
+#      side of the fault.
+#    - *One-sided fault relations.* Let a fault offset only the groups it actually cuts,
+#      that is, groups with data on both sides of it; check
+#      ``structural_frame.fault_relations``. Where all of a group's data lie on one
+#      side, the result is fragile in any precision (it depends on the kernel
+#      settings) and changes with pending GemPy releases.
 
 # %%
 # Building structural elements and groups directly
@@ -191,7 +199,7 @@ new_element
 
 # %%
 new_group = gp.data.StructuralGroup(
-    name='Example_Series',
+    name='Example_Group',
     elements=[new_element],
     structural_relation=gp.data.StackRelationType.ERODE
 )
@@ -255,13 +263,13 @@ legend_outside()
 
 # %%
 # Each structural group has its own scalar field, selectable via ``series_n`` (its
-# position in ``map_stack_to_surfaces``, 0-indexed) -- series 0 is the fault:
+# position in ``map_stack_to_surfaces``, 0-indexed) -- group 0 is the fault:
 
 # %%
 gpv.plot_2d(geo_model, series_n=0, show_data=False, show_scalar=True, show_lith=False)
 
 # %%
-# and series 1 is the stratigraphy, visibly offset by the fault:
+# and group 1 is the stratigraphy, visibly offset by the fault:
 
 # %%
 gpv.plot_2d(geo_model, series_n=1, show_data=False, show_scalar=True, show_lith=False)
@@ -275,7 +283,7 @@ gpv.plot_3d(geo_model, show_data=False)
 # %%
 # Adding topography
 # --------------------
-# gempy supports several other grid types for different purposes -- the Grids tutorial
+# GemPy supports several other grid types for different purposes -- the Grids tutorial
 # covers all of them in depth. A quick, practical one to see here is topography, which
 # lets a model's surfaces be intersected with real (or, as below, synthetic) terrain:
 
@@ -310,7 +318,7 @@ edges = geo_model.solutions.dc_meshes[0].edges
 vertices.shape, edges.shape
 
 # %%
-# These vertex coordinates are in gempy's internal, rescaled coordinate system rather
+# These vertex coordinates are in GemPy's internal, rescaled coordinate system rather
 # than the model's real-world extent. ``input_transform`` (the same transform used to
 # normalize input data before interpolation) maps them back:
 
@@ -344,8 +352,7 @@ reloaded_model.structural_frame
 
 # %%
 # .. note::
-#    Model serialization is still marked as under active development in gempy (you'll
-#    see a ``UserWarning`` when saving/loading) -- it works, but the format may still
-#    change in a future release.
+#    Saving and loading emit a ``UserWarning``: serialization is still in development
+#    and compatibility of ``.gempy`` files across GemPy versions is not guaranteed.
 
 # sphinx_gallery_thumbnail_number = 3
