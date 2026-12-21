@@ -1,24 +1,30 @@
 """
-Tutorial: Loading a Model with Multiple Series and Faults using JSON I/O
-=====================================================================
+Multiple Groups and a Fault from JSON
+=====================================
 
-This tutorial demonstrates how to load a geological model with multiple series and faults using GemPy's JSON I/O functionality.
-The model consists of two layers (rock1, rock2) and a fault that offsets them.
+Loading a model with two surfaces and a fault from JSON, computing it and saving it again
+
+This page loads a JSON file that defines two surfaces (``rock1`` and ``rock2``)
+in one group and a fault in its own group that offsets them. The JSON key ``series`` lists the structural groups (an older name), and
+``fault_relations`` is a group-by-group matrix in the same order. After computing the model, the page saves it with
+``JsonIO.save_model_to_json`` and reloads that file.
+
+JSON describes the input data only and can be written by any program. To
+store a configured GemPy model for reuse, use ``gp.save_model`` (``.gempy``
+files); see :ref:`sphx_glr_tutorials_b_fundamentals_f06_save_load.py`.
 """
 
 # %%
-# Import necessary libraries
-import matplotlib
-# matplotlib.use('Agg')  # Use non-interactive backend
+from datetime import datetime
+from pathlib import Path
+import json
+
+import matplotlib.pyplot as plt
+import numpy as np
+
 import gempy as gp
 import gempy_viewer as gpv
-import numpy as np
-import json
-from pathlib import Path
-import matplotlib.pyplot as plt
-from gempy_engine.core.data.stack_relation_type import StackRelationType
-from gempy.modules.json_io.json_operations import JsonIO  # Updated import path
-from datetime import datetime
+from gempy.modules.json_io import JsonIO
 
 # %%
 # Define the model data
@@ -141,13 +147,14 @@ print(f"Max value: {model.solutions.raw_arrays.scalar_field_matrix[0].max()}")
 print(f"Mean value: {model.solutions.raw_arrays.scalar_field_matrix[0].mean()}")
 
 # %%
-# Save the computed model to a new JSON file
+# Save the model to a new JSON file. Only the input definition is written;
+# the computed solution is not stored in the JSON.
 computed_json_file = tutorial_dir / "multiple_series_faults_computed.json"
 JsonIO.save_model_to_json(model, str(computed_json_file))
-print(f"\nSaved computed model to: {computed_json_file}")
+print(f"\nSaved model to: {computed_json_file}")
 
 # %%
-# Load the computed model back to verify metadata is preserved
+# Load the saved file back to verify metadata is preserved
 reloaded_model = JsonIO.load_model_from_json(str(computed_json_file))
 print("\nReloaded Model Metadata:")
 print(f"Name: {reloaded_model.meta.name}")
@@ -158,39 +165,31 @@ print(f"Owner: {reloaded_model.meta.owner}")
 # %%
 # Create plots with proper configuration
 # Plot 1: Cross-section in Y direction (XZ plane)
-fig = plt.figure(figsize=(10, 8))
-ax = fig.add_subplot(111)
 gpv.plot_2d(
     model,
     cell_number=25,  # Middle of the model
     direction='y',
     show_data=True,
     show_boundaries=True,
-    show_results=True,
-    ax=ax
+    show_results=True
 )
 plt.title("Geological Model - Y Direction (XZ plane)")
-plt.savefig('model_y_direction.png', dpi=300, bbox_inches='tight')
-plt.close()
+plt.show()
 
 # Plot 2: Cross-section in X direction (YZ plane)
-fig = plt.figure(figsize=(10, 8))
-ax = fig.add_subplot(111)
 gpv.plot_2d(
     model,
     cell_number=25,  # Middle of the model
     direction='x',
     show_data=True,
     show_boundaries=True,
-    show_results=True,
-    ax=ax
+    show_results=True
 )
 plt.title("Geological Model - X Direction (YZ plane)")
-plt.savefig('model_x_direction.png', dpi=300, bbox_inches='tight')
-plt.close()
+plt.show()
 
 # Plot 3: Scalar field of the fault
-plt.figure(figsize=(10, 8))
+plt.figure()
 ax = plt.gca()
 
 # Get scalar field values and reshape to grid
@@ -201,7 +200,6 @@ middle_slice = scalar_field[:, 25, :]
 im = ax.imshow(middle_slice.T, 
                extent=[0, 1000, 0, 1000],
                origin='lower',
-               cmap='RdBu',
                aspect='equal')
 
 # Add colorbar
@@ -218,7 +216,7 @@ if fault_element and fault_element.surface_points is not None:
 
     if len(filtered_points) > 0:
         ax.scatter(filtered_points[:, 0], filtered_points[:, 2], 
-                  c='red', s=50, label='Surface Points')
+                  label='Surface Points')
         ax.legend()
 
 ax.set_xlabel('X')
@@ -226,27 +224,6 @@ ax.set_ylabel('Z')
 ax.set_title('Fault Scalar Field - Y Direction (Middle Slice)')
 
 # Save plot
-plt.savefig('fault_scalar_field.png', dpi=300, bbox_inches='tight')
-plt.close()
+plt.show()
 
-print("\nPlot saved as fault_scalar_field.png")
-
-# Plot 4: 3D visualization (optional)
-PLOT_3D = False  # Set to True to enable 3D plotting
-
-if PLOT_3D:
-    try:
-        import pyvista as pv
-        p = pv.Plotter(notebook=False, off_screen=True)
-        gpv.plot_3d(
-            model,
-            show_data=True,
-            show_surfaces=True,
-            show_boundaries=True,
-            plotter=p
-        )
-        p.screenshot('model_3d.png', transparent_background=False)
-        p.close()
-    except Exception as e:
-        print(f"Could not create 3D plot: {e}")
-# %%
+# sphinx_gallery_thumbnail_number = 1

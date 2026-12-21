@@ -1,20 +1,25 @@
 """
-Tutorial: Minimal JSON I/O with default metadata, interpolation options, and grid settings
-This tutorial demonstrates how to use the JSON I/O functionality with minimal input,
-relying on default metadata values, interpolation options, and grid settings.
+Minimal Model from JSON
+=======================
+
+A JSON file with only surface points, one orientation and a grid; everything else uses defaults
+
+This page loads a JSON file that lists one surface point, one orientation and
+the grid. Metadata and interpolation options are missing from the file, so
+``JsonIO.load_model_from_json`` fills in defaults. The page prints them and
+saves the loaded model to a second file.
+
+JSON describes the input data only and can be written by any program. To
+store a configured GemPy model for reuse, use ``gp.save_model`` (``.gempy``
+files); see :ref:`sphx_glr_tutorials_b_fundamentals_f06_save_load.py`.
 """
 
 # %%
-import numpy as np
-from datetime import datetime
+import json
 
 import gempy as gp
 import gempy_viewer as gpv
-import json
-import pyvista as pv
-
-from gempy.modules.json_io.json_operations import JsonIO  # Updated import path
-
+from gempy.modules.json_io import JsonIO
 
 # %%
 # Create the corresponding minimal JSON model
@@ -58,7 +63,6 @@ gp.compute_model(geo_model)
 
 p2d = gpv.plot_2d(geo_model)
 # %%
-
 # Print the model metadata (should use default values)
 print("\nModel Metadata:")
 print(f"Name: {geo_model.meta.name}")
@@ -71,10 +75,10 @@ print("\nInterpolation Options:")
 print(f"Range: {geo_model.interpolation_options.kernel_options.range}")
 print(f"Mesh Extraction: {geo_model.interpolation_options.mesh_extraction}")
 
-# Print the grid settings (should use default values)
+# Print the grid settings (they come from the file)
 print("\nGrid Settings:")
-print(f"Resolution: {geo_model.grid._dense_grid.resolution}")
-print(f"Extent: {geo_model.grid._dense_grid.extent}")
+print(f"Resolution: {geo_model.grid.dense_grid.resolution}")
+print(f"Extent: {geo_model.grid.dense_grid.extent}")
 
 # Print the structural groups
 print("\nStructural Groups:")
@@ -85,3 +89,5 @@ for group in geo_model.structural_frame.structural_groups:
 JsonIO.save_model_to_json(geo_model, "minimal_model_loaded.json")
 
 # %%
+
+# sphinx_gallery_thumbnail_number = 1

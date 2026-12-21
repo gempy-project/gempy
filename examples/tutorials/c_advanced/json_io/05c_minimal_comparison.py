@@ -1,14 +1,25 @@
 """
-Tutorial: Compare minimal GemPy model with JSON representation
-This tutorial demonstrates how to create a minimal GemPy model and compare it with its JSON representation.
+Python Model Versus JSON Model
+==============================
+
+Checking that a model written in Python and the same model loaded from JSON agree
+
+This page builds a minimal model in Python, then writes a JSON file with the
+same input, loads it back and compares data, grid, options and groups.
+It also plots both models. Use it as a check when you generate JSON from
+another program.
+
+JSON describes the input data only and can be written by any program. To
+store a configured GemPy model for reuse, use ``gp.save_model`` (``.gempy``
+files); see :ref:`sphx_glr_tutorials_b_fundamentals_f06_save_load.py`.
 """
 
 # %%
+import json
+
 import gempy as gp
 import gempy_viewer as gpv
-import json
-import numpy as np
-from gempy.modules.json_io.json_operations import JsonIO
+from gempy.modules.json_io import JsonIO
 
 # %%
 # Set up the basic model
@@ -48,7 +59,7 @@ geo_model.update_transform(gp.data.GlobalAnisotropy.NONE)
 gp.compute_model(geo_model, engine_config=gp.data.GemPyEngineConfig())
 
 # %%
-# Plot the model
+# Plot the model built in Python
 p2d = gpv.plot_2d(geo_model)
 
 # %%
@@ -121,11 +132,11 @@ print(json_geo_model.orientations_copy)
 
 print("\n3. Grid Settings:")
 print("GemPy model:")
-print(f"Resolution: {geo_model.grid._dense_grid.resolution}")
-print(f"Extent: {geo_model.grid._dense_grid.extent}")
+print(f"Resolution: {geo_model.grid.dense_grid.resolution}")
+print(f"Extent: {geo_model.grid.dense_grid.extent}")
 print("\nJSON model:")
-print(f"Resolution: {json_geo_model.grid._dense_grid.resolution}")
-print(f"Extent: {json_geo_model.grid._dense_grid.extent}")
+print(f"Resolution: {json_geo_model.grid.dense_grid.resolution}")
+print(f"Extent: {json_geo_model.grid.dense_grid.extent}")
 
 print("\n4. Interpolation Options:")
 print("GemPy model:")
@@ -148,8 +159,11 @@ for group in json_geo_model.structural_frame.structural_groups:
     print(group)
 
 # %%
-# Plot both models side by side
-p2d_gempy = gpv.plot_2d(geo_model, title="GemPy Model")
-p2d_json = gpv.plot_2d(json_geo_model, title="JSON Model")
+# Plot the JSON model
+# -------------------
+#
+# The section below shows the model loaded from JSON. It should match the
+# first figure, which was built in Python.
+p2d_json = gpv.plot_2d(json_geo_model)
 
-# %% 
+# sphinx_gallery_thumbnail_number = 1
