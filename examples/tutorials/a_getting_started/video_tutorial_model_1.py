@@ -5,22 +5,26 @@ Video Tutorial "code-along": Modeling step by step
 
 
 # %%
-# This tutorial demonstrates step-by-step geological modeling using the `gempy` and
-# `gempy_viewer` libraries. It follows the Video tutorial series available on the
-# `gempy YouTube channel <https://www.youtube.com/@GemPy3D>`_.
+# This tutorial builds a small geological model step by step with the ``gempy`` and
+# ``gempy_viewer`` packages. It follows the video series on the
+# `GemPy YouTube channel <https://www.youtube.com/@GemPy3D>`_, but you do not need to
+# watch the videos: each code cell has a short note on what it does and why. The code
+# is the same as in the videos, so you can also code along.
+#
+# If you want a shorter introduction first, start with
+# :ref:`sphx_glr_tutorials_first_steps_a01_first_model.py`.
 
 
 # %%
 # Video tutorial 1: Introduction
 # """"""""""""""""""""""""""""""
 #
-# The first video is an introduction to GemPy - please view online before starting the
-# tutorial.
-#
+# The first video is an introduction to GemPy. It is optional; the rest of this page
+# does not depend on it.
 #
 
 # %%
-#.. raw:: html
+# .. raw:: html
 #
 #    <iframe width="560" height="315" 
 #            src="https://www.youtube.com/embed/3elCCHhARsU" 
@@ -36,7 +40,11 @@ Video Tutorial "code-along": Modeling step by step
 # """"""""""""""""""""""""""""
 
 # %%
-#.. raw:: html
+# Every step below uses two packages. ``gempy`` builds and computes the model;
+# ``gempy_viewer`` draws it. The next cell imports them.
+
+# %%
+# .. raw:: html
 #
 #    <iframe width="560" height="315" 
 #            src="https://www.youtube.com/embed/yYwJVYy8ilw" 
@@ -64,10 +72,23 @@ def legend_outside():
 # sphinx_gallery_end_ignore
 
 # %%
+# The input data are two CSV files with *surface points* (points on the boundary
+# between two units) and *orientations* (dip measurements, that is, the gradient of
+# the surface). They are read from the ``gempy_data`` repository on GitHub, so the
+# cell only needs the base URL. Terms such as *surface point* and *structural group*
+# are explained in the :doc:`/guides/glossary`.
+
+# %%
 
 # Path to input data
 data_path = "https://raw.githubusercontent.com/cgre-aachen/gempy_data/master/"
 path_to_data = data_path + "/data/input_data/video_tutorials_v3/"
+
+# %%
+# ``gp.create_geomodel`` creates the model from the extent (``xmin, xmax, ymin, ymax,
+# zmin, zmax``), the resolution of the regular grid on which the result is computed,
+# and the two CSV files. The resolution is the number of cells along x, y and z; a
+# coarse grid keeps this tutorial fast.
 
 # %%
 
@@ -82,9 +103,18 @@ geo_model = gp.create_geomodel(
     )
 )
 # %%
+# Before computing anything, plot the input data on a cross section. Each colour is
+# one surface; circles are surface points and arrows are orientations. At this point
+# all surfaces are still in one default group, and the model has not been computed.
+
+# %%
 
 # Display a basic cross section of input data
 gpv.plot_2d(geo_model)
+
+# %%
+# Data can also be added from code. This call adds one surface point at
+# ``(2250, 500, 750)`` to the surface ``rock1``. The surface is identified by name.
 
 # %%
 
@@ -98,6 +128,9 @@ gp.add_surface_points(
 )
 
 # %%
+# Plotting again shows the new point on the section.
+
+# %%
 
 # Show added point in cross section
 gpv.plot_2d(geo_model)
@@ -107,7 +140,13 @@ gpv.plot_2d(geo_model)
 # """"""""""""""""""""""""""""""""""
 
 # %%
-#.. raw:: html
+# The *structural frame* holds everything that describes the geology: the
+# *structural elements* (one per surface, with its own data) and how they are
+# grouped. Printing it in a notebook shows the groups, their relations and the
+# fault relation matrix.
+
+# %%
+# .. raw:: html
 #
 #    <iframe width="560" height="315" 
 #            src="https://www.youtube.com/embed/4rav3lb2AR8" 
@@ -121,9 +160,20 @@ gpv.plot_2d(geo_model)
 geo_model.structural_frame
 
 # %%
+# The elements can also be listed on their own.
+
+# %%
 
 # View structural elements
 geo_model.structural_frame.structural_elements
+
+# %%
+# Surfaces that belong to the same depositional sequence are interpolated together
+# in one *structural group*. This call assigns surfaces to named groups. The first
+# entry is the youngest group, and surfaces inside a group are listed from
+# young to old by convention (GemPy reorders them after computing). Here ``rock3`` gets its own group and ``rock1`` and ``rock2`` share
+# another one. Older pages and some API names (such as ``map_stack_to_surfaces``)
+# call groups "series" or "stacks".
 
 # %%
 
@@ -141,7 +191,11 @@ gp.map_stack_to_surfaces(
 # """""""""""""""""""""""""""""""""""""""""
 
 # %%
-#.. raw:: html
+# The interpolation options control the kernel and the octree refinement used by the
+# engine. The defaults are fine for this tutorial, so the cell only displays them.
+
+# %%
+# .. raw:: html
 #
 #    <iframe width="560" height="315" 
 #            src="https://www.youtube.com/embed/lrz1DeHrrBk" 
@@ -156,9 +210,16 @@ gp.map_stack_to_surfaces(
 geo_model.interpolation_options
 
 # %%
+# ``gp.compute_model`` interpolates one scalar field per group and turns it into
+# the units of the model. The result is stored in ``geo_model.solutions``.
+
+# %%
 
 # Compute a solution for the model
 gp.compute_model(geo_model)
+
+# %%
+# Plot the computed units on the middle cross section of the grid.
 
 # %%
 
@@ -169,9 +230,16 @@ legend_outside()
 # sphinx_gallery_end_ignore
 
 # %%
+# The raw results are NumPy arrays. ``lith_block`` holds the id of the unit in every
+# cell of the regular grid, in the same order as the grid coordinates printed next.
+
+# %%
 
 # Some examples of how to access results: the lithology id of every cell
 geo_model.solutions.raw_arrays.lith_block
+
+# %%
+# These are the x, y, z coordinates of the cell centres that the ids above refer to.
 
 # %%
 
@@ -183,7 +251,12 @@ geo_model.grid.dense_grid.values
 # """"""""""""""""""""""""""""""""""
 
 # %%
-#.. raw:: html
+# ``plot_2d`` has many options. This call hides the units and shows the scalar field
+# of one group instead (``series_n`` selects the group by position; 0 is the youngest, so 1 is the
+# older group with ``rock1`` and ``rock2``). The surfaces are isolines of this field.
+
+# %%
+# .. raw:: html
 #
 #    <iframe width="560" height="315" 
 #            src="https://www.youtube.com/embed/nMms0JYn98o" 
@@ -197,7 +270,6 @@ geo_model.grid.dense_grid.values
 # 2d plotting options
 gpv.plot_2d(
     geo_model,
-    show_value=True,
     show_lith=False,
     show_scalar=True,
     series_n=1,
@@ -206,6 +278,10 @@ gpv.plot_2d(
 # sphinx_gallery_start_ignore
 legend_outside()
 # sphinx_gallery_end_ignore
+
+# %%
+# Cross sections other than the default ones are defined by their end points in x, y
+# and the resolution along the section. This adds two sections to the grid.
 
 # %%
 
@@ -219,14 +295,25 @@ gp.set_section_grid(
 )
 
 # %%
+# A map view shows where the two sections run.
+
+# %%
 
 # Show custom cross-section traces
 gpv.plot_section_traces(geo_model)
 
 # %%
+# The sections are part of the grid, so the model has to be computed again before
+# they contain results.
+
+# %%
 
 # Recompute model as a new grid was added
 gp.compute_model(geo_model)
+
+# %%
+# Plot the two sections by name. The input data are hidden to keep the sections
+# readable.
 
 # %%
 
@@ -238,7 +325,11 @@ gpv.plot_2d(geo_model, section_names=['section1', 'section2'], show_data=False)
 # """"""""""""""""""""""""""""""""""
 
 # %%
-#.. raw:: html
+# ``plot_3d`` opens an interactive PyVista view. In the documentation it is
+# rendered to a static image.
+
+# %%
+# .. raw:: html
 #
 #    <iframe width="560" height="315" 
 #            src="https://www.youtube.com/embed/MHEUQpVeSoQ" 
@@ -251,6 +342,12 @@ gpv.plot_2d(geo_model, section_names=['section1', 'section2'], show_data=False)
 
 # Display the result in 3d
 gpv.plot_3d(geo_model, show_lith=True, show_boundaries=True, ve=None)
+
+# %%
+# The surfaces are also computed as triangle meshes (with dual contouring). They are
+# stored in ``solutions.dc_meshes``. Mesh vertices are in the internal, transformed
+# coordinates of the model; ``input_transform.apply_inverse`` brings them back to the
+# coordinates of the input data.
 
 # %%
 
@@ -269,7 +366,13 @@ back_transformed_vertices = geo_model.input_transform.apply_inverse(
 
 
 # %%
-#.. raw:: html
+# A topography is a surface on which the model is cut. This call generates a random
+# fractal one for demonstration; ``d_z`` gives the elevation range and
+# ``topography_resolution`` the number of points. Topography from your own data is set with
+# ``gp.set_topography_from_arrays`` (see :ref:`sphx_glr_tutorials_a_getting_started_video_tutorial_model_3_onlap.py`).
+
+# %%
+# .. raw:: html
 #
 #    <iframe width="560" height="315" 
 #            src="https://www.youtube.com/embed/FtAbUhwhiXE" 
@@ -291,9 +394,16 @@ gp.set_topography_from_random(
 )
 
 # %%
+# The topography is another grid, so the model is computed again.
+
+# %%
 
 # Recompute model as a new grid was added
 gp.compute_model(geo_model)
+
+# %%
+# With ``show_topography=True`` the section is cut at the topography,
+# and the part above the topography is masked (drawn in black).
 
 # %%
 
@@ -302,6 +412,10 @@ gpv.plot_2d(geo_model, show_topography=True)
 # sphinx_gallery_start_ignore
 legend_outside()
 # sphinx_gallery_end_ignore
+
+# %%
+# The section named ``'topography'`` is the geological map: the units where the
+# topography cuts through them.
 
 # %%
 
@@ -313,6 +427,9 @@ gpv.plot_2d(
     show_boundaries=False,
     show_data=False
 )
+
+# %%
+# The same in 3D.
 
 # %%
 
