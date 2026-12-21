@@ -95,6 +95,12 @@ Where to start
 
       Folds, faults, pinch-outs and unconformities, and models of real places.
 
+   .. grid-item-card:: :octicon:`light-bulb;1.2em` Guides
+      :link: guides/index
+      :link-type: doc
+
+      Glossary, FAQ, performance, migrating from GemPy 2 and a cheat sheet.
+
    .. grid-item-card:: :octicon:`code;1.2em` API reference
       :link: api_reference
       :link-type: doc
@@ -107,6 +113,7 @@ Where to start
 
    installation
    tutorials/index
+   guides/index
    examples/index
    external/external_examples
    api_reference
