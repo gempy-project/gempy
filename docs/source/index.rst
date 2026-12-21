@@ -24,7 +24,7 @@ GemPy
 
          Install GemPy
 
-      .. button-ref:: sphx_glr_tutorials_a_getting_started
+      .. button-ref:: sphx_glr_tutorials_first_steps
          :ref-type: ref
          :color: primary
          :outline:
@@ -41,7 +41,13 @@ Where to start
 .. grid:: 1 2 2 3
    :gutter: 3
 
-   .. grid-item-card:: :octicon:`rocket;1.2em` Getting started
+   .. grid-item-card:: :octicon:`rocket;1.2em` First steps
+      :link: sphx_glr_tutorials_first_steps
+      :link-type: ref
+
+      New to GemPy? Start here: a first model, layers, faults, your own data.
+
+   .. grid-item-card:: :octicon:`video;1.2em` Video code-alongs
       :link: sphx_glr_tutorials_a_getting_started
       :link-type: ref
 

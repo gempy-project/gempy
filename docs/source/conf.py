@@ -162,6 +162,7 @@ sphinx_gallery_conf = {
         # Teaching order: core GemPy, then meshing, geological space, property interpolation and
         # the resource series; Advanced last (its folder name is kept so its URLs do not change).
         "subsection_order"       : [
+                "../../examples/tutorials/first_steps",
                 "../../examples/tutorials/a_getting_started",
                 "../../examples/tutorials/b_fundamentals",
                 "../../examples/tutorials/d_meshing",
