@@ -260,7 +260,7 @@ for shoulder in (345.0, 330.0):
 # ----------------------
 # A lens needs no other group to bound it. It ends laterally because its surface is closed. The
 # rule is the one for any body known by its outline (see
-# :doc:`/guides/glossary`, and the page :ref:`sphx_glr_tutorials_h_how_to_a01_intrusions.py`): the unit lies on
+# :doc:`/guides/glossary`, and the page :ref:`sphx_glr_tutorials_h2_how_to_structures_c03_intrusions.py`): the unit lies on
 # the side the orientations point to. A lens needs orientations that point *into* the
 # body: ``(0, 0, -1)`` on its top, so that the field increases downward there, and
 # ``(0, 0, 1)`` on its bottom.
@@ -409,6 +409,6 @@ legend_outside()
 # :doc:`/guides/geological_relations`.
 #
 # For bodies that are thin compared with the spacing of the data, see
-# :ref:`sphx_glr_tutorials_h2_how_to_structures_c03_dykes_sills_veins.py`.
+# :ref:`sphx_glr_tutorials_h2_how_to_structures_d04_dykes_sills_veins.py`.
 
 # sphinx_gallery_thumbnail_number = 5

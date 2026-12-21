@@ -9,7 +9,7 @@ The fault was mapped from a handful of picks, and each pick carries a lateral er
 question for the drilling programme is practical: will the well leave the hanging wall
 and run into the fault before it reaches total depth (TD), and if so, how likely is
 that? This page answers it with Monte Carlo sampling (see
-:ref:`sphx_glr_tutorials_h_how_to_d04_monte_carlo_uncertainty.py` for the method on a
+:ref:`sphx_glr_tutorials_h3_how_to_questions_f06_monte_carlo_uncertainty.py` for the method on a
 layer-cake model). The fault picks are perturbed, one model is computed per
 perturbation, and the depth at which the well crosses the fault is recorded in each
 model. The result is a histogram of crossing depths, a probability of crossing above TD

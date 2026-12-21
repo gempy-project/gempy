@@ -10,7 +10,7 @@ where the held-out wells meet each horizon and reports the misfit in metres. It 
 real wells from a regional basin model with four horizons, and it uses the held-out
 error to choose the kernel range and to judge the nugget, two interpolation settings
 that change the predictions strongly for this data. The input tables follow :ref:`the borehole recipe
-<sphx_glr_tutorials_h_how_to_c03_boreholes_with_pandas.py>`; terms such as *surface points*
+<sphx_glr_tutorials_h1_how_to_data_g07_boreholes_with_pandas.py>`; terms such as *surface points*
 and *orientations* are defined in the :doc:`/guides/glossary`.
 
 .. card:: Requirements
@@ -130,7 +130,7 @@ wells.head()
 # are the contacts of those wells. Boreholes carry no dip, so the orientations come from
 # the contacts: one orientation per surface, placed at the mean of that surface's points,
 # with the normal of the least-squares plane through them (the plane fit of
-# :ref:`the borehole recipe <sphx_glr_tutorials_h_how_to_c03_boreholes_with_pandas.py>`,
+# :ref:`the borehole recipe <sphx_glr_tutorials_h1_how_to_data_g07_boreholes_with_pandas.py>`,
 # done per surface). **The orientations must be rebuilt from the training wells in each
 # fold.** If they were computed once from all wells, every held-out well would have
 # helped to place them and the test would be optimistic.
@@ -618,7 +618,7 @@ print("temporary folder removed:", not workdir.exists())
 # * Plan a well with the model and quote the uncertainty:
 #   :ref:`a deviated well <sphx_glr_tutorials_h3_how_to_questions_e05_plan_a_deviated_well.py>`.
 # * Propagate input uncertainty instead of testing predictions:
-#   :ref:`Monte Carlo <sphx_glr_tutorials_h_how_to_d04_monte_carlo_uncertainty.py>`.
+#   :ref:`Monte Carlo <sphx_glr_tutorials_h3_how_to_questions_f06_monte_carlo_uncertainty.py>`.
 # * When a computed model looks wrong:
 #   :ref:`when the model looks wrong <sphx_glr_tutorials_first_steps_l12_when_the_model_looks_wrong.py>`.
 # * Read a model at any list of points, as this page does at the wells:

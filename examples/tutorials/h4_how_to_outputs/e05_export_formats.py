@@ -366,7 +366,7 @@ plotter.show()
 # back there before sending a large set.
 #
 # Exports with their own page: :ref:`sphx_glr_tutorials_h4_how_to_outputs_b02_structure_contour_maps.py`
-# (GeoTIFF), :ref:`sphx_glr_tutorials_h4_how_to_outputs_e05_thermal_properties.py` (MOOSE) and
+# (GeoTIFF), :ref:`sphx_glr_tutorials_h4_how_to_outputs_f06_thermal_properties.py` (MOOSE) and
 # :ref:`sphx_glr_tutorials_c_advanced_i09_meshes_to_modflow.py` (MODFLOW 6).
 
 # %%

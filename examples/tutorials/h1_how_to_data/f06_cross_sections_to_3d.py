@@ -31,8 +31,8 @@ predicts a horizon away from them. The data are synthetic, so the true answer is
    :class: tip
 
    :ref:`sphx_glr_tutorials_b_fundamentals_b02_cross_section.py` shows sections of a
-   computed model. :ref:`sphx_glr_tutorials_h_how_to_b02_field_map.py` converts map
-   data in the same way, and :ref:`sphx_glr_tutorials_h1_how_to_data_c03_compass_readings.py`
+   computed model. :ref:`sphx_glr_tutorials_h1_how_to_data_a01_field_map.py` converts map
+   data in the same way, and :ref:`sphx_glr_tutorials_h1_how_to_data_d04_compass_readings.py`
    covers dip and azimuth conventions. Terms are collected in :doc:`/guides/glossary`.
 """
 

@@ -444,7 +444,7 @@ gpv.plot_3d(geo_model, show_lith=False, show_surfaces=True, show_data=True,
 # computing it again, use :ref:`sphx_glr_tutorials_c_advanced_g07_field_queries.py`; for the kernel range
 # and the nugget, see :ref:`sphx_glr_tutorials_first_steps_m13_interpolation_settings.py`;
 # to write the surfaces back to a file, see
-# :ref:`sphx_glr_tutorials_h_how_to_e05_export_formats.py`.
+# :ref:`sphx_glr_tutorials_h4_how_to_outputs_e05_export_formats.py`.
 
 # %%
 # Built with

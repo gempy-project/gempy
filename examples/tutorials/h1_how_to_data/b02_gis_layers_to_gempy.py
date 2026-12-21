@@ -30,7 +30,7 @@ and made by a hidden cell, so the page needs no downloads.
 .. admonition:: Before this page
    :class: tip
 
-   :ref:`sphx_glr_tutorials_h_how_to_b02_field_map.py` shows the same steps with
+   :ref:`sphx_glr_tutorials_h1_how_to_data_a01_field_map.py` shows the same steps with
    hand-digitised traces.
    :ref:`sphx_glr_tutorials_first_steps_k11_topography_from_dem.py` covers the DEM
    as topography, and :ref:`sphx_glr_tutorials_first_steps_h08_coordinates_and_extent.py`
@@ -282,7 +282,7 @@ for name, lines in contacts.items():
 # there, so z comes from the DEM. ``rasterio`` takes the value of the nearest cell. It does not
 # interpolate: that is enough for a 30 m DEM and 100 m spacing, but coarser DEMs call for
 # bilinear sampling (see
-# :ref:`sphx_glr_tutorials_h1_how_to_data_b02_map_contacts_on_a_dem.py`). Cells with the
+# :ref:`sphx_glr_tutorials_h1_how_to_data_c03_map_contacts_on_a_dem.py`). Cells with the
 # no-data value come back masked and are dropped.
 
 # %%
@@ -353,7 +353,7 @@ geo_model = gp.create_geomodel(
 # The orientations are added from the station table. GemPy takes the dip *direction*, which
 # is what the app exports, as azimuth, and a polarity of ``+1`` for upright beds. A column
 # holding strike instead would have to be converted first (see
-# :ref:`sphx_glr_tutorials_h1_how_to_data_c03_compass_readings.py`).
+# :ref:`sphx_glr_tutorials_h1_how_to_data_d04_compass_readings.py`).
 
 # %%
 ok = np.isfinite(station_z)
@@ -465,7 +465,7 @@ gpv.plot_3d(geo_model, show_topography=True, show_data=False)
 # - **Z values in line layers.** A line layer can carry a Z that is all zeros. Check
 #   ``GeoSeries.has_z`` and take z from the DEM unless you know the values are real.
 # - **Dip direction against strike.** A column named ``strike`` needs ``+90`` (right-hand-rule strike; any other convention needs another correction) before it goes into
-#   GemPy (see :ref:`sphx_glr_tutorials_h_how_to_b02_field_map.py`).
+#   GemPy (see :ref:`sphx_glr_tutorials_h1_how_to_data_a01_field_map.py`).
 
 # %%
 # Built with

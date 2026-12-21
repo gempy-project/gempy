@@ -406,7 +406,7 @@ out_path.parent.rmdir()
 # * **Depth slices.** For maps and sections of the same kind of model see
 #   :ref:`sphx_glr_tutorials_h4_how_to_outputs_c03_depth_slices_and_fences.py`.
 # * **Export formats.** For other file formats see
-#   :ref:`sphx_glr_tutorials_h_how_to_e05_export_formats.py`.
+#   :ref:`sphx_glr_tutorials_h4_how_to_outputs_e05_export_formats.py`.
 
 # %%
 # Built with

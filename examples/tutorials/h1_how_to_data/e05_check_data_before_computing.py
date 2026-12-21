@@ -593,7 +593,7 @@ copy_outliers[is_new].round(1)
 # checks and can raise a ``ModelValidationError``; see
 # :ref:`sphx_glr_tutorials_first_steps_l12_when_the_model_looks_wrong.py`. To turn compass
 # notebooks into tables like these, see
-# :ref:`sphx_glr_tutorials_h1_how_to_data_c03_compass_readings.py`; for the points
+# :ref:`sphx_glr_tutorials_h1_how_to_data_d04_compass_readings.py`; for the points
 # and orientations themselves, see
 # :ref:`sphx_glr_tutorials_first_steps_b02_points_and_orientations.py`.
 

@@ -961,7 +961,7 @@ plotter.show()
 # See also
 # --------
 # * :ref:`sphx_glr_tutorials_c_advanced_j10_export_to_moose.py`: the same idea for MOOSE.
-# * :ref:`sphx_glr_tutorials_h_how_to_e05_export_formats.py`: other file formats.
+# * :ref:`sphx_glr_tutorials_h4_how_to_outputs_e05_export_formats.py`: other file formats.
 # * :ref:`sphx_glr_tutorials_h4_how_to_outputs_d04_volumes_per_fault_block.py`: volumes on
 #   each side of a fault.
 

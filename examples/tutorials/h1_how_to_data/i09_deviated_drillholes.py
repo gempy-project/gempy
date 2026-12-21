@@ -10,7 +10,7 @@ says which rock the hole passes between two depths along the hole. This page
 desurveys such holes with ``subsurface`` (survey angles to 3D positions), turns the
 logged contacts into exact 3D surface points, removes a logged unit that is not
 stratigraphy (a dyke), builds a model and checks it in 3D. Vertical holes need no survey;
-see :ref:`sphx_glr_tutorials_h_how_to_c03_boreholes_with_pandas.py` for those. Terms such as
+see :ref:`sphx_glr_tutorials_h1_how_to_data_g07_boreholes_with_pandas.py` for those. Terms such as
 *surface points* and *orientations* are defined in the :doc:`/guides/glossary`.
 
 .. card:: Requirements
@@ -316,7 +316,7 @@ plt.show()
 # above and below it becomes consecutive runs of the same unit, which are merged. The contact
 # is then the ``base`` depth of a merged run when the next run in the same hole is a
 # different unit. The last run of a hole ends at the end of the hole and is not a contact. (This is the
-# logic of :ref:`sphx_glr_tutorials_h_how_to_c03_boreholes_with_pandas.py`, here for
+# logic of :ref:`sphx_glr_tutorials_h1_how_to_data_g07_boreholes_with_pandas.py`, here for
 # depths along the hole.)
 
 # %%
@@ -552,7 +552,7 @@ p.p.show()
 #   converts them. Compute the dip and dip direction yourself and add them with ``gp.add_orientations``.
 # * Writing the holes to other formats: see :ref:`sphx_glr_tutorials_c_advanced_h08_subsurface_io.py`.
 #
-# See also: :ref:`sphx_glr_tutorials_h1_how_to_data_f06_formation_tops.py` for a
+# See also: :ref:`sphx_glr_tutorials_h1_how_to_data_h08_formation_tops.py` for a
 # table with one row per formation top, and
 # :ref:`sphx_glr_tutorials_h3_how_to_questions_e05_plan_a_deviated_well.py` to predict
 # the log of a hole that is not drilled yet.

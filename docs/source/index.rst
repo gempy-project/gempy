@@ -31,6 +31,13 @@ GemPy
 
          Build your first model
 
+      .. button-ref:: start_here
+         :ref-type: ref
+         :color: primary
+         :outline:
+
+         Start here: a reading path for your work
+
 .. image:: ./_images/AlesModel_example.png
    :alt: A 3D geological model built with GemPy
    :class: gp-hero-image
@@ -83,11 +90,29 @@ Where to start
 
       From drillholes to a reported estimate, on one synthetic copper deposit.
 
-   .. grid-item-card:: :octicon:`checklist;1.2em` How-to guides
-      :link: sphx_glr_tutorials_h_how_to
+   .. grid-item-card:: :octicon:`upload;1.2em` How-to: getting your data in
+      :link: sphx_glr_tutorials_h1_how_to_data
       :link-type: ref
 
-      Recipes: intrusions, field maps, boreholes, Monte Carlo, export.
+      GIS layers, field maps, compass readings, sections, well tops, drillholes, horizons.
+
+   .. grid-item-card:: :octicon:`stack;1.2em` How-to: geological structures
+      :link: sphx_glr_tutorials_h2_how_to_structures
+      :link-type: ref
+
+      Folds, pinch-outs, intrusions, dykes, salt, unconformities, faults and thrusts.
+
+   .. grid-item-card:: :octicon:`question;1.2em` How-to: testing a model, asking it questions
+      :link: sphx_glr_tutorials_h3_how_to_questions
+      :link-type: ref
+
+      Checks against maps, boreholes and gravity; wells, faults, tunnels, CO2 traps.
+
+   .. grid-item-card:: :octicon:`file-media;1.2em` How-to: maps, figures and hand-off
+      :link: sphx_glr_tutorials_h4_how_to_outputs
+      :link-type: ref
+
+      Report figures, GeoTIFF maps, slices and fences, volumes, files for simulators.
 
    .. grid-item-card:: :octicon:`tools;1.2em` Advanced
       :link: sphx_glr_tutorials_c_advanced
@@ -118,6 +143,7 @@ Where to start
    :maxdepth: 1
 
    installation
+   start_here
    tutorials/index
    guides/index
    examples/index

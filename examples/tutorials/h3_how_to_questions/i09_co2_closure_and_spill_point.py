@@ -556,7 +556,7 @@ pd.Series({name: installed_version(name) for name in packages}, name="version")
 # * **Spill depends on grid spacing and on the surface.** A finer grid, a different
 #   refinement or another set of picks moves the saddle. To see by how much, repeat the
 #   spill calculation over realisations of the surface, as in
-#   :ref:`sphx_glr_tutorials_h_how_to_d04_monte_carlo_uncertainty.py`.
+#   :ref:`sphx_glr_tutorials_h3_how_to_questions_f06_monte_carlo_uncertainty.py`.
 # * **Faults.** A closure bounded by a fault needs a decision on fault seal (juxtaposition,
 #   shale smear), which this page does not take.
 # * **Connectivity.** 8-connected flooding treats two cells that touch only at a corner as
@@ -566,8 +566,8 @@ pd.Series({name: installed_version(name) for name in packages}, name="version")
 #   running both and reporting the shallower one is the cautious approach.
 # * **Volumes of a unit** between meshed surfaces are covered by
 #   :ref:`sphx_glr_tutorials_d_meshing_e05_volumes_and_tonnage.py`. The same hand-off with
-#   other formats is in :ref:`sphx_glr_tutorials_h_how_to_e05_export_formats.py`, and
+#   other formats is in :ref:`sphx_glr_tutorials_h4_how_to_outputs_e05_export_formats.py`, and
 #   the surfaces are explained in :ref:`sphx_glr_tutorials_d_meshing_b02_surface_meshes.py`.
-#   A well-based view of the same inputs: :ref:`sphx_glr_tutorials_h_how_to_c03_boreholes_with_pandas.py`.
+#   A well-based view of the same inputs: :ref:`sphx_glr_tutorials_h1_how_to_data_g07_boreholes_with_pandas.py`.
 
 # sphinx_gallery_thumbnail_number = 3

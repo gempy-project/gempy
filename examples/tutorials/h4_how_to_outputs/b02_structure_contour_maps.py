@@ -13,7 +13,7 @@ georeferenced GeoTIFF that opens in QGIS or ArcGIS in the right place.
 
 The model is the Turner Syncline of the Hamersley region, Western Australia, built from map
 contacts on a DEM (the build is explained in
-:ref:`sphx_glr_tutorials_h1_how_to_data_b02_map_contacts_on_a_dem.py`). The maps show the base
+:ref:`sphx_glr_tutorials_h1_how_to_data_c03_map_contacts_on_a_dem.py`). The maps show the base
 and the thickness of the Brockman Iron Formation. The two methods that other pages reuse are
 the surface elevation from the scalar field and writing a model array as a north-up GeoTIFF.
 
@@ -492,7 +492,7 @@ shutil.rmtree(out_dir, ignore_errors=True)
 # * **Related pages.** Reading numbers out of a model:
 #   :ref:`sphx_glr_tutorials_first_steps_j10_numbers_out.py`. The DEM as a model grid:
 #   :ref:`sphx_glr_tutorials_first_steps_k11_topography_from_dem.py`. Other export formats:
-#   :ref:`sphx_glr_tutorials_h_how_to_e05_export_formats.py`. Terms: :doc:`/guides/glossary`.
+#   :ref:`sphx_glr_tutorials_h4_how_to_outputs_e05_export_formats.py`. Terms: :doc:`/guides/glossary`.
 
 # %%
 # Built with

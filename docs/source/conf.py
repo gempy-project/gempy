@@ -159,18 +159,21 @@ sphinx_gallery_conf = {
         "filename_pattern"       : r"\.py",
  #       "ignore_pattern": r"(__init__\.py|e05_3d_visualization\.py|mik\.py)$",  # Exclude specific files: uncomment for faster build as long as examples are broken
         "download_all_examples"  : False,  # Remove the "Download all examples" button from the top level gallery
-        # Teaching order: core GemPy, then meshing, geological space, property interpolation and
-        # the resource series; Advanced last (its folder name is kept so its URLs do not change).
+        # Teaching order: First steps, the how-to sections, then the references and the
+        # specialist series (Advanced keeps its folder name so its URLs do not change).
         "subsection_order"       : [
                 "../../examples/tutorials/first_steps",
+                "../../examples/tutorials/h1_how_to_data",
+                "../../examples/tutorials/h2_how_to_structures",
+                "../../examples/tutorials/h3_how_to_questions",
+                "../../examples/tutorials/h4_how_to_outputs",
                 "../../examples/tutorials/a_getting_started",
                 "../../examples/tutorials/b_fundamentals",
                 "../../examples/tutorials/d_meshing",
+                "../../examples/tutorials/c_advanced",
                 "../../examples/tutorials/e_geological_space",
                 "../../examples/tutorials/f_interpolation",
                 "../../examples/tutorials/g_resource_estimation",
-                "../../examples/tutorials/h_how_to",
-                "../../examples/tutorials/c_advanced",
                 "*",
         ],
         "within_subsection_order": FileNameSortKey,  # Sort gallery example by file name instead of number of lines (default)

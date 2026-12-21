@@ -462,6 +462,6 @@ print(f"RMS after the density fit: {np.sqrt(np.mean(fit_residual ** 2)):.2f} mGa
 #   provided by GemPy. See
 #   :ref:`sphx_glr_tutorials_c_advanced_e05_gradients_and_pytorch.py` for what gradients are
 #   available. For a model whose geometry varies at random, see
-#   :ref:`sphx_glr_tutorials_h_how_to_d04_monte_carlo_uncertainty.py`.
+#   :ref:`sphx_glr_tutorials_h3_how_to_questions_f06_monte_carlo_uncertainty.py`.
 
 # sphinx_gallery_thumbnail_number = 2

@@ -1,8 +1,9 @@
 GemPy Tutorials
 ===============
 
-Step-by-step pages, from a first model to meshes, property estimation and resource
-reporting. Each section builds on the ones before it.
+New to GemPy? Start with :ref:`start_here` and :ref:`First steps
+<sphx_glr_tutorials_first_steps>`. The four how-to sections are task recipes; the other
+sections go from the fundamentals to meshes, property estimation and resource reporting.
 
 .. container:: gp-section-meta
 

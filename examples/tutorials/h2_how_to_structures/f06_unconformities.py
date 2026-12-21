@@ -96,7 +96,7 @@ each kind of unconformity appears in the result.
 #   **synthetic and stand for a reconstruction of the eroded crest**, not observations;
 #   GemPy needs the dome to extend above 700 m so that the erosion surface cuts it.
 #   Its orientations have polarity ``-1`` because the points are on the top of the
-#   body (see :ref:`sphx_glr_tutorials_h_how_to_a01_intrusions.py`).
+#   body (see :ref:`sphx_glr_tutorials_h2_how_to_structures_c03_intrusions.py`).
 # * ``fault`` is a N-S plane dipping 60 degrees east, through x = 1300 m at z = 500 m, with
 #   a vertical throw of 120 m, down to the east.
 # * ``cover_lower`` has its base near 700 m with about 20 m of relief, and

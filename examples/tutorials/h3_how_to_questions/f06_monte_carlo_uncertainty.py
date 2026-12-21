@@ -259,7 +259,7 @@ mean_entropy(lith_blocks[: n_realisations // 2]), mean_entropy(lith_blocks)
 # with NUTS, a gradient-based sampler (this needs the PyTorch backend).
 #
 # Two pages use these ideas on wells:
-# :ref:`sphx_glr_tutorials_h3_how_to_questions_f06_fault_crossing_probability.py` and
+# :ref:`sphx_glr_tutorials_h3_how_to_questions_g07_fault_crossing_probability.py` and
 # :ref:`sphx_glr_tutorials_h3_how_to_questions_b02_cross_validation_boreholes.py`.
 
 # sphinx_gallery_thumbnail_number = 4

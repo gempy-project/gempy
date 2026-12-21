@@ -363,7 +363,7 @@ pd.DataFrame({f"y = {yy:.0f} m": {f"{name} (x = {xx:.0f} m)": at(relay, (xx, yy)
 #   misses the block at every depth, not only on the map.
 # * **Data on both sides.** GemPy finds the throw from the horizon points on the two sides
 #   of a fault. Without points on one side the throw is not constrained, see
-#   :ref:`sphx_glr_tutorials_h2_how_to_structures_f06_fault_throw.py`.
+#   :ref:`sphx_glr_tutorials_h2_how_to_structures_g07_fault_throw.py`.
 # * **Fields.** ``gp.evaluate_fields`` does not accept a fault that offsets another
 #   fault. Ask for units on a custom grid instead, as ``top_map`` does.
 # * **Tips.** The surface meshes of finite faults can show artefacts near the tips, see

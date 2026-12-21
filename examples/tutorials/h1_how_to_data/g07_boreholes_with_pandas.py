@@ -294,9 +294,9 @@ p.p.show()
 # and azimuth) and a desurvey step. The ``subsurface`` package does that and
 # GemPy builds the structural elements from the result; see
 # :ref:`sphx_glr_tutorials_c_advanced_h08_subsurface_io.py`, and
-# :ref:`sphx_glr_tutorials_h1_how_to_data_g07_deviated_drillholes.py` for a worked
+# :ref:`sphx_glr_tutorials_h1_how_to_data_i09_deviated_drillholes.py` for a worked
 # example. If your table lists formation tops instead of intervals, see
-# :ref:`sphx_glr_tutorials_h1_how_to_data_f06_formation_tops.py`. For the same tables
+# :ref:`sphx_glr_tutorials_h1_how_to_data_h08_formation_tops.py`. For the same tables
 # taken further, with assays, into a resource estimate, see
 # :ref:`sphx_glr_tutorials_g_resource_estimation_a01_drillhole_data.py`.
 

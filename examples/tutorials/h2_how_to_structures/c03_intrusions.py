@@ -271,8 +271,8 @@ gpv.plot_2d(granite, direction="z", position=250.0, show_data=False, show_bounda
 #   give no floor, so none is modelled.
 # - A body with a known floor, or a thin body such as a dyke or sill, is modelled as one
 #   closed surface with orientations pointing into the body: see
-#   :ref:`sphx_glr_tutorials_h2_how_to_structures_c03_dykes_sills_veins.py`, and
-#   :ref:`sphx_glr_tutorials_h2_how_to_structures_d04_salt_diapirs.py` for salt.
+#   :ref:`sphx_glr_tutorials_h2_how_to_structures_d04_dykes_sills_veins.py`, and
+#   :ref:`sphx_glr_tutorials_h2_how_to_structures_e05_salt_diapirs.py` for salt.
 # - The roof points can be a few or many. With few points, the shape between them
 #   follows the interpolation, as it does for any surface.
 # - The same orientation rule applies to any unit known by its top, not only

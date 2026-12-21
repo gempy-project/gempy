@@ -172,7 +172,7 @@ plan
 # increments in north, east and TVD are the average of the two direction vectors
 # times RF times the course length. This is a planned path, not a survey. For drilled
 # holes with surveys, use the ``subsurface`` reader on
-# :ref:`sphx_glr_tutorials_h1_how_to_data_g07_deviated_drillholes.py`, and mind its
+# :ref:`sphx_glr_tutorials_h1_how_to_data_i09_deviated_drillholes.py`, and mind its
 # inclination convention. Elevation is ``KB - TVD``.
 
 # %%
@@ -394,7 +394,7 @@ print(f"Target entry is {dist / 1000:.1f} km from the nearest well with a Vedder
 # read it before quoting a depth tolerance. The same page explains why the settings
 # of this model (kernel range 10.0) matter more than the number of points. Faults are
 # not in this model, so the position of a fault along the path is a separate question
-# that :ref:`sphx_glr_tutorials_h3_how_to_questions_f06_fault_crossing_probability.py`
+# that :ref:`sphx_glr_tutorials_h3_how_to_questions_g07_fault_crossing_probability.py`
 # treats. For the contour map of other surfaces, see
 # :ref:`sphx_glr_tutorials_h4_how_to_outputs_b02_structure_contour_maps.py`.
 
@@ -409,7 +409,7 @@ print(f"Target entry is {dist / 1000:.1f} km from the nearest well with a Vedder
 #   the plane through its picks. Structure between the wells is not constrained.
 # * The model only knows the units of the logged wells; it cannot predict another one.
 #
-# See also: :ref:`sphx_glr_tutorials_h_how_to_c03_boreholes_with_pandas.py` for
+# See also: :ref:`sphx_glr_tutorials_h1_how_to_data_g07_boreholes_with_pandas.py` for
 # turning well tables into surface points, and
 # :ref:`sphx_glr_tutorials_c_advanced_g07_field_queries.py` for reading the depth of a
 # contact along a hole without a new solve.

@@ -341,7 +341,7 @@ legend_outside()
 #   orientation: reversing the orientation of the fault does not turn a down-to-east
 #   step into a down-to-west one.
 #
-# Next: :ref:`sphx_glr_tutorials_h2_how_to_structures_g07_fault_networks.py` for faults
+# Next: :ref:`sphx_glr_tutorials_h2_how_to_structures_h08_fault_networks.py` for faults
 # that meet. The relations between groups are listed in
 # :doc:`/guides/geological_relations`.
 

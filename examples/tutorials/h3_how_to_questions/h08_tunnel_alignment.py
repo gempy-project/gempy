@@ -229,7 +229,7 @@ def invert_at(chainage):
 # %%
 # Logs to surface points
 # ----------------------
-# This is the method of :ref:`sphx_glr_tutorials_h_how_to_c03_boreholes_with_pandas.py`, applied
+# This is the method of :ref:`sphx_glr_tutorials_h1_how_to_data_g07_boreholes_with_pandas.py`, applied
 # to a model with two kinds of contact. A GemPy surface point marks the **bottom** of a unit.
 #
 # * **Rockhead** is the bottom of ``superficial_deposits``: collar elevation minus the
@@ -727,7 +727,7 @@ shutil.rmtree(data_dir)
 #   a mixed-face warning.
 # * The fault is a surface, so the 40 m wide fault zone in the table is an assumption.
 # * One computation gives one answer. To see how far the chainage of a unit contact moves
-#   when the data change, see :ref:`sphx_glr_tutorials_h_how_to_d04_monte_carlo_uncertainty.py`.
+#   when the data change, see :ref:`sphx_glr_tutorials_h3_how_to_questions_f06_monte_carlo_uncertainty.py`.
 #
 # See also: :ref:`sphx_glr_tutorials_first_steps_e05_adding_a_fault.py` for building a
 # fault, and :ref:`sphx_glr_tutorials_h4_how_to_outputs_c03_depth_slices_and_fences.py`

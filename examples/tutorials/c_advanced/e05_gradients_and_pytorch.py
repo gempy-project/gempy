@@ -789,7 +789,7 @@ print('share by type of input (%):', by_type.to_dict())
 # set through their pole-vector components ``G_x``, ``G_y``, ``G_z`` in each element's
 # table (the helper ``set_orientation`` below). A tilt ``t`` in direction ``a`` gives the unit vector
 # ``(sin t cos a, sin t sin a, cos t)``.
-# :ref:`sphx_glr_tutorials_h_how_to_d04_monte_carlo_uncertainty.py` shows the same
+# :ref:`sphx_glr_tutorials_h3_how_to_questions_f06_monte_carlo_uncertainty.py` shows the same
 # method on a whole model.
 
 # %%
@@ -924,7 +924,7 @@ pd.Series({
 # * Gradients are local. Large moves change which points matter; recompute them.
 #
 # For the same kind of uncertainty by sampling instead of gradients, see
-# :ref:`sphx_glr_tutorials_h3_how_to_questions_f06_fault_crossing_probability.py`.
+# :ref:`sphx_glr_tutorials_h3_how_to_questions_g07_fault_crossing_probability.py`.
 
 # %%
 # Exercises

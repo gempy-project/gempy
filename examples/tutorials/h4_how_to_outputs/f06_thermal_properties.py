@@ -34,7 +34,7 @@ choices, not measurements.
    The model is the graben of :ref:`sphx_glr_tutorials_b_fundamentals_e05_3d_visualization.py`.
    Writing only the unit ids to MOOSE, and the order of its elements, is explained in
    :ref:`sphx_glr_tutorials_c_advanced_j10_export_to_moose.py`. Other file formats are
-   in :ref:`sphx_glr_tutorials_h_how_to_e05_export_formats.py`. For properties in a
+   in :ref:`sphx_glr_tutorials_h4_how_to_outputs_e05_export_formats.py`. For properties in a
    groundwater model, see :ref:`sphx_glr_tutorials_c_advanced_i09_meshes_to_modflow.py`, and
    for units and volumes as numbers, :ref:`sphx_glr_tutorials_first_steps_j10_numbers_out.py`.
    Terms are collected in :doc:`/guides/glossary`.

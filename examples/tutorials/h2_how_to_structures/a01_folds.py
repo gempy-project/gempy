@@ -318,8 +318,8 @@ pd.DataFrame({label: {"between the boreholes (%)": 100 * (section(model) != insi
 # * **Readings do not have to sit on a contact.** Any bedding reading in the folded
 #   sequence helps.
 #
-# See also :ref:`sphx_glr_tutorials_h1_how_to_data_c03_compass_readings.py` to convert field
-# notations, :ref:`sphx_glr_tutorials_h1_how_to_data_d04_check_data_before_computing.py` for
+# See also :ref:`sphx_glr_tutorials_h1_how_to_data_d04_compass_readings.py` to convert field
+# notations, :ref:`sphx_glr_tutorials_h1_how_to_data_e05_check_data_before_computing.py` for
 # stereonets, and :ref:`sphx_glr_tutorials_first_steps_m13_interpolation_settings.py` for the
 # range, which controls how far a reading reaches.
 

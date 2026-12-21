@@ -637,7 +637,7 @@ print("temporary folder removed:", not work_dir.exists())
 #   numbers are not comparable.
 # * To judge the model as a whole rather than one update, use
 #   :ref:`cross-validation <sphx_glr_tutorials_h3_how_to_questions_b02_cross_validation_boreholes.py>`;
-#   to see how input uncertainty spreads, see :ref:`sphx_glr_tutorials_h_how_to_d04_monte_carlo_uncertainty.py`.
+#   to see how input uncertainty spreads, see :ref:`sphx_glr_tutorials_h3_how_to_questions_f06_monte_carlo_uncertainty.py`.
 
 # %%
 # Built with

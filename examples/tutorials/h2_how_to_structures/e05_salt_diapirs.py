@@ -28,11 +28,11 @@ cover draped over the crest. All data on this page are synthetic.
 .. admonition:: Before this page
    :class: tip
 
-   :ref:`sphx_glr_tutorials_h_how_to_a01_intrusions.py` explains polarity: the unit lies
+   :ref:`sphx_glr_tutorials_h2_how_to_structures_c03_intrusions.py` explains polarity: the unit lies
    on the side the orientations point to. :doc:`/guides/glossary` defines the terms. For how groups meet see
    :ref:`sphx_glr_tutorials_first_steps_d04_how_groups_meet.py` and
    :doc:`/guides/geological_relations`; for other closed bodies see
-   :ref:`sphx_glr_tutorials_h2_how_to_structures_c03_dykes_sills_veins.py`.
+   :ref:`sphx_glr_tutorials_h2_how_to_structures_d04_dykes_sills_veins.py`.
 """
 
 # %%

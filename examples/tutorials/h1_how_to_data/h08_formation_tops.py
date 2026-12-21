@@ -162,7 +162,7 @@ tops.head(8)
 # ``TVDSS = MD - KB``. In a deviated well the export already gives ``TVDSS`` and the
 # position of the pick, so no survey calculation is needed here (turning a survey table
 # into positions is the subject of
-# :ref:`sphx_glr_tutorials_h1_how_to_data_g07_deviated_drillholes.py`). In both cases
+# :ref:`sphx_glr_tutorials_h1_how_to_data_i09_deviated_drillholes.py`). In both cases
 # ``Z = -TVDSS``.
 
 # %%
@@ -228,7 +228,7 @@ elevation.round(1)
 # The check works on vertical depth below sea level, which is ``TD_MD - KB`` for the
 # vertical wells. The two deviated wells are treated as having reached their targets,
 # which they did. With your own data, convert the TD of a deviated well to TVDSS
-# from its survey (see :ref:`sphx_glr_tutorials_h1_how_to_data_g07_deviated_drillholes.py`)
+# from its survey (see :ref:`sphx_glr_tutorials_h1_how_to_data_i09_deviated_drillholes.py`)
 # instead of assuming it.
 
 
@@ -532,7 +532,7 @@ pd.DataFrame(rows, columns=["Top", "predicted Z (m)", "picked Z (m)", "predicted
 # %%
 # Where this differs from lithology intervals, and what is not covered
 # ---------------------------------------------------------------------
-# :ref:`sphx_glr_tutorials_h_how_to_c03_boreholes_with_pandas.py` starts from logged
+# :ref:`sphx_glr_tutorials_h1_how_to_data_g07_boreholes_with_pandas.py` starts from logged
 # lithology *intervals*, where each contact is the end of one interval and the start of
 # the next, so the unit above a contact is already named. A tops table gives only the
 # surface, named after the unit *below* it, so the names must be shifted by one and the
@@ -542,7 +542,7 @@ pd.DataFrame(rows, columns=["Top", "predicted Z (m)", "picked Z (m)", "predicted
 # Faults are not handled here: a tops table of a faulted area has picks on both sides
 # of a fault, which need their own structural group and relation. For that see the
 # fault pages of the how-to guides on structures, in particular
-# :ref:`sphx_glr_tutorials_h2_how_to_structures_f06_fault_throw.py`, and for faults in
+# :ref:`sphx_glr_tutorials_h2_how_to_structures_g07_fault_throw.py`, and for faults in
 # general :ref:`sphx_glr_tutorials_first_steps_e05_adding_a_fault.py`.
 
 # %

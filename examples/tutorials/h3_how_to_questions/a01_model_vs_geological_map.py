@@ -12,7 +12,7 @@ synthetic map only, so the southern part is a blind test, and measures agreement
 percent and km\ :sup:`2`, draws a misfit map that says whether the model is too old or too
 young, and gives the distance in metres from each mapped contact to the modelled one.
 
-:ref:`sphx_glr_tutorials_h_how_to_b02_field_map.py` scores a model against an analytic
+:ref:`sphx_glr_tutorials_h1_how_to_data_a01_field_map.py` scores a model against an analytic
 truth. This page works with what a survey project has: GIS polygons that carry their own
 interpretation error, a Quaternary cover that the model does not represent, and an area
 without data.
@@ -35,9 +35,9 @@ without data.
 .. admonition:: Before this page
    :class: tip
 
-   :ref:`sphx_glr_tutorials_h_how_to_b02_field_map.py` turns contacts and strike/dip into a
+   :ref:`sphx_glr_tutorials_h1_how_to_data_a01_field_map.py` turns contacts and strike/dip into a
    model, and :ref:`sphx_glr_tutorials_first_steps_k11_topography_from_dem.py` explains
-   the geological map. :ref:`sphx_glr_tutorials_h1_how_to_data_a01_gis_layers_to_gempy.py`
+   the geological map. :ref:`sphx_glr_tutorials_h1_how_to_data_b02_gis_layers_to_gempy.py`
    shows how to bring GIS layers into GemPy.
    Terms are collected in :doc:`/guides/glossary`.
 """

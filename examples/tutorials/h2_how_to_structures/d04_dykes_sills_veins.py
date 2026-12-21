@@ -30,7 +30,7 @@ decide whether the body stays continuous.
 .. admonition:: Before this page
    :class: tip
 
-   :ref:`sphx_glr_tutorials_h_how_to_a01_intrusions.py` explains why a body known only by
+   :ref:`sphx_glr_tutorials_h2_how_to_structures_c03_intrusions.py` explains why a body known only by
    its top needs a downward orientation, and how to give polarity with
    ``gp.add_orientations(orientation=[[azimuth, dip, polarity]])``. This page uses bodies
    with two walls, so the orientations point into the body from both sides.
@@ -54,7 +54,7 @@ decide whether the body stays continuous.
 #
 # All data on this page are **synthetic** and written out in the code. The model is
 # 1000 x 1000 x 500 m. The host rock is the same two flat layers as in
-# :ref:`sphx_glr_tutorials_h_how_to_a01_intrusions.py`, ``upper`` with its bottom at
+# :ref:`sphx_glr_tutorials_h2_how_to_structures_c03_intrusions.py`, ``upper`` with its bottom at
 # z = 300 m and ``lower`` with its bottom at z = 150 m, and a basement below.
 
 # %%
@@ -370,7 +370,7 @@ gpv.plot_2d(crossing, direction="z", position=250.0, show_boundaries=False)
 #   the grid or the question.
 #
 # See also: :ref:`sphx_glr_tutorials_h2_how_to_structures_b02_units_that_stop.py` for units
-# that end inside the model, :ref:`sphx_glr_tutorials_h2_how_to_structures_d04_salt_diapirs.py` for
+# that end inside the model, :ref:`sphx_glr_tutorials_h2_how_to_structures_e05_salt_diapirs.py` for
 # thick bodies with an overhang, and :doc:`/guides/performance` for the cost of a finer grid.
 
 # sphinx_gallery_thumbnail_number = 6

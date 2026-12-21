@@ -474,7 +474,7 @@ shutil.rmtree(out_dir, ignore_errors=True)
 # To use a real DEM, see
 # :ref:`sphx_glr_tutorials_first_steps_k11_topography_from_dem.py`; to draw the map
 # symbols for strike and dip, see
-# :ref:`sphx_glr_tutorials_h_how_to_b02_field_map.py`. Pages of this documentation
+# :ref:`sphx_glr_tutorials_h1_how_to_data_a01_field_map.py`. Pages of this documentation
 # follow their own figure style, described in :doc:`/guides/writing_docs`.
 
 # %%

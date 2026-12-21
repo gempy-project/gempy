@@ -13,7 +13,7 @@ what GemPy does not do (it does not compute fault-bend folds).
 
 The page assumes you know fault groups from
 :ref:`sphx_glr_tutorials_first_steps_e05_adding_a_fault.py`. For picks read from
-borehole tables in general see :ref:`sphx_glr_tutorials_h_how_to_c03_boreholes_with_pandas.py`.
+borehole tables in general see :ref:`sphx_glr_tutorials_h1_how_to_data_g07_boreholes_with_pandas.py`.
 Terms are defined in the :doc:`/guides/glossary`.
 
 .. card:: Requirements
@@ -205,7 +205,7 @@ geo_model.structural_frame.fault_relations
 # %%
 # The thrust group offsets the strata group (the ``True`` in the first row). The
 # relations of fault groups are described in :doc:`/guides/geological_relations`, and the
-# throw of a fault in :ref:`sphx_glr_tutorials_h2_how_to_structures_f06_fault_throw.py`. Before
+# throw of a fault in :ref:`sphx_glr_tutorials_h2_how_to_structures_g07_fault_throw.py`. Before
 # computing, the section at ``y = 500`` m shows the input data. The thrust points lie on
 # one plane and the horizons are in two stacks.
 

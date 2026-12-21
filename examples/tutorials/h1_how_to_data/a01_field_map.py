@@ -444,7 +444,7 @@ print(f"Wrong cells: {wrong.sum()} of {wrong.size}; "
 #   have less data on the outer side, and the interpolation there is less constrained.
 #
 # If the map is already digitised,
-# :ref:`sphx_glr_tutorials_h1_how_to_data_a01_gis_layers_to_gempy.py` reads the
+# :ref:`sphx_glr_tutorials_h1_how_to_data_b02_gis_layers_to_gempy.py` reads the
 # contacts, the dips and the DEM from GIS files.
 
 # %%

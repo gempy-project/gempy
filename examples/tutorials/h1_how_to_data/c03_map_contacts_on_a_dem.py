@@ -420,7 +420,7 @@ print(by_formation.reindex(order).round(2).to_string())
 # This model is also the base of the maps on
 # :ref:`sphx_glr_tutorials_h4_how_to_outputs_b02_structure_contour_maps.py`.
 # Other ways of getting GIS layers into GemPy are on
-# :ref:`sphx_glr_tutorials_h1_how_to_data_a01_gis_layers_to_gempy.py`.
+# :ref:`sphx_glr_tutorials_h1_how_to_data_b02_gis_layers_to_gempy.py`.
 
 # %%
 # Built with

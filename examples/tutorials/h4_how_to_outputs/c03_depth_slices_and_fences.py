@@ -446,7 +446,7 @@ pl.show()
 # :ref:`sphx_glr_tutorials_h4_how_to_outputs_b02_structure_contour_maps.py`.
 #
 # See also: :ref:`sphx_glr_tutorials_first_steps_i09_looking_at_results.py` for quick sections and maps, and
-# :ref:`sphx_glr_tutorials_h3_how_to_questions_g07_tunnel_alignment.py` for a section along
+# :ref:`sphx_glr_tutorials_h3_how_to_questions_h08_tunnel_alignment.py` for a section along
 # a route.
 
 # %%

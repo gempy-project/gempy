@@ -31,7 +31,7 @@ shorter routes for different roles. It estimates nothing itself.
    :ref:`sphx_glr_tutorials_first_steps_e05_adding_a_fault.py`), read numbers out of
    it (:ref:`sphx_glr_tutorials_first_steps_j10_numbers_out.py`) and handle drillhole
    tables with pandas
-   (:ref:`sphx_glr_tutorials_h_how_to_c03_boreholes_with_pandas.py`).
+   (:ref:`sphx_glr_tutorials_h1_how_to_data_g07_boreholes_with_pandas.py`).
 """
 
 # %%
@@ -220,15 +220,15 @@ ax.set(xlabel='x (m)', ylabel='z (m)',
 # The series uses GemPy for the geology and ``gempy_plugins`` for everything after it.
 # Core GemPy pages that cover the neighbouring ground:
 #
-# * :ref:`sphx_glr_tutorials_h_how_to_c03_boreholes_with_pandas.py` turns vertical
+# * :ref:`sphx_glr_tutorials_h1_how_to_data_g07_boreholes_with_pandas.py` turns vertical
 #   boreholes and interval tables into model input.
 # * For deviated holes and desurveying, see
-#   :ref:`sphx_glr_tutorials_h1_how_to_data_g07_deviated_drillholes.py`.
+#   :ref:`sphx_glr_tutorials_h1_how_to_data_i09_deviated_drillholes.py`.
 # * :ref:`sphx_glr_tutorials_first_steps_j10_numbers_out.py` reads numbers out of a
 #   computed model.
 # * :ref:`sphx_glr_tutorials_d_meshing_e05_volumes_and_tonnage.py` computes volumes and
 #   tonnage from a model.
-# * :ref:`sphx_glr_tutorials_h_how_to_d04_monte_carlo_uncertainty.py` perturbs model
+# * :ref:`sphx_glr_tutorials_h3_how_to_questions_f06_monte_carlo_uncertainty.py` perturbs model
 #   input and repeats the computation.
 
 # %%

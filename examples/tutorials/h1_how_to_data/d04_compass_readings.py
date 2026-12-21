@@ -212,7 +212,7 @@ notebook.groupby(["feature", "notation"]).agg(count=("station", "size"),
 # * ``dipdir``: dip direction/dip, used as it is.
 # * ``rhr``: right-hand-rule strike/dip. The plane dips 90 degrees clockwise from the
 #   strike, so the dip direction is the strike plus 90 (see
-#   :ref:`sphx_glr_tutorials_h_how_to_b02_field_map.py` for the strike explanation).
+#   :ref:`sphx_glr_tutorials_h1_how_to_data_a01_field_map.py` for the strike explanation).
 # * ``quadrant``: ``N45E 40SE``. ``mplstereonet.parse_strike_dip`` reads the text and
 #   returns the right-hand-rule strike and the dip, so the same step applies.
 # * ``pole``: trend/plunge of the pole to the plane. The pole is the line normal to the
@@ -377,7 +377,7 @@ print(f"{len(bedding)} bedding, {len(cleavage)} cleavage, {len(lineations)} line
 # pole, from
 # ``mplstereonet.pole2plunge_bearing``, is the fold axis. The measured lineations should
 # plot close to it. Stereonet basics, and one stereonet per unit, are
-# in :ref:`sphx_glr_tutorials_h1_how_to_data_d04_check_data_before_computing.py`.
+# in :ref:`sphx_glr_tutorials_h1_how_to_data_e05_check_data_before_computing.py`.
 
 
 # %%
