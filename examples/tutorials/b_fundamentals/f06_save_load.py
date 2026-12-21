@@ -1,5 +1,5 @@
 """
-Saving and Loading gempy Models
+Saving and Loading GemPy Models
 ===============================
 
 Serializing a configured model to disk, and loading it back in a later session
@@ -23,7 +23,8 @@ both model iterations for comparison.
    below). This matters most for models that are expensive to compute. gempy
    does not natively support saving computed solutions, but they can be saved
    with Python's built-in ``pickle`` module instead; an example is shown at
-   the end of this tutorial.
+   the end of this tutorial. The section *Which file keeps what* compares
+   ``.gempy`` files, JSON files, pickles and the result exports.
 """
 
 # %%
@@ -48,6 +49,8 @@ warnings.filterwarnings(
 # We start by recreating the simple horizontal stratigraphy model from the
 # example gallery (see `Model 1
 # <https://docs.gempy.org/examples/geometries/a01_horizontal_stratigraphic.html>`_).
+# ``map_stack_to_surfaces`` assigns the units to structural groups; *stack* is an older
+# name for a group.
 
 # %%
 data_path = 'https://raw.githubusercontent.com/cgre-aachen/gempy_data/master/'
@@ -129,7 +132,7 @@ gp.__version__
 # ------------------------
 # Now we make the model less horizontal by raising the surface points on the
 # right side of the model and lowering them on the left side. This changes the
-# model definition itself, not just the computed result.
+# model definition itself, not only the computed result.
 
 # %%
 surface_points = geo_model.surface_points_copy
@@ -204,6 +207,34 @@ loaded_tilted_model = gp.load_model(tilted_model_path)
 # again before their results are used.
 
 # %%
+# Before recomputing, we can check what the loaded model holds. The table
+# compares the model we saved last (``geo_model``, already computed) with the
+# model loaded from that file (``loaded_tilted_model``):
+
+# %%
+import pandas as pd
+
+
+def describe(model):
+    return {
+        "active grids": model.grid.active_grids.name.replace("|NONE", ""),
+        "kernel range": model.interpolation_options.kernel_options.range,
+        "surface points": len(model.surface_points_copy.data),
+        "orientations": len(model.orientations_copy.data),
+        "solutions is None": model.solutions is None,
+    }
+
+
+pd.DataFrame({
+    "geo_model": describe(geo_model),
+    "loaded_tilted_model": describe(loaded_tilted_model),
+})
+
+# %%
+# Everything that defines the model is equal. Only ``solutions`` differs: the
+# loaded model has none yet.
+
+# %%
 gp.compute_model(loaded_initial_model)
 gp.compute_model(loaded_tilted_model)
 
@@ -225,6 +256,89 @@ gpv.plot_2d(loaded_tilted_model, direction='y', show_data=True)
 # %%
 gpv.plot_3d(loaded_initial_model, show_lith=True, show_boundaries=True, ve=None)
 gpv.plot_3d(loaded_tilted_model, show_lith=True, show_boundaries=True, ve=None)
+
+# %%
+# Which file keeps what
+# ---------------------
+# Besides ``.gempy`` files, a model can be written as JSON, as a pickle, or
+# exported as meshes and grids. They keep different parts of a model:
+#
+# .. list-table::
+#    :header-rows: 1
+#    :widths: 32 17 17 17 17
+#
+#    * - Kept
+#      - ``.gempy``
+#      - JSON
+#      - pickle
+#      - exports
+#    * - Input data with nuggets
+#      - yes
+#      - yes
+#      - yes
+#      - no
+#    * - Groups, relations and fault relations
+#      - yes
+#      - yes
+#      - yes
+#      - no
+#    * - Colours
+#      - yes
+#      - yes
+#      - yes
+#      - no
+#    * - Interpolation options
+#      - yes
+#      - range, ``c_o``, octree levels, mesh extraction and evaluation options
+#      - yes
+#      - no
+#    * - Grid extent and resolution
+#      - yes
+#      - dense grid only
+#      - yes
+#      - as the exported array or mesh
+#    * - Extra grids (topography, sections, custom with segment names, centered)
+#      - yes
+#      - no
+#      - yes
+#      - no
+#    * - Computed solutions
+#      - no
+#      - no
+#      - yes
+#      - yes, as results only
+#    * - Loads back into GemPy
+#      - ``gp.load_model``
+#      - ``JsonIO.load_model_from_json``
+#      - ``pickle.load``, same environment only
+#      - no
+#
+# **.gempy** (``gp.save_model`` / ``gp.load_model``) is the format to save
+# models with. It keeps the whole definition, including topography, sections,
+# custom grids and the centered grid, but not the solutions. As noted above,
+# compatibility across GemPy versions is not guaranteed.
+#
+# **JSON** (``JsonIO.save_model_to_json`` / ``JsonIO.load_model_from_json``,
+# imported from ``gempy.modules.json_io``) is a readable way to exchange input data. It
+# writes surface points with their nuggets, orientations as gradient vectors (polarity
+# is written as 1), groups, relation types, fault relations, colours, the kernel range
+# and ``c_o``, the evaluation options, and the extent and resolution of the dense grid.
+# It does not write topography, sections, custom grids or the centered grid, and it
+# fills an empty ``owner`` metadata field with ``GemPy Modeller``. A model that only has
+# an octree grid, such as the one on this page, cannot be written to JSON: saving raises
+# an ``AttributeError`` because there is no dense grid to describe. Because of these
+# gaps, after loading a JSON file compare ``element.number_of_points`` and
+# ``element.number_of_orientations`` with the original, and keep ``.gempy`` as the file
+# you save models to. For the format, see the scripts in
+# ``examples/tutorials/c_advanced/json_io`` of the GemPy repository.
+#
+# **pickle** keeps everything in memory, solutions included, but only loads in
+# the same Python, GemPy and dependency versions (see below).
+#
+# **Exports** (meshes as ``.vtp``, ``.obj`` or ``.stl``; grids as ``.vti`` or
+# ``.csv``) hold results only. They cannot be loaded back as a model. The
+# how-to :ref:`sphx_glr_tutorials_h_how_to_e05_export_formats.py` shows each
+# export, and :doc:`/guides/data_model` explains what a ``GeoModel`` contains.
 
 # %%
 # Saving computed results instead
