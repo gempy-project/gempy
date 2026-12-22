@@ -12,6 +12,7 @@ from gempy_engine.core.data.input_data_descriptor import InputDataDescriptor
 from gempy_engine.core.data.kernel_classes.faults import FaultsData
 from gempy_engine.core.data.stack_relation_type import StackRelationType
 
+from ._data_points_helpers import ids_as_stored, match_orientations_to_surface_points
 from .encoders.binary_encoder import deserialize_input_data_tables, deserialize_micro_points
 from .encoders.converters import loading_model_context
 from .micro_points import MicroPointsTable
@@ -51,6 +52,13 @@ class StructuralFrame:
 
     @classmethod
     def from_data_tables(cls, surface_points: SurfacePointsTable, orientations: OrientationsTable):
+        """Build a frame with one group that holds one element per surface in the surface points table.
+
+        Orientations are matched to the surfaces by name, also when the two tables give a name different ids. A
+        warning says which orientations could not be matched by name.
+        """
+        orientations = match_orientations_to_surface_points(surface_points, orientations)
+        id_to_name = {id_: name for name, id_ in ids_as_stored(surface_points.name_id_map).items()}
         surface_points_groups: list[SurfacePointsTable] = surface_points.get_surface_points_by_id_groups()
         colors_generator = ColorsGenerator()
 
@@ -62,7 +70,7 @@ class StructuralFrame:
                 orientation_i = OrientationsTable.empty_orientation(id_)
 
             structural_element: StructuralElement = StructuralElement(
-                name=surface_points.id_to_name(i),
+                name=id_to_name[id_] if id_ in id_to_name else surface_points.id_to_name(i),
                 id=id_,
                 surface_points=surface_points_groups[i],
                 orientations=orientation_i,
