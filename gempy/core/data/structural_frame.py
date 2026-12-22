@@ -281,14 +281,7 @@ class StructuralFrame:
                     for fault_group in fault_groups:
                         j = self.structural_groups.index(fault_group)
                         if j <= i:  # Only consider groups that are 
-                            raise ModelValidationError(
-                                field=f"structural_groups[{i}].fault_relations",
-                                reason="fault_offsets_older_group",
-                                message=f"Fault {group.name} cannot affect older fault {fault_group.name}. A fault can only "
-                                        f"offset groups below it: remove '{fault_group.name}' from the offset list of "
-                                        f"'{group.name}', then compute again.",
-                                context={"fault_name": group.name, "group_name": fault_group.name},
-                            )
+                            raise self._fault_offsets_older_group_error(i, fault_group)
                         fault_relations[i, j] = True
                 case (StackRelationType.FAULT, _):
                     raise ModelValidationError(
@@ -304,8 +297,21 @@ class StructuralFrame:
 
     @fault_relations.setter
     def fault_relations(self, matrix: np.ndarray):
-        """Sets the fault relations between structural groups using the provided matrix."""
+        """Sets the fault relations between structural groups using the provided matrix.
+
+        Row ``i``, column ``j`` is true when fault group ``i`` offsets group ``j``. A fault can only offset groups
+        listed below it, so for a fault every true entry must lie above the diagonal.
+
+        Raises:
+            ModelValidationError: If a fault is set to offset itself or a group listed above it.
+        """
         assert matrix.shape == (len(self.structural_groups), len(self.structural_groups))
+
+        # Check every row before changing any group, so that a rejected matrix leaves the frame as it was
+        for i, group in enumerate(self.structural_groups):
+            not_below = np.flatnonzero(matrix[i, :i + 1])
+            if group.structural_relation == StackRelationType.FAULT and len(not_below) > 0:
+                raise self._fault_offsets_older_group_error(i, self.structural_groups[not_below[0]])
 
         # Iterate over each StructuralGroup
         for i, group in enumerate(self.structural_groups):
@@ -314,13 +320,26 @@ class StructuralFrame:
             # If all younger groups are affected
             all_younger_groups_affected = np.all(affected_groups[i + 1:])
             any_younger_groups_affected = np.any(affected_groups[i + 1:])
+            # Only possible here if the group is not a fault (yet). Keep the list, so that it is rejected if it becomes one
+            any_older_groups_affected = np.any(affected_groups[:i + 1])
 
-            if all_younger_groups_affected:
+            if all_younger_groups_affected and not any_older_groups_affected:
                 group.fault_relations = FaultsRelationSpecialCase.OFFSET_ALL
-            elif not any_younger_groups_affected:
+            elif not any_younger_groups_affected and not any_older_groups_affected:
                 group.fault_relations = FaultsRelationSpecialCase.OFFSET_NONE
             else:  # * A specific set of groups are affected
                 group.fault_relations = [g for j, g in enumerate(self.structural_groups) if affected_groups[j]]
+
+    def _fault_offsets_older_group_error(self, fault_index: int, offset_group: StructuralGroup) -> ModelValidationError:
+        fault = self.structural_groups[fault_index]
+        return ModelValidationError(
+            field=f"structural_groups[{fault_index}].fault_relations",
+            reason="fault_offsets_older_group",
+            message=f"Fault {fault.name} cannot affect older fault {offset_group.name}. A fault can only "
+                    f"offset groups below it: remove '{offset_group.name}' from the offset list of "
+                    f"'{fault.name}', then compute again.",
+            context={"fault_name": fault.name, "group_name": offset_group.name},
+        )
 
     @property
     def group_is_fault(self) -> list[bool]:

@@ -74,10 +74,15 @@ def set_fault_relation(frame: Union[GeoModel, StructuralFrame], rel_matrix: np.n
 
     Args:
         frame (Union[GeoModel, StructuralFrame]): GeoModel or its StructuralFrame to be modified.
-        rel_matrix (np.ndarray): Fault relation matrix to be set.
+        rel_matrix (np.ndarray): Fault relation matrix to be set. Row ``i``, column ``j`` is true when fault group
+            ``i`` offsets group ``j``.
 
     Returns:
         StructuralFrame: The updated StructuralFrame object.
+
+    Raises:
+        ModelValidationError: If a fault is set to offset itself or a group listed above it. A fault can only
+            offset groups below it in the structural frame.
 
     Note:
         Let a fault offset only the groups it cuts, that is, groups with data on both of its sides. When all of
