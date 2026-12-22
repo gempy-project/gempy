@@ -83,7 +83,8 @@ def element(name, color, x, y, z, at, poles):
         G_x=poles[:, 0], G_y=poles[:, 1], G_z=poles[:, 2], names=name,
     )
     points = gp.data.SurfacePointsTable.from_arrays(
-        x=np.asarray(x, float), y=np.asarray(y, float), z=np.asarray(z, float), names=name
+        x=np.asarray(x, float), y=np.asarray(y, float), z=np.asarray(z, float),
+        names=name
     )
     return gp.data.StructuralElement(
         name=name, color=color, orientations=orientations, surface_points=points
@@ -129,8 +130,10 @@ def strata_group():
         name="strata",
         structural_relation=RELATION.ERODE,
         elements=[
-            element("upper", "#e5a03c", gx, gy, gx * 0 + 300, [(500, 500, 300)], [(0, 0, 1)]),
-            element("lower", "#a1c349", gx, gy, gx * 0 + 150, [(500, 500, 150)], [(0, 0, 1)]),
+            element("upper", "#e5a03c", gx, gy, gx * 0 + 300, [(500, 500, 300)],
+                    [(0, 0, 1)]),
+            element("lower", "#a1c349", gx, gy, gx * 0 + 150, [(500, 500, 150)],
+                    [(0, 0, 1)]),
         ],
     )
 
@@ -164,7 +167,8 @@ young = gp.data.StructuralGroup(
     name="young",
     structural_relation=RELATION.ONLAP,
     elements=[
-        element("young_upper", "#e5a03c", px, py, px * 0 + 380, [(500, 500, 380)], [(0, 0, 1)]),
+        element("young_upper", "#e5a03c", px, py, px * 0 + 380, [(500, 500, 380)],
+                [(0, 0, 1)]),
         element("young_lower", "#f1c232", px, py, 260 - (px - 500) * tan5,
                 [(500, 500, 260)], [(tan5, 0, 1)]),
     ],
@@ -218,12 +222,14 @@ def channel_model(shoulder, name):
     z = np.tile(np.where(cz > 340, shoulder, cz), 5)
     cap = gp.data.StructuralGroup(
         name="cap", structural_relation=RELATION.ERODE,
-        elements=[element("shale_cap", "#6d9eeb", gx, gy, gx * 0 + 340, [(500, 500, 340)], [(0, 0, 1)])],
+        elements=[element("shale_cap", "#6d9eeb", gx, gy, gx * 0 + 340,
+                          [(500, 500, 340)], [(0, 0, 1)])],
     )
     channel = gp.data.StructuralGroup(
         name="channel", structural_relation=RELATION.ERODE,
         elements=[element(
-            "sand_fill", "#ffe599", np.tile(cx, 5), np.repeat([0, 250, 500, 750, 1000.0], cx.size), z,
+            "sand_fill", "#ffe599", np.tile(cx, 5),
+            np.repeat([0, 250, 500, 750, 1000.0], cx.size), z,
             [(200, 500, shoulder), (500, 500, 260)], [(0, 0, 1), (0, 0, 1)],
         )],
     )
@@ -273,7 +279,8 @@ for shoulder in (345.0, 330.0):
 az = np.linspace(0, 2 * np.pi, 9)[:-1]
 ang = np.linspace(0, 2 * np.pi, 13)[:-1]
 points = np.array(
-    [[500 + 300 * np.cos(t) * np.cos(a), 500 + 300 * np.cos(t) * np.sin(a), 220 + 30 * np.sin(t)]
+    [[500 + 300 * np.cos(t) * np.cos(a), 500 + 300 * np.cos(t) * np.sin(a),
+      220 + 30 * np.sin(t)]
      for a in az for t in ang]
 )
 lens_group = gp.data.StructuralGroup(
@@ -299,7 +306,8 @@ legend_outside()
 # blocky for the same reason; the cell size, not the data, sets that.
 
 # %%
-cell_volume = np.prod([(EXTENT[2 * i + 1] - EXTENT[2 * i]) / RESOLUTION[i] for i in range(3)])
+cell_volume = np.prod([
+    (EXTENT[2 * i + 1] - EXTENT[2 * i]) / RESOLUTION[i] for i in range(3)])
 lens_cells = (lens.solutions.raw_arrays.lith_block == 1).sum()
 print(f"lens volume from cells: {lens_cells * cell_volume / 1e6:.1f} million m3")
 print(f"ellipsoid, 4/3 pi a b c: {4 / 3 * np.pi * 300 * 300 * 30 / 1e6:.1f} million m3")
@@ -328,14 +336,16 @@ air = gp.data.StructuralGroup(
     structural_relation=RELATION.ERODE,
     null_space=True,
     elements=[
-        element("land_surface", "#dddddd", np.tile(vx, 5), np.repeat([0, 250, 500, 750, 1000.0], vx.size),
+        element("land_surface", "#dddddd", np.tile(vx, 5),
+                np.repeat([0, 250, 500, 750, 1000.0], vx.size),
                 np.tile(vz, 5), [(500, 500, 250)], [(0, 0, 1)])
     ],
 )
 valley = build([air, strata_group()], "valley")
 ids, counts = np.unique(valley.solutions.raw_arrays.lith_block, return_counts=True)
 print("ids and cells per id:", dict(zip(ids.tolist(), counts.tolist())))
-print("elements without the null element:", [e.name for e in valley.structural_frame.structural_elements_filtered])
+print("elements without the null element:",
+      [e.name for e in valley.structural_frame.structural_elements_filtered])
 
 # %%
 # ``-1`` is the void above the valley. The units get the ids ``1`` to ``3`` in the

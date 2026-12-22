@@ -151,7 +151,8 @@ elements = geo_model.structural_frame.structural_elements
 cmap = ListedColormap([e.color for e in elements])
 fig, axes = plt.subplots(2, 2, sharex=True, sharey=True)
 for i, (ax, block) in enumerate(zip(axes.ravel(), lith_blocks[:4]), start=1):
-    ax.imshow(section(block), origin="lower", extent=[extent[0], extent[1], extent[4], extent[5]],
+    ax.imshow(section(block), origin="lower",
+              extent=[extent[0], extent[1], extent[4], extent[5]],
               cmap=cmap, vmin=0.5, vmax=len(elements) + 0.5, aspect="equal",
               interpolation="nearest")
     ax.set_title(f"realisation {i}")
@@ -184,8 +185,10 @@ unit_ids, unit_names
 fig, axes = plt.subplots(2, 2, sharex=True, sharey=True)
 img = None
 for ax, p, uid in zip(axes.ravel(), probability, unit_ids):
-    img = ax.imshow(section(p), origin="lower", extent=[extent[0], extent[1], extent[4], extent[5]],
-                    vmin=0, vmax=1, cmap="magma", aspect="equal", interpolation="nearest")
+    img = ax.imshow(section(p), origin="lower",
+                    extent=[extent[0], extent[1], extent[4], extent[5]],
+                    vmin=0, vmax=1, cmap="magma", aspect="equal",
+                    interpolation="nearest")
     ax.set_title(unit_names[uid - 1])
 for ax in axes[1]:
     ax.set_xlabel("X (m)")
@@ -222,7 +225,8 @@ p = np.clip(probability, 1e-12, 1.0)
 entropy = -(probability * np.log2(p)).sum(axis=0)
 
 fig, ax = plt.subplots()
-im = ax.imshow(section(entropy), origin="lower", extent=[extent[0], extent[1], extent[4], extent[5]],
+im = ax.imshow(section(entropy), origin="lower",
+               extent=[extent[0], extent[1], extent[4], extent[5]],
                cmap="magma", aspect="equal", interpolation="nearest")
 ax.set_xlabel("X (m)")
 ax.set_ylabel("Z (m)")

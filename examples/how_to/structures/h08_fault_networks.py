@@ -48,15 +48,19 @@ import pyvista as pv
 # ``top``. Both faults are vertical, so that the map says everything.
 
 # %%
-JUNCTION = np.array([1000., 1110.])               # where the branch meets the main fault
-ALONG = np.array([1., 1.]) / np.sqrt(2)           # strike of the branch, to the north-east
-ACROSS = np.array([1., -1.]) / np.sqrt(2)         # normal of the branch, to the south-east
+# where the branch meets the main fault
+JUNCTION = np.array([1000., 1110.])
+# strike of the branch, to the north-east
+ALONG = np.array([1., 1.]) / np.sqrt(2)
+# normal of the branch, to the south-east
+ACROSS = np.array([1., -1.]) / np.sqrt(2)
 
 
 def true_top(x, y):
     """Elevation of ``top``: 600 m, minus the throw of each fault on its low side."""
     east = x > 1000.
-    south_east = east & ((x - JUNCTION[0]) * ACROSS[0] + (y - JUNCTION[1]) * ACROSS[1] > 0)
+    south_east = east & ((x - JUNCTION[0]) * ACROSS[0] + (y - JUNCTION[1]) * ACROSS[
+        1] > 0)
     return 600. - 150. * east - 80. * south_east
 
 
@@ -71,7 +75,8 @@ fig, ax = plt.subplots()
 branch_end = JUNCTION + 890. * np.sqrt(2) * ALONG
 ax.fill([0, 1000, 1000, 0], [0, 0, 2000, 2000], color="#e9d8a6")
 ax.fill([1000, 1000, branch_end[0]], [1110, 2000, 2000], color="#94d2bd")
-ax.fill([1000, 2000, 2000, branch_end[0], 1000], [0, 0, 2000, 2000, 1110], color="#4a9fb5")
+ax.fill([1000, 2000, 2000, branch_end[0], 1000], [0, 0, 2000, 2000, 1110],
+        color="#4a9fb5")
 ax.plot(x, y, "ko", ms=4)
 ax.plot([1000, 1000], [0, 2000], "k-", lw=3)
 ax.plot([1000, branch_end[0]], [1110, 2000], "-", color="#ae2012", lw=3)
@@ -80,7 +85,8 @@ for xt, yt, text in ((500, 1000, "west block\ntop at 600 m"), (1230, 1700, "450 
                      (1500, 800, "south-east block\n370 m")):
     ax.text(xt, yt, text, ha="center", va="center", bbox=box)
 ax.text(940, 300, "main fault", rotation=90, ha="right", va="center", bbox=box)
-ax.text(1560, 1540, "branch", rotation=45, ha="center", va="center", color="#ae2012", bbox=box)
+ax.text(1560, 1540, "branch", rotation=45, ha="center", va="center", color="#ae2012",
+        bbox=box)
 ax.set(xlim=(0, 2000), ylim=(0, 2000), aspect="equal", xlabel="x (m)", ylabel="y (m)",
        title="What the model should look like (map view)")
 plt.show()
@@ -106,7 +112,8 @@ def element(name, points, location, pole):
     """A surface with its points and one orientation."""
     return gp.data.StructuralElement(
         name=name, color="#888888",
-        surface_points=gp.data.SurfacePointsTable.from_arrays(*np.transpose(points), names=name),
+        surface_points=gp.data.SurfacePointsTable.from_arrays(*np.transpose(
+            points), names=name),
         orientations=gp.data.OrientationsTable.from_arrays(
             *np.reshape(location, (3, 1)), *np.reshape(pole, (3, 1)), names=name))
 
@@ -123,21 +130,25 @@ def build(name, faults, top, offsets):
     """Faults (youngest first) over one horizon. ``offsets`` is {fault: [groups it displaces]}."""
     strata = gp.data.StructuralGroup(
         name="strata", structural_relation=gp.data.StackRelationType.ERODE,
-        elements=[element("top", np.column_stack([x, y, top]), (100., 100., 600.), (0., 0., 1.))])
+        elements=[element("top", np.column_stack([x, y, top]), (100., 100., 600.),
+                          (0., 0., 1.))])
     groups = [*faults, strata]
     model = gp.create_geomodel(
         project_name=name, extent=[0, 2000, 0, 2000, 0, 1000], refinement=4,
         structural_frame=gp.data.StructuralFrame(
             structural_groups=groups, color_gen=gp.data.ColorsGenerator()))
     model.structural_frame.fault_relations = np.array(
-        [[other.name in offsets.get(group.name, ()) for other in groups] for group in groups])
+        [[
+            other.name in offsets.get(group.name, ()) for other in groups]
+            for group in groups])
     gp.set_custom_grid(model.grid, map_points.reshape(-1, 3))
     return model
 
 
 def top_map(model):
     """Elevation of ``top`` on the map grid, as an array [x, y]."""
-    ids = np.asarray(model.solutions.raw_arrays.custom).round().reshape(map_points.shape[:3])
+    ids = np.asarray(model.solutions.raw_arrays.custom).round().reshape(
+        map_points.shape[:3])
     below_top = ids == ids.max()                       # the basement has the highest id
     return map_z[0] - 2.5 + 5. * below_top.sum(axis=2)
 
@@ -153,7 +164,8 @@ branch_trace = [JUNCTION + 200. * ALONG, JUNCTION + 900. * ALONG]
 
 model_try = build(
     "first_try",
-    [vertical_fault("main", main_trace, (1., 0.)), vertical_fault("branch", branch_trace, ACROSS)],
+    [vertical_fault("main", main_trace, (1., 0.)),
+     vertical_fault("branch", branch_trace, ACROSS)],
     top_y,
     offsets={"main": ["strata"], "branch": ["strata"]})
 gp.compute_model(model_try, engine_config=engine_config)
@@ -178,11 +190,13 @@ SHIFT = 1000.
 displaced_trace = [JUNCTION + SHIFT * ACROSS + d * ALONG for d in (-2200., -1300.)]
 print("displaced branch points (x, y):", np.round(displaced_trace).tolist())
 farthest = (np.array([1000., 0.]) - JUNCTION) @ ACROSS
-print(f"south-east corner of the west block: {farthest:.0f} m from the branch, shift {SHIFT:.0f} m")
+print(
+    f"south-east corner of the west block: {farthest:.0f} m from the branch, shift {SHIFT:.0f} m")
 
 model_fix = build(
     "branch_ends",
-    [vertical_fault("main", main_trace, (1., 0.)),            # first in the list: the youngest
+    # first in the list: the youngest
+    [vertical_fault("main", main_trace, (1., 0.)),
      vertical_fault("branch", branch_trace + displaced_trace, ACROSS)],
     top_y,
     offsets={"main": ["branch", "strata"], "branch": ["strata"]})
@@ -210,7 +224,8 @@ def rock_below(elevation, floor=250., step=5.):
     levels = np.arange(floor + step / 2, 650., step)
     grid = pv.ImageData(dimensions=(map_x.size + 1, map_x.size + 1, levels.size + 1),
                         spacing=(CELL, CELL, step * STRETCH))
-    grid.cell_data["rock"] = (levels < elevation[:, :, None]).ravel(order="F").astype(float)
+    grid.cell_data["rock"] = (levels < elevation[:, :, None]).ravel(order="F").astype(
+        float)
     grid.cell_data["elevation of top (m)"] = np.repeat(
         elevation[:, :, None], levels.size, axis=2).ravel(order="F")
     return grid.threshold(0.5, scalars="rock")
@@ -218,9 +233,11 @@ def rock_below(elevation, floor=250., step=5.):
 
 plotter = pv.Plotter(shape=(1, 2), border=False)
 for i, (elevation, title) in enumerate(((elevation_try, "Two ordinary faults"),
-                                        (elevation_fix, "Main fault offsets the branch"))):
+                                        (elevation_fix,
+                                         "Main fault offsets the branch"))):
     plotter.subplot(0, i)
-    plotter.add_mesh(rock_below(elevation), scalars="elevation of top (m)", clim=(360, 640),
+    plotter.add_mesh(rock_below(elevation), scalars="elevation of top (m)",
+                     clim=(360, 640),
                      show_scalar_bar=False)
     plotter.add_text(title, font_size=12)
     plotter.camera_position = [(4700, -2600, 3900), (1000, 950, 350), (0, 0, 1)]
@@ -291,14 +308,17 @@ pd.DataFrame(rows).round(0)
 
 # %%
 finite = {
-    "first": gp.data.FiniteFault(center=(800., 700., 500.), strike_radius=700., dip_radius=3000.),
-    "second": gp.data.FiniteFault(center=(1200., 1300., 500.), strike_radius=700., dip_radius=3000.)}
+    "first": gp.data.FiniteFault(center=(800., 700., 500.), strike_radius=700.,
+                                 dip_radius=3000.),
+    "second": gp.data.FiniteFault(center=(1200., 1300., 500.), strike_radius=700.,
+                                  dip_radius=3000.)}
 pole = np.array([1., 0., 0.])
 
 # synthetic data again: 150 m of throw at the centre of each fault, zero at its tips
 top_relay = np.full(x.size, 600.)
 for fault in finite.values():
-    on_plane = np.column_stack([np.full(x.size, fault.center[0]), y, np.full(x.size, 500.)])
+    on_plane = np.column_stack([
+        np.full(x.size, fault.center[0]), y, np.full(x.size, 500.)])
     slip = fault.calculate_slip(on_plane, pole)
     top_relay -= 150. * slip * (x > fault.center[0])
 
@@ -335,8 +355,10 @@ plt.show()
 
 # %%
 relay = top_map(model_relay)
-pd.DataFrame({f"y = {yy:.0f} m": {f"{name} (x = {xx:.0f} m)": at(relay, (xx, yy)) for name, xx in
-                                  (("west of both", 400.), ("on the ramp", 1000.), ("east of both", 1600.))}
+pd.DataFrame({
+    f"y = {yy:.0f} m": {f"{name} (x = {xx:.0f} m)": at(relay, (xx, yy)) for name, xx in
+                                  (("west of both", 400.), ("on the ramp", 1000.),
+                                   ("east of both", 1600.))}
               for yy in (600., 800., 1000., 1200., 1400.)}).round(0)
 
 # %%

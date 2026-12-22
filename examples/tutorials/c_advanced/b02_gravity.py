@@ -208,7 +208,8 @@ print(grav.shape, f"min {grav.min():.1f}, max {grav.max():.1f} mGal")
 # %%
 dx = X[1] - X[0]
 dy = Y[1] - Y[0]
-gravity_extent = (X.min() - dx / 2, X.max() + dx / 2, Y.min() - dy / 2, Y.max() + dy / 2)
+gravity_extent = (X.min() - dx / 2, X.max() + dx / 2, Y.min() - dy / 2,
+                  Y.max() + dy / 2)
 attraction = -grav.reshape(grav_res, grav_res)
 
 # %%
@@ -238,7 +239,8 @@ gpv.plot_2d(
     kwargs_regular_grid={'alpha': .5}
 )
 plt.scatter(devices[:, 0], devices[:, 1], s=4)
-plt.imshow(attraction, extent=gravity_extent, origin='lower', cmap='viridis_r', alpha=.7)
+plt.imshow(attraction, extent=gravity_extent, origin='lower', cmap='viridis_r',
+           alpha=.7)
 plt.colorbar(label='vertical attraction (mGal)')
 plt.show()
 
@@ -313,7 +315,8 @@ all_voxels = centered_grid.values.reshape(len(devices), n_vox, 3)
 outside = ((all_voxels[..., 0] < extent[0, 0]) | (all_voxels[..., 0] > extent[0, 1]) |
            (all_voxels[..., 1] < extent[1, 0]) | (all_voxels[..., 1] > extent[1, 1]))
 outside_share = outside.mean(axis=1).reshape(grav_res, grav_res)
-print(f"voxels outside the extent, per device: {outside_share.min():.0%} to {outside_share.max():.0%}")
+print(
+    f"voxels outside the extent, per device: {outside_share.min():.0%} to {outside_share.max():.0%}")
 
 plt.figure()
 plt.imshow(outside_share, extent=gravity_extent, origin='lower')

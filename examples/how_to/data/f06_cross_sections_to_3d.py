@@ -77,7 +77,8 @@ CONFIG = gp.data.GemPyEngineConfig(
     backend=gp.data.AvailableBackends.numpy, dtype="float64", use_gpu=False
 )
 EXTENT = [0, 4000, 0, 4000, -1200, 1000]  # xmin, xmax, ymin, ymax, zmin, zmax in metres
-OUT = Path(tempfile.mkdtemp(prefix="gempy_sections_")).resolve()  # small input files go here
+# small input files go here
+OUT = Path(tempfile.mkdtemp(prefix="gempy_sections_")).resolve()
 
 # %%
 
@@ -113,7 +114,9 @@ for _name, _v in _vertices.items():
 
 pd.DataFrame(_traces, columns=["section", "vertex", "x", "y"]).to_csv(
     OUT / "section_traces.csv", index=False)
-pd.DataFrame(_digitised, columns=["section", "horizon", "distance_m", "elevation_m"]).round(1).to_csv(
+pd.DataFrame(_digitised,
+             columns=["section", "horizon", "distance_m",
+                      "elevation_m"]).round(1).to_csv(
     OUT / "digitised.csv", index=False)
 
 # Section B is drawn at a vertical exaggeration of 2. The two dips written on the
@@ -190,7 +193,9 @@ def place_on_traces(table, traces, distance_column="distance_m"):
     table["x"], table["y"] = np.nan, np.nan
     for name, line in traces.items():
         rows = table["section"] == name
-        points = shapely.line_interpolate_point(line, table.loc[rows, distance_column].to_numpy())
+        points = shapely.line_interpolate_point(line,
+                                                table.loc[rows,
+                                                          distance_column].to_numpy())
         table.loc[rows, ["x", "y"]] = shapely.get_coordinates(points)
     return table
 
@@ -211,10 +216,12 @@ digitised.head(4)
 line = traces["A"]
 distances = digitised.loc[digitised["section"] == "A", "distance_m"].to_numpy()
 uncorrected = shapely.get_coordinates(shapely.line_interpolate_point(line, distances))
-by_reversing = shapely.get_coordinates(shapely.line_interpolate_point(line.reverse(), distances))
+by_reversing = shapely.get_coordinates(shapely.line_interpolate_point(
+    line.reverse(), distances))
 by_subtracting = shapely.get_coordinates(
     shapely.line_interpolate_point(line, line.length - distances))
-print("reverse() and length - distance agree:", np.allclose(by_reversing, by_subtracting))
+print("reverse() and length - distance agree:",
+      np.allclose(by_reversing, by_subtracting))
 print(f"Mean displacement of the uncorrected placement: "
       f"{np.hypot(*(uncorrected - by_reversing).T).mean():.0f} m "
       f"(section length {line.length:.0f} m)")
@@ -280,7 +287,8 @@ for lo, hi in ((600, 1000), (2150, 2550)):
     window = h1_b[h1_b["distance_m"].between(lo, hi)]
     slopes.append(np.polyfit(window["distance_m"], window["z"], 1)[0])
 print(f"Paper dips {paper} deg -> true apparent dips {np.round(converted, 1)} deg")
-print(f"Apparent dips from the digitised points: {np.round(np.degrees(np.arctan(-np.array(slopes))), 1)} deg")
+print(
+    f"Apparent dips from the digitised points: {np.round(np.degrees(np.arctan(-np.array(slopes))), 1)} deg")
 
 # %%
 # The two agree to within about 2 degrees, the rounding of the protractor reading plus the
@@ -325,7 +333,8 @@ def apparent_slope(section, centre, lo=None, hi=None):
 
 def direction_at(line, distance):
     """Unit horizontal direction (east, north) of a trace at a distance."""
-    a, b = shapely.get_coordinates(shapely.line_interpolate_point(line, [distance - 1, distance + 1]))
+    a, b = shapely.get_coordinates(shapely.line_interpolate_point(
+        line, [distance - 1, distance + 1]))
     return (b - a) / np.hypot(*(b - a))
 
 
@@ -370,7 +379,8 @@ def true_dip(x, y, e=1.0):
     """Dip direction and dip (degrees) of the synthetic H1, by finite differences."""
     fx = (true_h1(x + e, y) - true_h1(x - e, y)) / (2 * e)
     fy = (true_h1(x, y + e) - true_h1(x, y - e)) / (2 * e)
-    return np.degrees(np.arctan2(-fx, -fy)) % 360, np.degrees(np.arctan(np.hypot(fx, fy)))
+    return np.degrees(np.arctan2(-fx, -fy)) % 360, np.degrees(np.arctan(
+        np.hypot(fx, fy)))
 
 
 az_ref, dip_ref = true_dip(crossing.x, crossing.y)
@@ -403,7 +413,8 @@ az_k_ref, dip_k_ref = true_dip(*kink_xy)
 print(f"Apparent dips on the two segments: {np.degrees(np.arctan(-slope_b1)):.1f} and "
       f"{np.degrees(np.arctan(-slope_b2)):.1f} deg (they differ: each segment has its own angle "
       f"with the dip direction)")
-print(f"Dip direction / dip from B alone at the kink: {az_kink:.0f} / {dip_kink:.1f} deg; "
+print(
+    f"Dip direction / dip from B alone at the kink: {az_kink:.0f} / {dip_kink:.1f} deg; "
       f"truth {az_k_ref:.0f} / {dip_k_ref:.1f} deg")
 
 # %%
@@ -427,11 +438,14 @@ for seed in range(200):
         return np.polyfit(d[keep], z[keep], 1)[0]
 
     draws.append(dip_from_two_sections(
-        direction_at(B_line, kink_distance - 200), slope_between(kink_distance - 400, kink_distance - 30),
-        direction_at(B_line, kink_distance + 200), slope_between(kink_distance + 30, kink_distance + 400)))
+        direction_at(B_line, kink_distance - 200),
+        slope_between(kink_distance - 400, kink_distance - 30),
+        direction_at(B_line, kink_distance + 200),
+        slope_between(kink_distance + 30, kink_distance + 400)))
 draws = np.array(draws)
 low, mid, high = np.percentile(draws[:, 0], [5, 50, 95])
-print(f"Dip direction from the kink alone, 200 noise draws: 5 to 95 % range {low:.0f} to "
+print(
+    f"Dip direction from the kink alone, 200 noise draws: 5 to 95 % range {low:.0f} to "
       f"{high:.0f} deg, median {mid:.0f} deg; truth {az_k_ref:.0f} deg")
 low, mid, high = np.percentile(draws[:, 1], [5, 50, 95])
 print(f"Dip: 5 to 95 % range {low:.1f} to {high:.1f} deg, median {mid:.1f} deg; "
@@ -462,7 +476,8 @@ print(f"True H1 over the extent: {zz.min():.0f} to {zz.max():.0f} m; "
 
 # %%
 ordered = digitised.sort_values(["section", "horizon", "distance_m"])
-thinned = ordered[ordered.groupby(["section", "horizon"]).cumcount() % 2 == 0]  # every 2nd row
+# every 2nd row
+thinned = ordered[ordered.groupby(["section", "horizon"]).cumcount() % 2 == 0]
 print(f"Surface points: {thinned['horizon'].value_counts().to_dict()}")
 
 elements = [
@@ -470,7 +485,8 @@ elements = [
         name=horizon,
         color=horizon_colors[horizon],
         surface_points=gp.data.SurfacePointsTable.from_arrays(
-            x=pts["x"].to_numpy(), y=pts["y"].to_numpy(), z=pts["z"].to_numpy(), names=horizon),
+            x=pts["x"].to_numpy(), y=pts["y"].to_numpy(), z=pts["z"].to_numpy(),
+            names=horizon),
         orientations=gp.data.OrientationsTable.initialize_empty(),
     )
     for horizon, pts in thinned.groupby("horizon")
@@ -497,8 +513,10 @@ geo_model = gp.create_geomodel(
 
 # %%
 z_kink = np.polyval(np.polyfit(
-    h1[(h1["section"] == "B") & h1["distance_m"].between(kink_distance - 400, kink_distance)]["distance_m"],
-    h1[(h1["section"] == "B") & h1["distance_m"].between(kink_distance - 400, kink_distance)]["z"], 1),
+    h1[(h1["section"] == "B") & h1["distance_m"].between(
+        kink_distance - 400, kink_distance)]["distance_m"],
+    h1[(h1["section"] == "B") & h1["distance_m"].between(
+        kink_distance - 400, kink_distance)]["z"], 1),
     kink_distance)
 gp.add_orientations(
     geo_model=geo_model,
@@ -537,7 +555,8 @@ gp.compute_model(geo_model, CONFIG)
 # with the map x, y coordinates of those points, which is why the axis reads "X,Y".
 
 # %%
-p2d = gpv.plot_2d(geo_model, section_names=["A", "B1", "B2"], show_data=False, show=False)
+p2d = gpv.plot_2d(geo_model, section_names=["A", "B1", "B2"], show_data=False,
+                  show=False)
 windows = {"A": ("A", 0.0), "B1": ("B", 0.0), "B2": ("B", kink_distance)}
 for ax, (label, (section, origin)) in zip(p2d.axes, windows.items()):
     length = LineString(sections[label][:2]).length
@@ -545,10 +564,13 @@ for ax, (label, (section, origin)) in zip(p2d.axes, windows.items()):
         pts = thinned[(thinned["section"] == section) & (thinned["horizon"] == horizon)]
         d = pts["distance_m"] - origin
         keep = d.between(0, length)
-        ax.plot(d[keep], pts["z"][keep], "o", color="k", mfc=color, ms=6, mew=1, zorder=5)
+        ax.plot(d[keep], pts["z"][keep], "o", color="k", mfc=color, ms=6, mew=1,
+                zorder=5)
     ax.set_title(f"Section {label}")
-p2d.axes[0].plot([], [], "o", color="k", mfc=horizon_colors["H1"], ms=6, label="H1 digitised")
-p2d.axes[0].plot([], [], "o", color="k", mfc=horizon_colors["H2"], ms=6, label="H2 digitised")
+p2d.axes[0].plot([], [], "o", color="k", mfc=horizon_colors["H1"], ms=6,
+                 label="H1 digitised")
+p2d.axes[0].plot([], [], "o", color="k", mfc=horizon_colors["H2"], ms=6,
+                 label="H2 digitised")
 p2d.axes[0].legend(loc="lower left", frameon=True, facecolor="white", framealpha=1)
 plt.show()
 
@@ -569,7 +591,8 @@ plt.show()
 from scipy.interpolate import griddata
 from scipy.spatial import Delaunay
 
-h1_element = next(e for e in geo_model.structural_frame.structural_elements if e.name == "H1")
+h1_element = next(e for e in geo_model.structural_frame.structural_elements
+                  if e.name == "H1")
 vertices = h1_element.vertices
 gx = np.arange(0, 4001, 50.0)
 GX, GY = np.meshgrid(gx, gx, indexing="ij")
@@ -578,7 +601,8 @@ difference = modelled - true_h1(GX, GY)
 valid = np.isfinite(difference)
 
 data_xy = digitised[["x", "y"]].to_numpy()
-inside = Delaunay(data_xy).find_simplex(np.c_[GX.ravel(), GY.ravel()]).reshape(GX.shape) >= 0
+inside = Delaunay(data_xy).find_simplex(np.c_[GX.ravel(), GY.ravel()]).reshape(
+    GX.shape) >= 0
 
 
 def rms(values):

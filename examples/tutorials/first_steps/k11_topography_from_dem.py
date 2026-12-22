@@ -208,7 +208,8 @@ gpv.plot_3d(
 with rasterio.open(path_dem) as dem:
     rows, columns = np.indices(dem.shape)
     xs, ys = dem.xy(rows, columns)
-    dem_xyz = np.column_stack([np.ravel(xs), np.ravel(ys), dem.read(1).ravel()]).astype(float)
+    dem_xyz = np.column_stack([np.ravel(xs), np.ravel(ys), dem.read(1).ravel()]).astype(
+        float)
 
 topography = gp.set_topography_from_arrays(geo_model.grid, dem_xyz)
 print("topography grid (x, y, 3):", topography.values_2d.shape)

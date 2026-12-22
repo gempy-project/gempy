@@ -157,7 +157,8 @@ for element in elements:
     f["formation"] = element.name
     frames.append(f)
 stored = pd.concat(frames, ignore_index=True)
-stored["polarity"], stored["dip"], stored["dip_dir"], stored["strike"] = gradients_to_planes(
+stored["polarity"], stored["dip"], stored["dip_dir"], stored[
+    "strike"] = gradients_to_planes(
     stored[["G_x", "G_y", "G_z"]].values)
 
 # %%
@@ -165,7 +166,8 @@ stored["polarity"], stored["dip"], stored["dip_dir"], stored["strike"] = gradien
 # to the file by their coordinates.
 
 # %%
-merged = stored.merge(csv_orient, on=["X", "Y", "Z"], suffixes=("", "_csv"), validate="1:1")
+merged = stored.merge(csv_orient, on=["X", "Y", "Z"], suffixes=("", "_csv"),
+                      validate="1:1")
 from_file = table_to_gradients(
     merged[["azimuth", "dip_csv", "polarity_csv"]].rename(
         columns={"dip_csv": "dip", "polarity_csv": "polarity"}))
@@ -203,7 +205,8 @@ fault_names = ["fault_left", "fault_lr", "fault_right"]
 def pole_vectors(df):
     """Unit poles with n_z >= 0 for a table with azimuth, dip, polarity columns."""
     g = table_to_gradients(df)
-    return g * np.where(g[:, 2] < 0, -1, 1)[:, None] / np.linalg.norm(g, axis=1)[:, None]
+    return g * np.where(g[:, 2] < 0, -1, 1)[:,
+                                            None] / np.linalg.norm(g, axis=1)[:, None]
 
 
 def mean_pole(poles):
@@ -231,7 +234,8 @@ for i, name in enumerate(unit_names):
     strike, dip = vector_to_strike_dip(poles)
     ax.density_contourf(strike, dip, measurement="poles", cmap="Greys", alpha=0.6)
     size = np.clip(df["n_points"].values, 1, 20)
-    ax.scatter(*mplstereonet.pole(strike, dip), s=size * 4, color=colors[name], alpha=0.8)
+    ax.scatter(*mplstereonet.pole(strike, dip), s=size * 4, color=colors[name],
+               alpha=0.8)
     ms, md = vector_to_strike_dip(mean_pole(poles))
     ax.pole(ms, md, marker="+", markersize=14, markeredgewidth=2, color="k")
     ax.grid(True)
@@ -285,11 +289,13 @@ for i, group in enumerate([("TRIAS", "LIAS"), ("CARBO",)]):
         ax.pole(strike, dip, marker="o", color=colors[name], alpha=0.7,
                 markersize=4, label=name, markeredgewidth=0)
         ms, md = vector_to_strike_dip(means[name])
-        ax.pole(ms, md, marker="+", markersize=14, markeredgewidth=2, color=colors[name])
+        ax.pole(ms, md, marker="+", markersize=14, markeredgewidth=2,
+                color=colors[name])
     ax.grid(True)
     ax.set_azimuth_ticks([])
     ax.legend(loc="lower left")
-    ax.set_title(" + ".join(group) + (" (one group)" if len(group) > 1 else " (own group)"),
+    ax.set_title(" + ".join(group) + (
+        " (one group)" if len(group) > 1 else " (own group)"),
                  pad=8)
 
 # %%
@@ -321,7 +327,8 @@ def find_outliers(df, units, threshold=30.0):
 
 
 outliers = find_outliers(csv_orient, unit_names)
-print(f"readings more than 30 degrees from the mean pole of their unit: {len(outliers)}")
+print(
+    f"readings more than 30 degrees from the mean pole of their unit: {len(outliers)}")
 outliers.round(1)
 
 # %%
@@ -354,10 +361,12 @@ for name in unit_names + fault_names:
     p = csv_points[csv_points["formation"] == name]
     ax.scatter(p["X"], p["Y"], s=8, color=colors[name], marker="s", alpha=0.6)
     o = tables[name]
-    ax.scatter(o["X"], o["Y"], s=np.clip(o["n_points"].fillna(1), 1, 30) * 3, color=colors[name],
+    ax.scatter(o["X"], o["Y"], s=np.clip(o["n_points"].fillna(1), 1, 30) * 3,
+               color=colors[name],
                edgecolor="k", linewidth=0.4, label=name)
 if len(bad):
-    ax.scatter(bad["X"], bad["Y"], s=140, facecolor="none", edgecolor="red", linewidth=2,
+    ax.scatter(bad["X"], bad["Y"], s=140, facecolor="none", edgecolor="red",
+               linewidth=2,
                label="outlier")
 ax.set_aspect("equal")
 ax.set_xlabel("X (m)")
@@ -389,7 +398,8 @@ def far_from_contacts(orient_df, point_df, max_distance=2000.0):
 
 
 far = far_from_contacts(csv_orient, csv_points)
-print(f"orientations more than 2 km from the nearest surface point of their unit: {len(far)}")
+print(
+    f"orientations more than 2 km from the nearest surface point of their unit: {len(far)}")
 print(far["formation"].value_counts().to_dict())
 far.round(0)
 
@@ -447,14 +457,17 @@ def check_tables(orient_df, point_df, mapping, extent, near=1.0):
     report(not dup.any(), f"exact duplicate surface points: {int(dup.sum())}")
     pairs = cKDTree(point_df[["X", "Y", "Z"]].values).query_pairs(near)
     near_pairs = [(i, j) for i, j in pairs
-                  if not (point_df.iloc[i][["X", "Y", "Z"]] == point_df.iloc[j][["X", "Y", "Z"]]).all()]
-    report(not near_pairs, f"near-duplicate surface points (closer than {near} m): {len(near_pairs)}")
+                  if not (point_df.iloc[i][["X", "Y", "Z"]] == point_df.iloc[j][
+                      ["X", "Y", "Z"]]).all()]
+    report(not near_pairs,
+           f"near-duplicate surface points (closer than {near} m): {len(near_pairs)}")
     dup_o = orient_df.duplicated(subset=["X", "Y", "Z"], keep="first")
     report(not dup_o.any(), f"exact duplicate orientations: {int(dup_o.sum())}")
 
     x0, x1, y0, y1, z0, z1 = extent
     for label, df in (("surface points", point_df), ("orientations", orient_df)):
-        outside = ~(df["X"].between(x0, x1) & df["Y"].between(y0, y1) & df["Z"].between(z0, z1))
+        outside = ~(df["X"].between(x0, x1) & df["Y"].between(y0, y1) & df["Z"].between(
+            z0, z1))
         report(not outside.any(), f"{label} outside the extent: {int(outside.sum())}")
 
     for group, value in mapping.items():
@@ -513,7 +526,8 @@ bad_o = csv_orient.copy()
 bad_o.loc[bad_o.index[bad_o["formation"] == "TRIAS"][:3], "formation"] = "TRAIS"
 # pick the unflagged CARBO reading for which the strike mistake moves the pole the most
 carbo_idx = csv_orient.index[(csv_orient["formation"] == "CARBO")
-                             & ~csv_orient.index.isin(find_outliers(csv_orient, unit_names).index)]
+                             & ~csv_orient.index.isin(find_outliers(
+                                 csv_orient, unit_names).index)]
 carbo_mean = mean_pole(pole_vectors(csv_orient.loc[csv_orient["formation"] == "CARBO"]))
 trial = csv_orient.loc[carbo_idx].assign(azimuth=lambda d: (d["azimuth"] - 90) % 360)
 carbo_row = carbo_idx[np.argmax(angle_between(pole_vectors(trial), carbo_mean))]

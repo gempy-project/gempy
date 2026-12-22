@@ -89,7 +89,8 @@ except ImportError:
     use_gpu = False
 
 engine_config = gp.data.GemPyEngineConfig(
-    backend=gp.data.AvailableBackends.PYTORCH if use_gpu else gp.data.AvailableBackends.numpy,
+    backend=gp.data.AvailableBackends.PYTORCH if use_gpu
+    else gp.data.AvailableBackends.numpy,
     use_gpu=use_gpu,
     dtype="float64",
 )
@@ -113,7 +114,8 @@ def element(name, color, x, y, z, at, poles):
         G_x=poles[:, 0], G_y=poles[:, 1], G_z=poles[:, 2], names=name,
     )
     points = gp.data.SurfacePointsTable.from_arrays(
-        x=np.asarray(x, float), y=np.asarray(y, float), z=np.asarray(z, float), names=name
+        x=np.asarray(x, float), y=np.asarray(y, float), z=np.asarray(z, float),
+        names=name
     )
     return gp.data.StructuralElement(
         name=name, color=color, orientations=orientations, surface_points=points
@@ -143,10 +145,12 @@ def dyke_group(name, color, centre, azimuth, half_width, spacing, half_length=50
     for side in (-1, 1):
         for tt in (-0.8 * half_length, 0.0, 0.8 * half_length):
             at.append([centre[0] + tt * along[0] + side * half_width * across[0],
-                       centre[1] + tt * along[1] + side * half_width * across[1], 250.0])
+                       centre[1] + tt * along[1] + side * half_width * across[1],
+                       250.0])
             poles.append([-side * across[0], -side * across[1], 0.0])
     body = element(
-        name, color, np.concatenate(xs), np.concatenate(ys), np.concatenate(zs), at, poles
+        name, color, np.concatenate(xs), np.concatenate(ys), np.concatenate(zs), at,
+        poles
     )
     return gp.data.StructuralGroup(
         name=name + "_group", structural_relation=RELATION.ERODE, elements=[body]
@@ -161,14 +165,17 @@ def strata_group():
         name="strata",
         structural_relation=RELATION.ERODE,
         elements=[
-            element("upper", "#e5a03c", GX, GY, GX * 0 + 300.0, [(500, 500, 300)], [(0, 0, 1)]),
-            element("lower", "#a1c349", GX, GY, GX * 0 + 150.0, [(500, 500, 150)], [(0, 0, 1)]),
+            element("upper", "#e5a03c", GX, GY, GX * 0 + 300.0, [(500, 500, 300)],
+                    [(0, 0, 1)]),
+            element("lower", "#a1c349", GX, GY, GX * 0 + 150.0, [(500, 500, 150)],
+                    [(0, 0, 1)]),
         ],
     )
 
 
 def build(groups, name, refinement=5):
-    frame = gp.data.StructuralFrame(structural_groups=groups, color_gen=gp.data.ColorsGenerator())
+    frame = gp.data.StructuralFrame(structural_groups=groups,
+                                    color_gen=gp.data.ColorsGenerator())
     model = gp.create_geomodel(
         project_name=name, extent=EXTENT, refinement=refinement, structural_frame=frame
     )
@@ -180,7 +187,8 @@ def build(groups, name, refinement=5):
 
 def lith_block(model):
     grid = model.grid.regular_grid
-    return model.solutions.raw_arrays.lith_block.reshape(grid.resolution), grid.resolution
+    return model.solutions.raw_arrays.lith_block.reshape(
+        grid.resolution), grid.resolution
 
 
 def strike_fraction(model, unit_id=1):
@@ -294,7 +302,8 @@ gpv.plot_2d(dyke_40_dense, direction="z", position=250.0, show_boundaries=False)
 # %%
 slope = 0.1  # metres of rise per metre of x
 HALF = 40.0  # half-thickness of the sill in metres
-sx, sy = (a.ravel() for a in np.meshgrid(np.linspace(0, 1000, 9), np.linspace(0, 1000, 5)))
+sx, sy = (a.ravel() for a in np.meshgrid(
+    np.linspace(0, 1000, 9), np.linspace(0, 1000, 5)))
 mid = 150.0 + slope * sx
 normal = np.array([-slope, 0.0, 1.0]) / np.hypot(slope, 1.0)  # unit normal, pointing up
 ox, oy = (a.ravel() for a in np.meshgrid([250.0, 750.0], [250.0, 750.0]))

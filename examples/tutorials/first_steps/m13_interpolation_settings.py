@@ -53,7 +53,8 @@ def build(range_=None, sp_nugget=None, ori_nugget=None, tilt=-0.05):
 
     names = np.array(["upper"] * 7 + ["lower"] * 7)
     points = gp.data.SurfacePointsTable.from_arrays(
-        x=np.tile(X, 2), y=np.tile(Y, 2), z=np.concatenate([upper_z, lower_z]), names=names
+        x=np.tile(X, 2), y=np.tile(Y, 2), z=np.concatenate([upper_z, lower_z]),
+        names=names
     )
     orientations = gp.data.OrientationsTable.from_arrays(
         x=np.array([200.0, 200.0]), y=np.array([500.0, 500.0]),

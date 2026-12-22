@@ -140,7 +140,8 @@ fig, ax = plt.subplots()
 ax.imshow(hillshade, extent=extent_2d, cmap="gray", origin="upper")
 for name in order:
     sel = contacts["formation"] == name
-    ax.scatter(contacts.loc[sel, "X"], contacts.loc[sel, "Y"], s=5, color=colour_of[name])
+    ax.scatter(contacts.loc[sel, "X"], contacts.loc[sel, "Y"], s=5,
+               color=colour_of[name])
 ax.set_xlabel("X (m)")
 ax.set_ylabel("Y (m)")
 ax.set_title("Hillshade of the DEM with the 588 map2loop contacts")
@@ -233,7 +234,8 @@ contacts["Z"] = z_bilinear
 # overturned beds.
 
 # %%
-print("azimuth range:", orientations["azimuth"].min(), "to", orientations["azimuth"].max())
+print("azimuth range:", orientations["azimuth"].min(), "to",
+      orientations["azimuth"].max())
 print("dip range:    ", orientations["dip"].min(), "to", orientations["dip"].max())
 orientations.head()
 
@@ -256,7 +258,8 @@ o_nearest = np.array([v[0] for v in dem.sample(o_xy, masked=True)], dtype=float)
 orientations["Z"] = bilinear(o_xy, o_nearest)
 print("azimuth range after % 360:", orientations["azimuth"].min(), "to",
       orientations["azimuth"].max())
-orientations[orientations["formation"] == "Turee_Creek_Group"][["X", "Y", "azimuth", "dip"]]
+orientations[orientations["formation"] == "Turee_Creek_Group"][[
+    "X", "Y", "azimuth", "dip"]]
 
 # %%
 # The stratigraphy
@@ -327,7 +330,8 @@ geo_model = gp.create_geomodel(
 gp.map_stack_to_surfaces(geo_model, {"Turee_Creek_to_Bunjinah": tuple(order)})
 gp.set_topography_from_file(geo_model.grid, paths["dtm_rp.tif"],
                             crop_to_extent=[500000, 7490000, 545000, 7520000])
-gp.set_section_grid(geo_model.grid, {"N-S": ([522500, 7490000], [522500, 7520000], [200, 60])})
+gp.set_section_grid(geo_model.grid,
+                    {"N-S": ([522500, 7490000], [522500, 7520000], [200, 60])})
 
 # %%
 # ``set_section_grid`` adds a north-south section at x = 522500 m, 200 by 60 cells. Only the
@@ -349,7 +353,8 @@ except ImportError:
     use_gpu = False
 
 engine_config = gp.data.GemPyEngineConfig(
-    backend=gp.data.AvailableBackends.PYTORCH if use_gpu else gp.data.AvailableBackends.numpy,
+    backend=gp.data.AvailableBackends.PYTORCH if use_gpu
+    else gp.data.AvailableBackends.numpy,
     use_gpu=use_gpu, dtype="float64")
 print("Engine:", "PyTorch on the GPU" if use_gpu else "NumPy on the CPU")
 gp.compute_model(geo_model, engine_config=engine_config)
@@ -407,7 +412,8 @@ changes = np.array([len(np.unique(map_units[idx])) > 1 for idx in neighbours])
 print(f"contacts with a modelled unit change within 480 m: {changes.mean():.0%} "
       f"({changes.sum()} of {len(changes)})")
 
-by_formation = pd.Series(changes, index=contacts["formation"].values).groupby(level=0).mean()
+by_formation = pd.Series(changes,
+                         index=contacts["formation"].values).groupby(level=0).mean()
 print(by_formation.reindex(order).round(2).to_string())
 
 # %%
@@ -438,7 +444,8 @@ def installed_version(package):
         return "not installed"
 
 
-packages = ("gempy", "gempy_engine", "gempy_viewer", "pandas", "pooch", "rasterio", "scipy")
+packages = ("gempy", "gempy_engine", "gempy_viewer", "pandas", "pooch", "rasterio",
+            "scipy")
 pd.Series({name: installed_version(name) for name in packages}, name="version")
 
 # sphinx_gallery_thumbnail_number = 3

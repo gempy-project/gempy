@@ -157,7 +157,8 @@ fitted_orientation = dict(
     z=[shale["z_contact"].mean()],
     pole_vector=np.array([[-slope_x, -slope_y, 1.0]]),
 )
-horizontal_orientation = dict(fitted_orientation, pole_vector=np.array([[0.0, 0.0, 1.0]]))
+horizontal_orientation = dict(fitted_orientation,
+                              pole_vector=np.array([[0.0, 0.0, 1.0]]))
 
 # %%
 # Building the model
@@ -179,7 +180,8 @@ def build_model(orientation: dict, name: str) -> gp.data.GeoModel:
     )
     pole = orientation["pole_vector"]
     orientations = gp.data.OrientationsTable.from_arrays(
-        x=np.array(orientation["x"]), y=np.array(orientation["y"]), z=np.array(orientation["z"]),
+        x=np.array(orientation["x"]), y=np.array(orientation["y"]),
+        z=np.array(orientation["z"]),
         G_x=pole[:, 0], G_y=pole[:, 1], G_z=pole[:, 2],
         names=["Shale"],
         name_id_map={"Sandstone": 1, "Shale": 2, "Limestone": 3},
@@ -215,7 +217,8 @@ gp.compute_model(geo_model)
 # compare the ticks with the smooth contact lines between the blocks.
 
 # %%
-unit_colors = {el.name: el.color for el in geo_model.structural_frame.structural_elements}
+unit_colors = {el.name: el.color
+               for el in geo_model.structural_frame.structural_elements}
 unit_colors["Granite"] = geo_model.structural_frame.basement_color
 
 
@@ -227,7 +230,8 @@ def overlay_holes(ax, hole_ids, width=14):
             args = (collar["x"], collar["z"] - row.to, collar["z"] - row.from_)
             ax.vlines(*args, colors="black", linewidth=width + 3)  # outline
             ax.vlines(*args, colors=unit_colors[row.unit], linewidth=width)
-        for depth in intervals.loc[intervals["hole_id"] == hole].query("is_contact")["to"]:
+        for depth in intervals.loc[intervals["hole_id"] == hole].query("is_contact")[
+            "to"]:
             ax.hlines(collar["z"] - depth, collar["x"] - width, collar["x"] + width,
                       colors="black", linewidth=2)
         ax.text(collar["x"], collar["z"] + 8, hole, ha="center", va="bottom")

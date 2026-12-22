@@ -96,7 +96,8 @@ geo_model = gp.create_geomodel(
     extent=EXTENT,
     resolution=[50, 50, 50],
     refinement=4,
-    structural_frame=gp.data.StructuralFrame.from_data_tables(surface_points, orientations),
+    structural_frame=gp.data.StructuralFrame.from_data_tables(
+        surface_points, orientations),
 )
 gp.map_stack_to_surfaces(geo_model, {"strata": ("sandstone", "shale", "limestone")})
 gp.compute_model(geo_model, CONFIG)
@@ -217,7 +218,8 @@ cmap = ListedColormap([e.color for e in elements])
 y_index = int(np.floor((500.0 - ymin) / dy))
 fig, ax = plt.subplots()
 ax.imshow(
-    block[:, y_index, :].T, origin="lower", extent=[EXTENT[0], EXTENT[1], EXTENT[4], EXTENT[5]],
+    block[:, y_index, :].T, origin="lower",
+    extent=[EXTENT[0], EXTENT[1], EXTENT[4], EXTENT[5]],
     cmap=cmap, vmin=0.5, vmax=len(names) + 0.5, aspect="equal",
 )
 ax.scatter(query["x"], query["z"], c="black", s=20)
@@ -241,7 +243,8 @@ ax.legend(
 # %%
 cell_volume = dx * dy * dz
 counts = np.bincount(block.ravel(), minlength=len(names) + 1)[1:]
-exact = {  # thickness (m) times the 1000 x 1000 m footprint; the units do not leave the box
+# thickness (m) times the 1000 x 1000 m footprint; the units do not leave the box
+exact = {
     "sandstone": (EXTENT[5] - BOTTOMS["sandstone"]) * 1e6,
     "shale": (BOTTOMS["sandstone"] - BOTTOMS["shale"]) * 1e6,
     "limestone": (BOTTOMS["shale"] - BOTTOMS["limestone"]) * 1e6,
@@ -276,7 +279,8 @@ volumes["volume_m3"].sum()
 # %%
 well_x, well_y = 700.0, 300.0
 z_line = np.arange(EXTENT[5] - 0.5, EXTENT[4], -1.0)  # 499.5, 498.5, ... 0.5
-line = np.column_stack([np.full_like(z_line, well_x), np.full_like(z_line, well_y), z_line])
+line = np.column_stack([np.full_like(z_line, well_x), np.full_like(z_line, well_y),
+                        z_line])
 log = gp.compute_model_at(copy.deepcopy(geo_model), line, CONFIG).astype(int)
 
 # %%

@@ -102,7 +102,8 @@ lines = ["GOCAD TSurf 1", "HEADER {", "name:top_reservoir", "}",
 new_id = -np.ones(nx * ny, dtype=int)
 new_id[keep] = np.arange(keep.sum())
 for k in np.flatnonzero(keep):
-    lines.append(f"VRTX {new_id[k]} {xx.ravel()[k]:.2f} {yy.ravel()[k]:.2f} {-z_noisy[k]:.2f}")
+    lines.append(
+        f"VRTX {new_id[k]} {xx.ravel()[k]:.2f} {yy.ravel()[k]:.2f} {-z_noisy[k]:.2f}")
 for i in range(ny - 1):
     for j in range(nx - 1):
         a, b, c, d = vid[i, j], vid[i, j + 1], vid[i + 1, j], vid[i + 1, j + 1]
@@ -118,7 +119,8 @@ keep, z_noisy = holes_and_busts(xx.ravel(), yy.ravel(), zz.ravel())
 rows = [f"{x:.2f} {y:.2f} {z:.2f}" for x, y, z in
         zip(xx.ravel()[keep], yy.ravel()[keep], z_noisy[keep])]
 (OUT / "base_reservoir.xyz").write_text(
-    "# Base reservoir, interpreted picks (synthetic)\n# x y z\n" + "\n".join(rows) + "\n")
+    "# Base reservoir, interpreted picks (synthetic)\n# x y z\n" + "\n".join(rows)
+    + "\n")
 # sphinx_gallery_end_ignore
 
 print(f"Files are in a temporary folder: {OUT.name}")
@@ -334,7 +336,8 @@ plt.show()
 centres = [(456500, 6781500), (458750, 6783000), (461000, 6784500),
            (456500, 6784500), (461000, 6781500), (458750, 6785000)]
 xyz_top = top_dense[["X", "Y", "Z"]].to_numpy()
-subset = [np.flatnonzero((top_dense["X"] - cx) ** 2 + (top_dense["Y"] - cy) ** 2 < 400 ** 2)
+subset = [np.flatnonzero(
+    (top_dense["X"] - cx) ** 2 + (top_dense["Y"] - cy) ** 2 < 400 ** 2)
           for cx, cy in centres]
 orientations = gp.create_orientations_from_surface_points_coords(
     xyz_top, subset=subset, element_name="Top_Reservoir")

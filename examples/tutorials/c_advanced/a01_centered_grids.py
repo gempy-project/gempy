@@ -111,8 +111,10 @@ print("ratio between neighbors:", np.round(x_positive[1:] / x_positive[:-1], 2))
 
 # %%
 corners = np.concatenate([centers - left_edges, centers + right_edges])
-print("kernel x extent (m):", corners[:, 0].min().round(), "to", corners[:, 0].max().round())
-print("kernel z extent (m):", corners[:, 2].min().round(), "to", corners[:, 2].max().round())
+print("kernel x extent (m):", corners[:, 0].min().round(), "to",
+      corners[:, 0].max().round())
+print("kernel z extent (m):", corners[:, 2].min().round(), "to",
+      corners[:, 2].max().round())
 
 # %%
 # A slice through the device, in the x-z plane, shows the voxels themselves.
@@ -122,12 +124,15 @@ on_slice = np.isclose(centers[:, 1], 0)
 boxes = []
 for c, le, re in zip(centers[on_slice], left_edges[on_slice], right_edges[on_slice]):
     x0, x1 = c[0] - le[0], c[0] + re[0]
-    z_top, z_bottom = c[2] - le[2], c[2] + re[2]  # z edges are negative: top is c - left
+    # z edges are negative: top is c - left
+    z_top, z_bottom = c[2] - le[2], c[2] + re[2]
     boxes.append(Rectangle((x0, z_bottom), x1 - x0, z_top - z_bottom))
 
 fig, axes = plt.subplots(1, 2)
 for ax, lim in zip(axes, [1500, 150]):
-    ax.add_collection(PatchCollection(boxes, facecolor="none", edgecolor=plt.rcParams["axes.edgecolor"], linewidth=.6))
+    ax.add_collection(PatchCollection(
+        boxes, facecolor="none", edgecolor=plt.rcParams["axes.edgecolor"],
+        linewidth=.6))
     ax.plot(0, 0, "^", markersize=10, label="device")
     ax.set_xlim(-lim, lim)
     ax.set_ylim(-lim * 1.1, lim * .1)
@@ -240,7 +245,8 @@ ax2.set_ylabel("share of total |tz|")
 plt.show()
 for share in (.5, .9):
     d_share = distance[order][np.searchsorted(cumulative, share)]
-    print(f"{share:.0%} of the signal comes from voxels within {d_share / radius:.2f} x radius")
+    print(
+        f"{share:.0%} of the signal comes from voxels within {d_share / radius:.2f} x radius")
 
 # %%
 # Single voxels weigh more the farther away they are (left panel), because they are

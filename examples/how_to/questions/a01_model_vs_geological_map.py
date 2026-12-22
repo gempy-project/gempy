@@ -100,7 +100,8 @@ gx, gy = np.meshgrid(xc, yc, indexing="ij")  # (nx, ny)
 # the ground: hills, a valley along a line, and 1 m of roughness
 dist_valley = (gy - Y0 - 0.6 * (gx - X0) - 300) / np.hypot(0.6, 1.0)
 noise = gaussian_filter(rng.normal(size=(NX, NY)), 3)
-ground = (250 + 70 * np.sin(2 * np.pi * (gx - X0) / 3200) * np.cos(2 * np.pi * (gy - Y0) / 4200)
+ground = (250 + 70 * np.sin(2 * np.pi * (gx - X0) / 3200) * np.cos(
+    2 * np.pi * (gy - Y0) / 4200)
           - 45 * np.exp(-(dist_valley / 150) ** 2) + noise / noise.std())
 
 
@@ -109,7 +110,8 @@ def truth_surface(c, x, y, shift=0.0):
     dx, dy = x - 432000.0, y - 5611500.0
     across = (dx - dy) * np.sqrt(0.5)
     along = (dx + dy) * np.sqrt(0.5)
-    return c + 120 * np.cos(2 * np.pi * across / 2600) - np.tan(np.radians(8)) * along + shift
+    return c + 120 * np.cos(2 * np.pi * across / 2600) - np.tan(np.radians(
+        8)) * along + shift
 
 
 BASES = [200, 120, 80]  # bottom of upper_sandstone, marl, limestone
@@ -126,7 +128,8 @@ mapped[np.exp(-(dist_valley / 150) ** 2) > 0.6] = ALLUVIUM
 
 # the DEM: rasterio wants rows from north to south
 transform = from_origin(X0, Y0 + NY * CELL, CELL, CELL)
-with rasterio.open(DATA_DIR / "dem.tif", "w", driver="GTiff", height=NY, width=NX, count=1,
+with rasterio.open(DATA_DIR / "dem.tif", "w", driver="GTiff", height=NY, width=NX,
+                   count=1,
                    dtype="float32", crs="EPSG:25832", transform=transform) as dst:
     dst.write(ground.T[::-1].astype("float32"), 1)
 
@@ -137,7 +140,8 @@ records = [(shape(g), int(v)) for g, v in rasterio.features.shapes(
 bedrock = [shapely.union_all([g for g, v in records if v == k]) for k in range(1, 5)]
 bedrock = list(shapely.coverage_simplify(bedrock, 10.0))
 bedrock = [shapely.MultiPolygon([p for p in (g.geoms if hasattr(g, "geoms") else [g])
-                                 if p.area >= 2 * CELL ** 2]).buffer(0) for g in bedrock]
+                                 if p.area >= 2 * CELL ** 2]).buffer(0)
+                                 for g in bedrock]
 alluvium = shapely.union_all([shape(g) for g, v in rasterio.features.shapes(
     label_raster, mask=label_raster == ALLUVIUM, transform=transform)]).simplify(10.0)
 
@@ -147,7 +151,8 @@ for i in range(4):
     for j in range(i + 1, 4):
         shared = bedrock[i].boundary.intersection(bedrock[j].boundary)
         shared = shapely.line_merge(shapely.union_all(
-            [g for g in getattr(shared, "geoms", [shared]) if g.geom_type.endswith("LineString")]))
+            [g for g in getattr(shared, "geoms", [shared]) if g.geom_type.endswith(
+                "LineString")]))
         if not shared.is_empty:
             contact_lines.append((UNITS[i], shared.difference(alluvium)))
 
@@ -160,11 +165,13 @@ layer.to_file(DATA_DIR / "mapped_geology.gpkg", layer="units", driver="GPKG")
 def dem_at(x, y):
     """Bilinear ground elevation at points (x, y)."""
     from scipy.interpolate import RegularGridInterpolator
-    return RegularGridInterpolator((xc, yc), ground, bounds_error=False, fill_value=None)((x, y))
+    return RegularGridInterpolator((xc, yc), ground, bounds_error=False,
+                                   fill_value=None)((x, y))
 
 
 rows = []
-for unit, line in contact_lines:  # every 50 m, north only, formation = unit above the contact
+# every 50 m, north only, formation = unit above the contact
+for unit, line in contact_lines:
     for part in getattr(line, "geoms", [line]):
         for d in np.arange(0, part.length, 50.0):
             p = part.interpolate(d)
@@ -181,14 +188,17 @@ while n_read < 14:
     if mapped[i, j] in (0, ALLUVIUM):
         continue
     h = 1.0
-    gxs = (truth_surface(0, xc[i] + h, yc[j]) - truth_surface(0, xc[i] - h, yc[j])) / (2 * h)
-    gys = (truth_surface(0, xc[i], yc[j] + h) - truth_surface(0, xc[i], yc[j] - h)) / (2 * h)
+    gxs = (truth_surface(0, xc[i] + h, yc[j]) - truth_surface(0, xc[i] - h, yc[j])) / (
+        2 * h)
+    gys = (truth_surface(0, xc[i], yc[j] + h) - truth_surface(0, xc[i], yc[j] - h)) / (
+        2 * h)
     azimuth = np.degrees(np.arctan2(-gxs, -gys)) % 360  # steepest descent
     dip = np.degrees(np.arctan(np.hypot(gxs, gys)))
     readings.append((xc[i], yc[j], ground[i, j], (azimuth + rng.normal(0, 4)) % 360,
                      abs(dip + rng.normal(0, 4)), 1, UNITS[mapped[i, j] - 1]))
     n_read += 1
-pd.DataFrame(readings, columns=["X", "Y", "Z", "azimuth", "dip", "polarity", "formation"]
+pd.DataFrame(readings,
+             columns=["X", "Y", "Z", "azimuth", "dip", "polarity", "formation"]
              ).round(1).to_csv(DATA_DIR / "structure.csv", index=False)
 # sphinx_gallery_end_ignore
 
@@ -258,11 +268,13 @@ name_id_map = {"upper_sandstone": 1, "marl": 2, "limestone": 3}
 
 alpha, delta = np.radians(structure["azimuth"]), np.radians(structure["dip"])
 polarity = structure["polarity"]
-grads = np.c_[np.sin(delta) * np.sin(alpha), np.sin(delta) * np.cos(alpha), np.cos(delta)]
+grads = np.c_[np.sin(delta) * np.sin(alpha), np.sin(delta) * np.cos(alpha),
+              np.cos(delta)]
 grads = grads * polarity.to_numpy()[:, None]
 
 orientations = gp.data.OrientationsTable.from_arrays(
-    x=structure["X"].to_numpy(), y=structure["Y"].to_numpy(), z=structure["Z"].to_numpy(),
+    x=structure["X"].to_numpy(), y=structure["Y"].to_numpy(),
+    z=structure["Z"].to_numpy(),
     G_x=grads[:, 0], G_y=grads[:, 1], G_z=grads[:, 2],
     names=structure["formation"].to_numpy(), name_id_map=name_id_map)
 
@@ -295,7 +307,8 @@ frame = gp.data.StructuralFrame(
         elements=[
             element("upper_sandstone", "#e5a03c", orientations),
             element("marl", "#a1c349", gp.data.OrientationsTable.initialize_empty()),
-            element("limestone", "#6e9fc9", gp.data.OrientationsTable.initialize_empty()),
+            element("limestone", "#6e9fc9",
+                    gp.data.OrientationsTable.initialize_empty()),
         ],
         structural_relation=gp.data.StackRelationType.ERODE)],
     color_gen=gp.data.ColorsGenerator())
@@ -334,8 +347,10 @@ gpv.plot_2d(geo_model, section_names=["topography"], show_boundaries=False)
 # %%
 topo = geo_model.grid.topography.values_2d  # (nx, ny, 3): x, y, z of each cell centre
 elevation = dem.read(1)
-print("Model topography grid:", topo.shape[:2], " DEM raster (rows, cols):", elevation.shape)
-print("Elevations agree after .T[:, ::-1]:", np.allclose(topo[..., 2], elevation.T[:, ::-1], atol=1e-3))
+print("Model topography grid:", topo.shape[:2], " DEM raster (rows, cols):",
+      elevation.shape)
+print("Elevations agree after .T[:, ::-1]:",
+      np.allclose(topo[..., 2], elevation.T[:, ::-1], atol=1e-3))
 
 model_ids = np.rint(geo_model.solutions.raw_arrays.geological_map).astype(int)
 model_ids = model_ids.reshape(topo.shape[:2])
@@ -381,7 +396,8 @@ for ax in axes:
     ax.ticklabel_format(style="plain", useOffset=False)
     ax.tick_params(axis="x", rotation=30)
 from matplotlib.patches import Patch
-axes[1].legend(handles=[Patch(facecolor=c, edgecolor="k", label=n) for c, n in zip(unit_colors, names)],
+axes[1].legend(handles=[Patch(facecolor=c, edgecolor="k", label=n) for c,
+                        n in zip(unit_colors, names)],
                loc="center left", bbox_to_anchor=(1.02, 0.5))
 
 # %%
@@ -403,7 +419,8 @@ axes[1].legend(handles=[Patch(facecolor=c, edgecolor="k", label=n) for c, n in z
 yy = topo[..., 1]
 bedrock_mask = (mapped_ids >= 1) & (mapped_ids <= 4)
 north = yy > 5611200
-print(f"Alluvium: {np.mean(mapped_ids == 9):.1%} of the map, left out of the comparison")
+print(
+    f"Alluvium: {np.mean(mapped_ids == 9):.1%} of the map, left out of the comparison")
 for label, area in [("north (contacts used)", north), ("south (blind test)", ~north)]:
     sel = bedrock_mask & area
     agree = np.mean(model_ids[sel] == mapped_ids[sel])
@@ -452,7 +469,8 @@ for i in range(len(gdf)):
 
 fig, ax = plt.subplots()
 ax.set_facecolor("#c8c8c8")  # alluvium and uncovered cells
-image = ax.imshow(misfit.T, origin="lower", extent=extent_xy, cmap=plt.get_cmap("RdBu", 7),
+image = ax.imshow(misfit.T, origin="lower", extent=extent_xy,
+                  cmap=plt.get_cmap("RdBu", 7),
                   norm=BoundaryNorm(np.arange(-3.5, 4.5), 7))
 for _, line in mapped_contacts:
     for part in getattr(line, "geoms", [line]):
@@ -508,11 +526,13 @@ for pair, line in mapped_contacts:
             p = part.interpolate(d)
             i, j = int((p.x - left) // dem.res[0]), int((p.y - bottom) // dem.res[1])
             if 0 <= i < model_ids.shape[0] and 0 <= j < model_ids.shape[1]:
-                samples.append((" / ".join(sorted(pair)), p.x, p.y, distances[pair][i, j]))
+                samples.append((
+                    " / ".join(sorted(pair)), p.x, p.y, distances[pair][i, j]))
 samples = pd.DataFrame(samples, columns=["contact", "x", "y", "distance"])
 samples["area"] = np.where(samples["y"] > 5611200, "north", "south")
 print("Mapped contact samples:", len(samples))
-print("Samples whose contact pair is absent from the model:", int(np.isinf(samples["distance"]).sum()))
+print("Samples whose contact pair is absent from the model:",
+      int(np.isinf(samples["distance"]).sum()))
 
 # %%
 summary = samples.groupby(["area", "contact"])["distance"].agg(
@@ -536,7 +556,9 @@ axes[0].set_xlabel("distance to modelled contact (m)")
 axes[0].set_ylabel("samples")
 axes[0].legend()
 axes[0].set_title("Distance by area")
-points = axes[1].scatter(samples["x"], samples["y"], c=samples["distance"].replace(np.inf, np.nan), s=8, cmap="viridis")
+points = axes[1].scatter(samples["x"], samples["y"],
+                         c=samples["distance"].replace(np.inf, np.nan), s=8,
+                         cmap="viridis")
 axes[1].axhline(5611200, color="k", ls="--", lw=1)
 axes[1].set_aspect("equal")
 axes[1].ticklabel_format(style="plain", useOffset=False)

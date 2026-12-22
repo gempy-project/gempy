@@ -75,9 +75,12 @@ rng = np.random.default_rng(42)
 cx = 512000 + 10 * (np.arange(260) + 0.5)
 cy = 5403000 - 10 * (np.arange(100) + 0.5)
 gx, gy = np.meshgrid(cx, cy)
-dem_values = (400 + 110 * np.exp(-((gx - 512900) / 450) ** 2) - 35 * np.exp(-((gx - 513800) / 120) ** 2)
-              + 0.02 * (gy - 5402500) + gaussian_filter(rng.normal(size=gx.shape), 3) * 1.5).astype("float32")
-with rasterio.open(data_dir / "dem.tif", "w", driver="GTiff", height=100, width=260, count=1,
+dem_values = (400 + 110 * np.exp(-((gx - 512900) / 450) ** 2) - 35 * np.exp(
+    -((gx - 513800) / 120) ** 2)
+              + 0.02 * (gy - 5402500)
+              + gaussian_filter(rng.normal(size=gx.shape), 3) * 1.5).astype("float32")
+with rasterio.open(data_dir / "dem.tif", "w", driver="GTiff", height=100, width=260,
+                   count=1,
                    dtype="float32", crs="EPSG:25832",
                    transform=from_origin(512000, 5403000, 10, 10)) as dst:
     dst.write(dem_values, 1)
@@ -94,27 +97,33 @@ thickness_noise = rng.normal(size=60)
 
 
 def rockhead_depth(x):
-    return (3 + 4 * (1 + np.sin((x - 512000) / 180)) + 25 * np.exp(-((x - 513800) / 150) ** 2)
+    return (3 + 4 * (1 + np.sin((x - 512000) / 180)) + 25 * np.exp(
+        -((x - 513800) / 150) ** 2)
             + np.interp(x, np.linspace(512000, 514600, 60), thickness_noise))
 
 
 # bedrock: three units dipping 18 deg towards 135, normal fault F1 (strike 020, dip 70 ESE, 40 m throw)
 dip_f, dipdir_f = np.radians(70), np.radians(110)
-n_fault = np.array([np.sin(dip_f) * np.sin(dipdir_f), np.sin(dip_f) * np.cos(dipdir_f), np.cos(dip_f)])
+n_fault = np.array([np.sin(dip_f) * np.sin(dipdir_f), np.sin(dip_f) * np.cos(dipdir_f),
+                    np.cos(dip_f)])
 fault_origin = np.array([513494.0, 5402622.0, 395.0])
 THROW = 40.0
 dip_b, dipdir_b = np.radians(18), np.radians(135)
-n_bed = np.array([np.sin(dip_b) * np.sin(dipdir_b), np.sin(dip_b) * np.cos(dipdir_b), np.cos(dip_b)])
-bottoms = {"sandstone": 460.0, "mudstone": 425.0, "limestone": 345.0}   # at (513000, 5402500)
+n_bed = np.array([np.sin(dip_b) * np.sin(dipdir_b), np.sin(dip_b) * np.cos(dipdir_b),
+                  np.cos(dip_b)])
+# at (513000, 5402500)
+bottoms = {"sandstone": 460.0, "mudstone": 425.0, "limestone": 345.0}
 
 
 def fault_side(x, y, z):
     """Positive on the hanging wall (east) of F1."""
-    return n_fault[0] * (x - fault_origin[0]) + n_fault[1] * (y - fault_origin[1]) + n_fault[2] * (z - fault_origin[2])
+    return n_fault[0] * (x - fault_origin[0]) + n_fault[1] * (y - fault_origin[
+        1]) + n_fault[2] * (z - fault_origin[2])
 
 
 def bedrock_unit(x, y, z):
-    z_ref = np.where(fault_side(x, y, z) > 0, z + THROW, z)          # the hanging wall is 40 m lower
+    # the hanging wall is 40 m lower
+    z_ref = np.where(fault_side(x, y, z) > 0, z + THROW, z)
     height = z_ref + (n_bed[0] * (x - 513000) + n_bed[1] * (y - 5402500)) / n_bed[2]
     unit = np.full(np.shape(x), "basement", dtype=object)
     for name in ("limestone", "mudstone", "sandstone"):
@@ -125,7 +134,8 @@ def bedrock_unit(x, y, z):
 def true_unit(x, y, z):
     """The unit at x, y, z: 'air', 'superficial_deposits', a bedrock unit or 'basement'."""
     x, y, z = (np.asarray(v, float) for v in (x, y, z))
-    unit = np.where(z > ground(x, y) - rockhead_depth(x), "superficial_deposits", bedrock_unit(x, y, z))
+    unit = np.where(z > ground(x, y) - rockhead_depth(x), "superficial_deposits",
+                    bedrock_unit(x, y, z))
     return np.where(z > ground(x, y), "air", unit)
 
 
@@ -154,13 +164,16 @@ for k, ch in enumerate(np.linspace(80, route.length - 80, 14)):
     units = true_unit(np.full(zz.shape, x), np.full(zz.shape, y), zz - 0.05)
     first = np.r_[0, np.nonzero(units[1:] != units[:-1])[0] + 1]
     bottoms_m = np.r_[z - zz[first[1:]], z - z_end]
-    bottoms_m[:-1] += rng.normal(0, 0.3, len(bottoms_m) - 1)          # logging error on each contact
+    # logging error on each contact
+    bottoms_m[:-1] += rng.normal(0, 0.3, len(bottoms_m) - 1)
     top_m = 0.0
     for i, bottom_m in zip(first, bottoms_m):
         log_rows.append((name, round(top_m, 2), round(bottom_m, 2), units[i]))
         top_m = round(bottom_m, 2)
-pd.DataFrame(collar_rows, columns=["hole_id", "x", "y", "z"]).to_csv(data_dir / "boreholes_collars.csv", index=False)
-pd.DataFrame(log_rows, columns=["hole_id", "from_m", "to_m", "unit"]).to_csv(data_dir / "boreholes_logs.csv", index=False)
+pd.DataFrame(collar_rows, columns=["hole_id", "x", "y", "z"]).to_csv(
+    data_dir / "boreholes_collars.csv", index=False)
+pd.DataFrame(log_rows, columns=["hole_id", "from_m", "to_m", "unit"]).to_csv(
+    data_dir / "boreholes_logs.csv", index=False)
 
 # 10 bedding measurements on bedrock outcrops, 135/18 with 4 degrees of scatter
 bedding_rows = []
@@ -171,9 +184,11 @@ while len(bedding_rows) < 10:
     z = float(ground(x, y))
     unit = str(bedrock_unit(x, y, z - 0.5))
     if unit != "basement":
-        bedding_rows.append((round(x, 1), round(y, 1), round(z, 1), round(135 + rng.normal(0, 4), 1),
+        bedding_rows.append((
+            round(x, 1), round(y, 1), round(z, 1), round(135 + rng.normal(0, 4), 1),
                              round(18 + rng.normal(0, 4), 1), unit))
-pd.DataFrame(bedding_rows, columns=["x", "y", "z", "dip_direction", "dip", "unit"]).to_csv(
+pd.DataFrame(bedding_rows,
+             columns=["x", "y", "z", "dip_direction", "dip", "unit"]).to_csv(
     data_dir / "bedding.csv", index=False)
 
 # fault F1: six mapped trace points on the ground, two dip measurements (110/70)
@@ -181,13 +196,17 @@ strike = np.array([np.sin(np.radians(20)), np.cos(np.radians(20))])
 trace = []
 for t in np.linspace(-380, 380, 6):
     xy, z = fault_origin[:2] + t * strike, fault_origin[2]
-    for _ in range(30):                                           # find where the plane meets the ground
-        xy = fault_origin[:2] + t * strike - n_fault[2] * (z - fault_origin[2]) * n_fault[:2] / (n_fault[:2] @ n_fault[:2])
+    # find where the plane meets the ground
+    for _ in range(30):
+        xy = fault_origin[:2] + t * strike - n_fault[2] * (z - fault_origin[
+            2]) * n_fault[:2] / (n_fault[:2] @ n_fault[:2])
         z = float(ground(*xy))
     trace.append((round(xy[0], 1), round(xy[1], 1), round(z, 1)))
 fault_rows = [(*p, np.nan, np.nan, "trace") for p in trace]
-fault_rows += [(*trace[1], 110.0, 70.0, "measurement"), (*trace[4], 110.0, 70.0, "measurement")]
-pd.DataFrame(fault_rows, columns=["x", "y", "z", "dip_direction", "dip", "kind"]).to_csv(
+fault_rows += [(*trace[1], 110.0, 70.0, "measurement"),
+               (*trace[4], 110.0, 70.0, "measurement")]
+pd.DataFrame(fault_rows,
+             columns=["x", "y", "z", "dip_direction", "dip", "kind"]).to_csv(
     data_dir / "fault.csv", index=False)
 # sphinx_gallery_end_ignore
 
@@ -200,12 +219,15 @@ pd.DataFrame(fault_rows, columns=["x", "y", "z", "dip_direction", "dip", "kind"]
 # %%
 centreline = gpd.read_file(data_dir / "alignment.gpkg", layer="centreline")
 route_line = centreline.geometry.iloc[0]
-print(centreline[["name"]].assign(length_m=round(route_line.length, 1), crs=str(centreline.crs)).to_string(index=False))
+print(centreline[["name"]].assign(
+    length_m=round(route_line.length, 1),
+    crs=str(centreline.crs)).to_string(index=False))
 
 with rasterio.open(data_dir / "dem.tif") as dem:
     print("DEM cells:", dem.shape, "cell size:", dem.res, "bounds:", tuple(dem.bounds))
     dem_elevation = dem.read(1)
-print("ground elevation:", dem_elevation.min().round(1), "to", dem_elevation.max().round(1), "m")
+print("ground elevation:", dem_elevation.min().round(1), "to",
+      dem_elevation.max().round(1), "m")
 
 collars = pd.read_csv(data_dir / "boreholes_collars.csv")
 logs = pd.read_csv(data_dir / "boreholes_logs.csv")
@@ -245,7 +267,8 @@ logs["z_bottom"] = logs["z"] - logs["to_m"]
 
 is_rockhead = logs["unit"] == "superficial_deposits"
 is_bedrock_contact = ~is_rockhead & logs["next_unit"].notna()
-contacts = logs[is_rockhead | is_bedrock_contact][["hole_id", "x", "y", "z_bottom", "unit"]]
+contacts = logs[is_rockhead | is_bedrock_contact][[
+    "hole_id", "x", "y", "z_bottom", "unit"]]
 contacts = contacts.rename(columns={"z_bottom": "z"})
 contacts.groupby("unit").size().rename("surface points")
 
@@ -261,15 +284,18 @@ contacts.groupby("unit").size().rename("surface points")
 # %%
 def pole_vector(dip_direction, dip):
     alpha, delta = np.radians(dip_direction), np.radians(dip)
-    return np.column_stack([np.sin(delta) * np.sin(alpha), np.sin(delta) * np.cos(alpha), np.cos(delta)])
+    return np.column_stack([
+        np.sin(delta) * np.sin(alpha), np.sin(delta) * np.cos(alpha), np.cos(delta)])
 
 
 fault_pole = pole_vector(110.0, 70.0)[0]
-fault_point = fault.loc[fault["kind"] == "measurement", ["x", "y", "z"]].iloc[0].to_numpy(float)
+fault_point = fault.loc[fault["kind"] == "measurement",
+                        ["x", "y", "z"]].iloc[0].to_numpy(float)
 bedrock_contacts = contacts[contacts["unit"] != "superficial_deposits"].copy()
 bedrock_contacts["signed_distance_m"] = (
     (bedrock_contacts[["x", "y", "z"]].to_numpy() - fault_point) @ fault_pole).round(0)
-bedrock_contacts["side"] = np.where(bedrock_contacts["signed_distance_m"] > 0, "east", "west")
+bedrock_contacts["side"] = np.where(bedrock_contacts["signed_distance_m"] > 0, "east",
+                                    "west")
 bedrock_contacts.groupby(["unit", "side"])["hole_id"].apply(lambda s: ", ".join(s))
 
 # %%
@@ -294,16 +320,19 @@ bedrock_contacts.groupby(["unit", "side"])["hole_id"].apply(lambda s: ", ".join(
 fault_trace = fault[fault["kind"] == "trace"]
 fault_dips = fault[fault["kind"] == "measurement"]
 flat = route_line.interpolate(2000)          # chainage 2000 m, on the flat plateau
-flat_ground = float(dem_elevation[int((5403000 - flat.y) // 10), int((flat.x - 512000) // 10)])
+flat_ground = float(dem_elevation[
+    int((5403000 - flat.y) // 10), int((flat.x - 512000) // 10)])
 
 orientation_rows = pd.concat([
     bedding[["x", "y", "z", "dip_direction", "dip", "unit"]],
     fault_dips[["x", "y", "z", "dip_direction", "dip"]].assign(unit="fault_F1"),
-    pd.DataFrame({"x": [flat.x], "y": [flat.y], "z": [flat_ground - 10], "dip_direction": [0.0],
+    pd.DataFrame({"x": [flat.x], "y": [flat.y], "z": [flat_ground - 10],
+                  "dip_direction": [0.0],
                   "dip": [0.0], "unit": ["superficial_deposits"]}),
 ], ignore_index=True)
 G = pole_vector(orientation_rows["dip_direction"], orientation_rows["dip"])
-orientation_rows.assign(G_x=G[:, 0].round(3), G_y=G[:, 1].round(3), G_z=G[:, 2].round(3)).tail(4)
+orientation_rows.assign(G_x=G[:, 0].round(3), G_y=G[:, 1].round(3),
+                        G_z=G[:, 2].round(3)).tail(4)
 
 # %%
 # Building the model
@@ -318,12 +347,15 @@ orientation_rows.assign(G_x=G[:, 0].round(3), G_y=G[:, 1].round(3), G_z=G[:, 2].
 # 3. ``Bedrock``: sandstone, mudstone and limestone, over the automatic basement.
 
 # %%
-unit_ids = {"superficial_deposits": 1, "fault_F1": 2, "sandstone": 3, "mudstone": 4, "limestone": 5}
+unit_ids = {"superficial_deposits": 1, "fault_F1": 2, "sandstone": 3, "mudstone": 4,
+            "limestone": 5}
 fault_points = fault_trace[["x", "y", "z"]].assign(unit="fault_F1")
-all_points = pd.concat([contacts[["x", "y", "z", "unit"]], fault_points], ignore_index=True)
+all_points = pd.concat([contacts[["x", "y", "z", "unit"]], fault_points],
+                       ignore_index=True)
 
 surface_points = gp.data.SurfacePointsTable.from_arrays(
-    x=all_points["x"].to_numpy(), y=all_points["y"].to_numpy(), z=all_points["z"].to_numpy(),
+    x=all_points["x"].to_numpy(), y=all_points["y"].to_numpy(),
+    z=all_points["z"].to_numpy(),
     names=all_points["unit"].to_numpy(), name_id_map=unit_ids)
 orientations = gp.data.OrientationsTable.from_arrays(
     x=orientation_rows["x"].to_numpy(), y=orientation_rows["y"].to_numpy(),
@@ -358,7 +390,8 @@ gp.set_fault_relation(geo_model.structural_frame, np.array([[0, 0, 0],
                                                             [0, 0, 1],
                                                             [0, 0, 0]]))
 group_names = [group.name for group in geo_model.structural_frame.structural_groups]
-pd.DataFrame(geo_model.structural_frame.fault_relations, index=group_names, columns=group_names)
+pd.DataFrame(geo_model.structural_frame.fault_relations, index=group_names,
+             columns=group_names)
 
 # %%
 # Stations and one computation
@@ -385,19 +418,23 @@ chainage = np.arange(0, route_line.length, step)
 stations = [route_line.interpolate(d) for d in chainage]
 sx = np.array([p.x for p in stations])
 sy = np.array([p.y for p in stations])
-station_ground = np.array([dem_elevation[int((5403000 - y) // 10), int((x - 512000) // 10)] for x, y in zip(sx, sy)])
+station_ground = np.array([
+    dem_elevation[int((5403000 - y) // 10), int((x - 512000) // 10)] for x,
+    y in zip(sx, sy)])
 invert = invert_at(chainage)
 crown = invert + tunnel_height
 z_levels = np.arange(250, 540.1, 2.0)
 z_hole = np.arange(250, 540.1, 0.5)
 
 segments = {
-    "long_section": np.column_stack([np.repeat(sx, len(z_levels)), np.repeat(sy, len(z_levels)),
+    "long_section": np.column_stack([
+        np.repeat(sx, len(z_levels)), np.repeat(sy, len(z_levels)),
                                      np.tile(z_levels, len(chainage))]),
     "axis": np.column_stack([sx, sy, invert + tunnel_height / 2]),
     "crown": np.column_stack([sx, sy, crown]),
     "invert": np.column_stack([sx, sy, invert]),
-    "holes": np.column_stack([np.repeat(collars["x"], len(z_hole)), np.repeat(collars["y"], len(z_hole)),
+    "holes": np.column_stack([
+        np.repeat(collars["x"], len(z_hole)), np.repeat(collars["y"], len(z_hole)),
                               np.tile(z_hole, len(collars))]),
 }
 gp.set_custom_grid(geo_model.grid, segments)
@@ -419,7 +456,8 @@ solutions = gp.compute_model(geo_model)
 # basement.
 
 # %%
-custom_ids = geo_model.grid.custom_grid.split(np.rint(solutions.raw_arrays.custom).astype(int))
+custom_ids = geo_model.grid.custom_grid.split(np.rint(
+    solutions.raw_arrays.custom).astype(int))
 long_section = custom_ids["long_section"].reshape(len(chainage), len(z_levels))
 axis_id, crown_id = custom_ids["axis"], custom_ids["crown"]
 holes_ids = custom_ids["holes"].reshape(len(collars), len(z_hole))
@@ -439,7 +477,8 @@ print(id_names)
 # %%
 def rockhead_elevation(ids, levels):
     """Rockhead of each column of ids (columns along the last axis, levels ascending)."""
-    in_rock = ids >= 3                      # ids 1 and 2 are superficial deposits and the fault
+    # ids 1 and 2 are superficial deposits and the fault
+    in_rock = ids >= 3
     top = in_rock.shape[-1] - 1 - np.argmax(in_rock[..., ::-1], axis=-1)
     half_step = (levels[1] - levels[0]) / 2
     return np.where(in_rock.any(axis=-1), levels[top] + half_step, np.nan)
@@ -485,30 +524,38 @@ section = np.ma.masked_where(~below_ground, long_section)
 
 near = collars.assign(
     ch=[route_line.project(Point(x, y)) for x, y in zip(collars["x"], collars["y"])],
-    dist=[route_line.distance(Point(x, y)) for x, y in zip(collars["x"], collars["y"])]).query("dist <= 50")
+    dist=[route_line.distance(Point(x, y)) for x,
+          y in zip(collars["x"], collars["y"])]).query("dist <= 50")
 name_to_color = {name: id_colors[k] for k, name in id_names.items()}
 
 fig, ax = plt.subplots()
 ax.pcolormesh(chainage, z_levels, section.T, cmap=cmap, norm=norm, shading="nearest")
 ax.plot(chainage, station_ground, color="black", linewidth=1.2, label="ground (DEM)")
-ax.plot(chainage, rockhead, color="white", linewidth=1.5, linestyle="-", label="rockhead (model)",
+ax.plot(chainage, rockhead, color="white", linewidth=1.5, linestyle="-",
+        label="rockhead (model)",
         path_effects=[pe.withStroke(linewidth=3, foreground="black")])
-ax.fill_between(chainage, invert, crown, facecolor="none", edgecolor="black", linewidth=1.5, hatch="///",
+ax.fill_between(chainage, invert, crown, facecolor="none", edgecolor="black",
+                linewidth=1.5, hatch="///",
                 label="tunnel")
 for hole in near.itertuples():
     for row in logs[logs["hole_id"] == hole.hole_id].itertuples():
-        ax.vlines(hole.ch, hole.z - row.to_m, hole.z - row.from_m, colors="black", linewidth=9)
-        ax.vlines(hole.ch, hole.z - row.to_m, hole.z - row.from_m, colors=name_to_color[row.unit], linewidth=6)
+        ax.vlines(hole.ch, hole.z - row.to_m, hole.z - row.from_m, colors="black",
+                  linewidth=9)
+        ax.vlines(hole.ch, hole.z - row.to_m, hole.z - row.from_m,
+                  colors=name_to_color[row.unit], linewidth=6)
     ax.text(hole.ch, hole.z + 6, hole.hole_id, rotation=90, ha="center", va="bottom")
-ax.axvline(fault_chainage, color="black", linestyle="--", linewidth=1)   # where the axis meets F1
-ax.text(fault_chainage - 15, 536, f"fault F1, ch {fault_chainage:.0f} m", va="top", ha="right")
+# where the axis meets F1
+ax.axvline(fault_chainage, color="black", linestyle="--", linewidth=1)
+ax.text(fault_chainage - 15, 536, f"fault F1, ch {fault_chainage:.0f} m", va="top",
+        ha="right")
 ax.set_xlabel("chainage (m)")
 ax.set_ylabel("elevation (m)")
 ax.set_ylim(250, 540)
 ax.set_xlim(0, route_line.length)
 legend_units = [plt.Rectangle((0, 0), 1, 1, facecolor=id_colors[k], edgecolor="black")
                 for k in ids_present if k != 2]
-unit_legend = ax.legend(legend_units, [id_names[k] for k in ids_present if k != 2], loc="upper right",
+unit_legend = ax.legend(legend_units, [id_names[k] for k in ids_present if k != 2],
+                        loc="upper right",
                         title="unit", ncol=2)
 ax.add_artist(unit_legend)
 ax.legend(loc="upper left")
@@ -560,12 +607,17 @@ intervals = pd.DataFrame(rows)
 intervals["length_m"] = intervals["to_ch"] - intervals["from_ch"]
 intervals["flag"] = np.where(
     intervals["crown_in_superficial_m"] > 0, "crown in superficial deposits",
-    np.where(intervals["min_cover_m"] < 2, "crown within 2 m of rockhead (possible mixed face)",
+    np.where(intervals["min_cover_m"] < 2,
+             "crown within 2 m of rockhead (possible mixed face)",
              np.where(intervals["min_cover_m"] < 9, "rock cover < 9 m", "")))
-zone = pd.DataFrame([{"from_ch": fault_chainage - 20, "to_ch": fault_chainage + 20, "unit": "fault zone (F1 +/- 20 m)",
-                      "min_cover_m": np.nan, "crown_in_superficial_m": np.nan, "length_m": 40.0,
+zone = pd.DataFrame([
+    {"from_ch": fault_chainage - 20, "to_ch": fault_chainage + 20,
+     "unit": "fault zone (F1 +/- 20 m)",
+                      "min_cover_m": np.nan, "crown_in_superficial_m": np.nan,
+                      "length_m": 40.0,
                       "flag": "fault crossing"}])
-interval_table = pd.concat([intervals, zone]).sort_values("from_ch").reset_index(drop=True)
+interval_table = pd.concat([intervals, zone]).sort_values("from_ch").reset_index(
+    drop=True)
 interval_table.round(1)
 
 # %%
@@ -573,7 +625,8 @@ interval_table.round(1)
 # the sum, so that the lengths add up to the alignment:
 
 # %%
-intervals.groupby("unit")["length_m"].sum().sort_values(ascending=False).round(0).rename("length in unit (m)")
+intervals.groupby("unit")["length_m"].sum().sort_values(ascending=False).round(
+    0).rename("length in unit (m)")
 
 # %%
 # The flagged lengths, counted station by station. Rock cover is rockhead minus the crown
@@ -584,8 +637,10 @@ flagged_super = crown_in_superficial.sum() * step
 flagged_mixed = ((rock_cover < 2) & ~crown_in_superficial).sum() * step
 flagged_cover = ((rock_cover < 9) & ~crown_in_superficial).sum() * step
 print(f"crown in superficial deposits: {flagged_super:.0f} m")
-print(f"crown in rock within 2 m of rockhead (possible mixed face): {flagged_mixed:.0f} m")
-print(f"crown in rock with less than 9 m of rock cover (including the above): {flagged_cover:.0f} m")
+print(
+    f"crown in rock within 2 m of rockhead (possible mixed face): {flagged_mixed:.0f} m")
+print(
+    f"crown in rock with less than 9 m of rock cover (including the above): {flagged_cover:.0f} m")
 
 # %%
 # Check against the truth
@@ -597,10 +652,12 @@ print(f"crown in rock with less than 9 m of rock cover (including the above): {f
 truth_at_axis = true_unit(sx, sy, invert + tunnel_height / 2)
 model_at_axis = np.array([id_names[k] for k in axis_id])
 agree = (truth_at_axis == model_at_axis).mean()
-print(f"modelled unit equals the true unit at {agree:.0%} of the {len(chainage)} stations")
+print(
+    f"modelled unit equals the true unit at {agree:.0%} of the {len(chainage)} stations")
 wrong = chainage[truth_at_axis != model_at_axis]
 if len(wrong):
-    print(f"disagreement between chainage {wrong.min():.0f} and {wrong.max():.0f} m, {len(wrong) * step:.0f} m in all")
+    print(
+        f"disagreement between chainage {wrong.min():.0f} and {wrong.max():.0f} m, {len(wrong) * step:.0f} m in all")
 
 # %%
 # The truth also gives rock cover and the fault crossing. The true rockhead at each station
@@ -613,9 +670,12 @@ true_crown_super = true_unit(sx, sy, crown) == "superficial_deposits"
 true_side = fault_side(sx, sy, invert + tunnel_height / 2)
 true_fault_chainage = chainage[np.nonzero(np.diff(np.sign(true_side)))[0]] + step / 2
 print(pd.DataFrame({
-    "model": [flagged_super, flagged_cover + flagged_super, np.nanmin(rock_cover), fault_chainage],
-    "truth": [true_crown_super.sum() * step, (true_cover < 9).sum() * step, true_cover.min(), true_fault_chainage[0]]},
-    index=["crown in superficial deposits (m)", "rock cover < 9 m, all (m)", "minimum rock cover (m)",
+    "model": [flagged_super, flagged_cover + flagged_super, np.nanmin(rock_cover),
+              fault_chainage],
+    "truth": [true_crown_super.sum() * step, (true_cover < 9).sum() * step,
+              true_cover.min(), true_fault_chainage[0]]},
+    index=["crown in superficial deposits (m)", "rock cover < 9 m, all (m)",
+           "minimum rock cover (m)",
            "fault crossing (ch, m)"]).round(1).to_string())
 
 # %%
@@ -646,8 +706,10 @@ thin_cover = rock_cover < 9
 
 fig, ax = plt.subplots()
 ax.plot(chainage, rockhead_depth_modelled, label="rockhead depth (model)")
-ax.scatter(logged_rockhead["ch"], logged_rockhead["to_m"], color="black", zorder=3, label="logged in boreholes")
-ax.fill_between(chainage, 0, 1, where=thin_cover, transform=ax.get_xaxis_transform(), color="tab:red",
+ax.scatter(logged_rockhead["ch"], logged_rockhead["to_m"], color="black", zorder=3,
+           label="logged in boreholes")
+ax.fill_between(chainage, 0, 1, where=thin_cover, transform=ax.get_xaxis_transform(),
+                color="tab:red",
                 alpha=0.25, label="rock cover < 9 m")
 ax.set_ylim(45, -5)
 ax.set_xlim(0, route_line.length)
@@ -670,10 +732,13 @@ plt.show()
 # %%
 modelled_rockhead_at_holes = rockhead_elevation(holes_ids, z_hole)
 logged_rockhead_z = (logs[logs["unit"] == "superficial_deposits"]
-                     .drop_duplicates("hole_id").set_index("hole_id").pipe(lambda d: d["z"] - d["to_m"]))
-misfit = pd.Series(modelled_rockhead_at_holes, index=collars["hole_id"]) - logged_rockhead_z
+                     .drop_duplicates("hole_id").set_index("hole_id").pipe(lambda d: d[
+                         "z"] - d["to_m"]))
+misfit = pd.Series(modelled_rockhead_at_holes,
+                   index=collars["hole_id"]) - logged_rockhead_z
 misfit = misfit.rename("model - log (m)")
-print(f"largest misfit {misfit.abs().max():.1f} m, mean absolute misfit {misfit.abs().mean():.1f} m")
+print(
+    f"largest misfit {misfit.abs().max():.1f} m, mean absolute misfit {misfit.abs().mean():.1f} m")
 misfit.round(1).to_frame().T
 
 # %%
@@ -698,13 +763,16 @@ interval_table.to_csv(out_dir / "tunnel_intervals.csv", index=False)
 
 segments_gdf = gpd.GeoDataFrame(
     intervals[["unit", "from_ch", "to_ch"]],
-    geometry=[substring(route_line, a, b) for a, b in zip(intervals["from_ch"], intervals["to_ch"])],
+    geometry=[substring(route_line, a, b) for a,
+              b in zip(intervals["from_ch"], intervals["to_ch"])],
     crs=centreline.crs)
-segments_gdf.to_file(out_dir / "route_by_unit.gpkg", layer="route_by_unit", driver="GPKG")
+segments_gdf.to_file(out_dir / "route_by_unit.gpkg", layer="route_by_unit",
+                     driver="GPKG")
 
 print(pd.read_csv(out_dir / "tunnel_intervals.csv").head(3).to_string(index=False))
 back = gpd.read_file(out_dir / "route_by_unit.gpkg", layer="route_by_unit")
-print(back.assign(length_m=back.geometry.length.round(0)).drop(columns="geometry").to_string(index=False))
+print(back.assign(length_m=back.geometry.length.round(0)).drop(
+    columns="geometry").to_string(index=False))
 
 shutil.rmtree(out_dir)
 shutil.rmtree(data_dir)
@@ -749,7 +817,8 @@ def installed_version(package):
         return "not installed"
 
 
-packages = ("gempy", "gempy_engine", "geopandas", "pandas", "rasterio", "scipy", "shapely")
+packages = ("gempy", "gempy_engine", "geopandas", "pandas", "rasterio", "scipy",
+            "shapely")
 pd.Series({name: installed_version(name) for name in packages}, name="version")
 
 # sphinx_gallery_thumbnail_number = 1

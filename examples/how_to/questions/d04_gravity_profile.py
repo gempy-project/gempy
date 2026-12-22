@@ -88,7 +88,8 @@ def build_model(picks_df):
     geo_model.structural_frame.structural_elements[0].name = "sediments"
     gp.add_surface_points(
         geo_model,
-        x=picks_df["x"].to_numpy(), y=picks_df["y"].to_numpy(), z=picks_df["z"].to_numpy(),
+        x=picks_df["x"].to_numpy(), y=picks_df["y"].to_numpy(),
+        z=picks_df["z"].to_numpy(),
         elements_names=["sediments"] * len(picks_df),
     )
     top = picks_df.loc[picks_df["z"].idxmax()]
@@ -124,7 +125,8 @@ try:
 except ImportError:
     use_gpu = False
 engine_config = gp.data.GemPyEngineConfig(
-    backend=gp.data.AvailableBackends.PYTORCH if use_gpu else gp.data.AvailableBackends.numpy,
+    backend=gp.data.AvailableBackends.PYTORCH if use_gpu
+    else gp.data.AvailableBackends.numpy,
     use_gpu=use_gpu, dtype="float64")
 print("Engine:", "PyTorch on the GPU" if use_gpu else "NumPy on the CPU")
 RADIUS = np.array([4000., 4000., 4000.])
@@ -135,7 +137,8 @@ def to_numpy(a):
     return a.detach().cpu().numpy() if hasattr(a, "detach") else np.asarray(a)
 
 
-def forward(geo_model, stations_xyz, kernel_resolution=(40, 40, 30), densities=(0.0, 0.35)):
+def forward(geo_model, stations_xyz, kernel_resolution=(40, 40, 30),
+            densities=(0.0, 0.35)):
     gp.set_centered_grid(
         geo_model.grid,
         centers=stations_xyz,
@@ -185,7 +188,8 @@ def make_picks(crest, amplitude, rng=None, noise=0.0):
 rng = np.random.default_rng(7)
 data_dir = Path(tempfile.mkdtemp(prefix="gempy_gravity_"))
 station_x = np.arange(6000., 24001., 900.)
-stations_true = np.column_stack([station_x, np.full_like(station_x, 6000.), np.zeros_like(station_x)])
+stations_true = np.column_stack([station_x, np.full_like(station_x, 6000.),
+                                 np.zeros_like(station_x)])
 
 truth_picks = make_picks(14000., 800.)
 clean = -forward(build_model(truth_picks), stations_true)["gravity"]
@@ -195,8 +199,10 @@ pd.DataFrame({
     "station": [f"S{i:02d}" for i in range(len(station_x))],
     "x": station_x, "y": 6000., "z": 0., "bouguer_mGal": observed,
 }).to_csv(data_dir / "observed_gravity.csv", index=False)
-make_picks(15500., 500., rng, 10.).to_csv(data_dir / "basement_picks_A.csv", index=False)
-make_picks(14100., 780., rng, 10.).to_csv(data_dir / "basement_picks_B.csv", index=False)
+make_picks(15500., 500., rng, 10.).to_csv(data_dir / "basement_picks_A.csv",
+                                          index=False)
+make_picks(14100., 780., rng, 10.).to_csv(data_dir / "basement_picks_B.csv",
+                                          index=False)
 # sphinx_gallery_end_ignore
 
 # %%
@@ -217,7 +223,8 @@ picks_A.head()
 # %%
 stations = obs[["x", "y", "z"]].to_numpy()
 sigma = 0.2  # mGal, the stated measurement error
-print(f"{len(obs)} stations, x = {stations[:, 0].min():.0f} to {stations[:, 0].max():.0f} m, "
+print(
+    f"{len(obs)} stations, x = {stations[:, 0].min():.0f} to {stations[:, 0].max():.0f} m, "
       f"observed range {obs['bouguer_mGal'].min():.1f} to {obs['bouguer_mGal'].max():.1f} mGal")
 
 # %%
@@ -305,7 +312,8 @@ extent = np.array(EXTENT).reshape(3, 2)
 margin = out_A["reach"]
 inside_x = (stations[:, 0] - extent[0, 0]).min(), (extent[0, 1] - stations[:, 0]).min()
 inside_y = (stations[:, 1] - extent[1, 0]).min(), (extent[1, 1] - stations[:, 1]).min()
-print(f"kernel reach {margin:.0f} m ({margin / RADIUS[0]:.2f} x radius); smallest distance to the edge: "
+print(
+    f"kernel reach {margin:.0f} m ({margin / RADIUS[0]:.2f} x radius); smallest distance to the edge: "
       f"x {min(inside_x):.0f} m, y {min(inside_y):.0f} m")
 assert min(inside_x + inside_y) >= margin
 
@@ -317,7 +325,8 @@ assert min(inside_x + inside_y) >= margin
 
 # %%
 gap = out_A["gap"]
-print(f"the kernel starts {gap:.0f} m below each station ({gap / RADIUS[2]:.3f} x radius)")
+print(
+    f"the kernel starts {gap:.0f} m below each station ({gap / RADIUS[2]:.3f} x radius)")
 
 # %%
 # Rock in this layer is not counted. Here it does no harm, because the sediments have

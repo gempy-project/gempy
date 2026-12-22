@@ -112,7 +112,8 @@ legend_outside()
 # in the GemPy 2 example. The file written below leaves the fault out.
 
 # %%
-unit_names = [element.name for element in geo_model.structural_frame.structural_elements]
+unit_names = [element.name
+              for element in geo_model.structural_frame.structural_elements]
 lith_block = geo_model.solutions.raw_arrays.lith_block
 print("unit ids:", {name: i + 1 for i, name in enumerate(unit_names)})
 print("ids present in lith_block:", np.unique(lith_block))
@@ -208,7 +209,8 @@ out_dir.mkdir(exist_ok=True)
 moose_file = out_dir / "geo_model_units_moose_input.i"
 
 write_moose_mesh_input(
-    moose_file, unit_names, units_moose, (nx, ny, nz), (xmin, xmax, ymin, ymax, zmin, zmax)
+    moose_file, unit_names, units_moose, (nx, ny, nz),
+    (xmin, xmax, ymin, ymax, zmin, zmax)
 )
 text = moose_file.read_text()
 print(re.sub(r"(subdomain_ids = '[^']{40})[^']*'", r"\1 ...'", text))
@@ -223,7 +225,8 @@ print(re.sub(r"(subdomain_ids = '[^']{40})[^']*'", r"\1 ...'", text))
 # GemPy array.
 
 # %%
-ids_read = np.array(re.search(r"subdomain_ids = '([^']*)'", text).group(1).split(), dtype=int)
+ids_read = np.array(re.search(r"subdomain_ids = '([^']*)'", text).group(1).split(),
+                    dtype=int)
 e = np.arange(ids_read.size)
 i_, j_, k_ = e % nx, (e // nx) % ny, e // (nx * ny)
 gempy_index = k_ + nz * (j_ + ny * i_)
@@ -238,7 +241,8 @@ section[i_[mask], k_[mask]] = ids_read[mask]
 
 # The colours are GemPy's own, so the two figures can be compared directly. The fault
 # (id 1) has no cell, so the colours start at id 2.
-unit_colors = [element.color for element in geo_model.structural_frame.structural_elements]
+unit_colors = [element.color
+               for element in geo_model.structural_frame.structural_elements]
 cmap = ListedColormap(unit_colors[1:])
 norm = BoundaryNorm(np.arange(1.5, 7.5), cmap.N)
 

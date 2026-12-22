@@ -119,7 +119,8 @@ def to_tables(surfaces, orientations):
 
 def frame_from(surfaces, orientations):
     points, orients = to_tables(surfaces, orientations)
-    return gp.data.StructuralFrame.from_data_tables(surface_points=points, orientations=orients)
+    return gp.data.StructuralFrame.from_data_tables(surface_points=points,
+                                                    orientations=orients)
 
 
 # %%

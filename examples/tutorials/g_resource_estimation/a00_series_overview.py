@@ -126,7 +126,8 @@ if not constant:
     raise ValueError("the survey is not constant: draw the assay midpoints instead")
 dip = np.radians(abs(CHOICES['hole_dip']))
 near = np.abs(collar['y'] - SECTION[1]) <= 10.
-for x0, z0, depth in zip(collar['x'][near], collar['z'][near], collar['max_depth'][near]):
+for x0, z0, depth in zip(collar['x'][near], collar['z'][near],
+                         collar['max_depth'][near]):
     ax.plot([x0, x0 + depth * np.cos(dip)], [z0, z0 - depth * np.sin(dip)],
             color='k', lw=1.5)
     ax.plot(x0, z0, 'k^', ms=5, clip_on=False)

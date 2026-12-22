@@ -84,7 +84,8 @@ CX, CY = 413500.0, 5561500.0
 d = np.abs((gx - CX) - (gy - CY)) / np.sqrt(2)
 noise = gaussian_filter(rng.normal(size=gx.shape), 6)
 noise *= 2.0 / noise.std()
-dem_true = (420 + 60 * np.tanh((d - 600) / 250) - 90 * np.exp(-((d / 350) ** 2)) + noise)
+dem_true = (420 + 60 * np.tanh((d - 600) / 250) - 90 * np.exp(
+    -((d / 350) ** 2)) + noise)
 
 # Geology: four units, bases dipping 12 degrees towards 135, with a gentle undulation
 TAN_DIP = np.tan(np.radians(12))
@@ -102,14 +103,17 @@ for k, (name, z0) in reversed(list(enumerate(BASES0.items(), start=1))):
     unit_id[dem_true > base_z(z0, gx, gy)] = k
 names = {1: "Sandstone", 2: "Marl", 3: "Limestone", 4: "Dolomite"}
 inside = (gx > 412000) & (gx < 415000) & (gy > 5560000) & (gy < 5563000)
-shapes = list(rasterio.features.shapes(unit_id, mask=inside.astype("uint8"), transform=transform))
+shapes = list(rasterio.features.shapes(
+    unit_id, mask=inside.astype("uint8"), transform=transform))
 polys = gpd.GeoSeries([shapely.geometry.shape(g) for g, _ in shapes])
-polys = gpd.GeoSeries(shapely.coverage_simplify(polys.values, tolerance=15), crs="EPSG:25832")
+polys = gpd.GeoSeries(shapely.coverage_simplify(polys.values, tolerance=15),
+                      crs="EPSG:25832")
 labels = [names[int(v)] for _, v in shapes]
 # the Marl outcrop is digitised as two polygons, typed in two different ways
 i_marl = labels.index("Marl")
 cx, cy = polys[i_marl].centroid.coords[0]
-halves = shapely.ops.split(polys[i_marl], shapely.LineString([(cx, cy - 5000), (cx, cy + 5000)]))
+halves = shapely.ops.split(polys[i_marl],
+                           shapely.LineString([(cx, cy - 5000), (cx, cy + 5000)]))
 geoms = [g for i, g in enumerate(polys) if i != i_marl] + list(halves.geoms)
 labels = [lab for i, lab in enumerate(labels) if i != i_marl] + ["marl ", "MARL"]
 geology_in = gpd.GeoDataFrame({"UNIT": labels}, geometry=geoms, crs="EPSG:25832")
@@ -143,7 +147,8 @@ true_dir = np.degrees(np.arctan2(nx, ny)) % 360
 true_dip = np.degrees(np.arctan(np.hypot(nx, ny)))
 obs_dir = (true_dir + rng.normal(0, 4, sx.size)) % 360
 obs_dip = np.clip(true_dip + rng.normal(0, 2, sx.size), 1, 89)
-lon, lat = pyproj.Transformer.from_crs("EPSG:25832", "EPSG:4326", always_xy=True).transform(sx, sy)
+lon, lat = pyproj.Transformer.from_crs("EPSG:25832", "EPSG:4326",
+                                       always_xy=True).transform(sx, sy)
 pd.DataFrame({
     "lat": lat, "lon": lon, "gps_elev": sz + rng.normal(0, 10, sx.size),
     "dip_direction": obs_dir.round(0), "dip": obs_dip.round(0),
@@ -236,8 +241,10 @@ frame = project_area.geometry.iloc[0].boundary.buffer(1.0)
 
 
 def contact_between(younger, older):
-    shared = units[younger].boundary.intersection(units[older].boundary).difference(frame)
-    parts = [p for p in shapely.get_parts(shared) if p.geom_type in ("LineString", "MultiLineString")]
+    shared = units[younger].boundary.intersection(units[older].boundary).difference(
+        frame)
+    parts = [p for p in shapely.get_parts(shared) if p.geom_type in (
+        "LineString", "MultiLineString")]
     lines = shapely.get_parts(shapely.line_merge(shapely.multilinestrings(
         [g for p in parts for g in shapely.get_parts(p)])))
     return lines
@@ -288,7 +295,8 @@ for name, lines in contacts.items():
 # %%
 def sample_dem(xy):
     """z of the nearest DEM cell; NaN where the cell is no-data."""
-    values = np.array([v[0] for v in dem.sample(map(tuple, xy), masked=True)], dtype=object)
+    values = np.array([v[0] for v in dem.sample(map(tuple, xy), masked=True)],
+                      dtype=object)
     return np.array([np.nan if np.ma.is_masked(v) else float(v) for v in values])
 
 
@@ -307,7 +315,8 @@ for name, xy in contact_xy.items():
 station_xy = shapely.get_coordinates(stations.geometry)
 station_z = sample_dem(station_xy)
 diff = stations["gps_elev"].to_numpy() - station_z
-print(f"GPS minus DEM: mean {np.nanmean(diff):+.1f} m, standard deviation {np.nanstd(diff):.1f} m")
+print(
+    f"GPS minus DEM: mean {np.nanmean(diff):+.1f} m, standard deviation {np.nanstd(diff):.1f} m")
 
 # %%
 # The GPS elevations of a phone differ from the DEM by a few metres on average, with a
@@ -325,8 +334,10 @@ print(f"GPS minus DEM: mean {np.nanmean(diff):+.1f} m, standard deviation {np.na
 xmin, ymin, xmax, ymax = project_area.total_bounds
 win = rasterio.windows.from_bounds(xmin, ymin, xmax, ymax, dem.transform)
 zmax_ground = float(dem.read(1, window=win, masked=True).max())
-zmin = -200.0  # the Limestone base falls to about -90 m under the south-east (down-dip) corner
-zmax = float(np.ceil((zmax_ground + 100) / 50) * 50)  # highest ground in the area plus 100 m
+# the Limestone base falls to about -90 m under the south-east (down-dip) corner
+zmin = -200.0
+# highest ground in the area plus 100 m
+zmax = float(np.ceil((zmax_ground + 100) / 50) * 50)
 extent = [xmin, xmax, ymin, ymax, zmin, zmax]
 print("Extent:", [float(v) for v in extent])
 
@@ -361,7 +372,8 @@ gp.add_orientations(
     geo_model=geo_model,
     x=station_xy[ok, 0], y=station_xy[ok, 1], z=station_z[ok],
     elements_names=[PILE[0]] * int(ok.sum()),
-    orientation=np.c_[stations["dip_direction"][ok], stations["dip"][ok], np.ones(ok.sum())],
+    orientation=np.c_[stations["dip_direction"][ok], stations["dip"][ok],
+                      np.ones(ok.sum())],
 )
 
 # %%
@@ -393,7 +405,8 @@ for (x, y), az, dp in zip(station_xy, stations["dip_direction"], stations["dip"]
     a = np.radians(az)
     ax.plot([x, x + 150 * np.sin(a)], [y, y + 150 * np.cos(a)], "-", color="w", lw=1.5)
     ax.plot(x, y, "o", color="w", ms=3)
-ax.plot([], [], "o-", color="0.4", mfc="0.4", mec="0.4", ms=4, label="Dip station and direction")
+ax.plot([], [], "o-", color="0.4", mfc="0.4", mec="0.4", ms=4,
+        label="Dip station and direction")
 project_area.boundary.plot(ax=ax, color="k", lw=1.5)
 for name, c in UNIT_COLORS.items():
     ax.add_patch(plt.Rectangle((0, 0), 0, 0, color=c, label=name))
@@ -414,7 +427,8 @@ ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0));
 # orientations. ``show_boundaries=False`` is needed when plotting the topography section.
 
 # %%
-p2d = gpv.plot_2d(geo_model, section_names=["topography"], show_boundaries=False, show=False)
+p2d = gpv.plot_2d(geo_model, section_names=["topography"], show_boundaries=False,
+                  show=False)
 ax = p2d.axes[0]
 units.boundary.plot(ax=ax, color="k", lw=1.0, ls="--", zorder=110)
 ax.ticklabel_format(useOffset=False, style="plain")
@@ -427,13 +441,16 @@ plt.show()
 
 # %%
 topo = geo_model.grid.topography.values
-ids = np.rint(np.asarray(geo_model.solutions.raw_arrays.geological_map)).astype(int).ravel()
+ids = np.rint(np.asarray(geo_model.solutions.raw_arrays.geological_map)).astype(
+    int).ravel()
 print("Ids in the computed map:", np.unique(ids))
 id_to_name = {i + 1: n for i, n in enumerate(order)}
 points = gpd.GeoDataFrame({"computed": [id_to_name[int(i)] for i in ids]},
-                          geometry=gpd.points_from_xy(topo[:, 0], topo[:, 1]), crs=geology.crs)
+                          geometry=gpd.points_from_xy(topo[:, 0], topo[:, 1]),
+                          crs=geology.crs)
 joined = gpd.sjoin(points, geology[["UNIT", "geometry"]], predicate="within")
-print(f"Ground points with the mapped unit: {(joined['computed'] == joined['UNIT']).mean():.1%}")
+print(
+    f"Ground points with the mapped unit: {(joined['computed'] == joined['UNIT']).mean():.1%}")
 
 # %%
 # The cells that differ lie along the contacts. A full comparison with the map (where the model
@@ -446,7 +463,8 @@ print(f"Ground points with the mapped unit: {(joined['computed'] == joined['UNIT
 # the projected data of the whole area would cover it.
 
 # %%
-gpv.plot_2d(geo_model, direction="y", cell_number="mid", show_topography=True, show_data=False)
+gpv.plot_2d(geo_model, direction="y", cell_number="mid", show_topography=True,
+            show_data=False)
 
 # %%
 # GemPy names the unit it adds below the last element ``basement``; here that is the Dolomite.
@@ -484,7 +502,8 @@ def installed_version(package):
         return "not installed"
 
 
-packages = ("gempy", "gempy_engine", "gempy_viewer", "geopandas", "pyogrio", "shapely", "rasterio", "pyproj")
+packages = ("gempy", "gempy_engine", "gempy_viewer", "geopandas", "pyogrio", "shapely",
+            "rasterio", "pyproj")
 pd.Series({name: installed_version(name) for name in packages}, name="version")
 
 # sphinx_gallery_thumbnail_number = 2

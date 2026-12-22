@@ -128,7 +128,8 @@ nx, ny, nz = geo_model.grid.regular_grid.resolution
 xmin, xmax, ymin, ymax, zmin, zmax = geo_model.grid.regular_grid.extent
 dx, dy, dz = (xmax - xmin) / nx, (ymax - ymin) / ny, (zmax - zmin) / nz
 
-lith = np.rint(geo_model.solutions.raw_arrays.lith_block).astype(int).reshape(nx, ny, nz)
+lith = np.rint(geo_model.solutions.raw_arrays.lith_block).astype(int).reshape(
+    nx, ny, nz)
 print("ids present:", np.unique(lith))
 
 # %%
@@ -148,7 +149,8 @@ properties = pd.DataFrame(
         "density":         [2300, 2450, 2500, 2350, 2750, 2750, 2800],
         "specific_heat":   [800, 850, 900, 800, 790, 800, 800],
     },
-    index=["Sandstone", "Siltstone", "Shale", "Sandstone_2", "Schist", "Gneiss", "basement"],
+    index=["Sandstone", "Siltstone", "Shale", "Sandstone_2", "Schist", "Gneiss",
+           "basement"],
 )
 properties
 
@@ -218,14 +220,17 @@ A_down = heat_production[:, :, ::-1]
 
 q_top = q_b + np.cumsum((A_down * dz)[:, :, ::-1], axis=2)[:, :, ::-1]
 T_top = T0 + np.concatenate(
-    [np.zeros((nx, ny, 1)), np.cumsum((q_top * dz - A_down * dz ** 2 / 2) / lam_down, axis=2)[:, :, :-1]],
+    [np.zeros((nx, ny, 1)),
+     np.cumsum((q_top * dz - A_down * dz ** 2 / 2) / lam_down, axis=2)[:, :, :-1]],
     axis=2)
 T_bottom = T_top + (q_top * dz - A_down * dz ** 2 / 2) / lam_down
 T_mid = (T_top + T_bottom) / 2
 
-temperature = T_mid[:, :, ::-1]          # back to the GemPy order: index 0 is the lowest cell
+# back to the GemPy order: index 0 is the lowest cell
+temperature = T_mid[:, :, ::-1]
 x_cells = xmin + dx * (np.arange(nx) + 0.5)
-i_centre, i_shoulder = int(np.argmin(abs(x_cells - 1000))), int(np.argmin(abs(x_cells - 250)))
+i_centre, i_shoulder = int(np.argmin(abs(x_cells - 1000))), int(np.argmin(
+    abs(x_cells - 250)))
 print(f"Temperature at the base, graben centre (x = {x_cells[i_centre]:.0f} m): "
       f"{T_bottom[i_centre, mid, -1]:.1f} C")
 print(f"Temperature at the base, shoulder (x = {x_cells[i_shoulder]:.0f} m): "

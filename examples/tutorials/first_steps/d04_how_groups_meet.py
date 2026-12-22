@@ -91,7 +91,8 @@ def build_model(young_relation):
         project_name=f'groups_{young_relation.name.lower()}',
         extent=[0, 1000, 0, 1000, -800, 0],
         resolution=(100, 10, 60),
-        structural_frame=gp.data.StructuralFrame.from_data_tables(surface_points, orientations),
+        structural_frame=gp.data.StructuralFrame.from_data_tables(
+            surface_points, orientations),
     )
     gp.map_stack_to_surfaces(model, {
         'Young': ('Young_upper', 'Young_lower'),   # first entry is the youngest
@@ -170,7 +171,8 @@ def side_by_side(models, titles):
     fig, axes = plt.subplots(1, len(models), sharey=True, layout='constrained')
     for ax, model, title in zip(axes, models, titles):
         block = model.solutions.raw_arrays.lith_block.astype(int).reshape(nx, ny, nz)
-        ax.imshow(block[:, ny // 2, :].T, origin='lower', extent=extent, cmap=cmap, norm=norm,
+        ax.imshow(block[:, ny // 2, :].T, origin='lower', extent=extent, cmap=cmap,
+                  norm=norm,
                   interpolation='nearest')
         ax.set(title=title, xlabel='x (m)')
     axes[0].set_ylabel('z (m)')
@@ -181,7 +183,8 @@ def side_by_side(models, titles):
 
 # sphinx_gallery_start_ignore
 fig, axes = side_by_side([erode, onlap], ['Young: ERODE', 'Young: ONLAP'])
-handles = [plt.Rectangle((0, 0), 1, 1, color=e.color) for e in erode.structural_frame.structural_elements]
+handles = [plt.Rectangle(
+    (0, 0), 1, 1, color=e.color) for e in erode.structural_frame.structural_elements]
 axes[1].legend(handles, [e.name for e in erode.structural_frame.structural_elements],
                loc='upper left', bbox_to_anchor=(1.01, 1.0))
 # sphinx_gallery_end_ignore
@@ -222,10 +225,12 @@ axes[1].legend(handles, [e.name for e in erode.structural_frame.structural_eleme
 
 # %%
 basement = build_model(gp.data.StackRelationType.ERODE)
-basement.structural_frame.get_group_by_name('Old').structural_relation = gp.data.StackRelationType.BASEMENT
+basement.structural_frame.get_group_by_name(
+    'Old').structural_relation = gp.data.StackRelationType.BASEMENT
 gp.compute_model(basement)
 
-same = np.array_equal(basement.solutions.raw_arrays.lith_block, erode.solutions.raw_arrays.lith_block)
+same = np.array_equal(basement.solutions.raw_arrays.lith_block,
+                      erode.solutions.raw_arrays.lith_block)
 print(f"Lithology block identical to the ERODE model: {same}")
 
 # %%

@@ -196,7 +196,8 @@ gpv.plot_2d(geo_model, section_names=["diagonal"], show_data=False)
 
 # %%
 # Boundaries do not work on the map in the current version, so they are switched off.
-gpv.plot_2d(geo_model, section_names=["topography"], show_boundaries=False, show_data=False)
+gpv.plot_2d(geo_model, section_names=["topography"], show_boundaries=False,
+            show_data=False)
 
 # %%
 # ``show_topography=True`` on an ordinary cross-section blacks out everything above the
@@ -267,7 +268,8 @@ plt.close(plot.fig)
 # nothing has been rendered yet:
 
 # %%
-png_3d = Path("looking_at_results_3d.png").resolve()  # PyVista puts relative paths under pyvista.FIGURE_PATH if set
+# PyVista puts relative paths under pyvista.FIGURE_PATH if set
+png_3d = Path("looking_at_results_3d.png").resolve()
 
 vista = gpv.plot_3d(geo_model, show=False, kwargs_plotter={'off_screen': True})
 vista.p.screenshot(png_3d)

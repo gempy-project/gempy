@@ -59,12 +59,14 @@ geo_model = gp.create_geomodel(
         hash_orientations="58d1d28be0c52dfdcedf36c9adc3b231e67d6923554159d6484dba589b0bfc5e",
     ),
 )
-gp.map_stack_to_surfaces(geo_model, {"Fault_Series": "fault", "Strat_Series": ("rock2", "rock1")})
+gp.map_stack_to_surfaces(geo_model,
+                         {"Fault_Series": "fault", "Strat_Series": ("rock2", "rock1")})
 gp.set_is_fault(geo_model, ["Fault_Series"])
 
 # The page computes about 100 models. The field evaluator below uses the backend of the
 # configuration, so the same configuration (numpy, float64) is passed to every computation.
-engine_config = gp.data.GemPyEngineConfig(backend=gp.data.AvailableBackends.numpy, dtype="float64")
+engine_config = gp.data.GemPyEngineConfig(backend=gp.data.AvailableBackends.numpy,
+                                          dtype="float64")
 
 t0 = time.perf_counter()
 gp.compute_model(geo_model, engine_config=engine_config)
@@ -103,8 +105,10 @@ print("fault value, footwall test point:    ", fault_values[1].round(3))
 # on the footwall side; the cell checks below confirm it.
 
 # %%
-fault_block = geo_model.solutions.raw_arrays.fault_block.reshape(geo_model.grid.regular_grid.resolution)
-print("fault_block, east cell:", fault_block[45, 1, 45], "| west cell:", fault_block[2, 1, 45])
+fault_block = geo_model.solutions.raw_arrays.fault_block.reshape(
+    geo_model.grid.regular_grid.resolution)
+print("fault_block, east cell:", fault_block[45, 1, 45], "| west cell:",
+      fault_block[2, 1, 45])
 
 # %%
 # The planned well
@@ -123,7 +127,8 @@ z_samples = np.arange(1000.0, -1.0, -2.0)
 
 
 def well_points(x, y=500.0):
-    return np.column_stack([np.full_like(z_samples, x), np.full_like(z_samples, y), z_samples])
+    return np.column_stack([np.full_like(z_samples, x), np.full_like(z_samples, y),
+                            z_samples])
 
 
 def crossing_depths(fault_field):
@@ -141,8 +146,10 @@ def crossing_depths(fault_field):
     return out
 
 
-ref_crossing = crossing_depths(evaluator.fault_values(well_points(600.0))[0][None, :])[0]
-print(f"Reference crossing of well W: z = {ref_crossing:.0f} m, {TD - ref_crossing:.0f} m below TD")
+ref_crossing = crossing_depths(evaluator.fault_values(well_points(600.0))[0][None, :])[
+    0]
+print(
+    f"Reference crossing of well W: z = {ref_crossing:.0f} m, {TD - ref_crossing:.0f} m below TD")
 
 # %%
 # In the reference model well W runs through the hanging wall down to its target and
@@ -191,7 +198,8 @@ def run_monte_carlo(n, sigma_common, sigma_indep, seed, keep_section=True):
         model_i = copy.deepcopy(geo_model)
         # The page needs only the fault field and fault_block, not meshes.
         model_i.interpolation_options.mesh_extraction = False
-        gp.modify_surface_points(model_i, elements_names=["fault"], X=x_ref + shift + noise)
+        gp.modify_surface_points(model_i, elements_names=["fault"],
+                                 X=x_ref + shift + noise)
         gp.compute_model(model_i, engine_config=engine_config)
         field = gp.prepare_field_evaluator(model_i).fault_values(all_wells)[0]
         crossings[k] = crossing_depths(field.reshape(len(wells_x), -1))
@@ -229,17 +237,22 @@ extent = geo_model.grid.extent
 ref_section = fault_block[:, resolution[1] // 2, :]
 
 fig, ax = plt.subplots()
-im = ax.imshow(p_hw.T, origin="lower", extent=[extent[0], extent[1], extent[4], extent[5]],
+im = ax.imshow(p_hw.T, origin="lower",
+               extent=[extent[0], extent[1], extent[4], extent[5]],
                aspect="equal", vmin=0, vmax=1)
-dx, dz = (extent[1] - extent[0]) / resolution[0], (extent[5] - extent[4]) / resolution[2]
+dx, dz = (extent[1] - extent[0]) / resolution[0], (extent[5] - extent[4]) / resolution[
+    2]
 ax.contour(extent[0] + dx / 2 + dx * np.arange(resolution[0]),
            extent[4] + dz / 2 + dz * np.arange(resolution[2]),
            ref_section.T, levels=[0.5], colors="k", linewidths=1.2)
 ax.plot([600, 600], [1000, TD], "w-", lw=2.5)
 ax.plot([600, 600], [1000, TD], "r--", lw=1.5, label="Well W (to TD)")
-ax.axhline(TD, color="r", lw=1.2, path_effects=[pe.withStroke(linewidth=3, foreground="w")],
+ax.axhline(TD, color="r", lw=1.2,
+           path_effects=[pe.withStroke(linewidth=3, foreground="w")],
            label="TD")
-ax.axhline(TARGET_TOP, color="m", lw=1.2, ls=":", path_effects=[pe.withStroke(linewidth=3, foreground="w")], label="Target top")
+ax.axhline(TARGET_TOP, color="m", lw=1.2, ls=":",
+           path_effects=[pe.withStroke(linewidth=3, foreground="w")],
+           label="Target top")
 ax.set_xlabel("x (m)")
 ax.set_ylabel("z (m)")
 ax.set_title("Probability of being in the hanging wall (black: reference fault)")
@@ -256,7 +269,8 @@ td_row = int(np.argmin(np.abs(extent[4] + dz / 2 + dz * np.arange(resolution[2])
 x_cells = extent[0] + dx / 2 + dx * np.arange(resolution[0])
 band = x_cells[(p_hw[:, td_row] > 0.05) & (p_hw[:, td_row] < 0.95)]
 ref_trace = x_cells[np.flatnonzero(ref_section[:, td_row] > 0.5)[0]]
-print(f"At TD, 0.05 < P(hanging wall) < 0.95 for x = {band.min():.0f} to {band.max():.0f} m "
+print(
+    f"At TD, 0.05 < P(hanging wall) < 0.95 for x = {band.min():.0f} to {band.max():.0f} m "
       f"({band.max() - band.min():.0f} m wide); reference fault trace at x = {ref_trace:.0f} m")
 
 # %%
@@ -285,7 +299,8 @@ def prob(values, threshold):
 p_td, se_td = prob(cross_w, TD)
 p_tg, se_tg = prob(cross_w, TARGET_TOP)
 summary = pd.DataFrame(
-    {"value": [np.percentile(cross_w, q) for q in (10, 50, 90)] + [p_td, se_td, p_tg, se_tg]},
+    {"value": [np.percentile(cross_w, q) for q in (10, 50, 90)] + [
+        p_td, se_td, p_tg, se_tg]},
     index=["P10 crossing z (m)", "P50 crossing z (m)", "P90 crossing z (m)",
            "P(cross above TD)", "SE of P(above TD)",
            "P(cross above target top)", "SE of P(above target)"],

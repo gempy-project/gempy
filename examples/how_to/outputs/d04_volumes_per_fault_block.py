@@ -134,7 +134,8 @@ print("ids in lith_block:", {i: id_to_name[i] for i in unit_ids})
 # eight, and this model has seven (one combination of sides does not occur).
 
 # %%
-fault_block = np.rint(raw.fault_block).astype(int).reshape(-1)[: np.prod(shape)].reshape(shape)
+fault_block = np.rint(raw.fault_block).astype(int).reshape(-1)[: np.prod(
+    shape)].reshape(shape)
 print("fault block ids:", np.unique(fault_block))
 
 # %%
@@ -147,13 +148,15 @@ print("fault block ids:", np.unique(fault_block))
 n_cells = int(np.prod(shape))
 levels = [float(np.ravel(raw.scalar_field_at_surface_points[f])[0]) for f in range(3)]
 side = np.stack(
-    [np.sign(raw.scalar_field_matrix[f][:n_cells] - levels[f]).reshape(shape) for f in range(3)],
+    [np.sign(raw.scalar_field_matrix[f][:n_cells] - levels[f]).reshape(
+        shape) for f in range(3)],
     axis=-1,
 ).astype(int)
 
 code = ((side > 0) * np.array([4, 2, 1])).sum(axis=-1)
 sides_vs_block = pd.crosstab(
-    pd.Series(code.ravel(), name="sides (bits: fault_left, fault_right, fault_lr; 1 = positive)"),
+    pd.Series(code.ravel(),
+              name="sides (bits: fault_left, fault_right, fault_lr; 1 = positive)"),
     pd.Series(fault_block.ravel(), name="fault_block"),
 )
 sides_vs_block
@@ -174,16 +177,19 @@ sides_vs_block
 # %%
 cell_xyz = grid.values.reshape(*shape, 3)
 dx, dy, dz = grid.dx_dy_dz
-compass = ["east", "north-east", "north", "north-west", "west", "south-west", "south", "south-east"]
+compass = ["east", "north-east", "north", "north-west", "west", "south-west", "south",
+           "south-east"]
 positive_side = []
 for f, name in enumerate(fault_names):
     field = raw.scalar_field_matrix[f][:n_cells].reshape(shape)
     gx_f, gy_f, _ = np.gradient(field, dx, dy, dz)
     near = np.abs(field - levels[f]) <= np.quantile(np.abs(field - levels[f]), 0.02)
-    angle = np.degrees(np.arctan2(gy_f[near].mean(), gx_f[near].mean())) % 360  # from east, anticlockwise
+    # from east, anticlockwise
+    angle = np.degrees(np.arctan2(gy_f[near].mean(), gx_f[near].mean())) % 360
     positive_side.append(compass[int(np.round(angle / 45)) % 8])
     azimuth = (90 - angle) % 360  # from north, clockwise
-    print(f"{name}: positive side lies {positive_side[-1]} of the fault (azimuth {azimuth:.0f} deg)")
+    print(
+        f"{name}: positive side lies {positive_side[-1]} of the fault (azimuth {azimuth:.0f} deg)")
 
 # %%
 # Now each block gets a name from its sides. The names are coarse: they use the eight compass
@@ -191,14 +197,17 @@ for f, name in enumerate(fault_names):
 # The plan view below is the reference.
 
 # %%
-opposite = {"east": "west", "north-east": "south-west", "north": "south", "north-west": "south-east",
-            "west": "east", "south-west": "north-east", "south": "north", "south-east": "north-west"}
+opposite = {"east": "west", "north-east": "south-west", "north": "south",
+            "north-west": "south-east",
+            "west": "east", "south-west": "north-east", "south": "north",
+            "south-east": "north-west"}
 block_ids = [int(b) for b in np.unique(fault_block)]
 for b in block_ids:
     bits = np.unique(code[fault_block == b])
     assert bits.size == 1
     signs = [(int(bits[0]) >> k) & 1 for k in (2, 1, 0)]
-    parts = [f"{positive_side[f] if s else opposite[positive_side[f]]} of {fault_names[f]}"
+    parts = [
+        f"{positive_side[f] if s else opposite[positive_side[f]]} of {fault_names[f]}"
              for f, s in enumerate(signs)]
     print(f"block {b}: " + ", ".join(parts))
 
@@ -232,7 +241,8 @@ for b in block_ids:
     ix, iy = np.nonzero(fault_block[:, :, k500] == b)
     if ix.size:
         ax.text(xs[ix].mean(), ys[iy].mean(), str(b), ha="center", va="center",
-                fontweight="bold", bbox=dict(boxstyle="round", fc="white", ec="none", alpha=0.8))
+                fontweight="bold",
+                bbox=dict(boxstyle="round", fc="white", ec="none", alpha=0.8))
 ax.legend(
     handles=[plt.Line2D([], [], color="k", linestyle=ls, label=n)
              for n, ls in zip(fault_names, ["-", "--", ":"])],
@@ -332,7 +342,8 @@ bcells = pd.DataFrame({
     "unit": [id_to_name[i] for i in unit_block[boundary]],
     "block": fault_block[boundary],
 })
-boundary_counts = (pd.pivot_table(bcells, index="unit", columns="block", aggfunc=len, fill_value=0)
+boundary_counts = (pd.pivot_table(bcells, index="unit", columns="block", aggfunc=len,
+                                  fill_value=0)
                    .reindex(index=order[:-1], columns=block_ids, fill_value=0))
 bound_km3 = boundary_counts * cell_volume / 2 / 1e9
 
@@ -370,7 +381,8 @@ for uid in unit_ids:
 ax.set_xlabel("fault block (key in the plan view above)")
 ax.set_ylabel("volume below ground (km$^3$)")
 ax.set_title("Volume per fault block and unit")
-ax.legend(handles=[Patch(color=id_to_color[u], label=id_to_name[u]) for u in unit_ids[::-1]],
+ax.legend(handles=[
+    Patch(color=id_to_color[u], label=id_to_name[u]) for u in unit_ids[::-1]],
           loc="upper left", bbox_to_anchor=(1.01, 1.0), title="unit")
 
 # %%

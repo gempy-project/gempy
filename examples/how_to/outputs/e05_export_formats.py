@@ -240,7 +240,8 @@ pd.DataFrame(rows).T
 grid = model.grid.regular_grid
 centers = grid.values
 lith = model.solutions.raw_arrays.lith_block
-names = {i + 1: e.name for i, e in enumerate(model.structural_frame.structural_elements)}
+names = {i + 1: e.name for i,
+         e in enumerate(model.structural_frame.structural_elements)}
 
 block = pd.DataFrame(
     {

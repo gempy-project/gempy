@@ -86,7 +86,8 @@ first_row = logs.sort_values(["name", "top"]).groupby("name")["formation"].first
 inconsistent = first_row[first_row != "topo"].index.tolist()
 print("wells whose log order contradicts the others:", inconsistent)
 print(
-    logs[logs["name"].isin(inconsistent) & (logs["formation"] == "topo")][["name", "top", "altitude"]]
+    logs[logs["name"].isin(inconsistent) & (logs["formation"] == "topo")][[
+        "name", "top", "altitude"]]
     .round(0)
     .to_string(index=False)
 )
@@ -104,8 +105,10 @@ print(
 # the closing depth of a well, because the total depth of a hole is not a contact.
 
 # %%
-HORIZONS = ["olcese", "vedder", "cretaceous", "basement"]  # top of each, shallow to deep
-ELEMENTS = ["upper_fill", "olcese_freeman_jewett", "vedder", "cretaceous"]  # unit above each top
+# top of each, shallow to deep
+HORIZONS = ["olcese", "vedder", "cretaceous", "basement"]
+# unit above each top
+ELEMENTS = ["upper_fill", "olcese_freeman_jewett", "vedder", "cretaceous"]
 LABELS = [f"top {h}" for h in HORIZONS]
 
 good = logs[~logs["name"].isin(inconsistent)]
@@ -114,7 +117,8 @@ depth_of_top = good[good["formation"].isin(HORIZONS)].pivot_table(
 )[HORIZONS]
 collar = good.groupby("name")[["x", "y", "altitude"]].first()
 
-wells = collar.join(depth_of_top.rsub(collar["altitude"], axis=0))  # elevation of each top
+# elevation of each top
+wells = collar.join(depth_of_top.rsub(collar["altitude"], axis=0))
 wells = wells.rename(columns=dict(zip(HORIZONS, LABELS)))
 print("wells per surface:")
 print(wells[LABELS].notna().sum().to_string())
@@ -150,7 +154,8 @@ try:
 except ImportError:
     use_gpu = False
 engine_config = gp.data.GemPyEngineConfig(
-    backend=gp.data.AvailableBackends.PYTORCH if use_gpu else gp.data.AvailableBackends.numpy,
+    backend=gp.data.AvailableBackends.PYTORCH if use_gpu
+    else gp.data.AvailableBackends.numpy,
     use_gpu=use_gpu, dtype="float64",
 )
 print("Engine:", "PyTorch on the GPU" if use_gpu else "NumPy on the CPU")
@@ -207,9 +212,12 @@ def build_model(tops, range_=10.0, nugget=None, resolution=(50, 50, 40)):
 
 
 model_default = build_model(wells, range_=None)
-print("GemPy's default kernel range:", model_default.interpolation_options.kernel_options.range)
+print("GemPy's default kernel range:",
+      model_default.interpolation_options.kernel_options.range)
 print("surface points:", len(model_default.surface_points_copy.df), "| groups:",
-      [(g.name, g.structural_relation.name) for g in model_default.structural_frame.structural_groups])
+      [(
+          g.name, g.structural_relation.name)
+          for g in model_default.structural_frame.structural_groups])
 print("dip of the fitted plane of each surface (degrees):")
 for element, label in zip(ELEMENTS, LABELS):
     has_top = wells[label].notna()
@@ -247,7 +255,8 @@ def predict_contacts(model, held_out):
     lines = {}
     for name, w in held_out.iterrows():
         z = np.arange(w["altitude"], EXTENT[4], -SAMPLE_STEP)
-        lines[name] = np.column_stack([np.full_like(z, w["x"]), np.full_like(z, w["y"]), z])
+        lines[name] = np.column_stack([np.full_like(z, w["x"]), np.full_like(z, w["y"]),
+                                       z])
     gp.set_custom_grid(model.grid, lines, reset=True)
     gp.compute_model(model, engine_config)
     ids = model.grid.custom_grid.split(model.solutions.raw_arrays.custom)
@@ -260,7 +269,8 @@ def predict_contacts(model, held_out):
         for k in range(1, len(HORIZONS) + 1):
             deeper = np.flatnonzero(line_ids > k)
             found.append(
-                0.5 * (z[deeper[0]] + z[deeper[0] - 1]) if len(deeper) and deeper[0] > 0 else np.nan
+                0.5 * (z[deeper[0]] + z[deeper[0] - 1]) if len(deeper) and deeper[0] > 0
+                else np.nan
             )
         predicted[name] = found
     return pd.DataFrame(predicted, index=LABELS).T
@@ -274,7 +284,8 @@ def predict_contacts(model, held_out):
 # %%
 t0 = time.perf_counter()
 demo = predict_contacts(build_model(wells.iloc[10:]), wells.iloc[:10])
-print(f"build the model from 57 wells and predict 10 others: {time.perf_counter() - t0:.1f} s")
+print(
+    f"build the model from 57 wells and predict 10 others: {time.perf_counter() - t0:.1f} s")
 demo.head(3).round(0)
 
 # %%
@@ -306,7 +317,8 @@ def cross_validate(folds, range_=10.0, nugget=None):
             frame = pd.DataFrame({
                 "fold": i, "well": test.index, "surface": label,
                 "x": test["x"].to_numpy(), "y": test["y"].to_numpy(),
-                "logged": test[label].to_numpy(), "predicted": predicted.loc[test.index, label].to_numpy(),
+                "logged": test[label].to_numpy(),
+                "predicted": predicted.loc[test.index, label].to_numpy(),
                 "distance_m": distance, "outside_hull": outside,
             })
             out.append(frame[frame["logged"].notna()])
@@ -479,11 +491,13 @@ fig, ax = plt.subplots()
 ax.plot(all_xy[hull_ring, 0] / 1e3, all_xy[hull_ring, 1] / 1e3, ":", color="0.4")
 ax.scatter(all_xy[:, 0] / 1e3, all_xy[:, 1] / 1e3, s=4, color="0.5")
 sc = ax.scatter(
-    vedder["x"] / 1e3, vedder["y"] / 1e3, s=15 + vedder["abs_misfit"] / 2, c=vedder["misfit"],
+    vedder["x"] / 1e3, vedder["y"] / 1e3, s=15 + vedder["abs_misfit"] / 2,
+    c=vedder["misfit"],
     cmap="RdBu_r", vmin=-300, vmax=300, edgecolor="k", linewidth=0.5,
 )
 for _, row in worst.iterrows():
-    ax.annotate(row["well"], (row["x"] / 1e3, row["y"] / 1e3), xytext=(5, -10), textcoords="offset points")
+    ax.annotate(row["well"], (row["x"] / 1e3, row["y"] / 1e3), xytext=(5, -10),
+                textcoords="offset points")
 ax.set_aspect("equal")
 fig.colorbar(sc, label="held-out misfit, top Vedder (m)")
 ax.set_xlabel("x (km)")
@@ -495,7 +509,8 @@ plt.show()
 fig, ax = plt.subplots()
 for label in LABELS:
     sub = held_out[held_out["surface"] == label]
-    ax.scatter(sub["distance_m"] / 1e3, sub["misfit"].abs(), s=14, alpha=0.7, label=label)
+    ax.scatter(sub["distance_m"] / 1e3, sub["misfit"].abs(), s=14, alpha=0.7,
+               label=label)
 ax.set_xlabel("distance to the nearest training well (km)")
 ax.set_ylabel("absolute misfit (m)")
 ax.set_title("Error against distance to data")
@@ -504,14 +519,17 @@ plt.show()
 
 # %%
 n_out = int(vedder["outside_hull"].sum())
-print(f"top Vedder wells outside the hull of their fold's training wells: {n_out} of {len(vedder)}")
+print(
+    f"top Vedder wells outside the hull of their fold's training wells: {n_out} of {len(vedder)}")
 print("mean absolute misfit (m), inside / outside the hull:",
       vedder.groupby("outside_hull")["abs_misfit"].mean().round(0).to_dict())
 distance_bins = pd.cut(held_out["distance_m"] / 1e3, [0, 2.5, 5, 10, 25])
-print("contacts and median absolute misfit (m) by distance to the nearest training well (km):")
+print(
+    "contacts and median absolute misfit (m) by distance to the nearest training well (km):")
 print(held_out.groupby(distance_bins, observed=True)["misfit"].agg(
     n="size", median_abs=lambda m: np.abs(m).median()).round(0).to_string())
-print("wells beyond 10 km:", held_out[held_out["distance_m"] > 10_000]["well"].nunique())
+print("wells beyond 10 km:", held_out[held_out["distance_m"] > 10_000][
+    "well"].nunique())
 
 # %%
 # The worst wells are not all far from the data. Two of the five lie outside the hull of
@@ -542,13 +560,15 @@ print(f"dense computation: {time.perf_counter() - t0:.1f} s")
 y_mid = float(wells["y"].median())
 cell = int(np.clip((y_mid - EXTENT[2]) / (EXTENT[3] - EXTENT[2]) * 50, 0, 49))
 y_plane = EXTENT[2] + (cell + 0.5) * (EXTENT[3] - EXTENT[2]) / 50
-plot = gpv.plot_2d(final, direction=["y"], cell_number=[cell], show_data=False, ve=10, show=False)
+plot = gpv.plot_2d(final, direction=["y"], cell_number=[cell], show_data=False, ve=10,
+                   show=False)
 ax = plot.fig.axes[0]
 for name, w in wells[np.abs(wells["y"] - y_plane) < 4000].iterrows():
     bottom = w[LABELS].dropna().min()
     ax.plot([w["x"], w["x"]], [w["altitude"], bottom], "k-", linewidth=1)
     ax.plot(w["x"], w["altitude"], "k^", markersize=4)
-ax.set_title(f"E-W section at y = {y_plane / 1e3:.0f} km, wells within 4 km of the plane")
+ax.set_title(
+    f"E-W section at y = {y_plane / 1e3:.0f} km, wells within 4 km of the plane")
 plt.show()
 
 # %%

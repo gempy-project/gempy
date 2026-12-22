@@ -95,7 +95,8 @@ def build_model(name, unit_names=("Cover", "Sandstone", "Shale")):
     surface_points, orientations = make_tables(unit_names)
     return gp.create_geomodel(
         project_name=name, extent=EXTENT, refinement=5,
-        structural_frame=gp.data.StructuralFrame.from_data_tables(surface_points, orientations),
+        structural_frame=gp.data.StructuralFrame.from_data_tables(
+            surface_points, orientations),
     )
 
 
@@ -184,9 +185,11 @@ legend_outside()
 # %%
 tilted = build_model("tilted", unit_names=("Sandstone", "Shale"))
 gp.map_stack_to_surfaces(tilted, {"Tilted_group": ("Shale", "Sandstone")})
-print("given: ", [e.name for e in tilted.structural_frame.structural_groups[0].elements])
+print("given: ",
+      [e.name for e in tilted.structural_frame.structural_groups[0].elements])
 gp.compute_model(tilted)
-print("sorted:", [e.name for e in tilted.structural_frame.structural_groups[0].elements])
+print("sorted:",
+      [e.name for e in tilted.structural_frame.structural_groups[0].elements])
 
 # %%
 # The order *between* groups is not sorted this way, because there is no single field to

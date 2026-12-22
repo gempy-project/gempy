@@ -109,7 +109,8 @@ print(f"{len(contacts)} contacts, {len(orient)} orientations, {len(ORDER)} forma
 
 # %%
 dem = rasterio.open(paths["dtm_rp.tif"])
-print(f"DEM: {dem.crs}, {dem.width} x {dem.height} cells of {dem.res[0]} m, nodata {dem.nodata}")
+print(
+    f"DEM: {dem.crs}, {dem.width} x {dem.height} cells of {dem.res[0]} m, nodata {dem.nodata}")
 dem_z = dem.read(1).astype(float)
 dem_z[dem_z == dem.nodata] = np.nan
 print(f"Ground elevation {np.nanmin(dem_z):.0f} to {np.nanmax(dem_z):.0f} m, "
@@ -135,12 +136,14 @@ try:
 except ImportError:
     use_gpu = False
 engine_config = gp.data.GemPyEngineConfig(
-    backend=gp.data.AvailableBackends.PYTORCH if use_gpu else gp.data.AvailableBackends.numpy,
+    backend=gp.data.AvailableBackends.PYTORCH if use_gpu
+    else gp.data.AvailableBackends.numpy,
     use_gpu=use_gpu, dtype="float64")
 
 geo_model = gp.create_geomodel(
     project_name="turner_maps", extent=EXTENT, resolution=RESOLUTION, refinement=1,
-    structural_frame=gp.data.StructuralFrame.from_data_tables(surface_points, orientations))
+    structural_frame=gp.data.StructuralFrame.from_data_tables(
+        surface_points, orientations))
 gp.map_stack_to_surfaces(geo_model, {"Strat": tuple(ORDER)})
 geo_model.interpolation_options.evaluation_options.mesh_extraction = False
 
@@ -193,7 +196,8 @@ y_centres = EXTENT[2] + (np.arange(res[1]) + 0.5) * dy
 def surface_elevation(field, z, level):
     """Elevation of the surface ``field == level`` for every (x, y) column; NaN if none."""
     d = field - level
-    crossing = d[..., :-1] * d[..., 1:] <= 0           # sign change between cell k and k+1
+    # sign change between cell k and k+1
+    crossing = d[..., :-1] * d[..., 1:] <= 0
     k = np.where(crossing.any(axis=-1), crossing.argmax(axis=-1), 0)
     i, j = np.indices(k.shape)
     d0, d1 = d[i, j, k], d[i, j, k + 1]
@@ -232,13 +236,15 @@ def contact_misfit(name, surface_name):
 
 table = pd.DataFrame({
     "median |dz| (m)": [contact_misfit(n, n) for n in ORDER[:-1]],
-    "shifted by one element (m)": [contact_misfit(n, ORDER[i + 1]) for i, n in enumerate(ORDER[:-1])],
+    "shifted by one element (m)": [contact_misfit(n, ORDER[i + 1]) for i,
+                                   n in enumerate(ORDER[:-1])],
 }, index=[n.replace("_", " ") for n in ORDER[:-1]]).round(0)
 table
 
 # %%
 brockman = contacts[contacts.formation == "Brockman_Iron_Formation"]
-sampler = RegularGridInterpolator((x_centres, y_centres), surfaces["Brockman_Iron_Formation"],
+sampler = RegularGridInterpolator((x_centres, y_centres),
+                                  surfaces["Brockman_Iron_Formation"],
                                   bounds_error=False, fill_value=np.nan)
 misfit = np.abs(sampler(brockman[["X", "Y"]].values) - brockman.Z.values)
 print(f"Base of Brockman at {np.isfinite(misfit).sum()} of {len(brockman)} contacts: "
@@ -301,13 +307,16 @@ print(f"Base of Brockman: {np.nanmin(z_base):.0f} to {np.nanmax(z_base):.0f} m, 
       f"{np.isnan(z_base).sum()} of {z_base.size} columns without a crossing")
 
 fig, ax = plt.subplots()
-contour_levels = np.arange(np.floor(np.nanmin(z_base) / 250) * 250, np.nanmax(z_base) + 250, 250)
+contour_levels = np.arange(np.floor(np.nanmin(z_base) / 250) * 250,
+                           np.nanmax(z_base) + 250, 250)
 image = ax.pcolormesh(x_centres, y_centres, z_base.T, shading="nearest", alpha=0.6)
-cs = ax.contour(x_centres, y_centres, z_base.T, levels=contour_levels, colors="k", linewidths=0.8)
+cs = ax.contour(x_centres, y_centres, z_base.T, levels=contour_levels, colors="k",
+                linewidths=0.8)
 ax.clabel(cs, fmt="%d")
 ax.plot(brockman.X, brockman.Y, ".", ms=3, color="red", label="Brockman contacts")
 fig.colorbar(image, ax=ax, label="m above sea level")
-ax.set(xlabel="Easting (m)", ylabel="Northing (m)", title="Base of Brockman Iron Formation")
+ax.set(xlabel="Easting (m)", ylabel="Northing (m)",
+       title="Base of Brockman Iron Formation")
 ax.set_aspect("equal")
 ax.legend(loc="upper left")
 plt.show()
@@ -336,7 +345,8 @@ print(f"Depth below ground: {np.nanmin(depth):.0f} to {np.nanmax(depth):.0f} m; 
 fig, ax = plt.subplots()
 image = ax.pcolormesh(x_centres, y_centres, depth.T, shading="nearest")
 fig.colorbar(image, ax=ax, label="depth below ground (m)")
-ax.set(xlabel="Easting (m)", ylabel="Northing (m)", title="Depth to base of Brockman Iron Formation")
+ax.set(xlabel="Easting (m)", ylabel="Northing (m)",
+       title="Depth to base of Brockman Iron Formation")
 ax.set_aspect("equal")
 plt.show()
 
@@ -375,7 +385,8 @@ fig, ax = plt.subplots()
 image = ax.pcolormesh(x_centres, y_centres, np.where(vertical > 0, vertical, np.nan).T,
                       shading="nearest")
 fig.colorbar(image, ax=ax, label="vertical thickness (m)")
-ax.set(xlabel="Easting (m)", ylabel="Northing (m)", title="Isopach of Brockman Iron Formation")
+ax.set(xlabel="Easting (m)", ylabel="Northing (m)",
+       title="Isopach of Brockman Iron Formation")
 ax.set_aspect("equal")
 plt.show()
 
@@ -395,7 +406,8 @@ transform = from_origin(EXTENT[0], EXTENT[3], dx, dy)
 
 def write_geotiff(path, array, description):
     data = np.nan_to_num(array, nan=-9999.0).T[::-1].astype("float32")
-    with rasterio.open(path, "w", driver="GTiff", height=data.shape[0], width=data.shape[1],
+    with rasterio.open(path, "w", driver="GTiff", height=data.shape[0],
+                       width=data.shape[1],
                        count=1, dtype="float32", crs=dem.crs, transform=transform,
                        nodata=-9999.0, compress="deflate") as dst:
         dst.write(data, 1)
@@ -405,7 +417,8 @@ def write_geotiff(path, array, description):
 maps = {
     "base_brockman_elevation.tif": (z_base, "Base of Brockman, elevation (m)"),
     "base_brockman_depth.tif": (depth, "Base of Brockman, depth below ground (m)"),
-    "brockman_isopach.tif": (np.where(vertical > 0, vertical, np.nan), "Brockman vertical thickness (m)"),
+    "brockman_isopach.tif": (np.where(vertical > 0, vertical, np.nan),
+                             "Brockman vertical thickness (m)"),
 }
 for filename, (array, description) in maps.items():
     write_geotiff(out_dir / filename, array, description)
@@ -420,7 +433,8 @@ print(sorted(p.name for p in out_dir.iterdir()))
 # %%
 for filename in maps:
     with rasterio.open(out_dir / filename) as ds:
-        print(f"{filename}: crs {ds.crs}, res {ds.res}, bounds {tuple(round(b) for b in ds.bounds)}")
+        print(
+            f"{filename}: crs {ds.crs}, res {ds.res}, bounds {tuple(round(b) for b in ds.bounds)}")
 
 i, j = 30, 20  # an arbitrary pixel of the model grid
 with rasterio.open(out_dir / "base_brockman_elevation.tif") as ds:
@@ -464,8 +478,10 @@ try:
             if len(segment) > 1:
                 lines.append(LineString(segment))
                 elevations.append(float(level))
-    contour_gdf = gpd.GeoDataFrame({"elevation_m": elevations}, geometry=lines, crs=dem.crs)
-    contour_gdf.to_file(out_dir / "contours.gpkg", layer="structure_contours", driver="GPKG")
+    contour_gdf = gpd.GeoDataFrame({"elevation_m": elevations}, geometry=lines,
+                                   crs=dem.crs)
+    contour_gdf.to_file(out_dir / "contours.gpkg", layer="structure_contours",
+                        driver="GPKG")
     print(len(contour_gdf), "contour lines written, elevations",
           sorted(set(elevations))[0], "to", sorted(set(elevations))[-1], "m")
 except ImportError:
@@ -510,7 +526,8 @@ def installed_version(package):
         return "not installed"
 
 
-packages = ("gempy", "gempy_engine", "numpy", "pandas", "scipy", "matplotlib", "rasterio",
+packages = ("gempy", "gempy_engine", "numpy", "pandas", "scipy", "matplotlib",
+            "rasterio",
             "pooch", "geopandas", "shapely")
 pd.Series({name: installed_version(name) for name in packages}, name="version")
 

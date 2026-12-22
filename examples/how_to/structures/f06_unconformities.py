@@ -187,27 +187,32 @@ for z in [300.0, 500.0]:
 # lower cover base: about 700 m with roughly 20 m of relief
 for y in ys:
     for x in np.arange(100.0, 2000.0, 200.0):
-        z = 700.0 + 7.0 * np.sin(2 * np.pi * x / 700.0) + 3.0 * np.cos(2 * np.pi * y / 900.0)
+        z = 700.0 + 7.0 * np.sin(2 * np.pi * x / 700.0) + 3.0 * np.cos(
+            2 * np.pi * y / 900.0)
         contacts.append((float(x), y, float(z), "cover_lower"))
 dips.append((1000.0, 500.0, 700.0, 0.0, 0.0, 1, "cover_lower"))
 
 # upper cover base: 850 m with two N-S channels, 25 m deep
 for y in ys:
     for x in np.arange(100.0, 2000.0, 100.0):
-        z = 850.0 - 25.0 * np.exp(-(((x - 700.0) / 120.0) ** 2)) - 25.0 * np.exp(-(((x - 1500.0) / 120.0) ** 2))
+        z = 850.0 - 25.0 * np.exp(-(((x - 700.0) / 120.0) ** 2)) - 25.0 * np.exp(-(
+            ((x - 1500.0) / 120.0) ** 2))
         contacts.append((float(x), y, float(z), "cover_upper"))
 dips.append((1000.0, 500.0, 850.0, 0.0, 0.0, 1, "cover_upper"))
 
 pd.DataFrame(contacts, columns=["X", "Y", "Z", "formation"]).round(2).to_csv(
     DATA_DIR / "contacts.csv", index=False)
-pd.DataFrame(dips, columns=["X", "Y", "Z", "azimuth", "dip", "polarity", "formation"]).round(3).to_csv(
+pd.DataFrame(dips,
+             columns=["X", "Y", "Z", "azimuth", "dip", "polarity",
+                      "formation"]).round(3).to_csv(
     DATA_DIR / "dips.csv", index=False)
 
 # the two-group model of the ERODE/ONLAP comparison: the cover and the strata west of the fault
 pd.DataFrame(contacts, columns=["X", "Y", "Z", "formation"]).query(
     "(formation.str.startswith('strata') and X < 1400) or formation == 'cover_lower'").round(2).to_csv(
     DATA_DIR / "contacts_cover.csv", index=False)
-pd.DataFrame(dips, columns=["X", "Y", "Z", "azimuth", "dip", "polarity", "formation"]).query(
+pd.DataFrame(dips,
+             columns=["X", "Y", "Z", "azimuth", "dip", "polarity", "formation"]).query(
     "(formation.str.startswith('strata') and X < 1400) or formation == 'cover_lower'").round(3).to_csv(
     DATA_DIR / "dips_cover.csv", index=False)
 # sphinx_gallery_end_ignore
@@ -316,8 +321,10 @@ def fault_x(z):
 points = contacts_table[contacts_table["formation"] != "fault"].copy()
 east = points["X"] > fault_x(points["Z"])
 points["group"] = np.where(points["formation"] == "granite", "granite", "tilted_strata")
-points = points[points["formation"].isin(["granite", "strata_1", "strata_2", "strata_3"])]
-pd.crosstab(points["group"], np.where(east[points.index], "east of fault", "west of fault"))
+points = points[points["formation"].isin(
+    ["granite", "strata_1", "strata_2", "strata_3"])]
+pd.crosstab(points["group"],
+            np.where(east[points.index], "east of fault", "west of fault"))
 
 # %%
 # Both groups have points on both sides, so both are offset across the fault, by the 120
@@ -338,7 +345,8 @@ try:
 except ImportError:
     use_gpu = False
 engine_config = gp.data.GemPyEngineConfig(
-    backend=gp.data.AvailableBackends.PYTORCH if use_gpu else gp.data.AvailableBackends.numpy,
+    backend=gp.data.AvailableBackends.PYTORCH if use_gpu
+    else gp.data.AvailableBackends.numpy,
     use_gpu=use_gpu, dtype="float64")
 print("Engine:", "PyTorch on the GPU" if use_gpu else "NumPy on the CPU")
 
@@ -386,7 +394,8 @@ gpv.plot_2d(model, direction="y", position=500.0, show_boundaries=False)
 # ``strata_2`` and ``strata_1``, not the fault.
 
 # %%
-gpv.plot_2d(model, direction="z", position=500.0, show_boundaries=False, show_data=False)
+gpv.plot_2d(model, direction="z", position=500.0, show_boundaries=False,
+            show_data=False)
 
 # %%
 # The history as a timeline
@@ -403,12 +412,14 @@ events = [
     ("4  Erosion, then\ncover_lower", "cover_lower"),
     ("5  Channels, then\ncover_upper", "cover_upper"),
 ]
-ax.annotate("", xy=(len(events) - 0.4, 0), xytext=(-0.4, 0), arrowprops=dict(arrowstyle="->"))
+ax.annotate("", xy=(len(events) - 0.4, 0), xytext=(-0.4, 0),
+            arrowprops=dict(arrowstyle="->"))
 for i, (label, group) in enumerate(events):
     ax.plot(i, 0, "o")
     ax.text(i, 0.25, label, ha="center", va="bottom")
     ax.text(i, -0.25, f"group:\n{group}", ha="center", va="top")
-ax.set(xlim=(-0.6, len(events) - 0.2), ylim=(-0.8, 0.8), xlabel="geological time, older to younger")
+ax.set(xlim=(-0.6, len(events) - 0.2), ylim=(-0.8, 0.8),
+       xlabel="geological time, older to younger")
 ax.set_yticks([])
 ax.set_xticks([])
 ax.spines["left"].set_visible(False)
@@ -441,7 +452,8 @@ def build_cover(relation):
         "cover_lower": "cover_lower",
         "tilted_strata": ("strata_1", "strata_2", "strata_3"),
     })
-    reduced.structural_frame.get_group_by_name("cover_lower").structural_relation = relation
+    reduced.structural_frame.get_group_by_name(
+        "cover_lower").structural_relation = relation
     gp.compute_model(reduced, engine_config=engine_config)
     return reduced
 
@@ -460,15 +472,18 @@ colors = {e.name: e.color for e in model.structural_frame.structural_elements}
 cmap = ListedColormap([colors[e.name] for e in elements])
 norm = BoundaryNorm(np.arange(len(elements) + 1) + 0.5, len(elements))
 fig, axes = plt.subplots(1, 2, sharey=True, layout="constrained")
-for ax, m, title in zip(axes, [erode, onlap], ["cover_lower: ERODE", "cover_lower: ONLAP"]):
+for ax, m, title in zip(axes, [erode, onlap],
+                        ["cover_lower: ERODE", "cover_lower: ONLAP"]):
     nx, ny, nz = m.grid.regular_grid.resolution
     block = m.solutions.raw_arrays.lith_block.astype(int).reshape(nx, ny, nz)
-    ax.imshow(block[:, ny // 2, :].T, origin="lower", extent=(0, 2000, 0, 1000), cmap=cmap,
+    ax.imshow(block[:, ny // 2, :].T, origin="lower", extent=(0, 2000, 0, 1000),
+              cmap=cmap,
               norm=norm, interpolation="nearest")
     ax.set(title=title, xlabel="x (m)")
 axes[0].set_ylabel("z (m)")
 handles = [plt.Rectangle((0, 0), 1, 1, color=colors[e.name]) for e in elements]
-axes[1].legend(handles, [e.name for e in elements], loc="upper left", bbox_to_anchor=(1.01, 1.0))
+axes[1].legend(handles, [e.name for e in elements], loc="upper left",
+               bbox_to_anchor=(1.01, 1.0))
 # sphinx_gallery_end_ignore
 
 # %%

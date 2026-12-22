@@ -66,7 +66,8 @@ def make_model(groups, faults=()):
             name=group_name, elements=structural_elements,
             structural_relation=gp.data.StackRelationType.ERODE))
     frame = gp.data.StructuralFrame(structural_groups, gp.data.ColorsGenerator())
-    model = gp.create_geomodel(project_name='picture', extent=EXTENT, resolution=RESOLUTION,
+    model = gp.create_geomodel(project_name='picture', extent=EXTENT,
+                               resolution=RESOLUTION,
                                structural_frame=frame)
     if faults:
         gp.set_is_fault(model, list(faults))
@@ -114,7 +115,8 @@ def draw_data(ax, points, orients, arrow=14):
 
 def draw_field(ax, model, group=0, levels=None, highlight=None, labels=True):
     f = field_of(model, group)
-    img = ax.imshow(f, origin='lower', extent=[EXTENT[0], EXTENT[1], EXTENT[4], EXTENT[5]],
+    img = ax.imshow(f, origin='lower',
+                    extent=[EXTENT[0], EXTENT[1], EXTENT[4], EXTENT[5]],
                     cmap='viridis', aspect='equal')
     xs = np.linspace(EXTENT[0], EXTENT[1], f.shape[1])
     zs = np.linspace(EXTENT[4], EXTENT[5], f.shape[0])
@@ -124,7 +126,8 @@ def draw_field(ax, model, group=0, levels=None, highlight=None, labels=True):
                negative_linestyles='solid')
     if highlight is not None:
         for h in np.atleast_1d(highlight):
-            ax.contour(xs, zs, f, levels=[h], colors='red', linewidths=3, negative_linestyles='solid')
+            ax.contour(xs, zs, f, levels=[h], colors='red', linewidths=3,
+                       negative_linestyles='solid')
     return img
 # sphinx_gallery_end_ignore
 
@@ -219,11 +222,13 @@ model_two = make_model([('Group', {
 
 # sphinx_gallery_start_ignore
 fig, axes = plt.subplots(1, 2, figsize=(12, 4.5))
-draw_field(axes[0], model_two, highlight=model_two.solutions.raw_arrays.scalar_field_at_surface_points[0])
+draw_field(axes[0], model_two,
+           highlight=model_two.solutions.raw_arrays.scalar_field_at_surface_points[0])
 draw_data(axes[0], points + [(20, -62), (80, -64)], orientations)
 base_axes(axes[0], 'Two surfaces = two contours of one field')
 lith = lith_of(model_two)
-axes[1].imshow(lith, origin='lower', extent=[0, 100, -80, 0], cmap='Pastel1', vmin=0.5, vmax=9, aspect='equal')
+axes[1].imshow(lith, origin='lower', extent=[0, 100, -80, 0], cmap='Pastel1', vmin=0.5,
+               vmax=9, aspect='equal')
 axes[1].contour(np.linspace(0, 100, lith.shape[1]), np.linspace(-80, 0, lith.shape[0]),
                 lith, levels=[1.5, 2.5], colors='black', linewidths=1.5)
 for z, name in [(-15, 'Top (unit)'), (-52, 'Middle (unit)'), (-74, 'basement')]:
@@ -263,10 +268,12 @@ variant_models = {name: make_model([('Group', {'Top': (two_points, [o])})])
 fig, axes = plt.subplots(1, 3, figsize=(14, 3.8), sharey=True)
 for ax, (name, o) in zip(axes, variants.items()):
     m = variant_models[name]
-    ax.imshow(lith_of(m), origin='lower', extent=[0, 100, -80, 0], cmap='Pastel1', vmin=0.5, vmax=9, aspect='equal')
+    ax.imshow(lith_of(m), origin='lower', extent=[0, 100, -80, 0], cmap='Pastel1',
+              vmin=0.5, vmax=9, aspect='equal')
     f = field_of(m)
     ax.contour(np.linspace(0, 100, f.shape[1]), np.linspace(-80, 0, f.shape[0]), f,
-               levels=[level_of(m)], colors='red', linewidths=3, negative_linestyles='solid')
+               levels=[level_of(m)], colors='red', linewidths=3,
+               negative_linestyles='solid')
     draw_data(ax, two_points, [o], arrow=18)
     ax.text(50, -8, 'unit' if o[3] > 0 else 'basement', ha='center')
     ax.text(50, -74, 'basement' if o[3] > 0 else 'unit', ha='center')
@@ -314,14 +321,19 @@ group_model = make_model([
 
 # sphinx_gallery_start_ignore
 fig, axes = plt.subplots(1, 3, figsize=(15, 3.8), sharey=True)
-for ax, g, title in [(axes[0], 0, 'Field of the younger group'), (axes[1], 1, 'Field of the older group')]:
-    draw_field(ax, group_model, g, highlight=group_model.solutions.raw_arrays.scalar_field_at_surface_points[g][
+for ax, g, title in [(axes[0], 0, 'Field of the younger group'),
+                     (axes[1], 1, 'Field of the older group')]:
+    draw_field(ax, group_model, g,
+               highlight=group_model.solutions.raw_arrays.scalar_field_at_surface_points[g][
         :(1 if g == 0 else 2)])
     base_axes(ax, title)
 lith = lith_of(group_model)
-axes[2].imshow(lith, origin='lower', extent=[0, 100, -80, 0], cmap='Pastel1', vmin=0.5, vmax=9, aspect='equal')
-axes[2].contour(np.linspace(0, 100, lith.shape[1]), np.linspace(-80, 0, lith.shape[0]), lith,
-                levels=np.arange(0.5, lith.max() + 0.5, 1), colors='black', linewidths=1.5)
+axes[2].imshow(lith, origin='lower', extent=[0, 100, -80, 0], cmap='Pastel1', vmin=0.5,
+               vmax=9, aspect='equal')
+axes[2].contour(np.linspace(0, 100, lith.shape[1]), np.linspace(-80, 0, lith.shape[0]),
+                lith,
+                levels=np.arange(0.5, lith.max() + 0.5, 1), colors='black',
+                linewidths=1.5)
 base_axes(axes[2], 'Combined: younger group erodes older')
 # sphinx_gallery_end_ignore
 
@@ -353,8 +365,10 @@ base_axes(axes[2], 'Combined: younger group erodes older')
 
 # %%
 fault_model = make_model([
-    ('Fault', {'Main fault': ([(38, -10), (50, -35), (62, -60)], [(50, -35, 0.93, 0.37)])}),
-    ('Layers', {'Layer': ([(12, -25), (30, -25), (72, -40), (90, -40)], [(20, -25, 0.0, 1.0)])}),
+    ('Fault',
+     {'Main fault': ([(38, -10), (50, -35), (62, -60)], [(50, -35, 0.93, 0.37)])}),
+    ('Layers',
+     {'Layer': ([(12, -25), (30, -25), (72, -40), (90, -40)], [(20, -25, 0.0, 1.0)])}),
 ], faults=['Fault'])
 
 # sphinx_gallery_start_ignore
@@ -366,12 +380,16 @@ draw_field(axes[1], fault_model, 1, highlight=level_of(fault_model, 1))
 draw_data(axes[1], [(12, -25), (30, -25), (72, -40), (90, -40)], [(20, -25, 0.0, 1.0)])
 base_axes(axes[1], 'Field of the layer group')
 lith = lith_of(fault_model)
-axes[2].imshow(lith, origin='lower', extent=[0, 100, -80, 0], cmap='Pastel1', vmin=0.5, vmax=9, aspect='equal')
-axes[2].contour(np.linspace(0, 100, lith.shape[1]), np.linspace(-80, 0, lith.shape[0]), lith,
-                levels=np.arange(0.5, lith.max() + 0.5, 1), colors='black', linewidths=1.5)
+axes[2].imshow(lith, origin='lower', extent=[0, 100, -80, 0], cmap='Pastel1', vmin=0.5,
+               vmax=9, aspect='equal')
+axes[2].contour(np.linspace(0, 100, lith.shape[1]), np.linspace(-80, 0, lith.shape[0]),
+                lith,
+                levels=np.arange(0.5, lith.max() + 0.5, 1), colors='black',
+                linewidths=1.5)
 ff = field_of(fault_model, 0)
 axes[2].contour(np.linspace(0, 100, ff.shape[1]), np.linspace(-80, 0, ff.shape[0]), ff,
-                levels=[level_of(fault_model, 0)], colors='black', linewidths=1.5, linestyles='dashed')
+                levels=[level_of(fault_model, 0)], colors='black', linewidths=1.5,
+                linestyles='dashed')
 base_axes(axes[2], 'Combined: layer offset by the fault')
 # sphinx_gallery_end_ignore
 
@@ -402,12 +420,15 @@ with_extra = make_model([('Group', {'Top': (left_points + extra, left_orient)})]
 # sphinx_gallery_start_ignore
 fig, axes = plt.subplots(1, 2, figsize=(12, 4.2), sharey=True)
 for ax, m, pts, title in [(axes[0], no_extra, left_points, 'Data only on the left'),
-                          (axes[1], with_extra, left_points + extra, 'One point added on the right')]:
+                          (axes[1], with_extra, left_points + extra,
+                           'One point added on the right')]:
     f = field_of(m)
     xs, zs = np.linspace(0, 100, f.shape[1]), np.linspace(-80, 0, f.shape[0])
-    ax.imshow(lith_of(m), origin='lower', extent=[0, 100, -80, 0], cmap='Pastel1', aspect='equal',
+    ax.imshow(lith_of(m), origin='lower', extent=[0, 100, -80, 0], cmap='Pastel1',
+              aspect='equal',
               vmin=0.5, vmax=9)
-    ax.contour(xs, zs, f, levels=[level_of(m)], colors='red', linewidths=3, negative_linestyles='solid')
+    ax.contour(xs, zs, f, levels=[level_of(m)], colors='red', linewidths=3,
+               negative_linestyles='solid')
     draw_data(ax, pts, left_orient)
     ax.axvspan(0, 45, color='black', alpha=0.08)
     ax.text(22, -76, 'data here', ha='center')

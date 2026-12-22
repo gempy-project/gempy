@@ -146,12 +146,14 @@ def _make_notebook(out_dir):
                     feature, notation = "bedding", upright_notations[k % 4]
                 else:
                     if n_over % 2 == 0:
-                        feature, notation = "bedding_overturned", ["dipdir", "rhr", "quadrant"][(n_over // 2) % 3]
+                        feature, notation = "bedding_overturned", [
+                            "dipdir", "rhr", "quadrant"][(n_over // 2) % 3]
                     else:
                         feature, notation = "bedding", "overturned_dip"
                     n_over += 1
                 k += 1
-                rows.append((feature, notation, p[0], p[1], p[2], text(notation, az_m, dip)))
+                rows.append((
+                    feature, notation, p[0], p[1], p[2], text(notation, az_m, dip)))
 
     # cleavage: axial-plane cleavage, normal (1, -0.288, 1.6) in the model frame
     nc = np.array([1.0, -0.18 * 1.6, 1.6])
@@ -173,7 +175,8 @@ def _make_notebook(out_dir):
         rows.append(("lineation", "plunge_trend", p[0], p[1], p[2],
                      f"{int(round(plunge)):02d}/{int(round(trend)) % 360:03d}"))
 
-    table = pd.DataFrame(rows, columns=["feature", "notation", "x", "y", "z", "reading"])
+    table = pd.DataFrame(rows,
+                         columns=["feature", "notation", "x", "y", "z", "reading"])
     table.insert(0, "station", [f"S{i + 1:02d}" for i in range(len(table))])
     table.round(1).to_csv(out_dir / "notebook.csv", index=False)
 
@@ -253,7 +256,8 @@ def to_dipdir_dip(row):
 
 # %%
 planes = notebook[notebook["feature"] != "lineation"].copy()
-planes[["azimuth_mag", "dip"]] = planes.apply(to_dipdir_dip, axis=1, result_type="expand")
+planes[["azimuth_mag", "dip"]] = planes.apply(to_dipdir_dip, axis=1,
+                                              result_type="expand")
 examples = planes.drop_duplicates("notation")[["feature", "notation", "reading",
                                                 "azimuth_mag", "dip"]]
 examples.round(1).reset_index(drop=True)
@@ -335,7 +339,8 @@ planes["azimuth"] = (planes["azimuth_true"] + north_in_grid) % 360
 
 def gradient(azimuth, dip, polarity):
     a, d = np.radians(azimuth), np.radians(dip)
-    return polarity * np.array([np.sin(d) * np.sin(a), np.sin(d) * np.cos(a), np.cos(d)])
+    return polarity * np.array([np.sin(d) * np.sin(a), np.sin(d) * np.cos(a),
+                                np.cos(d)])
 
 
 print("60 toward 090, polarity -1 :", gradient(90, 60, -1).round(3))
@@ -343,11 +348,13 @@ print("120 toward 270, polarity +1:", gradient(270, 120, 1).round(3))
 
 # %%
 planes["polarity"] = np.where(planes["feature"] == "bedding_overturned", -1, 1)
-bedding = planes[planes["feature"].isin(["bedding", "bedding_overturned"])].reset_index(drop=True)
+bedding = planes[planes["feature"].isin(["bedding", "bedding_overturned"])].reset_index(
+    drop=True)
 print(f"{len(bedding)} bedding readings, of which "
       f"{(bedding['polarity'] == -1).sum()} flagged overturned and "
       f"{(bedding['dip'] > 90).sum()} written with a dip over 90")
-bedding[["station", "feature", "notation", "reading", "azimuth", "dip", "polarity"]].round(1).head(8)
+bedding[["station", "feature", "notation", "reading", "azimuth", "dip",
+         "polarity"]].round(1).head(8)
 
 # %%
 # Cleavage, and why it stays out
@@ -361,7 +368,8 @@ bedding[["station", "feature", "notation", "reading", "azimuth", "dip", "polarit
 # %%
 cleavage = planes[planes["feature"] == "cleavage"].reset_index(drop=True)
 lineations = notebook[notebook["feature"] == "lineation"].copy()
-lineations[["plunge", "trend_mag"]] = lineations["reading"].str.split("/", expand=True).astype(float)
+lineations[["plunge", "trend_mag"]] = lineations["reading"].str.split(
+    "/", expand=True).astype(float)
 lineations["trend"] = (lineations["trend_mag"] + DECLINATION + north_in_grid) % 360
 print(f"{len(bedding)} bedding, {len(cleavage)} cleavage, {len(lineations)} lineations")
 
@@ -395,11 +403,14 @@ bed_strike, bed_dip = true_plane(bedding)
 overturned = ((bedding["polarity"] == -1) | (bedding["dip"] > 90)).to_numpy()
 cleav_strike, cleav_dip = true_plane(cleavage)
 
-girdle_strike, girdle_dip = (float(v) for v in mplstereonet.fit_girdle(bed_strike, bed_dip))
+girdle_strike, girdle_dip = (float(v) for v in mplstereonet.fit_girdle(
+    bed_strike, bed_dip))
 axis_plunge, axis_bearing = (float(np.squeeze(v)) for v in
-                             mplstereonet.pole2plunge_bearing(girdle_strike, girdle_dip))
+                             mplstereonet.pole2plunge_bearing(
+                                 girdle_strike, girdle_dip))
 print(f"Girdle plane: strike {girdle_strike:.1f}, dip {girdle_dip:.1f}")
-print(f"Fold axis from the pi-girdle: plunge {axis_plunge:.1f}, bearing {axis_bearing:.1f}")
+print(
+    f"Fold axis from the pi-girdle: plunge {axis_plunge:.1f}, bearing {axis_bearing:.1f}")
 
 
 def line_vector(plunge, bearing):
@@ -415,13 +426,17 @@ print(f"Mean: {np.mean(angles):.1f} deg")
 
 # %%
 fig, ax = mplstereonet.subplots()
-ax.pole(bed_strike[~overturned], bed_dip[~overturned], marker="o", label="Bedding, upright")
-ax.pole(bed_strike[overturned], bed_dip[overturned], marker="s", label="Bedding, overturned")
+ax.pole(bed_strike[~overturned], bed_dip[~overturned], marker="o",
+        label="Bedding, upright")
+ax.pole(bed_strike[overturned], bed_dip[overturned], marker="s",
+        label="Bedding, overturned")
 ax.pole(cleav_strike, cleav_dip, marker="^", label="Cleavage")
 ax.plane(girdle_strike, girdle_dip, linewidth=1, color="0.4")
 for i, (plunge, trend) in enumerate(zip(lineations["plunge"], lineations["trend"])):
-    ax.line(plunge, trend, marker="d", color="C4", label="Lineations" if i == 0 else None)
-ax.line(axis_plunge, axis_bearing, marker="*", markersize=14, label="Fold axis (girdle)")
+    ax.line(plunge, trend, marker="d", color="C4",
+            label="Lineations" if i == 0 else None)
+ax.line(axis_plunge, axis_bearing, marker="*", markersize=14,
+        label="Fold axis (girdle)")
 ax.grid()
 ax.annotate("N (grid)", (0.5, 1.0), xycoords="axes fraction", ha="center", va="bottom")
 ax.set_azimuth_ticks([])
@@ -516,7 +531,8 @@ grads = geo_model.orientations_copy.grads
 is_over = (bedding["polarity"] == -1) | (bedding["dip"] > 90)
 print("Stored gradients of the overturned readings (G_x, G_y, G_z):")
 print(np.round(grads[is_over.to_numpy()], 3))
-print("All have G_z < 0 (the younger side faces down):", bool((grads[is_over.to_numpy(), 2] < 0).all()))
+print("All have G_z < 0 (the younger side faces down):",
+      bool((grads[is_over.to_numpy(), 2] < 0).all()))
 
 # %%
 gp.compute_model(geo_model, CONFIG)
@@ -542,7 +558,8 @@ def phi_true(x, y, z):
 y_sec = float(np.unique(geo_model.grid.regular_grid.values[:, 1])[
     geo_model.grid.regular_grid.resolution[1] // 2])
 print(f"Section at y = {y_sec:.1f} m")
-p = gpv.plot_2d(geo_model, direction="y", cell_number="mid", show_data=False, show=False)
+p = gpv.plot_2d(geo_model, direction="y", cell_number="mid", show_data=False,
+                show=False)
 xs, zs = np.linspace(0, 2000, 400), np.linspace(0, 1000, 200)
 XX, ZZ = np.meshgrid(xs, zs)
 p.axes[0].contour(XX, ZZ, phi_true(XX, y_sec, ZZ), levels=[450, 600], colors="k",
@@ -571,7 +588,8 @@ values = field.reshape(-1)[: len(query)].reshape(len(stations), 6)
 normals = np.c_[values[:, 0] - values[:, 3], values[:, 1] - values[:, 4],
                 values[:, 2] - values[:, 5]]
 normals /= np.linalg.norm(normals, axis=1)[:, None]
-line_dirs = np.array([line_vector(p, t) for p, t in zip(lineations["plunge"], lineations["trend"])])
+line_dirs = np.array([
+    line_vector(p, t) for p, t in zip(lineations["plunge"], lineations["trend"])])
 angle_to_normal = np.degrees(np.arccos(np.abs((normals * line_dirs).sum(axis=1))))
 check = pd.DataFrame({"station": lineations["station"].to_numpy(),
                       "angle to bedding plane (deg)": 90 - angle_to_normal}).round(1)

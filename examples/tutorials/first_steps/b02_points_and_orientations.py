@@ -31,11 +31,13 @@ def side_by_side(plots, titles, width=10, height=5.2):
     for plot, title in zip(plots, titles):
         plot.axes[0].set_title(title)
         buffer = io.BytesIO()
-        plot.fig.savefig(buffer, format='png', dpi=200, bbox_inches='tight', pad_inches=0.05)
+        plot.fig.savefig(buffer, format='png', dpi=200, bbox_inches='tight',
+                         pad_inches=0.05)
         buffer.seek(0)
         images.append(plt.imread(buffer))
         plt.close(plot.fig)
-    fig, axes = plt.subplots(1, len(images), figsize=(width, height), layout='constrained')
+    fig, axes = plt.subplots(1, len(images), figsize=(width, height),
+                             layout='constrained')
     fig.get_layout_engine().set(wspace=0.02, w_pad=0.02)
     for ax, image in zip(np.atleast_1d(axes), images):
         ax.imshow(image)
@@ -193,8 +195,10 @@ demo.structural_frame.orientations_copy.df.drop(columns=['id', 'nugget'])
 # orientation differs:
 
 # %%
-normal = build_model([200, 800], [650, 650], [200, 800], [300, 300], orientations=[(90, 0, 1)])
-flipped = build_model([200, 800], [650, 650], [200, 800], [300, 300], orientations=[(90, 0, -1)])
+normal = build_model([200, 800], [650, 650], [200, 800], [300, 300],
+                     orientations=[(90, 0, 1)])
+flipped = build_model([200, 800], [650, 650], [200, 800], [300, 300],
+                      orientations=[(90, 0, -1)])
 for model in (normal, flipped):
     gp.compute_model(model)
 
@@ -225,7 +229,8 @@ fig = side_by_side([p_normal, p_flipped], ['polarity 1', 'polarity -1'])
 # one orientation. A group with no orientation is rejected with a message that says so:
 
 # %%
-no_orientation = build_model([200, 800], [650, 650], [200, 800], [300, 300], orientations=None)
+no_orientation = build_model([200, 800], [650, 650], [200, 800], [300, 300],
+                             orientations=None)
 try:
     gp.compute_model(no_orientation)
 except Exception as error:
@@ -259,7 +264,8 @@ p_after = gpv.plot_2d(after, show=False, legend=False)
 # sphinx_gallery_start_ignore
 for plot in (p_before, p_after):
     label_units(plot, [('Sandstone', 900), ('Shale', 480), ('basement', 150)])
-fig = side_by_side([p_before, p_after], ['before', 'after: right Sandstone point raised'])
+fig = side_by_side([p_before, p_after],
+                   ['before', 'after: right Sandstone point raised'])
 # sphinx_gallery_end_ignore
 
 # %%
@@ -281,8 +287,10 @@ fig = side_by_side([p_before, p_after], ['before', 'after: right Sandstone point
 # the slice picks the first (and only) orientation:
 
 # %%
-flat = build_model([200, 800], [650, 650], [200, 800], [300, 300], orientations=[(90, 0, 1)])
-tilted = build_model([200, 800], [650, 650], [200, 800], [300, 300], orientations=[(90, 0, 1)])
+flat = build_model([200, 800], [650, 650], [200, 800], [300, 300],
+                   orientations=[(90, 0, 1)])
+tilted = build_model([200, 800], [650, 650], [200, 800], [300, 300],
+                     orientations=[(90, 0, 1)])
 gp.modify_orientations(tilted, slice=slice(0, 1), azimuth=90, dip=30)
 for model in (flat, tilted):
     gp.compute_model(model)
@@ -292,7 +300,8 @@ p_tilted = gpv.plot_2d(tilted, show=False, legend=False)
 # sphinx_gallery_start_ignore
 for plot in (p_flat, p_tilted):
     label_units(plot, [('Sandstone', 900), ('Shale', 480), ('basement', 150)])
-fig = side_by_side([p_flat, p_tilted], ['orientation: dip 0', 'orientation: dip 30, azimuth 90'])
+fig = side_by_side([p_flat, p_tilted],
+                   ['orientation: dip 0', 'orientation: dip 30, azimuth 90'])
 # sphinx_gallery_end_ignore
 
 # %%

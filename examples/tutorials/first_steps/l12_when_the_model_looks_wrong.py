@@ -45,13 +45,16 @@ def make_model(points, orientations, groups, faults=()):
         for x, z in pts:
             xs.append(x), zs.append(z), names.append(name)
     surface_points = gp.data.SurfacePointsTable.from_arrays(
-        x=np.array(xs, dtype=float), y=np.full(len(xs), 50.0), z=np.array(zs, dtype=float),
+        x=np.array(xs, dtype=float), y=np.full(len(xs), 50.0),
+        z=np.array(zs, dtype=float),
         names=names, name_id_map=ids)
     if orientations:
         o = list(zip(*orientations))
         orientation_table = gp.data.OrientationsTable.from_arrays(
-            x=np.array(o[1], dtype=float), y=np.full(len(o[1]), 50.0), z=np.array(o[2], dtype=float),
-            G_x=np.array(o[3], dtype=float), G_y=np.zeros(len(o[3])), G_z=np.array(o[4], dtype=float),
+            x=np.array(o[1], dtype=float), y=np.full(len(o[1]), 50.0),
+            z=np.array(o[2], dtype=float),
+            G_x=np.array(o[3], dtype=float), G_y=np.zeros(len(o[3])),
+            G_z=np.array(o[4], dtype=float),
             names=list(o[0]), name_id_map=ids)
     else:
         orientation_table = gp.data.OrientationsTable.initialize_empty()
@@ -163,7 +166,8 @@ gpv.plot_2d(model, direction='y', cell_number='mid')
 # computing, GemPy re-sorts the surfaces of a group by their scalar-field value.
 
 # %%
-model = make_model(points, [('Sandstone', 50, 70, 0, -1)], {'Strat': ('Sandstone', 'Shale')})
+model = make_model(points, [('Sandstone', 50, 70, 0, -1)],
+                   {'Strat': ('Sandstone', 'Shale')})
 gp.compute_model(model)
 
 # %%
@@ -179,7 +183,8 @@ gpv.plot_2d(model, direction='y', cell_number='mid')
 # vector.
 
 # %%
-model = make_model(points, [('Sandstone', 50, 70, 0, 1)], {'Strat': ('Sandstone', 'Shale')})
+model = make_model(points, [('Sandstone', 50, 70, 0, 1)],
+                   {'Strat': ('Sandstone', 'Shale')})
 gp.compute_model(model)
 
 # %%
@@ -197,7 +202,8 @@ below_points = {
     'Sandstone': [(10, -30), (50, -30), (90, -30)],
     'Shale': [(10, -60), (50, -60), (90, -60)],
 }
-model = make_model(below_points, [('Sandstone', 50, -30, 0, 1)], {'Strat': ('Sandstone', 'Shale')})
+model = make_model(below_points, [('Sandstone', 50, -30, 0, 1)],
+                   {'Strat': ('Sandstone', 'Shale')})
 gp.compute_model(model)
 
 # %%
@@ -217,7 +223,8 @@ below_fixed = {
     'Sandstone': [(10, 70), (50, 70), (90, 70)],
     'Shale': [(10, 40), (50, 40), (90, 40)],
 }
-model = make_model(below_fixed, [('Sandstone', 50, 70, 0, 1)], {'Strat': ('Sandstone', 'Shale')})
+model = make_model(below_fixed, [('Sandstone', 50, 70, 0, 1)],
+                   {'Strat': ('Sandstone', 'Shale')})
 gp.compute_model(model)
 
 # %%
@@ -286,7 +293,8 @@ gpv.plot_2d(model, direction='y', cell_number='mid')
 # of the groups from the order of the dictionary.
 
 # %%
-model = make_model(fault_points, fault_orientations, fault_groups, faults=['Fault_group'])
+model = make_model(fault_points, fault_orientations, fault_groups,
+                   faults=['Fault_group'])
 gp.compute_model(model)
 
 # %%
@@ -306,7 +314,8 @@ one_sided_points = {
     'Sandstone': [(10, 60), (30, 60)],
     'Shale': [(10, 30), (30, 30)],
 }
-model = make_model(one_sided_points, fault_orientations, fault_groups, faults=['Fault_group'])
+model = make_model(one_sided_points, fault_orientations, fault_groups,
+                   faults=['Fault_group'])
 with warnings.catch_warnings(record=True) as caught:
     warnings.simplefilter('always')
     gp.compute_model(model)
@@ -346,7 +355,8 @@ sparse_points = {
     'Sandstone': [(5, 70), (15, 74), (25, 70)],
     'Shale': [(5, 40), (15, 44), (25, 40)],
 }
-model = make_model(sparse_points, [('Sandstone', 15, 74, 0, 1)], {'Strat': ('Sandstone', 'Shale')})
+model = make_model(sparse_points, [('Sandstone', 15, 74, 0, 1)],
+                   {'Strat': ('Sandstone', 'Shale')})
 gp.compute_model(model)
 
 # %%

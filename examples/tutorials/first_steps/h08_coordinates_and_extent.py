@@ -135,7 +135,8 @@ gp.compute_model(model, CONFIG)
 # arrows would be drawn much larger than the strip).
 
 # %%
-gpv.plot_2d(model, direction="y", cell_number="mid", ve=1, show_boundaries=False, show_data=False)
+gpv.plot_2d(model, direction="y", cell_number="mid", ve=1, show_boundaries=False,
+            show_data=False)
 
 # %%
 # Ten times exaggerated, the same section shows the units and the gentle dip. The contacts

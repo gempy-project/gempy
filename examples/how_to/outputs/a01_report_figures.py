@@ -101,7 +101,8 @@ gp.map_stack_to_surfaces(
     mapping_object={
         "Fault_1"     : 'Fault_1',
         "Fault_2"     : 'Fault_2',
-        "Strat_Series": ('Sandstone', 'Siltstone', 'Shale', 'Sandstone_2', 'Schist', 'Gneiss'),
+        "Strat_Series": ('Sandstone', 'Siltstone', 'Shale', 'Sandstone_2', 'Schist',
+                         'Gneiss'),
     }
 )
 gp.set_is_fault(geo_model, ['Fault_1', 'Fault_2'])
@@ -177,7 +178,8 @@ plt.show()
 
 elements = geo_model.structural_frame.structural_elements
 colors = [e.color for e in elements]
-unit_ids = {e.name: i + 1 for i, e in enumerate(elements) if not e.name.startswith("Fault")}
+unit_ids = {e.name: i + 1 for i, e in enumerate(elements) if not e.name.startswith(
+    "Fault")}
 fault_names = [e.name for e in elements if e.name.startswith("Fault")]
 print(unit_ids)
 
@@ -281,7 +283,8 @@ def label_units(ax, ids, to_xy, cell_size, min_half_width=20, label_size="x-smal
             continue
         sizes = ndimage.sum(mask, regions, index=range(1, n + 1))
         biggest = regions == (int(np.argmax(sizes)) + 1)
-        dist_to_edge = ndimage.distance_transform_edt(np.pad(biggest, 1), sampling=cell_size)[1:-1, 1:-1]
+        dist_to_edge = ndimage.distance_transform_edt(np.pad(biggest, 1),
+                                                      sampling=cell_size)[1:-1, 1:-1]
         if dist_to_edge.max() < min_half_width:
             continue
         # many cells tie for the widest point of a layer: take the one nearest the middle of them
@@ -289,7 +292,8 @@ def label_units(ax, ids, to_xy, cell_size, min_half_width=20, label_size="x-smal
         k = np.argmin((rows - rows.mean()) ** 2 + (cols - cols.mean()) ** 2)
         row, col = rows[k], cols[k]
         x, y = to_xy(col, row)
-        ax.text(x, y, name.replace("_", " "), ha="center", va="center", fontsize=label_size)
+        ax.text(x, y, name.replace("_", " "), ha="center", va="center",
+                fontsize=label_size)
 
 
 def draw_section(ax, label_size="x-small"):
@@ -304,16 +308,20 @@ def draw_section(ax, label_size="x-small"):
             if z.count() and (top is None or z.max() > top[1]):
                 top = (d[np.argmax(z)], z.max())
         if top is not None:
-            ax.annotate(name.replace("_", " "), top, xytext=(0, 12), textcoords="offset points",
+            ax.annotate(name.replace("_", " "), top, xytext=(0, 12),
+                        textcoords="offset points",
                         ha="center", fontsize=label_size)
     label_units(ax, img, lambda col, row: ((col + 0.5) * dist / n_h,
                                            zmin + (row + 0.5) * (zmax - zmin) / n_v),
                 cell_size=((zmax - zmin) / n_v, dist / n_h), label_size=label_size)
     ax.set_xlim(0, dist)
     ax.set_ylim(zmin, zmax)
-    ax.text(0, 1.02, "A", transform=ax.transAxes, ha="center", va="bottom", fontweight="bold")
-    ax.text(1, 1.02, "A'", transform=ax.transAxes, ha="center", va="bottom", fontweight="bold")
-    ax.add_artist(AnchoredSizeBar(ax.transData, 500, '500 m', 'lower left', frameon=False,
+    ax.text(0, 1.02, "A", transform=ax.transAxes, ha="center", va="bottom",
+            fontweight="bold")
+    ax.text(1, 1.02, "A'", transform=ax.transAxes, ha="center", va="bottom",
+            fontweight="bold")
+    ax.add_artist(AnchoredSizeBar(
+        ax.transData, 500, '500 m', 'lower left', frameon=False,
                                   size_vertical=15, pad=0.6))
     ax.set_xlabel("Distance along section (m)")
     ax.set_ylabel("Elevation (m)")
@@ -360,21 +368,26 @@ for name, segs in faults_in_section.items():
 
 # %%
 
-gmap = np.rint(geo_model.solutions.raw_arrays.geological_map).reshape(topo[:, :, 2].shape).T
-hill = LightSource(azdeg=315, altdeg=40).hillshade(topo[:, :, 2].T, vert_exag=3, dx=10, dy=-10)
+gmap = np.rint(geo_model.solutions.raw_arrays.geological_map).reshape(topo[
+    :, :, 2].shape).T
+hill = LightSource(azdeg=315, altdeg=40).hillshade(topo[:, :, 2].T, vert_exag=3, dx=10,
+                                                   dy=-10)
 
 
 def draw_map(ax):
     extent = [0, 2000, 0, 2000]
-    ax.imshow(gmap, origin='lower', extent=extent, cmap=cmap, norm=norm, interpolation='nearest')
+    ax.imshow(gmap, origin='lower', extent=extent, cmap=cmap, norm=norm,
+              interpolation='nearest')
     ax.imshow(hill, origin='lower', extent=extent, cmap='gray', alpha=0.3)
     ax.plot([p0[0], p1[0]], [p0[1], p1[1]], color='k', lw=1, ls='--')
     ax.text(p0[0], p0[1] + 40, "A", ha="center", va="bottom", fontweight="bold")
     ax.text(p1[0], p1[1] - 40, "A'", ha="center", va="top", fontweight="bold")
     ax.annotate("", xy=(0.93, 0.95), xytext=(0.93, 0.80), xycoords="axes fraction",
                 arrowprops=dict(arrowstyle="-|>", color="k", lw=1.5))
-    ax.text(0.93, 0.96, "N", transform=ax.transAxes, ha="center", va="bottom", fontweight="bold")
-    ax.add_artist(AnchoredSizeBar(ax.transData, 500, '500 m', 'lower left', frameon=False,
+    ax.text(0.93, 0.96, "N", transform=ax.transAxes, ha="center", va="bottom",
+            fontweight="bold")
+    ax.add_artist(AnchoredSizeBar(
+        ax.transData, 500, '500 m', 'lower left', frameon=False,
                                   size_vertical=15, pad=0.6))
     ax.set_xlabel("Easting (m)")
     ax.set_ylabel("Northing (m)")
@@ -432,7 +445,8 @@ with plt.rc_context(export_style):
     draw_section(ax_sec, label_size=7)  # points: at least 7 pt at final size
     ax_map.set_title("a  Geological map", loc="left")
     ax_sec.set_title(f"b  Section A-A' (VE x{VE})", loc="left", pad=14)
-    fig.legend(handles=legend_items, loc="outside lower center", ncols=len(legend_items),
+    fig.legend(handles=legend_items, loc="outside lower center",
+               ncols=len(legend_items),
                frameon=False, columnspacing=1.0, handlelength=1.2)
     plt.show()
 

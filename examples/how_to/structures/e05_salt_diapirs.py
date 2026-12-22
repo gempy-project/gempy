@@ -81,7 +81,8 @@ try:
 except ImportError:
     use_gpu = False
 engine_config = gp.data.GemPyEngineConfig(
-    backend=gp.data.AvailableBackends.PYTORCH if use_gpu else gp.data.AvailableBackends.numpy,
+    backend=gp.data.AvailableBackends.PYTORCH if use_gpu
+    else gp.data.AvailableBackends.numpy,
     use_gpu=use_gpu,
     dtype="float64",
 )
@@ -125,14 +126,16 @@ tangent = np.gradient(profile, axis=0)
 into_salt = np.column_stack([tangent[:, 1], -tangent[:, 0]])
 into_salt /= np.linalg.norm(into_salt, axis=1)[:, None]
 lines = np.array([100.0, 300.0, 500.0, 700.0, 900.0])
-on_profile = [2, 4, 5, 8, 11, 12, 14]  # profile positions that get an orientation (4 and 12 are on the underside of the cap)
+# profile positions that get an orientation (4 and 12 are on the underside of the cap)
+on_profile = [2, 4, 5, 8, 11, 12, 14]
 
 pd.DataFrame({
     "X": np.tile(profile[:, 0], lines.size), "Y": np.repeat(lines, len(profile)),
     "Z": np.tile(profile[:, 1], lines.size), "formation": "salt",
 }).to_csv(DATA / "salt_picks.csv", index=False)
 pd.DataFrame({
-    "X": np.tile(profile[on_profile, 0], lines.size), "Y": np.repeat(lines, len(on_profile)),
+    "X": np.tile(profile[on_profile, 0], lines.size),
+    "Y": np.repeat(lines, len(on_profile)),
     "Z": np.tile(profile[on_profile, 1], lines.size),
     "G_x": np.tile(into_salt[on_profile, 0], lines.size), "G_y": 0.0,
     "G_z": np.tile(into_salt[on_profile, 1], lines.size), "formation": "salt",
@@ -163,7 +166,8 @@ cover_far = np.array([100.0, 300.0, 500.0, 1500.0, 1700.0, 1900.0])
 pd.DataFrame({
     "X": np.tile(cover_far, lines.size), "Y": np.repeat(lines, cover_far.size),
     "Z": 750.0, "formation": "cover"}).to_csv(DATA / "cover_flat.csv", index=False)
-cover_x = np.array([100.0, 300.0, 500.0, 700.0, 850.0, 1000.0, 1150.0, 1300.0, 1500.0, 1700.0, 1900.0])
+cover_x = np.array([100.0, 300.0, 500.0, 700.0, 850.0, 1000.0, 1150.0, 1300.0, 1500.0,
+                    1700.0, 1900.0])
 pd.DataFrame({
     "X": np.tile(cover_x, lines.size), "Y": np.repeat(lines, cover_x.size),
     "Z": np.tile(750 + 150 * np.exp(-(((cover_x - 1000) / 450) ** 2)), lines.size),
@@ -195,7 +199,8 @@ dips = salt_dips[salt_dips["Y"] == 500]
 fig, ax = plt.subplots()
 ax.plot(line["X"], line["Z"], "k.-", label="salt picks")
 ax.quiver(dips["X"], dips["Z"], dips["G_x"], dips["G_z"], color="tab:red", angles="xy",
-          scale_units="xy", scale=1 / 80, width=0.005, label="orientations (into the salt)")
+          scale_units="xy", scale=1 / 80, width=0.005,
+          label="orientations (into the salt)")
 ax.set_aspect("equal")
 ax.set_xlabel("X (m)")
 ax.set_ylabel("Z (m)")
@@ -214,11 +219,13 @@ plt.show()
 def element(name, color, points, dips):
     """A structural element from a table of picks and a table of orientations."""
     surface_points = gp.data.SurfacePointsTable.from_arrays(
-        x=points["X"].to_numpy(), y=points["Y"].to_numpy(), z=points["Z"].to_numpy(), names=name
+        x=points["X"].to_numpy(), y=points["Y"].to_numpy(), z=points["Z"].to_numpy(),
+        names=name
     )
     orientations = gp.data.OrientationsTable.from_arrays(
         x=dips["X"].to_numpy(), y=dips["Y"].to_numpy(), z=dips["Z"].to_numpy(),
-        G_x=dips["G_x"].to_numpy(), G_y=dips["G_y"].to_numpy(), G_z=dips["G_z"].to_numpy(),
+        G_x=dips["G_x"].to_numpy(), G_y=dips["G_y"].to_numpy(),
+        G_z=dips["G_z"].to_numpy(),
         names=name,
     )
     return gp.data.StructuralElement(
@@ -236,14 +243,18 @@ def strata_elements():
 
 def cover_element(table):
     # The cover base needs one orientation: flat, pointing up (the cover lies above it).
-    dip = pd.DataFrame({"X": [100.0], "Y": [500.0], "Z": [750.0], "G_x": [0.0], "G_y": [0.0], "G_z": [1.0]})
+    dip = pd.DataFrame({"X": [100.0], "Y": [500.0], "Z": [750.0], "G_x": [0.0],
+                        "G_y": [0.0], "G_z": [1.0]})
     return element("cover", "#ffcc00", table, dip)
 
 
 def build(groups, extent, refinement, name):
-    frame = gp.data.StructuralFrame(structural_groups=groups, color_gen=gp.data.ColorsGenerator())
-    model = gp.create_geomodel(project_name=name, extent=extent, refinement=refinement, structural_frame=frame)
-    model.interpolation_options.mesh_extraction = False  # only the lithology block is used here
+    frame = gp.data.StructuralFrame(structural_groups=groups,
+                                    color_gen=gp.data.ColorsGenerator())
+    model = gp.create_geomodel(project_name=name, extent=extent, refinement=refinement,
+                               structural_frame=frame)
+    # only the lithology block is used here
+    model.interpolation_options.mesh_extraction = False
     gp.compute_model(model, engine_config=engine_config)
     return model
 
@@ -272,9 +283,14 @@ def well_column(model, x, y):
     """Lithology ids of the regular-grid column nearest to (x, y), bottom to top, with names."""
     grid = model.grid.regular_grid
     blocks = model.solutions.raw_arrays.lith_block.reshape(grid.resolution)
-    i = int(np.clip((x - grid.extent[0]) / (grid.extent[1] - grid.extent[0]) * grid.resolution[0], 0, grid.resolution[0] - 1))
-    j = int(np.clip((y - grid.extent[2]) / (grid.extent[3] - grid.extent[2]) * grid.resolution[1], 0, grid.resolution[1] - 1))
-    names = [e.name for e in model.structural_frame.structural_elements]  # lith id k is names[k - 1]
+    i = int(np.clip(
+        (x - grid.extent[0]) / (grid.extent[1] - grid.extent[0]) * grid.resolution[0],
+        0, grid.resolution[0] - 1))
+    j = int(np.clip(
+        (y - grid.extent[2]) / (grid.extent[3] - grid.extent[2]) * grid.resolution[1],
+        0, grid.resolution[1] - 1))
+    # lith id k is names[k - 1]
+    names = [e.name for e in model.structural_frame.structural_elements]
     column = blocks[i, j, :]
     sequence = [int(column[0])]
     for value in column[1:]:
@@ -341,7 +357,8 @@ onlap = build(
     [cover_group("cover_flat.csv", RELATION.ONLAP), salt_group, strata_group()],
     EXTENT_WALL, 4, "cover_onlap",
 )
-gpv.plot_2d(onlap, direction="y", position=500.0, show_boundaries=False, show_data=False)
+gpv.plot_2d(onlap, direction="y", position=500.0, show_boundaries=False,
+            show_data=False)
 
 # %%
 # The yellow cover is a patch at the top of the cap, where the salt body is, not a layer on top of the structure.
@@ -374,7 +391,8 @@ draped = build(
     [cover_group("cover_draped.csv", RELATION.ERODE), salt_group, strata_group()],
     EXTENT_WALL, 5, "cover_draped",
 )
-gpv.plot_2d(draped, direction="y", position=500.0, show_boundaries=False, show_data=False)
+gpv.plot_2d(draped, direction="y", position=500.0, show_boundaries=False,
+            show_data=False)
 
 # %%
 print("well at x = 720 m, bottom to top:", well_column(draped, 720.0, 500.0))
@@ -407,13 +425,15 @@ profile_rz = np.array(
     dtype=float,
 )
 arc = np.r_[0, np.cumsum(np.linalg.norm(np.diff(profile_rz, axis=0), axis=1))]
-sample = np.linspace(0, arc[-1], 17)[:-1]  # 16 points on the profile, plus the apex added below
+# 16 points on the profile, plus the apex added below
+sample = np.linspace(0, arc[-1], 17)[:-1]
 r = np.interp(sample, arc, profile_rz[:, 0])
 z = np.interp(sample, arc, profile_rz[:, 1])
 dr = np.gradient(np.r_[r, 0.0])[:-1]
 dz = np.gradient(np.r_[z, 880.0])[:-1]
 inward = np.column_stack([-dz, dr])
-inward /= np.linalg.norm(inward, axis=1)[:, None]  # (radial, vertical) components, pointing into the salt
+# (radial, vertical) components, pointing into the salt
+inward /= np.linalg.norm(inward, axis=1)[:, None]
 
 azimuths = np.deg2rad(np.arange(0, 360, 45))
 points = pd.DataFrame({
@@ -436,8 +456,11 @@ radius = np.hypot(gx - CENTER, gy - CENTER)
 keep = radius >= 160
 strata3d = []
 for name, color, z0 in [("s1", "#a1c349", 500.0), ("s2", "#e5a03c", 300.0)]:
-    table = pd.DataFrame({"X": gx[keep], "Y": gy[keep], "Z": z0 + 150 * np.exp(-(radius[keep] - 150) / 150)})
-    flat_dips = pd.DataFrame({"X": [100.0, 1900.0, 100.0, 1900.0], "Y": [100.0, 100.0, 1900.0, 1900.0],
+    table = pd.DataFrame({
+        "X": gx[keep], "Y": gy[keep],
+        "Z": z0 + 150 * np.exp(-(radius[keep] - 150) / 150)})
+    flat_dips = pd.DataFrame({
+        "X": [100.0, 1900.0, 100.0, 1900.0], "Y": [100.0, 100.0, 1900.0, 1900.0],
                               "Z": z0, "G_x": 0.0, "G_y": 0.0, "G_z": 1.0})
     strata3d.append(element(name, color, table, flat_dips))
 cover_z = np.where(radius > 600, 750.0, 750 + 150 * np.exp(-((radius / 450) ** 2)))
@@ -447,10 +470,12 @@ cover3d = element(
                   "G_x": 0.0, "G_y": 0.0, "G_z": 1.0}),
 )
 groups3d = [
-    gp.data.StructuralGroup(name="cover", structural_relation=RELATION.ERODE, elements=[cover3d]),
+    gp.data.StructuralGroup(name="cover", structural_relation=RELATION.ERODE,
+                            elements=[cover3d]),
     gp.data.StructuralGroup(name="salt", structural_relation=RELATION.ERODE,
                             elements=[element("salt", "#b9c4f5", points, dips3d)]),
-    gp.data.StructuralGroup(name="strata", structural_relation=RELATION.ERODE, elements=strata3d),
+    gp.data.StructuralGroup(name="strata", structural_relation=RELATION.ERODE,
+                            elements=strata3d),
 ]
 
 # %%
@@ -472,7 +497,8 @@ names3d = [e.name for e in diapir.structural_frame.structural_elements]
 salt_id = names3d.index("salt") + 1
 _, n_bodies = ndimage.label(blocks == salt_id)
 print("lithology ids:", np.unique(blocks), names3d)
-print("connected salt bodies:", n_bodies, "| salt cells:", int((blocks == salt_id).sum()))
+print("connected salt bodies:", n_bodies, "| salt cells:",
+      int((blocks == salt_id).sum()))
 print("well at r = 300 m, bottom to top:", well_column(diapir, CENTER + 300.0, CENTER))
 
 # %%
@@ -483,13 +509,16 @@ print("well at r = 300 m, bottom to top:", well_column(diapir, CENTER + 300.0, C
 # narrow stem, surrounded by a ring of ``s2`` where the dragged base of ``s1`` has been lifted above this level; at z = 700 m the cap is wider.
 
 # %%
-gpv.plot_2d(diapir, direction="z", position=500.0, show_boundaries=False, show_data=False)
+gpv.plot_2d(diapir, direction="z", position=500.0, show_boundaries=False,
+            show_data=False)
 
 # %%
-gpv.plot_2d(diapir, direction="z", position=700.0, show_boundaries=False, show_data=False)
+gpv.plot_2d(diapir, direction="z", position=700.0, show_boundaries=False,
+            show_data=False)
 
 # %%
-gpv.plot_2d(diapir, direction="y", position=1000.0, show_boundaries=False, show_data=False)
+gpv.plot_2d(diapir, direction="y", position=1000.0, show_boundaries=False,
+            show_data=False)
 
 # %%
 # The section at y = 1000 m through the centre: the stem, the cap overhanging both
@@ -501,7 +530,8 @@ gpv.plot_2d(diapir, direction="y", position=1000.0, show_boundaries=False, show_
 # %%
 cells = pv.ImageData(
     dimensions=tuple(np.array(blocks.shape) + 1),
-    spacing=((2000.0 / blocks.shape[0]), (2000.0 / blocks.shape[1]), (1000.0 / blocks.shape[2])),
+    spacing=((2000.0 / blocks.shape[0]), (2000.0 / blocks.shape[1]),
+             (1000.0 / blocks.shape[2])),
     origin=(0.0, 0.0, 0.0),
 )
 cells.cell_data["lith"] = blocks.ravel(order="F")  # PyVista runs x fastest
@@ -509,7 +539,8 @@ salt_body = cells.threshold([salt_id - 0.5, salt_id + 0.5], scalars="lith")
 plotter = pv.Plotter()
 plotter.add_mesh(cells.outline(), color="black")
 plotter.add_mesh(salt_body.extract_surface(), color="#b9c4f5", show_edges=False)
-plotter.show_bounds(grid="back", location="outer", xtitle="X (m)", ytitle="Y (m)", ztitle="Z (m)", fmt="%.0f", n_zlabels=3)
+plotter.show_bounds(grid="back", location="outer", xtitle="X (m)", ytitle="Y (m)",
+                    ztitle="Z (m)", fmt="%.0f", n_zlabels=3)
 plotter.show()
 
 # %%

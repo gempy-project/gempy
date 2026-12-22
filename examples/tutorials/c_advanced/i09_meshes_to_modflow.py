@@ -124,7 +124,8 @@ def bar(title, **kwargs):
 def finish_scene(plotter, title, box=(*EXTENT[:2], 500., EXTENT[3]), zoom=1.1):
     """Title, axes in true coordinates over ``box`` (x and y range) and the camera."""
     plotter.add_title(title, font_size=11)
-    plotter.add_text(f'vertical exaggeration {VE:g}', position='lower_left', font_size=9)
+    plotter.add_text(f'vertical exaggeration {VE:g}', position='lower_left',
+                     font_size=9)
     plotter.show_bounds(
         bounds=[*box, EXTENT[4] * VE, EXTENT[5] * VE], axes_ranges=[*box, *EXTENT[4:]],
         fmt='%.0f', xtitle='x (m)', ytitle='y (m)', ztitle='z (m)', font_size=10,
@@ -242,7 +243,8 @@ ax = plot.axes[0]
 ax.set_title(f"GemPy section y = {SECTION_Y:g} m (vertical exaggeration {VE:g})")
 # sphinx_gallery_start_ignore
 ax.set_xlabel('x (m)'), ax.set_ylabel('z (m)'), ax.tick_params(rotation=0)
-old = ax.get_legend()                 # GemPy's legend of the inputs, moved off the section
+# GemPy's legend of the inputs, moved off the section
+old = ax.get_legend()
 ax.legend(old.legend_handles, [t.get_text() for t in old.get_texts()], loc='upper left',
           bbox_to_anchor=(1.01, 1.), title='input points')
 # sphinx_gallery_end_ignore
@@ -367,7 +369,8 @@ def add_flow_packages(gwf, units, anisotropy=False, sealed=None):
                             top=EXTENT[5], botm=EXTENT[5] - DZ * np.arange(1, NZ + 1),
                             idomain=idomain, xorigin=EXTENT[0], yorigin=EXTENT[2],
                             length_units='meters')
-    flopy.mf6.ModflowGwfnpf(gwf, k=k, k33=k33, icelltype=0, save_specific_discharge=True)
+    flopy.mf6.ModflowGwfnpf(gwf, k=k, k33=k33, icelltype=0,
+                            save_specific_discharge=True)
     flopy.mf6.ModflowGwfic(gwf, strt=.5 * (H_WEST + H_EAST))
 
 
@@ -702,11 +705,13 @@ print('largest |k33 / k - 0.1| over active cells:',
 # %%
 side = to_modflow(np.rint(geo_model.solutions.raw_arrays.fault_block).astype(int))
 x_centers, z_centers = gwf.modelgrid.xcellcenters[None], gwf.modelgrid.zcellcenters
-plane_x = FAULT_X + (100. - z_centers) / np.tan(np.radians(DIP))   # x of the plane, per cell
+# x of the plane, per cell
+plane_x = FAULT_X + (100. - z_centers) / np.tan(np.radians(DIP))
 analytic = np.broadcast_to(x_centers > plane_x, side.shape)
 values, counts = np.unique(side, return_counts=True)
 print('fault_block values:', values.tolist(), ' cells:', counts.tolist())
-print(f'cells where the side agrees with the fault plane: {(side == analytic).mean():.1%}')
+print(
+    f'cells where the side agrees with the fault plane: {(side == analytic).mean():.1%}')
 
 # %%
 # Two helpers. ``hfb_faces`` lists the faces between active cells whose side differs,
@@ -745,17 +750,21 @@ def vertical_links(side, idomain):
 # %%
 HYDCHR = K_FAULT / FAULT_WIDTH           # 1/d: hydraulic characteristic of the barrier
 faces = hfb_faces(side, idomain, HYDCHR)
-fault_line = fault_mesh(geo_model, EXTENT[:4]).slice(normal='y', origin=(0., SECTION_Y, 0.))
+fault_line = fault_mesh(geo_model, EXTENT[:4]).slice(normal='y',
+                                                     origin=(0., SECTION_Y, 0.))
 trace = fault_line.points[np.argsort(fault_line.points[:, 2])] / [1., 1., VE]
 in_row = [f for f in faces if f[0][1] == SECTION_ROW and f[1][1] == SECTION_ROW]
-layers, face_cols = np.array([f[0][0] for f in in_row]), np.array([f[0][2] for f in in_row])
+layers, face_cols = np.array([f[0][0] for f in in_row]), np.array([
+    f[0][2] for f in in_row])
 
 fig, ax = plt.subplots()
 ax.imshow(np.where(idomain[:, SECTION_ROW] == 1, side[:, SECTION_ROW], np.nan),
-          extent=(*EXTENT[:2], *EXTENT[4:]), cmap=ListedColormap(['#9ecae1', '#fdae6b']),
+          extent=(*EXTENT[:2], *EXTENT[4:]),
+          cmap=ListedColormap(['#9ecae1', '#fdae6b']),
           vmin=-.5, vmax=1.5, aspect=VE, interpolation='nearest')
 ax.vlines(EXTENT[0] + (face_cols + 1) * DX, EXTENT[5] - (layers + 1) * DZ,
-          EXTENT[5] - layers * DZ, color='tab:red', lw=4, label='cell faces with an HFB')
+          EXTENT[5] - layers * DZ, color='tab:red', lw=4,
+          label='cell faces with an HFB')
 ax.plot(trace[:, 0], trace[:, 2], 'k-', lw=1.5, label='fault in GemPy')
 ax.set(xlabel='x (m)', ylabel='z (m)', xlim=(600., 1400.), ylim=EXTENT[4:],
        title=f'Side of the fault (fault_block), y = {SECTION_Y:g} m\n'
@@ -824,7 +833,8 @@ def four_cases(throw):
         if options is None:
             head, _, inflow, _ = results[throw]
         else:
-            head, _, inflow = run(*build_simulation(f'case_{throw:g}_{len(out)}', units_t,
+            head, _, inflow = run(*build_simulation(
+                f'case_{throw:g}_{len(out)}', units_t,
                                                     **options))
         out[label] = (inflow, fault_drop(head, units_t))
     return out

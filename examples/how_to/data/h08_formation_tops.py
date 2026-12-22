@@ -85,8 +85,10 @@ _names = [f"W-{i + 1:02d}" for i in range(16)]
 _gl = _rng.uniform(10, 40, 16)
 _kb = _gl + 7.0
 _deviated = np.isin(_names, ["W-03", "W-09"])
-_az, _inc, _kop = np.radians(60.0), np.radians(25.0), 700.0   # azimuth, inclination, kick-off depth
-_short_td = {"W-02", "W-05", "W-08", "W-13", "W-15"}          # stopped above Top Limestone
+# azimuth, inclination, kick-off depth
+_az, _inc, _kop = np.radians(60.0), np.radians(25.0), 700.0
+# stopped above Top Limestone
+_short_td = {"W-02", "W-05", "W-08", "W-13", "W-15"}
 _missing = {("W-05", "Top Shale"), ("W-14", "Top Sandstone")}  # picks nobody made
 _poor = {("W-04", "Top Chalk"), ("W-10", "Top Shale"), ("W-11", "Top Limestone")}
 
@@ -103,22 +105,28 @@ for i, name in enumerate(_names):
                 tvd = tvdss + kb
                 off = (tvd - _kop) * np.tan(_inc)
                 x, y = x0 + off * np.sin(_az), y0 + off * np.cos(_az)
-        z = _true_surfaces(x, y)[surf] + _rng.normal(0, 6.0 if (name, surf) in _poor else 2.0)
+        z = _true_surfaces(x, y)[surf] + _rng.normal(0, 6.0 if (name, surf) in _poor
+                                                     else 2.0)
         tvdss = -z
         tvd = tvdss + kb
         md = tvd if not _deviated[i] else _kop + (tvd - _kop) / np.cos(_inc)
-        rows.append([name, surf, md, tvdss, x, y, "poor" if (name, surf) in _poor else "good"])
+        rows.append([
+            name, surf, md, tvdss, x, y, "poor" if (name, surf) in _poor else "good"])
     td_md = rows[2][2] + 60 if name in _short_td else rows[3][2] + 120
-    _wells.append([name, round(x0, 1), round(y0, 1), round(kb, 1), round(td_md, 1), bool(_deviated[i])])
+    _wells.append([name, round(x0, 1), round(y0, 1), round(kb, 1), round(td_md, 1),
+                   bool(_deviated[i])])
     for r in rows:
         if (r[0], r[1]) in _missing or (r[1] == "Top Limestone" and name in _short_td):
             continue
         _tops.append(r)
 
 _wells = pd.DataFrame(_wells, columns=["Well", "X", "Y", "KB_m", "TD_MD_m", "deviated"])
-_tops = pd.DataFrame(_tops, columns=["Well", "Surface", "MD_m", "TVDSS_m", "X", "Y", "Quality"])
+_tops = pd.DataFrame(_tops,
+                     columns=["Well", "Surface", "MD_m", "TVDSS_m", "X", "Y",
+                              "Quality"])
 # W-07: the interpreter swapped the depths of Top Sandstone and Top Limestone
-_m = (_tops["Well"] == "W-07") & _tops["Surface"].isin(["Top Sandstone", "Top Limestone"])
+_m = (_tops["Well"] == "W-07") & _tops["Surface"].isin([
+    "Top Sandstone", "Top Limestone"])
 _tops.loc[_m, "MD_m"] = _tops.loc[_m, "MD_m"].to_numpy()[::-1]
 # vertical wells: the export carries neither TVDSS nor a pick position, only MD
 _vert = ~_tops["Well"].isin(["W-03", "W-09"])
@@ -243,14 +251,16 @@ def isochores(elev: pd.DataFrame) -> pd.DataFrame:
 
 
 well_info = wells.set_index("Well")
-td_tvdss = (well_info["TD_MD_m"] - well_info["KB_m"]).where(~well_info["deviated"], np.inf)
+td_tvdss = (well_info["TD_MD_m"] - well_info["KB_m"]).where(~well_info[
+    "deviated"], np.inf)
 typical = isochores(elevation).median()
 surfaces = list(elevation.columns)
 reasons = {}
 for k, surf in enumerate(surfaces[1:], start=1):
     for well in elevation.index[elevation[surf].isna()]:
         expected_tvdss = -elevation.loc[well, surfaces[k - 1]] + typical.iloc[k - 1]
-        reasons[(well, surf)] = "stopped above it" if td_tvdss[well] < expected_tvdss else "pick missing"
+        reasons[(well, surf)] = "stopped above it" if td_tvdss[
+            well] < expected_tvdss else "pick missing"
 pd.Series(reasons, name="reason").rename_axis(["Well", "Surface"]).to_frame()
 
 # %%
@@ -279,8 +289,11 @@ isochore[(isochore < 0).any(axis=1)].round(1)
 # the pick in the interpretation database as well.
 
 # %%
-swap = (tops["Well"] == "W-07") & tops["Surface"].isin(["Top Sandstone", "Top Limestone"])
-tops.loc[swap, ["MD_m", "TVDSS_m", "Z"]] = tops.loc[swap, ["MD_m", "TVDSS_m", "Z"]].to_numpy()[::-1]
+swap = (tops["Well"] == "W-07") & tops["Surface"].isin([
+    "Top Sandstone", "Top Limestone"])
+tops.loc[swap, ["MD_m", "TVDSS_m", "Z"]] = tops.loc[swap,
+                                                    ["MD_m", "TVDSS_m",
+                                                     "Z"]].to_numpy()[::-1]
 elevation = tops.pivot(index="Well", columns="Surface", values="Z")[list(UNIT_ABOVE)]
 isochore = isochores(elevation)
 print(f"smallest thickness after the fix: {isochore.min().min():.1f} m")
@@ -317,17 +330,21 @@ def min_angle(p):
     angles = []
     for i in range(3):
         a, b = p[(i + 1) % 3] - p[i], p[(i + 2) % 3] - p[i]
-        angles.append(np.degrees(np.arccos(a @ b / (np.linalg.norm(a) * np.linalg.norm(b)))))
+        angles.append(np.degrees(
+            np.arccos(a @ b / (np.linalg.norm(a) * np.linalg.norm(b)))))
     return min(angles)
 
 
-def three_point_dips(picks: pd.DataFrame, surface: str = "Top Chalk", verbose: bool = False):
+def three_point_dips(picks: pd.DataFrame, surface: str = "Top Chalk",
+                     verbose: bool = False):
     """Centroids and up-pointing unit normals of the three-point planes of one surface."""
-    pts = picks[picks["Surface"] == surface].set_index("Well")[["X", "Y", "Z"]].to_numpy()
+    pts = picks[picks["Surface"] == surface].set_index("Well")[[
+        "X", "Y", "Z"]].to_numpy()
     simplices = Delaunay(pts[:, :2]).simplices
     kept = [s for s in simplices if min_angle(pts[s, :2]) > 25]
     if verbose:
-        print(f"{len(simplices)} triangles, {len(kept)} kept with all angles > 25 degrees")
+        print(
+            f"{len(simplices)} triangles, {len(kept)} kept with all angles > 25 degrees")
     # normal = cross product of two sides, flipped to point up; placed at the centroid
     centroids, normals = [], []
     for s in kept:
@@ -350,9 +367,11 @@ centroids, normals = three_point_dips(tops, verbose=True)
 
 # %%
 dips = pd.DataFrame({
-    "x": centroids[:, 0].round(0), "y": centroids[:, 1].round(0), "z": centroids[:, 2].round(1),
+    "x": centroids[:, 0].round(0), "y": centroids[:, 1].round(0),
+    "z": centroids[:, 2].round(1),
     "dip_deg": np.degrees(np.arccos(normals[:, 2])).round(2),
-    "dip_dir_deg": (np.degrees(np.arctan2(normals[:, 0], normals[:, 1])) % 360).round(0),
+    "dip_dir_deg": (np.degrees(np.arctan2(normals[:, 0], normals[:, 1])) % 360).round(
+        0),
 })
 print(f"largest dip: {dips['dip_deg'].max():.2f} degrees")
 dips
@@ -377,7 +396,8 @@ dips
 # %%
 EXTENT = [tops["X"].min() - 1000, tops["X"].max() + 1000,
           tops["Y"].min() - 1000, tops["Y"].max() + 1000, -2600, 50]
-COLORS = {"Overburden": "#b8b8b8", "Chalk": "#f2e394", "Shale": "#6a8f6b", "Sandstone": "#e0a458"}
+COLORS = {"Overburden": "#b8b8b8", "Chalk": "#f2e394", "Shale": "#6a8f6b",
+          "Sandstone": "#e0a458"}
 
 
 def build_model(picks: pd.DataFrame, name: str) -> gp.data.GeoModel:
@@ -388,7 +408,8 @@ def build_model(picks: pd.DataFrame, name: str) -> gp.data.GeoModel:
             name=unit,
             color=COLORS[unit],
             surface_points=gp.data.SurfacePointsTable.from_arrays(
-                x=p["X"].to_numpy(), y=p["Y"].to_numpy(), z=p["Z"].to_numpy(), names=unit),
+                x=p["X"].to_numpy(), y=p["Y"].to_numpy(), z=p["Z"].to_numpy(),
+                names=unit),
             orientations=gp.data.OrientationsTable.initialize_empty(),
         ))
     frame = gp.data.StructuralFrame(
@@ -397,8 +418,10 @@ def build_model(picks: pd.DataFrame, name: str) -> gp.data.GeoModel:
             structural_relation=gp.data.StackRelationType.ERODE)],
         color_gen=gp.data.ColorsGenerator(),
     )
-    model = gp.create_geomodel(project_name=name, extent=EXTENT, refinement=5, structural_frame=frame)
-    cen, nor = three_point_dips(picks)     # dips derived from the picks given, nothing else
+    model = gp.create_geomodel(project_name=name, extent=EXTENT, refinement=5,
+                               structural_frame=frame)
+    # dips derived from the picks given, nothing else
+    cen, nor = three_point_dips(picks)
     gp.add_orientations(
         geo_model=model,
         x=cen[:, 0], y=cen[:, 1], z=cen[:, 2],
@@ -421,9 +444,11 @@ ax.scatter(wells["X"], wells["Y"], marker="^", color="black", label="wellhead")
 ax.scatter(chalk["X"], chalk["Y"], c=-chalk["Z"], cmap="viridis_r", s=60, zorder=3,
            label="Top Chalk pick")
 for well, row in chalk.iterrows():
-    ax.annotate(f"{well}\n{-row['Z']:.0f} m", (row["X"], row["Y"]), textcoords="offset points",
+    ax.annotate(f"{well}\n{-row['Z']:.0f} m", (row["X"], row["Y"]),
+                textcoords="offset points",
                 xytext=(6, 6))
-ax.quiver(centroids[:, 0], centroids[:, 1], normals[:, 0], normals[:, 1], color="crimson",
+ax.quiver(centroids[:, 0], centroids[:, 1], normals[:, 0], normals[:, 1],
+          color="crimson",
           angles="xy", scale_units="xy", scale=normals[:, :2].max() / 700, width=0.004,
           label="dip direction (three-point)")
 ax.set_xlabel("X (m)")
@@ -451,8 +476,10 @@ near = tops[(tops["Y"] - section_y).abs() < 1500]
 ax.scatter(near["X"], near["Z"], c="black", s=18, zorder=5, label="picks within 1.5 km")
 from matplotlib.patches import Patch
 handles, _ = ax.get_legend_handles_labels()
-units = [Patch(color=COLORS[u], label=u) for u in UNITS] + [Patch(color="#015482", label="Limestone (basement)")]
-ax.legend(handles=handles + units, loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=3)
+units = [Patch(color=COLORS[u], label=u) for u in UNITS] + [Patch(
+    color="#015482", label="Limestone (basement)")]
+ax.legend(handles=handles + units, loc="upper center", bbox_to_anchor=(0.5, -0.15),
+          ncol=3)
 plt.show()
 
 # %%
@@ -506,7 +533,8 @@ blind_solution = gp.compute_model(blind_model)
 # from the model, not typed in.
 
 # %%
-ids = np.rint(blind_model.grid.custom_grid.split(blind_solution.raw_arrays.custom)[blind]).astype(int)
+ids = np.rint(blind_model.grid.custom_grid.split(blind_solution.raw_arrays.custom)[
+    blind]).astype(int)
 unit_below = dict(zip(blind_model.structural_frame.volume_elements_enumerator,
                       blind_model.structural_frame.volume_elements_names))
 top_of_unit = {"Chalk": "Top Chalk", "Shale": "Top Shale", "Sandstone": "Top Sandstone",
@@ -517,7 +545,9 @@ for k in np.flatnonzero(np.diff(ids) > 0) + 1:
     top = top_of_unit[unit_below[ids[k]]]
     actual = tops[(tops["Well"] == blind) & (tops["Surface"] == top)]["Z"].iloc[0]
     rows.append((top, line[k, 2], actual, line[k, 2] - actual))
-pd.DataFrame(rows, columns=["Top", "predicted Z (m)", "picked Z (m)", "predicted - picked (m)"]).round(1)
+pd.DataFrame(rows,
+             columns=["Top", "predicted Z (m)", "picked Z (m)",
+                      "predicted - picked (m)"]).round(1)
 
 # %%
 # Positive values mean the model puts the top above the pick. Here all four tops come out

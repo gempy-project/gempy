@@ -732,15 +732,18 @@ def ranking(sigma):
     for i, label in enumerate(LABELS):
         kind = 'top' if label.startswith('T') else 'base'
         s_xy, s_z = sigma[f'{kind}_xy_m'], sigma[f'{kind}_z_m']
-        contribution = np.sqrt(((d_sp[i, :2] * s_xy) ** 2).sum() + (d_sp[i, 2] * s_z) ** 2)
+        contribution = np.sqrt(((d_sp[i, :2] * s_xy) ** 2).sum() + (
+            d_sp[i, 2] * s_z) ** 2)
         rows.append((label, f'{kind} point', np.linalg.norm(d_sp[i]), 'm per m',
                      f'{s_xy:g} m xy, {s_z:g} m z', contribution))
     for name, change in zip(('orientation shale', 'orientation sandstone'), per_degree):
         rows.append((name, 'orientation', change, 'm per degree',
-                     f'{sigma["tilt_deg"]:g} deg', change * sigma['tilt_deg'] / np.sqrt(2)))
+                     f'{sigma["tilt_deg"]:g} deg',
+                     change * sigma['tilt_deg'] / np.sqrt(2)))
     table = pd.DataFrame(rows, columns=['input', 'type', 'gradient', 'unit', 'sigma',
                                         'contribution (m)']).set_index('input')
-    table['share'] = table['contribution (m)'] ** 2 / (table['contribution (m)'] ** 2).sum()
+    table['share'] = table['contribution (m)'] ** 2 / (table[
+        'contribution (m)'] ** 2).sum()
     return table.sort_values('share', ascending=False)
 
 
@@ -834,7 +837,8 @@ for element_ in elements:
 pd.Series({
     'linearised std (m)': round(linear_std, 2),
     'Monte Carlo std (m)': round(float(mc_depth.std(ddof=1)), 2),
-    'Monte Carlo mean minus original depth (m)': round(float(mc_depth.mean() - well_depth), 2),
+    'Monte Carlo mean minus original depth (m)': round(float(
+        mc_depth.mean() - well_depth), 2),
     'realisations': len(mc_depth),
 }, name='depth at W').to_frame()
 

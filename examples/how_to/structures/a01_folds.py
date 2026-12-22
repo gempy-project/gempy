@@ -82,8 +82,10 @@ for surface, (xs, zs) in TRUE_FOLD.items():
     for i in crossings(zs - ground(np.clip(xs, 0, 2000))):
         if not 0 < xs[i] < 2000:
             continue
-        for y_line in (100., 300., 500., 700., 900.):    # the same contact on five traverses
-            contact_rows.append((round(xs[i]), y_line, round(zs[i]), surface, "outcrop"))
+        # the same contact on five traverses
+        for y_line in (100., 300., 500., 700., 900.):
+            contact_rows.append((round(xs[i]), y_line, round(zs[i]), surface,
+                                 "outcrop"))
         polarity = 1 if np.cos(angle[i]) > 0 else -1
         up_x, up_z = -np.sin(angle[i]) * polarity, np.cos(angle[i]) * polarity
         dip_rows.append((round(xs[i]), 500., round(zs[i]), 90 if up_x > 0 else 270,
@@ -91,9 +93,11 @@ for surface, (xs, zs) in TRUE_FOLD.items():
     for hole_x in (250., 1600.):
         i = crossings(xs - hole_x)[0]
         contact_rows.append((hole_x, 500., round(zs[i]), surface, "borehole"))
-dip_rows.append((900, 500., round(float(ground(900))), 90, 0, 1, "base"))   # flat beds on the hilltop
+# flat beds on the hilltop
+dip_rows.append((900, 500., round(float(ground(900))), 90, 0, 1, "base"))
 contacts = pd.DataFrame(contact_rows, columns=["X", "Y", "Z", "surface", "source"])
-dips = pd.DataFrame(dip_rows, columns=["X", "Y", "Z", "azimuth", "dip", "polarity", "surface"])
+dips = pd.DataFrame(dip_rows,
+                    columns=["X", "Y", "Z", "azimuth", "dip", "polarity", "surface"])
 dips = dips.sort_values("X").reset_index(drop=True)
 
 # the true unit in the section: scan up each column and count the contacts passed
@@ -102,8 +106,10 @@ for surface in ("top", "base"):
     xs, zs = TRUE_FOLD[surface]
     xs = np.r_[-10., xs, 2100., 2100., -10.]
     zs = np.r_[zs[0], zs, zs[-1], -10., -10.]
-    points = np.stack(np.meshgrid(SECTION_X, SECTION_Z, indexing="ij"), axis=-1).reshape(-1, 2)
-    inside += Outline(np.column_stack([xs, zs])).contains_points(points).reshape(inside.shape)
+    points = np.stack(np.meshgrid(SECTION_X, SECTION_Z, indexing="ij"),
+                      axis=-1).reshape(-1, 2)
+    inside += Outline(np.column_stack([xs, zs])).contains_points(points).reshape(
+        inside.shape)
 
 
 def pole(readings):
@@ -120,7 +126,8 @@ def draw_field_data(ax, readings):
         ax.plot([hole_x] * 2, [60, ground(hole_x)], color="black", lw=1)
     east_, up_ = pole(readings)
     for px, pz, e, u in zip(readings["X"], readings["Z"], east_, up_):
-        ax.plot([px - 55 * u, px + 55 * u], [pz + 55 * e, pz - 55 * e], color="#ae2012", lw=3, zorder=4)
+        ax.plot([px - 55 * u, px + 55 * u], [pz + 55 * e, pz - 55 * e], color="#ae2012",
+                lw=3, zorder=4)
         ax.plot([px, px + 70 * e], [pz, pz + 70 * u], color="#ae2012", lw=2, zorder=4)
     here = contacts[contacts["Y"] == 500.]
     ax.plot(here["X"], here["Z"], "ko", ms=5, zorder=5)
@@ -134,13 +141,17 @@ for hole_x in (250., 1600.):
     hole |= np.abs(SECTION_X - hole_x)[:, None] < 14
 visible = (depth >= 0) & ((depth < 45) | (hole & (SECTION_Z[None, :] > 60)))
 ax.contourf(SECTION_X, SECTION_Z, (depth >= 0).T, levels=[0.5, 1.5], colors=["#f1f1f1"])
-ax.imshow(np.ma.masked_where(~visible, inside).T, origin="lower", extent=[0, 2000, 0, 1000],
-          cmap=ListedColormap(UNIT_COLORS), vmin=-0.5, vmax=2.5, interpolation="nearest", zorder=2)
+ax.imshow(np.ma.masked_where(~visible, inside).T, origin="lower",
+          extent=[0, 2000, 0, 1000],
+          cmap=ListedColormap(UNIT_COLORS), vmin=-0.5, vmax=2.5,
+          interpolation="nearest", zorder=2)
 draw_field_data(ax, dips)
 for px, pz, dx, text in ((250, 545, 0, "borehole 1"), (1600, 440, 0, "borehole 2")):
     ax.text(px + dx, pz, text, ha="center")
 ax.text(1010, 270, "?", ha="center", va="center", color="grey", fontsize="xx-large")
-ax.legend(handles=[*(Patch(color=c, label=n) for c, n in zip(UNIT_COLORS, ("cover (youngest)", "marker", "core (oldest)"))),
+ax.legend(handles=[
+    *(Patch(color=c, label=n) for c,
+      n in zip(UNIT_COLORS, ("cover (youngest)", "marker", "core (oldest)"))),
                    Line2D([], [], marker="o", color="black", ls="", label="contact"),
                    Line2D([], [], color="#ae2012", lw=3, label="dip reading")],
           loc="upper right", ncol=2)
@@ -195,7 +206,8 @@ def build(name, readings):
                 G_z=(np.cos(dip) * dip_rows["polarity"]).to_numpy(), names=surface)))
     # both contacts in one group: they belong to the same folded sequence
     fold = gp.data.StructuralGroup(
-        name="fold", structural_relation=gp.data.StackRelationType.ERODE, elements=elements)
+        name="fold", structural_relation=gp.data.StackRelationType.ERODE,
+        elements=elements)
     model = gp.create_geomodel(
         project_name=name, extent=[0, 2000, 0, 1000, 0, 1000], refinement=4,
         structural_frame=gp.data.StructuralFrame(
@@ -214,7 +226,8 @@ def section(model):
 def draw_model(model, readings, title):
     fig, ax = plt.subplots()
     ax.imshow(section(model).T, origin="lower", extent=[0, 2000, 0, 1000],
-              cmap=ListedColormap(UNIT_COLORS), vmin=-0.5, vmax=2.5, interpolation="nearest")
+              cmap=ListedColormap(UNIT_COLORS), vmin=-0.5, vmax=2.5,
+              interpolation="nearest")
     above = np.linspace(0, 2000, 400)
     ax.fill_between(above, ground(above), 1000, color="white", alpha=0.65, lw=0)
     for xs, zs in TRUE_FOLD.values():
@@ -293,12 +306,17 @@ draw_model(model_3, no_polarity, "3. Polarity forgotten on the east limb")
 
 # sphinx_gallery_start_ignore
 below_ground = SECTION_Z[None, :] <= ground(SECTION_X)[:, None]
-whole = below_ground & (SECTION_X[:, None] > 150)          # the true curves start near x = 100 m
+# the true curves start near x = 100 m
+whole = below_ground & (SECTION_X[:, None] > 150)
 between = below_ground & (SECTION_X[:, None] > 250) & (SECTION_X[:, None] < 1600)
 # sphinx_gallery_end_ignore
-models = {"1. one reading": model_1, "2. all readings": model_2, "3. polarity forgotten": model_3}
-pd.DataFrame({label: {"between the boreholes (%)": 100 * (section(model) != inside)[between].mean(),
-                      "whole section (%)": 100 * (section(model) != inside)[whole].mean()}
+models = {"1. one reading": model_1, "2. all readings": model_2,
+          "3. polarity forgotten": model_3}
+pd.DataFrame({
+    label: {"between the boreholes (%)": 100 * (section(model) != inside)[
+        between].mean(),
+                      "whole section (%)": 100 * (section(model) != inside)[
+                          whole].mean()}
               for label, model in models.items()}).T.round(1)
 
 # %%

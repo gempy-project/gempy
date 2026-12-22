@@ -111,12 +111,14 @@ _survey_all.to_csv(OUT / "survey_all.csv", index=False)
 
 # pass 1: a trajectory without logged depths, to find where each plane is crossed
 _dummy = pd.DataFrame(
-    {"top": 0.0, "base": 420.0, "component lith": pd.Categorical(["A"] * _n), "lith_ids": 1},
+    {"top": 0.0, "base": 420.0, "component lith": pd.Categorical(["A"] * _n),
+     "lith_ids": 1},
     index=pd.Index(_ids, name="hole_id"))
 _bs1, _s1 = _desurvey_for_generation(_collars, _survey_all, _dummy)
 _v1 = _bs1.combined_trajectory.data.vertex
 _a1 = _bs1.combined_trajectory.data.points_attributes
-_planes = {"Volcanics": 160.0, "Shale": 115.0, "Ore_Horizon": 90.0}  # z at x=1200 of each base
+# z at x=1200 of each base
+_planes = {"Volcanics": 160.0, "Shale": 115.0, "Ore_Horizon": 90.0}
 _tan = np.tan(np.radians(35))
 _crossing = {}
 for _wid, _h in _s1.id_to_well_id.items():
@@ -134,9 +136,12 @@ _lith_rows = []
 _td = {}
 for _h in _ids:
     _cover = round(_rng.uniform(8, 15), 1)
-    _td[_h] = float(np.clip(round((_crossing[_h]["Ore_Horizon"] + _rng.uniform(25, 50)) / 30) * 30, 270, 390))
+    _td[_h] = float(np.clip(
+        round((_crossing[_h]["Ore_Horizon"] + _rng.uniform(25, 50)) / 30) * 30, 270,
+        390))
     _bounds = [("Cover", _cover)]
-    _bounds += [(u, round(_crossing[_h][u], 1)) for u in _planes if _crossing[_h][u] > _cover + 1]
+    _bounds += [(u, round(_crossing[_h][u], 1)) for u in _planes if _crossing[_h][
+        u] > _cover + 1]
     _bounds.append(("Footwall", _td[_h]))
     _top = 0.0
     _dyke = _rng.random() < 0.4
@@ -160,9 +165,11 @@ for _h in _ids:
 _lith = pd.DataFrame(_lith_rows, columns=["hole_id", "from", "to", "lith"])
 # keep dykes only where they fit (4 holes at most)
 _dyke_holes = _lith.loc[_lith["lith"] == "Dyke", "hole_id"].unique()[:4]
-_lith.loc[(_lith["lith"] == "Dyke") & ~_lith["hole_id"].isin(_dyke_holes), "lith"] = "Shale"
+_lith.loc[(_lith["lith"] == "Dyke") & ~_lith["hole_id"].isin(_dyke_holes),
+          "lith"] = "Shale"
 
-_survey = _survey_all[_survey_all.apply(lambda r: r["depth"] <= _td[r["hole_id"]], axis=1)]
+_survey = _survey_all[_survey_all.apply(lambda r: r["depth"] <= _td[r["hole_id"]],
+                                        axis=1)]
 _collars.to_csv(OUT / "collars.csv", index=False)
 _survey.to_csv(OUT / "survey.csv", index=False)
 _lith.to_csv(OUT / "lithology.csv", index=False)
@@ -206,9 +213,11 @@ survey_df = read_survey(GenericReaderFilesHelper(
 
 lith_df = read_lith(GenericReaderFilesHelper(
     file_or_buffer=str(OUT / "lithology.csv"),
-    index_col="hole_id", columns_map={"from": "top", "to": "base", "lith": "component lith"}))
+    index_col="hole_id",
+    columns_map={"from": "top", "to": "base", "lith": "component lith"}))
 
-lith_ids = lith_df.groupby("component lith", observed=True)["lith_ids"].first().astype(int)
+lith_ids = lith_df.groupby("component lith",
+                           observed=True)["lith_ids"].first().astype(int)
 print(lith_ids.to_dict())
 survey_df.head(4)
 
@@ -232,19 +241,23 @@ survey_df.head(4)
 # %%
 def desurvey_hole(hole, survey_table, lith_table):
     """Desurvey a single hole (a table with ``md``, ``azi`` and ``inc``) and return its trajectory."""
-    one_survey = Survey.from_df(survey_table.loc[[hole]].copy(), attr_df=lith_table.loc[[hole]])
+    one_survey = Survey.from_df(survey_table.loc[[hole]].copy(),
+                                attr_df=lith_table.loc[[hole]])
     one_survey.update_survey_with_lith(lith_table.loc[[hole]])
     row = collar_df.loc[[hole]]
     one_collar = Collars(ids=[hole], collar_loc=ss.PointSet(
-        data=ss.UnstructuredData.from_array(vertex=row[["x", "y", "z"]].values, cells=SpecialCellCase.POINTS)))
-    one = BoreholeSet(collars=one_collar, survey=one_survey, merge_option=MergeOptions.INTERSECT)
+        data=ss.UnstructuredData.from_array(vertex=row[["x", "y", "z"]].values,
+                                            cells=SpecialCellCase.POINTS)))
+    one = BoreholeSet(collars=one_collar, survey=one_survey,
+                      merge_option=MergeOptions.INTERSECT)
     return one.combined_trajectory.data.vertex
 
 
 hole = "DH01"
 # oil-and-gas inclination (from vertical down) is 180 - inc
 inclination_down = 180 - survey_df.loc[[hole], "inc"]
-print("inc (from vertical up) at the collar:", survey_df.loc[hole, "inc"].iloc[0].round(1),
+print("inc (from vertical up) at the collar:", survey_df.loc[hole, "inc"].iloc[0].round(
+    1),
       "-> inclination from vertical down:", inclination_down.iloc[0].round(1))
 
 correct = desurvey_hole(hole, survey_df, lith_df)
@@ -253,7 +266,8 @@ wrong_table["inc"] = 180 - survey_df["inc"]      # oil-and-gas numbers passed as
 wrong = desurvey_hole(hole, wrong_table, lith_df)
 print(f"{hole} collar z = {collar_df.loc[hole, 'z']:.1f} m")
 print(f"end z when read as dip: {correct[-1, 2]:7.1f} m  (goes down, as drilled)")
-print(f"end z with inclination passed as 'inc': {wrong[-1, 2]:7.1f} m  (ends above the collar)")
+print(
+    f"end z with inclination passed as 'inc': {wrong[-1, 2]:7.1f} m  (ends above the collar)")
 
 # %%
 # Desurveying
@@ -274,14 +288,16 @@ collars = Collars(
     collar_loc=ss.PointSet(data=ss.UnstructuredData.from_array(
         vertex=collar_df[["x", "y", "z"]].values, cells=SpecialCellCase.POINTS)))
 
-boreholes = BoreholeSet(collars=collars, survey=survey, merge_option=MergeOptions.INTERSECT)
+boreholes = BoreholeSet(collars=collars, survey=survey,
+                        merge_option=MergeOptions.INTERSECT)
 
 traj = boreholes.combined_trajectory.data
 nodes = pd.DataFrame(traj.vertex, columns=["x", "y", "z"])
 nodes["hole"] = traj.points_attributes["well_id"].map(survey.id_to_well_id).values
 nodes["md"] = traj.points_attributes["measured_depths"].astype(float).values
 print(f"{len(nodes)} nodes on {nodes['hole'].nunique()} holes")
-nodes.groupby("hole").agg(nodes=("md", "size"), length=("md", "max"), end_z=("z", "last")).round(1)
+nodes.groupby("hole").agg(nodes=("md", "size"), length=("md", "max"),
+                          end_z=("z", "last")).round(1)
 
 # %%
 # In plan view, a hole that kept the collar azimuth and dip would follow the dashed
@@ -322,13 +338,15 @@ plt.show()
 # %%
 log = lith_df.reset_index().rename(columns={"component lith": "unit"})
 log["unit"] = log["unit"].astype(str)
-print("rows in the log:", len(log), "-> rows that are dykes:", int((log["unit"] == "Dyke").sum()),
+print("rows in the log:", len(log), "-> rows that are dykes:",
+      int((log["unit"] == "Dyke").sum()),
       "in holes", sorted(log.loc[log["unit"] == "Dyke", "hole_id"].unique()))
 
 log = log[log["unit"] != "Dyke"].sort_values(["hole_id", "top"])
 log["run"] = (log["unit"] != log.groupby("hole_id")["unit"].shift()).cumsum()
 runs = log.groupby("run").agg(hole_id=("hole_id", "first"), unit=("unit", "first"),
-                              top=("top", "min"), base=("base", "max")).reset_index(drop=True)
+                              top=("top", "min"),
+                              base=("base", "max")).reset_index(drop=True)
 runs["next_unit"] = runs.groupby("hole_id")["unit"].shift(-1)
 contacts = (runs[runs["next_unit"].notna()]
             .rename(columns={"unit": "unit_above", "base": "md"})
@@ -354,7 +372,8 @@ def position_at(hole, md):
     return np.array([np.interp(md, h["md"], h[c]) for c in ("x", "y", "z")])
 
 
-xyz = np.array([position_at(h, md) for h, md in zip(contacts["hole_id"], contacts["md"])])
+xyz = np.array([
+    position_at(h, md) for h, md in zip(contacts["hole_id"], contacts["md"])])
 contacts[["x", "y", "z"]] = xyz
 print(f"largest distance of a contact depth from a node: "
       f"{max(np.abs(nodes.loc[nodes['hole'] == h, 'md'] - md).min() for h, md in zip(contacts['hole_id'], contacts['md'])):.2e} m")
@@ -369,13 +388,17 @@ row = contacts.iloc[0]
 h = nodes[nodes["hole"] == row["hole_id"]].reset_index(drop=True)
 i = int(np.searchsorted(h["md"], row["md"], side="right") - 1)
 md_query = row["md"] + 1.0
-p0, p1 = h.loc[i, ["x", "y", "z"]].to_numpy(float), h.loc[i + 1, ["x", "y", "z"]].to_numpy(float)
+p0, p1 = h.loc[i, ["x", "y", "z"]].to_numpy(float), h.loc[i + 1,
+                                                          ["x", "y", "z"]].to_numpy(
+                                                              float)
 fraction = (md_query - h.loc[i, "md"]) / (h.loc[i + 1, "md"] - h.loc[i, "md"])
 by_hand = p0 + fraction * (p1 - p0)
 print(f"{row['hole_id']}: md {md_query} m is in segment {i} -> {i + 1} "
       f"(md {h.loc[i, 'md']:.1f} to {h.loc[i + 1, 'md']:.1f}), fraction {fraction:.3f}")
-print("by hand :", by_hand.round(3), " np.interp:", position_at(row["hole_id"], md_query).round(3))
-print(f"chord {np.linalg.norm(p1 - p0):.3f} m vs md step {h.loc[i + 1, 'md'] - h.loc[i, 'md']:.3f} m"
+print("by hand :", by_hand.round(3), " np.interp:",
+      position_at(row["hole_id"], md_query).round(3))
+print(
+    f"chord {np.linalg.norm(p1 - p0):.3f} m vs md step {h.loc[i + 1, 'md'] - h.loc[i, 'md']:.3f} m"
       " (the arc and the chord differ by less than a millimetre on this short segment)")
 
 # %%
@@ -394,13 +417,16 @@ print(f"chord {np.linalg.norm(p1 - p0):.3f} m vs md step {h.loc[i + 1, 'md'] - h
 
 # %%
 palette = {"Volcanics": "#c9a227", "Shale": "#6b7f8c", "Ore_Horizon": "#b5483a"}
-elements_dict = {name: {"id": int(lith_ids[name]), "color": color} for name, color in palette.items()}
+elements_dict = {name: {"id": int(lith_ids[name]), "color": color} for name,
+                 color in palette.items()}
 shortcut = gp.structural_elements_from_borehole_set(boreholes, elements_dict)
 
 offsets = []
 for el in shortcut:
-    holes_with = sorted(log.loc[log["unit"] == el.name, "hole_id"].unique(), key=lambda n: well_of[n])
-    exact = (contacts[contacts["unit_above"] == el.name].set_index("hole_id").loc[holes_with, ["x", "y", "z"]]
+    holes_with = sorted(log.loc[log["unit"] == el.name, "hole_id"].unique(),
+                        key=lambda n: well_of[n])
+    exact = (contacts[contacts["unit_above"] == el.name].set_index("hole_id").loc[
+        holes_with, ["x", "y", "z"]]
              .to_numpy(float))
     d = np.linalg.norm(el.surface_points.xyz - exact, axis=1)
     offsets.append(pd.Series(d, index=holes_with, name=el.name))
@@ -457,7 +483,8 @@ for unit in units:
 # name for a group.
 
 # %%
-all_xyz = np.vstack([nodes[["x", "y", "z"]].to_numpy(float), contacts[["x", "y", "z"]].to_numpy(float),
+all_xyz = np.vstack([
+    nodes[["x", "y", "z"]].to_numpy(float), contacts[["x", "y", "z"]].to_numpy(float),
                      collar_df[["x", "y", "z"]].to_numpy(float)])
 lo, hi = all_xyz.min(axis=0) - 100, all_xyz.max(axis=0) + 100
 extent = [lo[0], hi[0], lo[1], hi[1], lo[2], collar_df['z'].max() + 10]
@@ -470,13 +497,15 @@ surface_points = gp.data.SurfacePointsTable.from_arrays(
     z=contacts.loc[contacts["unit_above"].isin(units), "z"].to_numpy(float),
     names=contacts.loc[contacts["unit_above"].isin(units), "unit_above"].to_numpy(),
     name_id_map=name_id_map)
-frame = gp.data.StructuralFrame.from_data_tables(surface_points, gp.data.OrientationsTable.initialize_empty())
+frame = gp.data.StructuralFrame.from_data_tables(surface_points,
+                                                 gp.data.OrientationsTable.initialize_empty())
 
 geo_model = gp.create_geomodel(project_name="deviated_drillholes", extent=extent,
                                refinement=5, structural_frame=frame)
 gp.map_stack_to_surfaces(
     gempy_model=geo_model,
-    mapping_object={"Cover": ("Cover",), "Dipping units": ("Volcanics", "Shale", "Ore_Horizon")})
+    mapping_object={"Cover": ("Cover",),
+                    "Dipping units": ("Volcanics", "Shale", "Ore_Horizon")})
 gp.add_orientations(
     geo_model=geo_model,
     x=[fits[u]["center"][0] for u in units],
@@ -506,7 +535,8 @@ y_mid = collar_df["y"].mean()
 gp.set_section_grid(
     grid=geo_model.grid,
     section_dict={"along_drilling": ([x_start, y_mid], [x_end, y_mid], [120, 80])})
-engine_config = gp.data.GemPyEngineConfig(backend=gp.data.AvailableBackends.numpy, dtype="float64")
+engine_config = gp.data.GemPyEngineConfig(backend=gp.data.AvailableBackends.numpy,
+                                          dtype="float64")
 gp.compute_model(geo_model, engine_config=engine_config)
 
 # %%
@@ -516,7 +546,8 @@ for name, h in nodes.groupby("hole"):
     ax.plot(x_start - h["x"], h["z"], color="black", lw=1.2)
     ax.plot(x_start - h["x"].iloc[0], h["z"].iloc[0], "k^", ms=5)
 cs = contacts[contacts["unit_above"].isin(units)]
-ax.plot(x_start - cs["x"], cs["z"], "o", mfc="white", mec="black", ms=7, label="logged contacts")
+ax.plot(x_start - cs["x"], cs["z"], "o", mfc="white", mec="black", ms=7,
+        label="logged contacts")
 ax.legend(loc="lower right")
 plt.show()
 
@@ -537,7 +568,8 @@ plt.show()
 # %%
 p = gpv.plot_3d(geo_model, show_lith=False, show_data=True,
                 kwargs_plot_surfaces={"opacity": 0.5}, show=False)
-tubes = to_pyvista_line(boreholes.combined_trajectory, active_scalar="lith_ids", radius=3)
+tubes = to_pyvista_line(boreholes.combined_trajectory, active_scalar="lith_ids",
+                        radius=3)
 p.p.add_mesh(tubes, cmap="viridis", show_scalar_bar=True,
              scalar_bar_args={"title": "lith_ids (see printed map)"})
 p.p.camera_position = [(1900, 1500, 700), (1165, 2190, 160), (0, 0, 1)]
@@ -575,7 +607,8 @@ def installed_version(package):
         return "not installed"
 
 
-packages = ("gempy", "gempy_engine", "gempy_viewer", "subsurface-terra", "wellpathpy", "pandas", "pyvista")
+packages = ("gempy", "gempy_engine", "gempy_viewer", "subsurface-terra", "wellpathpy",
+            "pandas", "pyvista")
 
 # sphinx_gallery_start_ignore
 # undo the two overrides of the first cell, so that they do not reach the next page

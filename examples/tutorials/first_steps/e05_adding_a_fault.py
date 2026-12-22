@@ -74,7 +74,8 @@ def make_tables(both_sides=True):
     xs, ys, zs, names = [], [], [], []
     for name, layer in (("Sandstone", sandstone), ("Shale", shale)):
         for x, z in layer:
-            for y in (250, 750):  # two lines of points give the surface a third dimension
+            # two lines of points give the surface a third dimension
+            for y in (250, 750):
                 xs.append(x)
                 ys.append(y)
                 zs.append(z)
@@ -102,7 +103,8 @@ def make_tables(both_sides=True):
     ori_names = [n for _, _, n in layer_orientations] + ["Fault"]
     n_ori = len(ori_x)
     orientations = gp.data.OrientationsTable.from_arrays(
-        x=np.array(ori_x, dtype=float), y=np.full(n_ori, 500.0), z=np.array(ori_z, dtype=float),
+        x=np.array(ori_x, dtype=float), y=np.full(n_ori, 500.0),
+        z=np.array(ori_z, dtype=float),
         G_x=np.array([0.0] * (n_ori - 1) + [1.0]), G_y=np.zeros(n_ori),
         G_z=np.array([1.0] * (n_ori - 1) + [-0.2]),
         names=ori_names,
@@ -259,7 +261,8 @@ gp.map_stack_to_surfaces(
     },
 )
 gp.set_is_fault(one_sided, ["Fault_Group"])
-gp.compute_model(one_sided)  # the engine warns that the fault does not separate the data
+# the engine warns that the fault does not separate the data
+gp.compute_model(one_sided)
 
 # %%
 # The engine warns that the fault does not separate the data of the layer group.

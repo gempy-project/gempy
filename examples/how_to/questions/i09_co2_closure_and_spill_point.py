@@ -87,7 +87,8 @@ for key, f in _funcs.items():
         X, Y = np.full(_ys.shape, float(xl)), _ys.astype(float)
         _rows.append(pd.DataFrame(dict(X=X, Y=Y, Z=f(X, Y) + rng.normal(0, 4, X.size),
                                        formation=_names[key])))
-    _rows.append(pd.DataFrame(dict(X=_well_x, Y=_well_y, Z=f(_well_x, _well_y) + rng.normal(0, 4, 8),
+    _rows.append(pd.DataFrame(
+        dict(X=_well_x, Y=_well_y, Z=f(_well_x, _well_y) + rng.normal(0, 4, 8),
                                    formation=_names[key])))
 pd.concat(_rows, ignore_index=True).to_csv(WORK / "horizon_picks.csv", index=False)
 
@@ -97,7 +98,8 @@ for key, f in _funcs.items():
     _rows.append(pd.DataFrame(dict(
         X=_well_x, Y=_well_y, Z=f(_well_x, _well_y),
         azimuth=np.degrees(np.arctan2(-gx, -gy)) % 360,
-        dip=np.degrees(np.arctan(np.hypot(gx, gy))), polarity=1, formation=_names[key])))
+        dip=np.degrees(np.arctan(np.hypot(gx, gy))), polarity=1,
+        formation=_names[key])))
 pd.concat(_rows, ignore_index=True).to_csv(WORK / "dips.csv", index=False)
 pd.DataFrame(dict(X=_well_x, Y=_well_y)).to_csv(WORK / "wells.csv", index=False)
 # sphinx_gallery_end_ignore
@@ -131,7 +133,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-EXTENT = [430000, 440000, 6180000, 6188000, -2600, -600]  # xmin, xmax, ymin, ymax, zmin, zmax (m, EPSG:32631)
+# xmin, xmax, ymin, ymax, zmin, zmax (m, EPSG:32631)
+EXTENT = [430000, 440000, 6180000, 6188000, -2600, -600]
 
 horizon_to_element = {
     "Top Caprock": "Overburden",
@@ -155,7 +158,8 @@ geo_model = gp.create_geomodel(
         path_to_orientations=str(WORK / "dips.csv"),
     ),
 )
-gp.map_stack_to_surfaces(geo_model, {"Strat_Series": ("Overburden", "Caprock", "Reservoir")})
+gp.map_stack_to_surfaces(geo_model,
+                         {"Strat_Series": ("Overburden", "Caprock", "Reservoir")})
 geo_model.structural_frame
 
 # %%
@@ -200,7 +204,8 @@ def to_map(element_name):
 z_top_seal = to_map("Overburden")         # base of Overburden = top of Caprock
 z_top_res = to_map("Caprock")             # base of Caprock = top of Reservoir
 z_base_res = to_map("Reservoir")          # base of Reservoir
-print("mesh vertices:", {n: len(elements[n].vertices) for n in ("Overburden", "Caprock", "Reservoir")})
+print("mesh vertices:",
+      {n: len(elements[n].vertices) for n in ("Overburden", "Caprock", "Reservoir")})
 print("NaN cells on the top-reservoir map:", int(np.isnan(z_top_res).sum()))
 
 # %%
@@ -213,7 +218,8 @@ wells = pd.read_csv(WORK / "wells.csv")
 pk = picks[picks.formation == "Caprock"]
 v = np.asarray(elements["Caprock"].vertices)
 misfit = LinearNDInterpolator(v[:, :2], v[:, 2])(pk.X.values, pk.Y.values) - pk.Z.values
-print(f"misfit at {len(pk)} top-reservoir picks: mean |misfit| {np.nanmean(np.abs(misfit)):.1f} m, "
+print(
+    f"misfit at {len(pk)} top-reservoir picks: mean |misfit| {np.nanmean(np.abs(misfit)):.1f} m, "
       f"max |misfit| {np.nanmax(np.abs(misfit)):.1f} m")
 
 # %%
@@ -256,7 +262,8 @@ def find_spill(z, steps=NEIGHBOURS):
             level, level_cell = -neg_z, (i, j)
         neighbours = [(i + di, j + dj) for di, dj in steps]
         on_edge = any(not (0 <= a < nx and 0 <= b < ny) for a, b in neighbours)
-        if on_edge or any(np.isnan(z[a, b]) for a, b in neighbours if 0 <= a < nx and 0 <= b < ny):
+        if on_edge or any(np.isnan(z[a, b]) for a, b in neighbours if 0 <= a < nx
+                          and 0 <= b < ny):
             return level, level_cell, crest, True
         for a, b in neighbours:
             if not seen[a, b]:
@@ -266,7 +273,8 @@ def find_spill(z, steps=NEIGHBOURS):
 
 
 def find_trap(z, level, crest):
-    labels, _ = ndimage.label(z > level)              # strictly above the saddle; 4-connected
+    # strictly above the saddle; 4-connected
+    labels, _ = ndimage.label(z > level)
     return labels == labels[crest]
 
 
@@ -277,7 +285,8 @@ spill_xy = (float(gx[spill_cell[0]]), float(gy[spill_cell[1]]))
 print(f"crest  z = {z_top_res[crest_cell]:.1f} m at {crest_xy}")
 print(f"spill  z = {spill_z:.1f} m at {spill_xy}")
 spill_z8 = find_spill(z_top_res, NEIGHBOURS_8)[0]
-print(f"spill  z with 8-connected flooding = {spill_z8:.1f} m (4-connected: {spill_z:.1f} m)")
+print(
+    f"spill  z with 8-connected flooding = {spill_z8:.1f} m (4-connected: {spill_z:.1f} m)")
 
 # %%
 # A closure that touches the map edge would be false: the structure would continue outside the
@@ -288,7 +297,8 @@ print(f"spill  z with 8-connected flooding = {spill_z8:.1f} m (4-connected: {spi
 edge_distance = min(spill_xy[0] - EXTENT[0], EXTENT[1] - spill_xy[0],
                     spill_xy[1] - EXTENT[2], EXTENT[3] - spill_xy[1])
 print(f"spill point is {edge_distance:.0f} m from the nearest edge of the model")
-assert not trap[0].any() and not trap[-1].any() and not trap[:, 0].any() and not trap[:, -1].any(), \
+assert not trap[0].any() and not trap[-1].any() and not trap[:, 0].any() and not trap[
+    :, -1].any(), \
     "closure touches the model edge: the closure is open"
 
 # %%
@@ -299,7 +309,8 @@ assert not trap[0].any() and not trap[-1].any() and not trap[:, 0].any() and not
 # %%
 depth_seal = -z_top_seal
 fig, ax = plt.subplots()
-levels = np.arange(np.floor(np.nanmin(depth_seal) / 25) * 25, np.nanmax(depth_seal) + 25, 25)
+levels = np.arange(np.floor(np.nanmin(depth_seal) / 25) * 25,
+                   np.nanmax(depth_seal) + 25, 25)
 cf = ax.contourf(GX, GY, depth_seal, levels=levels)
 ax.plot(wells.X, wells.Y, "^", color="tab:red", markeredgecolor="k", label="wells")
 ax.contour(GX, GY, trap.astype(float), levels=[0.5], colors="k", linewidths=1)
@@ -329,7 +340,8 @@ ax.set_title("Caprock thickness (m), closure outline in black")
 fig.colorbar(cf, label="thickness (m)")
 plt.show()
 
-MIN_DENSE_DEPTH = 800.0      # rule of thumb: CO2 is dense (supercritical) below about 800 m
+# rule of thumb: CO2 is dense (supercritical) below about 800 m
+MIN_DENSE_DEPTH = 800.0
 shallowest = depth_seal[trap].min()
 print(f"shallowest top seal inside the closure: {shallowest:.0f} m "
       f"({'deeper' if shallowest > MIN_DENSE_DEPTH else 'SHALLOWER'} than {MIN_DENSE_DEPTH:.0f} m)")
@@ -343,10 +355,13 @@ print(f"minimum caprock thickness inside the closure: {thickness[trap].min():.0f
 depth_res = -z_top_res
 fig, ax = plt.subplots()
 cf = ax.contourf(GX, GY, depth_res, levels=np.arange(1500, 2025, 25), extend="both")
-ax.contourf(GX, GY, trap.astype(float), levels=[0.5, 1.5], colors=["tab:red"], alpha=0.35)
+ax.contourf(GX, GY, trap.astype(float), levels=[0.5, 1.5], colors=["tab:red"],
+            alpha=0.35)
 ax.contour(GX, GY, trap.astype(float), levels=[0.5], colors="k", linewidths=2)
-ax.plot(*crest_xy, "*", color="k", markersize=14, markeredgecolor="w", label=f"crest {-z_top_res[crest_cell]:.0f} m")
-ax.plot(*spill_xy, "rv", markersize=10, markeredgecolor="k", label=f"spill point {-spill_z:.0f} m")
+ax.plot(*crest_xy, "*", color="k", markersize=14, markeredgecolor="w",
+        label=f"crest {-z_top_res[crest_cell]:.0f} m")
+ax.plot(*spill_xy, "rv", markersize=10, markeredgecolor="k",
+        label=f"spill point {-spill_z:.0f} m")
 ax.set_aspect("equal")
 ax.set_xlabel("Easting (m)")
 ax.set_ylabel("Northing (m)")
@@ -374,18 +389,21 @@ dist = line * np.hypot(spill_xy[0] - crest_xy[0], spill_xy[1] - crest_xy[1])
 
 
 def along(zmap):
-    return RegularGridInterpolator((gx, gy), zmap, bounds_error=False)(np.column_stack([sx, sy]))
+    return RegularGridInterpolator((gx, gy), zmap,
+                                   bounds_error=False)(np.column_stack([sx, sy]))
 
 
 s_seal, s_top, s_base = (along(z) for z in (z_top_seal, z_top_res, z_base_res))
 in_trap = RegularGridInterpolator((gx, gy), trap.astype(float), method="nearest",
-                                  bounds_error=False, fill_value=0)(np.column_stack([sx, sy])) > 0.5
+                                  bounds_error=False,
+                                  fill_value=0)(np.column_stack([sx, sy])) > 0.5
 fig, ax = plt.subplots()
 ax.plot(dist, s_seal, label="top seal")
 ax.plot(dist, s_top, label="top reservoir")
 ax.plot(dist, s_base, label="base reservoir")
 ax.axhline(spill_z, color="k", linestyle="--", label=f"spill level {-spill_z:.0f} m")
-ax.fill_between(dist, np.maximum(s_base, spill_z), s_top, where=in_trap & (s_top > spill_z),
+ax.fill_between(dist, np.maximum(s_base, spill_z), s_top,
+                where=in_trap & (s_top > spill_z),
                 alpha=0.4, label="CO2-filled")
 ax.set_xlabel("Distance from the crest (m)")
 ax.set_ylabel("Elevation (m, negative below sea level)")
@@ -445,11 +463,13 @@ t_xy = (float(gx[t_cell[0]]), float(gy[t_cell[1]]))
 comparison = pd.DataFrame(
     {"GemPy map": [-spill_z, trap.sum() * cell_area / 1e6, *spill_xy],
      "analytic": [-t_spill, t_trap.sum() * cell_area / 1e6, *t_xy]},
-    index=["spill depth (m TVDSS)", "closure area (km2)", "spill easting (m)", "spill northing (m)"])
+    index=["spill depth (m TVDSS)", "closure area (km2)", "spill easting (m)",
+           "spill northing (m)"])
 comparison.round(1)
 
 # %%
-print(f"spill points are {np.hypot(spill_xy[0] - t_xy[0], spill_xy[1] - t_xy[1]):.0f} m apart; "
+print(
+    f"spill points are {np.hypot(spill_xy[0] - t_xy[0], spill_xy[1] - t_xy[1]):.0f} m apart; "
       f"spill depths differ by {abs(spill_z - t_spill):.1f} m")
 
 # %%
@@ -461,7 +481,8 @@ print(f"spill points are {np.hypot(spill_xy[0] - t_xy[0], spill_xy[1] - t_xy[1])
 
 # %%
 sensitivity = pd.Series(
-    {f"spill level + {dz} m": find_trap(z_top_res, spill_z + dz, crest_cell).sum() * cell_area / 1e6
+    {f"spill level + {dz} m": find_trap(
+        z_top_res, spill_z + dz, crest_cell).sum() * cell_area / 1e6
      for dz in (0, 2, 5, 10)}, name="closure area (km2)")
 sensitivity.round(2).to_frame()
 
@@ -490,17 +511,22 @@ from shapely.geometry import shape
 
 CRS = "EPSG:32631"
 transform = from_origin(gx[0] - DX / 2, gy[-1] + DY / 2, DX, DY)
-raster = (-z_top_res).T[::-1].astype("float32")                  # [row north->south, col west->east]
+# [row north->south, col west->east]
+raster = (-z_top_res).T[::-1].astype("float32")
 tif = WORK / "top_reservoir_depth.tif"
-with rasterio.open(tif, "w", driver="GTiff", height=raster.shape[0], width=raster.shape[1],
-                   count=1, dtype="float32", crs=CRS, transform=transform, nodata=np.nan) as dst:
+with rasterio.open(tif, "w", driver="GTiff", height=raster.shape[0],
+                   width=raster.shape[1],
+                   count=1, dtype="float32", crs=CRS, transform=transform,
+                   nodata=np.nan) as dst:
     dst.write(raster, 1)
 
 mask_img = trap.T[::-1].astype("uint8")
-polygons = [shape(g) for g, value in shapes(mask_img, mask=mask_img.astype(bool), transform=transform)
+polygons = [shape(g) for g,
+            value in shapes(mask_img, mask=mask_img.astype(bool), transform=transform)
             if value == 1]
 gpkg = WORK / "closure.gpkg"
-gpd.GeoDataFrame({"name": ["closure"] * len(polygons)}, geometry=polygons, crs=CRS).to_file(gpkg, driver="GPKG")
+gpd.GeoDataFrame({"name": ["closure"] * len(polygons)}, geometry=polygons,
+                 crs=CRS).to_file(gpkg, driver="GPKG")
 
 # %%
 # Both files are read back and compared with the arrays in memory.
@@ -508,12 +534,15 @@ gpd.GeoDataFrame({"name": ["closure"] * len(polygons)}, geometry=polygons, crs=C
 # %%
 with rasterio.open(tif) as src:
     back = src.read(1)
-    print("CRS:", src.crs, "| size:", src.width, "x", src.height, "| nodata:", src.nodata)
+    print("CRS:", src.crs, "| size:", src.width, "x", src.height, "| nodata:",
+          src.nodata)
     cx_f, cy_f = (float(c) for c in src.xy(*src.index(*crest_xy)))
-    print(f"cell centre of the crest in the file: ({cx_f:.0f}, {cy_f:.0f}) | crest: ({crest_xy[0]:.0f}, {crest_xy[1]:.0f})")
+    print(
+        f"cell centre of the crest in the file: ({cx_f:.0f}, {cy_f:.0f}) | crest: ({crest_xy[0]:.0f}, {crest_xy[1]:.0f})")
     print("max difference to the array (m):", float(np.nanmax(np.abs(back - raster))))
 outline = gpd.read_file(gpkg)
-print("polygons:", len(outline), "| outline area:", f"{outline.area.sum() / 1e6:.2f} km2",
+print("polygons:", len(outline), "| outline area:",
+      f"{outline.area.sum() / 1e6:.2f} km2",
       "| closure area:", f"{trap.sum() * cell_area / 1e6:.2f} km2")
 assert abs(outline.area.sum() - trap.sum() * cell_area) <= cell_area
 
@@ -545,7 +574,8 @@ def installed_version(package):
         return "not installed"
 
 
-packages = ("gempy", "gempy_engine", "numpy", "scipy", "pandas", "rasterio", "geopandas", "shapely")
+packages = ("gempy", "gempy_engine", "numpy", "scipy", "pandas", "rasterio",
+            "geopandas", "shapely")
 pd.Series({name: installed_version(name) for name in packages}, name="version")
 
 # %%

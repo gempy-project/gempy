@@ -150,7 +150,8 @@ def plot_strike_dip(ax, table, length=70.0):
 def plot_traces(ax, color=None, **kwargs):
     for name, lines in traces.items():
         for i, line in enumerate(lines):
-            ax.plot(*np.array(line).T, color=color or UNIT_COLORS[name], lw=2.5, zorder=8,
+            ax.plot(*np.array(line).T, color=color or UNIT_COLORS[name], lw=2.5,
+                    zorder=8,
                     label=f"Base of {name}" if i == 0 else None, **kwargs)
 
 
@@ -236,7 +237,8 @@ def resample(line, spacing):
     line = np.asarray(line, dtype=float)
     length = np.r_[0, np.cumsum(np.hypot(*np.diff(line, axis=0).T))]
     along = np.linspace(0, length[-1], max(int(length[-1] // spacing) + 1, 2))
-    return np.c_[np.interp(along, length, line[:, 0]), np.interp(along, length, line[:, 1])]
+    return np.c_[np.interp(along, length, line[:, 0]),
+                 np.interp(along, length, line[:, 1])]
 
 
 surface_points = {}
@@ -245,7 +247,8 @@ for name, lines in traces.items():
     surface_points[name] = np.c_[xy, dem(xy)]  # columns x, y, z
 
 pd.DataFrame(
-    {name: {"points": len(xyz), "z min (m)": xyz[:, 2].min(), "z max (m)": xyz[:, 2].max()}
+    {name: {"points": len(xyz), "z min (m)": xyz[:, 2].min(),
+            "z max (m)": xyz[:, 2].max()}
      for name, xyz in surface_points.items()}
 ).T
 

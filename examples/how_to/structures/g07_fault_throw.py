@@ -91,7 +91,8 @@ def fault_element():
 
 def horizon_element(name, z_west, throw, color, west=(100, 300), east=(700, 900)):
     """A flat horizon at z_west in the west block and z_west - throw in the east block."""
-    x = np.array([*west, *east] * 2, dtype=float)         # two points per block, two lines
+    # two points per block, two lines
+    x = np.array([*west, *east] * 2, dtype=float)
     y = np.repeat([200.0, 800.0], 4)
     z = np.where(x > 500, z_west - throw, z_west)
     # One upward orientation per block, at the level of that block's points.
@@ -118,12 +119,15 @@ def build_model(name, throw_a, throw_b, split_groups=False):
     erode = gp.data.StackRelationType.ERODE
     if split_groups:
         horizon_groups = [
-            gp.data.StructuralGroup(name="group_A", elements=[a], structural_relation=erode),
-            gp.data.StructuralGroup(name="group_B", elements=[b], structural_relation=erode),
+            gp.data.StructuralGroup(name="group_A", elements=[a],
+                                    structural_relation=erode),
+            gp.data.StructuralGroup(name="group_B", elements=[b],
+                                    structural_relation=erode),
         ]
     else:
         horizon_groups = [
-            gp.data.StructuralGroup(name="strata", elements=[a, b], structural_relation=erode)]
+            gp.data.StructuralGroup(name="strata", elements=[a, b],
+                                    structural_relation=erode)]
     groups = [fault_group, *horizon_groups]
     frame = gp.data.StructuralFrame(structural_groups=groups,
                                     color_gen=gp.data.ColorsGenerator())
@@ -167,7 +171,8 @@ def horizon_heights(model, x, y=500.0, groups=(1,)):
     surface values.
     """
     z = np.linspace(0, 1000, 2001)                         # 0.5 m spacing
-    points = np.ascontiguousarray(np.column_stack([np.full_like(z, x), np.full_like(z, y), z]))
+    points = np.ascontiguousarray(np.column_stack(
+        [np.full_like(z, x), np.full_like(z, y), z]))
     fields = gp.evaluate_fields(model, points)            # shape (groups, points)
     surface_values = model.solutions.raw_arrays.scalar_field_at_surface_points
     heights = []

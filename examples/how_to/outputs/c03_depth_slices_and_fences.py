@@ -93,7 +93,8 @@ gp.map_stack_to_surfaces(
 
 frame = geo_model.structural_frame
 gp.set_is_fault(
-    geo_model, [frame.get_group_by_name(n) for n in ("fault_left", "fault_right", "fault_lr")]
+    geo_model,
+    [frame.get_group_by_name(n) for n in ("fault_left", "fault_right", "fault_lr")]
 )
 frame.get_element_by_name("LIAS").color = "#015482"
 frame.get_element_by_name("TRIAS").color = "#9f0052"
@@ -179,7 +180,8 @@ gp.set_section_grid(geo_model.grid, section_dict)
 gp.set_custom_grid(geo_model.grid, slice_points)
 # Keep only these two grids active: the regular grid is not evaluated
 gp.set_active_grid(
-    geo_model.grid, [gp.data.Grid.GridTypes.CUSTOM, gp.data.Grid.GridTypes.SECTIONS], reset=True
+    geo_model.grid, [gp.data.Grid.GridTypes.CUSTOM, gp.data.Grid.GridTypes.SECTIONS],
+    reset=True
 )
 
 print("slice points:", geo_model.grid.custom_grid.length,
@@ -231,7 +233,8 @@ section_ids, section_xyz = {}, {}
 for name, _, _ in legs:
     start, stop = sections_grid.get_section_args(name)
     n_along = sections_grid.resolution[list(sections_grid.names).index(name)][0]
-    section_ids[name] = np.rint(raw.sections[start:stop]).astype(int).reshape(n_along, n_z)
+    section_ids[name] = np.rint(raw.sections[start:stop]).astype(int).reshape(
+        n_along, n_z)
     section_xyz[name] = sections_grid.values[start:stop].reshape(n_along, n_z, 3)
 
 print({name: np.unique(v).tolist() for name, v in slice_ids.items()})
@@ -292,12 +295,14 @@ fig, axes = plt.subplots(3, 1, sharex=True, layout="constrained")
 for ax, (name, z) in zip(axes, slice_depths.items()):
     ids = np.ma.masked_where(ground_xy < z, slice_ids[name])
     print(f"{name}: {int((ground_xy < z).sum())} points above ground")
-    ax.imshow(ids.T, origin="lower", extent=[extent[0], extent[1], extent[2], extent[3]],
+    ax.imshow(ids.T, origin="lower",
+              extent=[extent[0], extent[1], extent[2], extent[3]],
               **norm_kw)
     px, py = zip(*vertices.values())
     ax.plot(px, py, "k--", lw=1)
     for k in range(3):
-        ax.contour(X, Y, fault_slices[k][name], levels=[fault_levels[k]], colors="k", linestyles="solid",
+        ax.contour(X, Y, fault_slices[k][name], levels=[fault_levels[k]], colors="k",
+                   linestyles="solid",
                    linewidths=1.5)
     for label, (x, y) in vertices.items():
         ax.text(x, y, label, ha="center", va="bottom",
@@ -307,7 +312,8 @@ for ax, (name, z) in zip(axes, slice_depths.items()):
     ax.ticklabel_format(useOffset=False, style="plain")
     ax.set_ylabel("y (m)")
 axes[-1].set_xlabel("x (m)")
-fig.legend(handles=[*legend_handles, fence_line], loc="outside right center", frameon=False)
+fig.legend(handles=[*legend_handles, fence_line], loc="outside right center",
+           frameon=False)
 plt.show()
 
 # %%
@@ -344,7 +350,8 @@ for name, _, _ in legs:
     for k in range(3):
         field = np.ma.masked_where(z[None, :] > gz[:, None], fault_sections[k][name])
         if field.min() < fault_levels[k] < field.max():
-            ax.contour(along, z, field.T, levels=[fault_levels[k]], colors="k", linewidths=1.5,
+            ax.contour(along, z, field.T, levels=[fault_levels[k]], colors="k",
+                       linewidths=1.5,
                        linestyles="solid")
     offset += leg_length[name]
     bend_positions.append(offset)
@@ -355,7 +362,8 @@ for pos, label in zip(bend_positions, "ABCD"):
 ax.set_ylim(ymin, ymax)
 ax.set_xlabel("distance along A-B-C-D (m)")
 ax.set_ylabel("elevation (m)")
-ax.legend(handles=legend_handles, loc="center left", bbox_to_anchor=(1.0, 0.5), frameon=False)
+ax.legend(handles=legend_handles, loc="center left", bbox_to_anchor=(1.0, 0.5),
+          frameon=False)
 plt.show()
 
 # %%
@@ -412,7 +420,8 @@ for name, _, _ in legs:
     xyz = section_xyz[name]
     gz = ground(xyz[:, 0, 0], xyz[:, 0, 1])
     ids = np.where(xyz[:, :, 2] > gz[:, None], np.nan, section_ids[name])
-    mesh = structured(xyz[..., 0], xyz[..., 1], xyz[..., 2], ids).threshold(value=(0.5, 99))
+    mesh = structured(xyz[..., 0], xyz[..., 1], xyz[..., 2],
+                      ids).threshold(value=(0.5, 99))
     pl.add_mesh(mesh, **mesh_kw)
 z_show = -500.0
 slice_mesh = structured(X, Y, np.full(X.shape, z_show), slice_ids["z = -500 m"])
@@ -456,18 +465,23 @@ array = slice_ids["z = -500 m"].T[::-1].astype("int16")  # rows north to south
 north = extent[2] + dx * len(ys)
 transform = from_origin(extent[0], north, dx, dx)
 tif_path = out_dir / "slice_z-500.tif"
-with rasterio.open(tif_path, "w", driver="GTiff", height=array.shape[0], width=array.shape[1],
-                   count=1, dtype="int16", crs=None, transform=transform, nodata=-1) as dst:
+with rasterio.open(tif_path, "w", driver="GTiff", height=array.shape[0],
+                   width=array.shape[1],
+                   count=1, dtype="int16", crs=None, transform=transform,
+                   nodata=-1) as dst:
     dst.write(array, 1)
 
 with rasterio.open(tif_path) as src:
     back = src.read(1)
-    print("GeoTIFF:", src.shape, "cells of", src.res, "CRS:", src.crs, "nodata:", src.nodata)
+    print("GeoTIFF:", src.shape, "cells of", src.res, "CRS:", src.crs, "nodata:",
+          src.nodata)
     # The cell that contains a point of the lattice holds the id computed at that point
     row, col = src.index(xs[50], ys[20])
-    print("id at lattice point (50, 20):", back[row, col], "==", slice_ids["z = -500 m"][50, 20])
+    print("id at lattice point (50, 20):", back[row, col], "==",
+          slice_ids["z = -500 m"][50, 20])
     # The whole raster, mapped back to the [x, y] order of the slice, is identical
-    print("raster equals the slice:", np.array_equal(back[::-1].T, slice_ids["z = -500 m"]))
+    print("raster equals the slice:",
+          np.array_equal(back[::-1].T, slice_ids["z = -500 m"]))
 
 rows = []
 offset = 0.0
@@ -509,7 +523,8 @@ def installed_version(package):
         return "not installed"
 
 
-packages = ("gempy", "gempy_engine", "gempy_viewer", "rasterio", "scipy", "pyvista", "matplotlib")
+packages = ("gempy", "gempy_engine", "gempy_viewer", "rasterio", "scipy", "pyvista",
+            "matplotlib")
 pd.Series({name: installed_version(name) for name in packages}, name="version")
 
 # sphinx_gallery_thumbnail_number = 1

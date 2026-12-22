@@ -115,8 +115,10 @@ def strata_group():
         name="strata",
         structural_relation=RELATION.ERODE,
         elements=[
-            element("upper", "#e5a03c", grid_x, grid_y, flat + 300.0, (500, 500, 300), (0, 0, 1)),
-            element("lower", "#a1c349", grid_x, grid_y, flat + 150.0, (500, 500, 150), (0, 0, 1)),
+            element("upper", "#e5a03c", grid_x, grid_y, flat + 300.0, (500, 500, 300),
+                    (0, 0, 1)),
+            element("lower", "#a1c349", grid_x, grid_y, flat + 150.0, (500, 500, 150),
+                    (0, 0, 1)),
         ],
     )
 
@@ -162,7 +164,8 @@ def intrusion_group(pole):
     return gp.data.StructuralGroup(
         name="intrusion",
         structural_relation=RELATION.ERODE,
-        elements=[element("granite", "#c0392b", roof_x, roof_y, roof_z, (500, 500, 380), pole)],
+        elements=[element("granite", "#c0392b", roof_x, roof_y, roof_z, (500, 500, 380),
+                          pole)],
     )
 
 
@@ -218,9 +221,11 @@ legend_outside()
 
 # %%
 no_orientations = gp.data.OrientationsTable.initialize_empty()
-roof_points = gp.data.SurfacePointsTable.from_arrays(x=roof_x, y=roof_y, z=roof_z, names="granite")
+roof_points = gp.data.SurfacePointsTable.from_arrays(x=roof_x, y=roof_y, z=roof_z,
+                                                     names="granite")
 granite_element = gp.data.StructuralElement(
-    name="granite", color="#c0392b", orientations=no_orientations, surface_points=roof_points
+    name="granite", color="#c0392b", orientations=no_orientations,
+    surface_points=roof_points
 )
 intrusion = gp.data.StructuralGroup(
     name="intrusion", structural_relation=RELATION.ERODE, elements=[granite_element]
@@ -237,7 +242,8 @@ gp.add_orientations(
 )
 gp.compute_model(polarity_model, CONFIG)
 same = np.array_equal(
-    polarity_model.solutions.raw_arrays.lith_block, granite.solutions.raw_arrays.lith_block
+    polarity_model.solutions.raw_arrays.lith_block,
+    granite.solutions.raw_arrays.lith_block
 )
 print("polarity -1 gives the same model as (0, 0, -1):", same)
 
@@ -257,7 +263,8 @@ print("polarity -1 gives the same model as (0, 0, -1):", same)
 # the section above.
 
 # %%
-gpv.plot_2d(granite, direction="z", position=250.0, show_data=False, show_boundaries=False)
+gpv.plot_2d(granite, direction="z", position=250.0, show_data=False,
+            show_boundaries=False)
 
 # %%
 # What this approach does and does not do

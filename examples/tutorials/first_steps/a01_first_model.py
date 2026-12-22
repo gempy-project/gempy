@@ -92,7 +92,8 @@ geo_model = gp.create_geomodel(
     project_name="first_model",
     extent=[0, 1000, 0, 1000, 0, 1000],
     refinement=5,
-    structural_frame=gp.data.StructuralFrame.from_data_tables(surface_points, orientations),
+    structural_frame=gp.data.StructuralFrame.from_data_tables(
+        surface_points, orientations),
 )
 
 # %%

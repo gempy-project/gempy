@@ -70,7 +70,8 @@ geo_model = gp.create_geomodel(
     project_name="editing",
     extent=[0, 1000, 0, 1000, 0, 1000],
     refinement=5,
-    structural_frame=gp.data.StructuralFrame.from_data_tables(surface_points, orientations),
+    structural_frame=gp.data.StructuralFrame.from_data_tables(
+        surface_points, orientations),
 )
 gp.map_stack_to_surfaces(geo_model, {"Cover": ("Sand",), "Bedrock": ("Clay",)})
 

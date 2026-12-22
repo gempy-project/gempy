@@ -249,7 +249,8 @@ for ax, name in zip(axes, ['BH-1', 'BH-2']):
     ids = np.rint(custom[name]).astype(int)
     ax.imshow(
         ids[::-1, None], cmap=cmap, vmin=0.5, vmax=len(colors) + 0.5,
-        extent=(0, 1, z[0] - dz / 2, z[-1] + dz / 2), aspect='auto', interpolation='nearest'
+        extent=(0, 1, z[0] - dz / 2, z[-1] + dz / 2), aspect='auto',
+        interpolation='nearest'
     )
     ax.set_title(name)
     ax.set_xticks([])

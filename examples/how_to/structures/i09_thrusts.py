@@ -91,7 +91,8 @@ for hole, x in zip(["TH1", "TH2", "TH3", "TH4", "TH5"], [300, 700, 1150, 1500, 1
     for name, z in picks:
         rows.append((hole, x, 500.0, round(z + rng.normal(0, 5), 1), name))
 boreholes_path = workdir / "boreholes.csv"
-pd.DataFrame(rows, columns=["hole_id", "X", "Y", "Z", "unit"]).to_csv(boreholes_path, index=False)
+pd.DataFrame(rows, columns=["hole_id", "X", "Y", "Z", "unit"]).to_csv(
+    boreholes_path, index=False)
 
 # the fault plane as points on five lines in y
 trace = []
@@ -301,7 +302,8 @@ for hole, df in picks.groupby("hole_id"):
 # left and the modelled log to the right; the picks are marked with black ticks (dashed for the thrust).
 
 # %%
-palette = {e.name: e.color for e in geo_model.structural_frame.structural_elements_filtered}
+palette = {e.name: e.color
+           for e in geo_model.structural_frame.structural_elements_filtered}
 fig, axes = plt.subplots(1, 5, sharey=True)
 for ax, (hole, df) in zip(axes, picks.groupby("hole_id")):
     x = df.X.iloc[0]
@@ -316,7 +318,8 @@ for ax, (hole, df) in zip(axes, picks.groupby("hole_id")):
     ax.set_xticks([0, 1], ["drilled", "model"])
 axes[0].set_ylabel("z (m)")
 fig.legend(
-    handles=[matplotlib.patches.Patch(color=palette[u], label=u) for u in ("A", "B", "C", "basement")],
+    handles=[matplotlib.patches.Patch(color=palette[u], label=u) for u in (
+        "A", "B", "C", "basement")],
     loc="outside lower center", ncol=4)
 plt.show()
 
@@ -328,7 +331,8 @@ plt.show()
 
 # %%
 mod, zs = modelled_log(1150.0, 500.0)
-tops = [(zs[k] + dz / 2, mod[k - 1], mod[k]) for k in range(1, len(mod)) if mod[k] != mod[k - 1]]
+tops = [(zs[k] + dz / 2, mod[k - 1], mod[k]) for k in range(1, len(mod)) if mod[
+    k] != mod[k - 1]]
 for z, above, below in tops:
     print(f"z = {z:7.1f} m   {above:8s} -> {below}")
 th3 = picks[picks.hole_id == "TH3"].sort_values("Z", ascending=False)
