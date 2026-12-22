@@ -1,6 +1,6 @@
 """
-Video Tutorial "code-along": Modeling step by step
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Video 1: Modeling Step by Step
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 """
 
 

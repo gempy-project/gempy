@@ -140,6 +140,7 @@ docs/build
 # The following files are generated locally during sphinx updates - they don't have to be part of the repo
 docs/source/examples
 docs/source/tutorials
+docs/source/how_to
 docs/source/Modeling\ Classes
 docs/source/GemPy\ API
 docs/source/Helper\ Classes

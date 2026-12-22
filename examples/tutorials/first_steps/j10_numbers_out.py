@@ -173,7 +173,7 @@ both.solutions.raw_arrays.custom.astype(int), both.solutions.raw_arrays.lith_blo
 # :ref:`sphx_glr_tutorials_c_advanced_g07_field_queries.py`. The grid types and how they
 # combine are in :ref:`sphx_glr_tutorials_b_fundamentals_c03_grids.py`, and a worked
 # use of points along a deviated well is in
-# :ref:`sphx_glr_tutorials_h3_how_to_questions_e05_plan_a_deviated_well.py`.
+# :ref:`sphx_glr_how_to_questions_e05_plan_a_deviated_well.py`.
 
 # %%
 # The lithology block as a 3D array
@@ -362,7 +362,7 @@ cells.shape
 # coordinates. Meshes, their options and watertight versions are the subject of
 # :ref:`sphx_glr_tutorials_d_meshing_b02_surface_meshes.py`. Other formats and other
 # software are the subject of
-# :ref:`sphx_glr_tutorials_h4_how_to_outputs_e05_export_formats.py`.
+# :ref:`sphx_glr_how_to_outputs_e05_export_formats.py`.
 
 # %%
 mesh_files = []

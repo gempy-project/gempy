@@ -1,9 +1,9 @@
-Getting Started (Video Tutorials)
----------------------------------
+Video tutorials
+---------------
 
-Three code-along models from the `GemPy YouTube channel
-<https://www.youtube.com/@GemPy3D>`_: a first model step by step, a fault, and an onlap.
+Watch a model being built and type along. Each page holds the videos and the code they use:
+a first model step by step, then faults, then an onlap. They need only core GemPy.
 
-.. container:: gp-section-meta
+.. container:: gp-video-link
 
-   **Needs:** core GemPy.
+   :octicon:`video;1.1em` `More on the GemPy YouTube channel <https://www.youtube.com/@GemPy3D>`_

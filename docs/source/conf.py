@@ -147,33 +147,38 @@ sphinx_gallery_conf = {
         # path to your examples scripts
         "examples_dirs"          : [
                 "../../examples/tutorials",
+                "../../examples/how_to",
                 "../../examples/examples",
                 # "../../examples/integrations",
         ],
         # path where to save gallery generated examples
         "gallery_dirs"           : [
                 'tutorials',
+                'how_to',
                 "examples",
                 # 'integrations'
         ],
         "filename_pattern"       : r"\.py",
  #       "ignore_pattern": r"(__init__\.py|e05_3d_visualization\.py|mik\.py)$",  # Exclude specific files: uncomment for faster build as long as examples are broken
         "download_all_examples"  : False,  # Remove the "Download all examples" button from the top level gallery
-        # Teaching order: First steps, the how-to sections, then the references and the
-        # specialist series (Advanced keeps its folder name so its URLs do not change).
+        # Tutorials: the videos (shown as a callout by gempy.css), then First steps, the fundamentals and
+        # the specialist series (folder names are kept so that published URLs do not change).
         "subsection_order"       : [
-                "../../examples/tutorials/first_steps",
-                "../../examples/tutorials/h1_how_to_data",
-                "../../examples/tutorials/h2_how_to_structures",
-                "../../examples/tutorials/h3_how_to_questions",
-                "../../examples/tutorials/h4_how_to_outputs",
                 "../../examples/tutorials/a_getting_started",
+                "../../examples/tutorials/first_steps",
                 "../../examples/tutorials/b_fundamentals",
                 "../../examples/tutorials/d_meshing",
-                "../../examples/tutorials/c_advanced",
                 "../../examples/tutorials/e_geological_space",
                 "../../examples/tutorials/f_interpolation",
                 "../../examples/tutorials/g_resource_estimation",
+                "../../examples/tutorials/c_advanced",
+                "../../examples/how_to/data",
+                "../../examples/how_to/structures",
+                "../../examples/how_to/questions",
+                "../../examples/how_to/outputs",
+                "../../examples/examples/geometries",
+                "../../examples/examples/real",
+                "../../examples/examples/z_other_projects",
                 "*",
         ],
         "within_subsection_order": FileNameSortKey,  # Sort gallery example by file name instead of number of lines (default)
@@ -214,7 +219,7 @@ html_theme_options = {
         'icon_links'                   : [{'name': 'GitHub', 'url': 'https://github.com/gempy-project/gempy',
                                            'icon': 'fa-brands fa-github'}],
         'navbar_align'                 : 'left',
-        'header_links_before_dropdown' : 4,
+        'header_links_before_dropdown' : 6,
         'show_toc_level'               : 2,
         'secondary_sidebar_items'      : ['page-toc', 'sg_download_links', 'sg_launcher_links'],
         'footer_start'                 : ['copyright'],

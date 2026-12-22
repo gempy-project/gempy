@@ -281,7 +281,7 @@ gpv.plot_2d(
 # - The full Ales model, with a finer model grid and a GPU-sized computation:
 #   :ref:`sphx_glr_examples_real_Alesmodel.py`
 # - Map contacts placed on a real DEM:
-#   :ref:`sphx_glr_tutorials_h1_how_to_data_c03_map_contacts_on_a_dem.py`
+#   :ref:`sphx_glr_how_to_data_c03_map_contacts_on_a_dem.py`
 
 # %%
 # Built with

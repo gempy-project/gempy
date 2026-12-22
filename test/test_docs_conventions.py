@@ -138,7 +138,7 @@ MAX_LINE = 88
 _HIDDEN_ONLY = ("matplotlib.use(", "warnings.filterwarnings", "figsize=", "fontsize=",
                 "hasattr(sys, 'ps1')")
 # Gallery folders the docs build (docs/source/conf.py examples_dirs); "integrations" is not built.
-GALLERY_DIRS = ("tutorials", "examples")
+GALLERY_DIRS = ("tutorials", "how_to", "examples")
 
 
 def house_style_problems(path) -> list[str]:

@@ -14,19 +14,21 @@ release and publishing procedure of the documentation, see the "Documentation up
 Two kinds of page
 -----------------
 
-* **Gallery pages** are Python scripts in ``examples/tutorials/<section>/``. The documentation
-  build runs them with `sphinx-gallery <https://sphinx-gallery.github.io/>`_ and turns them into
-  pages under ``docs/source/tutorials/<section>/``, with their output and figures. Use a gallery
+* **Gallery pages** are Python scripts: tutorials in ``examples/tutorials/<section>/``, recipes for
+  one task in ``examples/how_to/<section>/`` and finished models in ``examples/examples/<section>/``.
+  The documentation build runs them with `sphinx-gallery <https://sphinx-gallery.github.io/>`_ and
+  turns them into pages under ``docs/source/tutorials/<section>/`` (or ``how_to``, or
+  ``examples``), with their output and figures. Use a gallery
   page whenever the reader should see code run.
 * **Guides** are reStructuredText files in ``docs/source/`` (this page is
   ``docs/source/guides/writing_docs.rst``). Use a guide for concepts, reference and
-  procedures, where the text matters more than a live run. Add a new guide to a toctree
-  (``docs/source/index.rst``); a page that no toctree lists is built with a warning.
+  procedures, where the text matters more than a live run. Add a new guide to a card and
+  a toctree in ``docs/source/guides/index.rst``; a page that no toctree lists is built with a warning.
 
 Gallery layout
 --------------
 
-Each section of the gallery is a folder under ``examples/tutorials/``::
+Each section of the gallery is a folder, here one under ``examples/tutorials/``::
 
     examples/tutorials/
         README.rst                  title and intro of the whole gallery
@@ -343,7 +345,7 @@ target defined in ``docs/Makefile``:
 ``html-noplot`` passes ``-D plot_gallery=0``: the gallery pages appear with their code and prose,
 but with no output and no figures. The target ignores ``SPHINXOPTS``, so the single-page
 ``-D`` option above works only with ``make html``. Use it to check reStructuredText, cross-references and the
-toctree. Gallery pages are generated into ``docs/source/tutorials/``, as are the backreference
+toctree. Gallery pages are generated into ``docs/source/tutorials/`` and ``docs/source/how_to/``, as are the backreference
 files in ``docs/source/gen_modules``; these folders are build output, so do not commit them.
 
 Before you open a pull request

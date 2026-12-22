@@ -65,21 +65,14 @@ articles = dict(
 
 def make_example_gallery():
     """Make the example gallery."""
-    path = "./external/external_examples.rst"
+    path = "./external/external_examples.txt"  # included by examples/examples/z_other_projects/README.rst
 
     with StringIO() as new_fid:
         new_fid.write(
             """
 .. _external_examples:
 
-External Examples
-==================
-
-Vector Examples
----------------
-These are examples from the Vector project.
-
-.. grid:: 3
+.. grid:: 1 2 3 3
    :gutter: 1
 
 """

@@ -207,7 +207,7 @@ section(smooth_orientations)
 # case. On a regional model with widely spaced wells the default range can be too
 # short, so the surfaces fall back to the trend between the wells; the
 # :ref:`cross-validation page
-# <sphx_glr_tutorials_h3_how_to_questions_b02_cross_validation_boreholes.py>` picks
+# <sphx_glr_how_to_questions_b02_cross_validation_boreholes.py>` picks
 # the range from the data.
 
 # sphinx_gallery_thumbnail_number = 2

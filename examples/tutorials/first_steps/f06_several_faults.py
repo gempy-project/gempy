@@ -408,6 +408,6 @@ legend_outside()
 # :ref:`sphx_glr_tutorials_c_advanced_f06_finite_faults.py`.
 #
 # For a branch fault that stops at a main fault, see
-# :ref:`sphx_glr_tutorials_h2_how_to_structures_h08_fault_networks.py`.
+# :ref:`sphx_glr_how_to_structures_h08_fault_networks.py`.
 
 # sphinx_gallery_thumbnail_number = 4

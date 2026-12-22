@@ -36,14 +36,50 @@ GemPy
          :color: primary
          :outline:
 
-         Start here: a reading path for your work
+         Find your reading path
 
 .. image:: ./_images/AlesModel_example.png
    :alt: A 3D geological model built with GemPy
    :class: gp-hero-image
 
-Where to start
---------------
+Learn GemPy
+-----------
+
+.. container:: gp-video-callout
+
+   .. rst-class:: gp-video-title
+
+   :octicon:`video;1.2em` Watch and type along
+
+   .. grid:: 1 3 3 3
+      :gutter: 3
+
+      .. grid-item-card:: 1. Your first model
+         :img-top: /tutorials/a_getting_started/images/thumb/sphx_glr_video_tutorial_model_1_thumb.png
+         :link: sphx_glr_tutorials_a_getting_started_video_tutorial_model_1.py
+         :link-type: ref
+
+         Layers, step by step.
+
+      .. grid-item-card:: 2. Faults
+         :img-top: /tutorials/a_getting_started/images/thumb/sphx_glr_video_tutorial_model_2_faults_thumb.png
+         :link: sphx_glr_tutorials_a_getting_started_video_tutorial_model_2_faults.py
+         :link-type: ref
+
+         Break the layers, and offset them.
+
+      .. grid-item-card:: 3. Onlap
+         :img-top: /tutorials/a_getting_started/images/thumb/sphx_glr_video_tutorial_model_3_onlap_thumb.png
+         :link: sphx_glr_tutorials_a_getting_started_video_tutorial_model_3_onlap.py
+         :link-type: ref
+
+         Layers that end against older rock.
+
+   .. container:: gp-video-link
+
+      `More on the GemPy YouTube channel <https://www.youtube.com/@GemPy3D>`_
+
+Prefer to read?
 
 .. grid:: 1 2 2 3
    :gutter: 3
@@ -52,106 +88,104 @@ Where to start
       :link: sphx_glr_tutorials_first_steps
       :link-type: ref
 
-      New to GemPy? Start here: a first model, layers, faults, your own data.
-
-   .. grid-item-card:: :octicon:`video;1.2em` Video code-alongs
-      :link: sphx_glr_tutorials_a_getting_started
-      :link-type: ref
-
-      Three short models from the video tutorials: layers, a fault, an onlap.
+      Short pages, from nothing to a model of your own data.
 
    .. grid-item-card:: :octicon:`book;1.2em` Fundamentals
       :link: sphx_glr_tutorials_b_fundamentals
       :link-type: ref
 
-      Input data, cross sections, grids, 2D and 3D plots, saving and loading.
+      Input data, sections, grids, 2D and 3D plots, saving.
+
+   .. grid-item-card:: :octicon:`milestone;1.2em` Reading paths
+      :link: start_here
+      :link-type: ref
+
+      Student, field geologist, mining, hydrogeology or developer.
+
+Do a task
+---------
+
+How-to guides: one recipe per page, for data you already have.
+
+.. grid:: 1 2 2 2
+   :gutter: 3
+
+   .. grid-item-card:: :octicon:`upload;1.2em` Getting your data in
+      :link: sphx_glr_how_to_data
+      :link-type: ref
+
+      GIS layers, field maps, compass readings, sections, well tops, drillholes.
+
+   .. grid-item-card:: :octicon:`stack;1.2em` Geological structures
+      :link: sphx_glr_how_to_structures
+      :link-type: ref
+
+      Folds, pinch-outs, intrusions, dykes, salt, unconformities, faults, thrusts.
+
+   .. grid-item-card:: :octicon:`question;1.2em` Testing and asking questions
+      :link: sphx_glr_how_to_questions
+      :link-type: ref
+
+      Checks against maps, boreholes and gravity; wells, tunnels, CO2 traps.
+
+   .. grid-item-card:: :octicon:`file-media;1.2em` Maps, figures and hand-off
+      :link: sphx_glr_how_to_outputs
+      :link-type: ref
+
+      Report figures, GeoTIFF maps, slices, volumes, files for simulators.
+
+Go deeper
+---------
+
+.. grid:: 1 2 2 3
+   :gutter: 3
 
    .. grid-item-card:: :octicon:`apps;1.2em` Meshing
       :link: sphx_glr_tutorials_d_meshing
       :link-type: ref
 
-      Octrees, surface and watertight meshes, tetrahedral volumes and tonnage.
+      Octrees, watertight meshes, tetrahedral volumes.
 
    .. grid-item-card:: :octicon:`globe;1.2em` Geological space
       :link: sphx_glr_tutorials_e_geological_space
       :link-type: ref
 
-      Distances that follow the structure: metrics, anisotropy maps, embeddings.
+      Distances and anisotropy that follow the structure.
 
    .. grid-item-card:: :octicon:`graph;1.2em` Interpolating properties
       :link: sphx_glr_tutorials_f_interpolation
       :link-type: ref
 
-      Kriging, Gaussian and conditional simulation, and facies inside a model.
+      Kriging, simulation and facies inside a model.
 
    .. grid-item-card:: :octicon:`database;1.2em` Resource estimation
       :link: sphx_glr_tutorials_g_resource_estimation
       :link-type: ref
 
-      From drillholes to a reported estimate, on one synthetic copper deposit.
-
-   .. grid-item-card:: :octicon:`upload;1.2em` How-to: getting your data in
-      :link: sphx_glr_tutorials_h1_how_to_data
-      :link-type: ref
-
-      GIS layers, field maps, compass readings, sections, well tops, drillholes, horizons.
-
-   .. grid-item-card:: :octicon:`stack;1.2em` How-to: geological structures
-      :link: sphx_glr_tutorials_h2_how_to_structures
-      :link-type: ref
-
-      Folds, pinch-outs, intrusions, dykes, salt, unconformities, faults and thrusts.
-
-   .. grid-item-card:: :octicon:`question;1.2em` How-to: testing a model, asking it questions
-      :link: sphx_glr_tutorials_h3_how_to_questions
-      :link-type: ref
-
-      Checks against maps, boreholes and gravity; wells, faults, tunnels, CO2 traps.
-
-   .. grid-item-card:: :octicon:`file-media;1.2em` How-to: maps, figures and hand-off
-      :link: sphx_glr_tutorials_h4_how_to_outputs
-      :link-type: ref
-
-      Report figures, GeoTIFF maps, slices and fences, volumes, files for simulators.
+      From drillholes to a reported estimate.
 
    .. grid-item-card:: :octicon:`tools;1.2em` Advanced
       :link: sphx_glr_tutorials_c_advanced
       :link-type: ref
 
-      Gravity, topology, gradients with PyTorch, finite faults, MODFLOW and more.
+      Gravity, topology, PyTorch gradients, finite faults, MODFLOW.
 
    .. grid-item-card:: :octicon:`image;1.2em` Example models
       :link: examples/index
       :link-type: doc
 
-      Folds, faults, pinch-outs and unconformities, and models of real places.
-
-   .. grid-item-card:: :octicon:`light-bulb;1.2em` Guides
-      :link: guides/index
-      :link-type: doc
-
-      Glossary, FAQ, performance, migrating from GemPy 2 and a cheat sheet.
-
-   .. grid-item-card:: :octicon:`code;1.2em` API reference
-      :link: api_reference
-      :link-type: doc
-
-      Every public function and class of the ``gempy`` package.
+      Simple geometries and models of real places.
 
 .. toctree::
    :hidden:
    :maxdepth: 1
 
-   installation
-   start_here
-   tutorials/index
-   guides/index
-   examples/index
-   external/external_examples
-   api_reference
-   meshing_and_field_queries
-   resource_reporting
-   numerical_robustness
+   Get started <start_here>
+   Tutorials <tutorials/index>
+   How-to guides <how_to/index>
+   Examples <examples/index>
+   Reference <guides/index>
+   API <api_reference>
 
 
 Features

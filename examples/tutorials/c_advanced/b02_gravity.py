@@ -334,6 +334,6 @@ plt.show()
 # one constant density, with no gradients within a unit.
 #
 # To use gravity for choosing between two interpretations, see
-# :ref:`sphx_glr_tutorials_h3_how_to_questions_d04_gravity_profile.py`.
+# :ref:`sphx_glr_how_to_questions_d04_gravity_profile.py`.
 
 # sphinx_gallery_thumbnail_number = 3

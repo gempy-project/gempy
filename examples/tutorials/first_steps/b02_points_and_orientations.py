@@ -323,6 +323,6 @@ fig = side_by_side([p_flat, p_tilted], ['orientation: dip 0', 'orientation: dip 
 # built up point by point in more detail.
 #
 # To turn compass readings into orientations, see
-# :ref:`sphx_glr_tutorials_h1_how_to_data_d04_compass_readings.py`.
+# :ref:`sphx_glr_how_to_data_d04_compass_readings.py`.
 
 # sphinx_gallery_thumbnail_number = 3

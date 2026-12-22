@@ -155,7 +155,7 @@ need to install it yourself.
        :ref:`sphx_glr_tutorials_c_advanced_h08_subsurface_io.py` and
        :ref:`sphx_glr_tutorials_first_steps_k11_topography_from_dem.py`.
 
-Pages in the how-to section list the packages they need beyond core GemPy (for example ``geopandas``,
+Pages in the how-to guides list the packages they need beyond core GemPy (for example ``geopandas``,
 ``rasterio`` or ``mplstereonet``) in a Requirements card at the top.
 
 GPU and PyTorch

@@ -456,9 +456,9 @@ geo_model.grid.centered_grid.values.shape
 #      - see the gravity and centered-grid pages
 #
 # Worked examples that use these mechanics: depth slices and fences
-# (:ref:`sphx_glr_tutorials_h4_how_to_outputs_c03_depth_slices_and_fences.py`) and a
+# (:ref:`sphx_glr_how_to_outputs_c03_depth_slices_and_fences.py`) and a
 # tunnel alignment
-# (:ref:`sphx_glr_tutorials_h3_how_to_questions_h08_tunnel_alignment.py`).
+# (:ref:`sphx_glr_how_to_questions_h08_tunnel_alignment.py`).
 #
 # To choose the extent, see
 # :ref:`sphx_glr_tutorials_first_steps_h08_coordinates_and_extent.py`; to turn a grid

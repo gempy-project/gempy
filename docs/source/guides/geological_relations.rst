@@ -78,7 +78,7 @@ at the end of the table. A group made by ``map_stack_to_surfaces`` starts as ``E
      - Set ``group.null_space = True`` on an ``ERODE`` or ``ONLAP`` group, or on the last group.
      - Using the enum member in new code. Use the flag for regions that
        are not rock (air above a surface you model, a region you exclude). It does not
-       end a unit; see :ref:`sphx_glr_tutorials_h2_how_to_structures_b02_units_that_stop.py`.
+       end a unit; see :ref:`sphx_glr_how_to_structures_b02_units_that_stop.py`.
 
 The *owns* wording above follows the engine's ownership rule: a group owns the points
 where its condition holds and where no younger group's condition holds. The unit
@@ -150,7 +150,7 @@ call the fault offsets ``Strata`` and not ``Base``.
 
 The size of the offset is not a parameter. It comes from the data: the surface points
 and orientations on the two sides of the fault. See
-:ref:`sphx_glr_tutorials_h2_how_to_structures_g07_fault_throw.py`.
+:ref:`sphx_glr_how_to_structures_g07_fault_throw.py`.
 
 If all of a group's data lie on one side of a fault that offsets it, GemPy drops that
 relation with a ``fault_one_sided`` warning, and the group's layers continue across the
@@ -167,11 +167,11 @@ its limits, in :ref:`sphx_glr_tutorials_c_advanced_f06_finite_faults.py`.
 Worked examples
 ---------------
 
-* :ref:`sphx_glr_tutorials_h2_how_to_structures_a01_folds.py`
-* :ref:`sphx_glr_tutorials_h2_how_to_structures_b02_units_that_stop.py`
-* :ref:`sphx_glr_tutorials_h2_how_to_structures_d04_dykes_sills_veins.py`
-* :ref:`sphx_glr_tutorials_h2_how_to_structures_e05_salt_diapirs.py`
-* :ref:`sphx_glr_tutorials_h2_how_to_structures_f06_unconformities.py`
-* :ref:`sphx_glr_tutorials_h2_how_to_structures_g07_fault_throw.py`
-* :ref:`sphx_glr_tutorials_h2_how_to_structures_h08_fault_networks.py`
-* :ref:`sphx_glr_tutorials_h2_how_to_structures_i09_thrusts.py`
+* :ref:`sphx_glr_how_to_structures_a01_folds.py`
+* :ref:`sphx_glr_how_to_structures_b02_units_that_stop.py`
+* :ref:`sphx_glr_how_to_structures_d04_dykes_sills_veins.py`
+* :ref:`sphx_glr_how_to_structures_e05_salt_diapirs.py`
+* :ref:`sphx_glr_how_to_structures_f06_unconformities.py`
+* :ref:`sphx_glr_how_to_structures_g07_fault_throw.py`
+* :ref:`sphx_glr_how_to_structures_h08_fault_networks.py`
+* :ref:`sphx_glr_how_to_structures_i09_thrusts.py`

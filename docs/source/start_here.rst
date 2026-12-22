@@ -1,16 +1,17 @@
 .. _start_here:
 
-Start here
-==========
+Get started
+===========
 
-The GemPy documentation has four kinds of pages. The beginner track,
-:ref:`First steps <sphx_glr_tutorials_first_steps>`, takes you from no GemPy at all to a model of your
-own. The how-to guides are task recipes, in four sections: getting your data in,
-modelling structures, testing a model and asking it questions, and getting maps and files out.
-The references (Fundamentals, Guides) and the specialist series (meshing, geological space,
-interpolation, resource estimation, advanced) are for looking things up and going deeper.
-This page lists, for five kinds of reader, the pages worth reading and in what order.
-Every path starts with the same first hour.
+New here? :doc:`Install GemPy </installation>`, then follow the first hour below. After that,
+pick the path closest to your work: each one lists the pages worth reading, in order.
+
+* **Tutorials** teach GemPy step by step: the
+  :ref:`videos <sphx_glr_tutorials_a_getting_started>`,
+  :ref:`First steps <sphx_glr_tutorials_first_steps>` and the specialist series.
+* :doc:`How-to guides </how_to/index>` are recipes for one task each.
+* :doc:`Examples </examples/index>` are finished models to look at and copy from.
+* :doc:`Reference </guides/index>` is for looking things up.
 
 One term to know before you start: GemPy calls a set of layers that share one scalar field a
 *group*; older pages and API names say *series* or *stack*. The :doc:`/guides/glossary` defines
@@ -88,13 +89,13 @@ For learning how structural geology turns into a model. After the first hour:
   interpolation settings do.
 * :ref:`Example models <sphx_glr_examples_geometries>`: look at folds, faults, pinch-outs and
   unconformities as finished models.
-* :ref:`Video code-alongs <sphx_glr_tutorials_a_getting_started>`: follow three short models
+* :ref:`Video tutorials <sphx_glr_tutorials_a_getting_started>`: follow three short models
   while watching them being built.
 * :doc:`/guides/glossary`: look up a term when a page uses it.
-* :ref:`sphx_glr_tutorials_h2_how_to_structures_a01_folds.py`: model a fold and check its limbs.
-* :ref:`sphx_glr_tutorials_h2_how_to_structures_b02_units_that_stop.py`: model a unit that
+* :ref:`sphx_glr_how_to_structures_a01_folds.py`: model a fold and check its limbs.
+* :ref:`sphx_glr_how_to_structures_b02_units_that_stop.py`: model a unit that
   pinches out.
-* :ref:`sphx_glr_tutorials_h2_how_to_structures_g07_fault_throw.py`: see where fault throw comes
+* :ref:`sphx_glr_how_to_structures_g07_fault_throw.py`: see where fault throw comes
   from.
 
 .. _start_here_field:
@@ -106,7 +107,7 @@ For a model made from a geological map and measurements. After the first hour:
 
 * :ref:`sphx_glr_tutorials_first_steps_g07_your_own_data.py`: turn a spreadsheet with your
   own column names into a computed model.
-* :ref:`sphx_glr_tutorials_h1_how_to_data_a01_field_map.py`: turn contact traces and strike/dip
+* :ref:`sphx_glr_how_to_data_a01_field_map.py`: turn contact traces and strike/dip
   readings from a map into a model of a fold.
 * :ref:`sphx_glr_tutorials_first_steps_h08_coordinates_and_extent.py`: use UTM coordinates
   and choose the model extent.
@@ -116,22 +117,22 @@ For a model made from a geological map and measurements. After the first hour:
   groups for an unconformity or an onlap.
 * :ref:`sphx_glr_tutorials_first_steps_e05_adding_a_fault.py` and
   :ref:`sphx_glr_tutorials_first_steps_f06_several_faults.py`: add one fault and then several.
-* :ref:`sphx_glr_tutorials_h2_how_to_structures_c03_intrusions.py`: model a body known by its
+* :ref:`sphx_glr_how_to_structures_c03_intrusions.py`: model a body known by its
   top, such as an intrusion.
 * :ref:`sphx_glr_tutorials_first_steps_i09_looking_at_results.py`: plot sections, maps and 3D views.
 * :ref:`sphx_glr_tutorials_first_steps_n14_editing_a_model.py`: move data and reorder groups
   after the first compute.
-* :ref:`sphx_glr_tutorials_h4_how_to_outputs_e05_export_formats.py`: write surfaces and blocks
+* :ref:`sphx_glr_how_to_outputs_e05_export_formats.py`: write surfaces and blocks
   to files that GIS and CAD software open.
-* :ref:`sphx_glr_tutorials_h1_how_to_data_b02_gis_layers_to_gempy.py`: read a map, measurements
+* :ref:`sphx_glr_how_to_data_b02_gis_layers_to_gempy.py`: read a map, measurements
   and a DEM from GIS files.
-* :ref:`sphx_glr_tutorials_h1_how_to_data_d04_compass_readings.py`: convert compass notation,
+* :ref:`sphx_glr_how_to_data_d04_compass_readings.py`: convert compass notation,
   declination and overturned beds.
-* :ref:`sphx_glr_tutorials_h1_how_to_data_e05_check_data_before_computing.py`: check data on a
+* :ref:`sphx_glr_how_to_data_e05_check_data_before_computing.py`: check data on a
   stereonet before computing.
-* :ref:`sphx_glr_tutorials_h2_how_to_structures_a01_folds.py`: model a fold and close its hinge.
-* :ref:`sphx_glr_tutorials_h2_how_to_structures_d04_dykes_sills_veins.py`: model thin bodies.
-* :ref:`sphx_glr_tutorials_h3_how_to_questions_a01_model_vs_geological_map.py`: compare the
+* :ref:`sphx_glr_how_to_structures_a01_folds.py`: model a fold and close its hinge.
+* :ref:`sphx_glr_how_to_structures_d04_dykes_sills_veins.py`: model thin bodies.
+* :ref:`sphx_glr_how_to_questions_a01_model_vs_geological_map.py`: compare the
   model with the geological map.
 
 .. _start_here_mining:
@@ -142,7 +143,7 @@ Mining and exploration path
 For models built from drillholes and used for volumes. After the first hour:
 
 * :ref:`sphx_glr_tutorials_first_steps_g07_your_own_data.py`: turn a spreadsheet into a model.
-* :ref:`sphx_glr_tutorials_h1_how_to_data_g07_boreholes_with_pandas.py`: turn a collar table and a
+* :ref:`sphx_glr_how_to_data_g07_boreholes_with_pandas.py`: turn a collar table and a
   lithology-interval table into surface points.
 * :ref:`sphx_glr_tutorials_c_advanced_h08_subsurface_io.py`: read logged drillholes through
   ``subsurface`` and write results to files.
@@ -153,25 +154,25 @@ For models built from drillholes and used for volumes. After the first hour:
   thickness and its volume.
 * :ref:`sphx_glr_tutorials_d_meshing_e05_volumes_and_tonnage.py`: measure volumes and turn
   them into tonnes.
-* :ref:`sphx_glr_tutorials_h3_how_to_questions_f06_monte_carlo_uncertainty.py`: perturb the
+* :ref:`sphx_glr_how_to_questions_f06_monte_carlo_uncertainty.py`: perturb the
   input and map probability and entropy.
 * :ref:`sphx_glr_tutorials_g_resource_estimation`: follow one synthetic copper deposit from
   drillholes to a reported estimate.
 * :doc:`/resource_reporting`: see what the resource-reporting plug-in records and what it does
   not decide.
-* :ref:`sphx_glr_tutorials_h4_how_to_outputs_e05_export_formats.py`: write files that mine planning
+* :ref:`sphx_glr_how_to_outputs_e05_export_formats.py`: write files that mine planning
   software opens.
-* :ref:`sphx_glr_tutorials_h1_how_to_data_i09_deviated_drillholes.py`: build contacts from
+* :ref:`sphx_glr_how_to_data_i09_deviated_drillholes.py`: build contacts from
   collar, survey and lithology logs of deviated holes.
-* :ref:`sphx_glr_tutorials_h3_how_to_questions_b02_cross_validation_boreholes.py`: test how well
+* :ref:`sphx_glr_how_to_questions_b02_cross_validation_boreholes.py`: test how well
   the model predicts holes it has not seen.
-* :ref:`sphx_glr_tutorials_h3_how_to_questions_e05_plan_a_deviated_well.py`: predict the log and
+* :ref:`sphx_glr_how_to_questions_e05_plan_a_deviated_well.py`: predict the log and
   the depth to target along a planned path.
-* :ref:`sphx_glr_tutorials_h3_how_to_questions_g07_fault_crossing_probability.py`: estimate the
+* :ref:`sphx_glr_how_to_questions_g07_fault_crossing_probability.py`: estimate the
   chance that a planned hole crosses a fault.
-* :ref:`sphx_glr_tutorials_h4_how_to_outputs_b02_structure_contour_maps.py`: export
+* :ref:`sphx_glr_how_to_outputs_b02_structure_contour_maps.py`: export
   structure-contour, depth and isopach maps as GeoTIFF.
-* :ref:`sphx_glr_tutorials_h4_how_to_outputs_d04_volumes_per_fault_block.py`: report volumes per
+* :ref:`sphx_glr_how_to_outputs_d04_volumes_per_fault_block.py`: report volumes per
   unit and fault block.
 
 .. _start_here_hydro:
@@ -182,7 +183,7 @@ Hydrogeologist path
 For a model that gives the geology to a groundwater model. After the first hour:
 
 * :ref:`sphx_glr_tutorials_first_steps_g07_your_own_data.py`: turn a spreadsheet into a model.
-* :ref:`sphx_glr_tutorials_h1_how_to_data_g07_boreholes_with_pandas.py`: turn borehole tables into
+* :ref:`sphx_glr_how_to_data_g07_boreholes_with_pandas.py`: turn borehole tables into
   surface points.
 * :ref:`sphx_glr_tutorials_first_steps_h08_coordinates_and_extent.py`: set coordinates and
   extent for a model in real-world coordinates.
@@ -196,11 +197,11 @@ For a model that gives the geology to a groundwater model. After the first hour:
   such as hydraulic conductivity.
 * :ref:`sphx_glr_tutorials_c_advanced_i09_meshes_to_modflow.py`: turn a faulted model into a
   MODFLOW 6 simulation and run it.
-* :ref:`sphx_glr_tutorials_h4_how_to_outputs_e05_export_formats.py`: write the block model for
+* :ref:`sphx_glr_how_to_outputs_e05_export_formats.py`: write the block model for
   other simulators.
-* :ref:`sphx_glr_tutorials_h1_how_to_data_h08_formation_tops.py`: build a model from a well-tops
+* :ref:`sphx_glr_how_to_data_h08_formation_tops.py`: build a model from a well-tops
   table.
-* :ref:`sphx_glr_tutorials_h4_how_to_outputs_b02_structure_contour_maps.py`: export depth and
+* :ref:`sphx_glr_how_to_outputs_b02_structure_contour_maps.py`: export depth and
   isopach maps as GeoTIFF.
 
 .. _start_here_developer:
@@ -244,3 +245,8 @@ Coming from GemPy 2
 
 :doc:`/guides/migrating_from_gempy2` lists the old calls with their GemPy 3 equivalents, so
 that you can port your scripts.
+
+.. toctree::
+   :hidden:
+
+   installation

@@ -247,7 +247,7 @@ legend_outside()
 # shorter one for a table of field data.
 #
 # If your dips come from a field notebook,
-# :ref:`sphx_glr_tutorials_h1_how_to_data_d04_compass_readings.py` covers the notations,
+# :ref:`sphx_glr_how_to_data_d04_compass_readings.py` covers the notations,
 # the magnetic declination and overturned beds.
 
 # sphinx_gallery_thumbnail_number = 3

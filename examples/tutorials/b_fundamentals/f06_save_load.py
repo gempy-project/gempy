@@ -337,7 +337,7 @@ gpv.plot_3d(loaded_tilted_model, show_lith=True, show_boundaries=True, ve=None)
 #
 # **Exports** (meshes as ``.vtp``, ``.obj`` or ``.stl``; grids as ``.vti`` or
 # ``.csv``) hold results only. They cannot be loaded back as a model. The
-# how-to :ref:`sphx_glr_tutorials_h4_how_to_outputs_e05_export_formats.py` shows each
+# how-to :ref:`sphx_glr_how_to_outputs_e05_export_formats.py` shows each
 # export, and :doc:`/guides/data_model` explains what a ``GeoModel`` contains.
 
 # %%
