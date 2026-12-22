@@ -71,30 +71,36 @@ def label_units(plot, names_and_z):
 # some API names, such as ``map_stack_to_surfaces``, call groups "series" or "stacks".
 
 # %%
-def build_model(sandstone_x, sandstone_z, shale_x, shale_z, orientations=((90, 0, 1),)):
-    """Two units on a vertical section; ``orientations`` are (azimuth, dip, polarity)."""
+def build_frame(sandstone_x, sandstone_z, shale_x, shale_z):
+    """Surface points of the two units on a vertical section at y = 500."""
     x = np.array(sandstone_x + shale_x, dtype=float)
     z = np.array(sandstone_z + shale_z, dtype=float)
     names = ['Sandstone'] * len(sandstone_x) + ['Shale'] * len(shale_x)
-
     surface_points = gp.data.SurfacePointsTable.from_arrays(
         x=x, y=np.full(len(x), 500.), z=z, names=names
     )
-    frame = gp.data.StructuralFrame.from_data_tables(
+    return gp.data.StructuralFrame.from_data_tables(
         surface_points, gp.data.OrientationsTable.initialize_empty()
     )
+
+
+# %%
+# ``build_model`` puts those points into a 1000 m cube and adds the orientations, all at
+# the same place on the Sandstone surface.
+
+# %%
+def build_model(sandstone_x, sandstone_z, shale_x, shale_z, orientations=((90, 0, 1),)):
+    """Two units on a vertical section; ``orientations``: (azimuth, dip, polarity)."""
     model = gp.create_geomodel(
         project_name='points_and_orientations',
-        extent=[0, 1000, 0, 1000, 0, 1000],
-        resolution=(100, 5, 100),
-        structural_frame=frame
+        extent=[0, 1000, 0, 1000, 0, 1000], resolution=(100, 5, 100),
+        structural_frame=build_frame(sandstone_x, sandstone_z, shale_x, shale_z)
     )
     if orientations is not None:
+        n = len(orientations)
         gp.add_orientations(
-            model,
-            x=[500] * len(orientations), y=[500] * len(orientations),
-            z=[650] * len(orientations),
-            elements_names=['Sandstone'] * len(orientations),
+            model, x=[500] * n, y=[500] * n, z=[650] * n,
+            elements_names=['Sandstone'] * n,
             orientation=[list(o) for o in orientations]
         )
     return model

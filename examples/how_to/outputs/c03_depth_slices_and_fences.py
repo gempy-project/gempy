@@ -79,7 +79,12 @@ geo_model = gp.create_geomodel(
     ),
 )
 
-gp.map_stack_to_surfaces(
+# %%
+# The mapping creates the groups. The order matters: the three faults are listed first, so
+# they cut the two series below them.
+
+# %%
+_ = gp.map_stack_to_surfaces(
     geo_model,
     {
         "fault_left": "fault_left",
@@ -91,6 +96,10 @@ gp.map_stack_to_surfaces(
     remove_unused_series=True,
 )
 
+# %%
+# The fault groups are then flagged as faults, and each unit gets its colour.
+
+# %%
 frame = geo_model.structural_frame
 gp.set_is_fault(
     geo_model,
@@ -127,16 +136,20 @@ dem_interp = RegularGridInterpolator(
 
 
 def ground(x, y):
-    """DEM elevation at x, y (linear extrapolation beyond the outermost cell centres)."""
+    """DEM elevation at x, y (extrapolated linearly beyond the outer cell centres)."""
     return dem_interp(np.column_stack([np.asarray(y), np.asarray(x)]))
 
 
-print(f"ground elevation: {elevation.min():.0f} to {elevation.max():.0f} m")
+# %%
+# The vertices of the fence, with the ground elevation under each of them.
 
+# %%
 vertices = {"A": (731000.0, 1915000.0), "B": (738000.0, 1921000.0),
             "C": (744000.0, 1915500.0), "D": (750000.0, 1921500.0)}
-for name, (x, y) in vertices.items():
-    print(f"{name}: x = {x:.0f}, y = {y:.0f}, ground = {ground([x], [y])[0]:.0f} m")
+vertex_table = pd.DataFrame.from_dict(vertices, orient="index", columns=["x", "y"])
+vertex_table["ground (m)"] = ground(vertex_table["x"], vertex_table["y"])
+print(f"ground elevation: {elevation.min():.0f} to {elevation.max():.0f} m")
+vertex_table.round().astype(int)
 
 # %%
 # Slices and fence in one grid
@@ -167,6 +180,11 @@ slice_points = {
     for name, z in slice_depths.items()
 }
 
+# %%
+# One section per leg of the fence. The table shows the length of each leg and the number
+# of points it gets.
+
+# %%
 legs = [("A-B", "A", "B"), ("B-C", "B", "C"), ("C-D", "C", "D")]
 n_z = 80
 section_dict, leg_length = {}, {}
@@ -175,7 +193,15 @@ for name, a, b in legs:
     leg_length[name] = length
     n_along = int(round(length / 100.0)) + 1
     section_dict[name] = (vertices[a], vertices[b], [n_along, n_z])
-    print(f"{name}: {length:.0f} m, {n_along} x {n_z} points")
+pd.DataFrame(
+    [(round(leg_length[name]), *res) for name, (_, _, res) in section_dict.items()],
+    index=list(section_dict), columns=["length (m)", "points along", "points in depth"],
+)
+
+# %%
+# Both sets of points go to the grid of the model, and only those two grids stay active.
+
+# %%
 gp.set_section_grid(geo_model.grid, section_dict)
 gp.set_custom_grid(geo_model.grid, slice_points)
 # Keep only these two grids active: the regular grid is not evaluated
@@ -222,12 +248,23 @@ gp.compute_model(
 elements = frame.structural_elements_filtered
 print([(k + 1, e.name) for k, e in enumerate(elements)])
 
+# %%
+# The custom-grid result splits into the three slices by name. The set of ids in each
+# slice already tells which units reach that elevation.
+
+# %%
 raw = geo_model.solutions.raw_arrays
 slice_ids = {
     name: np.rint(v).astype(int).reshape(X.shape)
     for name, v in geo_model.grid.custom_grid.split(raw.custom).items()
 }
+print({name: np.unique(v).tolist() for name, v in slice_ids.items()})
 
+# %%
+# For the sections we keep the ids and also the coordinates of the points, both in the
+# ``(n_along, n_z)`` shape of each leg.
+
+# %%
 sections_grid = geo_model.grid.sections
 section_ids, section_xyz = {}, {}
 for name, _, _ in legs:
@@ -237,33 +274,34 @@ for name, _, _ in legs:
         n_along, n_z)
     section_xyz[name] = sections_grid.values[start:stop].reshape(n_along, n_z, 3)
 
-print({name: np.unique(v).tolist() for name, v in slice_ids.items()})
+# %%
+# Fault traces. Every evaluated point, on the custom grid and on the sections too, also
+# has the scalar field of each fault. The trace of a fault is the contour of that field
+# at the value of the fault surface (``scalar_field_at_interface``).
 
-# Fault traces. Every evaluated point, on the custom grid and on the sections too, also has
-# the scalar field of each fault. The trace of a fault is the contour of that field at the
-# value of the fault surface (``scalar_field_at_interface``).
+# %%
 centers = geo_model.solutions.octrees_output[-1].outputs_centers
 fault_names = [e.name for e in elements[:3]]
 fault_levels = [e.scalar_field_at_interface for e in elements[:3]]
 fault_slices, fault_sections = [], []
 for k in range(3):
     field = np.asarray(centers[k].scalar_fields.exported_fields.scalar_field)
-    cg_slice = centers[k].grid.custom_grid_slice
-    fault_slices.append({
-        name: v.reshape(X.shape)
-        for name, v in geo_model.grid.custom_grid.split(field[cg_slice]).items()
-    })
+    by_name = geo_model.grid.custom_grid.split(field[centers[k].grid.custom_grid_slice])
+    fault_slices.append({name: v.reshape(X.shape) for name, v in by_name.items()})
     sec_field = field[centers[k].grid.sections_slice]
     fault_sections.append({
         name: sec_field[slice(*sections_grid.get_section_args(name))].reshape(-1, n_z)
         for name, _, _ in legs
     })
 
+# %%
+# The colours and legend entries are shared by the 2D figures. The legend lists the units
+# and the fault traces; faults are not units and do not appear as ids in the result.
+
+# %%
 colors = [e.color for e in elements]
 cmap = ListedColormap(colors)  # id k -> colour index k - 1
 norm_kw = dict(cmap=cmap, vmin=0.5, vmax=len(colors) + 0.5, interpolation="nearest")
-# The legend lists the units and the fault traces; faults are not units and do not appear
-# as ids in the result
 legend_handles = [Patch(color=e.color, label=e.name) for e in elements[3:]]
 legend_handles.append(Line2D([], [], color="k", lw=1.5, label="fault trace"))
 fence_line = Line2D([], [], color="k", ls="--", lw=1, label="fence line")
@@ -291,19 +329,18 @@ fence_line = Line2D([], [], color="k", ls="--", lw=1, label="fence line")
 
 # %%
 ground_xy = ground(X.ravel(), Y.ravel()).reshape(X.shape)
-fig, axes = plt.subplots(3, 1, sharex=True, layout="constrained")
-for ax, (name, z) in zip(axes, slice_depths.items()):
-    ids = np.ma.masked_where(ground_xy < z, slice_ids[name])
-    print(f"{name}: {int((ground_xy < z).sum())} points above ground")
-    ax.imshow(ids.T, origin="lower",
-              extent=[extent[0], extent[1], extent[2], extent[3]],
-              **norm_kw)
+pd.Series({name: int((ground_xy < z).sum()) for name, z in slice_depths.items()},
+          name="points above ground")
+
+# %%
+# Every map gets the same annotations: the fence line with its vertices and the name of
+# the slice.
+
+# %%
+def label_slice(ax, name):
+    """Fence line, vertex letters, slice name and axis format of one map."""
     px, py = zip(*vertices.values())
     ax.plot(px, py, "k--", lw=1)
-    for k in range(3):
-        ax.contour(X, Y, fault_slices[k][name], levels=[fault_levels[k]], colors="k",
-                   linestyles="solid",
-                   linewidths=1.5)
     for label, (x, y) in vertices.items():
         ax.text(x, y, label, ha="center", va="bottom",
                 bbox=dict(fc="white", ec="none", pad=1, alpha=0.8))
@@ -311,6 +348,29 @@ for ax, (name, z) in zip(axes, slice_depths.items()):
             bbox=dict(fc="white", ec="none", alpha=0.85))
     ax.ticklabel_format(useOffset=False, style="plain")
     ax.set_ylabel("y (m)")
+
+
+# %%
+# One map is the blanked unit ids with the three fault contours on top.
+
+# %%
+def plot_slice(ax, name, z):
+    """Units where the rock exists, fault traces, then the annotations."""
+    ids = np.ma.masked_where(ground_xy < z, slice_ids[name])
+    ax.imshow(ids.T, origin="lower", extent=extent[:4], **norm_kw)
+    for k in range(3):
+        ax.contour(X, Y, fault_slices[k][name], levels=[fault_levels[k]], colors="k",
+                   linestyles="solid", linewidths=1.5)
+    label_slice(ax, name)
+
+
+# %%
+# The three maps share the x axis and one legend.
+
+# %%
+fig, axes = plt.subplots(3, 1, sharex=True, layout="constrained")
+for ax, (name, z) in zip(axes, slice_depths.items()):
+    plot_slice(ax, name, z)
 axes[-1].set_xlabel("x (m)")
 fig.legend(handles=[*legend_handles, fence_line], loc="outside right center",
            frameon=False)
@@ -335,33 +395,51 @@ plt.show()
 # points, in the same way as on the slices.
 
 # %%
-offset = 0.0
-fig, ax = plt.subplots(layout="constrained")
-bend_positions = [0.0]
-for name, _, _ in legs:
+def draw_faults(ax, along, z, above_ground, name):
+    """Fault traces of one leg, only where a fault crosses it below the ground."""
+    for k in range(3):
+        field = np.ma.masked_where(above_ground, fault_sections[k][name])
+        if field.min() < fault_levels[k] < field.max():
+            ax.contour(along, z, field.T, levels=[fault_levels[k]], colors="k",
+                       linewidths=1.5, linestyles="solid")
+
+
+# %%
+# Each leg is drawn at its place along the line: ``offset`` is the length of the legs
+# before it.
+
+# %%
+def draw_leg(ax, name, offset):
+    """Units, ground profile and fault traces of one leg."""
     xyz = section_xyz[name]
     along = offset + np.hypot(xyz[:, 0, 0] - xyz[0, 0, 0], xyz[:, 0, 1] - xyz[0, 0, 1])
     z = xyz[0, :, 2]
     gz = ground(xyz[:, 0, 0], xyz[:, 0, 1])
-    ids = np.ma.masked_where(z[None, :] > gz[:, None], section_ids[name])
+    above_ground = z[None, :] > gz[:, None]
+    ids = np.ma.masked_where(above_ground, section_ids[name])
     ax.pcolormesh(along, z, ids.T, cmap=cmap, vmin=0.5, vmax=len(colors) + 0.5,
                   shading="nearest")
     ax.plot(along, gz, "k-", lw=1.2)
-    for k in range(3):
-        field = np.ma.masked_where(z[None, :] > gz[:, None], fault_sections[k][name])
-        if field.min() < fault_levels[k] < field.max():
-            ax.contour(along, z, field.T, levels=[fault_levels[k]], colors="k",
-                       linewidths=1.5,
-                       linestyles="solid")
+    draw_faults(ax, along, z, above_ground, name)
+
+
+# %%
+# The three legs go one after the other into the same axis, and the positions of the
+# bends are kept for the dashed lines.
+
+# %%
+offset = 0.0
+fig, ax = plt.subplots(layout="constrained")
+bend_positions = [0.0]
+for name, _, _ in legs:
+    draw_leg(ax, name, offset)
     offset += leg_length[name]
     bend_positions.append(offset)
 ymin, ymax = extent[4], 900
 for pos, label in zip(bend_positions, "ABCD"):
     ax.axvline(pos, color="k", ls="--", lw=0.8)
     ax.text(pos, ymax, label, ha="center", va="bottom")
-ax.set_ylim(ymin, ymax)
-ax.set_xlabel("distance along A-B-C-D (m)")
-ax.set_ylabel("elevation (m)")
+ax.set(ylim=(ymin, ymax), xlabel="distance along A-B-C-D (m)", ylabel="elevation (m)")
 ax.legend(handles=legend_handles, loc="center left", bbox_to_anchor=(1.0, 0.5),
           frameon=False)
 plt.show()
@@ -413,16 +491,24 @@ def structured(x, y, z, ids):
     return grid
 
 
+def section_mesh(name):
+    """The surface of one leg, without the part above the ground."""
+    xyz = section_xyz[name]
+    gz = ground(xyz[:, 0, 0], xyz[:, 0, 1])
+    ids = np.where(xyz[:, :, 2] > gz[:, None], np.nan, section_ids[name])
+    grid = structured(xyz[..., 0], xyz[..., 1], xyz[..., 2], ids)
+    return grid.threshold(value=(0.5, 99))
+
+
+# %%
+# The scene holds the three sections and, half transparent, the slice at -500 m.
+
+# %%
 pl = pv.Plotter()
 mesh_kw = dict(scalars="unit", cmap=colors, clim=[0.5, len(colors) + 0.5],
                show_scalar_bar=False, categories=False)
 for name, _, _ in legs:
-    xyz = section_xyz[name]
-    gz = ground(xyz[:, 0, 0], xyz[:, 0, 1])
-    ids = np.where(xyz[:, :, 2] > gz[:, None], np.nan, section_ids[name])
-    mesh = structured(xyz[..., 0], xyz[..., 1], xyz[..., 2],
-                      ids).threshold(value=(0.5, 99))
-    pl.add_mesh(mesh, **mesh_kw)
+    pl.add_mesh(section_mesh(name), **mesh_kw)
 z_show = -500.0
 slice_mesh = structured(X, Y, np.full(X.shape, z_show), slice_ids["z = -500 m"])
 pl.add_mesh(slice_mesh, opacity=0.35, **mesh_kw)
@@ -471,28 +557,35 @@ with rasterio.open(tif_path, "w", driver="GTiff", height=array.shape[0],
                    nodata=-1) as dst:
     dst.write(array, 1)
 
+# %%
+# Read the file back before you send it: the header, the id at one known point, and the
+# whole raster mapped back to the ``[x, y]`` order of the slice.
+
+# %%
 with rasterio.open(tif_path) as src:
     back = src.read(1)
-    print("GeoTIFF:", src.shape, "cells of", src.res, "CRS:", src.crs, "nodata:",
-          src.nodata)
     # The cell that contains a point of the lattice holds the id computed at that point
     row, col = src.index(xs[50], ys[20])
-    print("id at lattice point (50, 20):", back[row, col], "==",
-          slice_ids["z = -500 m"][50, 20])
-    # The whole raster, mapped back to the [x, y] order of the slice, is identical
-    print("raster equals the slice:",
-          np.array_equal(back[::-1].T, slice_ids["z = -500 m"]))
+    header = (f"GeoTIFF: {src.shape} cells of {src.res} "
+              f"CRS: {src.crs} nodata: {src.nodata}")
+expected = slice_ids["z = -500 m"]
+print(header,
+      f"id at lattice point (50, 20): {back[row, col]} == {expected[50, 20]}",
+      f"raster equals the slice: {np.array_equal(back[::-1].T, expected)}",
+      sep="\n")
 
-rows = []
-offset = 0.0
+# %%
+# The fence table: one block of rows per leg, with the distance continuing from the leg
+# before. The first rows are shown.
+
+# %%
+rows, offset = [], 0.0
 for name, _, _ in legs:
     xyz = section_xyz[name]
     along = offset + np.hypot(xyz[:, 0, 0] - xyz[0, 0, 0], xyz[:, 0, 1] - xyz[0, 0, 1])
-    rows.append(pd.DataFrame({
-        "distance": np.repeat(along, n_z),
-        "z": xyz[:, :, 2].ravel(),
-        "unit": section_ids[name].ravel(),
-    }))
+    rows.append(pd.DataFrame({"distance": np.repeat(along, n_z),
+                              "z": xyz[:, :, 2].ravel(),
+                              "unit": section_ids[name].ravel()}))
     offset += leg_length[name]
 fence = pd.concat(rows, ignore_index=True)
 fence["unit_name"] = fence["unit"].map({k + 1: e.name for k, e in enumerate(elements)})

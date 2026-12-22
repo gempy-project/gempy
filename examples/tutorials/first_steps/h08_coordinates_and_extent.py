@@ -56,8 +56,8 @@ X0, Y0 = 500_000.0, 5_600_000.0  # south-west corner of the area
 SLOPE = 0.01  # the surfaces rise 1 m per 100 m towards the east
 
 
-def make_frame():
-    """Two surfaces, ``upper`` and ``lower``, in one group (youngest first)."""
+def make_surface_points():
+    """Eight points on each of the two surfaces, ``upper`` and ``lower``."""
     grid = np.meshgrid([900.0, 3500.0, 6500.0, 9100.0], [900.0, 9100.0])
     x, y = (a.ravel() + offset for a, offset in zip(grid, (X0, Y0)))
     xs, ys, zs, names = [], [], [], []
@@ -66,9 +66,19 @@ def make_frame():
         ys.append(y)
         zs.append(z0 + SLOPE * (x - (X0 + 5000.0)))
         names += [name] * x.size
-    surface_points = gp.data.SurfacePointsTable.from_arrays(
+    return gp.data.SurfacePointsTable.from_arrays(
         x=np.concatenate(xs), y=np.concatenate(ys), z=np.concatenate(zs), names=names
     )
+
+
+# %%
+# The frame adds one orientation per surface, in the middle of the area. Its pole leans
+# towards the west because the surfaces rise towards the east.
+
+# %%
+def make_frame():
+    """Two surfaces, ``upper`` and ``lower``, in one group (youngest first)."""
+    surface_points = make_surface_points()
     orientations = gp.data.OrientationsTable.from_arrays(
         x=np.array([X0 + 5000.0] * 2), y=np.array([Y0 + 5000.0] * 2),
         z=np.array([220.0, 120.0]),
@@ -205,23 +215,22 @@ legend_outside()
 # only the level-2 cells that touch a surface are split, so its last column is an upper limit.
 
 # %%
-rows = {}
-for levels in (2, 3, 4):
-    flat = gp.create_geomodel(
-        project_name=f"flat_{levels}",
-        extent=extent,
-        refinement=levels,
-        structural_frame=make_frame(),
-    )
+def grid_summary(levels):
+    """Read the grid GemPy sets up for ``refinement=levels``, without computing."""
+    flat = gp.create_geomodel(project_name=f"flat_{levels}", extent=extent,
+                              refinement=levels, structural_frame=make_frame())
     finest = np.array(flat.grid.octree_grid.resolution)
     first = finest // 2 ** (levels - 1)
-    rows[levels] = {
+    return {
         "cells at the first level": int(first.prod()),
         "finest resolution": " x ".join(str(n) for n in finest),
         "cells at the finest level, if all are split": int(finest.prod()),
         "finest cell, horizontal (m)": round(10_000 / finest[0]),
         "finest cell, vertical (m)": round(300 / finest[2]),
     }
+
+
+rows = {levels: grid_summary(levels) for levels in (2, 3, 4)}
 pd.DataFrame(rows).T.rename_axis("refinement")
 
 # %%

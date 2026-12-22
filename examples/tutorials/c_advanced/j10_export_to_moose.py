@@ -68,22 +68,28 @@ def legend_outside():
 data_path = 'https://raw.githubusercontent.com/cgre-aachen/gempy_data/master/'
 input_dir = data_path + "/data/input_data/getting_started/"
 
+importer = gp.data.ImporterHelper(
+    path_to_orientations=input_dir + "simple_fault_model_orientations.csv",
+    path_to_surface_points=input_dir + "simple_fault_model_points.csv",
+    hash_surface_points=(
+        "4cdd54cd510cf345a583610585f2206a2936a05faaae05595b61febfc0191563"
+    ),
+    hash_orientations=(
+        "7ba1de060fc8df668d411d0207a326bc94a6cdca9f5fe2ed511fd4db6b3f3526"
+    ),
+)
+
+# %%
+# The data come without groups. ``Main_Fault`` gets a group of its own, listed first
+# and flagged as a fault; the four layers share the second group.
+
+# %%
 geo_model = gp.create_geomodel(
     project_name='tutorial_moose_export',
     extent=[0, 2000, 0, 2000, 0, 2000],
     resolution=[25, 25, 40],
-    importer_helper=gp.data.ImporterHelper(
-        path_to_orientations=input_dir + "simple_fault_model_orientations.csv",
-        path_to_surface_points=input_dir + "simple_fault_model_points.csv",
-        hash_surface_points=(
-            "4cdd54cd510cf345a583610585f2206a2936a05faaae05595b61febfc0191563"
-        ),
-        hash_orientations=(
-            "7ba1de060fc8df668d411d0207a326bc94a6cdca9f5fe2ed511fd4db6b3f3526"
-        ),
-    )
+    importer_helper=importer,
 )
-
 gp.map_stack_to_surfaces(
     gempy_model=geo_model,
     mapping_object={
@@ -115,8 +121,9 @@ legend_outside()
 unit_names = [element.name
               for element in geo_model.structural_frame.structural_elements]
 lith_block = geo_model.solutions.raw_arrays.lith_block
-print("unit ids:", {name: i + 1 for i, name in enumerate(unit_names)})
-print("ids present in lith_block:", np.unique(lith_block))
+unit_ids = {name: i + 1 for i, name in enumerate(unit_names)}
+print(f"unit ids: {unit_ids}",
+      f"ids present in lith_block: {np.unique(lith_block)}", sep="\n")
 
 # %%
 # Cell order
@@ -162,42 +169,47 @@ print("cell", (i, j, k), "has unit id", units_moose[i + nx * (j + ny * k)])
 # the old file; only the syntax around them changed.
 
 # %%
-def write_moose_mesh_input(path, names, units, resolution, extent):
-    """Write a MOOSE mesh input file with one subdomain id per element.
+def generated_mesh_block(units, resolution, extent):
+    """The ``[gmg]`` sub-block: a hexahedral mesh with one subdomain id per element."""
+    keys = ("nx", "ny", "nz", "xmin", "xmax", "ymin", "ymax", "zmin", "zmax")
+    sizes = "".join(f"    {key} = {value}\n"
+                    for key, value in zip(keys, (*resolution, *extent)))
+    subdomain_ids = " ".join(str(int(u)) for u in units)
+    return ("  [gmg]\n"
+            "    type = GeneratedMeshGenerator\n"
+            "    dim = 3\n"
+            f"{sizes}"
+            f"    subdomain_ids = '{subdomain_ids}'\n"
+            "  []\n")
 
-    ``units`` must already be in MOOSE order (x fastest). ``names[n]`` is the name of
-    the unit with id ``n + 1``. Ids that no element carries are not renamed.
-    """
-    nx, ny, nz = resolution
-    xmin, xmax, ymin, ymax, zmin, zmax = extent
+
+# %%
+# The second sub-block renames the ids that occur.
+
+# %%
+def rename_block(names, units):
+    """The ``[names]`` sub-block. ``names[n]`` belongs to the unit with id ``n + 1``."""
     present = sorted(set(int(u) for u in units))
-    old_block = ' '.join(str(u) for u in present)
-    new_block = ' '.join(names[u - 1] for u in present)
-    subdomain_ids = ' '.join(str(int(u)) for u in units)
-    text = f"""[Mesh]
-  [gmg]
-    type = GeneratedMeshGenerator
-    dim = 3
-    nx = {nx}
-    ny = {ny}
-    nz = {nz}
-    xmin = {xmin}
-    xmax = {xmax}
-    ymin = {ymin}
-    ymax = {ymax}
-    zmin = {zmin}
-    zmax = {zmax}
-    subdomain_ids = '{subdomain_ids}'
-  []
-  [names]
-    type = RenameBlockGenerator
-    input = gmg
-    old_block = '{old_block}'
-    new_block = '{new_block}'
-  []
-[]
-"""
-    Path(path).write_text(text)
+    old_block = " ".join(str(u) for u in present)
+    new_block = " ".join(names[u - 1] for u in present)
+    return ("  [names]\n"
+            "    type = RenameBlockGenerator\n"
+            "    input = gmg\n"
+            f"    old_block = '{old_block}'\n"
+            f"    new_block = '{new_block}'\n"
+            "  []\n")
+
+
+# %%
+# The file is these two sub-blocks inside ``[Mesh]``.
+
+# %%
+def write_moose_mesh_input(path, names, units, resolution, extent):
+    """Write the input file. ``units`` must be in MOOSE order (x fastest)."""
+    Path(path).write_text("[Mesh]\n"
+                          + generated_mesh_block(units, resolution, extent)
+                          + rename_block(names, units)
+                          + "[]\n")
 
 
 # %%
@@ -246,6 +258,10 @@ unit_colors = [element.color
 cmap = ListedColormap(unit_colors[1:])
 norm = BoundaryNorm(np.arange(1.5, 7.5), cmap.N)
 
+# %%
+# Now draw the section from the file, with the same axes as the GemPy figure.
+
+# %%
 fig, ax = plt.subplots()
 image = ax.imshow(section.T, origin='lower', extent=(xmin, xmax, zmin, zmax),
                   cmap=cmap, norm=norm, interpolation='nearest')

@@ -51,6 +51,7 @@ if not (hasattr(sys, "ps1") or sys.flags.interactive):
 import gempy as gp
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 from gempy_engine.core.data.centered_grid import CenteredGrid
 from matplotlib.collections import PatchCollection
 from matplotlib.patches import Rectangle
@@ -94,8 +95,9 @@ print(f"voxels per device: {centers.shape[0]}  "
 # %%
 x_positive = np.unique(centers[:, 0])
 x_positive = x_positive[x_positive > 0]
-print("x centers (m):          ", np.round(x_positive, 1))
-print("ratio between neighbors:", np.round(x_positive[1:] / x_positive[:-1], 2))
+ratios = x_positive[1:] / x_positive[:-1]
+print(f"x centers (m):           {np.round(x_positive, 1)}",
+      f"ratio between neighbors: {np.round(ratios, 2)}", sep="\n")
 
 # %%
 # This is a geometric progression: the offsets are ``radius`` times a geometric series
@@ -111,10 +113,10 @@ print("ratio between neighbors:", np.round(x_positive[1:] / x_positive[:-1], 2))
 
 # %%
 corners = np.concatenate([centers - left_edges, centers + right_edges])
-print("kernel x extent (m):", corners[:, 0].min().round(), "to",
-      corners[:, 0].max().round())
-print("kernel z extent (m):", corners[:, 2].min().round(), "to",
-      corners[:, 2].max().round())
+x_lo, x_hi = corners[:, 0].min().round(), corners[:, 0].max().round()
+z_lo, z_hi = corners[:, 2].min().round(), corners[:, 2].max().round()
+print(f"kernel x extent (m): {x_lo} to {x_hi}",
+      f"kernel z extent (m): {z_lo} to {z_hi}", sep="\n")
 
 # %%
 # A slice through the device, in the x-z plane, shows the voxels themselves.
@@ -128,6 +130,11 @@ for c, le, re in zip(centers[on_slice], left_edges[on_slice], right_edges[on_sli
     z_top, z_bottom = c[2] - le[2], c[2] + re[2]
     boxes.append(Rectangle((x0, z_bottom), x1 - x0, z_top - z_bottom))
 
+# %%
+# The same rectangles are drawn twice, with different axis limits, so the whole kernel
+# and the voxels next to the device can both be seen.
+
+# %%
 fig, axes = plt.subplots(1, 2)
 for ax, lim in zip(axes, [1500, 150]):
     ax.add_collection(PatchCollection(
@@ -216,8 +223,8 @@ r = np.sqrt(X ** 2 + Y ** 2 + Z ** 2)
 G_si = 6.674e-11  # m^3 kg^-1 s^-2
 density_si = 1000.0  # 1 g/cm^3 in kg/m^3
 gz_si = G_si * density_si * np.sum(-Z / r ** 3) * cell_volume  # m/s^2
-print(f"numerical integration: {gz_si * 1e5:.3f} mGal   (1 mGal = 1e-5 m/s^2)")
-print(f"-tz.sum():             {-tz.sum():.3f}")
+print(f"numerical integration: {gz_si * 1e5:.3f} mGal   (1 mGal = 1e-5 m/s^2)",
+      f"-tz.sum():             {-tz.sum():.3f}", sep="\n")
 
 # %%
 # The two agree to the printed precision. A uniform half-space slab gives a second sanity
@@ -243,10 +250,17 @@ ax2.plot(distance[order] / radius, cumulative)
 ax2.set_xlabel("distance / radius")
 ax2.set_ylabel("share of total |tz|")
 plt.show()
+
+# %%
+# Read off the cumulative curve, these are the distances that hold half and 90 % of
+# the total:
+
+# %%
+within = {}
 for share in (.5, .9):
     d_share = distance[order][np.searchsorted(cumulative, share)]
-    print(
-        f"{share:.0%} of the signal comes from voxels within {d_share / radius:.2f} x radius")
+    within[f"{share:.0%} of the signal"] = round(d_share / radius, 2)
+pd.Series(within, name="within (x radius)")
 
 # %%
 # Single voxels weigh more the farther away they are (left panel), because they are

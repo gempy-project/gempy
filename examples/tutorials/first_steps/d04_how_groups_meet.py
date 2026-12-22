@@ -67,6 +67,11 @@ surface_points = gp.data.SurfacePointsTable.from_arrays(
     names=np.repeat(['Old_upper', 'Old_lower', 'Young_lower', 'Young_upper'], 3),
 )
 
+# %%
+# The two orientations are a dipping one for the old group and a flat one for the
+# young group.
+
+# %%
 orientations = gp.data.OrientationsTable.from_arrays(
     x=np.array([500., 500.]), y=np.array([500., 500.]), z=np.array([-330., -250.]),
     G_x=np.array([130 / 400, 0.]), G_y=np.array([0., 0.]), G_z=np.array([1., 1.]),
@@ -89,8 +94,7 @@ orientations = gp.data.OrientationsTable.from_arrays(
 def build_model(young_relation):
     model = gp.create_geomodel(
         project_name=f'groups_{young_relation.name.lower()}',
-        extent=[0, 1000, 0, 1000, -800, 0],
-        resolution=(100, 10, 60),
+        extent=[0, 1000, 0, 1000, -800, 0], resolution=(100, 10, 60),
         structural_frame=gp.data.StructuralFrame.from_data_tables(
             surface_points, orientations),
     )

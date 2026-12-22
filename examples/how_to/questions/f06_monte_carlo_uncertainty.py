@@ -48,19 +48,27 @@ geo_model = gp.create_geomodel(
 # Give the units descriptive names (the default element is called "surface1")
 geo_model.structural_frame.structural_elements[0].name = "clay"
 
-gp.add_surface_points(
+_ = gp.add_surface_points(
     geo_model=geo_model,
     x=[100, 400, 700], y=[0, 0, 0], z=[-130, -150, -180],
     elements_names="clay",
 )
 
-gp.add_orientations(
+# %%
+# One horizontal orientation (a pole pointing up) serves the whole group.
+
+# %%
+_ = gp.add_orientations(
     geo_model=geo_model,
     x=[400], y=[0], z=[-300],
     elements_names=["clay"],
     pole_vector=[[0, 0, 1]],
 )
 
+# %%
+# The two deeper surfaces are added as new elements, each with three points.
+
+# %%
 for name, z in [("sandstone", [-300, -330, -370]), ("limestone", [-460, -480, -500])]:
     element = gp.data.StructuralElement(
         name=name,
@@ -126,6 +134,11 @@ for _ in range(n_realisations):
     lith_blocks.append(model_i.solutions.raw_arrays.lith_block.copy())
 print(f"{n_realisations} models in {time.perf_counter() - t0:.1f} s")
 
+# %%
+# Stacked into one array, the results have one row per realisation and one column per
+# cell.
+
+# %%
 lith_blocks = np.array(lith_blocks)
 lith_blocks.shape
 
@@ -149,6 +162,11 @@ def section(block):
 
 elements = geo_model.structural_frame.structural_elements
 cmap = ListedColormap([e.color for e in elements])
+
+# %%
+# The panels share one colour per unit, taken from the model.
+
+# %%
 fig, axes = plt.subplots(2, 2, sharex=True, sharey=True)
 for i, (ax, block) in enumerate(zip(axes.ravel(), lith_blocks[:4]), start=1):
     ax.imshow(section(block), origin="lower",

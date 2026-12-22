@@ -46,7 +46,8 @@ from matplotlib.ticker import MaxNLocator
 # name for a group.
 
 # %%
-data_url = "https://raw.githubusercontent.com/cgre-aachen/gempy_data/master/data/input_data/jan_models/"
+data_url = ("https://raw.githubusercontent.com/cgre-aachen/gempy_data/"
+            "master/data/input_data/jan_models/")
 
 geo_model = gp.create_geomodel(
     project_name="fault",
@@ -55,16 +56,23 @@ geo_model = gp.create_geomodel(
     importer_helper=gp.data.ImporterHelper(
         path_to_orientations=data_url + "model5_orientations.csv",
         path_to_surface_points=data_url + "model5_surface_points.csv",
-        hash_surface_points="8fe9250462c3e65080818a84d29925378664f6be46301dcdb42ed4047aa3fe6f",
-        hash_orientations="58d1d28be0c52dfdcedf36c9adc3b231e67d6923554159d6484dba589b0bfc5e",
+        hash_surface_points=(
+            "8fe9250462c3e65080818a84d29925378664f6be46301dcdb42ed4047aa3fe6f"),
+        hash_orientations=(
+            "58d1d28be0c52dfdcedf36c9adc3b231e67d6923554159d6484dba589b0bfc5e"),
     ),
 )
+
+# %%
+# The fault goes into a group of its own and is declared a fault. The page computes
+# about 100 models. The field evaluator used below runs on the backend of the
+# configuration, so the same configuration (numpy, float64) is passed to every
+# computation.
+
+# %%
 gp.map_stack_to_surfaces(geo_model,
                          {"Fault_Series": "fault", "Strat_Series": ("rock2", "rock1")})
 gp.set_is_fault(geo_model, ["Fault_Series"])
-
-# The page computes about 100 models. The field evaluator below uses the backend of the
-# configuration, so the same configuration (numpy, float64) is passed to every computation.
 engine_config = gp.data.GemPyEngineConfig(backend=gp.data.AvailableBackends.numpy,
                                           dtype="float64")
 
@@ -96,8 +104,8 @@ evaluator = gp.prepare_field_evaluator(geo_model)
 test_points = np.array([[900.0, 500.0, 900.0],   # east of the fault: hanging wall
                         [100.0, 500.0, 900.0]])  # west of the fault: footwall
 fault_values = evaluator.fault_values(test_points)[0]
-print("fault value, hanging-wall test point:", fault_values[0].round(3))
-print("fault value, footwall test point:    ", fault_values[1].round(3))
+print(f"fault value, hanging-wall test point: {fault_values[0].round(3)}",
+      f"fault value, footwall test point:     {fault_values[1].round(3)}", sep="\n")
 
 # %%
 # The hanging wall has a positive fault value. The same holds for the dense
@@ -116,9 +124,8 @@ print("fault_block, east cell:", fault_block[45, 1, 45], "| west cell:",
 # Well W is vertical at x = 600 m, y = 500 m. It starts at the top of the model
 # (z = 1000 m) and is planned to TD at z = 350 m. The target is ``rock1`` in the hanging
 # wall, whose top is the ``rock2`` surface at z = 400 m. The helper below samples a
-# vertical well every 2 m, evaluates the fault field, finds the sign change and refines
-# its depth by linear interpolation. The samples continue below TD to z = 0, so that a
-# crossing below TD is still found and can be reported as 'not above TD'.
+# vertical well every 2 m. The samples continue below TD to z = 0, so that a crossing
+# below TD is still found and can be reported as 'not above TD'.
 
 # %%
 TD = 350.0
@@ -131,6 +138,11 @@ def well_points(x, y=500.0):
                             z_samples])
 
 
+# %%
+# Along a well, the crossing is where the fault field changes sign between two
+# samples. Linear interpolation between them refines the depth.
+
+# %%
 def crossing_depths(fault_field):
     """Elevation at which each well leaves the hanging wall, nan if it never does.
 
@@ -146,10 +158,14 @@ def crossing_depths(fault_field):
     return out
 
 
-ref_crossing = crossing_depths(evaluator.fault_values(well_points(600.0))[0][None, :])[
-    0]
-print(
-    f"Reference crossing of well W: z = {ref_crossing:.0f} m, {TD - ref_crossing:.0f} m below TD")
+# %%
+# First the reference model, without any perturbation:
+
+# %%
+ref_field = evaluator.fault_values(well_points(600.0))[0]
+ref_crossing = crossing_depths(ref_field[None, :])[0]
+print(f"Reference crossing of well W: z = {ref_crossing:.0f} m, "
+      f"{TD - ref_crossing:.0f} m below TD")
 
 # %%
 # In the reference model well W runs through the hanging wall down to its target and
@@ -187,20 +203,36 @@ w_index = int(np.flatnonzero(wells_x == 600.0)[0])
 resolution = tuple(geo_model.grid.regular_grid.resolution)
 
 
+# %%
+# One realisation draws the common shift and the independent errors, applies them to
+# the X of the six picks and computes the copy.
+
+# %%
+def perturbed_model(rng, sigma_common, sigma_indep):
+    """A computed copy of the reference model with perturbed fault picks."""
+    shift = rng.normal(0, sigma_common) if sigma_common > 0 else 0.0
+    noise = rng.normal(0, sigma_indep, size=x_ref.shape)
+    model_i = copy.deepcopy(geo_model)
+    # The page needs only the fault field and fault_block, not meshes.
+    model_i.interpolation_options.mesh_extraction = False
+    gp.modify_surface_points(model_i, elements_names=["fault"],
+                             X=x_ref + shift + noise)
+    gp.compute_model(model_i, engine_config=engine_config)
+    return model_i
+
+
+# %%
+# For every realisation we keep the crossing depth of each candidate well and the
+# vertical slice through the middle of ``fault_block``.
+
+# %%
 def run_monte_carlo(n, sigma_common, sigma_indep, seed, keep_section=True):
-    """Return crossing depths (n, len(wells_x)) and the hanging-wall slices (n, nx, nz)."""
+    """Return crossing depths (n, len(wells_x)) and hanging-wall slices (n, nx, nz)."""
     rng = np.random.default_rng(seed)
     crossings = np.empty((n, len(wells_x)))
     sections = []
     for k in range(n):
-        shift = rng.normal(0, sigma_common) if sigma_common > 0 else 0.0
-        noise = rng.normal(0, sigma_indep, size=x_ref.shape)
-        model_i = copy.deepcopy(geo_model)
-        # The page needs only the fault field and fault_block, not meshes.
-        model_i.interpolation_options.mesh_extraction = False
-        gp.modify_surface_points(model_i, elements_names=["fault"],
-                                 X=x_ref + shift + noise)
-        gp.compute_model(model_i, engine_config=engine_config)
+        model_i = perturbed_model(rng, sigma_common, sigma_indep)
         field = gp.prepare_field_evaluator(model_i).fault_values(all_wells)[0]
         crossings[k] = crossing_depths(field.reshape(len(wells_x), -1))
         if keep_section:
@@ -209,6 +241,7 @@ def run_monte_carlo(n, sigma_common, sigma_indep, seed, keep_section=True):
     return crossings, np.array(sections)
 
 
+# %%
 t0 = time.perf_counter()
 crossings, sections = run_monte_carlo(100, sigma_common=30.0, sigma_indep=10.0, seed=1)
 print(f"100 realisations: {time.perf_counter() - t0:.0f} s")
@@ -228,36 +261,40 @@ print("Realisations without a crossing for W:", int(np.isnan(cross_w).sum()))
 # Where the fault is, as a probability
 # ------------------------------------
 # The mean of the 0/1 hanging-wall slices is, for each cell, the fraction of
-# realisations in which the cell lies in the hanging wall. The figure draws it with the
-# fault trace of the reference model and the planned well.
+# realisations in which the cell lies in the hanging wall. The next cell also takes the
+# same slice of the reference model and the cell size.
 
 # %%
 p_hw = sections.mean(axis=0)
 extent = geo_model.grid.extent
 ref_section = fault_block[:, resolution[1] // 2, :]
+dx = (extent[1] - extent[0]) / resolution[0]
+dz = (extent[5] - extent[4]) / resolution[2]
 
+# %%
+# The figure draws the probability with the fault trace of the reference model, the
+# planned well, TD and the target top.
+
+# %%
 fig, ax = plt.subplots()
 im = ax.imshow(p_hw.T, origin="lower",
                extent=[extent[0], extent[1], extent[4], extent[5]],
                aspect="equal", vmin=0, vmax=1)
-dx, dz = (extent[1] - extent[0]) / resolution[0], (extent[5] - extent[4]) / resolution[
-    2]
 ax.contour(extent[0] + dx / 2 + dx * np.arange(resolution[0]),
            extent[4] + dz / 2 + dz * np.arange(resolution[2]),
            ref_section.T, levels=[0.5], colors="k", linewidths=1.2)
 ax.plot([600, 600], [1000, TD], "w-", lw=2.5)
 ax.plot([600, 600], [1000, TD], "r--", lw=1.5, label="Well W (to TD)")
-ax.axhline(TD, color="r", lw=1.2,
-           path_effects=[pe.withStroke(linewidth=3, foreground="w")],
-           label="TD")
-ax.axhline(TARGET_TOP, color="m", lw=1.2, ls=":",
-           path_effects=[pe.withStroke(linewidth=3, foreground="w")],
+outline = [pe.withStroke(linewidth=3, foreground="w")]
+ax.axhline(TD, color="r", lw=1.2, path_effects=outline, label="TD")
+ax.axhline(TARGET_TOP, color="m", lw=1.2, ls=":", path_effects=outline,
            label="Target top")
-ax.set_xlabel("x (m)")
-ax.set_ylabel("z (m)")
-ax.set_title("Probability of being in the hanging wall (black: reference fault)")
-fig.colorbar(im, label="P(hanging wall)")
+# sphinx_gallery_start_ignore
+ax.set(xlabel="x (m)", ylabel="z (m)",
+       title="Probability of being in the hanging wall (black: reference fault)")
 ax.legend(loc="lower left")
+# sphinx_gallery_end_ignore
+fig.colorbar(im, label="P(hanging wall)")
 plt.show()
 
 # %%
@@ -269,9 +306,10 @@ td_row = int(np.argmin(np.abs(extent[4] + dz / 2 + dz * np.arange(resolution[2])
 x_cells = extent[0] + dx / 2 + dx * np.arange(resolution[0])
 band = x_cells[(p_hw[:, td_row] > 0.05) & (p_hw[:, td_row] < 0.95)]
 ref_trace = x_cells[np.flatnonzero(ref_section[:, td_row] > 0.5)[0]]
-print(
-    f"At TD, 0.05 < P(hanging wall) < 0.95 for x = {band.min():.0f} to {band.max():.0f} m "
-      f"({band.max() - band.min():.0f} m wide); reference fault trace at x = {ref_trace:.0f} m")
+print(f"At TD, 0.05 < P(hanging wall) < 0.95 for "
+      f"x = {band.min():.0f} to {band.max():.0f} m "
+      f"({band.max() - band.min():.0f} m wide); "
+      f"reference fault trace at x = {ref_trace:.0f} m")
 
 # %%
 # The band is the range where the hanging-wall probability is between 5 % and 95 %. It
@@ -340,10 +378,17 @@ risk = np.array([prob(crossings[:, i], TD) for i in range(len(wells_x))])
 threshold = 0.10
 ok = np.flatnonzero(risk[:, 0] <= threshold)
 x_ok = wells_x[ok[0]] if len(ok) else None
-print("First candidate well with risk <= 10 %:", x_ok)
+distance = ""
 if x_ok is not None:
-    print(f"That is {x_ok - ref_trace:.0f} m east of the reference fault trace at TD")
+    distance = (f"\nThat is {x_ok - ref_trace:.0f} m east of the reference fault "
+                f"trace at TD")
+print(f"First candidate well with risk <= 10 %: {x_ok}{distance}")
 
+# %%
+# The curve of this probability against well position, with its standard errors, shows
+# how fast the risk falls off and how close the candidates are to the threshold.
+
+# %%
 fig, ax = plt.subplots()
 ax.errorbar(wells_x, risk[:, 0], yerr=risk[:, 1], fmt="o-", capsize=3)
 ax.axhline(threshold, color="r", ls="--", label="10 % threshold")

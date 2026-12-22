@@ -240,9 +240,9 @@ EXTENT = [0, 2000, 0, 1000, 0, 1000]
 ERODE, ONLAP = gp.data.StackRelationType.ERODE, gp.data.StackRelationType.ONLAP
 
 
-def build(resolution=(120, 24, 100)):
-    """The model of this page, with the fault relations of the next section."""
-    model = gp.create_geomodel(
+def load_model(resolution):
+    """A model with the data of the two files, all in one group."""
+    return gp.create_geomodel(
         project_name="unconformities",
         extent=EXTENT,
         resolution=resolution,
@@ -251,6 +251,15 @@ def build(resolution=(120, 24, 100)):
             path_to_orientations=str(DATA_DIR / "dips.csv"),
         ),
     )
+
+
+# %%
+# ``build`` then does the grouping and marks the fault.
+
+# %%
+def build(resolution=(120, 24, 100)):
+    """The model of this page, with the fault relations of the next section."""
+    model = load_model(resolution)
     gp.map_stack_to_surfaces(model, {
         "cover_upper": "cover_upper",
         "cover_lower": "cover_lower",
@@ -262,10 +271,17 @@ def build(resolution=(120, 24, 100)):
     return model
 
 
+# %%
+# The model used from here on. The table lists its groups, youngest first, with their
+# relation and surfaces.
+
+# %%
 model = build()
-for group in model.structural_frame.structural_groups:
-    print(f"{group.name:14s} {group.structural_relation.name:8s}",
-          [element.name for element in group.elements])
+pd.DataFrame(
+    [(group.name, group.structural_relation.name,
+      [element.name for element in group.elements])
+     for group in model.structural_frame.structural_groups],
+    columns=["group", "relation", "surfaces"])
 
 # %%
 # ``gp.set_is_fault`` changed the relation of ``fault`` to ``FAULT``. The oldest group,
@@ -313,7 +329,7 @@ FAULT_DIP = 60.0  # degrees, dip of the fault plane to the east
 
 
 def fault_x(z):
-    """x of the fault plane at height z (it dips east, through x = 1300 m at z = 500 m)."""
+    """x of the fault plane at z (it dips east, through x = 1300 m at z = 500 m)."""
     return 1300.0 + (500.0 - np.asarray(z)) / np.tan(np.radians(FAULT_DIP))
 
 
@@ -351,7 +367,7 @@ engine_config = gp.data.GemPyEngineConfig(
 print("Engine:", "PyTorch on the GPU" if use_gpu else "NumPy on the CPU")
 
 gp.compute_model(model, engine_config=engine_config)
-print([u.name for u in model.structural_frame.structural_elements])
+[u.name for u in model.structural_frame.structural_elements]
 
 # %%
 # The east-west section
@@ -404,7 +420,6 @@ gpv.plot_2d(model, direction="z", position=500.0, show_boundaries=False,
 # list is this timeline read from right to left.
 
 # %%
-fig, ax = plt.subplots(layout="constrained")
 events = [
     ("1  Strata,\ntilted 20 deg E", "tilted_strata"),
     ("2  Granite\nintrudes", "granite"),
@@ -412,6 +427,12 @@ events = [
     ("4  Erosion, then\ncover_lower", "cover_lower"),
     ("5  Channels, then\ncover_upper", "cover_upper"),
 ]
+
+# %%
+# Each event is one point on the arrow, with its group written below.
+
+# %%
+fig, ax = plt.subplots(layout="constrained")
 ax.annotate("", xy=(len(events) - 0.4, 0), xytext=(-0.4, 0),
             arrowprops=dict(arrowstyle="->"))
 for i, (label, group) in enumerate(events):
@@ -437,9 +458,9 @@ ax.spines["left"].set_visible(False)
 # explanation of the two relations, see :doc:`/guides/geological_relations`.
 
 # %%
-def build_cover(relation):
-    """``cover_lower`` over ``tilted_strata`` with the given relation of the cover."""
-    reduced = gp.create_geomodel(
+def load_cover_model():
+    """The reduced model: the data of the cover and of the strata west of the fault."""
+    return gp.create_geomodel(
         project_name="cover_only",
         extent=EXTENT,
         resolution=(100, 8, 50),
@@ -448,6 +469,15 @@ def build_cover(relation):
             path_to_orientations=str(DATA_DIR / "dips_cover.csv"),
         ),
     )
+
+
+# %%
+# The reduced model has two groups, and the relation of the cover is the argument.
+
+# %%
+def build_cover(relation):
+    """``cover_lower`` over ``tilted_strata`` with the given relation of the cover."""
+    reduced = load_cover_model()
     gp.map_stack_to_surfaces(reduced, {
         "cover_lower": "cover_lower",
         "tilted_strata": ("strata_1", "strata_2", "strata_3"),
@@ -458,6 +488,10 @@ def build_cover(relation):
     return reduced
 
 
+# %%
+# The same function computes both variants.
+
+# %%
 erode = build_cover(ERODE)
 onlap = build_cover(ONLAP)
 

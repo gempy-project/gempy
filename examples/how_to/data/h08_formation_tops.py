@@ -250,6 +250,11 @@ def isochores(elev: pd.DataFrame) -> pd.DataFrame:
     })
 
 
+# %%
+# The TD of each well as vertical depth and the typical thickness of each unit are the two
+# numbers the check needs. Then every gap after the first surface gets a reason.
+
+# %%
 well_info = wells.set_index("Well")
 td_tvdss = (well_info["TD_MD_m"] - well_info["KB_m"]).where(~well_info[
     "deviated"], np.inf)
@@ -335,35 +340,36 @@ def min_angle(p):
     return min(angles)
 
 
-def three_point_dips(picks: pd.DataFrame, surface: str = "Top Chalk",
-                     verbose: bool = False):
-    """Centroids and up-pointing unit normals of the three-point planes of one surface."""
-    pts = picks[picks["Surface"] == surface].set_index("Well")[[
-        "X", "Y", "Z"]].to_numpy()
-    simplices = Delaunay(pts[:, :2]).simplices
-    kept = [s for s in simplices if min_angle(pts[s, :2]) > 25]
-    if verbose:
-        print(
-            f"{len(simplices)} triangles, {len(kept)} kept with all angles > 25 degrees")
-    # normal = cross product of two sides, flipped to point up; placed at the centroid
-    centroids, normals = [], []
-    for s in kept:
-        p = pts[s]
-        n = np.cross(p[1] - p[0], p[2] - p[0])
-        n = n / np.linalg.norm(n) * np.sign(n[2])
-        centroids.append(p.mean(axis=0))
-        normals.append(n)
-    return np.array(centroids), np.array(normals)
+def plane(p):
+    """Centroid and up-pointing unit normal of the plane through three points."""
+    n = np.cross(p[1] - p[0], p[2] - p[0])
+    n = n / np.linalg.norm(n) * np.sign(n[2])
+    return p.mean(axis=0), n
 
-
-chalk = tops[tops["Surface"] == "Top Chalk"].set_index("Well")
-centroids, normals = three_point_dips(tops, verbose=True)
 
 # %%
 # For each kept triangle the normal of the plane is the cross product of two of its
 # sides, flipped to point up, and the orientation sits at the centroid. Dip is the angle
 # of the normal from the vertical, and dip direction is the azimuth of the normal's
 # horizontal part (the direction in which the plane goes down).
+
+# %%
+def three_point_dips(picks: pd.DataFrame, surface: str = "Top Chalk",
+                     verbose: bool = False):
+    """Centroids and unit normals of the three-point planes of one surface."""
+    pts = picks[picks["Surface"] == surface].set_index("Well")[[
+        "X", "Y", "Z"]].to_numpy()
+    simplices = Delaunay(pts[:, :2]).simplices
+    kept = [s for s in simplices if min_angle(pts[s, :2]) > 25]
+    if verbose:
+        print(f"{len(simplices)} triangles, "
+              f"{len(kept)} kept with all angles > 25 degrees")
+    centroids, normals = zip(*[plane(pts[s]) for s in kept])
+    return np.array(centroids), np.array(normals)
+
+
+chalk = tops[tops["Surface"] == "Top Chalk"].set_index("Well")
+centroids, normals = three_point_dips(tops, verbose=True)
 
 # %%
 dips = pd.DataFrame({
@@ -400,27 +406,39 @@ COLORS = {"Overburden": "#b8b8b8", "Chalk": "#f2e394", "Shale": "#6a8f6b",
           "Sandstone": "#e0a458"}
 
 
-def build_model(picks: pd.DataFrame, name: str) -> gp.data.GeoModel:
-    elements = []
-    for unit in UNITS:
-        p = picks[picks["Element"] == unit]
-        elements.append(gp.data.StructuralElement(
-            name=unit,
-            color=COLORS[unit],
-            surface_points=gp.data.SurfacePointsTable.from_arrays(
-                x=p["X"].to_numpy(), y=p["Y"].to_numpy(), z=p["Z"].to_numpy(),
-                names=unit),
-            orientations=gp.data.OrientationsTable.initialize_empty(),
-        ))
-    frame = gp.data.StructuralFrame(
-        structural_groups=[gp.data.StructuralGroup(
-            name="Stratigraphy", elements=elements,
-            structural_relation=gp.data.StackRelationType.ERODE)],
-        color_gen=gp.data.ColorsGenerator(),
+def element(picks: pd.DataFrame, unit: str) -> gp.data.StructuralElement:
+    """One unit with the surface points of its pick and no orientations yet."""
+    p = picks[picks["Element"] == unit]
+    return gp.data.StructuralElement(
+        name=unit,
+        color=COLORS[unit],
+        surface_points=gp.data.SurfacePointsTable.from_arrays(
+            x=p["X"].to_numpy(), y=p["Y"].to_numpy(), z=p["Z"].to_numpy(), names=unit),
+        orientations=gp.data.OrientationsTable.initialize_empty(),
     )
+
+
+# %%
+# The frame puts the four elements into one group.
+
+# %%
+def build_frame(picks: pd.DataFrame) -> gp.data.StructuralFrame:
+    elements = [element(picks, unit) for unit in UNITS]
+    group = gp.data.StructuralGroup(
+        name="Stratigraphy", elements=elements,
+        structural_relation=gp.data.StackRelationType.ERODE)
+    return gp.data.StructuralFrame(structural_groups=[group],
+                                   color_gen=gp.data.ColorsGenerator())
+
+
+# %%
+# The model adds the dips. They are derived from the picks passed in, and from nothing
+# else, which matters for the blind-well test below.
+
+# %%
+def build_model(picks: pd.DataFrame, name: str) -> gp.data.GeoModel:
     model = gp.create_geomodel(project_name=name, extent=EXTENT, refinement=5,
-                               structural_frame=frame)
-    # dips derived from the picks given, nothing else
+                               structural_frame=build_frame(picks))
     cen, nor = three_point_dips(picks)
     gp.add_orientations(
         geo_model=model,
@@ -445,15 +463,12 @@ ax.scatter(chalk["X"], chalk["Y"], c=-chalk["Z"], cmap="viridis_r", s=60, zorder
            label="Top Chalk pick")
 for well, row in chalk.iterrows():
     ax.annotate(f"{well}\n{-row['Z']:.0f} m", (row["X"], row["Y"]),
-                textcoords="offset points",
-                xytext=(6, 6))
+                textcoords="offset points", xytext=(6, 6))
 ax.quiver(centroids[:, 0], centroids[:, 1], normals[:, 0], normals[:, 1],
           color="crimson",
           angles="xy", scale_units="xy", scale=normals[:, :2].max() / 700, width=0.004,
           label="dip direction (three-point)")
-ax.set_xlabel("X (m)")
-ax.set_ylabel("Y (m)")
-ax.set_aspect("equal")
+ax.set(xlabel="X (m)", ylabel="Y (m)", aspect="equal")
 ax.ticklabel_format(style="plain", useOffset=False)
 ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=3)
 plt.show()
@@ -575,12 +590,12 @@ pd.DataFrame(rows,
 # :ref:`sphx_glr_how_to_structures_g07_fault_throw.py`, and for faults in
 # general :ref:`sphx_glr_tutorials_first_steps_e05_adding_a_fault.py`.
 
-# %
+# %%
 # Built with
 # ^^^^^^^^^^
 # The package versions this page was generated with.
 
-# %
+# %%
 from importlib.metadata import PackageNotFoundError, version
 
 

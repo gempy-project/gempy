@@ -78,14 +78,8 @@ import gempy_viewer as gpv
 EXTENT = [0, 30000, 0, 12000, -6000, 0]
 
 
-def build_model(picks_df):
-    geo_model = gp.create_geomodel(
-        project_name="gravity_profile",
-        extent=EXTENT,
-        resolution=[60, 12, 30],
-        structural_frame=gp.data.StructuralFrame.initialize_default_structure(),
-    )
-    geo_model.structural_frame.structural_elements[0].name = "sediments"
+def add_picks(geo_model, picks_df):
+    """Add the picks as surface points, and one horizontal orientation at the top."""
     gp.add_surface_points(
         geo_model,
         x=picks_df["x"].to_numpy(), y=picks_df["y"].to_numpy(),
@@ -98,6 +92,22 @@ def build_model(picks_df):
         x=[top["x"]], y=[top["y"]], z=[top["z"]],
         elements_names=["sediments"], pole_vector=[[0, 0, 1]],
     )
+
+
+# %%
+# With the data step separate, ``build_model`` only sets up an empty model, fills it and
+# chooses the transform.
+
+# %%
+def build_model(picks_df):
+    geo_model = gp.create_geomodel(
+        project_name="gravity_profile",
+        extent=EXTENT,
+        resolution=[60, 12, 30],
+        structural_frame=gp.data.StructuralFrame.initialize_default_structure(),
+    )
+    geo_model.structural_frame.structural_elements[0].name = "sediments"
+    add_picks(geo_model, picks_df)
     geo_model.update_transform(gp.data.GlobalAnisotropy.NONE)
     return geo_model
 
@@ -136,34 +146,42 @@ def to_numpy(a):
     """Torch tensors (PYTORCH backend) and numpy arrays both end up as numpy."""
     return a.detach().cpu().numpy() if hasattr(a, "detach") else np.asarray(a)
 
+# %%
+# The first helper places the kernel and computes ``tz``. It also measures how far the
+# voxels reach from the stations.
 
-def forward(geo_model, stations_xyz, kernel_resolution=(40, 40, 30),
-            densities=(0.0, 0.35)):
-    gp.set_centered_grid(
-        geo_model.grid,
-        centers=stations_xyz,
-        resolution=np.array(kernel_resolution),
-        radius=RADIUS,
-    )
+# %%
+def centered_kernel(geo_model, stations_xyz, kernel_resolution):
+    """Set the centered grid and return ``tz``, its sideways reach and the gap below."""
+    gp.set_centered_grid(geo_model.grid, centers=stations_xyz,
+                         resolution=np.array(kernel_resolution), radius=RADIUS)
     kernel = geo_model.grid.centered_grid
     tz = gp.calculate_gravity_gradient(kernel)
-    # outer edge of the kernel in x, and top edge of the highest voxel below the station;
-    # the z voxel sizes are negative (the kernel points down), so the top edge is
-    # center - left edge
+    # outer edge of the kernel in x, and top edge of the highest voxel below the
+    # station; the z voxel sizes are negative (the kernel points down), so the top
+    # edge is center - left edge
     reach = (kernel.kernel_grid_centers[:, 0] + kernel.right_voxel_edges[:, 0]).max()
     gap = -np.max(kernel.kernel_grid_centers[:, 2] - kernel.left_voxel_edges[:, 2])
+    return tz, reach, gap
+
+
+# %%
+# The second one attaches the densities, computes the model and collects the results.
+
+# %%
+def forward(geo_model, stations_xyz, kernel_resolution=(40, 40, 30),
+            densities=(0.0, 0.35)):
+    tz, reach, gap = centered_kernel(geo_model, stations_xyz, kernel_resolution)
     tz_engine = tz
     if use_gpu:  # the densities live on the GPU, so the kernel must too
         tz_engine = torch.as_tensor(tz, dtype=torch.float64, device="cuda")
     geo_model.geophysics_input = gp.data.GeophysicsInput(
-        tz=tz_engine, densities=np.array(densities)
-    )
+        tz=tz_engine, densities=np.array(densities))
     geo_model.interpolation_options.mesh_extraction = False
     sol = gp.compute_model(geo_model, engine_config=engine_config)
-    n_stations = len(stations_xyz)
     ids = to_numpy(sol.octrees_output[0].outputs[-1].ids_geophysics_grid).astype(int)
-    return {"gravity": to_numpy(sol.gravity), "ids": ids.reshape(n_stations, -1),
-            "tz": tz, "reach": reach, "gap": gap}
+    return {"gravity": to_numpy(sol.gravity), "tz": tz, "reach": reach, "gap": gap,
+            "ids": ids.reshape(len(stations_xyz), -1)}
 
 
 # %%
@@ -223,9 +241,10 @@ picks_A.head()
 # %%
 stations = obs[["x", "y", "z"]].to_numpy()
 sigma = 0.2  # mGal, the stated measurement error
-print(
-    f"{len(obs)} stations, x = {stations[:, 0].min():.0f} to {stations[:, 0].max():.0f} m, "
-      f"observed range {obs['bouguer_mGal'].min():.1f} to {obs['bouguer_mGal'].max():.1f} mGal")
+print(f"{len(obs)} stations, x = {stations[:, 0].min():.0f} "
+      f"to {stations[:, 0].max():.0f} m, "
+      f"observed range {obs['bouguer_mGal'].min():.1f} "
+      f"to {obs['bouguer_mGal'].max():.1f} mGal")
 
 # %%
 # Forward-model both interpretations
@@ -312,8 +331,8 @@ extent = np.array(EXTENT).reshape(3, 2)
 margin = out_A["reach"]
 inside_x = (stations[:, 0] - extent[0, 0]).min(), (extent[0, 1] - stations[:, 0]).min()
 inside_y = (stations[:, 1] - extent[1, 0]).min(), (extent[1, 1] - stations[:, 1]).min()
-print(
-    f"kernel reach {margin:.0f} m ({margin / RADIUS[0]:.2f} x radius); smallest distance to the edge: "
+print(f"kernel reach {margin:.0f} m ({margin / RADIUS[0]:.2f} x radius); "
+      f"smallest distance to the edge: "
       f"x {min(inside_x):.0f} m, y {min(inside_y):.0f} m")
 assert min(inside_x + inside_y) >= margin
 
@@ -325,8 +344,8 @@ assert min(inside_x + inside_y) >= margin
 
 # %%
 gap = out_A["gap"]
-print(
-    f"the kernel starts {gap:.0f} m below each station ({gap / RADIUS[2]:.3f} x radius)")
+print(f"the kernel starts {gap:.0f} m below each station "
+      f"({gap / RADIUS[2]:.3f} x radius)")
 
 # %%
 # Rock in this layer is not counted. Here it does no harm, because the sediments have
@@ -346,6 +365,11 @@ print(
 model_B = build_model(picks_B)
 out_B = forward(model_B, stations)
 
+# %%
+# The offset and the statistics are computed the same way for both, so ``computed``
+# holds the profiles already shifted to the datum of the survey.
+
+# %%
 observed_g = obs["bouguer_mGal"].to_numpy()
 computed = {"A": -out_A["gravity"], "B": -out_B["gravity"]}
 residuals, rows = {}, []
@@ -445,9 +469,9 @@ print(f"absolute minus contrast: mean {diff.mean():.1f} mGal, "
 design = np.column_stack([np.ones(len(stations)), -S[:, 1]])
 (best_offset, best_contrast), *_ = np.linalg.lstsq(design, observed_g, rcond=None)
 fit_residual = observed_g - design @ np.array([best_offset, best_contrast])
-print(f"best basement contrast for A: {best_contrast:.2f} g/cm3 (started at 0.35)")
-print(f"RMS after the density fit: {np.sqrt(np.mean(fit_residual ** 2)):.2f} mGal "
-      f"(noise {sigma} mGal)")
+print(f"best basement contrast for A: {best_contrast:.2f} g/cm3 (started at 0.35)",
+      f"RMS after the density fit: {np.sqrt(np.mean(fit_residual ** 2)):.2f} mGal "
+      f"(noise {sigma} mGal)", sep="\n")
 
 # %%
 # The best contrast moves, but the residual stays several times the noise. A density change

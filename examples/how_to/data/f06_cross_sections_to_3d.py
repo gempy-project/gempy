@@ -188,14 +188,13 @@ for name, line in traces.items():
 
 # %%
 def place_on_traces(table, traces, distance_column="distance_m"):
-    """Add x and y columns: the map position of each row, along the trace of its section."""
+    """Add x and y columns: the map position of each row on the trace of its section."""
     table = table.copy()
     table["x"], table["y"] = np.nan, np.nan
     for name, line in traces.items():
         rows = table["section"] == name
-        points = shapely.line_interpolate_point(line,
-                                                table.loc[rows,
-                                                          distance_column].to_numpy())
+        distances = table.loc[rows, distance_column].to_numpy()
+        points = shapely.line_interpolate_point(line, distances)
         table.loc[rows, ["x", "y"]] = shapely.get_coordinates(points)
     return table
 
@@ -220,11 +219,11 @@ by_reversing = shapely.get_coordinates(shapely.line_interpolate_point(
     line.reverse(), distances))
 by_subtracting = shapely.get_coordinates(
     shapely.line_interpolate_point(line, line.length - distances))
-print("reverse() and length - distance agree:",
-      np.allclose(by_reversing, by_subtracting))
-print(f"Mean displacement of the uncorrected placement: "
+print(f"reverse() and length - distance agree: "
+      f"{np.allclose(by_reversing, by_subtracting)}",
+      f"Mean displacement of the uncorrected placement: "
       f"{np.hypot(*(uncorrected - by_reversing).T).mean():.0f} m "
-      f"(section length {line.length:.0f} m)")
+      f"(section length {line.length:.0f} m)", sep="\n")
 
 # %%
 # The points move by up to the whole length of the section (zero only at its middle),
@@ -247,13 +246,12 @@ for horizon, color in horizon_colors.items():
             ms=4, mew=0.5, zorder=3, label=f"{horizon} points")
 ax.plot(*crossing.coords[0], "k*", ms=14, zorder=4, label="crossing of A and B")
 ax.plot(*traces["B"].coords[1], "kD", ms=7, zorder=4, label="kink of B")
-ax.set_xlim(EXTENT[0], EXTENT[1])
-ax.set_ylim(EXTENT[2], EXTENT[3])
-ax.set_aspect("equal")
-ax.set_xlabel("x (east, m)")
-ax.set_ylabel("y (north, m)")
-ax.set_title("Section traces and digitised points on the map")
+# sphinx_gallery_start_ignore
+ax.set(xlim=EXTENT[:2], ylim=EXTENT[2:4], aspect="equal",
+       xlabel="x (east, m)", ylabel="y (north, m)",
+       title="Section traces and digitised points on the map")
 ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0));
+# sphinx_gallery_end_ignore
 
 # %%
 # Both horizons share their map positions, as they come from the same trace, and sit
@@ -277,7 +275,13 @@ ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0));
 
 # %%
 notes = pd.read_csv(OUT / "section_notes.csv")
-print(notes.to_string(index=False))
+notes
+
+# %%
+# The fitted slopes use two 400 m windows of H1, one for each paper dip, in the
+# order of the notes.
+
+# %%
 ve = float(notes.loc[0, "value"])
 paper = notes.loc[1:, "value"].to_numpy(dtype=float)
 converted = np.degrees(np.arctan(np.tan(np.radians(paper)) / ve))
@@ -286,9 +290,11 @@ slopes = []
 for lo, hi in ((600, 1000), (2150, 2550)):
     window = h1_b[h1_b["distance_m"].between(lo, hi)]
     slopes.append(np.polyfit(window["distance_m"], window["z"], 1)[0])
-print(f"Paper dips {paper} deg -> true apparent dips {np.round(converted, 1)} deg")
-print(
-    f"Apparent dips from the digitised points: {np.round(np.degrees(np.arctan(-np.array(slopes))), 1)} deg")
+from_points = np.degrees(np.arctan(-np.array(slopes)))
+pd.DataFrame({"paper dip (deg)": paper,
+              "true apparent dip (deg)": np.round(converted, 1),
+              "apparent dip from points (deg)": np.round(from_points, 1)},
+             index=["600 to 1000 m", "2150 to 2550 m"])
 
 # %%
 # The two agree to within about 2 degrees, the rounding of the protractor reading plus the
@@ -322,7 +328,7 @@ kink_distance = LineString(traces["B"].coords[:2]).length
 
 
 def apparent_slope(section, centre, lo=None, hi=None):
-    """Slope dz/d of H1 on one section, from a straight line fitted to points between lo and hi."""
+    """Slope dz/d of H1 on one section, fitted to the points between lo and hi."""
     pts = h1[h1["section"] == section]
     lo = centre - 200 if lo is None else lo
     hi = centre + 200 if hi is None else hi
@@ -331,6 +337,11 @@ def apparent_slope(section, centre, lo=None, hi=None):
     return slope, np.polyval([slope, intercept], centre), len(window)
 
 
+# %%
+# The cross product needs two directions lying in the surface. Each is the horizontal
+# direction of a trace at that place, with the fitted slope as its vertical part.
+
+# %%
 def direction_at(line, distance):
     """Unit horizontal direction (east, north) of a trace at a distance."""
     a, b = shapely.get_coordinates(shapely.line_interpolate_point(
@@ -339,25 +350,35 @@ def direction_at(line, distance):
 
 
 def dip_from_two_sections(u1, slope1, u2, slope2):
-    """True dip direction and dip (degrees) from two in-section directions of one plane."""
+    """True dip direction and dip (degrees) from two directions in one plane."""
     v1, v2 = np.r_[u1, slope1], np.r_[u2, slope2]
     normal = np.cross(v1, v2)
-    normal *= np.sign(normal[2])  # make it point up
+    # make the normal point up
+    normal *= np.sign(normal[2])
     return (np.degrees(np.arctan2(normal[0], normal[1])) % 360,
             np.degrees(np.arctan2(np.hypot(normal[0], normal[1]), normal[2])))
 
 
+# %%
+# The fits at the crossing give the apparent dip on each section, and the side of the
+# section it falls toward:
+
+# %%
 d_a = traces["A"].project(crossing)
 d_b = traces["B"].project(crossing)
 slope_a, z_a, n_a = apparent_slope("A", d_a)
 slope_b, z_b, n_b = apparent_slope("B", d_b, lo=kink_distance + 30)
-print(f"Crossing at x, y = {crossing.x:.0f}, {crossing.y:.0f} m; "
-      f"distance {d_a:.0f} m on A and {d_b:.0f} m on B")
-print(f"Apparent dip on A: {abs(np.degrees(np.arctan(-slope_a))):4.1f} deg toward "
-      f"{'the end' if slope_a < 0 else 'the start'} of the section (from {n_a} points)")
-print(f"Apparent dip on B: {abs(np.degrees(np.arctan(-slope_b))):4.1f} deg toward "
-      f"{'the end' if slope_b < 0 else 'the start'} of the section (from {n_b} points)")
+print(f"Crossing at x, y = {crossing.x:.0f}, {crossing.y:.0f} m")
+apparent = np.abs(np.degrees(np.arctan(-np.array([slope_a, slope_b]))))
+pd.DataFrame({"distance along section (m)": [round(d_a), round(d_b)],
+              "apparent dip (deg)": np.round(apparent, 1),
+              "toward": ["end" if m < 0 else "start" for m in (slope_a, slope_b)],
+              "points": [n_a, n_b]}, index=["section A", "section B"])
 
+# %%
+# Neither of these is the dip of the horizon. Combining the two gives it:
+
+# %%
 az_true, dip_true = dip_from_two_sections(
     direction_at(traces["A"], d_a), slope_a, direction_at(traces["B"], d_b), slope_b)
 print(f"True dip direction / dip at the crossing: {az_true:.0f} / {dip_true:.1f} deg")
@@ -379,15 +400,19 @@ def true_dip(x, y, e=1.0):
     """Dip direction and dip (degrees) of the synthetic H1, by finite differences."""
     fx = (true_h1(x + e, y) - true_h1(x - e, y)) / (2 * e)
     fy = (true_h1(x, y + e) - true_h1(x, y - e)) / (2 * e)
-    return np.degrees(np.arctan2(-fx, -fy)) % 360, np.degrees(np.arctan(
-        np.hypot(fx, fy)))
+    return (np.degrees(np.arctan2(-fx, -fy)) % 360,
+            np.degrees(np.arctan(np.hypot(fx, fy))))
 
 
+# %%
+# At the crossing, the dip recovered from the two sections and the dip of the truth
+# are:
+
+# %%
 az_ref, dip_ref = true_dip(crossing.x, crossing.y)
-pd.DataFrame(
-    {"dip direction (deg)": [az_true, az_ref], "dip (deg)": [dip_true, dip_ref]},
-    index=["from the two sections", "truth"],
-)
+pd.DataFrame({"dip direction (deg)": [az_true, az_ref],
+              "dip (deg)": [dip_true, dip_ref]},
+             index=["from the two sections", "truth"])
 
 # %%
 # Section A runs close to the strike of the surface, so it shows only a small apparent
@@ -411,11 +436,10 @@ az_kink, dip_kink = dip_from_two_sections(
     direction_at(traces["B"], kink_distance + 200), slope_b2)
 az_k_ref, dip_k_ref = true_dip(*kink_xy)
 print(f"Apparent dips on the two segments: {np.degrees(np.arctan(-slope_b1)):.1f} and "
-      f"{np.degrees(np.arctan(-slope_b2)):.1f} deg (they differ: each segment has its own angle "
-      f"with the dip direction)")
-print(
-    f"Dip direction / dip from B alone at the kink: {az_kink:.0f} / {dip_kink:.1f} deg; "
-      f"truth {az_k_ref:.0f} / {dip_k_ref:.1f} deg")
+      f"{np.degrees(np.arctan(-slope_b2)):.1f} deg (they differ: each segment has "
+      f"its own angle with the dip direction)",
+      f"Dip direction / dip from B alone at the kink: {az_kink:.0f} / "
+      f"{dip_kink:.1f} deg; truth {az_k_ref:.0f} / {dip_k_ref:.1f} deg", sep="\n")
 
 # %%
 # The estimate from this run may be close to the truth, but one noise draw says little.
@@ -424,39 +448,43 @@ print(
 # distance, the same as the synthetic table was made with).
 
 # %%
-B_line = traces["B"]
-draws = []
-for seed in range(200):
+def kink_dip_for_noise(seed):
+    """Dip direction and dip at the kink, from section B picked with new noise."""
     rng = np.random.default_rng(seed)
-    d_true = np.arange(0, B_line.length, 50.0)
-    xy = shapely.get_coordinates(shapely.line_interpolate_point(B_line, d_true))
+    d_true = np.arange(0, traces["B"].length, 50.0)
+    xy = shapely.get_coordinates(shapely.line_interpolate_point(traces["B"], d_true))
     z = true_h1(xy[:, 0], xy[:, 1]) + rng.normal(0, 5, len(d_true))
-    d = np.clip(d_true + rng.normal(0, 10, len(d_true)), 0, B_line.length)
+    d = np.clip(d_true + rng.normal(0, 10, len(d_true)), 0, traces["B"].length)
 
     def slope_between(lo, hi):
         keep = (d >= lo) & (d <= hi)
         return np.polyfit(d[keep], z[keep], 1)[0]
 
-    draws.append(dip_from_two_sections(
-        direction_at(B_line, kink_distance - 200),
+    return dip_from_two_sections(
+        direction_at(traces["B"], kink_distance - 200),
         slope_between(kink_distance - 400, kink_distance - 30),
-        direction_at(B_line, kink_distance + 200),
-        slope_between(kink_distance + 30, kink_distance + 400)))
-draws = np.array(draws)
-low, mid, high = np.percentile(draws[:, 0], [5, 50, 95])
-print(
-    f"Dip direction from the kink alone, 200 noise draws: 5 to 95 % range {low:.0f} to "
-      f"{high:.0f} deg, median {mid:.0f} deg; truth {az_k_ref:.0f} deg")
-low, mid, high = np.percentile(draws[:, 1], [5, 50, 95])
-print(f"Dip: 5 to 95 % range {low:.1f} to {high:.1f} deg, median {mid:.1f} deg; "
-      f"truth {dip_k_ref:.1f} deg")
+        direction_at(traces["B"], kink_distance + 200),
+        slope_between(kink_distance + 30, kink_distance + 400))
+
+
+# %%
+# The range between the 5th and 95th percentile of the 200 results shows how much the
+# estimate depends on the noise:
+
+# %%
+draws = np.array([kink_dip_for_noise(seed) for seed in range(200)])
+spread = pd.DataFrame(np.percentile(draws, [5, 50, 95], axis=0).T,
+                      columns=["5 %", "median", "95 %"],
+                      index=["dip direction (deg)", "dip (deg)"])
+spread["truth"] = [az_k_ref, dip_k_ref]
+spread.round(1)
 
 # %%
 # The spread is wide and the median is off the truth, so the page does not trust the
 # kink on its own. The model below places a second orientation at the kink with the dip
 # of the crossing, at the elevation of H1 read from section B. This assumes the dip
 # varies little over the roughly 220 m between the two places. That is not exact: the
-# truth differs by a few degrees in dip direction between them (printed above for the
+# truth differs by a few degrees in dip direction between them (shown above for the
 # crossing and the kink), and on real data it has to be a geological judgement.
 #
 # The model
@@ -472,7 +500,8 @@ print(f"Dip: 5 to 95 % range {low:.1f} to {high:.1f} deg, median {mid:.1f} deg; 
 gx = np.linspace(*EXTENT[:2], 401)
 zz = true_h1(*np.meshgrid(gx, gx))
 print(f"True H1 over the extent: {zz.min():.0f} to {zz.max():.0f} m; "
-      f"H2: {zz.min() - 250:.0f} to {zz.max() - 250:.0f} m; model z range {EXTENT[4]} to {EXTENT[5]} m")
+      f"H2: {zz.min() - 250:.0f} to {zz.max() - 250:.0f} m; "
+      f"model z range {EXTENT[4]} to {EXTENT[5]} m")
 
 # %%
 ordered = digitised.sort_values(["section", "horizon", "distance_m"])
@@ -480,6 +509,11 @@ ordered = digitised.sort_values(["section", "horizon", "distance_m"])
 thinned = ordered[ordered.groupby(["section", "horizon"]).cumcount() % 2 == 0]
 print(f"Surface points: {thinned['horizon'].value_counts().to_dict()}")
 
+# %%
+# Each horizon becomes one structural element, filled with its thinned points. The
+# orientation tables start empty, as the two orientations are added afterwards.
+
+# %%
 elements = [
     gp.data.StructuralElement(
         name=horizon,
@@ -491,6 +525,11 @@ elements = [
     )
     for horizon, pts in thinned.groupby("horizon")
 ]
+
+# %%
+# The elements go into the ``ERODE`` group, and the model is created on that frame.
+
+# %%
 frame = gp.data.StructuralFrame(
     structural_groups=[
         gp.data.StructuralGroup(
@@ -567,11 +606,12 @@ for ax, (label, (section, origin)) in zip(p2d.axes, windows.items()):
         ax.plot(d[keep], pts["z"][keep], "o", color="k", mfc=color, ms=6, mew=1,
                 zorder=5)
     ax.set_title(f"Section {label}")
-p2d.axes[0].plot([], [], "o", color="k", mfc=horizon_colors["H1"], ms=6,
-                 label="H1 digitised")
-p2d.axes[0].plot([], [], "o", color="k", mfc=horizon_colors["H2"], ms=6,
-                 label="H2 digitised")
+# sphinx_gallery_start_ignore
+for horizon, color in horizon_colors.items():
+    p2d.axes[0].plot([], [], "o", color="k", mfc=color, ms=6,
+                     label=f"{horizon} digitised")
 p2d.axes[0].legend(loc="lower left", frameon=True, facecolor="white", framealpha=1)
+# sphinx_gallery_end_ignore
 plt.show()
 
 # %%
@@ -600,6 +640,12 @@ modelled = griddata(vertices[:, :2], vertices[:, 2], (GX, GY), method="linear")
 difference = modelled - true_h1(GX, GY)
 valid = np.isfinite(difference)
 
+# %%
+# The error is summarised over the whole map, and separately inside and outside the
+# convex hull of the digitised points, which separates interpolation from
+# extrapolation.
+
+# %%
 data_xy = digitised[["x", "y"]].to_numpy()
 inside = Delaunay(data_xy).find_simplex(np.c_[GX.ravel(), GY.ravel()]).reshape(
     GX.shape) >= 0
@@ -609,11 +655,13 @@ def rms(values):
     return np.sqrt(np.mean(values ** 2))
 
 
-print(f"Cells with an H1 surface: {valid.mean():.0%} of the grid")
-print(f"RMS error, whole map:                {rms(difference[valid]):5.1f} m   "
-      f"(largest {np.abs(difference[valid]).max():.0f} m)")
-print(f"RMS error inside the data hull:      {rms(difference[valid & inside]):5.1f} m")
-print(f"RMS error outside the data hull:     {rms(difference[valid & ~inside]):5.1f} m")
+print(f"Cells with an H1 surface: {valid.mean():.0%} of the grid; "
+      f"largest error {np.abs(difference[valid]).max():.0f} m")
+regions = {"whole map": valid,
+           "inside the data hull": valid & inside,
+           "outside the data hull": valid & ~inside}
+pd.Series({name: rms(difference[cells]) for name, cells in regions.items()},
+          name="RMS error (m)").round(1)
 
 # %%
 fig, axs = plt.subplots(1, 2)
@@ -625,14 +673,13 @@ for name, line in traces.items():
     axs[0].plot(*np.array(line.coords).T, "k-", lw=2)
     axs[0].annotate(name, line.coords[0], xytext=(-12, 4), textcoords="offset points")
 axs[0].contour(GX, GY, inside, levels=[0.5], colors="k", linestyles="--", linewidths=1)
-axs[0].set_aspect("equal")
-axs[0].set_xlabel("x (east, m)")
-axs[0].set_ylabel("y (north, m)")
-axs[0].set_title("Error of H1 (dashed: data hull)")
 axs[1].hist(difference[valid], bins=50)
-axs[1].set_xlabel("modelled minus true H1 (m)")
-axs[1].set_ylabel("map cells")
-axs[1].set_title("Histogram of the error")
+# sphinx_gallery_start_ignore
+axs[0].set(aspect="equal", xlabel="x (east, m)", ylabel="y (north, m)",
+           title="Error of H1 (dashed: data hull)")
+axs[1].set(xlabel="modelled minus true H1 (m)", ylabel="map cells",
+           title="Histogram of the error")
+# sphinx_gallery_end_ignore
 plt.show()
 
 # %%

@@ -49,7 +49,8 @@ import gempy_viewer as gpv
 
 # %%
 csv_path = pooch.retrieve(
-    url="https://raw.githubusercontent.com/softwareunderground/subsurface/main/tests/data/borehole/kim_ready.csv",
+    url="https://raw.githubusercontent.com/softwareunderground/subsurface/"
+        "main/tests/data/borehole/kim_ready.csv",
     known_hash="a91445cb960526398e25d8c1d2ab3b3a32f7d35feaf33e18887629b242256ab6",
 )
 logs = pd.read_csv(csv_path)
@@ -72,11 +73,11 @@ logs[["name", "x", "y", "altitude", "top", "base", "formation"]].head(6)
 # %%
 rows_without_formation = logs["formation"].isna().sum()
 logs = logs[logs["formation"].notna()]
-print(f"rows without formation dropped: {rows_without_formation}")
 
 order = logs.groupby("formation")["top"].median().sort_values()
-print("formations by median depth of their top (m):")
-print(order.round(0).to_string())
+print(f"rows without formation dropped: {rows_without_formation}",
+      "formations by median depth of their top (m):",
+      order.round(0).to_string(), sep="\n")
 
 # %%
 # For each well we sort the rows by depth and test whether ``topo`` comes first.
@@ -84,13 +85,10 @@ print(order.round(0).to_string())
 # %%
 first_row = logs.sort_values(["name", "top"]).groupby("name")["formation"].first()
 inconsistent = first_row[first_row != "topo"].index.tolist()
-print("wells whose log order contradicts the others:", inconsistent)
-print(
-    logs[logs["name"].isin(inconsistent) & (logs["formation"] == "topo")][[
-        "name", "top", "altitude"]]
-    .round(0)
-    .to_string(index=False)
-)
+surface_rows = logs["name"].isin(inconsistent) & (logs["formation"] == "topo")
+print(f"wells whose log order contradicts the others: {inconsistent}",
+      logs[surface_rows][["name", "top", "altitude"]].round(0).to_string(index=False),
+      sep="\n")
 
 # %%
 # In both wells the ground surface is logged 1.7 to 1.8 km below the collar, so the depths
@@ -105,6 +103,7 @@ print(
 # the closing depth of a well, because the total depth of a hole is not a contact.
 
 # %%
+
 # top of each, shallow to deep
 HORIZONS = ["olcese", "vedder", "cretaceous", "basement"]
 # unit above each top
@@ -120,8 +119,7 @@ collar = good.groupby("name")[["x", "y", "altitude"]].first()
 # elevation of each top
 wells = collar.join(depth_of_top.rsub(collar["altitude"], axis=0))
 wells = wells.rename(columns=dict(zip(HORIZONS, LABELS)))
-print("wells per surface:")
-print(wells[LABELS].notna().sum().to_string())
+print("wells per surface:", wells[LABELS].notna().sum().to_string(), sep="\n")
 wells.head()
 
 # %%
@@ -161,6 +159,31 @@ engine_config = gp.data.GemPyEngineConfig(
 print("Engine:", "PyTorch on the GPU" if use_gpu else "NumPy on the CPU")
 
 
+# %%
+# The builder works in three steps. The first collects the contacts of the given wells as
+# points, one per well and horizon reached, each labelled with the unit above the top.
+
+# %%
+NAME_ID_MAP = {element: i + 1 for i, element in enumerate(ELEMENTS)}
+
+
+def contact_points(tops):
+    """x, y, z and unit name of every contact logged in a table of wells."""
+    xs, ys, zs, names = [], [], [], []
+    for element, label in zip(ELEMENTS, LABELS):
+        has_top = tops[label].notna()
+        xs += tops.loc[has_top, "x"].tolist()
+        ys += tops.loc[has_top, "y"].tolist()
+        zs += tops.loc[has_top, label].tolist()
+        names += [element] * int(has_top.sum())
+    return tuple(map(np.asarray, (xs, ys, zs, names)))
+
+
+# %%
+# The second fits the orientations to those points and to nothing else, which is what
+# keeps the held-out wells out of the dip data.
+
+# %%
 def plane_normal(xyz):
     """Upward unit normal of the least-squares plane z = a x + b y + c through xyz."""
     design = np.column_stack([xyz[:, 0], xyz[:, 1], np.ones(len(xyz))])
@@ -169,60 +192,78 @@ def plane_normal(xyz):
     return n / np.linalg.norm(n)
 
 
-def build_model(tops, range_=10.0, nugget=None, resolution=(50, 50, 40)):
-    """A GeoModel from a table of wells (columns x, y and one elevation per surface)."""
-    xs, ys, zs, names = [], [], [], []
-    for element, label in zip(ELEMENTS, LABELS):
-        has_top = tops[label].notna()
-        xs += tops.loc[has_top, "x"].tolist()
-        ys += tops.loc[has_top, "y"].tolist()
-        zs += tops.loc[has_top, label].tolist()
-        names += [element] * int(has_top.sum())
-    xs, ys, zs, names = map(np.asarray, (xs, ys, zs, names))
+# %%
+# Each unit gets one such plane.
 
-    name_id_map = {element: i + 1 for i, element in enumerate(ELEMENTS)}
-    points = gp.data.SurfacePointsTable.from_arrays(
-        x=xs, y=ys, z=zs, names=names, name_id_map=name_id_map,
-        nugget=None if nugget is None else np.full(len(xs), nugget),
-    )
-
+# %%
+def plane_orientations(xs, ys, zs, names):
+    """One orientation per unit: the plane fitted to its points, at their mean."""
     centre, normal = [], []
     for element in ELEMENTS:
         xyz = np.column_stack([xs, ys, zs])[names == element]
         centre.append(xyz.mean(axis=0))
         normal.append(plane_normal(xyz))
     centre, normal = np.array(centre), np.array(normal)
-    orientations = gp.data.OrientationsTable.from_arrays(
+    return gp.data.OrientationsTable.from_arrays(
         x=centre[:, 0], y=centre[:, 1], z=centre[:, 2],
         G_x=normal[:, 0], G_y=normal[:, 1], G_z=normal[:, 2],
-        names=ELEMENTS, name_id_map=name_id_map,
+        names=ELEMENTS, name_id_map=NAME_ID_MAP,
     )
 
-    frame = gp.data.StructuralFrame.from_data_tables(points, orientations)
-    model = gp.create_geomodel(
-        project_name="kim", extent=EXTENT, resolution=list(resolution), refinement=1,
-        structural_frame=frame,
-    )
+
+# %%
+# The settings for queries go on the finished model: the kernel range if one is given,
+# a large evaluation chunk size and no mesh extraction.
+
+# %%
+def set_query_options(model, range_):
+    """Kernel range (None keeps the default), large chunks and no meshes."""
     options = model.interpolation_options
     if range_ is not None:
         options.kernel_options.range = float(range_)
     options.evaluation_options.evaluation_chunk_size = 5_000_000
     options.evaluation_options.mesh_extraction = False
+
+
+# %%
+# The third step puts points and orientations into a model and applies those settings.
+# The nugget is left at GemPy's default unless one is given.
+
+# %%
+def build_model(tops, range_=10.0, nugget=None, resolution=(50, 50, 40)):
+    """A GeoModel from a table of wells (columns x, y and one elevation per surface)."""
+    xs, ys, zs, names = contact_points(tops)
+    points = gp.data.SurfacePointsTable.from_arrays(
+        x=xs, y=ys, z=zs, names=names, name_id_map=NAME_ID_MAP,
+        nugget=None if nugget is None else np.full(len(xs), nugget),
+    )
+    orientations = plane_orientations(xs, ys, zs, names)
+    frame = gp.data.StructuralFrame.from_data_tables(points, orientations)
+    model = gp.create_geomodel(
+        project_name="kim", extent=EXTENT, resolution=list(resolution), refinement=1,
+        structural_frame=frame,
+    )
+    set_query_options(model, range_)
     return model
 
 
+# %%
+# A model of all the wells with the default range shows what GemPy set up, and how
+# steep the fitted plane of each surface is.
+
+# %%
 model_default = build_model(wells, range_=None)
-print("GemPy's default kernel range:",
-      model_default.interpolation_options.kernel_options.range)
-print("surface points:", len(model_default.surface_points_copy.df), "| groups:",
-      [(
-          g.name, g.structural_relation.name)
-          for g in model_default.structural_frame.structural_groups])
-print("dip of the fitted plane of each surface (degrees):")
-for element, label in zip(ELEMENTS, LABELS):
-    has_top = wells[label].notna()
-    xyz = wells.loc[has_top, ["x", "y", label]].to_numpy()
-    print(f"  {label:15s}{np.degrees(np.arccos(plane_normal(xyz)[2])):5.1f}")
+groups = [(g.name, g.structural_relation.name)
+          for g in model_default.structural_frame.structural_groups]
+print(f"GemPy's default kernel range: "
+      f"{model_default.interpolation_options.kernel_options.range}",
+      f"surface points: {len(model_default.surface_points_copy.df)} | groups: {groups}",
+      sep="\n")
+dips = {}
+for label in LABELS:
+    xyz = wells.loc[wells[label].notna(), ["x", "y", label]].to_numpy()
+    dips[label] = np.degrees(np.arccos(plane_normal(xyz)[2]))
+pd.Series(dips, name="dip of the fitted plane (degrees)").round(1)
 
 # %%
 # The fitted planes dip about 6 degrees. Over 50 km that is an elevation change of more
@@ -250,29 +291,47 @@ for element, label in zip(ELEMENTS, LABELS):
 SAMPLE_STEP = 5.0
 
 
-def predict_contacts(model, held_out):
-    """Predicted elevation of each surface in each well of `held_out` (NaN if not found)."""
+def query_lines(held_out):
+    """Points every SAMPLE_STEP down each well, from the ground to the model base."""
     lines = {}
     for name, w in held_out.iterrows():
         z = np.arange(w["altitude"], EXTENT[4], -SAMPLE_STEP)
-        lines[name] = np.column_stack([np.full_like(z, w["x"]), np.full_like(z, w["y"]),
-                                       z])
+        x, y = np.full_like(z, w["x"]), np.full_like(z, w["y"])
+        lines[name] = np.column_stack([x, y, z])
+    return lines
+
+
+# %%
+# The unit ids read back along a line are then scanned from the top down, once for each
+# horizon.
+
+# %%
+def contacts_on_line(line_ids, z):
+    """Elevation where the unit ids along one line first pass below each horizon."""
+    line_ids = np.rint(line_ids).astype(int)
+    found = []
+    for k in range(1, len(HORIZONS) + 1):
+        deeper = np.flatnonzero(line_ids > k)
+        found.append(
+            0.5 * (z[deeper[0]] + z[deeper[0] - 1]) if len(deeper) and deeper[0] > 0
+            else np.nan
+        )
+    return found
+
+
+# %%
+# ``predict_contacts`` puts the two together: it computes the model on the lines of all
+# held-out wells at once and reads the contacts off each line.
+
+# %%
+def predict_contacts(model, held_out):
+    """Predicted elevation of each surface per well of `held_out` (NaN if not found)."""
+    lines = query_lines(held_out)
     gp.set_custom_grid(model.grid, lines, reset=True)
     gp.compute_model(model, engine_config)
     ids = model.grid.custom_grid.split(model.solutions.raw_arrays.custom)
-
-    predicted = {}
-    for name, line_ids in ids.items():
-        line_ids = np.rint(line_ids).astype(int)
-        z = lines[name][:, 2]
-        found = []
-        for k in range(1, len(HORIZONS) + 1):
-            deeper = np.flatnonzero(line_ids > k)
-            found.append(
-                0.5 * (z[deeper[0]] + z[deeper[0] - 1]) if len(deeper) and deeper[0] > 0
-                else np.nan
-            )
-        predicted[name] = found
+    predicted = {name: contacts_on_line(line_ids, lines[name][:, 2])
+                 for name, line_ids in ids.items()}
     return pd.DataFrame(predicted, index=LABELS).T
 
 
@@ -284,8 +343,8 @@ def predict_contacts(model, held_out):
 # %%
 t0 = time.perf_counter()
 demo = predict_contacts(build_model(wells.iloc[10:]), wells.iloc[:10])
-print(
-    f"build the model from 57 wells and predict 10 others: {time.perf_counter() - t0:.1f} s")
+seconds = time.perf_counter() - t0
+print(f"build the model from 57 wells and predict 10 others: {seconds:.1f} s")
 demo.head(3).round(0)
 
 # %%
@@ -303,32 +362,44 @@ folds = np.array_split(rng.permutation(wells.index.to_numpy()), 5)
 print("fold sizes:", [len(f) for f in folds])
 
 
+# %%
+# Each prediction is stored with what helps to read its error: the distance to the
+# nearest training well, and whether the well lies outside the hull of the training wells.
+
+# %%
+def fold_prediction(held, range_, nugget):
+    """Predict the wells in `held` from a model of all the other wells."""
+    test = wells.loc[held]
+    train = wells.drop(index=held)
+    predicted = predict_contacts(build_model(train, range_, nugget), test)
+    train_xy, test_xy = train[["x", "y"]].to_numpy(), test[["x", "y"]].to_numpy()
+    distance, _ = cKDTree(train_xy).query(test_xy)
+    outside = Delaunay(train_xy).find_simplex(test_xy) < 0
+    return test, predicted, {"distance_m": distance, "outside_hull": outside}
+
+
+def rms(values):
+    return float(np.sqrt(np.mean(np.square(values))))
+
+
+# %%
+# ``cross_validate`` runs every fold and stacks one row per well and logged surface.
+
+# %%
 def cross_validate(folds, range_=10.0, nugget=None):
     """Held-out prediction of every well. One row per well and surface."""
     out = []
     for i, held in enumerate(folds):
-        test = wells.loc[held]
-        train = wells.drop(index=held)
-        predicted = predict_contacts(build_model(train, range_, nugget), test)
-        train_xy, test_xy = train[["x", "y"]].to_numpy(), test[["x", "y"]].to_numpy()
-        distance, _ = cKDTree(train_xy).query(test_xy)
-        outside = Delaunay(train_xy).find_simplex(test_xy) < 0
+        test, predicted, context = fold_prediction(held, range_, nugget)
         for label in LABELS:
             frame = pd.DataFrame({
                 "fold": i, "well": test.index, "surface": label,
                 "x": test["x"].to_numpy(), "y": test["y"].to_numpy(),
                 "logged": test[label].to_numpy(),
-                "predicted": predicted.loc[test.index, label].to_numpy(),
-                "distance_m": distance, "outside_hull": outside,
-            })
+                "predicted": predicted.loc[test.index, label].to_numpy(), **context})
             out.append(frame[frame["logged"].notna()])
     result = pd.concat(out, ignore_index=True)
-    result["misfit"] = result["predicted"] - result["logged"]
-    return result
-
-
-def rms(values):
-    return float(np.sqrt(np.mean(np.square(values))))
+    return result.assign(misfit=result["predicted"] - result["logged"])
 
 
 # %%
@@ -345,14 +416,14 @@ sweep = {}
 t0 = time.perf_counter()
 for r in (1.7, 10.0, 30.0):
     sweep[r] = cross_validate(folds, range_=r)
-print(f"3 ranges x 5 folds: {time.perf_counter() - t0:.0f} s")
+seconds = time.perf_counter() - t0
 
 table = pd.DataFrame(
     {r: res.groupby("surface")["misfit"].apply(rms) for r, res in sweep.items()}
 ).loc[LABELS]
 table.columns.name = "kernel range"
-print("held-out RMS misfit in metres:")
-print(table.round(0).astype(int).to_string())
+print(f"3 ranges x 5 folds: {seconds:.0f} s", "held-out RMS misfit in metres:",
+      table.round(0).astype(int).to_string(), sep="\n")
 
 # %%
 # At the default range of 1.7 the top of the Vedder is off by 349 m RMS; at a range of
@@ -382,8 +453,9 @@ train0 = wells.drop(index=folds[0])
 in_sample_wells = train0.iloc[:14]
 in_sample = predict_contacts(build_model(train0, BEST), in_sample_wells)
 in_misfit = (in_sample - in_sample_wells[LABELS]).stack()
-print("in-sample RMS misfit of 14 training wells, default nugget (m):")
-print(in_misfit.groupby(level=1).apply(rms).reindex(LABELS).round(0).to_string())
+print("in-sample RMS misfit of 14 training wells, default nugget (m):",
+      in_misfit.groupby(level=1).apply(rms).reindex(LABELS).round(0).to_string(),
+      sep="\n")
 
 # %%
 # These are not near zero. It is tempting to suspect the code that turns the computed
@@ -400,8 +472,9 @@ print(in_misfit.groupby(level=1).apply(rms).reindex(LABELS).round(0).to_string()
 # %%
 in_tiny = predict_contacts(build_model(train0, BEST, nugget=1e-12), in_sample_wells)
 in_tiny_misfit = (in_tiny - in_sample_wells[LABELS]).stack()
-print("in-sample RMS misfit, surface-point nugget 1e-12 (m):")
-print(in_tiny_misfit.groupby(level=1).apply(rms).reindex(LABELS).round(1).to_string())
+print("in-sample RMS misfit, surface-point nugget 1e-12 (m):",
+      in_tiny_misfit.groupby(level=1).apply(rms).reindex(LABELS).round(1).to_string(),
+      sep="\n")
 
 # %%
 # Top of the Olcese and of the basement are reproduced to about 1.5 m RMS. Two surfaces keep
@@ -409,8 +482,7 @@ print(in_tiny_misfit.groupby(level=1).apply(rms).reindex(LABELS).round(1).to_str
 
 # %%
 big = in_tiny_misfit[in_tiny_misfit.abs() > 20].round(0)
-print("in-sample misfits above 20 m at nugget 1e-12:")
-print(big.to_string())
+print("in-sample misfits above 20 m at nugget 1e-12:", big.to_string(), sep="\n")
 
 # %%
 # We did not trace why these wells stay off. It is probably that a neighbouring well
@@ -426,8 +498,8 @@ for n in (1e-12,):
     nugget_table[n] = res.groupby("surface")["misfit"].apply(rms)
 nugget_table = pd.DataFrame(nugget_table).loc[LABELS]
 nugget_table.columns.name = "nugget"
-print("held-out RMS misfit in metres, range 10:")
-print(nugget_table.round(0).astype(int).to_string())
+print("held-out RMS misfit in metres, range 10:",
+      nugget_table.round(0).astype(int).to_string(), sep="\n")
 
 # %%
 # The held-out error is 8 to 15 times larger at a nugget of 1e-12, while the in-sample
@@ -487,6 +559,10 @@ all_xy = wells[["x", "y"]].to_numpy()
 hull = ConvexHull(all_xy)
 hull_ring = np.append(hull.vertices, hull.vertices[0])
 
+# %%
+# The names on the map are the five worst wells of the table above.
+
+# %%
 fig, ax = plt.subplots()
 ax.plot(all_xy[hull_ring, 0] / 1e3, all_xy[hull_ring, 1] / 1e3, ":", color="0.4")
 ax.scatter(all_xy[:, 0] / 1e3, all_xy[:, 1] / 1e3, s=4, color="0.5")
@@ -498,11 +574,9 @@ sc = ax.scatter(
 for _, row in worst.iterrows():
     ax.annotate(row["well"], (row["x"] / 1e3, row["y"] / 1e3), xytext=(5, -10),
                 textcoords="offset points")
-ax.set_aspect("equal")
+ax.set(aspect="equal", xlabel="x (km)", ylabel="y (km)",
+       title="Held-out misfit at the top of the Vedder")
 fig.colorbar(sc, label="held-out misfit, top Vedder (m)")
-ax.set_xlabel("x (km)")
-ax.set_ylabel("y (km)")
-ax.set_title("Held-out misfit at the top of the Vedder")
 plt.show()
 
 # %%
@@ -519,17 +593,22 @@ plt.show()
 
 # %%
 n_out = int(vedder["outside_hull"].sum())
-print(
-    f"top Vedder wells outside the hull of their fold's training wells: {n_out} of {len(vedder)}")
-print("mean absolute misfit (m), inside / outside the hull:",
-      vedder.groupby("outside_hull")["abs_misfit"].mean().round(0).to_dict())
+by_hull = vedder.groupby("outside_hull")["abs_misfit"].mean().round(0).to_dict()
+print("top Vedder wells outside the hull of their fold's training wells: "
+      f"{n_out} of {len(vedder)}",
+      f"mean absolute misfit (m), inside / outside the hull: {by_hull}", sep="\n")
+
+# %%
+# The same question for distance, using every held-out contact of all four surfaces.
+
+# %%
 distance_bins = pd.cut(held_out["distance_m"] / 1e3, [0, 2.5, 5, 10, 25])
-print(
-    "contacts and median absolute misfit (m) by distance to the nearest training well (km):")
-print(held_out.groupby(distance_bins, observed=True)["misfit"].agg(
-    n="size", median_abs=lambda m: np.abs(m).median()).round(0).to_string())
-print("wells beyond 10 km:", held_out[held_out["distance_m"] > 10_000][
-    "well"].nunique())
+by_distance = held_out.groupby(distance_bins, observed=True)["misfit"].agg(
+    n="size", median_abs=lambda m: np.abs(m).median())
+far_wells = held_out[held_out["distance_m"] > 10_000]["well"].nunique()
+print("contacts and median absolute misfit (m) by distance to the nearest "
+      "training well (km):",
+      by_distance.round(0).to_string(), f"wells beyond 10 km: {far_wells}", sep="\n")
 
 # %%
 # The worst wells are not all far from the data. Two of the five lie outside the hull of
@@ -557,6 +636,11 @@ final = build_model(wells, BEST)
 gp.compute_model(final, engine_config)
 print(f"dense computation: {time.perf_counter() - t0:.1f} s")
 
+# %%
+# The plane is the row of grid cells that holds the median y. ``plot_2d`` draws the
+# units there, and the wells are added to its axes by hand.
+
+# %%
 y_mid = float(wells["y"].median())
 cell = int(np.clip((y_mid - EXTENT[2]) / (EXTENT[3] - EXTENT[2]) * 50, 0, 49))
 y_plane = EXTENT[2] + (cell + 0.5) * (EXTENT[3] - EXTENT[2]) / 50
@@ -599,10 +683,11 @@ compare = pd.DataFrame({
     "random folds": held_out.groupby("surface")["misfit"].apply(rms),
     "x bands": blocked.groupby("surface")["misfit"].apply(rms),
 }).loc[LABELS]
-print("held-out RMS misfit in metres, range 10:")
-print(compare.round(0).astype(int).to_string())
-print("mean distance to the nearest training well (km): random folds %.1f, x bands %.1f"
-      % (held_out["distance_m"].mean() / 1e3, blocked["distance_m"].mean() / 1e3))
+distances = (held_out["distance_m"].mean() / 1e3, blocked["distance_m"].mean() / 1e3)
+print("held-out RMS misfit in metres, range 10:",
+      compare.round(0).astype(int).to_string(),
+      "mean distance to the nearest training well (km): "
+      "random folds %.1f, x bands %.1f" % distances, sep="\n")
 
 # %%
 # The bands are not a harder test here: the error is the same or smaller than with random
@@ -622,8 +707,9 @@ print("mean distance to the nearest training well (km): random folds %.1f, x ban
 workdir = Path(tempfile.mkdtemp(prefix="gempy_cv_")).resolve()
 csv_out = workdir / "held_out_misfit.csv"
 held_out.round(1).to_csv(csv_out, index=False)
-print(csv_out.name, f"{csv_out.stat().st_size / 1024:.0f} KiB,", len(held_out), "rows")
-print(pd.read_csv(csv_out).head(3).to_string(index=False))
+size_kib = csv_out.stat().st_size / 1024
+print(f"{csv_out.name} {size_kib:.0f} KiB, {len(held_out)} rows",
+      pd.read_csv(csv_out).head(3).to_string(index=False), sep="\n")
 
 # %%
 csv_out.unlink()

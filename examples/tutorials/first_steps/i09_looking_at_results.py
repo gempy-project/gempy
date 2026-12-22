@@ -61,6 +61,11 @@ for name, z_mid in [("Sandstone", 700), ("Siltstone", 450), ("Limestone", 200)]:
     ys += list(xy[:, 1].astype(float))
     zs += list(plane_z(z_mid))
 
+# %%
+# The lists become the two input tables, one with all the surface points and one with
+# the orientations, and together they form the structural frame.
+
+# %%
 surface_points = gp.data.SurfacePointsTable.from_arrays(
     x=np.array(xs), y=np.array(ys), z=np.array(zs), names=names,
 )
@@ -268,6 +273,7 @@ plt.close(plot.fig)
 # nothing has been rendered yet:
 
 # %%
+
 # PyVista puts relative paths under pyvista.FIGURE_PATH if set
 png_3d = Path("looking_at_results_3d.png").resolve()
 

@@ -69,16 +69,26 @@ import gempy_viewer as gpv
 # %%
 BASE_URL = ("https://raw.githubusercontent.com/cgre-aachen/gempy_data/master/"
             "data/input_data/turner_syncline/")
-FILES = {
-    "contacts_clean.csv": "sha256:19b4dfc953c58519870bc07c8061b6217761a3dc0d4f3522e1266c1e730abcc9",
-    "orientations_clean.csv": "sha256:f887042204e5b784a2a9c626345faaff7bda86350825625bf8954033fe872e5b",
-    "all_sorts_clean.csv": "sha256:27eb6d99d7edd679d1b7cb41386f528592961af6fd144a28e68a1e85cc281fe1",
-    "dtm_rp.tif": "sha256:41b797be1e014cfe97e831f5fb8ca5ae01a7789d30b72929965be5ba7331c2ae",
+SHA256 = {
+    "contacts_clean.csv":
+        "19b4dfc953c58519870bc07c8061b6217761a3dc0d4f3522e1266c1e730abcc9",
+    "orientations_clean.csv":
+        "f887042204e5b784a2a9c626345faaff7bda86350825625bf8954033fe872e5b",
+    "all_sorts_clean.csv":
+        "27eb6d99d7edd679d1b7cb41386f528592961af6fd144a28e68a1e85cc281fe1",
+    "dtm_rp.tif":
+        "41b797be1e014cfe97e831f5fb8ca5ae01a7789d30b72929965be5ba7331c2ae",
 }
+
+# %%
+# The download goes into the temporary folder. The orientations and contacts are read
+# straight away; the DEM and the stratigraphic order are opened further down.
+
+# %%
 data_dir = Path(tempfile.mkdtemp(prefix="turner_")).resolve()
-paths = {name: pooch.retrieve(BASE_URL + name, known_hash=known_hash,
+paths = {name: pooch.retrieve(BASE_URL + name, known_hash=f"sha256:{digest}",
                               fname=name, path=data_dir)
-         for name, known_hash in FILES.items()}
+         for name, digest in SHA256.items()}
 
 contacts = pd.read_csv(paths["contacts_clean.csv"], index_col=0)
 orientations = pd.read_csv(paths["orientations_clean.csv"])
@@ -96,17 +106,24 @@ contacts.head()
 
 # %%
 dem = rasterio.open(paths["dtm_rp.tif"])
-print("CRS:        ", dem.crs)
-print("bounds:     ", tuple(round(b, 1) for b in dem.bounds))
-print("cell size:  ", dem.res)
-print("shape:      ", dem.shape, "(rows, columns)")
-print("nodata:     ", dem.nodata)
+pd.Series({
+    "CRS": str(dem.crs),
+    "bounds": tuple(round(b, 1) for b in dem.bounds),
+    "cell size": dem.res,
+    "shape (rows, columns)": dem.shape,
+    "nodata": str(dem.nodata),
+}, name="DEM file")
 
+# %%
+# Then the values themselves, with and without the mask.
+
+# %%
 band = dem.read(1, masked=True)
-print("no-data cells:", int(band.mask.sum()),
-      "| columns containing them:", np.unique(np.where(band.mask)[1]))
-print(f"valid elevation range: {band.min():.0f} to {band.max():.0f} m")
-print("unmasked minimum would be:", dem.read(1).min())
+print(f"no-data cells: {int(band.mask.sum())} "
+      f"| columns containing them: {np.unique(np.where(band.mask)[1])}",
+      f"valid elevation range: {band.min():.0f} to {band.max():.0f} m",
+      f"unmasked minimum would be: {dem.read(1).min()!s}",
+      sep="\n")
 
 # %%
 # The DEM is in EPSG:28350 (GDA94 / MGA zone 50), the same system as the contacts, so no
@@ -128,6 +145,12 @@ order = [
     "Mount_McRae_Shale_and_Mount_Sylvia_Formation", "Wittenoom_Formation",
     "Marra_Mamba_Iron_Formation", "Jeerinah_Formation", "Bunjinah_Formation",
 ]
+
+# %%
+# ``order`` lists the formations from youngest to oldest. Each gets a colour and a
+# shorter legend label.
+
+# %%
 def short(name):
     """Legend label: underscores to spaces, long names abbreviated."""
     return (name.replace("_and_Mount_Sylvia_Formation", "").replace("_Formation", " Fm")
@@ -136,6 +159,10 @@ def short(name):
 
 colour_of = {name: plt.get_cmap("tab10")(i) for i, name in enumerate(order)}
 
+# %%
+# The hillshade goes underneath and each formation is drawn as its own set of dots.
+
+# %%
 fig, ax = plt.subplots()
 ax.imshow(hillshade, extent=extent_2d, cmap="gray", origin="upper")
 for name in order:
@@ -163,8 +190,8 @@ xy = contacts[["X", "Y"]].to_numpy()
 z_delivered = contacts["Z"].to_numpy()
 
 z_nearest = np.array([v[0] for v in dem.sample(xy, masked=True)], dtype=float)
-print("points on no-data cells:", int(np.isnan(z_nearest).sum()))
-print("max |nearest cell - delivered Z|:", np.abs(z_nearest - z_delivered).max(), "m")
+print(f"points on no-data cells: {int(np.isnan(z_nearest).sum())}\n"
+      f"max |nearest cell - delivered Z|: {np.abs(z_nearest - z_delivered).max()} m")
 
 # %%
 # The difference is 0 m: map2loop sampled this same DEM by nearest cell, so the delivered
@@ -190,13 +217,16 @@ def bilinear(points_xy: np.ndarray, fallback: np.ndarray) -> np.ndarray:
     return np.where(np.isnan(z), fallback, z)
 
 
+# %%
+# Both readings are now compared at every contact.
+
+# %%
 z_bilinear = bilinear(xy, z_nearest)
 undefined = np.isnan(interp(np.column_stack([xy[:, 1], xy[:, 0]])))
-print("points outside the cell-centre grid or next to no-data (kept nearest):",
-      int(undefined.sum()))
-
 diff = np.abs(z_bilinear - z_nearest)
-print(f"|bilinear - nearest|: median {np.median(diff):.1f} m, "
+print("points outside the cell-centre grid or next to no-data (kept nearest): "
+      f"{int(undefined.sum())}\n"
+      f"|bilinear - nearest|: median {np.median(diff):.1f} m, "
       f"P90 {np.percentile(diff, 90):.1f} m, max {diff.max():.1f} m")
 
 # %%
@@ -234,9 +264,9 @@ contacts["Z"] = z_bilinear
 # overturned beds.
 
 # %%
-print("azimuth range:", orientations["azimuth"].min(), "to",
-      orientations["azimuth"].max())
-print("dip range:    ", orientations["dip"].min(), "to", orientations["dip"].max())
+print(f"azimuth range: {orientations['azimuth'].min()} to "
+      f"{orientations['azimuth'].max()}\n"
+      f"dip range: {orientations['dip'].min()} to {orientations['dip'].max()}")
 orientations.head()
 
 # %%
@@ -412,9 +442,13 @@ changes = np.array([len(np.unique(map_units[idx])) > 1 for idx in neighbours])
 print(f"contacts with a modelled unit change within 480 m: {changes.mean():.0%} "
       f"({changes.sum()} of {len(changes)})")
 
+# %%
+# The same share, formation by formation.
+
+# %%
 by_formation = pd.Series(changes,
                          index=contacts["formation"].values).groupby(level=0).mean()
-print(by_formation.reindex(order).round(2).to_string())
+by_formation.reindex(order).round(2).to_frame("share reproduced")
 
 # %%
 # Most of the contacts are reproduced. The check is lenient on purpose: it only asks for

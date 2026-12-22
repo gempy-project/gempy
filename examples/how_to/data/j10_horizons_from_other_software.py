@@ -123,9 +123,9 @@ rows = [f"{x:.2f} {y:.2f} {z:.2f}" for x, y, z in
     + "\n")
 # sphinx_gallery_end_ignore
 
-print(f"Files are in a temporary folder: {OUT.name}")
-for p in sorted(OUT.iterdir()):
-    print(f"  {p.name}: {p.stat().st_size / 1e6:.1f} MB")
+print(f"Files are in a temporary folder: {OUT.name}",
+      *[f"  {p.name}: {p.stat().st_size / 1e6:.1f} MB" for p in sorted(OUT.iterdir())],
+      sep="\n")
 
 # %%
 # Read the TSurf
@@ -138,11 +138,10 @@ for p in sorted(OUT.iterdir()):
 ts_path = OUT / "top_reservoir.ts"
 with open(ts_path) as f:
     head = [next(f).strip() for _ in range(14)]
-print("\n".join(head))
 # Older exports often have no ZPOSITIVE line; the default is then elevation.
 zpositive = next((line for line in head if line.startswith("ZPOSITIVE")),
                  "ZPOSITIVE Elevation").split()[1]
-print("\nz is positive:", zpositive)
+print("\n".join(head), f"\nz is positive: {zpositive}", sep="\n")
 
 # %%
 # ``subsurface`` reads the vertices and triangles. It parses the header but does **not**
@@ -158,12 +157,11 @@ with open(ts_path) as f:
     unstruct = MX_stream_to_unstruc(f)[0]
 vertices = np.asarray(unstruct.vertex, dtype=float).copy()
 triangles = np.asarray(unstruct.cells)
-print(f"{len(vertices)} vertices, {len(triangles)} triangles")
-
 if zpositive.lower() == "depth":
     vertices[:, 2] *= -1
 top_dense = pd.DataFrame(vertices, columns=["X", "Y", "Z"])
-print(top_dense["Z"].describe()[["min", "max"]].round(1).to_dict())
+print(f"{len(vertices)} vertices, {len(triangles)} triangles",
+      top_dense["Z"].describe()[["min", "max"]].round(1).to_dict(), sep="\n")
 
 # %%
 # Read the XYZ file
@@ -175,8 +173,8 @@ print(top_dense["Z"].describe()[["min", "max"]].round(1).to_dict())
 # %%
 base_dense = pd.read_csv(OUT / "base_reservoir.xyz", sep=r"\s+", comment="#",
                          names=["X", "Y", "Z"])
-print(f"{len(base_dense)} points")
-print(base_dense["Z"].describe()[["min", "max"]].round(1).to_dict())
+print(f"{len(base_dense)} points",
+      base_dense["Z"].describe()[["min", "max"]].round(1).to_dict(), sep="\n")
 
 # %%
 # A quality-control map
@@ -221,8 +219,8 @@ def remove_busts(df, radius=100.0, threshold=20.0):
 
 top_dense, n_top = remove_busts(top_dense)
 base_dense, n_base = remove_busts(base_dense)
-print(f"busts removed: Top {n_top}, Base {n_base}")
-print(f"points left: Top {len(top_dense)}, Base {len(base_dense)}")
+print(f"busts removed: Top {n_top}, Base {n_base}",
+      f"points left: Top {len(top_dense)}, Base {len(base_dense)}", sep="\n")
 
 # %%
 # Why not use all the points
@@ -238,9 +236,24 @@ n = len(base_dense)
 print(f"n = {n}: n**2 = {n ** 2:.1e} entries, {n ** 2 * 8 / 1e9:.0f} GB in float64")
 
 # %%
-# To see the growth, the next cell models one horizon from a thin and a thicker random
+# To see the growth, the next cells model one horizon from a thin and a thicker random
 # subset (100 and 400 points) at octree refinement 2 and times the computation. Larger
 # cases are not run on this page. The helper ``one_horizon`` is reused below.
+
+# %%
+def horizon_element(x, y, z):
+    """One element from the points, with a single flat orientation above it."""
+    return gp.data.StructuralElement(
+        name="H", color="#2a9d8f",
+        surface_points=gp.data.SurfacePointsTable.from_arrays(x=x, y=y, z=z, names="H"),
+        orientations=gp.data.OrientationsTable.from_arrays(
+            x=np.array([458750.]), y=np.array([6783000.]), z=np.array([-1750.]),
+            G_x=np.array([0.]), G_y=np.array([0.]), G_z=np.array([1.]), names=["H"]))
+
+
+# %%
+# Each call builds a new model around that element. The clock covers
+# ``compute_model`` only, not the setup.
 
 # %%
 engine_config = gp.data.GemPyEngineConfig(
@@ -248,15 +261,9 @@ engine_config = gp.data.GemPyEngineConfig(
 
 
 def one_horizon(x, y, z):
-    elem = gp.data.StructuralElement(
-        name="H", color="#2a9d8f",
-        surface_points=gp.data.SurfacePointsTable.from_arrays(x=x, y=y, z=z, names="H"),
-        orientations=gp.data.OrientationsTable.from_arrays(
-            x=np.array([458750.]), y=np.array([6783000.]), z=np.array([-1750.]),
-            G_x=np.array([0.]), G_y=np.array([0.]), G_z=np.array([1.]), names=["H"]))
     frame = gp.data.StructuralFrame(
         structural_groups=[gp.data.StructuralGroup(
-            name="G", elements=[elem],
+            name="G", elements=[horizon_element(x, y, z)],
             structural_relation=gp.data.StackRelationType.ERODE)],
         color_gen=gp.data.ColorsGenerator())
     model = gp.create_geomodel(project_name="timing", extent=EXTENT, refinement=2,
@@ -266,6 +273,10 @@ def one_horizon(x, y, z):
     return time.perf_counter() - t0
 
 
+# %%
+# The same random generator draws both subsets, the small one first.
+
+# %%
 sub_rng = np.random.default_rng(0)
 times = {}
 for n_pts in (100, 400):
@@ -273,8 +284,8 @@ for n_pts in (100, 400):
     sub = base_dense.iloc[pick]
     dt = one_horizon(sub["X"].to_numpy(), sub["Y"].to_numpy(), sub["Z"].to_numpy())
     times[n_pts] = dt
-    print(f"{n_pts:4d} points: {dt:5.1f} s")
 print(f"ratio: {times[400] / times[100]:.1f}x for 4x the points")
+pd.Series(times, name="time (s)").rename_axis("points").round(1)
 
 # %%
 # Four times the points cost about three to six times the time, depending on load. That is faster than linear, but
@@ -309,8 +320,8 @@ def thin(df, d, xmin=EXTENT[0], ymin=EXTENT[2]):
 
 thinned = {d: {"Top": thin(top_dense, d), "Base": thin(base_dense, d)}
            for d in (500, 250)}
-for d, h in thinned.items():
-    print(f"bins of {d} m: Top {len(h['Top'])} points, Base {len(h['Base'])} points")
+pd.DataFrame([{"bin (m)": d, "Top points": len(h["Top"]), "Base points": len(h["Base"])}
+              for d, h in thinned.items()]).set_index("bin (m)")
 
 # %%
 fig, ax = plt.subplots()
@@ -353,18 +364,26 @@ orientations.df[["X", "Y", "Z", "G_x", "G_y", "G_z"]].round(3)
 # %%
 
 
+def picked_element(pts, name, color, element_orientations):
+    """A structural element from the thinned points of one horizon."""
+    return gp.data.StructuralElement(
+        name=name, color=color,
+        surface_points=gp.data.SurfacePointsTable.from_arrays(
+            x=pts["X"].to_numpy(), y=pts["Y"].to_numpy(), z=pts["Z"].to_numpy(),
+            names=name),
+        orientations=element_orientations)
+
+
+# %%
+# The base gets an empty orientations table: the six planes of the top serve the
+# whole group, which shares one scalar field.
+
+# %%
 def build_model(h):
-    elements = []
-    for name, key, color in [("Top_Reservoir", "Top", "#2a9d8f"),
-                             ("Base_Reservoir", "Base", "#e76f51")]:
-        pts = h[key]
-        elements.append(gp.data.StructuralElement(
-            name=name, color=color,
-            surface_points=gp.data.SurfacePointsTable.from_arrays(
-                x=pts["X"].to_numpy(), y=pts["Y"].to_numpy(), z=pts["Z"].to_numpy(),
-                names=name),
-            orientations=(orientations if key == "Top"
-                          else gp.data.OrientationsTable.initialize_empty())))
+    elements = [
+        picked_element(h["Top"], "Top_Reservoir", "#2a9d8f", orientations),
+        picked_element(h["Base"], "Base_Reservoir", "#e76f51",
+                       gp.data.OrientationsTable.initialize_empty())]
     frame = gp.data.StructuralFrame(
         structural_groups=[gp.data.StructuralGroup(
             name="Reservoir", elements=elements,
@@ -374,6 +393,10 @@ def build_model(h):
                               structural_frame=frame)
 
 
+# %%
+# The 500 m model is built and timed here.
+
+# %%
 geo_model = build_model(thinned[500])
 t0 = time.perf_counter()
 gp.compute_model(geo_model, engine_config=engine_config)
@@ -396,9 +419,9 @@ print(f"compute_model: {time.perf_counter() - t0:.1f} s")
 # %%
 v = geo_model.structural_frame.get_element_by_name("Top_Reservoir").vertices
 misfit = v[:, 2] - top_truth(v[:, 0], v[:, 1])
-print(f"vertices: {len(v)}")
-print(f"RMS misfit: {np.sqrt(np.mean(misfit ** 2)):.1f} m, "
-      f"max: {np.abs(misfit).max():.1f} m")
+print(f"vertices: {len(v)}",
+      f"RMS misfit: {np.sqrt(np.mean(misfit ** 2)):.1f} m, "
+      f"max: {np.abs(misfit).max():.1f} m", sep="\n")
 
 # %%
 fig, ax = plt.subplots(layout="constrained")

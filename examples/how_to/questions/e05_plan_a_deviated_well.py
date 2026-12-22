@@ -66,7 +66,8 @@ warnings.filterwarnings("ignore")
 # of a hole is not a contact.
 
 # %%
-URL = "https://raw.githubusercontent.com/softwareunderground/subsurface/main/tests/data/borehole/kim_ready.csv"
+URL = ("https://raw.githubusercontent.com/softwareunderground/subsurface/"
+       "main/tests/data/borehole/kim_ready.csv")
 HASH = "a91445cb960526398e25d8c1d2ab3b3a32f7d35feaf33e18887629b242256ab6"
 csv_path = pooch.retrieve(url=URL, known_hash=HASH)
 
@@ -78,6 +79,11 @@ ELEMS = ["upper_fill", "olcese_freeman_jewett", "vedder", "cretaceous"]
 BAD = ["Bishop_FeeXXX", "USLXXX"]  # ground surface logged 1.7-1.8 km below the collar
 print("Wells dropped because their logged order contradicts the others:", BAD)
 
+# %%
+# The result is one row per well, with its position and the elevation of each top.
+# A well does not reach every unit, so the number of contacts differs per surface.
+
+# %%
 tops = logged[logged["formation"].isin(FORM)].pivot_table(
     index="name", columns="formation", values="top")[FORM]
 tops = tops.join(logged.groupby("name")[["x", "y", "altitude"]].first()).drop(index=BAD)
@@ -91,15 +97,8 @@ print(f"{len(wells)} wells; contacts per surface:", wells[FORM].notna().sum().to
 EXTENT = [274000, 325000, 3913000, 3963000, -4500, 400]
 
 
-def plane_fit(xyz):
-    """Least-squares plane z = a x + b y + c: its centre and upward unit normal."""
-    design = np.column_stack([xyz[:, 0], xyz[:, 1], np.ones(len(xyz))])
-    (a, b, _), *_ = np.linalg.lstsq(design, xyz[:, 2], rcond=None)
-    normal = np.array([-a, -b, 1.0])
-    return xyz.mean(axis=0), normal / np.linalg.norm(normal)
-
-
-def build_model(wells_df, project_name="kim"):
+def surface_points(wells_df):
+    """The picked tops as a surface points table, plus their coordinates and names."""
     xs, ys, zs, names = [], [], [], []
     for elem, form in zip(ELEMS, FORM):
         has = wells_df[form].notna()
@@ -109,13 +108,41 @@ def build_model(wells_df, project_name="kim"):
     points = gp.data.SurfacePointsTable.from_arrays(
         x=xs, y=ys, z=zs, names=names,
         name_id_map={e: i + 1 for i, e in enumerate(ELEMS)})
-    centres, normals = zip(*[
-        plane_fit(np.column_stack([xs, ys, zs])[names == e]) for e in ELEMS])
+    return points, np.column_stack([xs, ys, zs]), names
+
+
+# %%
+# Each surface also needs an orientation. The logs have none, so a plane is fitted
+# to the picks of each surface and placed at their centre.
+
+# %%
+def plane_fit(xyz):
+    """Least-squares plane z = a x + b y + c: its centre and upward unit normal."""
+    design = np.column_stack([xyz[:, 0], xyz[:, 1], np.ones(len(xyz))])
+    (a, b, _), *_ = np.linalg.lstsq(design, xyz[:, 2], rcond=None)
+    normal = np.array([-a, -b, 1.0])
+    return xyz.mean(axis=0), normal / np.linalg.norm(normal)
+
+
+def plane_orientations(xyz, names, name_id_map):
+    """One orientation per element from its fitted plane, and the plane normals."""
+    centres, normals = zip(*[plane_fit(xyz[names == e]) for e in ELEMS])
     centres, normals = np.array(centres), np.array(normals)
     orientations = gp.data.OrientationsTable.from_arrays(
         x=centres[:, 0], y=centres[:, 1], z=centres[:, 2],
         G_x=normals[:, 0], G_y=normals[:, 1], G_z=normals[:, 2],
-        names=ELEMS, name_id_map=points.name_id_map)
+        names=ELEMS, name_id_map=name_id_map)
+    return orientations, normals
+
+
+# %%
+# The two tables make the model. Meshes are switched off, because the page only
+# queries unit ids and the scalar field.
+
+# %%
+def build_model(wells_df, project_name="kim"):
+    points, xyz, names = surface_points(wells_df)
+    orientations, normals = plane_orientations(xyz, names, points.name_id_map)
     frame = gp.data.StructuralFrame.from_data_tables(points, orientations)
     model = gp.create_geomodel(project_name=project_name, extent=EXTENT,
                                resolution=[50, 50, 40],
@@ -160,11 +187,15 @@ nearest_well = np.min(np.hypot(wells["x"] - PAD[0], wells["y"] - PAD[1]))
 dip_dir = normals[1][:2]
 azimuth = np.arctan2(dip_dir[0], dip_dir[1])  # radians clockwise from north
 dip = np.degrees(np.arccos(normals[1][2]))
-print(
-    f"Ground and KB at the pad: {ground:.0f} m; nearest well: {nearest_well / 1000:.2f} km")
-print(
-    f"Top Vedder plane dips {dip:.2f} degrees toward azimuth {np.degrees(azimuth) % 360:.0f}")
+print(f"Ground and KB at the pad: {ground:.0f} m; "
+      f"nearest well: {nearest_well / 1000:.2f} km",
+      f"Top Vedder plane dips {dip:.2f} degrees toward azimuth "
+      f"{np.degrees(azimuth) % 360:.0f}", sep="\n")
 
+# %%
+# Collected in one place, the design of the well is:
+
+# %%
 plan = pd.DataFrame({
     "parameter": ["KOP (m MD)", "build rate (deg / 30 m)", "hold inclination (deg)",
                                    "azimuth (deg from north)", "TD (m MD)"],
@@ -186,7 +217,10 @@ plan
 
 # %%
 def minimum_curvature(md, inc, azi):
-    """North, east and TVD (m) from stations. ``inc`` from vertical, ``azi`` from north, both in radians."""
+    """North, east and TVD (m) from stations.
+
+    ``inc`` from vertical, ``azi`` from north, both in radians.
+    """
     i1, i2, a1, a2 = inc[:-1], inc[1:], azi[:-1], azi[1:]
     beta = np.arccos(np.clip(
         np.cos(i2 - i1) - np.sin(i1) * np.sin(i2) * (1 - np.cos(a2 - a1)), -1, 1))
@@ -199,6 +233,11 @@ def minimum_curvature(md, inc, azi):
     return [np.concatenate([[0.0], np.cumsum(d)]) for d in (d_n, d_e, d_v)]
 
 
+# %%
+# The stations follow the plan above. The computed path is then resampled every
+# 2 m of MD, and a vertical well from the same pad is sampled at the same depths.
+
+# %%
 KOP, TD, HOLD = 600.0, 4000.0, np.radians(35.0)
 md_st = np.arange(0.0, TD + 1e-9, 30.0)
 # 3 degrees per 30 m
@@ -215,7 +254,8 @@ vertical = np.column_stack([np.full_like(md, PAD[0]), np.full_like(md, PAD[1]),
 depart = np.hypot(e_, n_)
 md_eob = md_st[np.argmax(inc_st >= HOLD)]  # end of build
 # Stations are 30 m apart, so the build ends at the first station at 35 degrees: the
-# last build course goes from 33 to 35 degrees, which ends it at 960 m rather than 950 m.
+# last build course goes from 33 to 35 degrees, which ends it at 960 m rather than
+# 950 m.
 print(f"End of build at {md_eob:.0f} m MD; at TD: TVD {tvd_[-1]:.0f} m, "
       f"horizontal departure {depart[-1]:.0f} m")
 assert planned[:, 2].min() > EXTENT[4] and vertical[:, 2].min() > EXTENT[4]
@@ -283,12 +323,16 @@ def log_table(ids, md_arr, tvd_arr, z_arr):
     })
 
 
+# %%
+# The same function reads both wells, so the two logs can be compared row by row.
+
+# %%
 log_planned = log_table(unit_id["planned"], md, tvd_, planned[:, 2])
 log_vertical = log_table(unit_id["vertical"], md, md, vertical[:, 2])
-print("Planned deviated well")
-print(log_planned.round(0).to_string(index=False))
-print("\nVertical well from the same pad")
-print(log_vertical.round(0).to_string(index=False))
+print("Planned deviated well",
+      log_planned.round(0).to_string(index=False),
+      "\nVertical well from the same pad",
+      log_vertical.round(0).to_string(index=False), sep="\n")
 
 # %%
 # The target is the top of the Vedder sand, the first sample of the unit
@@ -299,15 +343,15 @@ TARGET = "vedder"
 row_p = log_planned[log_planned["unit"] == TARGET].iloc[0]
 row_v = log_vertical[log_vertical["unit"] == TARGET].iloc[0]
 entry = planned[int(round(row_p["top MD (m)"] / 2))]
-print(
-    f"Target entry, planned well:  MD {row_p['top MD (m)']:.0f} m, TVD {row_p['top TVD (m)']:.0f} m, "
-      f"elevation {row_p['top elevation (m)']:.0f} m, departure {depart[int(row_p['top MD (m)'] / 2)]:.0f} m")
-print(
-    f"Target entry, vertical well: MD {row_v['top MD (m)']:.0f} m, TVD {row_v['top TVD (m)']:.0f} m, "
-      f"elevation {row_v['top elevation (m)']:.0f} m")
-print(
-    f"Extra MD to reach the target at an angle: {row_p['top MD (m)'] - row_v['top MD (m)']:.0f} m "
-      "(resolution 2 m)")
+departure = depart[int(row_p["top MD (m)"] / 2)]
+print(f"Target entry, planned well:  MD {row_p['top MD (m)']:.0f} m, "
+      f"TVD {row_p['top TVD (m)']:.0f} m, "
+      f"elevation {row_p['top elevation (m)']:.0f} m, departure {departure:.0f} m",
+      f"Target entry, vertical well: MD {row_v['top MD (m)']:.0f} m, "
+      f"TVD {row_v['top TVD (m)']:.0f} m, "
+      f"elevation {row_v['top elevation (m)']:.0f} m",
+      f"Extra MD to reach the target at an angle: "
+      f"{row_p['top MD (m)'] - row_v['top MD (m)']:.0f} m (resolution 2 m)", sep="\n")
 
 # %%
 # Figure 1: the section along the well
@@ -331,6 +375,7 @@ for i, label in [(i_kop, "KOP"), (i_eob, "end of build"), (i_t, "target entry")]
     ax.annotate(label, (xs[i], planned[i, 2]), xytext=(10, 6),
                 textcoords="offset points",
                 bbox=dict(boxstyle="round", fc="white", alpha=0.85), zorder=6)
+# sphinx_gallery_start_ignore
 # plot_2d draws a legend only with show_data=True, so the units get their own patches
 unit_names = [e.name for e in geo_model.structural_frame.structural_elements]
 unit_colors = [e.color for e in geo_model.structural_frame.structural_elements]
@@ -338,6 +383,7 @@ handles, labels = ax.get_legend_handles_labels()
 handles += [Patch(fc=c, ec="k", label=n) for n, c in zip(unit_names, unit_colors)]
 leg = ax.legend(handles=handles, loc="upper right", frameon=True, framealpha=0.95)
 leg.set_zorder(10)
+# sphinx_gallery_end_ignore
 ax.set_ylim(-3800, 300)
 ax.set_title("Section along the well azimuth")
 plt.show()
@@ -357,7 +403,7 @@ plt.show()
 
 # %%
 def surface_elevation(field, z, level):
-    """Elevation of the surface ``field == level`` for every (x, y) column; NaN if none."""
+    """Elevation of ``field == level`` in every (x, y) column; NaN if none."""
     d = field - level
     # sign change between cell k and k+1
     crossing = d[..., :-1] * d[..., 1:] <= 0
@@ -369,6 +415,12 @@ def surface_elevation(field, z, level):
     return np.where(crossing.any(axis=-1), elevation, np.nan)
 
 
+# %%
+# The field and the cell centres are reshaped to the grid. The function assumes that
+# the field grows upwards, so the share of cell pairs where it does is printed as a
+# check.
+
+# %%
 dense = geo_model.grid.dense_grid
 nx, ny, nz = geo_model.grid.regular_grid.resolution
 field = np.asarray(geo_model.solutions.raw_arrays.scalar_field_matrix[0]).reshape(
@@ -382,6 +434,11 @@ level = np.asarray(geo_model.solutions.scalar_field_at_surface_points).ravel()[
     element_names.index("olcese_freeman_jewett")]
 top_target = surface_elevation(field, zc, level)
 
+# %%
+# On the map, compare the path of the well with the control wells: the contours are
+# constrained where the black dots are.
+
+# %%
 fig, ax = plt.subplots()
 levels = np.arange(np.floor(np.nanmin(top_target) / 250) * 250,
                    np.nanmax(top_target) + 250, 250)
@@ -406,8 +463,8 @@ plt.show()
 # %%
 vw = wells[wells["vedder"].notna()]
 dist, idx = cKDTree(vw[["x", "y"]].to_numpy()).query(entry[:2])
-print(
-    f"Target entry is {dist / 1000:.1f} km from the nearest well with a Vedder top ({vw.index[idx]}).")
+print(f"Target entry is {dist / 1000:.1f} km from the nearest well "
+      f"with a Vedder top ({vw.index[idx]}).")
 
 # %%
 # This page does not compute an uncertainty. The held-out error of the top Vedder at

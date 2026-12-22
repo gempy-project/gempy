@@ -42,27 +42,33 @@ collars = pd.DataFrame(
 collars
 
 # %%
-intervals = pd.DataFrame(
-    [
-        ("BH01", 0, 37, "Sandstone"), ("BH01", 37, 148, "Shale"),
-        ("BH01", 148, 281, "Limestone"), ("BH01", 281, 450, "Granite"),
-        ("BH02", 0, 41, "Sandstone"), ("BH02", 41, 166, "Shale"),
-        ("BH02", 166, 291, "Limestone"), ("BH02", 291, 450, "Granite"),
-        ("BH03", 0, 54, "Sandstone"), ("BH03", 54, 183, "Shale"),
-        ("BH03", 183, 315, "Limestone"), ("BH03", 315, 450, "Granite"),
-        ("BH04", 0, 84, "Sandstone"), ("BH04", 84, 205, "Shale"),
-        ("BH04", 205, 333, "Limestone"), ("BH04", 333, 450, "Granite"),
-        ("BH05", 0, 94, "Sandstone"), ("BH05", 94, 211, "Shale"),
-        ("BH05", 211, 300, "Limestone"),
-        ("BH06", 0, 107, "Sandstone"), ("BH06", 107, 230, "Shale"),
-        ("BH06", 230, 363, "Limestone"), ("BH06", 363, 450, "Granite"),
-        ("BH07", 0, 138, "Sandstone"), ("BH07", 138, 254, "Shale"),
-        ("BH07", 254, 391, "Limestone"), ("BH07", 391, 450, "Granite"),
-        ("BH08", 0, 130, "Sandstone"), ("BH08", 130, 256, "Shale"),
-        ("BH08", 256, 350, "Limestone"),
-    ],
-    columns=["hole_id", "from_", "to", "unit"],
-)
+rows = [
+    ("BH01", 0, 37, "Sandstone"), ("BH01", 37, 148, "Shale"),
+    ("BH01", 148, 281, "Limestone"), ("BH01", 281, 450, "Granite"),
+    ("BH02", 0, 41, "Sandstone"), ("BH02", 41, 166, "Shale"),
+    ("BH02", 166, 291, "Limestone"), ("BH02", 291, 450, "Granite"),
+    ("BH03", 0, 54, "Sandstone"), ("BH03", 54, 183, "Shale"),
+    ("BH03", 183, 315, "Limestone"), ("BH03", 315, 450, "Granite"),
+    ("BH04", 0, 84, "Sandstone"), ("BH04", 84, 205, "Shale"),
+    ("BH04", 205, 333, "Limestone"), ("BH04", 333, 450, "Granite"),
+]
+
+# %%
+# The other four holes complete the table. ``BH05`` and ``BH08`` have no granite
+# row, because they stop in the limestone.
+
+# %%
+rows += [
+    ("BH05", 0, 94, "Sandstone"), ("BH05", 94, 211, "Shale"),
+    ("BH05", 211, 300, "Limestone"),
+    ("BH06", 0, 107, "Sandstone"), ("BH06", 107, 230, "Shale"),
+    ("BH06", 230, 363, "Limestone"), ("BH06", 363, 450, "Granite"),
+    ("BH07", 0, 138, "Sandstone"), ("BH07", 138, 254, "Shale"),
+    ("BH07", 254, 391, "Limestone"), ("BH07", 391, 450, "Granite"),
+    ("BH08", 0, 130, "Sandstone"), ("BH08", 130, 256, "Shale"),
+    ("BH08", 256, 350, "Limestone"),
+]
+intervals = pd.DataFrame(rows, columns=["hole_id", "from_", "to", "unit"])
 intervals.head(8)
 
 # %%
@@ -137,9 +143,9 @@ coef, *_ = np.linalg.lstsq(design, contacts["z_contact"].to_numpy(), rcond=None)
 slope_x, slope_y = coef[:2]
 
 residual = contacts["z_contact"] - design @ coef
-print(f"slope in x: {slope_x:.3f}, slope in y: {slope_y:.3f}")
-print(f"dip: {np.degrees(np.arctan(np.hypot(slope_x, slope_y))):.1f} degrees")
-print(f"largest residual of the fit: {residual.abs().max():.1f} m")
+print(f"slope in x: {slope_x:.3f}, slope in y: {slope_y:.3f}",
+      f"dip: {np.degrees(np.arctan(np.hypot(slope_x, slope_y))):.1f} degrees",
+      f"largest residual of the fit: {residual.abs().max():.1f} m", sep="\n")
 
 # %%
 # The surfaces are ``z = slope_x * x + slope_y * y + c``. Their gradient points up
@@ -170,24 +176,43 @@ horizontal_orientation = dict(fitted_orientation,
 # (Older pages and API names call a group a *series* or a *stack*.)
 
 # %%
-def build_model(orientation: dict, name: str) -> gp.data.GeoModel:
-    surface_points = gp.data.SurfacePointsTable.from_arrays(
+NAME_IDS = {"Sandstone": 1, "Shale": 2, "Limestone": 3}
+
+
+def surface_points_table():
+    """One surface point per contact, named after the unit above it."""
+    return gp.data.SurfacePointsTable.from_arrays(
         x=contacts["x"].to_numpy(),
         y=contacts["y"].to_numpy(),
         z=contacts["z_contact"].to_numpy(),
         names=contacts["unit"].to_numpy(),
-        name_id_map={"Sandstone": 1, "Shale": 2, "Limestone": 3},
+        name_id_map=NAME_IDS,
     )
+
+
+# %%
+# The orientations table holds the single orientation passed in, attached to the
+# shale. It uses the same name-to-id map as the points.
+
+# %%
+def orientations_table(orientation: dict):
     pole = orientation["pole_vector"]
-    orientations = gp.data.OrientationsTable.from_arrays(
+    return gp.data.OrientationsTable.from_arrays(
         x=np.array(orientation["x"]), y=np.array(orientation["y"]),
         z=np.array(orientation["z"]),
         G_x=pole[:, 0], G_y=pole[:, 1], G_z=pole[:, 2],
         names=["Shale"],
-        name_id_map={"Sandstone": 1, "Shale": 2, "Limestone": 3},
+        name_id_map=NAME_IDS,
     )
-    frame = gp.data.StructuralFrame.from_data_tables(surface_points, orientations)
 
+
+# %%
+# The model itself is the same for both options. The fitted orientation goes first.
+
+# %%
+def build_model(orientation: dict, name: str) -> gp.data.GeoModel:
+    frame = gp.data.StructuralFrame.from_data_tables(
+        surface_points_table(), orientations_table(orientation))
     model = gp.create_geomodel(
         project_name=name,
         extent=[0, 1000, 0, 1000, -600, 50],
@@ -201,6 +226,10 @@ def build_model(orientation: dict, name: str) -> gp.data.GeoModel:
     return model
 
 
+# %%
+# First the model with the fitted orientation.
+
+# %%
 geo_model = build_model(fitted_orientation, "boreholes_fitted")
 gp.compute_model(geo_model)
 
@@ -222,6 +251,11 @@ unit_colors = {el.name: el.color
 unit_colors["Granite"] = geo_model.structural_frame.basement_color
 
 
+# %%
+# ``overlay_holes`` is reused for the second model further down, so the two
+# sections are drawn the same way.
+
+# %%
 def overlay_holes(ax, hole_ids, width=14):
     """Draw the logged intervals of vertical holes as bars on an x-z section."""
     for hole in hole_ids:

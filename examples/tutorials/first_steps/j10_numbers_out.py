@@ -69,7 +69,11 @@ EXTENT = [0, 1000, 0, 1000, 0, 500]
 SLOPE = 0.1  # m of rise per m towards the east
 BOTTOMS = {"sandstone": 350.0, "shale": 200.0, "limestone": 80.0}  # z at x = 500 m
 
+# %%
+# The input data are nine surface points per unit on a 3 x 3 grid in map view, raised
+# towards the east by the slope, and one orientation per unit with the matching tilt.
 
+# %%
 x, y = (a.ravel() for a in np.meshgrid([100.0, 500.0, 900.0], [100.0, 500.0, 900.0]))
 n_points = len(x)
 surface_points = gp.data.SurfacePointsTable.from_arrays(
@@ -223,9 +227,8 @@ ax.imshow(
     cmap=cmap, vmin=0.5, vmax=len(names) + 0.5, aspect="equal",
 )
 ax.scatter(query["x"], query["z"], c="black", s=20)
-ax.set_xlabel("x (m)")
-ax.set_ylabel("z (m)")
-ax.set_title("Lithology block at y = 500 m; dots are the query points")
+ax.set(xlabel="x (m)", ylabel="z (m)",
+       title="Lithology block at y = 500 m; dots are the query points")
 ax.legend(
     handles=[Patch(color=e.color, label=e.name) for e in elements],
     loc="upper left", bbox_to_anchor=(1.01, 1.0),

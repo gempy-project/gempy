@@ -674,6 +674,11 @@ def run_engine_all(sp_m, g):
     return well_field(solution)
 
 
+# %%
+# We differentiate the depth at W with respect to the points and the orientations in one
+# call, and check that the point gradients are the ones found before.
+
+# %%
 sp_m = SP_M.clone().requires_grad_(True)
 g = G0.clone().requires_grad_(True)
 phi, contact_values = run_engine_all(sp_m, g)
@@ -726,8 +731,8 @@ pd.Series(SIGMA, name='assumed standard deviation').to_frame()
 # of the depth.
 
 # %%
-def ranking(sigma):
-    """Inputs ranked by the first-order variance of the depth at W they contribute."""
+def point_rows(sigma):
+    """One row per surface point: gradient, assumed sigma and contribution."""
     rows = []
     for i, label in enumerate(LABELS):
         kind = 'top' if label.startswith('T') else 'base'
@@ -736,14 +741,36 @@ def ranking(sigma):
             d_sp[i, 2] * s_z) ** 2)
         rows.append((label, f'{kind} point', np.linalg.norm(d_sp[i]), 'm per m',
                      f'{s_xy:g} m xy, {s_z:g} m z', contribution))
+    return rows
+
+
+# %%
+# The two orientations get rows of the same form, with the change per degree of tilt as
+# their gradient.
+
+# %%
+def orientation_rows(sigma):
+    """One row per orientation."""
+    rows = []
     for name, change in zip(('orientation shale', 'orientation sandstone'), per_degree):
         rows.append((name, 'orientation', change, 'm per degree',
                      f'{sigma["tilt_deg"]:g} deg',
                      change * sigma['tilt_deg'] / np.sqrt(2)))
-    table = pd.DataFrame(rows, columns=['input', 'type', 'gradient', 'unit', 'sigma',
-                                        'contribution (m)']).set_index('input')
-    table['share'] = table['contribution (m)'] ** 2 / (table[
-        'contribution (m)'] ** 2).sum()
+    return rows
+
+
+# %%
+# Together they make the ranking. The variances of independent inputs add, so the root
+# of the sum of squares is the standard deviation of the depth.
+
+# %%
+def ranking(sigma):
+    """Inputs ranked by the first-order variance of the depth at W they contribute."""
+    columns = ['input', 'type', 'gradient', 'unit', 'sigma', 'contribution (m)']
+    table = pd.DataFrame(point_rows(sigma) + orientation_rows(sigma),
+                         columns=columns).set_index('input')
+    variance = table['contribution (m)'] ** 2
+    table['share'] = variance / variance.sum()
     return table.sort_values('share', ascending=False)
 
 
@@ -769,8 +796,9 @@ _ = ax.legend(handles, colors, loc='lower right')
 by_type = ranked.groupby('type')['share'].sum().mul(100).round(1)
 points = ranked[ranked['unit'] == 'm per m']
 print(f'point with the largest gradient: {points["gradient"].idxmax()}; '
-      f'point with the largest contribution: {points.index[0]}')
-print('share by type of input (%):', by_type.to_dict())
+      f'point with the largest contribution: {points.index[0]}',
+      f'share by type of input (%): {by_type.to_dict()}',
+      sep='\n')
 
 # %%
 # The largest gradient is not always the largest contributor, because a contribution is
@@ -800,8 +828,8 @@ rng = np.random.default_rng(7)
 is_top_pt = np.arange(len(LABELS)) < len(TOP_XY)
 sigma_xy = np.where(is_top_pt, SIGMA['top_xy_m'], SIGMA['base_xy_m'])
 sigma_z = np.where(is_top_pt, SIGMA['top_z_m'], SIGMA['base_z_m'])
-elements = model.structural_frame.structural_elements[:2]   # shale, sandstone; the
-# third element, the basement, has no orientation
+# shale and sandstone; the third element, the basement, has no orientation
+elements = model.structural_frame.structural_elements[:2]
 
 
 def set_orientation(element, tilt_deg, azimuth):
@@ -812,8 +840,12 @@ def set_orientation(element, tilt_deg, azimuth):
         element.orientations.data[component][0] = value
 
 
-mc_depth = []
-for _ in range(200):
+# %%
+# One realisation moves every point and tilts both orientations.
+
+# %%
+def draw_inputs():
+    """Write one random draw of all inputs into the model."""
     gp.modify_surface_points(
         model,
         X=sp_world[:, 0] + rng.normal(0, 1, len(LABELS)) * sigma_xy,
@@ -823,6 +855,16 @@ for _ in range(200):
     for element_ in elements:
         set_orientation(element_, rng.normal(0, SIGMA['tilt_deg']),
                         rng.uniform(0, 2 * np.pi))
+
+
+# %%
+# Each of the 200 draws is computed and its depth at W is read. Afterwards the model
+# gets its original inputs back.
+
+# %%
+mc_depth = []
+for _ in range(200):
+    draw_inputs()
     gp.compute_model(model, NUMPY)
     phi_r, values_r = well_field()
     mc_depth.append(crossing_z(phi_r, values_r[0]))

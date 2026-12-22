@@ -74,6 +74,10 @@ import pandas as pd
 import pyvista as pv
 from scipy import ndimage
 
+# %%
+# One engine configuration is used for every model on the page.
+
+# %%
 try:
     import torch  # optional: only used to find a GPU
 
@@ -233,6 +237,11 @@ def element(name, color, points, dips):
     )
 
 
+# %%
+# The strata and the cover are made with the same helper. The two strata come from the
+# horizon files.
+
+# %%
 def strata_elements():
     return [
         element(name, color, horizons[horizons["formation"] == name],
@@ -248,6 +257,10 @@ def cover_element(table):
     return element("cover", "#ffcc00", table, dip)
 
 
+# %%
+# ``build`` turns a list of groups into a computed model.
+
+# %%
 def build(groups, extent, refinement, name):
     frame = gp.data.StructuralFrame(structural_groups=groups,
                                     color_gen=gp.data.ColorsGenerator())
@@ -259,6 +272,10 @@ def build(groups, extent, refinement, name):
     return model
 
 
+# %%
+# The page combines three groups in different ways, so each has its own definition.
+
+# %%
 EXTENT_WALL = [0, 2000, 0, 1000, 0, 1000]
 salt_group = gp.data.StructuralGroup(
     name="salt", structural_relation=RELATION.ERODE,
@@ -279,16 +296,27 @@ def cover_group(csv_name, relation):
     )
 
 
+# %%
+# The last two helpers read a well from a computed model. The first finds the grid cell
+# that holds a coordinate.
+
+# %%
+def grid_index(value, low, high, n_cells):
+    """Index of the grid cell that holds `value`, limited to the grid."""
+    return int(np.clip((value - low) / (high - low) * n_cells, 0, n_cells - 1))
+
+
+# %%
+# The second lists the units met in one column of the regular grid, each once per
+# interval.
+
+# %%
 def well_column(model, x, y):
-    """Lithology ids of the regular-grid column nearest to (x, y), bottom to top, with names."""
+    """Unit names in the grid column nearest to (x, y), from bottom to top."""
     grid = model.grid.regular_grid
     blocks = model.solutions.raw_arrays.lith_block.reshape(grid.resolution)
-    i = int(np.clip(
-        (x - grid.extent[0]) / (grid.extent[1] - grid.extent[0]) * grid.resolution[0],
-        0, grid.resolution[0] - 1))
-    j = int(np.clip(
-        (y - grid.extent[2]) / (grid.extent[3] - grid.extent[2]) * grid.resolution[1],
-        0, grid.resolution[1] - 1))
+    i = grid_index(x, grid.extent[0], grid.extent[1], grid.resolution[0])
+    j = grid_index(y, grid.extent[2], grid.extent[3], grid.resolution[1])
     # lith id k is names[k - 1]
     names = [e.name for e in model.structural_frame.structural_elements]
     column = blocks[i, j, :]
@@ -324,9 +352,11 @@ gpv.plot_2d(wall, direction="y", position=500.0, show_boundaries=False, show_dat
 # id.
 
 # %%
-print("elements:", [e.name for e in wall.structural_frame.structural_elements])
-print("well at x = 720 m, bottom to top:", well_column(wall, 720.0, 500.0))
-print("well at x = 300 m, bottom to top:", well_column(wall, 300.0, 500.0))
+wall_names = [e.name for e in wall.structural_frame.structural_elements]
+print(f"elements: {wall_names}",
+      f"well at x = 720 m, bottom to top: {well_column(wall, 720.0, 500.0)}",
+      f"well at x = 300 m, bottom to top: {well_column(wall, 300.0, 500.0)}",
+      sep="\n")
 
 # %%
 # At x = 720 m the well starts in the basement, crosses ``s2`` and ``s1``, enters the
@@ -395,8 +425,9 @@ gpv.plot_2d(draped, direction="y", position=500.0, show_boundaries=False,
             show_data=False)
 
 # %%
-print("well at x = 720 m, bottom to top:", well_column(draped, 720.0, 500.0))
-print("well at x = 1000 m, bottom to top:", well_column(draped, 1000.0, 500.0))
+print(f"well at x = 720 m, bottom to top: {well_column(draped, 720.0, 500.0)}",
+      f"well at x = 1000 m, bottom to top: {well_column(draped, 1000.0, 500.0)}",
+      sep="\n")
 
 # %%
 # The salt is complete and the cover lies over its crest. The well at x = 1000 m reads
@@ -435,6 +466,11 @@ inward = np.column_stack([-dz, dr])
 # (radial, vertical) components, pointing into the salt
 inward /= np.linalg.norm(inward, axis=1)[:, None]
 
+# %%
+# Rotating the profile around the centre turns those distances and inward directions
+# into 3D points and vectors.
+
+# %%
 azimuths = np.deg2rad(np.arange(0, 360, 45))
 points = pd.DataFrame({
     "X": np.r_[CENTER, np.concatenate([CENTER + r * np.cos(a) for a in azimuths])],
@@ -463,6 +499,12 @@ for name, color, z0 in [("s1", "#a1c349", 500.0), ("s2", "#e5a03c", 300.0)]:
         "X": [100.0, 1900.0, 100.0, 1900.0], "Y": [100.0, 100.0, 1900.0, 1900.0],
                               "Z": z0, "G_x": 0.0, "G_y": 0.0, "G_z": 1.0})
     strata3d.append(element(name, color, table, flat_dips))
+
+# %%
+# The cover base is picked on the whole grid, including the points over the salt, and
+# the three groups are listed youngest first.
+
+# %%
 cover_z = np.where(radius > 600, 750.0, 750 + 150 * np.exp(-((radius / 450) ** 2)))
 cover3d = element(
     "cover", "#ffcc00", pd.DataFrame({"X": gx, "Y": gy, "Z": cover_z}),
@@ -496,10 +538,11 @@ blocks = diapir.solutions.raw_arrays.lith_block.reshape(grid3d.resolution)
 names3d = [e.name for e in diapir.structural_frame.structural_elements]
 salt_id = names3d.index("salt") + 1
 _, n_bodies = ndimage.label(blocks == salt_id)
-print("lithology ids:", np.unique(blocks), names3d)
-print("connected salt bodies:", n_bodies, "| salt cells:",
-      int((blocks == salt_id).sum()))
-print("well at r = 300 m, bottom to top:", well_column(diapir, CENTER + 300.0, CENTER))
+well_3d = well_column(diapir, CENTER + 300.0, CENTER)
+print(f"lithology ids: {np.unique(blocks)} {names3d}",
+      f"connected salt bodies: {n_bodies} | salt cells: "
+      f"{int((blocks == salt_id).sum())}",
+      f"well at r = 300 m, bottom to top: {well_3d}", sep="\n")
 
 # %%
 # One connected salt body, and a well at r = 300 m that reads basement, ``s2``, ``s1``,

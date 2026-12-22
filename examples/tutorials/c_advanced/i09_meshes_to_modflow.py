@@ -89,10 +89,11 @@ CHOICES = {
     'vertical anisotropy kv/kh': {'clay': 0.1, 'sand': 0.1, 'silt': 0.1},
     'flow': 'steady state, confined layers (icelltype = 0)',
     'reference run and throw sweep': 'isotropic K, fault with no K of its own',
-    'fault rock (HFB): K (m/d), width (m)': (1e-5, 1.),
-    'reference throw (m)': 50.,
+    'fault rock (HFB): K (m/d), width (m)': (1e-5, 1.), 'reference throw (m)': 50.,
     'throws compared (m)': (0., 10., 20., 30., 35., 40., 50., 60.),
 }
+
+# %%
 pd.Series(CHOICES, name='value').to_frame()
 
 # %%
@@ -106,9 +107,7 @@ K = CHOICES['hydraulic conductivity K (m/d)']
 KV_KH = CHOICES['vertical anisotropy kv/kh']
 K_FAULT, FAULT_WIDTH = CHOICES['fault rock (HFB): K (m/d), width (m)']
 H_WEST, H_EAST = CHOICES['constant heads in the sand, west / east edge (m)']
-DX, DY, DZ = (
-    (EXTENT[2 * i + 1] - EXTENT[2 * i]) / n for i, n in enumerate((NX, NY, NZ))
-)
+DX, DY, DZ = ((EXTENT[2*i + 1] - EXTENT[2*i]) / n for i, n in enumerate((NX, NY, NZ)))
 COLORS = {'clay': '#8c6d46', 'sand': '#f2c94c', 'silt': '#7fa37a',
           'basement': '#6b6b8f'}
 FAULT_X, DIP, VE = 1000., 70., 4.      # VE: vertical exaggeration of every figure
@@ -709,20 +708,19 @@ x_centers, z_centers = gwf.modelgrid.xcellcenters[None], gwf.modelgrid.zcellcent
 plane_x = FAULT_X + (100. - z_centers) / np.tan(np.radians(DIP))
 analytic = np.broadcast_to(x_centers > plane_x, side.shape)
 values, counts = np.unique(side, return_counts=True)
-print('fault_block values:', values.tolist(), ' cells:', counts.tolist())
-print(
-    f'cells where the side agrees with the fault plane: {(side == analytic).mean():.1%}')
+print(f'fault_block values: {values.tolist()}  cells: {counts.tolist()}',
+      'cells where the side agrees with the fault plane: '
+      f'{(side == analytic).mean():.1%}', sep='\n')
 
 # %%
 # Two helpers. ``hfb_faces`` lists the faces between active cells whose side differs,
-# along columns and along rows, as ``HFB`` pairs. ``vertical_links`` finds the same
-# kind of pairs between layers, which the barrier cannot hold (see the pitfall below).
+# along columns and along rows, as ``HFB`` pairs.
 
 # %%
 def hfb_faces(side, idomain, hydchr):
-    """Faces between active cells on different sides, as ``(cell, neighbour, hydchr)`` with
-    cells ``(layer, row, column)``, for the neighbours in the next column and next row."""
+    """``HFB`` entries ``(cell, neighbour, hydchr)``, cells as (layer, row, column)."""
     faces = []
+    # neighbours in the next column, then in the next row
     for axis, step in ((2, (0, 0, 1)), (1, (0, 1, 0))):
         a = tuple(slice(None, -1) if i == axis else slice(None) for i in range(3))
         b = tuple(slice(1, None) if i == axis else slice(None) for i in range(3))
@@ -732,6 +730,11 @@ def hfb_faces(side, idomain, hydchr):
     return faces
 
 
+# %%
+# ``vertical_links`` finds the same kind of pairs between layers, which the barrier
+# cannot hold (see the pitfall below).
+
+# %%
 def vertical_links(side, idomain):
     """Boolean array of the cells with an active neighbor above or below on the other
     side of the fault, and the number of such neighbor pairs."""
@@ -754,9 +757,13 @@ fault_line = fault_mesh(geo_model, EXTENT[:4]).slice(normal='y',
                                                      origin=(0., SECTION_Y, 0.))
 trace = fault_line.points[np.argsort(fault_line.points[:, 2])] / [1., 1., VE]
 in_row = [f for f in faces if f[0][1] == SECTION_ROW and f[1][1] == SECTION_ROW]
-layers, face_cols = np.array([f[0][0] for f in in_row]), np.array([
-    f[0][2] for f in in_row])
+layers = np.array([f[0][0] for f in in_row])
+face_cols = np.array([f[0][2] for f in in_row])
 
+# %%
+# The barrier entries in this row are drawn on the right-hand face of their first cell.
+
+# %%
 fig, ax = plt.subplots()
 ax.imshow(np.where(idomain[:, SECTION_ROW] == 1, side[:, SECTION_ROW], np.nan),
           extent=(*EXTENT[:2], *EXTENT[4:]),
@@ -794,13 +801,19 @@ pd.Series({
 # -----------------------------------------
 # ``HFB`` acts on connections between cells of the same layer. A dipping fault on a
 # regular grid also crosses *vertical* connections, between a cell and the one above or
-# below, where the sides differ. These stay open to flow. The next cell counts them and,
-# at the reference throw, runs the barrier model twice: as it is, and with K = 1e-5 m/d
+# below, where the sides differ. These stay open to flow. The next cells count them and,
+# at the reference throw, run the barrier model twice: as it is, and with K = 1e-5 m/d
 # in the cells of those connections.
 
 # %%
 linked, n_vertical = vertical_links(side, idomain)
 print('active vertical connections across the fault:', n_vertical)
+
+# %%
+# The two runs differ only in those cells, so the difference in inflow is the leak
+# through the open vertical connections.
+
+# %%
 if MF6:
     run_hfb = run(*build_simulation('ref_hfb_run', units, hfb=faces))
     run_leak = run(*build_simulation('ref_hfb_leak', units, hfb=faces, sealed=linked))
@@ -821,30 +834,41 @@ def barrier_faces(throw):
     return hfb_faces(sides[throw], hydraulic_arrays(units_t)[1], HYDCHR)
 
 
+# %%
+# The isotropic run without barrier is already in ``results``; ``four_cases`` adds the
+# other three.
+
+# %%
 def four_cases(throw):
     """(inflow, fault drop) of the four cases of one throw."""
     units_t, faces_t = results[throw][3], barrier_faces(throw)
-    cases = {'isotropic, no barrier': None,
-             'anisotropic (k33)': dict(anisotropy=True),
+    head, _, inflow, _ = results[throw]
+    out = {'isotropic, no barrier': (inflow, fault_drop(head, units_t))}
+    cases = {'anisotropic (k33)': dict(anisotropy=True),
              'barrier only': dict(hfb=faces_t),
              'anisotropic and barrier': dict(hfb=faces_t, anisotropy=True)}
-    out = {}
     for label, options in cases.items():
-        if options is None:
-            head, _, inflow, _ = results[throw]
-        else:
-            head, _, inflow = run(*build_simulation(
-                f'case_{throw:g}_{len(out)}', units_t,
-                                                    **options))
+        name = f'case_{throw:g}_{len(out)}'
+        head, _, inflow = run(*build_simulation(name, units_t, **options))
         out[label] = (inflow, fault_drop(head, units_t))
     return out
 
+
+# %%
+# The sweep with the sealing fault runs the barrier model once per throw.
 
 # %%
 if MF6:
     sealed_sweep = {throw: run(*build_simulation(
         f'sealed_{throw:g}', results[throw][3], hfb=barrier_faces(throw)))[2]
         for throw in results}
+
+# %%
+# The table compares the four cases at both throws, each against the isotropic run of
+# the same throw.
+
+# %%
+if MF6:
     table = {}
     for throw in (0., 50.):
         for label, (inflow, drop) in four_cases(throw).items():

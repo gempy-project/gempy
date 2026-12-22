@@ -89,7 +89,7 @@ RELATION = gp.data.StackRelationType
 
 # %%
 def element(name, color, x, y, z, at, pole):
-    """A structural element: surface points plus one orientation (``pole`` is the gradient)."""
+    """An element from surface points and one orientation (``pole`` is the gradient)."""
     at, pole = np.array([at]).T, np.array([pole]).T
     orientations = gp.data.OrientationsTable.from_arrays(
         *at, G_x=pole[0], G_y=pole[1], G_z=pole[2], names=name
@@ -123,6 +123,11 @@ def strata_group():
     )
 
 
+# %%
+# Every model of the page is built from a list of groups, youngest first, and computed
+# straight away.
+
+# %%
 def build(groups, name):
     frame = gp.data.StructuralFrame(
         structural_groups=groups, color_gen=gp.data.ColorsGenerator()
@@ -160,7 +165,7 @@ print(f"roof between {roof_z.min():.0f} and {roof_z.max():.0f} m")
 
 
 def intrusion_group(pole):
-    """The intrusion as its own group; ``pole`` is the orientation at the top of the dome."""
+    """The intrusion as its own group; ``pole`` is the orientation at the dome top."""
     return gp.data.StructuralGroup(
         name="intrusion",
         structural_relation=RELATION.ERODE,
@@ -230,6 +235,12 @@ granite_element = gp.data.StructuralElement(
 intrusion = gp.data.StructuralGroup(
     name="intrusion", structural_relation=RELATION.ERODE, elements=[granite_element]
 )
+
+# %%
+# The model gets the same strata as before. The orientation is added with polarity -1,
+# and the two lithology blocks are compared cell by cell.
+
+# %%
 frame = gp.data.StructuralFrame(
     structural_groups=[intrusion, strata_group()], color_gen=gp.data.ColorsGenerator()
 )
@@ -241,10 +252,8 @@ gp.add_orientations(
     elements_names=["granite"], orientation=[[0, 0, -1]],
 )
 gp.compute_model(polarity_model, CONFIG)
-same = np.array_equal(
-    polarity_model.solutions.raw_arrays.lith_block,
-    granite.solutions.raw_arrays.lith_block
-)
+same = np.array_equal(polarity_model.solutions.raw_arrays.lith_block,
+                      granite.solutions.raw_arrays.lith_block)
 print("polarity -1 gives the same model as (0, 0, -1):", same)
 
 # %%

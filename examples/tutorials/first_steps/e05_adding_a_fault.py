@@ -53,13 +53,13 @@ def legend_outside():
 # For the fault it is nearly horizontal.
 
 # %%
-# The tables are built by a small function, so that we can build the same data
-# again, with a change, in the mistakes section at the end. The layers have
-# two points on the left of the fault (``x`` below 500) and two on the right.
-# With ``both_sides=False`` only the left points are kept.
+# The tables are built by small functions, so that we can build the same data
+# again, with a change, in the mistakes section at the end. The first one types
+# in the layers, which have two points on the left of the fault (``x`` below 500)
+# and two on the right. With ``both_sides=False`` only the left points are kept.
 
 # %%
-def make_tables(both_sides=True):
+def layer_data(both_sides):
     # Layer points as (x, z). Left of the fault (x < 500):
     sandstone = [(100, 650), (300, 650)]
     shale = [(100, 350), (300, 350)]
@@ -70,47 +70,59 @@ def make_tables(both_sides=True):
         sandstone += [(700, 450), (900, 450)]
         shale += [(700, 150), (900, 150)]
         layer_orientations += [(800, 450, "Sandstone"), (800, 150, "Shale")]
+    return sandstone, shale, layer_orientations
 
-    xs, ys, zs, names = [], [], [], []
-    for name, layer in (("Sandstone", sandstone), ("Shale", shale)):
-        for x, z in layer:
-            # two lines of points give the surface a third dimension
-            for y in (250, 750):
-                xs.append(x)
-                ys.append(y)
-                zs.append(z)
-                names.append(name)
 
-    # Surface points of the fault: a plane that leans a little, x = 500 + 0.2 * (z - 500)
-    for y in (250, 750):
-        for z in (200, 500, 800):
-            xs.append(500 + 0.2 * (z - 500))
-            ys.append(y)
-            zs.append(z)
-            names.append("Fault")
+# %%
+# The surface points repeat each (x, z) on two lines along y, which gives the
+# surface a third dimension. The points of the fault are added to the same table.
 
-    points = gp.data.SurfacePointsTable.from_arrays(
-        x=np.array(xs, dtype=float),
-        y=np.array(ys, dtype=float),
-        z=np.array(zs, dtype=float),
-        names=names,
+# %%
+def point_table(sandstone, shale):
+    rows = [(x, y, z, name)
+            for name, layer in (("Sandstone", sandstone), ("Shale", shale))
+            for x, z in layer for y in (250, 750)]
+    # Surface points of the fault: a plane that leans a little, x = 500 + 0.2 (z - 500)
+    rows += [(500 + 0.2 * (z - 500), y, z, "Fault")
+             for y in (250, 750) for z in (200, 500, 800)]
+    xs, ys, zs, names = zip(*rows)
+    return gp.data.SurfacePointsTable.from_arrays(
+        x=np.array(xs, dtype=float), y=np.array(ys, dtype=float),
+        z=np.array(zs, dtype=float), names=list(names),
     )
 
+
+# %%
+# The fault gets one orientation of its own, after those of the layers.
+
+# %%
+def orientation_table(layer_orientations, name_id_map):
     # The layer orientations point up, (0, 0, 1). The plane of the fault is
     # x - 0.2 z = const, so its normal is (1, 0, -0.2).
     ori_x = [x for x, _, _ in layer_orientations] + [500]
     ori_z = [z for _, z, _ in layer_orientations] + [500]
     ori_names = [n for _, _, n in layer_orientations] + ["Fault"]
     n_ori = len(ori_x)
-    orientations = gp.data.OrientationsTable.from_arrays(
+    return gp.data.OrientationsTable.from_arrays(
         x=np.array(ori_x, dtype=float), y=np.full(n_ori, 500.0),
         z=np.array(ori_z, dtype=float),
         G_x=np.array([0.0] * (n_ori - 1) + [1.0]), G_y=np.zeros(n_ori),
         G_z=np.array([1.0] * (n_ori - 1) + [-0.2]),
-        names=ori_names,
-        name_id_map=points.name_id_map,  # share the name-to-id map with the points
+        names=ori_names, name_id_map=name_id_map,
     )
+
+
+# %%
+# Both tables must use the same map from names to ids, so the orientations take
+# it from the points.
+
+# %%
+def make_tables(both_sides=True):
+    sandstone, shale, layer_orientations = layer_data(both_sides)
+    points = point_table(sandstone, shale)
+    orientations = orientation_table(layer_orientations, points.name_id_map)
     return points, orientations
+
 
 # %%
 # Building the model
@@ -280,4 +292,5 @@ legend_outside()
 # fault, and that the fault group is listed before the groups it cuts.
 
 # %%
+
 # sphinx_gallery_thumbnail_number = 3

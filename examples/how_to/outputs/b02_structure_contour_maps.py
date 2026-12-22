@@ -69,15 +69,29 @@ import rasterio
 from rasterio.transform import from_origin
 from scipy.interpolate import RegularGridInterpolator
 
-BASE = "https://raw.githubusercontent.com/cgre-aachen/gempy_data/master/data/input_data/turner_syncline/"
+# %%
+# Each file is checked against its hash, so a changed download is noticed.
+
+# %%
+BASE = ("https://raw.githubusercontent.com/cgre-aachen/gempy_data/master/"
+        "data/input_data/turner_syncline/")
 FILES = {
-    "contacts_clean.csv": "sha256:19b4dfc953c58519870bc07c8061b6217761a3dc0d4f3522e1266c1e730abcc9",
-    "orientations_clean.csv": "sha256:f887042204e5b784a2a9c626345faaff7bda86350825625bf8954033fe872e5b",
-    "dtm_rp.tif": "sha256:41b797be1e014cfe97e831f5fb8ca5ae01a7789d30b72929965be5ba7331c2ae",
+    "contacts_clean.csv":
+        "sha256:19b4dfc953c58519870bc07c8061b6217761a3dc0d4f3522e1266c1e730abcc9",
+    "orientations_clean.csv":
+        "sha256:f887042204e5b784a2a9c626345faaff7bda86350825625bf8954033fe872e5b",
+    "dtm_rp.tif":
+        "sha256:41b797be1e014cfe97e831f5fb8ca5ae01a7789d30b72929965be5ba7331c2ae",
 }
 paths = {name: pooch.retrieve(url=BASE + name, known_hash=h, fname=name,
                               path=pooch.os_cache("gempy_turner_syncline"))
          for name, h in FILES.items()}
+
+# %%
+# The ten formations are listed youngest first, and the rows of other formations are
+# dropped. The position in the list gives each formation its id.
+
+# %%
 
 # Stratigraphic order, youngest first.
 ORDER = ["Turee_Creek_Group", "Boolgeeda_Iron_Formation", "Woongarra_Rhyolite",
@@ -92,6 +106,11 @@ orient = pd.read_csv(paths["orientations_clean.csv"])
 orient = orient[orient.formation.isin(ORDER)].copy()
 orient["azimuth"] = orient["azimuth"] % 360  # the file holds azimuths up to 716
 
+# %%
+# GemPy takes orientations as pole vectors, so dip and azimuth are converted to the
+# components ``G_x``, ``G_y`` and ``G_z``.
+
+# %%
 dip, azi = np.radians(orient.dip.values), np.radians(orient.azimuth.values)
 surface_points = gp.data.SurfacePointsTable.from_arrays(
     x=contacts.X.values, y=contacts.Y.values, z=contacts.Z.values,
@@ -109,12 +128,12 @@ print(f"{len(contacts)} contacts, {len(orient)} orientations, {len(ORDER)} forma
 
 # %%
 dem = rasterio.open(paths["dtm_rp.tif"])
-print(
-    f"DEM: {dem.crs}, {dem.width} x {dem.height} cells of {dem.res[0]} m, nodata {dem.nodata}")
 dem_z = dem.read(1).astype(float)
 dem_z[dem_z == dem.nodata] = np.nan
-print(f"Ground elevation {np.nanmin(dem_z):.0f} to {np.nanmax(dem_z):.0f} m, "
-      f"{np.isnan(dem_z).sum()} nodata cells")
+print(f"DEM: {dem.crs}, {dem.width} x {dem.height} cells of {dem.res[0]} m, "
+      f"nodata {dem.nodata}",
+      f"Ground elevation {np.nanmin(dem_z):.0f} to {np.nanmax(dem_z):.0f} m, "
+      f"{np.isnan(dem_z).sum()} nodata cells", sep="\n")
 
 # %%
 # Compute the model on a regular grid
@@ -140,6 +159,11 @@ engine_config = gp.data.GemPyEngineConfig(
     else gp.data.AvailableBackends.numpy,
     use_gpu=use_gpu, dtype="float64")
 
+# %%
+# All ten formations go into one group, ``Strat``. Only the scalar field is needed here,
+# so mesh extraction is switched off.
+
+# %%
 geo_model = gp.create_geomodel(
     project_name="turner_maps", extent=EXTENT, resolution=RESOLUTION, refinement=1,
     structural_frame=gp.data.StructuralFrame.from_data_tables(
@@ -147,10 +171,14 @@ geo_model = gp.create_geomodel(
 gp.map_stack_to_surfaces(geo_model, {"Strat": tuple(ORDER)})
 geo_model.interpolation_options.evaluation_options.mesh_extraction = False
 
+# %%
+# The run time is measured, since it depends strongly on the hardware.
+
+# %%
 t0 = time.time()
 gp.compute_model(geo_model, engine_config=engine_config)
-print("Engine:", "PyTorch on the GPU" if use_gpu else "NumPy on the CPU")
-print(f"compute: {time.time() - t0:.0f} s")
+print(f"Engine: {'PyTorch on the GPU' if use_gpu else 'NumPy on the CPU'}",
+      f"compute: {time.time() - t0:.0f} s", sep="\n")
 
 # %%
 # On the CPU used to write this page the computation took about 70 s (see the printed time
@@ -194,7 +222,7 @@ y_centres = EXTENT[2] + (np.arange(res[1]) + 0.5) * dy
 
 # %%
 def surface_elevation(field, z, level):
-    """Elevation of the surface ``field == level`` for every (x, y) column; NaN if none."""
+    """Elevation of ``field == level`` for every (x, y) column; NaN if none."""
     d = field - level
     # sign change between cell k and k+1
     crossing = d[..., :-1] * d[..., 1:] <= 0
@@ -269,6 +297,22 @@ print(f"Base of Brockman at {np.isfinite(misfit).sum()} of {len(brockman)} conta
 # float64. Columns where the base is eroded above the model top have no grid value and are left out.
 
 # %%
+def bisect_surface(evaluator, px, py, level):
+    """Elevation of ``field == level`` at the points (px, py), found by bisection."""
+    lo, hi = np.full(len(px), EXTENT[4], float), np.full(len(px), EXTENT[5], float)
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        values = evaluator(np.c_[px, py, mid], stacks=[0])[0]
+        up = to_numpy(values).ravel() - level > 0  # True where above the surface
+        hi, lo = np.where(up, mid, hi), np.where(up, lo, mid)
+    return (lo + hi) / 2
+
+
+# %%
+# The check starts from the whole height of the model and halves the interval 40 times.
+# The columns are random, 1 km away from the model edges, with a fixed seed.
+
+# %%
 try:
     t0 = time.time()
     evaluator = gp.prepare_field_evaluator(geo_model)
@@ -276,22 +320,14 @@ try:
     rng = np.random.default_rng(0)
     px = rng.uniform(EXTENT[0] + 1000, EXTENT[1] - 1000, 300)
     py = rng.uniform(EXTENT[2] + 1000, EXTENT[3] - 1000, 300)
-    lo, hi = np.full(300, EXTENT[4], float), np.full(300, EXTENT[5], float)
-
-    def above(z):  # True where the point is above the surface
-        return to_numpy(evaluator(np.c_[px, py, z], stacks=[0])[0]).ravel() - level > 0
-
-    for _ in range(40):
-        mid = (lo + hi) / 2
-        up = above(mid)
-        hi, lo = np.where(up, mid, hi), np.where(up, lo, mid)
-    z_exact = (lo + hi) / 2
+    z_exact = bisect_surface(evaluator, px, py, level)
     diff = np.abs(sampler(np.c_[px, py]) - z_exact)
-    print(f"Grid surface vs bisection at {np.isfinite(diff).sum()} columns: "
-          f"median {np.nanmedian(diff):.0f} m, P90 {np.nanpercentile(diff, 90):.0f} m "
-          f"({time.time() - t0:.0f} s)")
+    message = (f"Grid surface vs bisection at {np.isfinite(diff).sum()} columns: "
+               f"median {np.nanmedian(diff):.0f} m, "
+               f"P90 {np.nanpercentile(diff, 90):.0f} m ({time.time() - t0:.0f} s)")
 except Exception as error:  # the evaluator has restrictions on backend and fault types
-    print("Field evaluator check skipped:", error)
+    message = f"Field evaluator check skipped: {error}"
+print(message)
 
 # %%
 # Figure 1: structure contours
@@ -305,10 +341,15 @@ except Exception as error:  # the evaluator has restrictions on backend and faul
 z_base = surfaces["Brockman_Iron_Formation"]
 print(f"Base of Brockman: {np.nanmin(z_base):.0f} to {np.nanmax(z_base):.0f} m, "
       f"{np.isnan(z_base).sum()} of {z_base.size} columns without a crossing")
-
-fig, ax = plt.subplots()
 contour_levels = np.arange(np.floor(np.nanmin(z_base) / 250) * 250,
                            np.nanmax(z_base) + 250, 250)
+
+# %%
+# The colours show the elevation and the black lines are the contours. Compare the lines
+# with the red contacts: the surface should pass through them.
+
+# %%
+fig, ax = plt.subplots()
 image = ax.pcolormesh(x_centres, y_centres, z_base.T, shading="nearest", alpha=0.6)
 cs = ax.contour(x_centres, y_centres, z_base.T, levels=contour_levels, colors="k",
                 linewidths=0.8)
@@ -342,6 +383,11 @@ print(f"Depth below ground: {np.nanmin(depth):.0f} to {np.nanmax(depth):.0f} m; 
       f"{np.sum(ground - z_base < 0)} "
       f"more pixels masked as eroded")
 
+# %%
+# The depth is small next to places where the unit crops out and grows towards where it
+# is buried under younger formations.
+
+# %%
 fig, ax = plt.subplots()
 image = ax.pcolormesh(x_centres, y_centres, depth.T, shading="nearest")
 fig.colorbar(image, ax=ax, label="depth below ground (m)")
@@ -414,6 +460,11 @@ def write_geotiff(path, array, description):
         dst.set_band_description(1, description)
 
 
+# %%
+# Three maps are written: the elevation of the base, its depth, and the vertical
+# thickness, with the columns where the unit is absent set to nodata.
+
+# %%
 maps = {
     "base_brockman_elevation.tif": (z_base, "Base of Brockman, elevation (m)"),
     "base_brockman_depth.tif": (depth, "Base of Brockman, depth below ground (m)"),
@@ -431,11 +482,17 @@ print(sorted(p.name for p in out_dir.iterdir()))
 # centre of one map pixel and compares the value with the array.
 
 # %%
+headers = {}
 for filename in maps:
     with rasterio.open(out_dir / filename) as ds:
-        print(
-            f"{filename}: crs {ds.crs}, res {ds.res}, bounds {tuple(round(b) for b in ds.bounds)}")
+        headers[filename] = {"crs": str(ds.crs), "res": ds.res,
+                             "bounds": tuple(round(b) for b in ds.bounds)}
+pd.DataFrame(headers).T
 
+# %%
+# One pixel is then compared between a file and the array it was written from.
+
+# %%
 i, j = 30, 20  # an arbitrary pixel of the model grid
 with rasterio.open(out_dir / "base_brockman_elevation.tif") as ds:
     from_file = next(ds.sample([(x_centres[i], y_centres[j])]))[0]
@@ -471,21 +528,36 @@ plt.show()
 try:
     import geopandas as gpd
     from shapely.geometry import LineString
+except ImportError:
+    gpd = None
 
+
+def contour_features(contour_set):
+    """One line and its elevation for each contour segment of at least two points."""
     lines, elevations = [], []
-    for level, segments in zip(cs.levels, cs.allsegs):
+    for level, segments in zip(contour_set.levels, contour_set.allsegs):
         for segment in segments:
             if len(segment) > 1:
                 lines.append(LineString(segment))
                 elevations.append(float(level))
+    return lines, elevations
+
+
+# %%
+# Every contour segment with at least two points becomes one line feature.
+
+# %%
+if gpd is None:
+    message = "geopandas and shapely are not installed: skipping the vector export"
+else:
+    lines, elevations = contour_features(cs)
     contour_gdf = gpd.GeoDataFrame({"elevation_m": elevations}, geometry=lines,
                                    crs=dem.crs)
     contour_gdf.to_file(out_dir / "contours.gpkg", layer="structure_contours",
                         driver="GPKG")
-    print(len(contour_gdf), "contour lines written, elevations",
-          sorted(set(elevations))[0], "to", sorted(set(elevations))[-1], "m")
-except ImportError:
-    print("geopandas and shapely are not installed: skipping the vector export")
+    message = (f"{len(contour_gdf)} contour lines written, elevations "
+               f"{min(elevations)} to {max(elevations)} m")
+print(message)
 
 # %%
 

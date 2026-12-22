@@ -58,19 +58,18 @@ def legend_outside():
 # sphinx_gallery_end_ignore
 
 # %%
-EXTENT = [0, 1000, 0, 1000, 0, 1000]
-DIP = np.radians(60)
+# Every element of the page, fault or horizon, is made from coordinates typed into one
+# helper.
 
-
+# %%
 def make_element(name, x, y, z, ox, oy, oz, gradient, color):
-    """One structural element from surface points (x, y, z) and orientations (ox, oy, oz)."""
+    """A structural element from points (x, y, z) and orientations (ox, oy, oz)."""
     gradient = np.atleast_2d(np.asarray(gradient, dtype=float))
     orientations = gp.data.OrientationsTable.from_arrays(
         x=np.atleast_1d(np.asarray(ox, dtype=float)),
         y=np.atleast_1d(np.asarray(oy, dtype=float)),
         z=np.atleast_1d(np.asarray(oz, dtype=float)),
-        G_x=gradient[:, 0], G_y=gradient[:, 1], G_z=gradient[:, 2],
-        names=name,
+        G_x=gradient[:, 0], G_y=gradient[:, 1], G_z=gradient[:, 2], names=name,
     )
     points = gp.data.SurfacePointsTable.from_arrays(
         x=np.asarray(x, dtype=float), y=np.asarray(y, dtype=float),
@@ -80,17 +79,27 @@ def make_element(name, x, y, z, ox, oy, oz, gradient, color):
                                      orientations=orientations)
 
 
+# %%
+# The fault and the horizons then differ only in where their points sit. A horizon takes
+# its throw as the height difference between its west and east points.
+
+# %%
+DIP = np.radians(60)
+
+
 def fault_element():
     """A plane through x = 500 at z = 500, dipping 60 degrees to the east."""
-    z = np.array([900, 500, 100.0] * 2)                   # three depths on two lines
+    # three depths on two lines
+    z = np.array([900, 500, 100.0] * 2)
     x = 500 + (500 - z) / np.tan(DIP)
     y = np.repeat([200.0, 800.0], 3)
-    pole = (np.sin(DIP), 0, np.cos(DIP))                  # normal of the plane
+    # normal of the plane
+    pole = (np.sin(DIP), 0, np.cos(DIP))
     return make_element("fault", x, y, z, 500, 500, 500, pole, "#333333")
 
 
 def horizon_element(name, z_west, throw, color, west=(100, 300), east=(700, 900)):
-    """A flat horizon at z_west in the west block and z_west - throw in the east block."""
+    """A flat horizon at z_west in the west block, z_west - throw in the east."""
     # two points per block, two lines
     x = np.array([*west, *east] * 2, dtype=float)
     y = np.repeat([200.0, 800.0], 4)
@@ -109,39 +118,59 @@ def horizon_element(name, z_west, throw, color, west=(100, 300), east=(700, 900)
 
 
 # %%
-def build_model(name, throw_a, throw_b, split_groups=False):
-    """Fault group first; horizons A and B in one group, or one group each."""
-    a = horizon_element("A", 600, throw_a, "#e6a43b")
-    b = horizon_element("B", 400, throw_b, "#4c8fbd")
-    fault_group = gp.data.StructuralGroup(
+EXTENT = [0, 1000, 0, 1000, 0, 1000]
+
+
+def fault_group_of_page():
+    """The FAULT group that holds the page's one fault."""
+    return gp.data.StructuralGroup(
         name="fault_group", elements=[fault_element()],
         structural_relation=gp.data.StackRelationType.FAULT)
+
+
+# %%
+# The horizons go into one group or into two, which the page compares further down.
+
+# %%
+def horizon_groups(a, b, split_groups):
+    """The ERODE groups holding horizons A and B: one shared, or one each."""
     erode = gp.data.StackRelationType.ERODE
     if split_groups:
-        horizon_groups = [
+        return [
             gp.data.StructuralGroup(name="group_A", elements=[a],
                                     structural_relation=erode),
             gp.data.StructuralGroup(name="group_B", elements=[b],
                                     structural_relation=erode),
         ]
-    else:
-        horizon_groups = [
-            gp.data.StructuralGroup(name="strata", elements=[a, b],
+    return [gp.data.StructuralGroup(name="strata", elements=[a, b],
                                     structural_relation=erode)]
-    groups = [fault_group, *horizon_groups]
+
+
+# %%
+# ``build_model`` puts the fault group first and tells GemPy which groups it offsets.
+
+# %%
+def build_model(name, throw_a, throw_b, split_groups=False):
+    """Fault group first; horizons A and B in one group, or one group each."""
+    a = horizon_element("A", 600, throw_a, "#e6a43b")
+    b = horizon_element("B", 400, throw_b, "#4c8fbd")
+    groups = [fault_group_of_page(), *horizon_groups(a, b, split_groups)]
     frame = gp.data.StructuralFrame(structural_groups=groups,
                                     color_gen=gp.data.ColorsGenerator())
     model = gp.create_geomodel(project_name=name, extent=EXTENT, refinement=5,
                                structural_frame=frame)
     # This page sets the relations directly instead of calling gp.set_is_fault.
-    # The fault offsets every horizon group; fault_relations[i, j] is True when group i
-    # offsets group j.
+    # fault_relations[i, j] is True when group i offsets group j.
     relations = np.zeros((len(groups), len(groups)), dtype=bool)
     relations[0, 1:] = True
     model.structural_frame.fault_relations = relations
     return model
 
 
+# %%
+# The base case has 100 m on both horizons.
+
+# %%
 base = build_model("fault_throw_base", throw_a=100, throw_b=100)
 gp.compute_model(base)
 gpv.plot_2d(base, direction="y", cell_number="mid", show_data=True)
@@ -163,35 +192,47 @@ legend_outside()
 
 
 # %%
+def crossing_height(z, f):
+    """Height of the first sign change of f, interpolated between the two samples."""
+    i = np.flatnonzero(np.diff(np.sign(f)) != 0)[0]
+    return z[i] - f[i] * (z[i + 1] - z[i]) / (f[i + 1] - f[i])
+
+
+# %%
+# Each stored value of each requested group gives one horizon height.
+
+# %%
 def horizon_heights(model, x, y=500.0, groups=(1,)):
     """Height of each horizon of each offset group on the vertical line at (x, y).
 
-    ``groups`` lists the group indices to read (the fault group is 0). Returns a list
-    of heights in m, one per surface, in group order and in the order of each group's stored
-    surface values.
+    ``groups``: group indices to read (the fault group is 0). Heights in m, in group
+    order and in the order of each group's stored surface values.
     """
-    z = np.linspace(0, 1000, 2001)                         # 0.5 m spacing
+    # 0.5 m spacing
+    z = np.linspace(0, 1000, 2001)
     points = np.ascontiguousarray(np.column_stack(
         [np.full_like(z, x), np.full_like(z, y), z]))
-    fields = gp.evaluate_fields(model, points)            # shape (groups, points)
+    # shape (groups, points)
+    fields = gp.evaluate_fields(model, points)
     surface_values = model.solutions.raw_arrays.scalar_field_at_surface_points
     heights = []
     for g in groups:
-        for k in range(len(np.ravel(surface_values[g]))):
-            level = float(np.ravel(surface_values[g])[k])
-            f = fields[g] - level
-            i = np.flatnonzero(np.diff(np.sign(f)) != 0)[0]
-            # linear interpolation between the two samples around the crossing
-            heights.append(z[i] - f[i] * (z[i + 1] - z[i]) / (f[i + 1] - f[i]))
+        for level in np.ravel(surface_values[g]):
+            heights.append(crossing_height(z, fields[g] - float(level)))
     return heights
 
 
+# %%
+# The throw of a horizon is its height on a line in the west block minus its height on a
+# line in the east block.
+
+# %%
 def throw_table(model, groups):
     """Heights west (x = 50) and east (x = 950), and their difference, per horizon."""
     west = horizon_heights(model, 50, groups=groups)
     east = horizon_heights(model, 950, groups=groups)
-    # The surface values of one group are stored in order of the group's elements. Sort by
-    # height so that the rows read A, B from the top whatever the group layout.
+    # The surface values of one group are stored in order of the group's elements. Sort
+    # by height so that the rows read A, B from the top whatever the group layout.
     order = np.argsort(west)[::-1]
     return pd.DataFrame({
         "horizon": ["A", "B"],
@@ -302,14 +343,18 @@ one_sided = gp.create_geomodel(
     project_name="one_sided", extent=EXTENT, refinement=5,
     structural_frame=gp.data.StructuralFrame(
         structural_groups=[
-            gp.data.StructuralGroup(name="fault_group", elements=[fault_element()],
-                                    structural_relation=gp.data.StackRelationType.FAULT),
-            gp.data.StructuralGroup(name="strata", elements=[west_only],
-                                    structural_relation=gp.data.StackRelationType.ERODE),
+            fault_group_of_page(),
+            gp.data.StructuralGroup(
+                name="strata", elements=[west_only],
+                structural_relation=gp.data.StackRelationType.ERODE),
         ],
         color_gen=gp.data.ColorsGenerator()))
 one_sided.structural_frame.fault_relations = np.array([[False, True], [False, False]])
 
+# %%
+# The relation is set as before. Computing the model is what raises the warning.
+
+# %%
 with warnings.catch_warnings(record=True) as caught:
     warnings.simplefilter("always")
     gp.compute_model(one_sided)

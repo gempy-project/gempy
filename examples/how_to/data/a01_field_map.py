@@ -241,6 +241,11 @@ def resample(line, spacing):
                  np.interp(along, length, line[:, 1])]
 
 
+# %%
+# Every trace is resampled every 50 m and draped on the DEM. The table gives the number
+# of points and the range of elevation of each contact.
+
+# %%
 surface_points = {}
 for name, lines in traces.items():
     xy = np.vstack([resample(line, spacing=50.0) for line in lines])
@@ -284,14 +289,17 @@ elements = [
     )
     for name, xyz in surface_points.items()
 ]
+
+# %%
+# The group and the model extent complete the set-up. Nothing is computed yet.
+
+# %%
 frame = gp.data.StructuralFrame(
-    structural_groups=[
-        gp.data.StructuralGroup(
-            name="Stratigraphy",
-            elements=elements,
-            structural_relation=gp.data.StackRelationType.ERODE,
-        )
-    ],
+    structural_groups=[gp.data.StructuralGroup(
+        name="Stratigraphy",
+        elements=elements,
+        structural_relation=gp.data.StackRelationType.ERODE,
+    )],
     color_gen=gp.data.ColorsGenerator(),
 )
 geo_model = gp.create_geomodel(
@@ -398,7 +406,7 @@ plt.show()
 
 # %%
 def true_unit(x, y, z):
-    """0 = Upper, 1 = Middle, 2 = Basement: the unit at (x, y, z) of the synthetic fold."""
+    """Unit of the synthetic fold at (x, y, z): 0 Upper, 1 Middle, 2 Basement."""
     fold = 90 * np.cos(2 * np.pi * (x - 500) / 800) + 0.15 * (y - 500)
     return np.where(z > 230 + fold, 0, np.where(z > 150 + fold, 1, 2))
 
@@ -407,9 +415,12 @@ ground = geo_model.grid.topography.values_2d  # (nx, ny, 3): x, y, z of the grou
 geological_map = geo_model.solutions.raw_arrays.geological_map
 truth = true_unit(ground[..., 0], ground[..., 1], ground[..., 2])
 computed = geological_map.reshape(truth.shape)
-print("Unit ids in the computed map:", np.unique(computed))
 computed_unit = computed.astype(int) - 1  # ids 1, 2, 3 are Upper, Middle, Basement
-print(f"Map cells with the right unit: {np.mean(computed_unit == truth):.1%}")
+
+# %%
+# A wrong cell matters less if it is beside a true contact, so the two are counted apart.
+
+# %%
 wrong = computed_unit != truth
 # a cell is next to a true contact if the true unit changes within one cell of it
 contact = np.zeros_like(wrong)
@@ -418,8 +429,10 @@ contact[:-1, :] |= truth[:-1, :] != truth[1:, :]
 contact[:, 1:] |= truth[:, 1:] != truth[:, :-1]
 contact[:, :-1] |= truth[:, :-1] != truth[:, 1:]
 contact_zone = binary_dilation(contact)
-print(f"Wrong cells: {wrong.sum()} of {wrong.size}; "
-      f"within one cell of a true contact: {(wrong & contact_zone).sum()}")
+print(f"Unit ids in the computed map: {np.unique(computed)}",
+      f"Map cells with the right unit: {np.mean(computed_unit == truth):.1%}",
+      f"Wrong cells: {wrong.sum()} of {wrong.size}; "
+      f"within one cell of a true contact: {(wrong & contact_zone).sum()}", sep="\n")
 
 # %%
 # The computed map has the right unit in nearly all cells. The map has 60 by 60 cells,

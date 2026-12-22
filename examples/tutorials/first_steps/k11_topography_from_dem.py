@@ -53,11 +53,11 @@ data_dir = os.path.abspath("../../data/input_data/AlesModel")
 path_dem = os.path.join(data_dir, "_cropped_DEM_coarse.tif")
 
 with rasterio.open(path_dem) as dem:
-    print("bounds (left, bottom, right, top):", tuple(dem.bounds))
-    print("cells (rows, columns):", dem.shape)
-    print("cell size (x, y):", dem.res)
     elevation = dem.read(1)
-    print("elevation range:", elevation.min(), "to", elevation.max())
+    print(f"bounds (left, bottom, right, top): {tuple(dem.bounds)}",
+          f"cells (rows, columns): {dem.shape}",
+          f"cell size (x, y): {dem.res}",
+          f"elevation range: {elevation.min()} to {elevation.max()}", sep="\n")
 
 # %%
 # The DEM covers about 22 km by 10 km in a projected coordinate system (metres), with elevations
@@ -93,6 +93,11 @@ geo_model = gp.create_geomodel(
     ),
 )
 
+# %%
+# The three faults are named in the mapping before the two series of units, and then
+# declared as faults.
+
+# %%
 gp.map_stack_to_surfaces(
     gempy_model=geo_model,
     mapping_object={
@@ -104,13 +109,13 @@ gp.map_stack_to_surfaces(
     },
     remove_unused_series=True,
 )
-gp.set_is_fault(
-    geo_model,
-    [geo_model.structural_frame.get_group_by_name(name)
-     for name in ("fault_left", "fault_right", "fault_lr")],
-)
+_ = gp.set_is_fault(geo_model, [geo_model.structural_frame.get_group_by_name(name)
+                                for name in ("fault_left", "fault_right", "fault_lr")])
 
+# %%
 # The unit colours below match the Ales example.
+
+# %%
 geo_model.structural_frame.get_element_by_name("LIAS").color = "#015482"
 geo_model.structural_frame.get_element_by_name("TRIAS").color = "#9f0052"
 geo_model.structural_frame.get_element_by_name("CARBO").color = "#ffbe00"
@@ -212,8 +217,9 @@ with rasterio.open(path_dem) as dem:
         float)
 
 topography = gp.set_topography_from_arrays(geo_model.grid, dem_xyz)
-print("topography grid (x, y, 3):", topography.values_2d.shape)
-print("model regular grid resolution:", geo_model.grid.regular_grid.resolution)
+print(f"topography grid (x, y, 3): {topography.values_2d.shape}",
+      f"model regular grid resolution: {geo_model.grid.regular_grid.resolution}",
+      sep="\n")
 
 # %%
 # The topography grid now has the model's resolution in x and y (32 by 16), where the file version
@@ -249,8 +255,9 @@ gpv.plot_2d(
 shifted_xyz = dem_xyz + np.array([100_000.0, 0.0, 0.0])
 topography = gp.set_topography_from_arrays(geo_model.grid, shifted_xyz)
 
-print("model x range:      ", extent[:2])
-print("shifted DEM x range:", shifted_xyz[:, 0].min(), shifted_xyz[:, 0].max())
+print(f"model x range:       {extent[:2]}",
+      f"shifted DEM x range: {shifted_xyz[:, 0].min()} {shifted_xyz[:, 0].max()}",
+      sep="\n")
 
 # %%
 # The map points stay inside the model, but their elevations are wrong. Every node takes the

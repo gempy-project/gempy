@@ -188,22 +188,31 @@ dips
 # x > 1100 m are the overturned ones.
 
 # %%
+def element(surface, color, readings):
+    """One surface with its contact points and its dip readings."""
+    points = contacts[contacts["surface"] == surface]
+    dip_rows = readings[readings["surface"] == surface]
+    azimuth, dip = np.radians(dip_rows["azimuth"]), np.radians(dip_rows["dip"])
+    return gp.data.StructuralElement(
+        name=surface, color=color,
+        surface_points=gp.data.SurfacePointsTable.from_arrays(
+            *points[["X", "Y", "Z"]].to_numpy(float).T, names=surface),
+        orientations=gp.data.OrientationsTable.from_arrays(
+            *dip_rows[["X", "Y", "Z"]].to_numpy(float).T,
+            G_x=(np.sin(dip) * np.sin(azimuth) * dip_rows["polarity"]).to_numpy(),
+            G_y=(np.sin(dip) * np.cos(azimuth) * dip_rows["polarity"]).to_numpy(),
+            G_z=(np.cos(dip) * dip_rows["polarity"]).to_numpy(), names=surface))
+
+
+# %%
+# ``build`` puts both surfaces in one group, computes the model and also evaluates it on
+# a vertical section across the hill.
+
+# %%
 def build(name, readings):
     """The fold model from all contacts and a table of dip readings."""
-    elements = []
-    for surface, color in (("top", UNIT_COLORS[0]), ("base", UNIT_COLORS[1])):
-        points = contacts[contacts["surface"] == surface]
-        dip_rows = readings[readings["surface"] == surface]
-        azimuth, dip = np.radians(dip_rows["azimuth"]), np.radians(dip_rows["dip"])
-        elements.append(gp.data.StructuralElement(
-            name=surface, color=color,
-            surface_points=gp.data.SurfacePointsTable.from_arrays(
-                *points[["X", "Y", "Z"]].to_numpy(float).T, names=surface),
-            orientations=gp.data.OrientationsTable.from_arrays(
-                *dip_rows[["X", "Y", "Z"]].to_numpy(float).T,
-                G_x=(np.sin(dip) * np.sin(azimuth) * dip_rows["polarity"]).to_numpy(),
-                G_y=(np.sin(dip) * np.cos(azimuth) * dip_rows["polarity"]).to_numpy(),
-                G_z=(np.cos(dip) * dip_rows["polarity"]).to_numpy(), names=surface)))
+    elements = [element("top", UNIT_COLORS[0], readings),
+                element("base", UNIT_COLORS[1], readings)]
     # both contacts in one group: they belong to the same folded sequence
     fold = gp.data.StructuralGroup(
         name="fold", structural_relation=gp.data.StackRelationType.ERODE,
@@ -217,8 +226,13 @@ def build(name, readings):
     return model
 
 
+# %%
+# The section comes back as one flat array. Rounded and reshaped, it can be drawn and
+# compared cell by cell with the true fold.
+
+# %%
 def section(model):
-    """Unit in the section: 0 cover, 1 marker, 2 core. An array [x, z] with 5 m cells."""
+    """Unit in the section: 0 cover, 1 marker, 2 core. Array [x, z] of 5 m cells."""
     return np.asarray(model.solutions.raw_arrays.sections).round().reshape(400, 200) - 1
 
 

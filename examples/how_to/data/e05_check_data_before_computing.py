@@ -71,6 +71,10 @@ mapping = {
     "Carbon_Series": "CARBO",
 }
 
+# %%
+# The model gets the two files, the groups of the mapping and the three fault flags.
+
+# %%
 geo_model = gp.create_geomodel(
     project_name="ales_data_check",
     extent=extent,
@@ -82,11 +86,9 @@ geo_model = gp.create_geomodel(
 )
 gp.map_stack_to_surfaces(gempy_model=geo_model, mapping_object=mapping,
                          remove_unused_series=True)
-gp.set_is_fault(
-    geo_model,
-    [geo_model.structural_frame.get_group_by_name(name)
-     for name in ("fault_left", "fault_right", "fault_lr")],
-)
+fault_groups = [geo_model.structural_frame.get_group_by_name(name)
+                for name in ("fault_left", "fault_right", "fault_lr")]
+gp.set_is_fault(geo_model, fault_groups)
 
 # %%
 # Nothing has been computed. Each structural element already holds its orientations as a table
@@ -96,9 +98,10 @@ gp.set_is_fault(
 # %%
 elements = geo_model.structural_frame.structural_elements
 names_with_data = [e.name for e in elements if len(e.orientations.data) > 0]
-for element in elements:
-    print(f"{element.name:11s} orientations: {len(element.orientations.data):3d}   "
-          f"surface points: {len(element.surface_points.data):3d}")
+pd.DataFrame({
+    "orientations": [len(e.orientations.data) for e in elements],
+    "surface points": [len(e.surface_points.data) for e in elements],
+}, index=[e.name for e in elements])
 
 # %%
 # What GemPy stores
@@ -117,7 +120,7 @@ for element in elements:
 
 # %%
 def gradients_to_planes(g):
-    """Gradient vectors (n, 3) -> polarity, dip, dip direction and RHR strike in degrees."""
+    """Polarity, dip, dip direction and RHR strike (degrees) of gradients (n, 3)."""
     g = np.asarray(g, dtype=float)
     polarity = np.where(g[:, 2] >= 0, 1, -1)
     n = g * polarity[:, None] / np.linalg.norm(g, axis=1)[:, None]
@@ -126,6 +129,11 @@ def gradients_to_planes(g):
     return polarity, dip, dip_dir, (dip_dir - 90) % 360
 
 
+# %%
+# For the other direction, from the columns of a table to the gradient, we write the
+# formula above. The angle between two poles is the measure used by several checks.
+
+# %%
 def table_to_gradients(df):
     """The gradient GemPy builds from azimuth, dip and polarity columns."""
     az, dip = np.radians(df["azimuth"]), np.radians(df["dip"])
@@ -157,9 +165,8 @@ for element in elements:
     f["formation"] = element.name
     frames.append(f)
 stored = pd.concat(frames, ignore_index=True)
-stored["polarity"], stored["dip"], stored["dip_dir"], stored[
-    "strike"] = gradients_to_planes(
-    stored[["G_x", "G_y", "G_z"]].values)
+planes = gradients_to_planes(stored[["G_x", "G_y", "G_z"]].values)
+stored["polarity"], stored["dip"], stored["dip_dir"], stored["strike"] = planes
 
 # %%
 # The model stores the orientations per element, in the order of the stack, so rows are matched
@@ -172,11 +179,12 @@ from_file = table_to_gradients(
     merged[["azimuth", "dip_csv", "polarity_csv"]].rename(
         columns={"dip_csv": "dip", "polarity_csv": "polarity"}))
 diff = angle_between(merged[["G_x", "G_y", "G_z"]].values, from_file)
-print(f"{len(merged)} of {len(csv_orient)} readings matched to the file by coordinates")
-print(f"largest angle between stored and re-computed pole: {diff.max():.2e} degrees")
 steep = merged[merged["dip_csv"] > 90]
-print(f"readings with dip > 90 in the file: {len(steep)}; recovered dip "
-      f"{steep['dip'].round(1).tolist()}, polarity {steep['polarity'].tolist()}")
+print(f"{len(merged)} of {len(csv_orient)} readings matched to the file by coordinates",
+      f"largest angle between stored and re-computed pole: {diff.max():.2e} degrees",
+      f"readings with dip > 90 in the file: {len(steep)}; recovered dip "
+      f"{steep['dip'].round(1).tolist()}, polarity {steep['polarity'].tolist()}",
+      sep="\n")
 
 # %%
 # The stored poles agree with the file to rounding error. The file does contain one reading
@@ -198,15 +206,11 @@ print(f"readings with dip > 90 in the file: {len(steep)}; recovered dip "
 # faults have no ``n_points`` and few readings, so they get great circles only.
 
 # %%
-unit_names = ["CARBO", "TRIAS", "LIAS"]
-fault_names = ["fault_left", "fault_lr", "fault_right"]
-
-
 def pole_vectors(df):
     """Unit poles with n_z >= 0 for a table with azimuth, dip, polarity columns."""
     g = table_to_gradients(df)
-    return g * np.where(g[:, 2] < 0, -1, 1)[:,
-                                            None] / np.linalg.norm(g, axis=1)[:, None]
+    up = np.where(g[:, 2] < 0, -1, 1)[:, None]
+    return g * up / np.linalg.norm(g, axis=1)[:, None]
 
 
 def mean_pole(poles):
@@ -220,6 +224,13 @@ def vector_to_strike_dip(n):
     return (np.degrees(np.arctan2(n[:, 0], n[:, 1])) % 360 - 90) % 360, dip
 
 
+# %%
+# The readings are now split into one table per unit and per fault, each with the
+# colour that the element has in the model.
+
+# %%
+unit_names = ["CARBO", "TRIAS", "LIAS"]
+fault_names = ["fault_left", "fault_lr", "fault_right"]
 tables = {name: csv_orient[csv_orient["formation"] == name].reset_index(drop=True)
           for name in unit_names + fault_names}
 colors = {name: geo_model.structural_frame.get_element_by_name(name).color
@@ -233,9 +244,8 @@ for i, name in enumerate(unit_names):
     poles = pole_vectors(df)
     strike, dip = vector_to_strike_dip(poles)
     ax.density_contourf(strike, dip, measurement="poles", cmap="Greys", alpha=0.6)
-    size = np.clip(df["n_points"].values, 1, 20)
-    ax.scatter(*mplstereonet.pole(strike, dip), s=size * 4, color=colors[name],
-               alpha=0.8)
+    ax.scatter(*mplstereonet.pole(strike, dip), color=colors[name], alpha=0.8,
+               s=np.clip(df["n_points"].values, 1, 20) * 4)
     ms, md = vector_to_strike_dip(mean_pole(poles))
     ax.pole(ms, md, marker="+", markersize=14, markeredgewidth=2, color="k")
     ax.grid(True)
@@ -275,17 +285,18 @@ fig.suptitle("Faults: great circles")
 
 # %%
 means = {name: mean_pole(pole_vectors(tables[name])) for name in unit_names}
-for a, b in [("TRIAS", "LIAS"), ("TRIAS", "CARBO"), ("LIAS", "CARBO")]:
-    print(f"angle between mean poles {a:5s} / {b:5s}: "
-          f"{angle_between(means[a], means[b]):5.1f} degrees")
+pairs = [("TRIAS", "LIAS"), ("TRIAS", "CARBO"), ("LIAS", "CARBO")]
+pd.Series({f"{a} / {b}": angle_between(means[a], means[b]) for a, b in pairs},
+          name="angle between mean poles (degrees)").round(1)
 
 # %%
-fig = plt.figure(layout="constrained")
-for i, group in enumerate([("TRIAS", "LIAS"), ("CARBO",)]):
-    ax = fig.add_subplot(1, 2, i + 1, projection="stereonet")
+# The net of a group shows the poles of its units together, each with its mean.
+
+# %%
+def plot_group(ax, group):
+    """Poles and mean pole (+) of each unit of one structural group."""
     for name in group:
-        df = tables[name]
-        strike, dip = vector_to_strike_dip(pole_vectors(df))
+        strike, dip = vector_to_strike_dip(pole_vectors(tables[name]))
         ax.pole(strike, dip, marker="o", color=colors[name], alpha=0.7,
                 markersize=4, label=name, markeredgewidth=0)
         ms, md = vector_to_strike_dip(means[name])
@@ -294,9 +305,14 @@ for i, group in enumerate([("TRIAS", "LIAS"), ("CARBO",)]):
     ax.grid(True)
     ax.set_azimuth_ticks([])
     ax.legend(loc="lower left")
-    ax.set_title(" + ".join(group) + (
-        " (one group)" if len(group) > 1 else " (own group)"),
-                 pad=8)
+    kind = " (one group)" if len(group) > 1 else " (own group)"
+    ax.set_title(" + ".join(group) + kind, pad=8)
+
+
+# %%
+fig = plt.figure(layout="constrained")
+for i, group in enumerate([("TRIAS", "LIAS"), ("CARBO",)]):
+    plot_group(fig.add_subplot(1, 2, i + 1, projection="stereonet"), group)
 
 # %%
 # The mean poles of ``TRIAS`` and ``LIAS`` are within a few degrees, so they can share a
@@ -326,6 +342,10 @@ def find_outliers(df, units, threshold=30.0):
     return pd.concat(rows)[cols] if rows else pd.DataFrame(columns=cols)
 
 
+# %%
+# Run it on the three units with the threshold of 30 degrees.
+
+# %%
 outliers = find_outliers(csv_orient, unit_names)
 print(
     f"readings more than 30 degrees from the mean pole of their unit: {len(outliers)}")
@@ -338,43 +358,57 @@ outliers.round(1)
 # mistakes.
 
 # %%
+def outlier_net(ax, bad):
+    """Poles of the three units, with the outliers ringed in red."""
+    for name in unit_names:
+        strike, dip = vector_to_strike_dip(pole_vectors(tables[name]))
+        ax.pole(strike, dip, marker="o", color=colors[name], alpha=0.6, label=name,
+                markersize=4, markeredgewidth=0)
+    if len(bad):
+        strike, dip = vector_to_strike_dip(pole_vectors(bad))
+        ax.pole(strike, dip, marker="o", markersize=10, markerfacecolor="none",
+                markeredgecolor="red", markeredgewidth=2, label="outlier")
+    ax.grid(True)
+    ax.set_azimuth_ticks([])
+    ax.legend(loc="lower left")
+    ax.set_title("Poles of the three units", pad=8)
+
+
+# %%
+# The map shows where the flagged readings are. The marker size of an orientation
+# again follows ``n_points``.
+
+# %%
+def outlier_map(ax, points, bad):
+    """Plan view of surface points, orientations and outliers."""
+    for name in unit_names + fault_names:
+        p = points[points["formation"] == name]
+        ax.scatter(p["X"], p["Y"], s=8, color=colors[name], marker="s", alpha=0.6)
+        o = tables[name]
+        ax.scatter(o["X"], o["Y"], s=np.clip(o["n_points"].fillna(1), 1, 30) * 3,
+                   color=colors[name], edgecolor="k", linewidth=0.4, label=name)
+    if len(bad):
+        ax.scatter(bad["X"], bad["Y"], s=140, facecolor="none", edgecolor="red",
+                   linewidth=2, label="outlier")
+    # sphinx_gallery_start_ignore
+    ax.set_aspect("equal")
+    ax.set_xlabel("X (m)")
+    ax.set_ylabel("Y (m)")
+    ax.ticklabel_format(style="plain", useOffset=False)
+    ax.tick_params(axis="x", labelrotation=30)
+    ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0))
+    ax.set_title("Plan view: surface points (squares), orientations (circles)")
+    # sphinx_gallery_end_ignore
+
+
+# %%
+# Both views go into one figure.
+
+# %%
 csv_points = pd.read_csv(path_surface_points)
 fig = plt.figure(layout="constrained")
-ax = fig.add_subplot(1, 2, 1, projection="stereonet")
-for name in unit_names:
-    df = tables[name]
-    strike, dip = vector_to_strike_dip(pole_vectors(df))
-    ax.pole(strike, dip, marker="o", color=colors[name], alpha=0.6, label=name,
-            markersize=4, markeredgewidth=0)
-bad = outliers
-if len(bad):
-    strike, dip = vector_to_strike_dip(pole_vectors(bad))
-    ax.pole(strike, dip, marker="o", markersize=10, markerfacecolor="none",
-            markeredgecolor="red", markeredgewidth=2, label="outlier")
-ax.grid(True)
-ax.set_azimuth_ticks([])
-ax.legend(loc="lower left")
-ax.set_title("Poles of the three units", pad=8)
-
-ax = fig.add_subplot(1, 2, 2)
-for name in unit_names + fault_names:
-    p = csv_points[csv_points["formation"] == name]
-    ax.scatter(p["X"], p["Y"], s=8, color=colors[name], marker="s", alpha=0.6)
-    o = tables[name]
-    ax.scatter(o["X"], o["Y"], s=np.clip(o["n_points"].fillna(1), 1, 30) * 3,
-               color=colors[name],
-               edgecolor="k", linewidth=0.4, label=name)
-if len(bad):
-    ax.scatter(bad["X"], bad["Y"], s=140, facecolor="none", edgecolor="red",
-               linewidth=2,
-               label="outlier")
-ax.set_aspect("equal")
-ax.set_xlabel("X (m)")
-ax.set_ylabel("Y (m)")
-ax.ticklabel_format(style="plain", useOffset=False)
-ax.tick_params(axis="x", labelrotation=30)
-ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0))
-ax.set_title("Plan view: surface points (squares), orientations (circles)")
+outlier_net(fig.add_subplot(1, 2, 1, projection="stereonet"), outliers)
+outlier_map(fig.add_subplot(1, 2, 2), csv_points, outliers)
 
 # %%
 # A second, spatial check finds orientations that are far from any contact point of the same
@@ -397,10 +431,14 @@ def far_from_contacts(orient_df, point_df, max_distance=2000.0):
     return out[["formation", "X", "Y", "Z", "nearest_point_m"]]
 
 
+# %%
+# The count per unit shows where to look first.
+
+# %%
 far = far_from_contacts(csv_orient, csv_points)
-print(
-    f"orientations more than 2 km from the nearest surface point of their unit: {len(far)}")
-print(far["formation"].value_counts().to_dict())
+print("orientations more than 2 km from the nearest surface point "
+      f"of their unit: {len(far)}",
+      far["formation"].value_counts().to_dict(), sep="\n")
 far.round(0)
 
 # %%
@@ -438,53 +476,92 @@ far.round(0)
 # - **Ranges.** Azimuth 0 to 360, dip 0 to 90, polarity either +1 or -1.
 
 # %%
-def check_tables(orient_df, point_df, mapping, extent, near=1.0):
-    problems = 0
+def report(ok, text):
+    """Print one line of the report and return the number of problems (0 or 1)."""
+    print(("pass  " if ok else "FAIL  ") + text)
+    return 0 if ok else 1
 
-    def report(ok, text):
-        nonlocal problems
-        problems += 0 if ok else 1
-        print(("pass  " if ok else "FAIL  ") + text)
 
+def check_names(orient_df, point_df, mapping):
     mapped = {n for v in mapping.values() for n in ([v] if isinstance(v, str) else v)}
     in_files = set(orient_df["formation"]) | set(point_df["formation"])
     unknown = sorted(in_files - mapped)
     unused = sorted(mapped - in_files)
-    report(not unknown, f"names in the files but not in the mapping: {unknown}")
-    report(not unused, f"mapped names without data: {unused}")
+    return (report(not unknown, f"names in the files but not in the mapping: {unknown}")
+            + report(not unused, f"mapped names without data: {unused}"))
 
+
+# %%
+# Exact and near duplicates are counted separately. A k-d tree finds the pairs of
+# surface points that are closer than ``near`` metres.
+
+# %%
+def check_duplicates(orient_df, point_df, near):
+    xyz = point_df[["X", "Y", "Z"]]
     dup = point_df.duplicated(subset=["X", "Y", "Z"], keep="first")
-    report(not dup.any(), f"exact duplicate surface points: {int(dup.sum())}")
-    pairs = cKDTree(point_df[["X", "Y", "Z"]].values).query_pairs(near)
-    near_pairs = [(i, j) for i, j in pairs
-                  if not (point_df.iloc[i][["X", "Y", "Z"]] == point_df.iloc[j][
-                      ["X", "Y", "Z"]]).all()]
-    report(not near_pairs,
-           f"near-duplicate surface points (closer than {near} m): {len(near_pairs)}")
+    near_pairs = [(i, j) for i, j in cKDTree(xyz.values).query_pairs(near)
+                  if not (xyz.iloc[i] == xyz.iloc[j]).all()]
     dup_o = orient_df.duplicated(subset=["X", "Y", "Z"], keep="first")
-    report(not dup_o.any(), f"exact duplicate orientations: {int(dup_o.sum())}")
+    return (
+        report(not dup.any(), f"exact duplicate surface points: {int(dup.sum())}")
+        + report(not near_pairs, f"near-duplicate surface points "
+                 f"(closer than {near} m): {len(near_pairs)}")
+        + report(not dup_o.any(), f"exact duplicate orientations: {int(dup_o.sum())}"))
 
+
+# %%
+# The extent check looks at both tables.
+
+# %%
+def check_extent(orient_df, point_df, extent):
+    problems = 0
     x0, x1, y0, y1, z0, z1 = extent
     for label, df in (("surface points", point_df), ("orientations", orient_df)):
-        outside = ~(df["X"].between(x0, x1) & df["Y"].between(y0, y1) & df["Z"].between(
-            z0, z1))
-        report(not outside.any(), f"{label} outside the extent: {int(outside.sum())}")
-
-    for group, value in mapping.items():
-        members = [value] if isinstance(value, str) else list(value)
-        n_o = int(orient_df["formation"].isin(members).sum())
-        report(n_o >= 1, f"group {group}: {n_o} orientation(s)")
-    counts = point_df["formation"].value_counts()
-    few = counts[counts < 2]
-    report(few.empty, f"elements with fewer than 2 surface points: {dict(few)}")
-
-    report(orient_df["azimuth"].between(0, 360).all(), "azimuth within 0-360")
-    bad_dip = orient_df[~orient_df["dip"].between(0, 90)]
-    report(bad_dip.empty, f"dip within 0-90 (outside: {len(bad_dip)})")
-    report(orient_df["polarity"].isin([-1, 1]).all(), "polarity is +1 or -1")
+        outside = ~(df["X"].between(x0, x1) & df["Y"].between(y0, y1)
+                    & df["Z"].between(z0, z1))
+        problems += report(not outside.any(),
+                           f"{label} outside the extent: {int(outside.sum())}")
     return problems
 
 
+# %%
+# The counts are checked for every group of the mapping and every element.
+
+# %%
+def check_counts(orient_df, point_df, mapping):
+    problems = 0
+    for group, value in mapping.items():
+        members = [value] if isinstance(value, str) else list(value)
+        n_o = int(orient_df["formation"].isin(members).sum())
+        problems += report(n_o >= 1, f"group {group}: {n_o} orientation(s)")
+    counts = point_df["formation"].value_counts()
+    few = counts[counts < 2]
+    return problems + report(
+        few.empty, f"elements with fewer than 2 surface points: {dict(few)}")
+
+
+# %%
+# Last come the ranges of the angles. ``check_tables`` then runs all the checks and
+# returns the number that failed.
+
+# %%
+def check_ranges(orient_df):
+    bad_dip = orient_df[~orient_df["dip"].between(0, 90)]
+    return (
+        report(orient_df["azimuth"].between(0, 360).all(), "azimuth within 0-360")
+        + report(bad_dip.empty, f"dip within 0-90 (outside: {len(bad_dip)})")
+        + report(orient_df["polarity"].isin([-1, 1]).all(), "polarity is +1 or -1"))
+
+
+def check_tables(orient_df, point_df, mapping, extent, near=1.0):
+    return (check_names(orient_df, point_df, mapping)
+            + check_duplicates(orient_df, point_df, near)
+            + check_extent(orient_df, point_df, extent)
+            + check_counts(orient_df, point_df, mapping)
+            + check_ranges(orient_df))
+
+
+# %%
 n_problems = check_tables(csv_orient, csv_points, mapping, extent)
 print("\nchecks failed:", n_problems)
 
@@ -557,8 +634,8 @@ print("\nchecks failed:", n_problems)
 copy_outliers = find_outliers(copy_o, unit_names)
 is_new = ~copy_outliers[["X", "Y", "Z"]].apply(tuple, axis=1).isin(
     outliers[["X", "Y", "Z"]].apply(tuple, axis=1))
-print(f"outliers in the copy: {len(copy_outliers)} (the original has {len(outliers)})")
-print("outliers that are not in the original list:")
+print(f"outliers in the copy: {len(copy_outliers)} (the original has {len(outliers)})",
+      "outliers that are not in the original list:", sep="\n")
 copy_outliers[is_new].round(1)
 
 # %%

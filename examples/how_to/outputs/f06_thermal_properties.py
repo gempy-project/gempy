@@ -47,9 +47,6 @@ choices, not measurements.
 # striking along y that offset six units (Sandstone down to
 # Gneiss) above a basement. The extent is 2 km by 2 km by 1.6 km and the regular grid
 # is ``[50, 50, 40]``, so the cells are 40 m by 40 m by 40 m.
-#
-# ``map_stack_to_surfaces`` assigns the units to structural groups; *stack* is an older
-# name for a group.
 
 # %%
 
@@ -77,10 +74,8 @@ hash_points = "8c72af50fc56389b620c6458a6af23915b121b5e655b3ce179a790636dc529a5"
 hash_orientations = "87cf30b08b5be03b38c5e6d288fa7bb8855263704efb62c7c3cd77673eaae96d"
 
 geo_model = gp.create_geomodel(
-    project_name="Graben_thermal",
-    extent=[0, 2000, 0, 2000, 0, 1600],
-    resolution=[50, 50, 40],
-    refinement=6,
+    project_name="Graben_thermal", extent=[0, 2000, 0, 2000, 0, 1600],
+    resolution=[50, 50, 40], refinement=6,
     importer_helper=gp.data.ImporterHelper(
         path_to_orientations=path_to_data + "foliations7.csv",
         path_to_surface_points=path_to_data + "interfaces7.csv",
@@ -89,6 +84,12 @@ geo_model = gp.create_geomodel(
     )
 )
 
+# %%
+# ``map_stack_to_surfaces`` assigns the units to structural groups; *stack* is an older
+# name for a group. Each fault gets a group of its own and is declared a fault, and the
+# six rock units share one group.
+
+# %%
 gp.map_stack_to_surfaces(
     gempy_model=geo_model,
     mapping_object={
@@ -122,15 +123,14 @@ gpv.plot_2d(geo_model, show_data=False, cell_number="mid", direction='y')
 # %%
 unit_names = [e.name for e in geo_model.structural_frame.structural_elements]
 unit_colors = [e.color for e in geo_model.structural_frame.structural_elements]
-print({name: i + 1 for i, name in enumerate(unit_names)})
-
 nx, ny, nz = geo_model.grid.regular_grid.resolution
 xmin, xmax, ymin, ymax, zmin, zmax = geo_model.grid.regular_grid.extent
 dx, dy, dz = (xmax - xmin) / nx, (ymax - ymin) / ny, (zmax - zmin) / nz
 
 lith = np.rint(geo_model.solutions.raw_arrays.lith_block).astype(int).reshape(
     nx, ny, nz)
-print("ids present:", np.unique(lith))
+print({name: i + 1 for i, name in enumerate(unit_names)},
+      f"ids present: {np.unique(lith)}", sep="\n")
 
 # %%
 # A table of thermal properties
@@ -228,13 +228,19 @@ T_mid = (T_top + T_bottom) / 2
 
 # back to the GemPy order: index 0 is the lowest cell
 temperature = T_mid[:, :, ::-1]
+
+# %%
+# The temperature at the base of the model is compared between the column in the middle
+# of the graben and one on its shoulder.
+
+# %%
 x_cells = xmin + dx * (np.arange(nx) + 0.5)
-i_centre, i_shoulder = int(np.argmin(abs(x_cells - 1000))), int(np.argmin(
-    abs(x_cells - 250)))
-print(f"Temperature at the base, graben centre (x = {x_cells[i_centre]:.0f} m): "
-      f"{T_bottom[i_centre, mid, -1]:.1f} C")
-print(f"Temperature at the base, shoulder (x = {x_cells[i_shoulder]:.0f} m): "
-      f"{T_bottom[i_shoulder, mid, -1]:.1f} C")
+i_centre = int(np.argmin(abs(x_cells - 1000)))
+i_shoulder = int(np.argmin(abs(x_cells - 250)))
+columns = [i_centre, i_shoulder]
+pd.DataFrame({"x (m)": x_cells[columns].round().astype(int),
+              "temperature at the base (C)": T_bottom[columns, mid, -1].round(1)},
+             index=["graben centre", "shoulder"])
 
 # %%
 # The shoulder is about 1.7 C warmer because its column has more low-conductivity
@@ -264,7 +270,7 @@ ax.set_title('Temperature from 1D columns (isotherms every 5 C)')
 fig.colorbar(image, ax=ax, label='C')
 
 # %%
-# The two geotherms behind the printed numbers, with the unit intervals shaded in the
+# The two geotherms behind the numbers in the table, with the unit intervals shaded in the
 # colours of the model. The graben centre is down-dropped, so the units of the two
 # columns sit at different depths and the curves bend at different places.
 
@@ -282,10 +288,11 @@ for k in range(1, nz + 1):
                    color=unit_colors[ids_top_down[start] - 1], alpha=0.35, lw=0)
         start = k
 ax.invert_yaxis()
-ax.set_xlabel('Temperature (C)')
-ax.set_ylabel('Depth below the model top (m)')
-ax.set_title('Geotherms (shading: units of the centre column)')
+# sphinx_gallery_start_ignore
+ax.set(xlabel='Temperature (C)', ylabel='Depth below the model top (m)',
+       title='Geotherms (shading: units of the centre column)')
 ax.legend()
+# sphinx_gallery_end_ignore
 
 # %%
 # A map of the temperature at the top of Sandstone_2
@@ -302,9 +309,15 @@ has_unit = is_unit.any(axis=2)
 first = np.argmax(is_unit, axis=2)
 t_map = np.where(has_unit,
                  np.take_along_axis(T_mid, first[:, :, None], axis=2)[:, :, 0], np.nan)
-print("Columns with Sandstone_2:", int(has_unit.sum()), "of", nx * ny)
-print(f"Temperature at its top: {np.nanmin(t_map):.1f} to {np.nanmax(t_map):.1f} C")
+print(f"Columns with Sandstone_2: {int(has_unit.sum())} of {nx * ny}",
+      f"Temperature at its top: {np.nanmin(t_map):.1f} to {np.nanmax(t_map):.1f} C",
+      sep="\n")
 
+# %%
+# In map view the pattern of these temperatures can be compared with the position of
+# the two faults, which run along y.
+
+# %%
 fig, ax = plt.subplots()
 image = ax.imshow(t_map.T, origin='lower', extent=(xmin, xmax, ymin, ymax),
                   cmap='viridis', interpolation='nearest')
@@ -337,112 +350,102 @@ fig.colorbar(image, ax=ax, label='C')
 # ``NeumannBC``, against the documentation of your MOOSE version.
 
 # %%
-def write_moose_heat_input(path, ids, table, resolution, extent, t_top, q_base):
-    """Write a steady heat-conduction input. ``ids`` is (nx, ny, nz) of unit ids."""
+def moose_block(name, params):
+    """One sub-block of a MOOSE input: ``[name]``, a line per parameter, ``[]``."""
+    lines = "".join(f"    {key} = {value}\n" for key, value in params.items())
+    return f"  [{name}]\n{lines}  []\n"
+
+
+def moose_section(title, *blocks):
+    """A top-level section of a MOOSE input, followed by an empty line."""
+    return f"[{title}]\n{''.join(blocks)}[]\n\n"
+
+
+# %%
+# The mesh is a box with the resolution and extent of the regular grid. Each cell gets
+# its unit id as subdomain, and a second generator renames the ids to the unit names.
+
+# %%
+def mesh_section(ids, resolution, extent, present):
+    """``[Mesh]``: a box of cells with one named subdomain per unit."""
     nx, ny, nz = resolution
     xmin, xmax, ymin, ymax, zmin, zmax = extent
+    box = {"type": "GeneratedMeshGenerator", "dim": 3, "nx": nx, "ny": ny, "nz": nz,
+           "xmin": xmin, "xmax": xmax, "ymin": ymin, "ymax": ymax,
+           "zmin": zmin, "zmax": zmax,
+           "subdomain_ids": f"'{' '.join(str(int(u)) for u in ids.flatten('F'))}'"}
+    rename = {"type": "RenameBlockGenerator", "input": "gmg",
+              "old_block": f"'{' '.join(str(u) for u in present)}'",
+              "new_block": f"'{' '.join(unit_names[u - 1] for u in present)}'"}
+    return moose_section("Mesh", moose_block("gmg", box), moose_block("names", rename))
+
+
+# %%
+# Every unit present in the grid has two kernels, conduction and heat source, and two
+# materials, built from its row of the property table.
+
+# %%
+def kernel_blocks(name, row):
+    shared = {"variable": "T", "block": name}
+    heat = f"{row.heat_production * 1e-6:.6g}"
+    conduction = {"type": "HeatConduction", **shared}
+    source = {"type": "HeatSource", **shared, "value": heat}
+    return (moose_block(f"conduction_{name}", conduction)
+            + moose_block(f"source_{name}", source))
+
+
+def material_blocks(name, row):
+    thermal = {"type": "HeatConductionMaterial", "block": name,
+               "thermal_conductivity": row.conductivity,
+               "specific_heat": row.specific_heat}
+    density = {"type": "GenericConstantMaterial", "block": name,
+               "prop_names": "density", "prop_values": row.density}
+    return (moose_block(f"thermal_{name}", thermal)
+            + moose_block(f"density_{name}", density))
+
+
+# %%
+# The boundary conditions are those of the column calculation, and the run is steady.
+
+# %%
+def closing_sections(t_top, q_base):
+    """``[BCs]``, ``[Executioner]`` and ``[Outputs]``."""
+    top = {"type": "DirichletBC", "variable": "T", "boundary": "front", "value": t_top}
+    base = {"type": "NeumannBC", "variable": "T", "boundary": "back", "value": q_base}
+    conditions = moose_section("BCs", moose_block("top_temperature", top),
+                               moose_block("base_heat_flow", base))
+    solver = "[Executioner]\n  type = Steady\n  solve_type = NEWTON\n[]\n\n"
+    return conditions + solver + "[Outputs]\n  exodus = true\n[]\n"
+
+
+# %%
+# The writer puts the sections together and saves the file. The beginning of the file is
+# printed, with the long list of cell ids cut short.
+
+# %%
+def write_moose_heat_input(path, ids, table, resolution, extent, t_top, q_base):
+    """Write a steady heat-conduction input. ``ids`` is (nx, ny, nz) of unit ids."""
     present = sorted(set(int(u) for u in np.unique(ids)))
-    names = [unit_names[u - 1] for u in present]
-    subdomain_ids = ' '.join(str(int(u)) for u in ids.flatten('F'))
-    block_list = ' '.join(names)
-    text = f"""[Mesh]
-  [gmg]
-    type = GeneratedMeshGenerator
-    dim = 3
-    nx = {nx}
-    ny = {ny}
-    nz = {nz}
-    xmin = {xmin}
-    xmax = {xmax}
-    ymin = {ymin}
-    ymax = {ymax}
-    zmin = {zmin}
-    zmax = {zmax}
-    subdomain_ids = '{subdomain_ids}'
-  []
-  [names]
-    type = RenameBlockGenerator
-    input = gmg
-    old_block = '{' '.join(str(u) for u in present)}'
-    new_block = '{block_list}'
-  []
-[]
-
-[Variables]
-  [T]
-    initial_condition = {t_top}
-  []
-[]
-
-[Kernels]
-"""
-    for name in names:
-        row = table.loc[name]
-        text += f"""  [conduction_{name}]
-    type = HeatConduction
-    variable = T
-    block = {name}
-  []
-  [source_{name}]
-    type = HeatSource
-    variable = T
-    block = {name}
-    value = {row.heat_production * 1e-6:.6g}
-  []
-"""
-    text += "[]\n\n[Materials]\n"
-    for name in names:
-        row = table.loc[name]
-        text += f"""  [thermal_{name}]
-    type = HeatConductionMaterial
-    block = {name}
-    thermal_conductivity = {row.conductivity}
-    specific_heat = {row.specific_heat}
-  []
-  [density_{name}]
-    type = GenericConstantMaterial
-    block = {name}
-    prop_names = density
-    prop_values = {row.density}
-  []
-"""
-    text += f"""[]
-
-[BCs]
-  [top_temperature]
-    type = DirichletBC
-    variable = T
-    boundary = front
-    value = {t_top}
-  []
-  [base_heat_flow]
-    type = NeumannBC
-    variable = T
-    boundary = back
-    value = {q_base}
-  []
-[]
-
-[Executioner]
-  type = Steady
-  solve_type = NEWTON
-[]
-
-[Outputs]
-  exodus = true
-[]
-"""
-    Path(path).write_text(text)
+    rows = [(unit_names[u - 1], table.loc[unit_names[u - 1]]) for u in present]
+    temperature_field = moose_block("T", {"initial_condition": t_top})
+    Path(path).write_text(
+        mesh_section(ids, resolution, extent, present)
+        + moose_section("Variables", temperature_field)
+        + moose_section("Kernels", *(kernel_blocks(*row) for row in rows))
+        + moose_section("Materials", *(material_blocks(*row) for row in rows))
+        + closing_sections(t_top, q_base))
 
 
+# %%
 work_dir = Path(tempfile.mkdtemp(prefix="gempy_thermal_")).resolve()
 moose_file = work_dir / "graben_heat.i"
 write_moose_heat_input(moose_file, lith, properties, (nx, ny, nz),
                        (xmin, xmax, ymin, ymax, zmin, zmax), T0, q_b)
 
 text = moose_file.read_text()
-print(re.sub(r"(subdomain_ids = '[^']{30})[^']*'", r"\1 ...'", text)[:1500], "...")
-print("file size:", moose_file.stat().st_size // 1024, "kB")
+short = re.sub(r"(subdomain_ids = '[^']{30})[^']*'", r"\1 ...'", text)
+print(f"{short[:1500]} ...",
+      f"file size: {moose_file.stat().st_size // 1024} kB", sep="\n")
 
 # %%
 # The files of this page are written to a temporary folder, so the documentation source

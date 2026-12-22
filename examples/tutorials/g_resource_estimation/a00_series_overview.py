@@ -74,8 +74,8 @@ tables = project.tables
 # %%
 extent = np.asarray(geo_model.grid.regular_grid.extent)
 size = extent[1::2] - extent[::2]
-print("elements:", project.units)
-print("extent (x, y, z):", " x ".join(f"{s:g}" for s in size), "m")
+print(f"elements: {project.units}",
+      f"extent (x, y, z): {' x '.join(f'{s:g}' for s in size)} m", sep="\n")
 
 # %%
 # The project holds four tables, kept as dictionaries of arrays. Rows and columns:
@@ -115,10 +115,6 @@ pd.DataFrame({'value': [str(CHOICES[k]) for k in world]}, index=world)
 # %%
 extent_y = geo_model.grid.regular_grid.extent[2:4]
 cell_y = (extent_y[1] - extent_y[0]) / CHOICES['resolution'][1]
-plot = gpv.plot_2d(geo_model, direction='y', cell_number=int(SECTION[1] // cell_y),
-                   show_boundaries=False, show_data=False, show=False)
-ax = plot.axes[0]
-
 collar = tables['collar']
 survey = tables['survey']
 constant = all(np.unique(survey[k]).size == 1 for k in ('azimuth', 'dip'))
@@ -126,22 +122,37 @@ if not constant:
     raise ValueError("the survey is not constant: draw the assay midpoints instead")
 dip = np.radians(abs(CHOICES['hole_dip']))
 near = np.abs(collar['y'] - SECTION[1]) <= 10.
+
+# sphinx_gallery_start_ignore
+def label_section(ax):
+    """Mark the fault and the units; the legend uses the model's own colours."""
+    ax.axvline(50., color='k', ls=':', lw=1)
+    ax.text(51., extent[5] - 1., 'fault, x = 50 m', rotation=90, va='top', ha='left',
+            bbox=dict(fc='w', ec='none', alpha=0.8, pad=1))
+    labels = {'upper': 'upper', 'lower': 'lower (copper)', 'basement': 'basement'}
+    colors = {e.name: e.color for e in geo_model.structural_frame.structural_elements}
+    handles = [Patch(fc=colors[u], label=lab) for u, lab in labels.items()]
+    handles.append(plt.Line2D([], [], color='k',
+                              label=f'{near.sum()} drillholes within 10 m of the section'))
+    ax.legend(handles=handles, loc='upper left', bbox_to_anchor=(1.02, 1.))
+
+
+# sphinx_gallery_end_ignore
+
+# %%
+# Each hole is drawn from its collar along the constant dip, to its ``max_depth``. The
+# figure also marks the fault as a dotted line and names the units in the legend.
+
+# %%
+plot = gpv.plot_2d(geo_model, direction='y', cell_number=int(SECTION[1] // cell_y),
+                   show_boundaries=False, show_data=False, show=False)
+ax = plot.axes[0]
 for x0, z0, depth in zip(collar['x'][near], collar['z'][near],
                          collar['max_depth'][near]):
     ax.plot([x0, x0 + depth * np.cos(dip)], [z0, z0 - depth * np.sin(dip)],
             color='k', lw=1.5)
     ax.plot(x0, z0, 'k^', ms=5, clip_on=False)
-
-# label the fault and the units; the legend uses the model's own colours
-ax.axvline(50., color='k', ls=':', lw=1)
-ax.text(51., extent[5] - 1., 'fault, x = 50 m', rotation=90, va='top', ha='left',
-        bbox=dict(fc='w', ec='none', alpha=0.8, pad=1))
-labels = {'upper': 'upper', 'lower': 'lower (copper)', 'basement': 'basement'}
-colors = {e.name: e.color for e in geo_model.structural_frame.structural_elements}
-handles = [Patch(fc=colors[u], label=lab) for u, lab in labels.items()]
-handles.append(plt.Line2D([], [], color='k',
-                          label=f'{near.sum()} drillholes within 10 m of the section'))
-ax.legend(handles=handles, loc='upper left', bbox_to_anchor=(1.02, 1.))
+label_section(ax)
 ax.set(xlabel='x (m)', ylabel='z (m)',
        title=f"Synthetic copper deposit, section y = {SECTION[1]:g} m")
 

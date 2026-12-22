@@ -401,8 +401,7 @@ model = make_model(points, [], {'Strat': ('Sandstone', 'Shale')})
 try:
     gp.compute_model(model)
 except gp.ModelValidationError as error:
-    print(type(error).__name__)
-    print(error)
+    print(type(error).__name__, error, sep="\n")
 
 # %%
 # GemPy raises ``gp.ModelValidationError``, so you can catch it by name. The error names the group.

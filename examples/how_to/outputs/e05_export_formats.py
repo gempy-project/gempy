@@ -90,6 +90,11 @@ def element(name, color, z0):
     )
 
 
+# %%
+# Two such elements in one group make the model. The group erodes what lies below, and
+# the computed model is what the rest of the page exports.
+
+# %%
 group = gp.data.StructuralGroup(
     name="strata",
     elements=[element("upper", "#e5a03c", 0.0), element("lower", "#a1c349", -120.0)],
@@ -123,6 +128,10 @@ for el in model.structural_frame.structural_elements:
     faces = np.insert(el.edges, 0, 3, axis=1).ravel()
     surfaces[el.name] = pv.PolyData(el.vertices, faces)
 
+# %%
+# The size of each mesh and its extent in easting and elevation:
+
+# %%
 pd.DataFrame(
     {
         "triangles": [m.n_cells for m in surfaces.values()],

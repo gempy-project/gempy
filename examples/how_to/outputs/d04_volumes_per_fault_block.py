@@ -79,7 +79,13 @@ geo_model = gp.create_geomodel(
         path_to_surface_points=os.path.join(data_dir, "2018_interf.csv"),
     ),
 )
-gp.map_stack_to_surfaces(
+
+# %%
+# The importer puts every surface in one group. The mapping splits them into the three
+# faults and the two series of units.
+
+# %%
+_ = gp.map_stack_to_surfaces(
     gempy_model=geo_model,
     mapping_object={
         "fault_left": "fault_left",
@@ -90,6 +96,12 @@ gp.map_stack_to_surfaces(
     },
     remove_unused_series=True,
 )
+
+# %%
+# A group only offsets the others once it is declared a fault. The colours set here
+# are the ones the figures use for the units.
+
+# %%
 fault_names = ["fault_left", "fault_right", "fault_lr"]
 gp.set_is_fault(
     geo_model,
@@ -179,7 +191,7 @@ cell_xyz = grid.values.reshape(*shape, 3)
 dx, dy, dz = grid.dx_dy_dz
 compass = ["east", "north-east", "north", "north-west", "west", "south-west", "south",
            "south-east"]
-positive_side = []
+positive_side, azimuths = [], []
 for f, name in enumerate(fault_names):
     field = raw.scalar_field_matrix[f][:n_cells].reshape(shape)
     gx_f, gy_f, _ = np.gradient(field, dx, dy, dz)
@@ -187,9 +199,9 @@ for f, name in enumerate(fault_names):
     # from east, anticlockwise
     angle = np.degrees(np.arctan2(gy_f[near].mean(), gx_f[near].mean())) % 360
     positive_side.append(compass[int(np.round(angle / 45)) % 8])
-    azimuth = (90 - angle) % 360  # from north, clockwise
-    print(
-        f"{name}: positive side lies {positive_side[-1]} of the fault (azimuth {azimuth:.0f} deg)")
+    azimuths.append((90 - angle) % 360)  # from north, clockwise
+pd.DataFrame({"positive side": positive_side,
+              "azimuth (deg)": np.round(azimuths).astype(int)}, index=fault_names)
 
 # %%
 # Now each block gets a name from its sides. The names are coarse: they use the eight compass
@@ -202,14 +214,15 @@ opposite = {"east": "west", "north-east": "south-west", "north": "south",
             "west": "east", "south-west": "north-east", "south": "north",
             "south-east": "north-west"}
 block_ids = [int(b) for b in np.unique(fault_block)]
+block_names = {}
 for b in block_ids:
     bits = np.unique(code[fault_block == b])
     assert bits.size == 1
     signs = [(int(bits[0]) >> k) & 1 for k in (2, 1, 0)]
-    parts = [
+    block_names[f"block {b}"] = ", ".join(
         f"{positive_side[f] if s else opposite[positive_side[f]]} of {fault_names[f]}"
-             for f, s in enumerate(signs)]
-    print(f"block {b}: " + ", ".join(parts))
+        for f, s in enumerate(signs))
+pd.DataFrame({"position relative to the faults": block_names})
 
 # %%
 # Where the blocks are
@@ -227,31 +240,47 @@ ys = cell_xyz[0, :, 0, 1]
 palette = plt.get_cmap("tab10")
 block_color = {b: palette(i) for i, b in enumerate(block_ids)}
 
+
+def draw_blocks(ax):
+    layer = fault_block[:, :, k500].T
+    rgb = np.zeros(layer.shape + (4,))
+    for b in block_ids:
+        rgb[layer == b] = block_color[b]
+    ax.imshow(rgb, origin="lower", extent=extent[:4], interpolation="nearest",
+              alpha=0.6)
+
+
+# %%
+# On top of the colours go the fault traces, each with its own line style, and the
+# block numbers.
+
+# %%
+def draw_traces_and_numbers(ax):
+    for f, style in enumerate(["solid", "dashed", "dotted"]):
+        field = raw.scalar_field_matrix[f][:n_cells].reshape(shape)[:, :, k500].T
+        ax.contour(xs, ys, field, levels=[levels[f]], colors="k", linewidths=1.2,
+                   linestyles=style)
+    for b in block_ids:
+        ix, iy = np.nonzero(fault_block[:, :, k500] == b)
+        if ix.size:
+            ax.text(xs[ix].mean(), ys[iy].mean(), str(b), ha="center", va="center",
+                    fontweight="bold",
+                    bbox=dict(boxstyle="round", fc="white", ec="none", alpha=0.8))
+
+
+# %%
 fig, ax = plt.subplots()
-layer = fault_block[:, :, k500].T
-rgb = np.zeros(layer.shape + (4,))
-for b in block_ids:
-    rgb[layer == b] = block_color[b]
-ax.imshow(rgb, origin="lower", extent=extent[:4], interpolation="nearest", alpha=0.6)
-for f, name in enumerate(fault_names):
-    field = raw.scalar_field_matrix[f][:n_cells].reshape(shape)[:, :, k500].T
-    ax.contour(xs, ys, field, levels=[levels[f]], colors="k", linewidths=1.2,
-               linestyles=["solid", "dashed", "dotted"][f])
-for b in block_ids:
-    ix, iy = np.nonzero(fault_block[:, :, k500] == b)
-    if ix.size:
-        ax.text(xs[ix].mean(), ys[iy].mean(), str(b), ha="center", va="center",
-                fontweight="bold",
-                bbox=dict(boxstyle="round", fc="white", ec="none", alpha=0.8))
+draw_blocks(ax)
+draw_traces_and_numbers(ax)
 ax.legend(
     handles=[plt.Line2D([], [], color="k", linestyle=ls, label=n)
              for n, ls in zip(fault_names, ["-", "--", ":"])],
     loc="upper left", bbox_to_anchor=(1.01, 1.0), title="fault traces",
 )
-ax.set_xlabel("x (m)")
-ax.set_ylabel("y (m)")
 ax.ticklabel_format(useOffset=False, style="plain")
-ax.set_title(f"Fault blocks at z = {z_centres[k500]:.0f} m")
+ax.set(xlabel="x (m)", ylabel="y (m)",
+       title=f"Fault blocks at z = {z_centres[k500]:.0f} m")
+plt.show()
 
 # %%
 # Below the ground
@@ -277,8 +306,8 @@ ground = sampler(np.column_stack([
     np.clip(gx.ravel(), dem_x[0], dem_x[-1]), np.clip(gy.ravel(), dem_y[-1], dem_y[0])
 ])).reshape(gx.shape)
 below_ground = cell_xyz[..., 2] < ground[:, :, None]
-print(f"ground elevation {ground.min():.0f} to {ground.max():.0f} m")
-print(f"{below_ground.mean():.1%} of the cells are below ground")
+print(f"ground elevation {ground.min():.0f} to {ground.max():.0f} m",
+      f"{below_ground.mean():.1%} of the cells are below ground", sep="\n")
 
 # %%
 # The table
@@ -338,6 +367,11 @@ for axis in range(3):
         boundary |= different
 boundary &= below_ground
 
+# %%
+# The boundary cells are counted per unit and block, like the volumes, and each count
+# is turned into a bound.
+
+# %%
 bcells = pd.DataFrame({
     "unit": [id_to_name[i] for i in unit_block[boundary]],
     "block": fault_block[boundary],
@@ -427,7 +461,7 @@ out_path.parent.rmdir()
 # %%
 from importlib.metadata import version
 
-for package in ["gempy", "gempy_engine", "rasterio", "scipy", "pandas", "matplotlib"]:
-    print(f"{package:14s} {version(package)}")
+packages = ["gempy", "gempy_engine", "rasterio", "scipy", "pandas", "matplotlib"]
+pd.Series({name: version(name) for name in packages}, name="version")
 
 # sphinx_gallery_thumbnail_number = 2

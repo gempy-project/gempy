@@ -62,11 +62,8 @@ def base_points(name, z_at_x0):
     })
 
 
-points = pd.concat([
-    base_points("Sandstone", 450),
-    base_points("Shale", 350),
-    base_points("Limestone", 250),
-], ignore_index=True).round(1)
+points = pd.concat([base_points("Sandstone", 450), base_points("Shale", 350),
+                    base_points("Limestone", 250)], ignore_index=True).round(1)
 
 points
 

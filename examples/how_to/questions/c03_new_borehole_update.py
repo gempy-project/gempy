@@ -73,7 +73,8 @@ warnings.filterwarnings("ignore",
 # oversmooths a basin 50 km across.
 
 # %%
-URL = "https://raw.githubusercontent.com/softwareunderground/subsurface/main/tests/data/borehole/kim_ready.csv"
+URL = ("https://raw.githubusercontent.com/softwareunderground/subsurface/main/"
+       "tests/data/borehole/kim_ready.csv")
 HASH = "a91445cb960526398e25d8c1d2ab3b3a32f7d35feaf33e18887629b242256ab6"
 raw = pd.read_csv(pooch.retrieve(URL, known_hash=HASH))
 
@@ -83,6 +84,11 @@ ELEMENTS = ["upper_fill", "olcese_freeman_jewett", "vedder", "cretaceous"]
 LABELS = ["top Olcese", "top Vedder", "top Cretaceous", "top basement"]
 EXTENT = [274000, 325000, 3913000, 3963000, -4500, 400]
 
+# %%
+# The table has one row per logged formation top. We turn it into one row per well,
+# with a column for each of the four contacts; a well without a contact keeps a gap.
+
+# %%
 raw = raw[raw["formation"].notna()]
 # their logged order contradicts all other wells
 inconsistent = ["Bishop_FeeXXX", "USLXXX"]
@@ -100,8 +106,11 @@ print(f"{len(wells)} wells; contacts per surface:",
       wells[FORMATIONS].notna().sum().to_dict())
 
 # %%
-def build_model(well_table, kernel_range=10.0):
-    """Build the model from the contacts of the wells in ``well_table``."""
+ID_MAP = {element: i + 1 for i, element in enumerate(ELEMENTS)}
+
+
+def contact_points(well_table):
+    """x, y, z and element name of every contact logged in ``well_table``."""
     xs, ys, zs, names = [], [], [], []
     for element, formation in zip(ELEMENTS, FORMATIONS):
         has = well_table[formation].notna()
@@ -109,29 +118,42 @@ def build_model(well_table, kernel_range=10.0):
         ys += list(well_table["y"][has])
         zs += list(well_table[formation][has])
         names += [element] * int(has.sum())
-    xs, ys, zs, names = map(np.array, (xs, ys, zs, names))
-    id_map = {element: i + 1 for i, element in enumerate(ELEMENTS)}
-    surface_points = gp.data.SurfacePointsTable.from_arrays(
-        x=xs, y=ys, z=zs, names=names, name_id_map=id_map)
+    return map(np.array, (xs, ys, zs, names))
 
-    # One orientation per surface: the normal of the least-squares plane through its points.
+
+# %%
+# Orientations are not logged in these wells, so each surface gets one, placed at the
+# centre of its points: the normal of the least-squares plane through them.
+
+# %%
+def plane_orientations(xs, ys, zs, names):
+    """One orientation per surface, from the plane through its points."""
     centres, normals = [], []
     for element in ELEMENTS:
         pts = np.column_stack([xs, ys, zs])[names == element]
         c = pts.mean(axis=0)
-        design = np.column_stack([
-            pts[:, 0] - c[0], pts[:, 1] - c[1], np.ones(len(pts))])
-        (slope_x, slope_y, _), *_ = np.linalg.lstsq(design, pts[:, 2] - c[2],
-                                                    rcond=None)
+        design = np.column_stack([pts[:, :2] - c[:2], np.ones(len(pts))])
+        slope_x, slope_y, _ = np.linalg.lstsq(design, pts[:, 2] - c[2], rcond=None)[0]
         n = np.array([-slope_x, -slope_y, 1.0])
         centres.append(c)
         normals.append(n / np.linalg.norm(n))
-    centres, normals = np.array(centres), np.array(normals)
-    orientations = gp.data.OrientationsTable.from_arrays(
-        x=centres[:, 0], y=centres[:, 1], z=centres[:, 2],
-        G_x=normals[:, 0], G_y=normals[:, 1], G_z=normals[:, 2],
-        names=ELEMENTS, name_id_map=id_map)
+    x, y, z = np.array(centres).T
+    G_x, G_y, G_z = np.array(normals).T
+    return gp.data.OrientationsTable.from_arrays(
+        x=x, y=y, z=z, G_x=G_x, G_y=G_y, G_z=G_z, names=ELEMENTS, name_id_map=ID_MAP)
 
+
+# %%
+# The model is built from whichever wells it is given, so the same function serves the
+# cross-validation folds, the model without the new well and any later update.
+
+# %%
+def build_model(well_table, kernel_range=10.0):
+    """Build the model from the contacts of the wells in ``well_table``."""
+    xs, ys, zs, names = contact_points(well_table)
+    surface_points = gp.data.SurfacePointsTable.from_arrays(
+        x=xs, y=ys, z=zs, names=names, name_id_map=ID_MAP)
+    orientations = plane_orientations(xs, ys, zs, names)
     model = gp.create_geomodel(
         project_name="kim", extent=EXTENT, resolution=[50, 50, 40], refinement=1,
         structural_frame=gp.data.StructuralFrame.from_data_tables(
@@ -143,6 +165,11 @@ def build_model(well_table, kernel_range=10.0):
     return model
 
 
+# %%
+# The page runs in about 45 s on a CPU. It is faster on a GPU, which is used when
+# PyTorch finds one.
+
+# %%
 try:
     import torch  # optional: only used to find a GPU
     use_gpu = torch.cuda.is_available()
@@ -153,8 +180,6 @@ engine_config = gp.data.GemPyEngineConfig(
     else gp.data.AvailableBackends.numpy,
     use_gpu=use_gpu, dtype="float64")
 print("Engine:", "PyTorch on the GPU" if use_gpu else "NumPy on the CPU")
-# The page runs in about 45 s on a CPU. It is faster on a GPU, which is used when
-# PyTorch finds one.
 
 # %%
 # A well as a column of rock
@@ -176,7 +201,7 @@ def well_line(x, y, step):
 
 
 def contact_elevations(unit_ids, line):
-    """Elevation of the four contacts along a well line (NaN if the surface is not met)."""
+    """Elevation of the four contacts along a well line (NaN if a surface is missed)."""
     ids = np.rint(unit_ids).astype(int)
     z = line[:, 2]
     out = []
@@ -221,14 +246,19 @@ for fold in folds:
 held_out = pd.DataFrame(held_out, index=LABELS).T.reindex(wells.index)
 print("5-fold held-out RMS (m):", np.sqrt((held_out ** 2).mean()).round(0).to_dict())
 
+# %%
+# Now the selection rule: distance to the nearest other well and position on the
+# convex hull for every well, then the largest held-out misfit among those that pass.
+
+# %%
 xy = wells[["x", "y"]].to_numpy()
 nearest_other = cKDTree(xy).query(xy, k=2)[0][:, 1]
 on_hull = np.zeros(len(wells), dtype=bool)
 on_hull[ConvexHull(xy).vertices] = True
 candidates = held_out.assign(nearest_km=nearest_other / 1e3, on_hull=on_hull)
 worst = candidates["top Vedder"].abs().idxmax()
-print(
-    f"largest held-out top-Vedder misfit overall: {worst} ({candidates.at[worst, 'top Vedder']:+.0f} m), "
+print(f"largest held-out top-Vedder misfit overall: {worst} "
+      f"({candidates.at[worst, 'top Vedder']:+.0f} m), "
       f"on the hull: {candidates.at[worst, 'on_hull']}")
 candidates = candidates[(candidates["nearest_km"] < 5) & ~candidates["on_hull"]]
 candidates = candidates.reindex(candidates["top Vedder"].abs().sort_values(
@@ -238,12 +268,14 @@ candidates.head(5)
 # %%
 new_well = candidates.index[0]
 new = wells.loc[new_well]
-print(f"New well: {new_well}")
-print(f"  location x={new['x']:.0f}, y={new['y']:.0f}, ground {new['altitude']:.0f} m")
-print(f"  nearest other well: {candidates.loc[new_well, 'nearest_km']:.2f} km")
 print(
-    f"  held-out top-Vedder misfit in the cross-validation: {candidates.loc[new_well, 'top Vedder']:+.0f} m")
-print("  logged contact elevations (m):", new[FORMATIONS].round(0).to_dict())
+    f"New well: {new_well}",
+    f"  location x={new['x']:.0f}, y={new['y']:.0f}, ground {new['altitude']:.0f} m",
+    f"  nearest other well: {candidates.loc[new_well, 'nearest_km']:.2f} km",
+    "  held-out top-Vedder misfit in the cross-validation: "
+    f"{candidates.loc[new_well, 'top Vedder']:+.0f} m",
+    f"  logged contact elevations (m): {new[FORMATIONS].round(0).to_dict()}",
+    sep="\n")
 
 # %%
 # The model without the new well
@@ -329,10 +361,10 @@ inside = (
     (old_points.min(axis=0) <= np.array([add_x[0], add_y[0], add_z.min()])).all()
     and (old_points.max(axis=0) >= np.array([add_x[0], add_y[0], add_z.max()])).all()
 )
-print("new contacts inside the range of the old data:", inside)
 
 gp.add_surface_points(geo_model, x=add_x, y=add_y, z=add_z, elements_names=add_names)
-print(f"points added: {len(add_names)}, to {add_names}")
+print(f"new contacts inside the range of the old data: {inside}",
+      f"points added: {len(add_names)}, to {add_names}", sep="\n")
 
 # %%
 gp.compute_model(geo_model, engine_config=engine_config)
@@ -394,8 +426,13 @@ def dense_field(scalar_field_matrix):
     return scalar_field_matrix[0].reshape(nx, ny, nz)
 
 
+# %%
+# The helper itself works on whole arrays: all columns are scanned at once, and a
+# column without a crossing gives a gap in the map.
+
+# %%
 def surface_elevation(field, z, level):
-    """Elevation of the first crossing of ``level``, scanning down each column (NaN if none)."""
+    """Elevation of the first crossing of ``level`` down each column (NaN if none)."""
     f = (field - level)[..., ::-1]  # top to bottom
     zz = z[::-1]
     # from above the surface to below it
@@ -407,6 +444,11 @@ def surface_elevation(field, z, level):
     return np.where(crossing.any(axis=2), elevation, np.nan)
 
 
+# %%
+# Before using the helper we check its assumption on both fields: no pair of
+# neighbouring cells in a column may have a field that rises with height.
+
+# %%
 old_f = dense_field(old_field)
 new_f = dense_field(geo_model.solutions.raw_arrays.scalar_field_matrix)
 print("share of cell pairs where the field rises with height (old, new):",
@@ -425,8 +467,12 @@ dz_map = vedder_new - vedder_old
 
 px, py = cell_xyz[:, :, 0, 0], cell_xyz[:, :, 0, 1]
 dist_km = np.hypot(px - new["x"], py - new["y"]) / 1e3
-print(
-    f"pixels with a surface in both models: {np.isfinite(dz_map).sum()} of {dz_map.size}")
+print(f"pixels with a surface in both models: {np.isfinite(dz_map).sum()} "
+      f"of {dz_map.size}")
+
+limit = np.nanmax(np.abs(dz_map))
+# grey: no crossing in a model
+cmap_dz = plt.get_cmap("RdBu_r").with_extremes(bad="0.8")
 
 # %%
 # Where and by how much the surface moved
@@ -437,9 +483,6 @@ print(
 # wells and the star is the new one.
 
 # %%
-limit = np.nanmax(np.abs(dz_map))
-# grey: no crossing in a model
-cmap_dz = plt.get_cmap("RdBu_r").with_extremes(bad="0.8")
 fig, ax = plt.subplots()
 mesh = ax.pcolormesh(px / 1e3, py / 1e3, dz_map, cmap=cmap_dz, vmin=-limit, vmax=limit,
                      shading="nearest")
@@ -449,10 +492,8 @@ ax.scatter(known["x"] / 1e3, known["y"] / 1e3, s=12, facecolors="none", edgecolo
            linewidths=0.6, label="other wells")
 ax.scatter(new["x"] / 1e3, new["y"] / 1e3, marker="*", s=240, c="gold", edgecolors="k",
            label=new_well)
-ax.set_aspect("equal")
-ax.set_xlabel("x (km)")
-ax.set_ylabel("y (km)")
-ax.set_title("Change in elevation of the top of the Vedder (after - before)")
+ax.set(aspect="equal", xlabel="x (km)", ylabel="y (km)",
+       title="Change in elevation of the top of the Vedder (after - before)")
 fig.colorbar(mesh, ax=ax, label="dz (m); contours at |dz| = 5 m and 10 m")
 ax.legend(loc="lower right")
 plt.show()
@@ -477,18 +518,27 @@ pixel_area_km2 = dx * dy / 1e6
 
 imax = np.unravel_index(np.nanargmax(abs_dz), abs_dz.shape)
 imax_local = np.unravel_index(np.nanargmax(np.where(local, abs_dz, 0)), abs_dz.shape)
+
+# %%
+# With the region around the well labelled, the largest change and the changed area can
+# be reported for it and for the whole map.
+
+# %%
+area_10 = (abs_dz > 10).sum() * pixel_area_km2
+area_10_local = ((abs_dz > 10) & local).sum() * pixel_area_km2
+area_5_outside = ((abs_dz >= 5) & ~local).sum() * pixel_area_km2
 print(
-    f"largest |dz| on the map: {abs_dz[imax]:.1f} m ({'up' if dz_map[imax] > 0 else 'down'}) at "
-      f"x={px[imax]:.0f}, y={py[imax]:.0f}, {dist_km[imax]:.1f} km from the well")
-print(f"largest |dz| in the region around the well: {abs_dz[imax_local]:.1f} m "
-      f"({'up' if dz_map[imax_local] > 0 else 'down'}), {dist_km[imax_local]:.1f} km away")
-print(
-    f"area with |dz| > 10 m, whole map: {(abs_dz > 10).sum() * pixel_area_km2:.0f} km2; "
-      f"around the well: {((abs_dz > 10) & local).sum() * pixel_area_km2:.0f} km2")
-print(
+    f"largest |dz| on the map: {abs_dz[imax]:.1f} m "
+    f"({'up' if dz_map[imax] > 0 else 'down'}) at "
+    f"x={px[imax]:.0f}, y={py[imax]:.0f}, {dist_km[imax]:.1f} km from the well",
+    f"largest |dz| in the region around the well: {abs_dz[imax_local]:.1f} m "
+    f"({'up' if dz_map[imax_local] > 0 else 'down'}), "
+    f"{dist_km[imax_local]:.1f} km away",
+    f"area with |dz| > 10 m, whole map: {area_10:.0f} km2; "
+    f"around the well: {area_10_local:.0f} km2",
     f"radius of the region around the well, |dz| >= 5 m: {dist_km[local].max():.1f} km "
-      f"(area {local.sum() * pixel_area_km2:.0f} km2); outside it |dz| >= 5 m on "
-      f"{((abs_dz >= 5) & ~local).sum() * pixel_area_km2:.0f} km2 in {n_regions - 1} other region(s)")
+    f"(area {local.sum() * pixel_area_km2:.0f} km2); outside it |dz| >= 5 m on "
+    f"{area_5_outside:.0f} km2 in {n_regions - 1} other region(s)", sep="\n")
 
 # %%
 # Figure 2 plots ``|dz|`` against the distance to the new well, one point per map pixel.
@@ -530,8 +580,15 @@ cell_km3 = dx * dy * dz / 1e9
 changed_km3 = changed.sum() * cell_km3
 print(f"cells that changed unit: {changed.sum()} of {n_dense} = {changed_km3:.1f} km3 "
       f"({100 * changed.mean():.1f} % of the model volume)")
-# The map region around the well (``local``, from the map above) repeated down each column
-# (the lith block is (nx, ny, nz) with z fastest, like ``dense_field``)
+
+# %%
+# The same split as on the map, near the well and elsewhere, and then what turned
+# into what.
+
+# %%
+
+# The map region around the well (``local``, from the map above) repeated down each
+# column (the lith block is (nx, ny, nz) with z fastest, like ``dense_field``)
 local_cells = np.repeat(local[:, :, None], nz, axis=2).ravel()
 changed_near_km3 = (changed & local_cells).sum() * cell_km3
 changed_elsewhere_km3 = (changed & ~local_cells).sum() * cell_km3
@@ -570,6 +627,11 @@ extent_xz = [EXTENT[0] / 1e3, EXTENT[1] / 1e3, EXTENT[4] / 1e3, EXTENT[5] / 1e3]
 new_section = new_units.reshape(nx, ny, nz)[:, iy, :].T
 changed_section = changed.reshape(nx, ny, nz)[:, iy, :].T
 
+# %%
+# The units are drawn semi-transparent, so that the changed cells and the well stand
+# out on top of them.
+
+# %%
 fig, ax = plt.subplots()
 ax.imshow(new_section, origin="lower", extent=extent_xz, aspect="auto",
           cmap=section_cmap, vmin=1, vmax=5, alpha=0.55)
@@ -620,10 +682,12 @@ summary
 # %%
 worst_well = move.abs().max(axis=1).idxmax()
 nearest_move = move.abs().max(axis=1)
+dist_worst_km = np.hypot(known.at[worst_well, "x"] - new["x"],
+                         known.at[worst_well, "y"] - new["y"]) / 1e3
 print(f"largest move at any other well: {nearest_move.max():.0f} m at {worst_well} "
-      f"({np.hypot(known.at[worst_well, 'x'] - new['x'], known.at[worst_well, 'y'] - new['y']) / 1e3:.1f} km from the new well)")
-print(
-    f"median over the other wells of the largest move per well: {nearest_move.median():.0f} m")
+      f"({dist_worst_km:.1f} km from the new well)",
+      "median over the other wells of the largest move per well: "
+      f"{nearest_move.median():.0f} m", sep="\n")
 
 # %%
 # The 20 m move is at Helbling1, 2.4 km from the new well and inside the region that the
@@ -659,10 +723,11 @@ work_dir = Path(tempfile.mkdtemp(prefix="gempy_update_log_"))
 log_file = (work_dir / "update_log.csv").resolve()
 # with an existing log, use mode="a", header=False
 update_log.to_csv(log_file, index=False)
-print(pd.read_csv(log_file).shape, "row(s) written to a temporary file")
+written = pd.read_csv(log_file).shape
 log_file.unlink()
 work_dir.rmdir()
-print("temporary folder removed:", not work_dir.exists())
+print(f"{written} row(s) written to a temporary file",
+      f"temporary folder removed: {not work_dir.exists()}", sep="\n")
 
 # %%
 # What to take away

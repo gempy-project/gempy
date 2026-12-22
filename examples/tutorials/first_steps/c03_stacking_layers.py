@@ -68,35 +68,46 @@ Y = np.array([250.0] * 4 + [750.0] * 4)
 UNITS = {"Cover": (600.0, 0.0), "Sandstone": (520.0, 0.25), "Shale": (360.0, 0.25)}
 
 
-def make_tables(unit_names):
-    """One table of surface points and one of orientations for the given units."""
-    x, y, z, names = [], [], [], []
-    ox, oy, oz, gx, gz, onames = [], [], [], [], [], []
-    for name in unit_names:
-        z_at, slope = UNITS[name]
-        x.append(X)
-        y.append(Y)
-        z.append(z_at - slope * (X - 500.0))
-        names += [name] * len(X)
-        ox.append(500.0), oy.append(500.0), oz.append(z_at)
-        gx.append(slope), gz.append(1.0), onames.append(name)
-    surface_points = gp.data.SurfacePointsTable.from_arrays(
-        x=np.concatenate(x), y=np.concatenate(y), z=np.concatenate(z), names=names
+# %%
+# Two functions turn a list of unit names into the input tables. The first puts the
+# surface points of each unit on its plane.
+
+# %%
+def make_surface_points(unit_names):
+    """Eight surface points for each of the given units, on its plane."""
+    z = [UNITS[name][0] - UNITS[name][1] * (X - 500.0) for name in unit_names]
+    names = [name for name in unit_names for _ in X]
+    return gp.data.SurfacePointsTable.from_arrays(
+        x=np.tile(X, len(unit_names)), y=np.tile(Y, len(unit_names)),
+        z=np.concatenate(z), names=names,
     )
-    orientations = gp.data.OrientationsTable.from_arrays(
-        x=np.array(ox), y=np.array(oy), z=np.array(oz),
-        G_x=np.array(gx), G_y=np.zeros(len(ox)), G_z=np.array(gz), names=onames,
-    )
-    return surface_points, orientations
 
 
+# %%
+# The second gives each unit one orientation, with the slope of its plane.
+
+# %%
+def make_orientations(unit_names):
+    """One orientation for each of the given units, at the middle of the model."""
+    z_at, slope = np.array([UNITS[name] for name in unit_names]).T
+    n = len(unit_names)
+    return gp.data.OrientationsTable.from_arrays(
+        x=np.full(n, 500.0), y=np.full(n, 500.0), z=z_at,
+        G_x=slope, G_y=np.zeros(n), G_z=np.ones(n), names=list(unit_names),
+    )
+
+
+# %%
+# Every model on this page is built from these two tables by the same function, so
+# the models differ only in the units they are given and in how those are grouped.
+
+# %%
 def build_model(name, unit_names=("Cover", "Sandstone", "Shale")):
     """A fresh model. Like any model made from tables, it starts with one group."""
-    surface_points, orientations = make_tables(unit_names)
     return gp.create_geomodel(
         project_name=name, extent=EXTENT, refinement=5,
         structural_frame=gp.data.StructuralFrame.from_data_tables(
-            surface_points, orientations),
+            make_surface_points(unit_names), make_orientations(unit_names)),
     )
 
 
@@ -185,11 +196,10 @@ legend_outside()
 # %%
 tilted = build_model("tilted", unit_names=("Sandstone", "Shale"))
 gp.map_stack_to_surfaces(tilted, {"Tilted_group": ("Shale", "Sandstone")})
-print("given: ",
-      [e.name for e in tilted.structural_frame.structural_groups[0].elements])
+given = [e.name for e in tilted.structural_frame.structural_groups[0].elements]
 gp.compute_model(tilted)
-print("sorted:",
-      [e.name for e in tilted.structural_frame.structural_groups[0].elements])
+ordered = [e.name for e in tilted.structural_frame.structural_groups[0].elements]
+print(f"given:  {given}", f"sorted: {ordered}", sep="\n")
 
 # %%
 # The order *between* groups is not sorted this way, because there is no single field to

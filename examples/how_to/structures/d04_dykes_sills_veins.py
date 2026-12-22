@@ -101,13 +101,11 @@ print("Engine:", "PyTorch on the GPU" if use_gpu else "NumPy on the CPU")
 # Helpers
 # -------
 # ``element`` builds one structural element from surface points and orientations.
-# ``tabular_body`` places the data of a vertical dyke along any strike: points on both
-# walls at three depths, and orientations at three places along the strike that point
-# into the body. ``build`` stacks groups, creates the model and computes it.
+# Everything on this page, host layers, dykes and sill, is made with it.
 
 # %%
 def element(name, color, x, y, z, at, poles):
-    """A structural element: surface points plus orientations (``poles`` are gradients)."""
+    """A structural element. ``poles`` are the gradients of the orientations."""
     at, poles = np.asarray(at, float), np.asarray(poles, float)
     orientations = gp.data.OrientationsTable.from_arrays(
         x=at[:, 0], y=at[:, 1], z=at[:, 2],
@@ -122,41 +120,63 @@ def element(name, color, x, y, z, at, poles):
     )
 
 
+# %%
+# The data of a vertical dyke along any strike come from two functions. ``along`` and
+# ``across`` are unit vectors in map view. ``wall_points`` puts points on both walls
+# at three depths.
+
+# %%
+def wall_points(centre, along, across, half_width, spacing, half_length):
+    """x, y and z of the surface points on both walls."""
+    t = np.arange(-half_length, half_length + 1, spacing)
+    T, Z = (a.ravel() for a in np.meshgrid(t, [50.0, 250.0, 450.0]))
+    xy = np.concatenate([
+        np.asarray(centre) + np.outer(T, along) + side * half_width * across
+        for side in (-1, 1)])
+    return xy[:, 0], xy[:, 1], np.tile(Z, 2)
+
+
+# %%
+# ``wall_orientations`` places orientations at three positions along the strike, on
+# each wall, pointing into the body.
+
+# %%
+def wall_orientations(centre, along, across, half_width, half_length):
+    """Locations and poles of the orientations; the poles point into the body."""
+    at, poles = [], []
+    for side in (-1, 1):
+        for t in (-0.8 * half_length, 0.0, 0.8 * half_length):
+            xy = np.asarray(centre) + t * along + side * half_width * across
+            at.append([*xy, 250.0])
+            poles.append([*(-side * across), 0.0])
+    return at, poles
+
+
+# %%
+# ``dyke_group`` wraps one dyke in its own ``ERODE`` group.
+
+# %%
 def dyke_group(name, color, centre, azimuth, half_width, spacing, half_length=500.0):
     """A vertical dyke as its own ERODE group.
 
-    ``azimuth`` is the strike in degrees from north. Points lie on both walls every
-    ``spacing`` metres along the strike at z = 50, 250 and 450 m. Orientations sit at
-    three places along the strike (z = 250 m) and point into the body.
+    ``azimuth`` is the strike in degrees from north and ``spacing`` the distance
+    between surface points along the strike, in metres.
     """
     a = np.radians(azimuth)
     along = np.array([np.sin(a), np.cos(a)])  # unit vector along the strike (x, y)
     across = np.array([np.cos(a), -np.sin(a)])  # unit vector across the strike
-    t = np.arange(-half_length, half_length + 1, spacing)
-    z = np.array([50.0, 250.0, 450.0])
-    T, Z = np.meshgrid(t, z)
-    T, Z = T.ravel(), Z.ravel()
-    xs, ys, zs = [], [], []
-    for side in (-1, 1):
-        xs.append(centre[0] + T * along[0] + side * half_width * across[0])
-        ys.append(centre[1] + T * along[1] + side * half_width * across[1])
-        zs.append(Z)
-    at, poles = [], []
-    for side in (-1, 1):
-        for tt in (-0.8 * half_length, 0.0, 0.8 * half_length):
-            at.append([centre[0] + tt * along[0] + side * half_width * across[0],
-                       centre[1] + tt * along[1] + side * half_width * across[1],
-                       250.0])
-            poles.append([-side * across[0], -side * across[1], 0.0])
-    body = element(
-        name, color, np.concatenate(xs), np.concatenate(ys), np.concatenate(zs), at,
-        poles
-    )
+    points = wall_points(centre, along, across, half_width, spacing, half_length)
+    at, poles = wall_orientations(centre, along, across, half_width, half_length)
+    body = element(name, color, *points, at, poles)
     return gp.data.StructuralGroup(
         name=name + "_group", structural_relation=RELATION.ERODE, elements=[body]
     )
 
 
+# %%
+# The host rock is the oldest group, two flat layers with nine points each.
+
+# %%
 GX, GY = (a.ravel() for a in np.meshgrid([100.0, 500.0, 900.0], [100.0, 500.0, 900.0]))
 
 
@@ -173,6 +193,10 @@ def strata_group():
     )
 
 
+# %%
+# ``build`` stacks the groups (youngest first), creates the model and computes it.
+
+# %%
 def build(groups, name, refinement=5):
     frame = gp.data.StructuralFrame(structural_groups=groups,
                                     color_gen=gp.data.ColorsGenerator())
@@ -185,15 +209,15 @@ def build(groups, name, refinement=5):
     return model
 
 
-def lith_block(model):
-    grid = model.grid.regular_grid
-    return model.solutions.raw_arrays.lith_block.reshape(
-        grid.resolution), grid.resolution
+# %%
+# ``strike_fraction`` is the measure of continuity used below: the share of the
+# strike length along which a unit appears on the map.
 
-
+# %%
 def strike_fraction(model, unit_id=1):
-    """Share of the strike length (y) where the unit is present at z = 250 m in the map."""
-    block, res = lith_block(model)
+    """Share of the strike length (y) where the unit is present at z = 250 m."""
+    res = model.grid.regular_grid.resolution
+    block = model.solutions.raw_arrays.lith_block.reshape(res)
     plan = block[:, :, res[2] // 2]  # the z = 250 m layer of cells; axes are x, y
     return (plan == unit_id).any(axis=0).mean()
 
@@ -315,6 +339,12 @@ sill_body = element(
     np.r_[np.c_[ox, oy, omid + HALF], np.c_[ox, oy, omid - HALF]],
     np.r_[np.tile(-normal, (4, 1)), np.tile(normal, (4, 1))],  # down on top, up on base
 )
+
+# %%
+# The sill is the only body in its group. Like a dyke, it goes before the host rock in
+# the list, so that it cuts ``upper`` and ``lower``.
+
+# %%
 sill = build(
     [
         gp.data.StructuralGroup(

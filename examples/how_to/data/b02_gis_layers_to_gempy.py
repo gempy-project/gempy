@@ -175,14 +175,19 @@ import gempy as gp
 import gempy_viewer as gpv
 import matplotlib.pyplot as plt
 
-# GPKG, CSV_PATH and DEM_PATH point to the three input files. Replace them with your own.
-print(gpd.list_layers(GPKG))
+# %%
+# The printout lists the layers, then the properties of the DEM and the CRS of the polygons.
+
+# %%
+
+# GPKG, CSV_PATH and DEM_PATH point to the three input files.
+# Replace them with your own.
 geology = gpd.read_file(GPKG, layer="geology")
 project_area = gpd.read_file(GPKG, layer="project_area")
 dem = rasterio.open(DEM_PATH)
-print("DEM crs:", dem.crs, "| cell size:", dem.res, "| no-data:", dem.nodata)
-print("DEM bounds:", tuple(dem.bounds))
-print("Geology crs:", geology.crs)
+print(gpd.list_layers(GPKG),
+      f"DEM crs: {dem.crs} | cell size: {dem.res} | no-data: {dem.nodata}",
+      f"DEM bounds: {tuple(dem.bounds)}", f"Geology crs: {geology.crs}", sep="\n")
 assert geology.crs == dem.crs == project_area.crs
 
 # %%
@@ -208,9 +213,9 @@ stations.head(3)
 # and GemPy would treat each spelling as a separate unit.
 
 # %%
-print(geology["UNIT"].value_counts().to_string(), end="\n\n")
+before = geology["UNIT"].value_counts().to_string()
 geology["UNIT"] = geology["UNIT"].str.strip().str.title()
-print(geology["UNIT"].value_counts().to_string())
+print(before, geology["UNIT"].value_counts().to_string(), sep="\n\n")
 
 # %%
 # The stratigraphic order is not in the polygons, so it is stated here. GemPy takes
@@ -250,17 +255,29 @@ def contact_between(younger, older):
     return lines
 
 
+# %%
+# The function is applied to each neighbouring pair, and the contact is named after the
+# younger unit, whose base it is.
+
+# %%
 order = PILE + [BASEMENT]
 contacts = {younger: contact_between(younger, older)
             for younger, older in zip(order[:-1], order[1:])}
-for name, lines in contacts.items():
-    print(f"Base of {name}: {len(lines)} line(s), {sum(l.length for l in lines):.0f} m")
+pd.DataFrame({
+    "line(s)": [len(lines) for lines in contacts.values()],
+    "length (m)": [round(sum(line.length for line in lines))
+                   for lines in contacts.values()],
+}, index=[f"Base of {name}" for name in contacts])
 
+# %%
 # Units that are not neighbours in the pile must share no boundary.
-for i, a in enumerate(order):
-    for b in order[i + 2:]:
-        shared = units[a].boundary.intersection(units[b].boundary).difference(frame)
-        print(f"Shared length {a}/{b}: {shared.length:.0f} m")
+
+# %%
+pd.Series({
+    f"{a}/{b}": round(units[a].boundary.intersection(units[b].boundary)
+                      .difference(frame).length)
+    for i, a in enumerate(order) for b in order[i + 2:]
+}, name="shared length (m)")
 
 # %%
 # The non-neighbouring pairs share no boundary, so the map shows a conformable succession.
@@ -315,8 +332,8 @@ for name, xy in contact_xy.items():
 station_xy = shapely.get_coordinates(stations.geometry)
 station_z = sample_dem(station_xy)
 diff = stations["gps_elev"].to_numpy() - station_z
-print(
-    f"GPS minus DEM: mean {np.nanmean(diff):+.1f} m, standard deviation {np.nanstd(diff):.1f} m")
+print(f"GPS minus DEM: mean {np.nanmean(diff):+.1f} m, "
+      f"standard deviation {np.nanstd(diff):.1f} m")
 
 # %%
 # The GPS elevations of a phone differ from the DEM by a few metres on average, with a
@@ -341,6 +358,10 @@ zmax = float(np.ceil((zmax_ground + 100) / 50) * 50)
 extent = [xmin, xmax, ymin, ymax, zmin, zmax]
 print("Extent:", [float(v) for v in extent])
 
+# %%
+# Each element takes the points of its contact. The orientations stay empty for now.
+
+# %%
 elements = [
     gp.data.StructuralElement(
         name=name,
@@ -351,6 +372,11 @@ elements = [
     )
     for name, xyz in surface_points.items()
 ]
+
+# %%
+# The elements form one group, and the frame and the extent make the model.
+
+# %%
 frame_gp = gp.data.StructuralFrame(
     structural_groups=[gp.data.StructuralGroup(
         name="Stratigraphy", elements=elements,
@@ -396,17 +422,27 @@ print("Topography points:", len(geo_model.grid.topography.values))
 # layer.
 
 # %%
+def draw_dip_stations(ax):
+    """A white dot per dip station, with a tick 150 m long pointing down-dip."""
+    for (x, y), az in zip(station_xy, stations["dip_direction"]):
+        a = np.radians(az)
+        ax.plot([x, x + 150 * np.sin(a)], [y, y + 150 * np.cos(a)], "-",
+                color="w", lw=1.5)
+        ax.plot(x, y, "o", color="w", ms=3)
+    ax.plot([], [], "o-", color="0.4", mfc="0.4", mec="0.4", ms=4,
+            label="Dip station and direction")
+
+
+# %%
+# Polygons, contact points and dip stations are drawn on the same axes.
+
+# %%
 fig, ax = plt.subplots()
 geology.plot(ax=ax, color=geology["UNIT"].map(UNIT_COLORS), edgecolor="none")
 for name, xyz in surface_points.items():
     ax.plot(xyz[:, 0], xyz[:, 1], ".", ms=3, color="k")
 ax.plot([], [], ".", color="k", label="Contact points")
-for (x, y), az, dp in zip(station_xy, stations["dip_direction"], stations["dip"]):
-    a = np.radians(az)
-    ax.plot([x, x + 150 * np.sin(a)], [y, y + 150 * np.cos(a)], "-", color="w", lw=1.5)
-    ax.plot(x, y, "o", color="w", ms=3)
-ax.plot([], [], "o-", color="0.4", mfc="0.4", mec="0.4", ms=4,
-        label="Dip station and direction")
+draw_dip_stations(ax)
 project_area.boundary.plot(ax=ax, color="k", lw=1.5)
 for name, c in UNIT_COLORS.items():
     ax.add_patch(plt.Rectangle((0, 0), 0, 0, color=c, label=name))
@@ -443,14 +479,14 @@ plt.show()
 topo = geo_model.grid.topography.values
 ids = np.rint(np.asarray(geo_model.solutions.raw_arrays.geological_map)).astype(
     int).ravel()
-print("Ids in the computed map:", np.unique(ids))
 id_to_name = {i + 1: n for i, n in enumerate(order)}
 points = gpd.GeoDataFrame({"computed": [id_to_name[int(i)] for i in ids]},
                           geometry=gpd.points_from_xy(topo[:, 0], topo[:, 1]),
                           crs=geology.crs)
 joined = gpd.sjoin(points, geology[["UNIT", "geometry"]], predicate="within")
-print(
-    f"Ground points with the mapped unit: {(joined['computed'] == joined['UNIT']).mean():.1%}")
+match = (joined["computed"] == joined["UNIT"]).mean()
+print(f"Ids in the computed map: {np.unique(ids)}",
+      f"Ground points with the mapped unit: {match:.1%}", sep="\n")
 
 # %%
 # The cells that differ lie along the contacts. A full comparison with the map (where the model

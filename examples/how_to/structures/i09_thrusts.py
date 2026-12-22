@@ -161,6 +161,11 @@ surface_points = gp.data.SurfacePointsTable.from_arrays(
     names=sp_df.unit.to_list(),
 )
 
+# %%
+# The orientations reuse the name-to-id map of the surface points, so that both tables
+# number the elements in the same way.
+
+# %%
 pole = np.array([-np.sin(DIP), 0.0, np.cos(DIP)])
 ori_names = ["A", "B", "C", "thrust"]
 orientations = gp.data.OrientationsTable.from_arrays(
@@ -180,6 +185,22 @@ orientations = gp.data.OrientationsTable.from_arrays(
 # group is the youngest, and marked as a fault with ``set_is_fault``.
 
 # %%
+def assign_groups(model, with_fault):
+    """Put the thrust in its own fault group, or stack it with the horizons."""
+    if with_fault:
+        gp.map_stack_to_surfaces(
+            model, {"Thrust_Group": "thrust", "Strat_Group": ("A", "B", "C")}
+        )
+        gp.set_is_fault(model, ["Thrust_Group"])
+    else:
+        gp.map_stack_to_surfaces(model, {"Strat_Group": ("A", "B", "C", "thrust")})
+
+
+# %%
+# Both versions of the model share the data, the extent and the refinement, and differ
+# only in this assignment.
+
+# %%
 def make_model(project_name, with_fault=True):
     frame = gp.data.StructuralFrame.from_data_tables(
         surface_points=surface_points, orientations=orientations
@@ -190,13 +211,7 @@ def make_model(project_name, with_fault=True):
         refinement=6,
         structural_frame=frame,
     )
-    if with_fault:
-        gp.map_stack_to_surfaces(
-            model, {"Thrust_Group": "thrust", "Strat_Group": ("A", "B", "C")}
-        )
-        gp.set_is_fault(model, ["Thrust_Group"])
-    else:
-        gp.map_stack_to_surfaces(model, {"Strat_Group": ("A", "B", "C", "thrust")})
+    assign_groups(model, with_fault)
     return model
 
 
@@ -273,29 +288,34 @@ def modelled_log(x, y):
 STACK = {"A": "B", "B": "C", "C": "basement"}
 
 
+def unit_between(u, k):
+    """Unit of interval ``k`` (0 is the top one), given the picks ``u`` from the top."""
+    if k == 0:
+        # a hole starting on the thrust would need the hanging-wall unit;
+        # not the case here
+        return u[0] if u[0] != "thrust" else "basement"
+    upper = u[k - 1]
+    lower = u[k] if k < len(u) else None
+    if lower is not None and lower != "thrust":
+        return lower
+    return STACK[upper] if upper != "thrust" else "basement"
+
+
+# %%
+# Applied from the top of the box to its bottom, the rule gives the intervals of each
+# hole as (top, bottom, unit).
+
+# %%
 def drilled_log(df, top=1100.0, bottom=0.0):
     """Intervals (top, bottom, unit) from a table of picks of one hole."""
     df = df.sort_values("Z", ascending=False)
     z = [top] + df.Z.tolist() + [bottom]
     u = df.unit.tolist()
-    out = []
-    for k in range(len(z) - 1):
-        if k == 0:
-            # a hole starting on the thrust would need the hanging-wall unit; not the case here
-            unit = u[0] if u[0] != "thrust" else "basement"
-        else:
-            upper = u[k - 1]
-            lower = u[k] if k < len(u) else None
-            if lower is not None and lower != "thrust":
-                unit = lower
-            else:
-                unit = STACK[upper] if upper != "thrust" else "basement"
-        out.append((z[k], z[k + 1], unit))
-    return out
+    return [(z[k], z[k + 1], unit_between(u, k)) for k in range(len(z) - 1)]
 
 
-for hole, df in picks.groupby("hole_id"):
-    print(hole, [(round(a), round(b), u) for a, b, u in drilled_log(df)])
+print(*[f"{hole} {[(round(a), round(b), u) for a, b, u in drilled_log(df)]}"
+        for hole, df in picks.groupby("hole_id")], sep="\n")
 
 # %%
 # The modelled log is compared hole by hole. Each strip shows the drilled log to the
@@ -316,27 +336,28 @@ for ax, (hole, df) in zip(axes, picks.groupby("hole_id")):
         ax.plot([-0.5, 0.5], [z, z], color="k", lw=1, ls="--" if u == "thrust" else "-")
     ax.set_title(f"{hole}\nx={x:.0f}")
     ax.set_xticks([0, 1], ["drilled", "model"])
+# sphinx_gallery_start_ignore
 axes[0].set_ylabel("z (m)")
 fig.legend(
     handles=[matplotlib.patches.Patch(color=palette[u], label=u) for u in (
         "A", "B", "C", "basement")],
     loc="outside lower center", ncol=4)
+# sphinx_gallery_end_ignore
 plt.show()
 
 # %%
 # In every hole the model reproduces the drilled log. The unit boundaries differ only by
 # the grid step (one grid cell in z, see ``dz`` in the code). In ``TH3`` the strip shows ``B`` and ``C``
 # twice with the basement between them. The elevations of the repeated tops in that hole are
-# printed below.
+# listed below.
 
 # %%
 mod, zs = modelled_log(1150.0, 500.0)
 tops = [(zs[k] + dz / 2, mod[k - 1], mod[k]) for k in range(1, len(mod)) if mod[
     k] != mod[k - 1]]
-for z, above, below in tops:
-    print(f"z = {z:7.1f} m   {above:8s} -> {below}")
 th3 = picks[picks.hole_id == "TH3"].sort_values("Z", ascending=False)
 print("drilled picks:", th3[["Z", "unit"]].round(0).values.tolist())
+pd.DataFrame(tops, columns=["z (m)", "unit above", "unit below"]).round(1)
 
 # %%
 # What happens without the fault

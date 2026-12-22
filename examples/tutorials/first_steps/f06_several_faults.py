@@ -65,7 +65,7 @@ LATE = dict(dip_deg=70.0, throw_m=60.0)
 
 
 def fault_x(fault, z):
-    """x (m) of a fault plane at height z. Every plane passes through x = 400 m, z = 250 m."""
+    """x (m) of a fault plane at z. All planes pass through x = 400 m, z = 250 m."""
     return 400.0 + (250.0 - z) / np.tan(np.radians(fault["dip_deg"]))
 
 
@@ -79,6 +79,11 @@ def fault_points(fault, moved_by=None):
     return x, y, z
 
 
+# %%
+# A horizon point drops once for every fault it lies east of. ``plane_gradient`` gives
+# the orientation of a fault from its dip.
+
+# %%
 def horizon_points(z0, xs):
     """A flat horizon at height z0, dropped by each fault whose east side it lies on."""
     x = np.array(xs, dtype=float)
@@ -94,31 +99,42 @@ def plane_gradient(dip_deg):
     return (np.sin(dip), 0.0, np.cos(dip))
 
 
-def to_tables(surfaces, orientations):
-    """Build GemPy's two input tables from plain numpy arrays.
+# %%
+# The surface points come as ``{name: (x, y, z)}``, one entry per surface. GemPy wants
+# them in a single table with a name for every point.
 
-    ``surfaces`` maps a surface name to ``(x, y, z)`` arrays. ``orientations`` maps a
-    surface name to ``((x, y, z), (G_x, G_y, G_z))``, one measurement per surface.
-    """
-    points = gp.data.SurfacePointsTable.from_arrays(
+# %%
+def points_table(surfaces):
+    """GemPy surface points from ``{name: (x, y, z)}``."""
+    return gp.data.SurfacePointsTable.from_arrays(
         x=np.concatenate([xyz[0] for xyz in surfaces.values()]),
         y=np.concatenate([xyz[1] for xyz in surfaces.values()]),
         z=np.concatenate([xyz[2] for xyz in surfaces.values()]),
         names=[name for name, xyz in surfaces.items() for _ in xyz[0]],
     )
+
+
+# %%
+# The orientations are given as ``{name: ((x, y, z), (G_x, G_y, G_z))}``, one
+# measurement per surface. Both tables together make a structural frame.
+
+# %%
+def orientations_table(orientations, name_id_map):
+    """GemPy orientations, one row per surface name."""
     at = np.array([a for a, _ in orientations.values()], dtype=float)
     grad = np.array([g for _, g in orientations.values()], dtype=float)
-    orients = gp.data.OrientationsTable.from_arrays(
+    return gp.data.OrientationsTable.from_arrays(
         x=at[:, 0], y=at[:, 1], z=at[:, 2],
         G_x=grad[:, 0], G_y=grad[:, 1], G_z=grad[:, 2],
         names=list(orientations),
-        name_id_map=points.name_id_map,  # share the name-to-id map with the points
+        name_id_map=name_id_map,
     )
-    return points, orients
 
 
 def frame_from(surfaces, orientations):
-    points, orients = to_tables(surfaces, orientations)
+    points = points_table(surfaces)
+    # both tables share the name-to-id map of the points
+    orients = orientations_table(orientations, points.name_id_map)
     return gp.data.StructuralFrame.from_data_tables(surface_points=points,
                                                     orientations=orients)
 
@@ -147,12 +163,23 @@ orientations = {
     "bottom": ((40.0, 500.0, 140.0), (0.0, 0.0, 1.0)),
 }
 
+# %%
+# The model covers the 1000 x 1000 x 600 m box. Four cells along y are enough, since
+# nothing changes in that direction.
+
+# %%
 model = gp.create_geomodel(
     project_name="several_faults",
     extent=[0, 1000, 0, 1000, 0, 600],
     resolution=[150, 4, 60],  # a section of a model that does not change along y
     structural_frame=frame_from(surfaces, orientations),
 )
+
+# %%
+# Now the groups, listed from the youngest to the oldest, and the two faults are
+# declared as faults.
+
+# %%
 gp.map_stack_to_surfaces(
     gempy_model=model,
     mapping_object={
@@ -326,6 +353,11 @@ def lower_horizon(z0, west, east, throw=80.0):
     return np.repeat(x, 2), np.tile([200.0, 800.0], len(x)), np.repeat(z, 2)
 
 
+# %%
+# The data of this model are one fault dipping 60 degrees, a flat ``cover`` that no
+# throw applies to, and two horizons with an 80 m drop.
+
+# %%
 fault_z = np.repeat([40.0, 120.0, 200.0, 280.0, 360.0], 3)
 buried_surfaces = {
     "cover": lower_horizon(420.0, [100, 300, 500, 700, 900], [], 0.0),
@@ -340,6 +372,11 @@ buried_orientations = {
     "lower horizon": ((100.0, 500.0, 170.0), (0.0, 0.0, 1.0)),
 }
 
+# %%
+# The group order is what buries the fault: ``cover`` comes first, so it is younger
+# than the fault.
+
+# %%
 buried_model = gp.create_geomodel(
     project_name="buried_fault",
     extent=[0, 1000, 0, 1000, 0, 500],

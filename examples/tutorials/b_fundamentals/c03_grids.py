@@ -244,21 +244,22 @@ colors = [el.color for el in elements]
 cmap = ListedColormap(colors)
 
 dz = z[1] - z[0]  # each sample is drawn as one cell of this height
+
+# %%
+# Each borehole is one narrow image: the ids from the top down, coloured like the units.
+
+# %%
 fig, axes = plt.subplots(1, 2, sharey=True)
 for ax, name in zip(axes, ['BH-1', 'BH-2']):
     ids = np.rint(custom[name]).astype(int)
-    ax.imshow(
-        ids[::-1, None], cmap=cmap, vmin=0.5, vmax=len(colors) + 0.5,
-        extent=(0, 1, z[0] - dz / 2, z[-1] + dz / 2), aspect='auto',
-        interpolation='nearest'
-    )
+    ax.imshow(ids[::-1, None], cmap=cmap, vmin=0.5, vmax=len(colors) + 0.5,
+              extent=(0, 1, z[0] - dz / 2, z[-1] + dz / 2), aspect='auto',
+              interpolation='nearest')
     ax.set_title(name)
     ax.set_xticks([])
 axes[0].set_ylabel('Z (m)')
-axes[1].legend(
-    handles=[Patch(color=el.color, label=el.name) for el in elements],
-    loc='center left', bbox_to_anchor=(1.02, 0.5)
-)
+axes[1].legend(handles=[Patch(color=el.color, label=el.name) for el in elements],
+               loc='center left', bbox_to_anchor=(1.02, 0.5))
 plt.show()
 
 # %%

@@ -20,9 +20,10 @@ synthetic and written in the page.
 
    .. code-block:: bash
 
-      pip install gempy gempy_viewer matplotlib
+      pip install gempy gempy_viewer matplotlib pandas
 
-   **Beyond core GemPy:** ``gempy_viewer`` (2D sections), ``matplotlib`` (figures)
+   **Beyond core GemPy:** ``gempy_viewer`` (2D sections), ``matplotlib`` (figures),
+   ``pandas`` (tables)
 
 .. admonition:: Before this page
    :class: tip
@@ -60,6 +61,7 @@ import time
 
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 
 import gempy as gp
 import gempy_viewer as gpv
@@ -72,11 +74,13 @@ CONFIG = gp.data.GemPyEngineConfig(
 RELATION = gp.data.StackRelationType
 
 
-def element(name, color, x, y, z, at, poles):
-    """One structural element: surface points plus orientations.
+# %%
+# The helper takes plain lists or arrays, so that each model below is only its
+# coordinates and gradient vectors.
 
-    ``at`` is a list of (x, y, z) positions and ``poles`` the gradient vectors there.
-    """
+# %%
+def element(name, color, x, y, z, at, poles):
+    """Surface points plus orientations: gradient vectors ``poles`` at ``at``."""
     at, poles = np.atleast_2d(at).astype(float), np.atleast_2d(poles).astype(float)
     orientations = gp.data.OrientationsTable.from_arrays(
         x=at[:, 0], y=at[:, 1], z=at[:, 2],
@@ -91,6 +95,11 @@ def element(name, color, x, y, z, at, poles):
     )
 
 
+# %%
+# Every model on this page shares the extent and resolution, so only its groups change.
+# The function also prints how long the computation took.
+
+# %%
 def build(groups, name):
     """Compute a model from a list of groups (youngest first)."""
     frame = gp.data.StructuralFrame(
@@ -152,7 +161,7 @@ def strata_group():
 
 # %%
 px, py = np.tile([100.0, 500.0, 900.0], 3), np.repeat([100.0, 500.0, 900.0], 3)
-tan12, tan5 = np.tan(np.radians(12)), np.tan(np.radians(5))
+tan12 = np.tan(np.radians(12))
 old = gp.data.StructuralGroup(
     name="old",
     structural_relation=RELATION.ERODE,
@@ -163,6 +172,13 @@ old = gp.data.StructuralGroup(
                 [(500, 500, 100 + 400 * tan12)], [(-tan12, 0, 1)]),
     ],
 )
+
+# %%
+# The younger group is listed first when the model is built, so it sits on top of the
+# tilted one.
+
+# %%
+tan5 = np.tan(np.radians(5))
 young = gp.data.StructuralGroup(
     name="young",
     structural_relation=RELATION.ONLAP,
@@ -182,8 +198,8 @@ legend_outside()
 # %%
 # The purple ``old_upper`` wedge in the west is the top unit of the older group; it fills
 # up to the base of the younger group and thins out eastward. The yellow
-# ``young_lower`` is a wedge. The loop below counts its thickness in columns of the
-# middle section from the lithology block (unit ids follow the order of the elements,
+# ``young_lower`` is a wedge. The table below gives its thickness in columns of the
+# middle section, counted from the lithology block (unit ids follow the order of the elements,
 # so ``young_lower`` is id 2). It is 80 to 110 m thick west of x = 500 m, then thins
 # east, and is thinner than one cell in the last column. The same construction fits sediment that
 # fills against a tilted surface, such as a basin margin or an older high.
@@ -192,9 +208,12 @@ legend_outside()
 lith = pinch.solutions.raw_arrays.lith_block.reshape(RESOLUTION)
 cell_z = (EXTENT[5] - EXTENT[4]) / RESOLUTION[2]
 mid = RESOLUTION[1] // 2
-for i in range(2, RESOLUTION[0], 5):
-    thickness = (lith[i, mid, :] == 2).sum() * cell_z
-    print(f"x = {(i + 0.5) * 20:5.0f} m   young_lower thickness = {thickness:4.0f} m")
+columns = np.arange(2, RESOLUTION[0], 5)
+pd.DataFrame({
+    "x (m)": ((columns + 0.5) * 20).astype(int),
+    "young_lower thickness (m)": ((lith[columns, mid, :] == 2).sum(axis=1)
+                                  * cell_z).astype(int),
+}).set_index("x (m)")
 
 # %%
 # Channel: an erosional base and a younger cap
@@ -218,13 +237,21 @@ cx = np.array([0, 300, 400, 450, 500, 550, 600, 700, 1000.0])
 cz = np.array([345, 345, 300, 270, 260, 270, 300, 345, 345.0])
 
 
-def channel_model(shoulder, name):
-    z = np.tile(np.where(cz > 340, shoulder, cz), 5)
-    cap = gp.data.StructuralGroup(
+def cap_group():
+    return gp.data.StructuralGroup(
         name="cap", structural_relation=RELATION.ERODE,
         elements=[element("shale_cap", "#6d9eeb", gx, gy, gx * 0 + 340,
                           [(500, 500, 340)], [(0, 0, 1)])],
     )
+
+
+# %%
+# ``cx`` and ``cz`` are the cross profile of the channel base. Every value above the
+# cap base is a shoulder point, so the shoulder height can be changed in one place.
+
+# %%
+def channel_model(shoulder, name):
+    z = np.tile(np.where(cz > 340, shoulder, cz), 5)
     channel = gp.data.StructuralGroup(
         name="channel", structural_relation=RELATION.ERODE,
         elements=[element(
@@ -233,9 +260,14 @@ def channel_model(shoulder, name):
             [(200, 500, shoulder), (500, 500, 260)], [(0, 0, 1), (0, 0, 1)],
         )],
     )
-    return build([cap, channel, strata_group()], name)
+    return build([cap_group(), channel, strata_group()], name)
 
 
+# %%
+# With the shoulders at 345 m, 5 m above the cap base, the section through the middle
+# of the model shows the intended geometry.
+
+# %%
 channel = channel_model(345.0, "channel")
 gpv.plot_2d(channel, direction="y", position=500.0, show_boundaries=False)
 # sphinx_gallery_start_ignore
@@ -254,12 +286,14 @@ legend_outside()
 # western edge of the model, far from the incision.
 
 # %%
+sand_id = 2  # shale_cap = 1, sand_fill = 2
+sand_thickness = {}
 for shoulder in (345.0, 330.0):
     test = channel if shoulder == 345.0 else channel_model(shoulder, "channel_330")
-    sand_id = 2  # shale_cap = 1, sand_fill = 2
     column = test.solutions.raw_arrays.lith_block.reshape(RESOLUTION)[2, 25, :]
-    print(f"shoulders at {shoulder:.0f} m: sand in the column at x = 50 m is "
-          f"{(column == sand_id).sum() * cell_z:.0f} m thick")
+    sand_thickness[int(shoulder)] = int((column == sand_id).sum() * cell_z)
+pd.Series(sand_thickness, name="sand thickness at x = 50 m (m)").rename_axis(
+    "shoulders at (m)")
 
 # %%
 # Lens: a closed surface
@@ -283,6 +317,12 @@ points = np.array(
       220 + 30 * np.sin(t)]
      for a in az for t in ang]
 )
+
+# %%
+# The two orientations sit at the top and the bottom of the ellipsoid and both point
+# towards its centre.
+
+# %%
 lens_group = gp.data.StructuralGroup(
     name="lens",
     structural_relation=RELATION.ERODE,
@@ -309,8 +349,9 @@ legend_outside()
 cell_volume = np.prod([
     (EXTENT[2 * i + 1] - EXTENT[2 * i]) / RESOLUTION[i] for i in range(3)])
 lens_cells = (lens.solutions.raw_arrays.lith_block == 1).sum()
-print(f"lens volume from cells: {lens_cells * cell_volume / 1e6:.1f} million m3")
-print(f"ellipsoid, 4/3 pi a b c: {4 / 3 * np.pi * 300 * 300 * 30 / 1e6:.1f} million m3")
+print(f"lens volume from cells: {lens_cells * cell_volume / 1e6:.1f} million m3",
+      f"ellipsoid, 4/3 pi a b c: {4 / 3 * np.pi * 300 * 300 * 30 / 1e6:.1f} million m3",
+      sep="\n")
 
 # %%
 # Null space: empty space above a land surface
@@ -341,11 +382,17 @@ air = gp.data.StructuralGroup(
                 np.tile(vz, 5), [(500, 500, 250)], [(0, 0, 1)])
     ],
 )
+
+# %%
+# The air group is listed first, as the youngest, above the same two strata. After
+# computing, the ids in the lithology block show what became void.
+
+# %%
 valley = build([air, strata_group()], "valley")
 ids, counts = np.unique(valley.solutions.raw_arrays.lith_block, return_counts=True)
-print("ids and cells per id:", dict(zip(ids.tolist(), counts.tolist())))
-print("elements without the null element:",
-      [e.name for e in valley.structural_frame.structural_elements_filtered])
+units = [e.name for e in valley.structural_frame.structural_elements_filtered]
+print(f"ids and cells per id: {dict(zip(ids.tolist(), counts.tolist()))}",
+      f"elements without the null element: {units}", sep="\n")
 
 # %%
 # ``-1`` is the void above the valley. The units get the ids ``1`` to ``3`` in the

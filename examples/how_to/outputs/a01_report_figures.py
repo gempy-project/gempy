@@ -71,6 +71,7 @@ import gempy as gp
 import gempy_viewer as gpv
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 from matplotlib.colors import BoundaryNorm, LightSource, ListedColormap
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
@@ -78,16 +79,18 @@ from mpl_toolkits.axes_grid1.anchored_artists import AnchoredSizeBar
 from scipy import ndimage
 from scipy.interpolate import RegularGridInterpolator
 
+# %%
+# The structural data come from two CSV files.
+
+# %%
 data_path = 'https://raw.githubusercontent.com/cgre-aachen/gempy_data/master/'
 path_to_data = data_path + "/data/input_data/lisa_models/"
 hash_points = "8c72af50fc56389b620c6458a6af23915b121b5e655b3ce179a790636dc529a5"
 hash_orientations = "87cf30b08b5be03b38c5e6d288fa7bb8855263704efb62c7c3cd77673eaae96d"
 
 geo_model = gp.create_geomodel(
-    project_name="Graben",
-    extent=[0, 2000, 0, 2000, 0, 1600],
-    resolution=[50, 50, 40],
-    refinement=5,
+    project_name="Graben", extent=[0, 2000, 0, 2000, 0, 1600],
+    resolution=[50, 50, 40], refinement=5,
     importer_helper=gp.data.ImporterHelper(
         path_to_orientations=path_to_data + "foliations7.csv",
         path_to_surface_points=path_to_data + "interfaces7.csv",
@@ -96,17 +99,25 @@ geo_model = gp.create_geomodel(
     )
 )
 
+# %%
+# Each fault gets its own group and is flagged as a fault. The six units share one group.
+
+# %%
 gp.map_stack_to_surfaces(
     gempy_model=geo_model,
     mapping_object={
-        "Fault_1"     : 'Fault_1',
-        "Fault_2"     : 'Fault_2',
+        "Fault_1": 'Fault_1',
+        "Fault_2": 'Fault_2',
         "Strat_Series": ('Sandstone', 'Siltstone', 'Shale', 'Sandstone_2', 'Schist',
                          'Gneiss'),
     }
 )
-gp.set_is_fault(geo_model, ['Fault_1', 'Fault_2'])
+_ = gp.set_is_fault(geo_model, ['Fault_1', 'Fault_2'])
 
+# %%
+# The topography and the section are two more grids of the same model.
+
+# %%
 np.random.seed(1515)
 gp.set_topography_from_random(
     grid=geo_model.grid,
@@ -151,7 +162,9 @@ p = gpv.plot_2d(
     show_topography=True,
     show_data=False,
     ve=2,
+    # sphinx_gallery_start_ignore
     figsize=(9, 5),
+    # sphinx_gallery_end_ignore
     show=False,
 )
 ax = p.axes[0]
@@ -178,8 +191,8 @@ plt.show()
 
 elements = geo_model.structural_frame.structural_elements
 colors = [e.color for e in elements]
-unit_ids = {e.name: i + 1 for i, e in enumerate(elements) if not e.name.startswith(
-    "Fault")}
+unit_ids = {e.name: i + 1 for i, e in enumerate(elements)
+            if not e.name.startswith("Fault")}
 fault_names = [e.name for e in elements if e.name.startswith("Fault")]
 print(unit_ids)
 
@@ -201,7 +214,16 @@ zmin, zmax = 0, 1600
 
 img = np.rint(geo_model.solutions.raw_arrays.sections[l0:l1]).reshape(n_h, n_v).T
 
+# %%
+# The ground along the trace is interpolated from the DEM at the centre of each column of
+# cells, and everything above it is hidden.
+
+# %%
 p0, p1 = np.array([100., 1700.]), np.array([1900., 300.])
+# along the trace
+u = (p1 - p0) / np.linalg.norm(p1 - p0)
+# horizontal normal of the section plane
+nrm = np.array([-u[1], u[0]])
 s = (np.arange(n_h) + 0.5) / n_h
 trace_xy = p0 + s[:, None] * (p1 - p0)
 topo = geo_model.grid.topography.values_2d
@@ -223,27 +245,29 @@ img = np.ma.masked_where(z_axis[:, None] > z_topo[None, :], img)
 
 # %%
 
-u = (p1 - p0) / np.linalg.norm(p1 - p0)       # along the trace
-nrm = np.array([-u[1], u[0]])                 # horizontal normal of the section plane
+def cut_triangle(corners, sd):
+    """(d, z) points where the edges of one triangle cross the section plane."""
+    pts = []
+    for a, b in ((0, 1), (1, 2), (2, 0)):
+        if sd[a] * sd[b] < 0:
+            P = corners[a] + sd[a] / (sd[a] - sd[b]) * (corners[b] - corners[a])
+            pts.append(((P[:2] - p0) @ u, P[2]))
+    return pts
 
 
 def fault_segments(element):
     """Line segments [(d, z), (d, z)] where the fault mesh crosses the section plane."""
     v, tris = element.vertices, element.edges
-    sd = (v[:, :2] - p0) @ nrm                # signed distance of each vertex
-    out = []
-    for tri in tris:
-        pts = []
-        for a, b in ((0, 1), (1, 2), (2, 0)):
-            sa, sb = sd[tri[a]], sd[tri[b]]
-            if sa * sb < 0:
-                P = v[tri[a]] + sa / (sa - sb) * (v[tri[b]] - v[tri[a]])
-                pts.append(((P[:2] - p0) @ u, P[2]))
-        if len(pts) == 2:
-            out.append(pts)
-    return out
+    # signed distance of each vertex
+    sd = (v[:, :2] - p0) @ nrm
+    cuts = [cut_triangle(v[tri], sd[tri]) for tri in tris]
+    return [pts for pts in cuts if len(pts) == 2]
 
 
+# %%
+# Each segment is sampled, so that only the part below the ground is drawn.
+
+# %%
 def clipped_line(a, b, n=30):
     """The part of segment a-b below the topography profile, as masked arrays."""
     t = np.linspace(0, 1, n)
@@ -258,7 +282,7 @@ faults_in_section = {name: fault_segments(frame_elements[name]) for name in faul
 print({k: len(v) for k, v in faults_in_section.items()}, "segments")
 
 # %%
-# Labels, legend and scale bar are added by a function, so the same drawing can be reused
+# Labels, legend and scale bar are added by functions, so the same drawing can be reused
 # for the export. One label per unit is placed in its largest connected region, at the
 # cell farthest from the region's edge. (The centre of mass would fall outside a bent
 # unit, and a unit offset by a fault can touch its other half.) Units that are too thin
@@ -269,6 +293,27 @@ print({k: len(v) for k, v in faults_in_section.items()}, "segments")
 VE = 2
 
 
+def label_position(mask, cell_size, min_half_width):
+    """(col, row) where the largest region of ``mask`` is widest, None if too thin."""
+    regions, n = ndimage.label(mask)
+    if n == 0:
+        return None
+    sizes = ndimage.sum(mask, regions, index=range(1, n + 1))
+    biggest = regions == (int(np.argmax(sizes)) + 1)
+    dist_to_edge = ndimage.distance_transform_edt(np.pad(biggest, 1),
+                                                  sampling=cell_size)[1:-1, 1:-1]
+    if dist_to_edge.max() < min_half_width:
+        return None
+    # many cells tie for the widest point of a layer: take the one nearest their middle
+    rows, cols = np.nonzero(dist_to_edge >= 0.9 * dist_to_edge.max())
+    k = np.argmin((rows - rows.mean()) ** 2 + (cols - cols.mean()) ** 2)
+    return cols[k], rows[k]
+
+
+# %%
+# The position is found in cells; ``to_xy`` turns it into the coordinates of the axes.
+
+# %%
 def label_units(ax, ids, to_xy, cell_size, min_half_width=20, label_size="x-small"):
     """One label per unit, inside the largest connected region of ``ids``.
 
@@ -278,28 +323,19 @@ def label_units(ax, ids, to_xy, cell_size, min_half_width=20, label_size="x-smal
     """
     for name, uid in unit_ids.items():
         mask = np.ma.filled(ids == uid, False)
-        regions, n = ndimage.label(mask)
-        if n == 0:
+        spot = label_position(mask, cell_size, min_half_width)
+        if spot is None:
             continue
-        sizes = ndimage.sum(mask, regions, index=range(1, n + 1))
-        biggest = regions == (int(np.argmax(sizes)) + 1)
-        dist_to_edge = ndimage.distance_transform_edt(np.pad(biggest, 1),
-                                                      sampling=cell_size)[1:-1, 1:-1]
-        if dist_to_edge.max() < min_half_width:
-            continue
-        # many cells tie for the widest point of a layer: take the one nearest the middle of them
-        rows, cols = np.nonzero(dist_to_edge >= 0.9 * dist_to_edge.max())
-        k = np.argmin((rows - rows.mean()) ** 2 + (cols - cols.mean()) ** 2)
-        row, col = rows[k], cols[k]
-        x, y = to_xy(col, row)
+        x, y = to_xy(*spot)
         ax.text(x, y, name.replace("_", " "), ha="center", va="center",
-                fontsize=label_size)
+                size=label_size)
 
 
-def draw_section(ax, label_size="x-small"):
-    ax.imshow(img, origin='lower', extent=[0, dist, zmin, zmax], cmap=cmap, norm=norm,
-              aspect=VE, interpolation='nearest')
-    ax.plot(d_axis, z_topo, color='k', lw=1)
+# %%
+# Each fault is drawn segment by segment and named above its highest visible point.
+
+# %%
+def draw_fault_lines(ax, label_size):
     for name, segs in faults_in_section.items():
         top = None
         for a, b in segs:
@@ -310,21 +346,45 @@ def draw_section(ax, label_size="x-small"):
         if top is not None:
             ax.annotate(name.replace("_", " "), top, xytext=(0, 12),
                         textcoords="offset points",
-                        ha="center", fontsize=label_size)
-    label_units(ax, img, lambda col, row: ((col + 0.5) * dist / n_h,
-                                           zmin + (row + 0.5) * (zmax - zmin) / n_v),
-                cell_size=((zmax - zmin) / n_v, dist / n_h), label_size=label_size)
+                        ha="center", size=label_size)
+
+
+# %%
+# The frame of the section holds the limits, the end letters of the trace and a scale
+# bar, which the map uses too.
+
+# %%
+def add_scale_bar(ax):
+    ax.add_artist(AnchoredSizeBar(
+        ax.transData, 500, '500 m', 'lower left', frameon=False,
+        size_vertical=15, pad=0.6))
+
+
+def frame_section(ax):
     ax.set_xlim(0, dist)
     ax.set_ylim(zmin, zmax)
     ax.text(0, 1.02, "A", transform=ax.transAxes, ha="center", va="bottom",
             fontweight="bold")
     ax.text(1, 1.02, "A'", transform=ax.transAxes, ha="center", va="bottom",
             fontweight="bold")
-    ax.add_artist(AnchoredSizeBar(
-        ax.transData, 500, '500 m', 'lower left', frameon=False,
-                                  size_vertical=15, pad=0.6))
+    add_scale_bar(ax)
     ax.set_xlabel("Distance along section (m)")
     ax.set_ylabel("Elevation (m)")
+
+
+# %%
+# The complete section puts the units, the ground, the faults and the labels together.
+
+# %%
+def draw_section(ax, label_size="x-small"):
+    ax.imshow(img, origin='lower', extent=[0, dist, zmin, zmax], cmap=cmap, norm=norm,
+              aspect=VE, interpolation='nearest')
+    ax.plot(d_axis, z_topo, color='k', lw=1)
+    draw_fault_lines(ax, label_size)
+    label_units(ax, img, lambda col, row: ((col + 0.5) * dist / n_h,
+                                           zmin + (row + 0.5) * (zmax - zmin) / n_v),
+                cell_size=((zmax - zmin) / n_v, dist / n_h), label_size=label_size)
+    frame_section(ax)
 
 
 fig, ax = plt.subplots()
@@ -338,17 +398,20 @@ plt.show()
 # horizontal distances, and the figure must say that the section is exaggerated.
 # Dips in an exaggerated section are steeper than in nature: with true dip
 # :math:`\delta` in the plane of the section, the drawn (exaggerated) dip is
-# :math:`\tan\delta_{drawn} = VE \tan\delta`. The fault lines let us print both:
+# :math:`\tan\delta_{drawn} = VE \tan\delta`. The fault lines give both:
 
 # %%
 
-print(f"{'fault':8s} {'dip in section':>15s} {'drawn at VE x' + str(VE):>16s}")
+dips = {}
 for name, segs in faults_in_section.items():
     pts = np.array([q for seg in segs for q in seg])
-    slope = np.polyfit(pts[:, 0], pts[:, 1], 1)[0]            # dz / dd
+    # dz / dd
+    slope = np.polyfit(pts[:, 0], pts[:, 1], 1)[0]
     dip = np.degrees(np.arctan(abs(slope)))
     drawn = np.degrees(np.arctan(VE * abs(slope)))
-    print(f"{name:8s} {dip:13.0f} deg {drawn:14.0f} deg")
+    dips[name] = {"dip in section (deg)": round(dip),
+                  f"drawn at VE x{VE} (deg)": round(drawn)}
+pd.DataFrame.from_dict(dips, orient="index").rename_axis("fault")
 
 # %%
 # The dip measured here is the dip *in the plane of the section* (an apparent dip). It equals the true
@@ -368,31 +431,44 @@ for name, segs in faults_in_section.items():
 
 # %%
 
-gmap = np.rint(geo_model.solutions.raw_arrays.geological_map).reshape(topo[
-    :, :, 2].shape).T
+gmap = np.rint(geo_model.solutions.raw_arrays.geological_map)
+gmap = gmap.reshape(topo[:, :, 2].shape).T
 hill = LightSource(azdeg=315, altdeg=40).hillshade(topo[:, :, 2].T, vert_exag=3, dx=10,
                                                    dy=-10)
 
 
+# %%
+# Two things are added on top of the units: the trace of the section and a north arrow.
+
+# %%
+def draw_trace(ax):
+    ax.plot([p0[0], p1[0]], [p0[1], p1[1]], color='k', lw=1, ls='--')
+    ax.text(p0[0], p0[1] + 40, "A", ha="center", va="bottom", fontweight="bold")
+    ax.text(p1[0], p1[1] - 40, "A'", ha="center", va="top", fontweight="bold")
+
+
+def draw_north_arrow(ax):
+    ax.annotate("", xy=(0.93, 0.95), xytext=(0.93, 0.80), xycoords="axes fraction",
+                arrowprops=dict(arrowstyle="-|>", color="k", lw=1.5))
+    ax.text(0.93, 0.96, "N", transform=ax.transAxes, ha="center", va="bottom",
+            fontweight="bold")
+
+
+# %%
+# The map stacks the units, the hillshade and these additions, with the same scale bar as
+# the section.
+
+# %%
 def draw_map(ax):
     extent = [0, 2000, 0, 2000]
     ax.imshow(gmap, origin='lower', extent=extent, cmap=cmap, norm=norm,
               interpolation='nearest')
     ax.imshow(hill, origin='lower', extent=extent, cmap='gray', alpha=0.3)
-    ax.plot([p0[0], p1[0]], [p0[1], p1[1]], color='k', lw=1, ls='--')
-    ax.text(p0[0], p0[1] + 40, "A", ha="center", va="bottom", fontweight="bold")
-    ax.text(p1[0], p1[1] - 40, "A'", ha="center", va="top", fontweight="bold")
-    ax.annotate("", xy=(0.93, 0.95), xytext=(0.93, 0.80), xycoords="axes fraction",
-                arrowprops=dict(arrowstyle="-|>", color="k", lw=1.5))
-    ax.text(0.93, 0.96, "N", transform=ax.transAxes, ha="center", va="bottom",
-            fontweight="bold")
-    ax.add_artist(AnchoredSizeBar(
-        ax.transData, 500, '500 m', 'lower left', frameon=False,
-                                  size_vertical=15, pad=0.6))
-    ax.set_xlabel("Easting (m)")
-    ax.set_ylabel("Northing (m)")
-    ax.set_xlim(0, 2000)
-    ax.set_ylim(0, 2000)
+    draw_trace(ax)
+    draw_north_arrow(ax)
+    add_scale_bar(ax)
+    ax.set(xlabel="Easting (m)", ylabel="Northing (m)", xlim=(0, 2000),
+           ylim=(0, 2000))
 
 
 fig, ax = plt.subplots()
@@ -435,8 +511,15 @@ export_style = {
     "axes.titleweight": "normal", "axes.labelweight": "normal",
     "xtick.labelsize": "medium", "ytick.labelsize": "medium",
     "legend.fontsize": "medium", "legend.title_fontsize": "medium",
-    "savefig.bbox": "standard",  # keep the exact figure size, no cropping
+    # keep the exact figure size, no cropping
+    "savefig.bbox": "standard",
 }
+
+# %%
+# Both panels are redrawn by the same two functions, now 174 mm wide, and saved before
+# the settings are released.
+
+# %%
 with plt.rc_context(export_style):
     fig = plt.figure(layout="constrained")
     fig.set_size_inches(174 / 25.4, 140 / 25.4)
@@ -446,19 +529,28 @@ with plt.rc_context(export_style):
     ax_map.set_title("a  Geological map", loc="left")
     ax_sec.set_title(f"b  Section A-A' (VE x{VE})", loc="left", pad=14)
     fig.legend(handles=legend_items, loc="outside lower center",
-               ncols=len(legend_items),
-               frameon=False, columnspacing=1.0, handlelength=1.2)
+               ncols=len(legend_items), frameon=False, columnspacing=1.0,
+               handlelength=1.2)
     plt.show()
 
     out_dir = Path(tempfile.mkdtemp(prefix="gempy_report_figure_")).resolve()
     for ext in ("png", "pdf", "svg"):
         fig.savefig(out_dir / f"graben.{ext}", dpi=300)
 
+# %%
+# Check the pixel size of the raster file and the sizes of all three.
+
+# %%
 png = plt.imread(out_dir / "graben.png")
 print(f"graben.png: {png.shape[1]} x {png.shape[0]} px")
-print(f"{'file':12s} {'size (kB)':>10s}")
-for f in sorted(out_dir.iterdir()):
-    print(f"{f.name:12s} {f.stat().st_size / 1024:10.0f}")
+sizes = pd.Series({f.name: round(f.stat().st_size / 1024)
+                   for f in sorted(out_dir.iterdir())}, name="size (kB)")
+# sphinx_gallery_start_ignore
+import shutil
+
+shutil.rmtree(out_dir, ignore_errors=True)
+# sphinx_gallery_end_ignore
+sizes.rename_axis("file").to_frame()
 
 # %%
 # The files were written to a temporary folder. 174 mm at 300 dpi is about 2055 pixels.
@@ -466,12 +558,6 @@ for f in sorted(out_dir.iterdir()):
 # and lines are vector. A ``pcolormesh`` drawn with ``rasterized=True`` keeps file sizes
 # small in the same way. Journals often ask for the fonts embedded or converted to
 # outlines, which is a setting of the PDF or SVG backend and not covered here.
-
-# sphinx_gallery_start_ignore
-import shutil
-
-shutil.rmtree(out_dir, ignore_errors=True)
-# sphinx_gallery_end_ignore
 
 # %%
 # What to remember

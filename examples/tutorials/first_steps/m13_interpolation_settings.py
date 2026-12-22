@@ -38,15 +38,16 @@ CONFIG = gp.data.GemPyEngineConfig(
 # orientation. One point of
 # ``upper`` (at x = 500 m) sits 70 m above where the others suggest the surface should
 # be. It stands in for a measurement error, and it is what the nugget comparison reacts
-# to. The function ``build`` makes the model and accepts the settings we want to vary.
+# to. The function ``build``, defined below, makes the model and accepts the settings we
+# want to vary.
 
 # %%
 X = np.array([100, 500, 900, 250, 750, 250, 750.0])
 Y = np.array([500, 500, 500, 200, 200, 800, 800.0])
 
 
-def build(range_=None, sp_nugget=None, ori_nugget=None, tilt=-0.05):
-    """A two-surface model; the keywords change one setting each."""
+def surface_points_table():
+    """Seven points per surface, with the outlier on ``upper``."""
     upper_z = 300 + 0.05 * (X - 500)
     upper_z[1] += 70  # the outlier at x = 500 m
     lower_z = 150 + 0.05 * (X - 500)
@@ -56,25 +57,51 @@ def build(range_=None, sp_nugget=None, ori_nugget=None, tilt=-0.05):
         x=np.tile(X, 2), y=np.tile(Y, 2), z=np.concatenate([upper_z, lower_z]),
         names=names
     )
-    orientations = gp.data.OrientationsTable.from_arrays(
+    return points, upper_z, lower_z
+
+
+# %%
+# Each surface gets one orientation at x = 200 m. ``tilt`` is its ``G_x``, which is
+# changed in the last comparison.
+
+# %%
+def orientations_table(upper_z, lower_z, tilt):
+    return gp.data.OrientationsTable.from_arrays(
         x=np.array([200.0, 200.0]), y=np.array([500.0, 500.0]),
         z=np.array([upper_z[0], lower_z[0]]),
         G_x=np.array([tilt, tilt]), G_y=np.array([0.0, 0.0]), G_z=np.array([1.0, 1.0]),
         names=np.array(["upper", "lower"]),
     )
-    frame = gp.data.StructuralFrame.from_data_tables(points, orientations)
-    model = gp.create_geomodel(
-        project_name="settings",
-        extent=[0, 1000, 0, 1000, 0, 500],
-        resolution=[80, 3, 40],
-        structural_frame=frame,
-    )
+
+
+# %%
+# The three settings are applied to a finished model, and only when a value is given.
+# Otherwise the default stays.
+
+# %%
+def apply_settings(model, range_, sp_nugget, ori_nugget):
     if range_ is not None:
         model.interpolation_options.kernel_options.range = float(range_)
     if sp_nugget is not None:
         gp.modify_surface_points(model, nugget=sp_nugget)
     if ori_nugget is not None:
         gp.modify_orientations(model, nugget=ori_nugget)
+
+
+# %%
+# Every call to ``build`` starts from fresh tables, so one comparison cannot leak into
+# the next. ``section`` draws the same cross-section each time.
+
+# %%
+def build(range_=None, sp_nugget=None, ori_nugget=None, tilt=-0.05):
+    """A two-surface model; the keywords change one setting each."""
+    points, upper_z, lower_z = surface_points_table()
+    frame = gp.data.StructuralFrame.from_data_tables(
+        points, orientations_table(upper_z, lower_z, tilt))
+    model = gp.create_geomodel(
+        project_name="settings", extent=[0, 1000, 0, 1000, 0, 500],
+        resolution=[80, 3, 40], structural_frame=frame)
+    apply_settings(model, range_, sp_nugget, ori_nugget)
     gp.compute_model(model, CONFIG)
     return model
 
@@ -97,9 +124,8 @@ section(default)
 
 # %%
 kernel = default.interpolation_options.kernel_options
-print("range:", kernel.range)
-print("c_o:", kernel.c_o)
-print("kernel_function:", kernel.kernel_function)
+print(f"range: {kernel.range}", f"c_o: {kernel.c_o}",
+      f"kernel_function: {kernel.kernel_function!s}", sep="\n")
 
 # %%
 # Kernel range

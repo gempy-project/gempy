@@ -66,6 +66,10 @@ orientations = gp.data.OrientationsTable.from_arrays(
     names=["Sand", "Clay"],
 )
 
+# %%
+# The two tables make the structural frame of the model, which covers a cube of 1000 m.
+
+# %%
 geo_model = gp.create_geomodel(
     project_name="editing",
     extent=[0, 1000, 0, 1000, 0, 1000],
@@ -315,8 +319,7 @@ reloaded = gp.load_model(saved_path)
 gp.compute_model(reloaded)
 
 # %%
-print(reloaded.structural_frame.elements_names)
-print(reloaded.grid.extent)
+print(reloaded.structural_frame.elements_names, reloaded.grid.extent, sep="\n")
 
 # %%
 gpv.plot_2d(reloaded, direction="y", show_data=True)

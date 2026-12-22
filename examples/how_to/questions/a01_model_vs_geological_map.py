@@ -220,9 +220,16 @@ import rasterio
 import rasterio.features
 import scipy.ndimage as ndi
 from matplotlib.colors import BoundaryNorm, ListedColormap
+from matplotlib.patches import Patch
 
 import gempy as gp
 import gempy_viewer as gpv
+
+# %%
+# Four files come in: the DEM, the mapped polygons, the contacts and the bedding
+# readings. The printed lines compare the two coordinate reference systems.
+
+# %%
 
 # DATA_DIR is the folder with your files; here it is the temporary folder made above
 dem = rasterio.open(DATA_DIR / "dem.tif")
@@ -230,10 +237,9 @@ gdf = gpd.read_file(DATA_DIR / "mapped_geology.gpkg", layer="units")
 contacts = pd.read_csv(DATA_DIR / "contacts.csv")
 structure = pd.read_csv(DATA_DIR / "structure.csv")
 
-print("DEM CRS:     ", dem.crs)
-print("Polygons CRS:", gdf.crs)
-print("Same CRS:", gdf.crs == dem.crs)
-print("DEM cells:", dem.shape, "of", dem.res[0], "m; polygons:", len(gdf))
+print(f"DEM CRS:      {dem.crs}", f"Polygons CRS: {gdf.crs}",
+      f"Same CRS: {gdf.crs == dem.crs}",
+      f"DEM cells: {dem.shape} of {dem.res[0]} m; polygons: {len(gdf)}", sep="\n")
 
 # %%
 contacts["formation"].value_counts()
@@ -278,7 +284,10 @@ orientations = gp.data.OrientationsTable.from_arrays(
     G_x=grads[:, 0], G_y=grads[:, 1], G_z=grads[:, 2],
     names=structure["formation"].to_numpy(), name_id_map=name_id_map)
 
+# %%
+# Each element takes its own rows of the contact table.
 
+# %%
 def element(name, color, orientations):
     """One structural element: the contact points that lie on the base of ``name``."""
     rows = contacts[contacts["formation"] == name]
@@ -313,6 +322,10 @@ frame = gp.data.StructuralFrame(
         structural_relation=gp.data.StackRelationType.ERODE)],
     color_gen=gp.data.ColorsGenerator())
 
+# %%
+# The frame goes into a model with the extent of the DEM, which is then computed.
+
+# %%
 left, bottom, right, top = dem.bounds
 geo_model = gp.create_geomodel(
     project_name="model_vs_map",
@@ -347,15 +360,14 @@ gpv.plot_2d(geo_model, section_names=["topography"], show_boundaries=False)
 # %%
 topo = geo_model.grid.topography.values_2d  # (nx, ny, 3): x, y, z of each cell centre
 elevation = dem.read(1)
-print("Model topography grid:", topo.shape[:2], " DEM raster (rows, cols):",
-      elevation.shape)
-print("Elevations agree after .T[:, ::-1]:",
-      np.allclose(topo[..., 2], elevation.T[:, ::-1], atol=1e-3))
-
 model_ids = np.rint(geo_model.solutions.raw_arrays.geological_map).astype(int)
 model_ids = model_ids.reshape(topo.shape[:2])
 names = [e.name for e in geo_model.structural_frame.structural_elements_filtered]
-print("Units in the model, id 1 upwards:", names)
+aligned = np.allclose(topo[..., 2], elevation.T[:, ::-1], atol=1e-3)
+print(f"Model topography grid: {topo.shape[:2]}  "
+      f"DEM raster (rows, cols): {elevation.shape}",
+      f"Elevations agree after .T[:, ::-1]: {aligned}",
+      f"Units in the model, id 1 upwards: {names}", sep="\n")
 
 # %%
 # The mapped units on the same grid
@@ -374,6 +386,11 @@ mapped_raster = rasterio.features.rasterize(
 mapped_ids = mapped_raster.T[:, ::-1]
 print("Cells with no polygon:", int((mapped_ids == 0).sum()))
 
+# %%
+# Both maps are drawn by the same function, with the model's unit colours. Alluvium and
+# uncovered cells are left blank.
+
+# %%
 extent_xy = [left, right, bottom, top]
 unit_colors = [e.color for e in geo_model.structural_frame.structural_elements_filtered]
 cmap = ListedColormap(unit_colors)
@@ -387,6 +404,10 @@ def show_map(ax, ids, title):
     ax.set_xlabel("x (m)")
 
 
+# %%
+# Side by side, the mapped geology and the model:
+
+# %%
 fig, axes = plt.subplots(1, 2, sharey=True)
 show_map(axes[0], mapped_ids, "Mapped geology (alluvium blank)")
 show_map(axes[1], model_ids, "Model geological map")
@@ -395,7 +416,6 @@ for ax in axes:
     ax.axhline(5611200, color="k", ls="--", lw=1)
     ax.ticklabel_format(style="plain", useOffset=False)
     ax.tick_params(axis="x", rotation=30)
-from matplotlib.patches import Patch
 axes[1].legend(handles=[Patch(facecolor=c, edgecolor="k", label=n) for c,
                         n in zip(unit_colors, names)],
                loc="center left", bbox_to_anchor=(1.02, 0.5))
@@ -419,16 +439,28 @@ axes[1].legend(handles=[Patch(facecolor=c, edgecolor="k", label=n) for c,
 yy = topo[..., 1]
 bedrock_mask = (mapped_ids >= 1) & (mapped_ids <= 4)
 north = yy > 5611200
-print(
-    f"Alluvium: {np.mean(mapped_ids == 9):.1%} of the map, left out of the comparison")
-for label, area in [("north (contacts used)", north), ("south (blind test)", ~north)]:
+
+
+def agreement(label, area):
+    """Share and area of the mapped bedrock cells in ``area`` where the units agree."""
     sel = bedrock_mask & area
     agree = np.mean(model_ids[sel] == mapped_ids[sel])
     km2 = sel.sum() * dem.res[0] * dem.res[1] / 1e6
-    print(f"Agreement, {label}: {agree:.1%} of {sel.sum()} bedrock cells "
-          f"({agree * km2:.2f} of {km2:.2f} km2)")
+    return (f"Agreement, {label}: {agree:.1%} of {sel.sum()} bedrock cells "
+            f"({agree * km2:.2f} of {km2:.2f} km2)")
+
+
+# %%
+# Compare the two halves: only the south says something about prediction.
+
+# %%
 sel = bedrock_mask
-print(f"Agreement, whole map: {np.mean(model_ids[sel] == mapped_ids[sel]):.1%}")
+whole = np.mean(model_ids[sel] == mapped_ids[sel])
+print(f"Alluvium: {np.mean(mapped_ids == 9):.1%} of the map, "
+      "left out of the comparison",
+      agreement("north (contacts used)", north),
+      agreement("south (blind test)", ~north),
+      f"Agreement, whole map: {whole:.1%}", sep="\n")
 
 # %%
 # The confusion table below lists, for each mapped unit (rows) and modelled unit
@@ -467,21 +499,23 @@ for i in range(len(gdf)):
         if not line.is_empty:
             mapped_contacts.append(((gdf["unit"][i], gdf["unit"][j]), line))
 
+# %%
+# The colour scale has one step per index difference, centred on zero (agreement).
+
+# %%
 fig, ax = plt.subplots()
 ax.set_facecolor("#c8c8c8")  # alluvium and uncovered cells
+steps = BoundaryNorm(np.arange(-3.5, 4.5), 7)
 image = ax.imshow(misfit.T, origin="lower", extent=extent_xy,
-                  cmap=plt.get_cmap("RdBu", 7),
-                  norm=BoundaryNorm(np.arange(-3.5, 4.5), 7))
+                  cmap=plt.get_cmap("RdBu", 7), norm=steps)
 for _, line in mapped_contacts:
     for part in getattr(line, "geoms", [line]):
         if part.geom_type == "LineString":
             ax.plot(*part.xy, color="k", lw=0.6)
 ax.axhline(5611200, color="k", ls="--", lw=1.2)
-ax.set_aspect("equal")
-ax.set_xlabel("x (m)")
-ax.set_ylabel("y (m)")
 ax.ticklabel_format(style="plain", useOffset=False)
-ax.set_title("Misfit: modelled minus mapped stratigraphic index (grey: alluvium)")
+ax.set(xlabel="x (m)", ylabel="y (m)", aspect="equal",
+       title="Misfit: modelled minus mapped stratigraphic index (grey: alluvium)")
 fig.colorbar(image, ax=ax, ticks=range(-3, 4), shrink=0.8,
              label="index difference (negative: model too young)");
 
@@ -502,7 +536,7 @@ unit_id = {name: i for i, name in id_names.items()}
 
 
 def modelled_contact_distance(unit_a, unit_b):
-    """Distance (m) from every cell to the nearest modelled contact between two units."""
+    """Distance (m) from every cell to the nearest modelled contact of two units."""
     a, b = model_ids == unit_id[unit_a], model_ids == unit_id[unit_b]
     touch = np.zeros(model_ids.shape, dtype=bool)
     for one, other in ((a, b), (b, a)):
@@ -515,8 +549,12 @@ def modelled_contact_distance(unit_a, unit_b):
     return ndi.distance_transform_edt(~touch, sampling=dem.res[0])
 
 
-distances = {pair: modelled_contact_distance(*pair) for pair, _ in mapped_contacts}
+# %%
+# The mapped contacts are now sampled. Points outside the grid are skipped, and each
+# sample is labelled north or south.
 
+# %%
+distances = {pair: modelled_contact_distance(*pair) for pair, _ in mapped_contacts}
 samples = []
 for pair, line in mapped_contacts:
     for part in getattr(line, "geoms", [line]):
@@ -530,9 +568,15 @@ for pair, line in mapped_contacts:
                     " / ".join(sorted(pair)), p.x, p.y, distances[pair][i, j]))
 samples = pd.DataFrame(samples, columns=["contact", "x", "y", "distance"])
 samples["area"] = np.where(samples["y"] > 5611200, "north", "south")
-print("Mapped contact samples:", len(samples))
-print("Samples whose contact pair is absent from the model:",
-      int(np.isinf(samples["distance"]).sum()))
+
+# %%
+# A sample with an infinite distance belongs to a pair of units that never touch in the
+# model map.
+
+# %%
+print(f"Mapped contact samples: {len(samples)}",
+      "Samples whose contact pair is absent from the model: "
+      f"{int(np.isinf(samples['distance']).sum())}", sep="\n")
 
 # %%
 summary = samples.groupby(["area", "contact"])["distance"].agg(
@@ -545,17 +589,29 @@ by_area = samples.groupby("area")["distance"].agg(
 by_area
 
 # %%
-fig, axes = plt.subplots(1, 2, gridspec_kw={"width_ratios": [1, 1.3]})
+# The figure shows how the distances are spread in the two areas, and where along the
+# contacts the large ones are.
+
+# %%
 finite = samples["distance"][np.isfinite(samples["distance"])]
 clip = finite.quantile(0.99)  # the largest 1 % of the values are left off the histogram
 bins = np.arange(0, clip + 20, 20)
-for area, color in [("north", "C0"), ("south", "C1")]:
-    axes[0].hist(samples.loc[samples["area"] == area, "distance"], bins=bins, alpha=0.6,
-                 color=color, label=area)
-axes[0].set_xlabel("distance to modelled contact (m)")
-axes[0].set_ylabel("samples")
-axes[0].legend()
-axes[0].set_title("Distance by area")
+
+
+def distance_histogram(ax):
+    """Histogram of the contact distances, north and south overlaid."""
+    for area, color in [("north", "C0"), ("south", "C1")]:
+        ax.hist(samples.loc[samples["area"] == area, "distance"], bins=bins, alpha=0.6,
+                color=color, label=area)
+    ax.set_xlabel("distance to modelled contact (m)")
+    ax.set_ylabel("samples")
+    ax.legend()
+    ax.set_title("Distance by area")
+
+
+# %%
+fig, axes = plt.subplots(1, 2, gridspec_kw={"width_ratios": [1, 1.3]})
+distance_histogram(axes[0])
 points = axes[1].scatter(samples["x"], samples["y"],
                          c=samples["distance"].replace(np.inf, np.nan), s=8,
                          cmap="viridis")

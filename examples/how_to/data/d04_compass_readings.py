@@ -232,23 +232,17 @@ notebook.groupby(["feature", "notation"]).agg(count=("station", "size"),
 def to_dipdir_dip(row):
     """Return (dip direction, dip) in degrees for one row of planar readings."""
     notation, reading = row["notation"], row["reading"].strip()
-    if notation == "dipdir":
-        a, d = reading.split("/")
-        return float(a) % 360, float(d)
-    if notation == "rhr":
-        s, d = reading.split("/")
-        return (float(s) + 90) % 360, float(d)
     if notation == "quadrant":
-        strike_text, dip_text = reading.split()
-        strike, dip = mplstereonet.parse_strike_dip(strike_text, dip_text)
+        strike, dip = mplstereonet.parse_strike_dip(*reading.split())
         return (float(strike) + 90) % 360, float(dip)
-    if notation == "pole":
-        trend, plunge = reading.split("/")
-        return (float(trend) + 180) % 360, 90 - float(plunge)
-    if notation == "overturned_dip":
-        a, d = reading.split("/")
-        return float(a) % 360, float(d)  # dip > 90 is kept as it is
-    raise ValueError(f"unknown notation {notation!r}")
+    if notation not in ("dipdir", "overturned_dip", "rhr", "pole"):
+        raise ValueError(f"unknown notation {notation!r}")
+    a, b = (float(v) for v in reading.split("/"))  # two numbers around a slash
+    if notation in ("dipdir", "overturned_dip"):
+        return a % 360, b  # a dip > 90 is kept as it is
+    if notation == "rhr":  # a is the strike
+        return (a + 90) % 360, b
+    return (a + 180) % 360, 90 - b  # pole: a is the trend, b the plunge
 
 
 # %%
@@ -298,10 +292,11 @@ to_utm = pyproj.Transformer.from_crs("EPSG:4326", "EPSG:25832", always_xy=True)
 east0, north0 = to_utm.transform(site_lon, site_lat)
 east1, north1 = to_utm.transform(site_lon, site_lat + 0.001)
 north_in_grid = np.degrees(np.arctan2(east1 - east0, north1 - north0))
-print(f"Declination used: {DECLINATION:+.2f} deg (east)")
-print(f"Grid azimuth of true north: {north_in_grid:+.3f} deg")
-print(f"Grid convergence: {-north_in_grid:+.2f} deg "
-      f"(grid north is {'east' if north_in_grid < 0 else 'west'} of true north)")
+print(f"Declination used: {DECLINATION:+.2f} deg (east)",
+      f"Grid azimuth of true north: {north_in_grid:+.3f} deg",
+      f"Grid convergence: {-north_in_grid:+.2f} deg "
+      f"(grid north is {'east' if north_in_grid < 0 else 'west'} of true north)",
+      sep="\n")
 
 # %%
 # The sign is a common source of errors, so check it with numbers: a reading of 000 true, turned
@@ -312,8 +307,9 @@ grid_azimuth = np.radians((0.0 + north_in_grid) % 360)
 direction = np.array([np.sin(grid_azimuth), np.cos(grid_azimuth)])
 to_north_point = np.array([east1 - east0, north1 - north0])
 to_north_point /= np.linalg.norm(to_north_point)
-print("Direction of a 000 true reading in the grid:", direction.round(5))
-print("Direction of the projected northern point: ", to_north_point.round(5))
+print(f"Direction of a 000 true reading in the grid: {direction.round(5)}",
+      f"Direction of the projected northern point:  {to_north_point.round(5)}",
+      sep="\n")
 assert np.allclose(direction, to_north_point, atol=1e-6)
 
 planes["azimuth"] = (planes["azimuth_true"] + north_in_grid) % 360
@@ -343,8 +339,8 @@ def gradient(azimuth, dip, polarity):
                                 np.cos(d)])
 
 
-print("60 toward 090, polarity -1 :", gradient(90, 60, -1).round(3))
-print("120 toward 270, polarity +1:", gradient(270, 120, 1).round(3))
+print(f"60 toward 090, polarity -1 : {gradient(90, 60, -1).round(3)}",
+      f"120 toward 270, polarity +1: {gradient(270, 120, 1).round(3)}", sep="\n")
 
 # %%
 planes["polarity"] = np.where(planes["feature"] == "bedding_overturned", -1, 1)
@@ -403,16 +399,26 @@ bed_strike, bed_dip = true_plane(bedding)
 overturned = ((bedding["polarity"] == -1) | (bedding["dip"] > 90)).to_numpy()
 cleav_strike, cleav_dip = true_plane(cleavage)
 
+# %%
+# The girdle is fitted to all bedding poles, upright and overturned together.
+
+# %%
 girdle_strike, girdle_dip = (float(v) for v in mplstereonet.fit_girdle(
     bed_strike, bed_dip))
 axis_plunge, axis_bearing = (float(np.squeeze(v)) for v in
                              mplstereonet.pole2plunge_bearing(
                                  girdle_strike, girdle_dip))
-print(f"Girdle plane: strike {girdle_strike:.1f}, dip {girdle_dip:.1f}")
-print(
-    f"Fold axis from the pi-girdle: plunge {axis_plunge:.1f}, bearing {axis_bearing:.1f}")
+print(f"Girdle plane: strike {girdle_strike:.1f}, dip {girdle_dip:.1f}",
+      f"Fold axis from the pi-girdle: plunge {axis_plunge:.1f}, "
+      f"bearing {axis_bearing:.1f}", sep="\n")
 
 
+# %%
+# How close are the measured lineations to the fitted axis? Each line becomes a unit
+# vector, and the angle between two lines follows from the dot product, whichever way
+# the vectors point.
+
+# %%
 def line_vector(plunge, bearing):
     p, b = np.radians(plunge), np.radians(bearing)
     return np.array([np.cos(p) * np.sin(b), np.cos(p) * np.cos(b), -np.sin(p)])
@@ -421,8 +427,8 @@ def line_vector(plunge, bearing):
 axis = line_vector(axis_plunge, axis_bearing)
 angles = [np.degrees(np.arccos(abs(axis @ line_vector(p, t))))
           for p, t in zip(lineations["plunge"], lineations["trend"])]
-print("Angle between the fitted axis and each lineation (deg):", np.round(angles, 1))
-print(f"Mean: {np.mean(angles):.1f} deg")
+print(f"Angle between the fitted axis and each lineation (deg): {np.round(angles, 1)}",
+      f"Mean: {np.mean(angles):.1f} deg", sep="\n")
 
 # %%
 fig, ax = mplstereonet.subplots()
@@ -440,7 +446,9 @@ ax.line(axis_plunge, axis_bearing, marker="*", markersize=14,
 ax.grid()
 ax.annotate("N (grid)", (0.5, 1.0), xycoords="axes fraction", ha="center", va="bottom")
 ax.set_azimuth_ticks([])
+# sphinx_gallery_start_ignore
 ax.legend(loc="upper left", bbox_to_anchor=(1.05, 1.0))
+# sphinx_gallery_end_ignore
 
 # %%
 # The upright and overturned poles share one girdle, as they should on a single fold, and the
@@ -486,6 +494,11 @@ CONFIG = gp.data.GemPyEngineConfig(
 contacts = pd.read_csv(OUT / "contacts.csv")
 UNIT_COLORS = {"Upper": "#e5a03c", "Middle": "#a1c349"}
 
+# %%
+# Each unit becomes one element with its mapped contact points and, for now, no
+# orientations.
+
+# %%
 elements = [
     gp.data.StructuralElement(
         name=name,
@@ -498,6 +511,11 @@ elements = [
     for (name, color) in UNIT_COLORS.items()
     for g in [contacts[contacts["formation"] == name]]
 ]
+
+# %%
+# The two elements go into one group, and the model box covers the mapped area.
+
+# %%
 frame = gp.data.StructuralFrame(
     structural_groups=[
         gp.data.StructuralGroup(
@@ -509,8 +527,7 @@ frame = gp.data.StructuralFrame(
     color_gen=gp.data.ColorsGenerator(),
 )
 geo_model = gp.create_geomodel(
-    project_name="compass_readings",
-    extent=[0, 2000, 0, 2000, 0, 1000],
+    project_name="compass_readings", extent=[0, 2000, 0, 2000, 0, 1000],
     refinement=4,
     structural_frame=frame,
 )
@@ -529,10 +546,10 @@ gp.add_orientations(
 )
 grads = geo_model.orientations_copy.grads
 is_over = (bedding["polarity"] == -1) | (bedding["dip"] > 90)
-print("Stored gradients of the overturned readings (G_x, G_y, G_z):")
-print(np.round(grads[is_over.to_numpy()], 3))
-print("All have G_z < 0 (the younger side faces down):",
-      bool((grads[is_over.to_numpy(), 2] < 0).all()))
+print("Stored gradients of the overturned readings (G_x, G_y, G_z):",
+      np.round(grads[is_over.to_numpy()], 3),
+      "All have G_z < 0 (the younger side faces down): "
+      f"{bool((grads[is_over.to_numpy(), 2] < 0).all())}", sep="\n")
 
 # %%
 gp.compute_model(geo_model, CONFIG)

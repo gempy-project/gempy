@@ -48,6 +48,7 @@ import pyvista as pv
 # ``top``. Both faults are vertical, so that the map says everything.
 
 # %%
+
 # where the branch meets the main fault
 JUNCTION = np.array([1000., 1110.])
 # strike of the branch, to the north-east
@@ -93,12 +94,10 @@ plt.show()
 # sphinx_gallery_end_ignore
 
 # %%
-# Two helpers
-# -----------
-# ``build`` makes a model from fault points, one orientation per fault and the horizon
-# data. The ``offsets`` argument says which group each fault displaces. ``top_map``
-# reads the elevation of ``top`` from the computed model: it asks for the unit in a
-# column of points every 5 m and takes the height where the column leaves the basement.
+# Helpers
+# -------
+# The models are assembled from small pieces. The constants come first: they set the
+# map grid on which the results are read, 50 m columns sampled every 5 m in depth.
 
 # %%
 CELL = 50.
@@ -108,6 +107,11 @@ map_points = np.stack(np.meshgrid(map_x, map_x, map_z, indexing="ij"), axis=-1)
 engine_config = gp.data.GemPyEngineConfig(dtype="float64")
 
 
+# %%
+# ``element`` is a surface with its points and one orientation, and ``vertical_fault``
+# turns a map trace into a fault group.
+
+# %%
 def element(name, points, location, pole):
     """A surface with its points and one orientation."""
     return gp.data.StructuralElement(
@@ -119,32 +123,51 @@ def element(name, points, location, pole):
 
 
 def vertical_fault(name, map_trace, normal):
-    """A vertical fault group from (x, y) points of its trace and its horizontal normal."""
+    """A vertical fault group from trace points (x, y) and the horizontal normal."""
     points = [(px, py, pz) for px, py in map_trace for pz in (100., 500., 900.)]
     return gp.data.StructuralGroup(
         name=name, structural_relation=gp.data.StackRelationType.FAULT,
         elements=[element(name, points, points[1], (*normal, 0.))])
 
 
-def build(name, faults, top, offsets):
-    """Faults (youngest first) over one horizon. ``offsets`` is {fault: [groups it displaces]}."""
-    strata = gp.data.StructuralGroup(
+# %%
+# The faults cut one group of strata, which holds the horizon.
+
+# %%
+def horizon_group(top):
+    """The strata: the horizon ``top`` at the elevations of the boreholes."""
+    return gp.data.StructuralGroup(
         name="strata", structural_relation=gp.data.StackRelationType.ERODE,
         elements=[element("top", np.column_stack([x, y, top]), (100., 100., 600.),
                           (0., 0., 1.))])
-    groups = [*faults, strata]
+
+
+# %%
+# ``build`` puts the faults (youngest first) over one group with the horizon. Its
+# ``offsets`` argument says which groups each fault displaces, and becomes the matrix
+# ``fault_relations``: entry ``[i, j]`` is true when group ``i`` offsets group ``j``.
+
+# %%
+def build(name, faults, top, offsets):
+    """A model with ``offsets`` given as {fault name: [groups it displaces]}."""
+    groups = [*faults, horizon_group(top)]
     model = gp.create_geomodel(
         project_name=name, extent=[0, 2000, 0, 2000, 0, 1000], refinement=4,
         structural_frame=gp.data.StructuralFrame(
             structural_groups=groups, color_gen=gp.data.ColorsGenerator()))
     model.structural_frame.fault_relations = np.array(
-        [[
-            other.name in offsets.get(group.name, ()) for other in groups]
-            for group in groups])
+        [[other.name in offsets.get(group.name, ()) for other in groups]
+         for group in groups])
     gp.set_custom_grid(model.grid, map_points.reshape(-1, 3))
     return model
 
 
+# %%
+# ``top_map`` reads the elevation of ``top`` from a computed model. It asks for the
+# unit in a column of points every 5 m and takes the height where the column leaves
+# the basement.
+
+# %%
 def top_map(model):
     """Elevation of ``top`` on the map grid, as an array [x, y]."""
     ids = np.asarray(model.solutions.raw_arrays.custom).round().reshape(
@@ -188,10 +211,10 @@ gp.compute_model(model_try, engine_config=engine_config)
 # %%
 SHIFT = 1000.
 displaced_trace = [JUNCTION + SHIFT * ACROSS + d * ALONG for d in (-2200., -1300.)]
-print("displaced branch points (x, y):", np.round(displaced_trace).tolist())
 farthest = (np.array([1000., 0.]) - JUNCTION) @ ACROSS
-print(
-    f"south-east corner of the west block: {farthest:.0f} m from the branch, shift {SHIFT:.0f} m")
+print(f"displaced branch points (x, y): {np.round(displaced_trace).tolist()}",
+      f"south-east corner of the west block: {farthest:.0f} m from the branch, "
+      f"shift {SHIFT:.0f} m", sep="\n")
 
 model_fix = build(
     "branch_ends",
@@ -231,6 +254,11 @@ def rock_below(elevation, floor=250., step=5.):
     return grid.threshold(0.5, scalars="rock")
 
 
+# %%
+# Both blocks use the same colour range and camera, so any difference between them
+# comes from the model.
+
+# %%
 plotter = pv.Plotter(shape=(1, 2), border=False)
 for i, (elevation, title) in enumerate(((elevation_try, "Two ordinary faults"),
                                         (elevation_fix,
@@ -322,6 +350,11 @@ for fault in finite.values():
     slip = fault.calculate_slip(on_plane, pole)
     top_relay -= 150. * slip * (x > fault.center[0])
 
+# %%
+# Each fault gets its ellipse with ``set_finite_fault`` before the model is computed.
+# Both offset the strata, and neither offsets the other.
+
+# %%
 faults = [vertical_fault("second", [(1200., 1000.), (1200., 1600.)], pole[:2]),
           vertical_fault("first", [(800., 400.), (800., 1000.)], pole[:2])]
 model_relay = build("relay_ramp", faults, top_relay,

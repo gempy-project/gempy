@@ -280,10 +280,10 @@ weights = tz.reshape(1, -1) * rho
 kernel_xy = np.linalg.norm(centered_grid.kernel_grid_centers[:, :2], axis=1)
 outer = kernel_xy > radius[0] / 2
 
-print("check, matches sol.gravity:", np.allclose(weights.sum(axis=1), grav))
 outer_share = weights[:, outer].sum(axis=1) / weights.sum(axis=1)
-print(f"share from voxels more than {radius[0] / 2:.0f} m away laterally: "
-      f"{outer_share.min():.0%} to {outer_share.max():.0%}")
+print(f"check, matches sol.gravity: {np.allclose(weights.sum(axis=1), grav)}",
+      f"share from voxels more than {radius[0] / 2:.0f} m away laterally: "
+      f"{outer_share.min():.0%} to {outer_share.max():.0%}", sep="\n")
 
 # %%
 # For this model the outer voxels carry about a third of each value. This means the
@@ -315,8 +315,8 @@ all_voxels = centered_grid.values.reshape(len(devices), n_vox, 3)
 outside = ((all_voxels[..., 0] < extent[0, 0]) | (all_voxels[..., 0] > extent[0, 1]) |
            (all_voxels[..., 1] < extent[1, 0]) | (all_voxels[..., 1] > extent[1, 1]))
 outside_share = outside.mean(axis=1).reshape(grav_res, grav_res)
-print(
-    f"voxels outside the extent, per device: {outside_share.min():.0%} to {outside_share.max():.0%}")
+print(f"voxels outside the extent, per device: "
+      f"{outside_share.min():.0%} to {outside_share.max():.0%}")
 
 plt.figure()
 plt.imshow(outside_share, extent=gravity_extent, origin='lower')
