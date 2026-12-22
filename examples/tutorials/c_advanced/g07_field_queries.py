@@ -1,5 +1,5 @@
 """
-Querying fields without a new solve
+Querying Fields Without a New Solve
 ===================================
 
 After ``gp.compute_model`` the interpolation weights are known.

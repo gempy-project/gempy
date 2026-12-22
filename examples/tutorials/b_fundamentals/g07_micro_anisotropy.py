@@ -1,5 +1,5 @@
 """
-Micro-anisotropic surfaces
+Micro-Anisotropic Surfaces
 ==========================
 
 A drillhole can log a contact tens of meters away from the modeled surface. GemPy's
