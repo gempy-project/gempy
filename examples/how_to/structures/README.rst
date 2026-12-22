@@ -1,8 +1,8 @@
 Modelling geological structures
 -------------------------------
 
-How to build folds, units that pinch out, intrusions, dykes and sills, salt bodies, several
-unconformities, fault throw, fault networks and thrusts with GemPy's groups, relations and
+How to build folds, units that pinch out or change thickness, intrusions, dykes and sills,
+salt bodies, several unconformities, fault throw, fault networks and thrusts with GemPy's groups, relations and
 orientations, and where GemPy reaches its limits.
 
 .. container:: gp-section-meta
