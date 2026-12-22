@@ -221,7 +221,8 @@ def modify_orientations(geo_model: GeoModel, slice: Optional[Union[int, slice]] 
         Z (Union[float, np.ndarray]): Z coordinates of the orientations.
         azimuth (Union[float, np.ndarray]): Azimuth angles of the orientations.
         dip (Union[float, np.ndarray]): Dip angles of the orientations.
-        polarity (Union[float, np.ndarray]): Polarity values of the orientations.
+        polarity (Union[float, np.ndarray]): Polarity values of the orientations. Given alone, it multiplies the
+            stored vectors: ``polarity=-1`` flips them.
         G_x (Union[float, np.ndarray]): X component of the gradient vector.
         G_y (Union[float, np.ndarray]): Y component of the gradient vector.
         G_z (Union[float, np.ndarray]): Z component of the gradient vector.
@@ -233,6 +234,12 @@ def modify_orientations(geo_model: GeoModel, slice: Optional[Union[int, slice]] 
 
     Returns:
         StructuralFrame: The modified structural frame.
+
+    Note:
+        Only the gradient vector is stored, so angles that are not given are worked out from it. A vector that
+        points down is read as an overturned bed, with polarity -1 and a dip between 0 and 90. Changing the
+        azimuth or the dip then keeps the bed overturned. If you instead describe overturned beds with a dip
+        above 90 and polarity 1, pass azimuth, dip and polarity together.
     """
 
     orientations = geo_model.structural_frame.orientations_copy
@@ -251,43 +258,30 @@ def modify_orientations(geo_model: GeoModel, slice: Optional[Union[int, slice]] 
             raise ValueError(f"Length mismatch: Expected size {len(orientations.data[target_rows])} for field {key}, but got {len(value)}.")
         orientations.data[key][target_rows] = value
 
-    # Check if azimuth, dip, or polarity are provided
-    any_polar_fields = azimuth is not None or dip is not None or polarity is not None
-    all_polar_fields = azimuth is not None and dip is not None and polarity is not None
+    if azimuth is not None or dip is not None or polarity is not None:
+        rows = np.atleast_1d(np.arange(len(orientations.data))[target_rows])
+        prev_azimuth, prev_dip, prev_polarity = compute_adp_from_gradients(
+            orientations.data['G_x'][rows],
+            orientations.data['G_y'][rows],
+            orientations.data['G_z'][rows]
+        )
+        if azimuth is None and dip is not None:
+            # A dip above 90 already describes an overturned bed, with polarity 1 and the opposite azimuth
+            is_dip_over_90 = (np.asarray(dip) > 90) & (prev_polarity < 0)
+            prev_azimuth = np.where(is_dip_over_90, (prev_azimuth + 180) % 360, prev_azimuth)
+        if polarity is None and dip is not None:
+            prev_polarity = np.where(np.asarray(dip) > 90, 1, prev_polarity)
+        if azimuth is None and dip is None:
+            polarity = np.asarray(polarity) * prev_polarity  # Relative to the stored vector: -1 flips it
 
-    gradients: Optional[np.ndarray] = None
-    match (any_polar_fields, all_polar_fields):
-        case (True, True):
-            # All polar fields provided, convert to gradients
-            gradients = convert_orientation_to_pole_vector(
-                np.asarray(azimuth), np.asarray(dip), np.asarray(polarity)
-            )
-
-        case (True, False):
-            # Some polar fields missing, compute missing fields from gradients
-            prev_azimuth, prev_dip, prev_polarity = compute_adp_from_gradients(
-                np.atleast_1d(orientations.data['G_x'][target_rows]),
-                np.atleast_1d(orientations.data['G_y'][target_rows]),
-                np.atleast_1d(orientations.data['G_z'][target_rows]),
-            )
-            azimuth = np.asarray(azimuth) if azimuth is not None else prev_azimuth
-            dip = np.asarray(dip) if dip is not None else prev_dip
-            polarity = np.asarray(polarity) if polarity is not None else prev_polarity
-
-            gradients = convert_orientation_to_pole_vector(azimuth, dip, polarity)
-
-        case (_, _):
-            pass
-
-    if gradients is not None:
-        if isinstance(target_rows, (int, np.integer)):
-            orientations.data['G_x'][target_rows] = gradients[:, 0].item()
-            orientations.data['G_y'][target_rows] = gradients[:, 1].item()
-            orientations.data['G_z'][target_rows] = gradients[:, 2].item()
-        else:
-            orientations.data['G_x'][target_rows] = gradients[:, 0]
-            orientations.data['G_y'][target_rows] = gradients[:, 1]
-            orientations.data['G_z'][target_rows] = gradients[:, 2]
+        gradients = convert_orientation_to_pole_vector(
+            azimuth=np.broadcast_to(azimuth if azimuth is not None else prev_azimuth, rows.shape),
+            dip=np.broadcast_to(dip if dip is not None else prev_dip, rows.shape),
+            polarity=np.broadcast_to(polarity if polarity is not None else prev_polarity, rows.shape)
+        )
+        orientations.data['G_x'][rows] = gradients[:, 0]
+        orientations.data['G_y'][rows] = gradients[:, 1]
+        orientations.data['G_z'][rows] = gradients[:, 2]
 
     geo_model.orientations = orientations
     return geo_model.structural_frame
@@ -356,14 +350,14 @@ def convert_orientation_to_pole_vector(azimuth: Sequence[float], dip: Sequence[f
 
 
 def compute_adp_from_gradients(G_x: np.ndarray, G_y: np.ndarray, G_z: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    # Calculate polarity (here assumed to be 1 for all, but you can adapt if needed)
-    polarity = np.ones_like(G_x)
+    """Azimuth, dip (0 to 90) and polarity of gradient vectors of any length. Vectors that point down get polarity -1."""
+    polarity = np.where(G_z < 0, -1., 1.)
 
-    # Calculate dip
-    dip = np.rad2deg(np.nan_to_num(np.arccos(G_z / polarity)))
+    # Calculate dip. arctan2 does not need unit vectors
+    dip = np.rad2deg(np.arctan2(np.hypot(G_x, G_y), np.abs(G_z)))
 
     # Calculate azimuth
-    azimuth = np.rad2deg(np.nan_to_num(np.arctan2(G_x / polarity, G_y / polarity)))
+    azimuth = np.rad2deg(np.arctan2(G_x * polarity, G_y * polarity))
 
     # Shift values from [-pi, 0] to [pi,2*pi]
     azimuth[azimuth < 0] += 360
