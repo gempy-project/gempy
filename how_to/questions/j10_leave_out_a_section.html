@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Predict a Cross-Section You Left Out &#8212; GemPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../_static/styles/theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=241c9195" />
+  
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=bbd35c604f57c52de8e4"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4">
+
+    <script src="../../_static/documentation_options.js?v=a1254998"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'how_to/questions/j10_leave_out_a_section';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/gempy.js?v=f15e78af"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Maps, figures and hand-off" href="../outputs/index.html" />
+    <link rel="prev" title="CO2 Storage Screening: Closure and Spill Point" href="i09_co2_closure_and_spill_point.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.2.0a1.dev11+g9c0f4e665.d20261026" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../_static/gempy.png" class="logo__image only-light" alt="GemPy - Home"/>
+    <img src="../../_static/gempy_dark.png" class="logo__image only-dark pst-js-only" alt="GemPy - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../data/index.html">Getting your data in</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../data/a01_field_map.html">From a Field Map: Contacts and Strike/Dip</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/b02_gis_layers_to_gempy.html">From GIS Layers to GemPy: A Geological Map, Field Measurements and a DEM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/c03_map_contacts_on_a_dem.html">Map Contacts on a Real DEM: The Turner Syncline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/d04_compass_readings.html">Compass Readings to Orientations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/e05_check_data_before_computing.html">Check Your Data Before You Compute</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/f06_cross_sections_to_3d.html">Digitised Cross-Sections to 3D Points</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/g07_boreholes_with_pandas.html">Boreholes to a Model with pandas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/h08_formation_tops.html">Formation Tops from Wells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/i09_deviated_drillholes.html">Deviated Drillholes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/j10_horizons_from_other_software.html">Horizons from Other Software</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../structures/index.html">Modelling geological structures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../structures/a01_folds.html">Folds: From an Outcrop to an Overturned Limb</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/b02_units_that_stop.html">Units That Stop: Pinch-Outs, Channels, Lenses and Empty Space</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/c03_intrusions.html">Intrusions and Top Surfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/d04_dykes_sills_veins.html">Dykes, Sills and Veins: Thin Bodies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/e05_salt_diapirs.html">Salt Domes and Diapirs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/f06_unconformities.html">Several Unconformities in One Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/g07_fault_throw.html">Fault Throw</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/h08_fault_networks.html">Fault Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/i09_thrusts.html">Thrusts and Repeated Stratigraphy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/j10_units_that_change_thickness.html">Units That Change Thickness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/k11_detail_with_micro_points.html">Fine Detail with Micro Points</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Testing a model and asking it questions</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="a01_model_vs_geological_map.html">Check the Model Against the Geological Map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="b02_cross_validation_boreholes.html">Cross-Validation with Boreholes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c03_new_borehole_update.html">A New Borehole Arrives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="d04_gravity_profile.html">Testing an Interpretation Against a Gravity Profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="e05_plan_a_deviated_well.html">Plan a Well: Predicted Log and Depth to the Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="f06_monte_carlo_uncertainty.html">Uncertainty by Monte Carlo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="g07_fault_crossing_probability.html">Will the Well Cross the Fault?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="h08_tunnel_alignment.html">Ground Conditions Along a Tunnel Alignment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="i09_co2_closure_and_spill_point.html">CO2 Storage Screening: Closure and Spill Point</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Predict a Cross-Section You Left Out</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../outputs/index.html">Maps, figures and hand-off</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/a01_report_figures.html">Report-Quality Figures: Section and Map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/b02_structure_contour_maps.html">Structure-Contour, Depth and Isopach Maps as GeoTIFF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/c03_depth_slices_and_fences.html">Depth Slices and Fence Diagrams</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/d04_volumes_per_fault_block.html">Volumes per Unit and Fault Block</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/e05_export_formats.html">Exporting to Other Software</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/f06_thermal_properties.html">Thermal Properties per Unit and Export to a Heat-Flow Simulator</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">How-to guides</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Testing a model and asking it questions</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Predict a Cross-Section You Left Out</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-how-to-questions-j10-leave-out-a-section-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="predict-a-cross-section-you-left-out">
+<span id="sphx-glr-how-to-questions-j10-leave-out-a-section-py"></span><h1>Predict a Cross-Section You Left Out<a class="headerlink" href="#predict-a-cross-section-you-left-out" title="Link to this heading">#</a></h1>
+<p>A good fit does not mean a good prediction: test it with one of your own sections</p>
+<p>A model built from parallel cross-sections matches those sections, because it was built from
+them. What you want to know is how good it is <em>between</em> them. The test is simple: leave
+one section out, build the model from the others, and compare its prediction with the
+section you kept back. This page does it with three real sections of the Swiss Jura and uses
+the result to choose two settings.</p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm gp-requirements docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Requirements</div>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-success sd-bg-text-success">stable</span>
+<span class="sd-sphinx-override sd-badge sd-outline-secondary sd-text-secondary">runs in about 1 min on a CPU, faster on a GPU</span>
+<span class="sd-sphinx-override sd-badge sd-outline-secondary sd-text-secondary">maintained in core GemPy</span></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>gempy<span class="w"> </span>matplotlib<span class="w"> </span>pandas<span class="w"> </span>pooch<span class="w"> </span>pymupdf<span class="w"> </span>shapely
+git<span class="w"> </span>clone<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>https://github.com/gempy-project/gempy<span class="w"> </span>gempy-examples
+<span class="nb">export</span><span class="w"> </span><span class="nv">PYTHONPATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/gempy-examples/examples/helpers"</span>
+</pre></div>
+</div>
+<p class="sd-card-text"><strong>Beyond core GemPy:</strong> <code class="docutils literal notranslate"><span class="pre">swissjura3d</span></code> (reads the section sheets), <code class="docutils literal notranslate"><span class="pre">pymupdf</span></code> and
+<code class="docutils literal notranslate"><span class="pre">shapely</span></code> (used by it), <code class="docutils literal notranslate"><span class="pre">pooch</span></code> (downloads the sheets), <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>,
+<code class="docutils literal notranslate"><span class="pre">pandas</span></code>. <code class="docutils literal notranslate"><span class="pre">torch</span></code> is optional: the page uses a GPU when it finds one.</p>
+</div>
+</div>
+<div class="important admonition">
+<p class="admonition-title">Whose data and whose work this is</p>
+<p><strong>Data:</strong> swissJURA3D, © Federal Office of Topography swisstopo, downloaded from
+swisstopo when the page runs and used under the <a class="reference external" href="https://www.swisstopo.admin.ch/ogd-conditions">swisstopo terms of use</a>. The sections are interpretations,
+and the models on this page are not swisstopo products.</p>
+<p><strong>Method:</strong> the code that reads the sheets and the idea of leaving out Section 21 are
+Florian Wellmann’s, from the project <em>swissjura3d-gempy</em>.</p>
+</div>
+<div class="tip admonition">
+<p class="admonition-title">Before this page</p>
+<p><a class="reference internal" href="../../examples/real/Swiss_Jura.html#sphx-glr-examples-real-swiss-jura-py"><span class="std std-ref">Swiss Jura Fold-and-Thrust Belt, Switzerland</span></a> explains each step of the data preparation,
+which is only summarised here.</p>
+</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">json</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">urllib</span><span class="nn">.</span><span class="nn">request</span><span class="w"> </span><span class="kn">import</span> <span class="n">urlopen</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">pooch</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">shapely</span><span class="w"> </span><span class="kn">import</span> <span class="n">geometry</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">swissjura3d</span><span class="nn">.</span><span class="nn">faults</span><span class="w"> </span><span class="kn">import</span> <span class="n">group_faults</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">swissjura3d</span><span class="nn">.</span><span class="nn">pdfsection</span><span class="w"> </span><span class="kn">import</span> <span class="n">contacts</span><span class="p">,</span> <span class="n">parse_section</span><span class="p">,</span> <span class="n">sample_contact</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">gempy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gp</span><span class="w">
+</span></pre></div></div>
+<section id="three-sections-1-km-apart">
+<h2>Three sections, 1 km apart<a class="headerlink" href="#three-sections-1-km-apart" title="Link to this heading">#</a></h2>
+<p>Sections 20, 21 and 22 of swissJURA3D are parallel. We download them and read the
+drawings: contacts between nine units, and three thrusts. <code class="docutils literal notranslate"><span class="pre">s</span></code> is the distance along a
+section and <code class="docutils literal notranslate"><span class="pre">z</span></code> the elevation, both in metres.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">SERVICE</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">https://api3.geo.admin.ch/rest/services/api/MapServer/find</span><span class="s2">&quot;</span><span class="w">
+</span>           <span class="s2">&quot;</span><span class="s2">?layer=ch.swisstopo.geologie-swissjura3d_profile</span><span class="s2">&quot;</span><span class="w">
+</span>           <span class="s2">&quot;</span><span class="s2">&amp;searchField=profilnumm&amp;searchText=swissJURA3D</span><span class="s2">&quot;</span><span class="w">
+</span>           <span class="s2">&quot;</span><span class="s2">&amp;returnGeometry=true&amp;geometryFormat=geojson&amp;sr=2056</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="k">with</span> <span class="n">urlopen</span><span class="p">(</span><span class="n">SERVICE</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span> <span class="k">as</span> <span class="n">response</span><span class="p">:</span><span class="w">
+</span>    <span class="n">found</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">response</span><span class="p">)</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">results</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span><span class="n">index</span> <span class="o">=</span> <span class="p">{</span><span class="n">item</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">properties</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">profilnumm</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:</span><span class="p">]</span><span class="p">:</span> <span class="n">item</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">found</span><span class="p">}</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">SHA256</span> <span class="o">=</span> <span class="p">{</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">20</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">dfa881cf3010ccaaea9119c462eacba224baae527d3161821ee962953bcd43d0</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">21</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">54922248374489e00cab905aff35d7ee666af0eaf49d316ec8b8af8d3d5ce371</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">22</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">d21cc3b97c47d0b21a47f7c409564dfe38c8bcc409a8fce9fea02b947073919e</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span><span class="n">sheets</span> <span class="o">=</span> <span class="p">{</span><span class="n">number</span><span class="p">:</span> <span class="n">pooch</span><span class="o">.</span><span class="n">retrieve</span><span class="p">(</span><span class="n">index</span><span class="p">[</span><span class="n">number</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">properties</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">link_profi</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                                 <span class="n">known_hash</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">sha256:</span><span class="si">{</span><span class="n">digest</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>          <span class="k">for</span> <span class="n">number</span><span class="p">,</span> <span class="n">digest</span> <span class="ow">in</span> <span class="n">SHA256</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">sections</span> <span class="o">=</span> <span class="p">{</span><span class="p">}</span><span class="w">
+</span><span class="k">for</span> <span class="n">number</span><span class="p">,</span> <span class="n">pdf</span> <span class="ow">in</span> <span class="n">sheets</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">line</span> <span class="o">=</span> <span class="n">index</span><span class="p">[</span><span class="n">number</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">geometry</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">coordinates</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w">
+</span>    <span class="n">ends</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">line</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">line</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="n">sections</span><span class="p">[</span><span class="n">number</span><span class="p">]</span> <span class="o">=</span> <span class="n">parse_section</span><span class="p">(</span><span class="n">pdf</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Section_</span><span class="si">{</span><span class="n">number</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ends</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>The 17 formations of the legend become nine units. <code class="docutils literal notranslate"><span class="pre">drawn</span></code> holds a point every 100 m on
+every contact between two units, with the direction into the younger one.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">FORMATIONS_PER_UNIT</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Molasse</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Cretaceous</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Upper Malm</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Lower Malm</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span><span class="w">
+</span>                       <span class="s2">&quot;</span><span class="s2">Dogger</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Lias</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Keuper</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Muschelkalk</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span><span class="w">
+</span>                       <span class="s2">&quot;</span><span class="s2">Buntsandstein</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span><span class="w">
+</span><span class="n">units</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">FORMATIONS_PER_UNIT</span><span class="p">)</span><span class="w">
+</span><span class="n">legend</span> <span class="o">=</span> <span class="n">sections</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">21</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="w">
+</span><span class="n">formations</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">legend</span><span class="p">]</span><span class="w">
+</span><span class="n">unit_of</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">formations</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">units</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">FORMATIONS_PER_UNIT</span><span class="o">.</span><span class="n">values</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span><span class="k">for</span> <span class="n">number</span><span class="p">,</span> <span class="n">section</span> <span class="ow">in</span> <span class="n">sections</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">above</span><span class="p">,</span> <span class="n">below</span><span class="p">,</span> <span class="n">line</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">contacts</span><span class="p">(</span><span class="n">section</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="n">sample_contact</span><span class="p">(</span><span class="n">section</span><span class="p">,</span> <span class="n">above</span><span class="p">,</span> <span class="n">below</span><span class="p">,</span> <span class="n">line</span><span class="p">,</span> <span class="n">spacing</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="p">(</span><span class="n">number</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">unit_of</span><span class="p">[</span><span class="n">above</span><span class="p">]</span><span class="p">,</span> <span class="n">unit_of</span><span class="p">[</span><span class="n">below</span><span class="p">]</span><span class="p">,</span> <span class="o">*</span><span class="n">point</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">drawn</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">section</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">line</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">unit</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">unit_below</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>                                    <span class="s2">&quot;</span><span class="s2">s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">n_s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">n_z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">drawn</span> <span class="o">=</span> <span class="n">drawn</span><span class="p">[</span><span class="n">drawn</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">unit</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="n">drawn</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">unit_below</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">drawn</span><span class="p">)</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">points on the drawn contacts</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>7030 points on the drawn contacts
+</pre></div>
+</div>
+<p>The model gets fewer points: one every 500 m along each contact, and one dip for every
+3 km by 1 km.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">thin</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">spacing</span><span class="p">,</span> <span class="n">shortest</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Evenly spaced points along each line of a table.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">kept</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">points</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">section</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">line</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">steps</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">line</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">s</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">line</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w">
+</span>        <span class="n">along</span><span class="p">,</span> <span class="n">length</span> <span class="o">=</span> <span class="n">steps</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">steps</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>        <span class="k">if</span> <span class="n">length</span> <span class="o">&lt;</span> <span class="n">shortest</span><span class="p">:</span><span class="w">
+</span>            <span class="k">continue</span><span class="w">
+</span>        <span class="n">n</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">length</span> <span class="o">/</span> <span class="n">spacing</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>        <span class="n">targets</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">*</span> <span class="n">length</span> <span class="o">/</span> <span class="n">n</span><span class="w">
+</span>        <span class="n">kept</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">along</span> <span class="o">-</span> <span class="n">t</span><span class="p">)</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">targets</span><span class="p">]</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">kept</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">surface_points</span> <span class="o">=</span> <span class="n">thin</span><span class="p">(</span><span class="n">drawn</span><span class="p">,</span> <span class="n">spacing</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">shortest</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span><span class="w">
+</span><span class="n">cells</span> <span class="o">=</span> <span class="p">[</span><span class="n">surface_points</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">section</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">surface_points</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">s</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">/</span><span class="o">/</span> <span class="mi">3000</span><span class="p">,</span><span class="w">
+</span>         <span class="n">surface_points</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">/</span><span class="o">/</span> <span class="mi">1000</span><span class="p">]</span><span class="w">
+</span><span class="n">orientations</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span><span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">cell</span> <span class="ow">in</span> <span class="n">surface_points</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">cells</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">agreement</span> <span class="o">=</span> <span class="n">cell</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">n_s</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="n">cell</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">n_s</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="p">)</span> <span class="o">+</span> <span class="n">cell</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">n_z</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="n">cell</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">n_z</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="n">orientations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cell</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="p">[</span><span class="n">agreement</span><span class="o">.</span><span class="n">idxmax</span><span class="p">(</span><span class="p">)</span><span class="p">]</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">orientations</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">orientations</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>The three thrusts are prepared in the same way. <code class="docutils literal notranslate"><span class="pre">group_faults</span></code> finds which of the drawn
+lines belong to which thrust.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">folder</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">swissjura_</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">sections</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="p">(</span><span class="n">short</span><span class="p">,</span> <span class="o">*</span><span class="n">rest</span><span class="p">)</span> <span class="k">for</span> <span class="n">short</span><span class="p">,</span> <span class="n">rest</span> <span class="ow">in</span> <span class="n">sections</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">21</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">fault_names</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">abbr</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">name</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">kind</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="w">
+</span>    <span class="n">folder</span> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">fault_names.csv</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="k">for</span> <span class="n">number</span><span class="p">,</span> <span class="n">section</span> <span class="ow">in</span> <span class="n">sections</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span><span class="p">{</span><span class="s2">&quot;</span><span class="s2">geometry</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">geometry</span><span class="o">.</span><span class="n">mapping</span><span class="p">(</span><span class="n">fault</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">geom</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>              <span class="s2">&quot;</span><span class="s2">properties</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">kind</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">fault</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">id</span><span class="s2">&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">number</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>                             <span class="s2">&quot;</span><span class="s2">abbr</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">fault</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">abbr</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">fault_kind</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">fault</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">kind</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">}</span><span class="p">}</span><span class="w">
+</span>             <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">fault</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">section</span><span class="o">.</span><span class="n">faults</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span>    <span class="n">content</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">trace_lv95</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">section</span><span class="o">.</span><span class="n">georef</span><span class="o">.</span><span class="n">trace</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">features</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">lines</span><span class="p">}</span><span class="w">
+</span>    <span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">sections</span><span class="s2">&quot;</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">section</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">.geojson</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">content</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">THRUSTS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">MR</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">MT</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">MTr</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span><span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">chains</span> <span class="o">=</span> <span class="n">group_faults</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span><span class="w">
+</span><span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="p">(</span><span class="n">name</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:</span><span class="p">]</span><span class="p">,</span> <span class="n">chain</span><span class="o">.</span><span class="n">cid</span><span class="p">,</span> <span class="n">chain</span><span class="o">.</span><span class="n">group</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span><span class="w">
+</span>        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">found</span> <span class="ow">in</span> <span class="n">chains</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span> <span class="k">for</span> <span class="n">chain</span> <span class="ow">in</span> <span class="n">found</span> <span class="k">if</span> <span class="n">chain</span><span class="o">.</span><span class="n">group</span> <span class="ow">in</span> <span class="n">THRUSTS</span><span class="w">
+</span>        <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">z</span> <span class="ow">in</span> <span class="n">chain</span><span class="o">.</span><span class="n">s_z</span><span class="p">]</span><span class="w">
+</span><span class="n">faults</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">section</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">line</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">unit</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">add_poles</span><span class="p">(</span><span class="n">line</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Dip and upward normal of a fault line, in the plane of the section.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">ds</span> <span class="o">=</span> <span class="n">line</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">s</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="n">line</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">s</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w">
+</span>    <span class="n">dz</span> <span class="o">=</span> <span class="n">line</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="n">line</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w">
+</span>    <span class="n">length</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="n">dz</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">ds</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">line</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">n_s</span><span class="o">=</span><span class="o">-</span><span class="n">dz</span> <span class="o">/</span> <span class="n">length</span><span class="p">,</span> <span class="n">n_z</span><span class="o">=</span><span class="n">ds</span> <span class="o">/</span> <span class="n">length</span><span class="p">,</span><span class="w">
+</span>                       <span class="n">dip</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">dz</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">ds</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="n">faults</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="p">[</span><span class="n">add_poles</span><span class="p">(</span><span class="n">line</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">faults</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">line</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">deep_flat</span> <span class="o">=</span> <span class="p">(</span><span class="n">faults</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">unit</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;</span><span class="s2">MR</span><span class="s2">&quot;</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">faults</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mi">1700</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">faults</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">dip</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">15</span><span class="p">)</span><span class="w">
+</span><span class="n">faults</span> <span class="o">=</span> <span class="n">faults</span><span class="p">[</span><span class="o">~</span><span class="n">deep_flat</span><span class="p">]</span><span class="w">
+</span><span class="n">fault_points</span> <span class="o">=</span> <span class="n">thin</span><span class="p">(</span><span class="n">faults</span><span class="p">,</span> <span class="n">spacing</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">shortest</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span><span class="w">
+</span><span class="n">fault_orientations</span> <span class="o">=</span> <span class="n">thin</span><span class="p">(</span><span class="n">faults</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">spacing</span><span class="o">=</span><span class="mi">3000</span><span class="p">,</span> <span class="n">shortest</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>The last step of the preparation turns the map coordinates, so that <code class="docutils literal notranslate"><span class="pre">x</span></code> runs along the
+sections and <code class="docutils literal notranslate"><span class="pre">y</span></code> across them.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">main</span> <span class="o">=</span> <span class="n">sections</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">21</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">georef</span><span class="w">
+</span><span class="n">along</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">main</span><span class="o">.</span><span class="n">direction</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">(</span><span class="p">[</span><span class="n">along</span><span class="p">,</span> <span class="p">[</span><span class="o">-</span><span class="n">along</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">,</span> <span class="n">along</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">]</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">to_model</span><span class="p">(</span><span class="n">table</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Model coordinates (x, y, z) of the points of a table.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">xyz</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">table</span><span class="p">)</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">number</span><span class="p">,</span> <span class="n">section</span> <span class="ow">in</span> <span class="n">sections</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">here</span> <span class="o">=</span> <span class="p">(</span><span class="n">table</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">section</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">number</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>        <span class="n">east</span><span class="p">,</span> <span class="n">north</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="n">section</span><span class="o">.</span><span class="n">georef</span><span class="o">.</span><span class="n">sz_to_xyz</span><span class="p">(</span><span class="n">table</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">s</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="n">here</span><span class="p">]</span><span class="p">,</span> <span class="n">table</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="n">here</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>        <span class="n">xyz</span><span class="p">[</span><span class="n">here</span><span class="p">,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">(</span><span class="p">[</span><span class="n">east</span><span class="p">,</span> <span class="n">north</span><span class="p">]</span><span class="p">)</span> <span class="o">-</span> <span class="n">main</span><span class="o">.</span><span class="n">trace</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span> <span class="o">&#64;</span> <span class="n">axes</span><span class="w">
+</span>        <span class="n">xyz</span><span class="p">[</span><span class="n">here</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">z</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">xyz</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">pole_to_model</span><span class="p">(</span><span class="n">table</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Pole vectors of a table, from the plane of the section to model axes.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">direction</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="n">sections</span><span class="p">[</span><span class="n">number</span><span class="p">]</span><span class="o">.</span><span class="n">georef</span><span class="o">.</span><span class="n">direction</span> <span class="o">&#64;</span> <span class="n">axes</span><span class="w">
+</span>                          <span class="k">for</span> <span class="n">number</span> <span class="ow">in</span> <span class="n">table</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">section</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">(</span><span class="p">[</span><span class="n">direction</span> <span class="o">*</span> <span class="n">table</span><span class="p">[</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">n_s</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">table</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">n_z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+</section>
+<section id="a-model-from-any-set-of-sections">
+<h2>A model from any set of sections<a class="headerlink" href="#a-model-from-any-set-of-sections" title="Link to this heading">#</a></h2>
+<p>To leave a section out we need a function that builds the model from the sections we name.
+It also takes the two settings we want to test:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">reach</span></code>: the kernel range, the distance over which a point influences the model;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">even_scale</span></code>: GemPy scales the coordinates before it computes. By default it
+stretches the short side of a long, narrow box, and our box is 22 km long and
+less than 3 km wide. <code class="docutils literal notranslate"><span class="pre">update_transform</span></code> goes back to one scale for all directions.</p></li>
+</ul>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">try</span><span class="p">:</span><span class="w">
+</span>    <span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  <span class="c1"># optional: only used to find a GPU</span><span class="w">
+</span>    <span class="n">use_gpu</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span><span class="w">
+</span>    <span class="n">use_gpu</span> <span class="o">=</span> <span class="kc">False</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy_engine-config sphx-glr-backref-type-py-class reference internal" href="../../Modeling%20Classes/gempy.core.data.AvailableBackends.html#gempy.core.data.AvailableBackends" title="gempy_engine.config.AvailableBackends"><span class="n">backends</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy_engine-config sphx-glr-backref-type-py-class reference internal" href="../../Modeling%20Classes/gempy.core.data.AvailableBackends.html#gempy.core.data.AvailableBackends" title="gempy_engine.config.AvailableBackends"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">AvailableBackends</span></a><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">engine_config</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">GemPyEngineConfig</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">backend</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy_engine-config sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.AvailableBackends.html#gempy.core.data.AvailableBackends" title="gempy_engine.config.AvailableBackends"><span class="n">backends</span><span class="o">.</span><span class="n">PYTORCH</span></a> <span class="k">if</span> <span class="n">use_gpu</span> <span class="k">else</span> <a class="sphx-glr-backref-module-gempy_engine-config sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.AvailableBackends.html#gempy.core.data.AvailableBackends" title="gempy_engine.config.AvailableBackends"><span class="n">backends</span><span class="o">.</span><span class="n">numpy</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">use_gpu</span><span class="o">=</span><span class="n">use_gpu</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">float64</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">make_tables</span><span class="p">(</span><span class="n">numbers</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;GemPy tables with the points and dips of some of the sections.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">ids</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">THRUSTS</span> <span class="o">+</span> <span class="n">units</span><span class="p">[</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span>    <span class="n">points</span><span class="p">,</span> <span class="n">dips</span> <span class="o">=</span> <span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="p">[</span><span class="n">t</span><span class="p">[</span><span class="n">t</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">section</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">numbers</span><span class="p">)</span><span class="p">]</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">tables</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>                    <span class="k">for</span> <span class="n">tables</span> <span class="ow">in</span> <span class="p">(</span><span class="p">(</span><span class="n">fault_points</span><span class="p">,</span> <span class="n">surface_points</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                                   <span class="p">(</span><span class="n">fault_orientations</span><span class="p">,</span> <span class="n">orientations</span><span class="p">)</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span>    <span class="k">return</span> <span class="p">(</span><span class="n">to_model</span><span class="p">(</span><span class="n">points</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>            <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-method reference internal" href="../../Modeling%20Classes/gempy.core.data.SurfacePointsTable.html#gempy.core.data.SurfacePointsTable.from_arrays" title="gempy.core.data.SurfacePointsTable.from_arrays"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">SurfacePointsTable</span><span class="o">.</span><span class="n">from_arrays</span></a><span class="p">(</span><span class="w">
+</span>                <span class="o">*</span><span class="n">to_model</span><span class="p">(</span><span class="n">points</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="n">points</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">unit</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                <span class="n">name_id_map</span><span class="o">=</span><span class="n">ids</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>            <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-method reference internal" href="../../Modeling%20Classes/gempy.core.data.OrientationsTable.html#gempy.core.data.OrientationsTable.from_arrays" title="gempy.core.data.OrientationsTable.from_arrays"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">OrientationsTable</span><span class="o">.</span><span class="n">from_arrays</span></a><span class="p">(</span><span class="w">
+</span>                <span class="o">*</span><span class="n">to_model</span><span class="p">(</span><span class="n">dips</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="o">*</span><span class="n">pole_to_model</span><span class="p">(</span><span class="n">dips</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">,</span><span class="w">
+</span>                <span class="n">names</span><span class="o">=</span><span class="n">dips</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">unit</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span><span class="p">,</span> <span class="n">name_id_map</span><span class="o">=</span><span class="n">ids</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">numbers</span><span class="p">,</span> <span class="n">reach</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">even_scale</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;A model from some of the sections.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">xyz</span><span class="p">,</span> <span class="n">points</span><span class="p">,</span> <span class="n">dips</span> <span class="o">=</span> <span class="n">make_tables</span><span class="p">(</span><span class="n">numbers</span><span class="p">)</span><span class="w">
+</span>    <span class="n">box</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">(</span><span class="p">[</span><span class="n">xyz</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">-</span> <span class="mi">300</span><span class="p">,</span> <span class="n">xyz</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">300</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.create_geomodel.html#gempy.create_geomodel" title="gempy.create_geomodel"><span class="n">gp</span><span class="o">.</span><span class="n">create_geomodel</span></a><span class="p">(</span><span class="w">
+</span>        <span class="n">project_name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Leave one out</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">box</span><span class="p">,</span><span class="w">
+</span>        <span class="n">structural_frame</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-method reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame.from_data_tables" title="gempy.core.data.StructuralFrame.from_data_tables"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">StructuralFrame</span><span class="o">.</span><span class="n">from_data_tables</span></a><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">dips</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">set_groups</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">)</span><span class="w">
+</span>    <span class="k">if</span> <span class="n">even_scale</span><span class="p">:</span><span class="w">
+</span>        <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-method reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel.update_transform" title="gempy.core.data.GeoModel.update_transform"><span class="n">model</span><span class="o">.</span><span class="n">update_transform</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="n">options</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="o">.</span><span class="n">interpolation_options</span><span class="w">
+</span>    <span class="n">options</span><span class="o">.</span><span class="n">kernel_options</span><span class="o">.</span><span class="n">range</span> <span class="o">=</span> <span class="n">reach</span><span class="w">
+</span>    <span class="n">options</span><span class="o">.</span><span class="n">evaluation_options</span><span class="o">.</span><span class="n">mesh_extraction</span> <span class="o">=</span> <span class="kc">False</span><span class="w">
+</span>    <span class="n">options</span><span class="o">.</span><span class="n">evaluation_options</span><span class="o">.</span><span class="n">evaluation_chunk_size</span> <span class="o">=</span> <span class="mi">5_000_000</span><span class="w">
+</span>    <span class="k">return</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">set_groups</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Three thrusts that offset the cover, but not the layers below it.&quot;&quot;&quot;</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.map_stack_to_surfaces.html#gempy.map_stack_to_surfaces" title="gempy.map_stack_to_surfaces"><span class="n">gp</span><span class="o">.</span><span class="n">map_stack_to_surfaces</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="p">{</span><span class="w">
+</span>        <span class="o">*</span><span class="o">*</span><span class="p">{</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Thrust </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">THRUSTS</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">Cover</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">units</span><span class="p">[</span><span class="p">:</span><span class="mi">6</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Below detachment</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">units</span><span class="p">[</span><span class="mi">6</span><span class="p">:</span><span class="mi">8</span><span class="p">]</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.set_is_fault.html#gempy.set_is_fault" title="gempy.set_is_fault"><span class="n">gp</span><span class="o">.</span><span class="n">set_is_fault</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Thrust </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">THRUSTS</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="n">frame</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame" title="gempy.core.data.StructuralFrame"><span class="n">model</span><span class="o">.</span><span class="n">structural_frame</span></a><span class="w">
+</span>    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">THRUSTS</span><span class="p">:</span><span class="w">
+</span>        <span class="n">thrust</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">get_group_by_name</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Thrust </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>        <span class="n">thrust</span><span class="o">.</span><span class="n">fault_relations</span> <span class="o">=</span> <span class="p">[</span><span class="n">frame</span><span class="o">.</span><span class="n">get_group_by_name</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Cover</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span></pre></div></div>
+</section>
+<section id="the-score">
+<h2>The score<a class="headerlink" href="#the-score" title="Link to this heading">#</a></h2>
+<p>We need one number that means the same for the sections in the model and for the one left
+out. We take 500 points on the drawn contacts and ask the model for the unit 30 m to each
+side. The contact is <em>hit</em> if both are right. Hits are easy to read: 60% means that the
+model has six out of ten contacts in the right place, to within 30 m.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">number_of</span> <span class="o">=</span> <span class="p">{</span><span class="n">unit</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">unit</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">units</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">is_hit</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="n">contacts_</span><span class="p">,</span> <span class="n">distance</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;For each drawn contact: is the right unit on both sides?&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">step</span> <span class="o">=</span> <span class="n">distance</span> <span class="o">*</span> <span class="n">pole_to_model</span><span class="p">(</span><span class="n">contacts_</span><span class="p">)</span><span class="w">
+</span>    <span class="n">probes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">(</span><span class="p">[</span><span class="n">to_model</span><span class="p">(</span><span class="n">contacts_</span><span class="p">)</span> <span class="o">+</span> <span class="n">step</span><span class="p">,</span> <span class="n">to_model</span><span class="p">(</span><span class="n">contacts_</span><span class="p">)</span> <span class="o">-</span> <span class="n">step</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">rint</span><span class="p">(</span><span class="n">gp</span><span class="o">.</span><span class="n">compute_model_at</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="n">probes</span><span class="p">,</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">engine_config</span></a><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">above</span><span class="p">,</span> <span class="n">below</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">ids</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">THRUSTS</span><span class="p">)</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="p">(</span><span class="p">(</span><span class="n">above</span> <span class="o">==</span> <span class="n">contacts_</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">unit</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">number_of</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>            <span class="o">&amp;</span> <span class="p">(</span><span class="n">below</span> <span class="o">==</span> <span class="n">contacts_</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">unit_below</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">number_of</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">score</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="n">numbers</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Share of the contacts of some sections that the model hits, in %.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">on_these</span> <span class="o">=</span> <span class="n">drawn</span><span class="p">[</span><span class="n">drawn</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">section</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">numbers</span><span class="p">)</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">is_hit</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="n">on_these</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+</section>
+<section id="fit-and-prediction-do-not-agree">
+<h2>Fit and prediction do not agree<a class="headerlink" href="#fit-and-prediction-do-not-agree" title="Link to this heading">#</a></h2>
+<p>For each setting we make two models. The first uses all three sections and is
+checked on the same three: this is the <em>fit</em>. The second is built from Sections 20 and
+22 only and checked on Section 21, which it has never seen: this is the <em>prediction</em>.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">everything</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">20</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">21</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">22</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span><span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span><span class="k">for</span> <span class="n">even_scale</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">reach</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.35</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.7</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="p">{</span><span class="w">
+</span>            <span class="s2">&quot;</span><span class="s2">scale</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">even</span><span class="s2">&quot;</span> <span class="k">if</span> <span class="n">even_scale</span> <span class="k">else</span> <span class="s2">&quot;</span><span class="s2">stretched (default)</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>            <span class="s2">&quot;</span><span class="s2">kernel range</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">reach</span><span class="p">,</span><span class="w">
+</span>            <span class="s2">&quot;</span><span class="s2">fit</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">score</span><span class="p">(</span><span class="n">build</span><span class="p">(</span><span class="n">everything</span><span class="p">,</span> <span class="n">reach</span><span class="p">,</span> <span class="n">even_scale</span><span class="p">)</span><span class="p">,</span> <span class="n">everything</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>            <span class="s2">&quot;</span><span class="s2">prediction</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">score</span><span class="p">(</span><span class="n">build</span><span class="p">(</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">20</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">22</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">reach</span><span class="p">,</span> <span class="n">even_scale</span><span class="p">)</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">21</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="n">results</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">scale</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">kernel range</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">settings_figure</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_j10_leave_out_a_section_001.png" srcset="../../_images/sphx_glr_j10_leave_out_a_section_001.png" alt="Fit: sections in the model, Prediction: the section left out" class = "sphx-glr-single-img"/><div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">results</span><span class="o">.</span><span class="n">unstack</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">scale</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead tr th {
+        text-align: left;
+    }
+
+    .dataframe thead tr:last-of-type th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr>
+      <th></th>
+      <th colspan="2" halign="left">fit</th>
+      <th colspan="2" halign="left">prediction</th>
+    </tr>
+    <tr>
+      <th>scale</th>
+      <th>even</th>
+      <th>stretched (default)</th>
+      <th>even</th>
+      <th>stretched (default)</th>
+    </tr>
+    <tr>
+      <th>kernel range</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0.35</th>
+      <td>92</td>
+      <td>90</td>
+      <td>49</td>
+      <td>27</td>
+    </tr>
+    <tr>
+      <th>0.50</th>
+      <td>90</td>
+      <td>91</td>
+      <td>54</td>
+      <td>30</td>
+    </tr>
+    <tr>
+      <th>1.00</th>
+      <td>83</td>
+      <td>83</td>
+      <td>53</td>
+      <td>32</td>
+    </tr>
+    <tr>
+      <th>1.70</th>
+      <td>77</td>
+      <td>74</td>
+      <td>53</td>
+      <td>35</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The two pictures tell different stories.</p>
+<ul class="simple">
+<li><p><strong>Kernel range.</strong> A shorter range gives a better fit, from 76% up to 93% with even scale. The
+prediction does not follow: it stays near 50%. The shorter range only makes the
+model follow its own points more closely. If you looked at the fit alone, you would
+choose 0.35, the one with the worst prediction.</p></li>
+<li><p><strong>Scale.</strong> In the fit there is almost no difference between the two scales. In the
+prediction it is the setting that counts: 54% instead of 30% at a range of 0.5. The
+default scale moves the sections four times further apart, so the model between them
+gets little help from its neighbours.</p></li>
+</ul>
+<p>So we take the even scale, and a range of 0.5, which is good in both.</p>
+</section>
+<section id="which-section-to-leave-out">
+<h2>Which section to leave out<a class="headerlink" href="#which-section-to-leave-out" title="Link to this heading">#</a></h2>
+<p>Leaving out the middle section asks the model to interpolate. Leaving out one at the edge
+asks it to extrapolate, which is harder. We do both with the better settings.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">rows</span> <span class="o">=</span> <span class="p">{</span><span class="p">}</span><span class="w">
+</span><span class="k">for</span> <span class="n">left_out</span> <span class="ow">in</span> <span class="n">everything</span><span class="p">:</span><span class="w">
+</span>    <span class="n">others</span> <span class="o">=</span> <span class="p">[</span><span class="n">number</span> <span class="k">for</span> <span class="n">number</span> <span class="ow">in</span> <span class="n">everything</span> <span class="k">if</span> <span class="n">number</span> <span class="o">!=</span> <span class="n">left_out</span><span class="p">]</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a> <span class="o">=</span> <span class="n">build</span><span class="p">(</span><span class="n">others</span><span class="p">)</span><span class="w">
+</span>    <span class="n">rows</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Section </span><span class="si">{</span><span class="n">left_out</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">built from</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2"> and </span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">others</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                                   <span class="s2">&quot;</span><span class="s2">contacts hit (</span><span class="s2">%</span><span class="s2">)</span><span class="s2">&quot;</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">score</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="p">[</span><span class="n">left_out</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">rename_axis</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">left out</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>built from</th>
+      <th>contacts hit (%)</th>
+    </tr>
+    <tr>
+      <th>left out</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Section 20</th>
+      <td>21 and 22</td>
+      <td>43</td>
+    </tr>
+    <tr>
+      <th>Section 21</th>
+      <td>20 and 22</td>
+      <td>54</td>
+    </tr>
+    <tr>
+      <th>Section 22</th>
+      <td>20 and 21</td>
+      <td>38</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The two outer sections are predicted less well, although each is only 1 km from the
+nearest section in the model. Section 21 is just as close to its neighbours but has one on
+each side. Trust a model between your sections more than beyond the last one.</p>
+</section>
+<section id="look-at-the-misses">
+<h2>Look at the misses<a class="headerlink" href="#look-at-the-misses" title="Link to this heading">#</a></h2>
+<p>A score hides where the model is wrong. This is Section 21 again, predicted from its two
+neighbours.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">hidden</span> <span class="o">=</span> <span class="n">drawn</span><span class="p">[</span><span class="n">drawn</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">section</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;</span><span class="s2">21</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">prediction</span></a> <span class="o">=</span> <span class="n">build</span><span class="p">(</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">20</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">22</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">near</span> <span class="o">=</span> <span class="n">is_hit</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">prediction</span></a><span class="p">,</span> <span class="n">hidden</span><span class="p">,</span> <span class="n">distance</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span><span class="w">
+</span><span class="n">far</span> <span class="o">=</span> <span class="n">is_hit</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">prediction</span></a><span class="p">,</span> <span class="n">hidden</span><span class="p">,</span> <span class="n">distance</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">miss_figure</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_j10_leave_out_a_section_002.png" srcset="../../_images/sphx_glr_j10_leave_out_a_section_002.png" alt="Section 21 predicted from Sections 20 and 22 (contacts © swisstopo)" class = "sphx-glr-single-img"/><p>Blue contacts are right to within 30 m, yellow ones to within 100 m, and red ones are further
+off. Most of the prediction is close: 90% is blue or yellow. The red contacts are not
+spread evenly. They sit around the thrusts and in the tight folds above them, where the
+geology changes most from one section to the next. In the flat layers to the south-east and
+below the thrusts there are almost none.</p>
+<p>This picture tells you more than the score. It shows for which questions the model is good
+enough, and where another section or a well would help.</p>
+</section>
+<section id="in-your-own-project">
+<h2>In your own project<a class="headerlink" href="#in-your-own-project" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Leave out whole sections, not single points. The points next to a missing point on the same
+section give the answer away.</p></li>
+<li><p>Compare settings by the prediction, never by the fit alone.</p></li>
+<li><p>With many sections, leave out each one in turn. Three sections are enough to see a large
+effect, such as the scale here, but not to choose between 52% and 54%.</p></li>
+<li><p>For the final model, use all sections again, with the settings that predicted best.</p></li>
+</ul>
+</section>
+<section id="where-to-go-next">
+<h2>Where to go next<a class="headerlink" href="#where-to-go-next" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>The same test with wells instead of sections:
+<a class="reference internal" href="b02_cross_validation_boreholes.html#sphx-glr-how-to-questions-b02-cross-validation-boreholes-py"><span class="std std-ref">Cross-Validation with Boreholes</span></a>.</p></li>
+<li><p>A model that does better in this test, 66% instead of 54% on Section 21:
+<a class="reference internal" href="../structures/k11_detail_with_micro_points.html#sphx-glr-how-to-structures-k11-detail-with-micro-points-py"><span class="std std-ref">Fine Detail with Micro Points</span></a>.</p></li>
+<li><p>One cause of poor predictions, and what to do about it:
+<a class="reference internal" href="../structures/j10_units_that_change_thickness.html#sphx-glr-how-to-structures-j10-units-that-change-thickness-py"><span class="std std-ref">Units That Change Thickness</span></a>.</p></li>
+<li><p>Turn your own drawn sections into input:
+<a class="reference internal" href="../data/f06_cross_sections_to_3d.html#sphx-glr-how-to-data-f06-cross-sections-to-3d-py"><span class="std std-ref">Digitised Cross-Sections to 3D Points</span></a>.</p></li>
+</ul>
+<section id="built-with">
+<h3>Built with<a class="headerlink" href="#built-with" title="Link to this heading">#</a></h3>
+<p>The package versions this page was generated with.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">importlib</span><span class="nn">.</span><span class="nn">metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">PackageNotFoundError</span><span class="p">,</span> <span class="n">version</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">installed_version</span><span class="p">(</span><span class="n">package</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">try</span><span class="p">:</span><span class="w">
+</span>        <span class="k">return</span> <span class="n">version</span><span class="p">(</span><span class="n">package</span><span class="p">)</span><span class="w">
+</span>    <span class="k">except</span> <span class="n">PackageNotFoundError</span><span class="p">:</span><span class="w">
+</span>        <span class="k">return</span> <span class="s2">&quot;</span><span class="s2">not installed</span><span class="s2">&quot;</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="n">packages</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">gempy</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">gempy_engine</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">pandas</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">pooch</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">pymupdf</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">shapely</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">installed_version</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">packages</span><span class="p">}</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">version</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>gempy           not installed
+gempy_engine         2026.2.2
+pandas                  2.3.3
+pooch                   1.9.0
+pymupdf                   2.3
+shapely                 2.2.0
+Name: version, dtype: object
+</pre></div>
+</div>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 10.893 seconds)</p>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-how-to-questions-j10-leave-out-a-section-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/20e9c3715c4359e250097250fb0c5220/j10_leave_out_a_section.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">j10_leave_out_a_section.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/ec3f655ab693913c807d7afb12661914/j10_leave_out_a_section.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">j10_leave_out_a_section.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/7943b96a5357fe0cfe913a404b42a074/j10_leave_out_a_section.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">j10_leave_out_a_section.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="i09_co2_closure_and_spill_point.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">CO2 Storage Screening: Closure and Spill Point</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../outputs/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Maps, figures and hand-off</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#three-sections-1-km-apart">Three sections, 1 km apart</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-model-from-any-set-of-sections">A model from any set of sections</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-score">The score</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fit-and-prediction-do-not-agree">Fit and prediction do not agree</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-section-to-leave-out">Which section to leave out</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#look-at-the-misses">Look at the misses</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-your-own-project">In your own project</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-to-go-next">Where to go next</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#built-with">Built with</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+
+  <div class="sphx-glr-sidebar-component">
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-python-sidebar" title="j10_leave_out_a_section.py">
+          <a download href="../../_downloads/ec3f655ab693913c807d7afb12661914/j10_leave_out_a_section.py">
+            <i class="fa-solid fa-download"></i>
+            Download source code
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-jupyter-sidebar" title="j10_leave_out_a_section.ipynb">
+          <a download href="../../_downloads/20e9c3715c4359e250097250fb0c5220/j10_leave_out_a_section.ipynb">
+            <i class="fa-solid fa-download"></i>
+            Download Jupyter notebook
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-zip-sidebar" title="j10_leave_out_a_section.zip">
+          <a download href="../../_downloads/7943b96a5357fe0cfe913a404b42a074/j10_leave_out_a_section.zip">
+            <i class="fa-solid fa-download"></i>
+            Download zipped
+          </a>
+        </div>
+      
+    
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2017-2026, Gempy Developers.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

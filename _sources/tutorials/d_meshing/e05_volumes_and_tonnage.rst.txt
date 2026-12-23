@@ -819,12 +819,12 @@ model needs its own density, set as in the resource series.
         <tr>
           <th>3</th>
           <td>27</td>
-          <td>3.8</td>
+          <td>3.9</td>
         </tr>
         <tr>
           <th>4</th>
           <td>64</td>
-          <td>8.9</td>
+          <td>9.0</td>
         </tr>
       </tbody>
     </table>
@@ -1807,8 +1807,8 @@ One row per package:
         </tr>
         <tr>
           <th>gempy_engine</th>
-          <td>2026.2.1</td>
-          <td>2026.2.1</td>
+          <td>2026.2.2</td>
+          <td>2026.2.2</td>
           <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/gempy_engine</td>
         </tr>
         <tr>
@@ -1857,7 +1857,7 @@ One row per package:
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 21.577 seconds)
+   **Total running time of the script:** (0 minutes 21.852 seconds)
 
 
 .. _sphx_glr_download_tutorials_d_meshing_e05_volumes_and_tonnage.py:

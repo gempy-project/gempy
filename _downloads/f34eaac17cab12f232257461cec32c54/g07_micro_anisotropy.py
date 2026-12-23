@@ -867,6 +867,8 @@ plotter.show()
 # * Keep ``lz`` above the largest offset, or check sections for detached lenses.
 # * A support reaches every surface of its stack. Check the other contacts near it.
 # * Set ``align_to_macro=False`` for elongated supports with a mapped trend.
+# * :ref:`sphx_glr_how_to_structures_k11_detail_with_micro_points.py` does this with three
+#   sections of the Swiss Jura, and tests the result on data left out.
 # * The field evaluator and tools built on it refuse a corrected model
 #   (:ref:`sphx_glr_tutorials_d_meshing_d04_tetrahedral_volume_meshes.py`).
 

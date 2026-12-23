@@ -912,7 +912,7 @@ the projected data of the whole area would cover it.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f339d0550>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92ec7c8150>
 
 
 
@@ -962,7 +962,7 @@ GemPy names the unit it adds below the last element ``basement``; here that is t
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f338a8c90>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f92e4e26a50>
 
 
 
@@ -1017,7 +1017,7 @@ The package versions this page was generated with. The page uses recent GIS APIs
 
 
     gempy           not installed
-    gempy_engine         2026.2.1
+    gempy_engine         2026.2.2
     gempy_viewer         2026.0.5
     geopandas               1.2.1
     pyogrio                0.13.0
@@ -1031,7 +1031,7 @@ The package versions this page was generated with. The page uses recent GIS APIs
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 43.211 seconds)
+   **Total running time of the script:** (0 minutes 43.333 seconds)
 
 
 .. _sphx_glr_download_how_to_data_b02_gis_layers_to_gempy.py:

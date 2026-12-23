@@ -151,7 +151,7 @@ Plot the initial input data in the y direction, without computed results
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f338789d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92cbc23e50>
 
 
 
@@ -192,7 +192,7 @@ Plot the computed result in the x and y directions, with data
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f36317cd0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92cc0e9150>
 
 
 
@@ -243,14 +243,14 @@ Display the computed model in 3D
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f33788670>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f92ec30c830>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.011 seconds)
+   **Total running time of the script:** (0 minutes 2.132 seconds)
 
 
 .. _sphx_glr_download_examples_geometries_d04_pinchout.py:

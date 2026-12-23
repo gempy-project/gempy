@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:47.627** total execution time for 15 files **from tutorials/first_steps**:
+**00:48.916** total execution time for 15 files **from tutorials/first_steps**:
 
 .. container::
 
@@ -33,47 +33,47 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_tutorials_first_steps_h08_coordinates_and_extent.py` (``h08_coordinates_and_extent.py``)
-     - 00:11.007
+     - 00:11.078
      - 0.0
    * - :ref:`sphx_glr_tutorials_first_steps_k11_topography_from_dem.py` (``k11_topography_from_dem.py``)
-     - 00:10.523
+     - 00:10.738
      - 0.0
    * - :ref:`sphx_glr_tutorials_first_steps_j10_numbers_out.py` (``j10_numbers_out.py``)
-     - 00:06.039
+     - 00:06.165
      - 0.0
    * - :ref:`sphx_glr_tutorials_first_steps_f06_several_faults.py` (``f06_several_faults.py``)
-     - 00:03.077
-     - 0.0
-   * - :ref:`sphx_glr_tutorials_first_steps_i09_looking_at_results.py` (``i09_looking_at_results.py``)
-     - 00:02.629
+     - 00:03.169
      - 0.0
    * - :ref:`sphx_glr_tutorials_first_steps_n14_editing_a_model.py` (``n14_editing_a_model.py``)
-     - 00:02.498
+     - 00:02.672
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_first_steps_i09_looking_at_results.py` (``i09_looking_at_results.py``)
+     - 00:02.668
      - 0.0
    * - :ref:`sphx_glr_tutorials_first_steps_d04_how_groups_meet.py` (``d04_how_groups_meet.py``)
-     - 00:02.473
+     - 00:02.540
      - 0.0
    * - :ref:`sphx_glr_tutorials_first_steps_l12_when_the_model_looks_wrong.py` (``l12_when_the_model_looks_wrong.py``)
-     - 00:02.303
+     - 00:02.515
      - 0.0
    * - :ref:`sphx_glr_tutorials_first_steps_m13_interpolation_settings.py` (``m13_interpolation_settings.py``)
-     - 00:01.663
+     - 00:01.703
      - 0.0
    * - :ref:`sphx_glr_tutorials_first_steps_a00_how_gempy_works.py` (``a00_how_gempy_works.py``)
-     - 00:01.420
+     - 00:01.466
      - 0.0
    * - :ref:`sphx_glr_tutorials_first_steps_b02_points_and_orientations.py` (``b02_points_and_orientations.py``)
-     - 00:01.150
+     - 00:01.200
      - 0.0
    * - :ref:`sphx_glr_tutorials_first_steps_c03_stacking_layers.py` (``c03_stacking_layers.py``)
-     - 00:01.061
+     - 00:01.132
      - 0.0
    * - :ref:`sphx_glr_tutorials_first_steps_e05_adding_a_fault.py` (``e05_adding_a_fault.py``)
-     - 00:00.772
+     - 00:00.822
      - 0.0
    * - :ref:`sphx_glr_tutorials_first_steps_g07_your_own_data.py` (``g07_your_own_data.py``)
-     - 00:00.770
+     - 00:00.786
      - 0.0
    * - :ref:`sphx_glr_tutorials_first_steps_a01_first_model.py` (``a01_first_model.py``)
-     - 00:00.242
+     - 00:00.263
      - 0.0

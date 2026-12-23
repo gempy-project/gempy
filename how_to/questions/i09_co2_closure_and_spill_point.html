@@ -55,7 +55,7 @@
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Maps, figures and hand-off" href="../outputs/index.html" />
+    <link rel="next" title="Predict a Cross-Section You Left Out" href="j10_leave_out_a_section.html" />
     <link rel="prev" title="Ground Conditions Along a Tunnel Alignment" href="h08_tunnel_alignment.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -406,6 +406,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../structures/h08_fault_networks.html">Fault Networks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../structures/i09_thrusts.html">Thrusts and Repeated Stratigraphy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../structures/j10_units_that_change_thickness.html">Units That Change Thickness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/k11_detail_with_micro_points.html">Fine Detail with Micro Points</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Testing a model and asking it questions</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
@@ -418,6 +419,7 @@
 <li class="toctree-l2"><a class="reference internal" href="g07_fault_crossing_probability.html">Will the Well Cross the Fault?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="h08_tunnel_alignment.html">Ground Conditions Along a Tunnel Alignment</a></li>
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">CO2 Storage Screening: Closure and Spill Point</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j10_leave_out_a_section.html">Predict a Cross-Section You Left Out</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../outputs/index.html">Maps, figures and hand-off</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -528,8 +530,6 @@ Requirements</div>
 interpretation package: <code class="docutils literal notranslate"><span class="pre">horizon_picks.csv</span></code> (<code class="docutils literal notranslate"><span class="pre">X</span></code>, <code class="docutils literal notranslate"><span class="pre">Y</span></code>, <code class="docutils literal notranslate"><span class="pre">Z</span></code>, <code class="docutils literal notranslate"><span class="pre">formation</span></code>) and
 <code class="docutils literal notranslate"><span class="pre">dips.csv</span></code> (<code class="docutils literal notranslate"><span class="pre">X</span></code>, <code class="docutils literal notranslate"><span class="pre">Y</span></code>, <code class="docutils literal notranslate"><span class="pre">Z</span></code>, <code class="docutils literal notranslate"><span class="pre">azimuth</span></code>, <code class="docutils literal notranslate"><span class="pre">dip</span></code>, <code class="docutils literal notranslate"><span class="pre">polarity</span></code>, <code class="docutils literal notranslate"><span class="pre">formation</span></code>).
 The hidden cell below writes them into a temporary folder.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="w">
-</span></pre></div></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p><strong>The data are synthetic.</strong> A domal reservoir top
@@ -636,7 +636,7 @@ elevation: negative below sea level. The maps below show depth as <code class="d
 </span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">engine_config</span></a><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">engine_config</span></a><span class="p">)</span><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">compute_model took </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">(</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> s on the CPU</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>compute_model took 5.9 s on the CPU
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>compute_model took 6.1 s on the CPU
 </pre></div>
 </div>
 </section>
@@ -1204,8 +1204,6 @@ polygons: 1 | outline area: 7.58 km2 | closure area: 7.58 km2
 </pre></div>
 </div>
 <p>The outline polygon follows cell edges, so its area equals the cell count times the cell area.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="w">
-</span></pre></div></div>
 </section>
 <section id="built-with">
 <h2>Built with<a class="headerlink" href="#built-with" title="Link to this heading">#</a></h2>
@@ -1226,7 +1224,7 @@ polygons: 1 | outline area: 7.58 km2 | closure area: 7.58 km2
 </span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">installed_version</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">packages</span><span class="p">}</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">version</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>gempy           not installed
-gempy_engine         2026.2.1
+gempy_engine         2026.2.2
 numpy                2.6.0rc1
 scipy                  1.18.1
 pandas                  2.3.3
@@ -1259,7 +1257,7 @@ other formats is in <a class="reference internal" href="../outputs/e05_export_fo
 the surfaces are explained in <a class="reference internal" href="../../tutorials/d_meshing/b02_surface_meshes.html#sphx-glr-tutorials-d-meshing-b02-surface-meshes-py"><span class="std std-ref">Surface meshes by dual contouring</span></a>.
 A well-based view of the same inputs: <a class="reference internal" href="../data/g07_boreholes_with_pandas.html#sphx-glr-how-to-data-g07-boreholes-with-pandas-py"><span class="std std-ref">Boreholes to a Model with pandas</span></a>.</p></li>
 </ul>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 6.406 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 6.614 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-how-to-questions-i09-co2-closure-and-spill-point-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/9f272f23820d8bf396d624589532de68/i09_co2_closure_and_spill_point.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">i09_co2_closure_and_spill_point.ipynb</span></code></a></p>
@@ -1295,11 +1293,11 @@ A well-based view of the same inputs: <a class="reference internal" href="../dat
       </div>
     </a>
     <a class="right-next"
-       href="../outputs/index.html"
+       href="j10_leave_out_a_section.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Maps, figures and hand-off</p>
+        <p class="prev-next-title">Predict a Cross-Section You Left Out</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

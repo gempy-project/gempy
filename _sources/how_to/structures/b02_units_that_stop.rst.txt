@@ -267,7 +267,7 @@ tilted one.
 
  .. code-block:: none
 
-    pinch_out: computed in 3.6 s
+    pinch_out: computed in 4.1 s
 
 
 
@@ -472,7 +472,7 @@ of the model shows the intended geometry.
 
  .. code-block:: none
 
-    channel: computed in 6.3 s
+    channel: computed in 7.0 s
 
 
 
@@ -510,7 +510,7 @@ western edge of the model, far from the incision.
 
  .. code-block:: none
 
-    channel_330: computed in 6.4 s
+    channel_330: computed in 6.6 s
 
     shoulders at (m)
     345     0
@@ -800,7 +800,7 @@ For bodies that are thin compared with the spacing of the data, see
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 30.555 seconds)
+   **Total running time of the script:** (0 minutes 31.864 seconds)
 
 
 .. _sphx_glr_download_how_to_structures_b02_units_that_stop.py:

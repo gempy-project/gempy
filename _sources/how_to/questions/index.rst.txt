@@ -5,14 +5,14 @@
 Testing a model and asking it questions
 ---------------------------------------
 
-How far to trust a model (against the geological map, held-out boreholes, a gravity
-profile, a new well) and how to answer project questions with it: a planned well, a
-fault-crossing risk, a tunnel route, a CO2 trap.
+How far to trust a model (against the geological map, held-out boreholes or
+sections, a gravity profile, a new well) and how to answer project questions with it: a
+planned well, a fault-crossing risk, a tunnel route, a CO2 trap.
 
 .. container:: gp-section-meta
 
    **Needs:** core GemPy and, depending on the page, ``scipy``, ``pooch``, ``geopandas``,
-   ``shapely`` and ``rasterio``. ``torch`` is optional: some pages use a GPU when one is
+   ``shapely``, ``rasterio`` and ``pymupdf``. ``torch`` is optional: some pages use a GPU when one is
    available. Each page lists its own in a **Requirements** box.
 
 
@@ -180,6 +180,23 @@ fault-crossing risk, a tunnel route, a CO2 trap.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A good fit does not mean a good prediction: test it with one of your own sections">
+
+.. only:: html
+
+  .. image:: /how_to/questions/images/thumb/sphx_glr_j10_leave_out_a_section_thumb.png
+    :alt:
+
+  :doc:`/how_to/questions/j10_leave_out_a_section`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Predict a Cross-Section You Left Out</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -199,4 +216,5 @@ fault-crossing risk, a tunnel route, a CO2 trap.
    /how_to/questions/g07_fault_crossing_probability
    /how_to/questions/h08_tunnel_alignment
    /how_to/questions/i09_co2_closure_and_spill_point
+   /how_to/questions/j10_leave_out_a_section
 

@@ -407,6 +407,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../structures/h08_fault_networks.html">Fault Networks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../structures/i09_thrusts.html">Thrusts and Repeated Stratigraphy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../structures/j10_units_that_change_thickness.html">Units That Change Thickness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/k11_detail_with_micro_points.html">Fine Detail with Micro Points</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Testing a model and asking it questions</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
@@ -419,6 +420,7 @@
 <li class="toctree-l2"><a class="reference internal" href="g07_fault_crossing_probability.html">Will the Well Cross the Fault?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="h08_tunnel_alignment.html">Ground Conditions Along a Tunnel Alignment</a></li>
 <li class="toctree-l2"><a class="reference internal" href="i09_co2_closure_and_spill_point.html">CO2 Storage Screening: Closure and Spill Point</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j10_leave_out_a_section.html">Predict a Cross-Section You Left Out</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../outputs/index.html">Maps, figures and hand-off</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -576,7 +578,7 @@ dense grid (<code class="docutils literal notranslate"><span class="pre">resolut
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">show_data</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_f06_monte_carlo_uncertainty_001.png" srcset="../../_images/sphx_glr_f06_monte_carlo_uncertainty_001.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f33460e50&gt;
+<img src="../../_images/sphx_glr_f06_monte_carlo_uncertainty_001.png" srcset="../../_images/sphx_glr_f06_monte_carlo_uncertainty_001.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92e5a6c3d0&gt;
 </pre></div>
 </div>
 </section>
@@ -618,7 +620,7 @@ recompute it, so all realisations share one scaling.</p>
 </span>    <span class="n">lith_blocks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model_i</span></a><span class="o">.</span><span class="n">solutions</span><span class="o">.</span><span class="n">raw_arrays</span><span class="o">.</span><span class="n">lith_block</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">n_realisations</span><span class="si">}</span><span class="s2"> models in </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">(</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> s</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>40 models in 2.2 s
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>40 models in 2.7 s
 </pre></div>
 </div>
 <p>Stacked into one array, the results have one row per realisation and one column per
@@ -755,7 +757,7 @@ with NUTS, a gradient-based sampler (this needs the PyTorch backend).</p>
 <p>Two pages use these ideas on wells:
 <a class="reference internal" href="g07_fault_crossing_probability.html#sphx-glr-how-to-questions-g07-fault-crossing-probability-py"><span class="std std-ref">Will the Well Cross the Fault?</span></a> and
 <a class="reference internal" href="b02_cross_validation_boreholes.html#sphx-glr-how-to-questions-b02-cross-validation-boreholes-py"><span class="std std-ref">Cross-Validation with Boreholes</span></a>.</p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 2.758 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 3.189 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-how-to-questions-f06-monte-carlo-uncertainty-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/e7b7ecad574f8eb42181cb7220483207/f06_monte_carlo_uncertainty.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">f06_monte_carlo_uncertainty.ipynb</span></code></a></p>

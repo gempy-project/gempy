@@ -406,6 +406,7 @@
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Fault Networks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="i09_thrusts.html">Thrusts and Repeated Stratigraphy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="j10_units_that_change_thickness.html">Units That Change Thickness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="k11_detail_with_micro_points.html">Fine Detail with Micro Points</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../questions/index.html">Testing a model and asking it questions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -418,6 +419,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../questions/g07_fault_crossing_probability.html">Will the Well Cross the Fault?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../questions/h08_tunnel_alignment.html">Ground Conditions Along a Tunnel Alignment</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../questions/i09_co2_closure_and_spill_point.html">CO2 Storage Screening: Closure and Spill Point</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/j10_leave_out_a_section.html">Predict a Cross-Section You Left Out</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../outputs/index.html">Maps, figures and hand-off</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -864,9 +866,7 @@ Both offset the strata, and neither offsets the other.</p>
 <b>Solutions:</b> 4 Octree Levels, 3 DualContouringMeshes
 </div>
 <br />
-<br /><div class="highlight-Python notranslate"><div class="highlight"><pre><span class="w">
-</span></pre></div></div>
-<img src="../../_images/sphx_glr_h08_fault_networks_004.png" srcset="../../_images/sphx_glr_h08_fault_networks_004.png" alt="Relay ramp between two finite faults" class = "sphx-glr-single-img"/><p>Walk north along the ramp, between the two faults, and the horizon climbs from the low
+<br /><img src="../../_images/sphx_glr_h08_fault_networks_004.png" srcset="../../_images/sphx_glr_h08_fault_networks_004.png" alt="Relay ramp between two finite faults" class = "sphx-glr-single-img"/><p>Walk north along the ramp, between the two faults, and the horizon climbs from the low
 side to the high side:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">relay</span> <span class="o">=</span> <span class="n">top_map</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model_relay</span></a><span class="p">)</span><span class="w">
 </span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">{</span><span class="w">
@@ -971,7 +971,7 @@ fault. Ask for units on a custom grid instead, as <code class="docutils literal 
 <li><p><strong>Tips.</strong> The surface meshes of finite faults can show artefacts near the tips, see
 <a class="reference internal" href="../../tutorials/c_advanced/f06_finite_faults.html#sphx-glr-tutorials-c-advanced-f06-finite-faults-py"><span class="std std-ref">Finite Faults</span></a>.</p></li>
 </ul>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 9.280 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 9.402 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-how-to-structures-h08-fault-networks-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/5d4b1c8433f63917e5609de6170964a9/h08_fault_networks.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">h08_fault_networks.ipynb</span></code></a></p>

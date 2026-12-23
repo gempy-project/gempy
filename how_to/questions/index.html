@@ -56,7 +56,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Check the Model Against the Geological Map" href="a01_model_vs_geological_map.html" />
-    <link rel="prev" title="Units That Change Thickness" href="../structures/j10_units_that_change_thickness.html" />
+    <link rel="prev" title="Fine Detail with Micro Points" href="../structures/k11_detail_with_micro_points.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -402,6 +402,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../structures/h08_fault_networks.html">Fault Networks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../structures/i09_thrusts.html">Thrusts and Repeated Stratigraphy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../structures/j10_units_that_change_thickness.html">Units That Change Thickness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/k11_detail_with_micro_points.html">Fine Detail with Micro Points</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">Testing a model and asking it questions</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -414,6 +415,7 @@
 <li class="toctree-l2"><a class="reference internal" href="g07_fault_crossing_probability.html">Will the Well Cross the Fault?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="h08_tunnel_alignment.html">Ground Conditions Along a Tunnel Alignment</a></li>
 <li class="toctree-l2"><a class="reference internal" href="i09_co2_closure_and_spill_point.html">CO2 Storage Screening: Closure and Spill Point</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j10_leave_out_a_section.html">Predict a Cross-Section You Left Out</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../outputs/index.html">Maps, figures and hand-off</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -487,12 +489,12 @@
                   
   <section id="testing-a-model-and-asking-it-questions">
 <span id="sphx-glr-how-to-questions"></span><h1>Testing a model and asking it questions<a class="headerlink" href="#testing-a-model-and-asking-it-questions" title="Link to this heading">#</a></h1>
-<p>How far to trust a model (against the geological map, held-out boreholes, a gravity
-profile, a new well) and how to answer project questions with it: a planned well, a
-fault-crossing risk, a tunnel route, a CO2 trap.</p>
+<p>How far to trust a model (against the geological map, held-out boreholes or
+sections, a gravity profile, a new well) and how to answer project questions with it: a
+planned well, a fault-crossing risk, a tunnel route, a CO2 trap.</p>
 <div class="gp-section-meta docutils container">
 <p><strong>Needs:</strong> core GemPy and, depending on the page, <code class="docutils literal notranslate"><span class="pre">scipy</span></code>, <code class="docutils literal notranslate"><span class="pre">pooch</span></code>, <code class="docutils literal notranslate"><span class="pre">geopandas</span></code>,
-<code class="docutils literal notranslate"><span class="pre">shapely</span></code> and <code class="docutils literal notranslate"><span class="pre">rasterio</span></code>. <code class="docutils literal notranslate"><span class="pre">torch</span></code> is optional: some pages use a GPU when one is
+<code class="docutils literal notranslate"><span class="pre">shapely</span></code>, <code class="docutils literal notranslate"><span class="pre">rasterio</span></code> and <code class="docutils literal notranslate"><span class="pre">pymupdf</span></code>. <code class="docutils literal notranslate"><span class="pre">torch</span></code> is optional: some pages use a GPU when one is
 available. Each page lists its own in a <strong>Requirements</strong> box.</p>
 </div>
 <div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Where the 3D model and a mapped geology layer disagree, by how much, and in which direction"><img alt="" src="../../_images/sphx_glr_a01_model_vs_geological_map_thumb.png" />
@@ -522,6 +524,9 @@ available. Each page lists its own in a <strong>Requirements</strong> box.</p>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Depth to the top seal, structural closure and spill point of a saline aquifer, from horizon picks and well tops"><img alt="" src="../../_images/sphx_glr_i09_co2_closure_and_spill_point_thumb.png" />
 <p><a class="reference internal" href="i09_co2_closure_and_spill_point.html"><span class="doc">CO2 Storage Screening: Closure and Spill Point</span></a></p>
   <div class="sphx-glr-thumbnail-title">CO2 Storage Screening: Closure and Spill Point</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A good fit does not mean a good prediction: test it with one of your own sections"><img alt="" src="../../_images/sphx_glr_j10_leave_out_a_section_thumb.png" />
+<p><a class="reference internal" href="j10_leave_out_a_section.html"><span class="doc">Predict a Cross-Section You Left Out</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Predict a Cross-Section You Left Out</div>
 </div></div><div class="toctree-wrapper compound">
 </div>
 </section>
@@ -537,12 +542,12 @@ available. Each page lists its own in a <strong>Requirements</strong> box.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../structures/j10_units_that_change_thickness.html"
+       href="../structures/k11_detail_with_micro_points.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Units That Change Thickness</p>
+        <p class="prev-next-title">Fine Detail with Micro Points</p>
       </div>
     </a>
     <a class="right-next"

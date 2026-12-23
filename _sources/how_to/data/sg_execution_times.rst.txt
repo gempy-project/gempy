@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**02:05.419** total execution time for 10 files **from how_to/data**:
+**02:08.334** total execution time for 10 files **from how_to/data**:
 
 .. container::
 
@@ -33,32 +33,32 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_how_to_data_b02_gis_layers_to_gempy.py` (``b02_gis_layers_to_gempy.py``)
-     - 00:43.211
+     - 00:43.333
      - 0.0
    * - :ref:`sphx_glr_how_to_data_j10_horizons_from_other_software.py` (``j10_horizons_from_other_software.py``)
-     - 00:22.328
+     - 00:24.174
      - 0.0
    * - :ref:`sphx_glr_how_to_data_d04_compass_readings.py` (``d04_compass_readings.py``)
-     - 00:14.614
+     - 00:14.870
      - 0.0
    * - :ref:`sphx_glr_how_to_data_f06_cross_sections_to_3d.py` (``f06_cross_sections_to_3d.py``)
-     - 00:13.392
+     - 00:13.581
      - 0.0
    * - :ref:`sphx_glr_how_to_data_h08_formation_tops.py` (``h08_formation_tops.py``)
-     - 00:10.523
+     - 00:10.757
      - 0.0
    * - :ref:`sphx_glr_how_to_data_a01_field_map.py` (``a01_field_map.py``)
-     - 00:09.173
+     - 00:09.298
      - 0.0
    * - :ref:`sphx_glr_how_to_data_c03_map_contacts_on_a_dem.py` (``c03_map_contacts_on_a_dem.py``)
-     - 00:06.849
+     - 00:06.895
      - 0.0
    * - :ref:`sphx_glr_how_to_data_i09_deviated_drillholes.py` (``i09_deviated_drillholes.py``)
-     - 00:02.544
+     - 00:02.571
      - 0.0
    * - :ref:`sphx_glr_how_to_data_g07_boreholes_with_pandas.py` (``g07_boreholes_with_pandas.py``)
-     - 00:02.119
+     - 00:02.170
      - 0.0
    * - :ref:`sphx_glr_how_to_data_e05_check_data_before_computing.py` (``e05_check_data_before_computing.py``)
-     - 00:00.665
+     - 00:00.686
      - 0.0

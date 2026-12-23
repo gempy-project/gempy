@@ -804,7 +804,7 @@ each named section actually cuts through the model – a quick way to
 check the sections are positioned as intended before computing:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">gpv</span><span class="o">.</span><span class="n">plot_section_traces</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_d04_2d_visualization_001.png" srcset="../../_images/sphx_glr_d04_2d_visualization_001.png" alt="Cell Number: -1 Direction: z" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;function plot_section_traces at 0x7f200c8bbd70&gt;
+<img src="../../_images/sphx_glr_d04_2d_visualization_001.png" srcset="../../_images/sphx_glr_d04_2d_visualization_001.png" alt="Cell Number: -1 Direction: z" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;function plot_section_traces at 0x7f9408db3a00&gt;
 </pre></div>
 </div>
 </section>
@@ -833,7 +833,7 @@ the grid’s resolution) or the string <code class="docutils literal notranslate
 model:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="s1">y</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">cell_number</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="s1">mid</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">show_boundaries</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_d04_2d_visualization_002.png" srcset="../../_images/sphx_glr_d04_2d_visualization_002.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f541ae850&gt;
+<img src="../../_images/sphx_glr_d04_2d_visualization_002.png" srcset="../../_images/sphx_glr_d04_2d_visualization_002.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92fdda0d50&gt;
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">position</span></code> is usually more convenient than <code class="docutils literal notranslate"><span class="pre">cell_number</span></code>: it takes a
@@ -844,7 +844,7 @@ below cuts at the same place as <code class="docutils literal notranslate"><span
 the midpoint of this model’s 0-2000 extent), specified directly instead:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="s1">y</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="p">[</span><span class="mi">1000</span><span class="p">]</span><span class="p">,</span> <span class="n">show_boundaries</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_d04_2d_visualization_003.png" srcset="../../_images/sphx_glr_d04_2d_visualization_003.png" alt="Cell Number: 50 Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1ffb532ed0&gt;
+<img src="../../_images/sphx_glr_d04_2d_visualization_003.png" srcset="../../_images/sphx_glr_d04_2d_visualization_003.png" alt="Cell Number: 50 Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f93f76c9d50&gt;
 </pre></div>
 </div>
 <p>Passing <code class="docutils literal notranslate"><span class="pre">show_topography=True</span></code> overlays the section with its
@@ -861,7 +861,7 @@ rather than a single profile line:</p>
 </span>    <span class="n">show_boundaries</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="w">
 </span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_d04_2d_visualization_004.png" srcset="../../_images/sphx_glr_d04_2d_visualization_004.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f4df7a450&gt;
+<img src="../../_images/sphx_glr_d04_2d_visualization_004.png" srcset="../../_images/sphx_glr_d04_2d_visualization_004.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92fdda0d50&gt;
 </pre></div>
 </div>
 <section id="scalar-field">
@@ -886,7 +886,7 @@ so only the scalar field itself shows:</p>
 </span>    <span class="n">show_lith</span><span class="o">=</span><span class="kc">False</span><span class="w">
 </span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_d04_2d_visualization_005.png" srcset="../../_images/sphx_glr_d04_2d_visualization_005.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1ffb532ed0&gt;
+<img src="../../_images/sphx_glr_d04_2d_visualization_005.png" srcset="../../_images/sphx_glr_d04_2d_visualization_005.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92fdf194d0&gt;
 </pre></div>
 </div>
 </section>
@@ -903,7 +903,7 @@ lithology ends and the next begins – without the lithology fill:</p>
 </span>    <span class="n">show_boundaries</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
 </span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_d04_2d_visualization_006.png" srcset="../../_images/sphx_glr_d04_2d_visualization_006.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1fdff309d0&gt;
+<img src="../../_images/sphx_glr_d04_2d_visualization_006.png" srcset="../../_images/sphx_glr_d04_2d_visualization_006.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92fdda0d50&gt;
 </pre></div>
 </div>
 </section>
@@ -917,12 +917,12 @@ apply, just addressed via <code class="docutils literal notranslate"><span class
 <code class="docutils literal notranslate"><span class="pre">cell_number</span></code>/<code class="docutils literal notranslate"><span class="pre">position</span></code>:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">section_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="s1">section1</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">show_boundaries</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_d04_2d_visualization_007.png" srcset="../../_images/sphx_glr_d04_2d_visualization_007.png" alt="section1" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f5431f7d0&gt;
+<img src="../../_images/sphx_glr_d04_2d_visualization_007.png" srcset="../../_images/sphx_glr_d04_2d_visualization_007.png" alt="section1" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92fdfd7cd0&gt;
 </pre></div>
 </div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">section_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="s1">topography</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">show_boundaries</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_d04_2d_visualization_008.png" srcset="../../_images/sphx_glr_d04_2d_visualization_008.png" alt="Geological map" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f4de05fd0&gt;
+<img src="../../_images/sphx_glr_d04_2d_visualization_008.png" srcset="../../_images/sphx_glr_d04_2d_visualization_008.png" alt="Geological map" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92fdf05550&gt;
 </pre></div>
 </div>
 </section>
@@ -943,7 +943,7 @@ map, a plain orthogonal section, and that same cut as a scalar field:</p>
 </span>    <span class="n">show_scalar</span><span class="o">=</span><span class="p">[</span><span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">]</span><span class="w">
 </span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_d04_2d_visualization_009.png" srcset="../../_images/sphx_glr_d04_2d_visualization_009.png" alt="section1, Geological map, Cell Number: mid Direction: y, Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1fdffb59d0&gt;
+<img src="../../_images/sphx_glr_d04_2d_visualization_009.png" srcset="../../_images/sphx_glr_d04_2d_visualization_009.png" alt="section1, Geological map, Cell Number: mid Direction: y, Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92fdfd7cd0&gt;
 </pre></div>
 </div>
 </section>
@@ -953,7 +953,7 @@ map, a plain orthogonal section, and that same cut as a scalar field:</p>
 matplotlib’s <code class="docutils literal notranslate"><span class="pre">ax.set_aspect</span></code>:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">section_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="s1">section1</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">ve</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">show_boundaries</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_d04_2d_visualization_010.png" srcset="../../_images/sphx_glr_d04_2d_visualization_010.png" alt="section1" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f542b95d0&gt;
+<img src="../../_images/sphx_glr_d04_2d_visualization_010.png" srcset="../../_images/sphx_glr_d04_2d_visualization_010.png" alt="section1" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92fd70e750&gt;
 </pre></div>
 </div>
 </section>
@@ -1030,7 +1030,7 @@ section:</p>
 </span><span class="w">
 </span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_d04_2d_visualization_012.png" srcset="../../_images/sphx_glr_d04_2d_visualization_012.png" alt="section1" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 4.966 seconds)</p>
+<img src="../../_images/sphx_glr_d04_2d_visualization_012.png" srcset="../../_images/sphx_glr_d04_2d_visualization_012.png" alt="section1" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 5.003 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-tutorials-b-fundamentals-d04-2d-visualization-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/a8660195b6cdf8d590aa22f3a093ecdf/d04_2d_visualization.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">d04_2d_visualization.ipynb</span></code></a></p>

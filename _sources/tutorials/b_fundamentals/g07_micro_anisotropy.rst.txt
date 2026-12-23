@@ -248,7 +248,7 @@ views.
 
  .. code-block:: none
 
-    macro model: 1.32 s
+    macro model: 1.34 s
 
 
 
@@ -752,7 +752,7 @@ Now the corrected model, with meshes for the 3D view.
 
  .. code-block:: none
 
-    with the correction: 1.42 s
+    with the correction: 1.41 s
 
 
 
@@ -1130,7 +1130,7 @@ footprint and the run time.
           <td>161.4</td>
           <td>1</td>
           <td>8.3</td>
-          <td>0.77</td>
+          <td>0.70</td>
         </tr>
         <tr>
           <th>1</th>
@@ -1139,7 +1139,7 @@ footprint and the run time.
           <td>160.5</td>
           <td>1</td>
           <td>22.3</td>
-          <td>0.78</td>
+          <td>0.71</td>
         </tr>
         <tr>
           <th>2</th>
@@ -1148,7 +1148,7 @@ footprint and the run time.
           <td>160.2</td>
           <td>1</td>
           <td>34.0</td>
-          <td>0.79</td>
+          <td>0.70</td>
         </tr>
         <tr>
           <th>3</th>
@@ -1157,7 +1157,7 @@ footprint and the run time.
           <td>163.6</td>
           <td>1</td>
           <td>23.2</td>
-          <td>0.79</td>
+          <td>0.69</td>
         </tr>
         <tr>
           <th>4</th>
@@ -1166,7 +1166,7 @@ footprint and the run time.
           <td>160.5</td>
           <td>1</td>
           <td>22.3</td>
-          <td>0.73</td>
+          <td>0.69</td>
         </tr>
         <tr>
           <th>5</th>
@@ -1175,7 +1175,7 @@ footprint and the run time.
           <td>160.3</td>
           <td>1</td>
           <td>23.0</td>
-          <td>0.70</td>
+          <td>0.69</td>
         </tr>
         <tr>
           <th>6</th>
@@ -1193,7 +1193,7 @@ footprint and the run time.
           <td>160.5</td>
           <td>1</td>
           <td>22.3</td>
-          <td>0.70</td>
+          <td>0.74</td>
         </tr>
         <tr>
           <th>8</th>
@@ -1202,7 +1202,7 @@ footprint and the run time.
           <td>144.1</td>
           <td>1</td>
           <td>26.1</td>
-          <td>0.70</td>
+          <td>0.72</td>
         </tr>
         <tr>
           <th>9</th>
@@ -1211,7 +1211,7 @@ footprint and the run time.
           <td>163.0</td>
           <td>3</td>
           <td>11.2</td>
-          <td>0.70</td>
+          <td>0.71</td>
         </tr>
         <tr>
           <th>10</th>
@@ -1220,7 +1220,7 @@ footprint and the run time.
           <td>160.5</td>
           <td>1</td>
           <td>22.3</td>
-          <td>0.72</td>
+          <td>0.69</td>
         </tr>
         <tr>
           <th>11</th>
@@ -1229,7 +1229,7 @@ footprint and the run time.
           <td>160.1</td>
           <td>1</td>
           <td>23.6</td>
-          <td>0.70</td>
+          <td>0.69</td>
         </tr>
       </tbody>
     </table>
@@ -2115,7 +2115,7 @@ Choices made here
   are figure choices.
 * Unit volumes by counting regular-grid cells: steps of one 4000 m3 cell.
 
-.. GENERATED FROM PYTHON SOURCE LINES 864-872
+.. GENERATED FROM PYTHON SOURCE LINES 864-874
 
 With real data
 --------------
@@ -2123,10 +2123,12 @@ With real data
 * Keep ``lz`` above the largest offset, or check sections for detached lenses.
 * A support reaches every surface of its stack. Check the other contacts near it.
 * Set ``align_to_macro=False`` for elongated supports with a mapped trend.
+* :ref:`sphx_glr_how_to_structures_k11_detail_with_micro_points.py` does this with three
+  sections of the Swiss Jura, and tests the result on data left out.
 * The field evaluator and tools built on it refuse a corrected model
   (:ref:`sphx_glr_tutorials_d_meshing_d04_tetrahedral_volume_meshes.py`).
 
-.. GENERATED FROM PYTHON SOURCE LINES 874-881
+.. GENERATED FROM PYTHON SOURCE LINES 876-883
 
 Exercises
 ---------
@@ -2136,7 +2138,7 @@ Exercises
   does B add?
 * Plot every crossing of the ``lz`` = 20 m run in plan. How large is the lens?
 
-.. GENERATED FROM PYTHON SOURCE LINES 883-890
+.. GENERATED FROM PYTHON SOURCE LINES 885-892
 
 Built with
 ----------
@@ -2146,7 +2148,7 @@ shows the installed metadata (``importlib.metadata``) and the module actually
 imported (its ``__version__`` and folder); with editable installs the two can
 differ, and the imported one is the code that ran.
 
-.. GENERATED FROM PYTHON SOURCE LINES 892-911
+.. GENERATED FROM PYTHON SOURCE LINES 894-913
 
 .. code-block:: Python
 
@@ -2176,11 +2178,11 @@ differ, and the imported one is the code that ran.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 912-913
+.. GENERATED FROM PYTHON SOURCE LINES 914-915
 
 One row per package.
 
-.. GENERATED FROM PYTHON SOURCE LINES 915-917
+.. GENERATED FROM PYTHON SOURCE LINES 917-919
 
 .. code-block:: Python
 
@@ -2226,8 +2228,8 @@ One row per package.
         </tr>
         <tr>
           <th>gempy_engine</th>
-          <td>2026.2.1</td>
-          <td>2026.2.1</td>
+          <td>2026.2.2</td>
+          <td>2026.2.2</td>
           <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/gempy_engine</td>
         </tr>
         <tr>
@@ -2264,7 +2266,7 @@ One row per package.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 23.565 seconds)
+   **Total running time of the script:** (0 minutes 22.836 seconds)
 
 
 .. _sphx_glr_download_tutorials_b_fundamentals_g07_micro_anisotropy.py:

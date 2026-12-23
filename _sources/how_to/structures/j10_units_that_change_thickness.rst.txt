@@ -532,7 +532,7 @@ sandstone picks only in the western third of the area.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 254-269
+.. GENERATED FROM PYTHON SOURCE LINES 254-274
 
 Now one group is right: the base of the sandstone follows the shale below it. With two
 groups it goes its own way where the picks end and is hundreds of metres off. The
@@ -550,22 +550,29 @@ When to split
   makes the layers below right again and brings the error of the sandstone down from 775 m
   to 225 m. It does not replace the missing points.
 
-.. GENERATED FROM PYTHON SOURCE LINES 271-277
+Florian Wellmann uses the third way in a model of the Swiss Jura (*swissjura3d-gempy*).
+In our own test with three swisstopo sections, splitting the folded layers into groups in
+this way raised the share of contacts predicted within 30 m, on a section left out of the
+model, from 54% to 60%.
+
+.. GENERATED FROM PYTHON SOURCE LINES 276-284
 
 Where to go next
 ----------------
+* Choose between two models with data they have not seen:
+  :ref:`sphx_glr_how_to_questions_j10_leave_out_a_section.py`.
 * A unit that thins to nothing:
   :ref:`sphx_glr_how_to_structures_b02_units_that_stop.py`.
-* Check a model with data it has not seen:
-  :ref:`sphx_glr_how_to_questions_b02_cross_validation_boreholes.py`.
+* A real case with parallel sections:
+  :ref:`sphx_glr_examples_real_Swiss_Jura.py`.
 
-.. GENERATED FROM PYTHON SOURCE LINES 279-282
+.. GENERATED FROM PYTHON SOURCE LINES 286-289
 
 Built with
 ^^^^^^^^^^
 The package versions this page was generated with.
 
-.. GENERATED FROM PYTHON SOURCE LINES 284-296
+.. GENERATED FROM PYTHON SOURCE LINES 291-303
 
 .. code-block:: Python
 
@@ -591,7 +598,7 @@ The package versions this page was generated with.
 
 
     gempy           not installed
-    gempy_engine         2026.2.1
+    gempy_engine         2026.2.2
     matplotlib             3.11.2
     pandas                  2.3.3
     Name: version, dtype: object
@@ -601,7 +608,7 @@ The package versions this page was generated with.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 7.835 seconds)
+   **Total running time of the script:** (0 minutes 7.855 seconds)
 
 
 .. _sphx_glr_download_how_to_structures_j10_units_that_change_thickness.py:

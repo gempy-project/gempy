@@ -605,7 +605,7 @@ order the formations (stratigraphic pile).</p>
 <br />
 <br /><div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">cell_number</span><span class="o">=</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_d04_topology_001.png" srcset="../../_images/sphx_glr_d04_topology_001.png" alt="Cell Number: 5 Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f4df48a50&gt;
+<img src="../../_images/sphx_glr_d04_topology_001.png" srcset="../../_images/sphx_glr_d04_topology_001.png" alt="Cell Number: 5 Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92f42592d0&gt;
 </pre></div>
 </div>
 </section>
@@ -726,7 +726,7 @@ id’s:</p>
 </span></pre></div></div>
 <img src="../../_images/sphx_glr_d04_topology_005.png" srcset="../../_images/sphx_glr_d04_topology_005.png" alt="Cell Number: 5 Direction: y" class = "sphx-glr-single-img"/><div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">dedges</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>{('2_0', '3_0'), ('5_0', '6_0'), ('5_1', '6_1'), ('4_0', '5_1'), ('5_0', '6_1'), ('3_1', '4_1'), ('2_0', '2_1'), ('2_1', '3_1'), ('3_0', '5_1'), ('4_0', '5_0'), ('2_0', '3_1'), ('2_0', '4_1'), ('3_0', '4_0'), ('6_0', '6_1'), ('4_0', '6_1'), ('4_1', '5_1'), ('3_0', '4_1')}
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>{('3_0', '4_1'), ('3_0', '4_0'), ('3_0', '5_1'), ('5_1', '6_1'), ('2_0', '3_0'), ('4_0', '5_0'), ('4_0', '6_1'), ('2_0', '3_1'), ('6_0', '6_1'), ('3_1', '4_1'), ('4_1', '5_1'), ('2_1', '3_1'), ('4_0', '5_1'), ('5_0', '6_1'), ('2_0', '4_1'), ('2_0', '2_1'), ('5_0', '6_0')}
 </pre></div>
 </div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">dcentroids</span><span class="w">
@@ -749,7 +749,7 @@ use of the detailed labeling and the <code class="docutils literal notranslate">
 (id 5) on the left side of the fault (fault id 1):</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">tp</span><span class="o">.</span><span class="n">get_adjacencies</span><span class="p">(</span><span class="n">dedges</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">5_1</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>{'4_1', '3_0', '4_0', '6_1'}
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>{'4_0', '4_1', '6_1', '3_0'}
 </pre></div>
 </div>
 </section>
@@ -774,7 +774,7 @@ independently of core GemPy, so compare these against your own environment.</p>
 </span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">installed_version</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">packages</span><span class="p">}</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">version</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>gempy            not installed
-gempy_engine          2026.2.1
+gempy_engine          2026.2.2
 gempy_plugins         2026.2.0
 gempy_viewer          2026.0.5
 matplotlib              3.11.2

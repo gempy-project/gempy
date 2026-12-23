@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**01:36.610** total execution time for 5 files **from tutorials/d_meshing**:
+**01:37.415** total execution time for 5 files **from tutorials/d_meshing**:
 
 .. container::
 
@@ -32,18 +32,18 @@ Computation times
    * - Example
      - Time
      - Mem (MB)
-   * - :ref:`sphx_glr_tutorials_d_meshing_b02_surface_meshes.py` (``b02_surface_meshes.py``)
-     - 00:25.452
-     - 0.0
    * - :ref:`sphx_glr_tutorials_d_meshing_d04_tetrahedral_volume_meshes.py` (``d04_tetrahedral_volume_meshes.py``)
-     - 00:25.346
+     - 00:25.675
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_d_meshing_b02_surface_meshes.py` (``b02_surface_meshes.py``)
+     - 00:25.593
      - 0.0
    * - :ref:`sphx_glr_tutorials_d_meshing_e05_volumes_and_tonnage.py` (``e05_volumes_and_tonnage.py``)
-     - 00:21.577
+     - 00:21.852
      - 0.0
    * - :ref:`sphx_glr_tutorials_d_meshing_a01_octrees.py` (``a01_octrees.py``)
-     - 00:13.948
+     - 00:13.931
      - 0.0
    * - :ref:`sphx_glr_tutorials_d_meshing_c03_watertight_and_joint_meshes.py` (``c03_watertight_and_joint_meshes.py``)
-     - 00:10.288
+     - 00:10.364
      - 0.0

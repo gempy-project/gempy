@@ -406,6 +406,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../structures/h08_fault_networks.html">Fault Networks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../structures/i09_thrusts.html">Thrusts and Repeated Stratigraphy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../structures/j10_units_that_change_thickness.html">Units That Change Thickness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/k11_detail_with_micro_points.html">Fine Detail with Micro Points</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../questions/index.html">Testing a model and asking it questions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -418,6 +419,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../questions/g07_fault_crossing_probability.html">Will the Well Cross the Fault?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../questions/h08_tunnel_alignment.html">Ground Conditions Along a Tunnel Alignment</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../questions/i09_co2_closure_and_spill_point.html">CO2 Storage Screening: Closure and Spill Point</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/j10_leave_out_a_section.html">Predict a Cross-Section You Left Out</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../outputs/index.html">Maps, figures and hand-off</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -554,8 +556,6 @@ the units dip 35 degrees to the east (toward azimuth 090), so the holes are dril
 against the dip and cut the beds at nearly right angles. The data are generated into three CSV files in a temporary
 folder, not in the source tree. Only the files matter for the rest of the page. The
 ground truth is not used below.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="w">
-</span></pre></div></div>
 <p>The collar table has the hole name and the x, y, z of the mouth. The survey table
 has a row per survey station: the depth along the hole (measured depth, not vertical
 depth), the azimuth (degrees clockwise from north) and the <strong>dip</strong>, which is
@@ -1705,7 +1705,7 @@ compare these against your own environment.</p>
 </span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">installed_version</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">packages</span><span class="p">}</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">version</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>gempy                not installed
-gempy_engine              2026.2.1
+gempy_engine              2026.2.2
 gempy_viewer              2026.0.5
 subsurface-terra    2026.2.6.post1
 wellpathpy                   0.5.2
@@ -1714,7 +1714,7 @@ pyvista                     0.49.3
 Name: version, dtype: object
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 2.544 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 2.571 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-how-to-data-i09-deviated-drillholes-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/6f60b645022dae28c4a2733a41ab95ca/i09_deviated_drillholes.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">i09_deviated_drillholes.ipynb</span></code></a></p>

@@ -5,12 +5,14 @@
 Real Case Studies
 -----------------
 
-Models built from real datasets: sedimentary basins, a greenstone belt, karst terrain
-and geomodeling benchmarks from France, Spain and Australia.
+Models built from real datasets: sedimentary basins, a fold-and-thrust belt, a greenstone
+belt, karst terrain and geomodeling benchmarks from France, Spain, Switzerland and
+Australia.
 
 .. container:: gp-section-meta
 
-   **Needs:** core GemPy; each page downloads its data on first run.
+   **Needs:** core GemPy; each page downloads its data on first run. The Swiss Jura page
+   also needs ``pymupdf`` and the ``swissjura3d`` code.
 
 
 .. raw:: html
@@ -126,6 +128,23 @@ and geomodeling benchmarks from France, Spain and Australia.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Three published cross-sections of the Jura mountains, turned into a 3D model">
+
+.. only:: html
+
+  .. image:: /examples/real/images/thumb/sphx_glr_Swiss_Jura_thumb.png
+    :alt:
+
+  :doc:`/examples/real/Swiss_Jura`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Swiss Jura Fold-and-Thrust Belt, Switzerland</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -142,4 +161,5 @@ and geomodeling benchmarks from France, Spain and Australia.
    /examples/real/Hecho
    /examples/real/Moureze
    /examples/real/Perth_basin
+   /examples/real/Swiss_Jura
 

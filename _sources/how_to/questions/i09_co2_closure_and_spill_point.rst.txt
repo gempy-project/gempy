@@ -221,7 +221,7 @@ elevation: negative below sea level. The maps below show depth as ``-z``.
 
  .. code-block:: none
 
-    compute_model took 5.9 s on the CPU
+    compute_model took 6.1 s on the CPU
 
 
 
@@ -1241,7 +1241,7 @@ The GeoTIFF and GeoPackage output depends on the versions of ``rasterio``, GDAL 
 
 
     gempy           not installed
-    gempy_engine         2026.2.1
+    gempy_engine         2026.2.2
     numpy                2.6.0rc1
     scipy                  1.18.1
     pandas                  2.3.3
@@ -1278,7 +1278,7 @@ Pitfalls
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 6.406 seconds)
+   **Total running time of the script:** (0 minutes 6.614 seconds)
 
 
 .. _sphx_glr_download_how_to_questions_i09_co2_closure_and_spill_point.py:

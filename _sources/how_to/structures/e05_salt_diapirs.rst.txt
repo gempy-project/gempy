@@ -530,7 +530,7 @@ First the salt and the two strata, without cover. The group order is
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f2f33b050>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92e5280b50>
 
 
 
@@ -626,7 +626,7 @@ resolution shows in the staircase edges.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f4c254cd0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92d710f750>
 
 
 
@@ -663,7 +663,7 @@ the cap off.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f2e7d5e50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92ec4661d0>
 
 
 
@@ -704,7 +704,7 @@ drape is in the picks.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f36baa250>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92e4900850>
 
 
 
@@ -954,7 +954,7 @@ narrow stem, surrounded by a ring of ``s2`` where the dragged base of ``s1`` has
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f2e7d5e50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92ec38d250>
 
 
 
@@ -979,7 +979,7 @@ narrow stem, surrounded by a ring of ``s2`` where the dragged base of ``s1`` has
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f35f15350>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92e4d58050>
 
 
 
@@ -1004,7 +1004,7 @@ narrow stem, surrounded by a ring of ``s2`` where the dragged base of ``s1`` has
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f33920150>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92ec38d250>
 
 
 
@@ -1125,7 +1125,7 @@ The package versions this page was generated with.
 
 
     gempy           not installed
-    gempy_engine         2026.2.1
+    gempy_engine         2026.2.2
     gempy_viewer         2026.0.5
     pandas                  2.3.3
     pyvista                0.49.3
@@ -1137,7 +1137,7 @@ The package versions this page was generated with.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 16.175 seconds)
+   **Total running time of the script:** (0 minutes 16.331 seconds)
 
 
 .. _sphx_glr_download_how_to_structures_e05_salt_diapirs.py:

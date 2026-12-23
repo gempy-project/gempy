@@ -762,7 +762,7 @@ first row is the ``CHOICES`` ratio; the others use the stronger ratio.
           <td>0.045</td>
           <td>0.027</td>
           <td>60355.0</td>
-          <td>13.881</td>
+          <td>13.877</td>
         </tr>
         <tr>
           <th rowspan="5" valign="top">6.0</th>
@@ -770,35 +770,35 @@ first row is the ``CHOICES`` ratio; the others use the stronger ratio.
           <td>2.317</td>
           <td>0.635</td>
           <td>4981.0</td>
-          <td>1.188</td>
+          <td>1.187</td>
         </tr>
         <tr>
           <th>18-connected, radius 1</th>
           <td>0.845</td>
           <td>0.334</td>
           <td>13731.0</td>
-          <td>2.746</td>
+          <td>2.703</td>
         </tr>
         <tr>
           <th>26-connected, radius 1</th>
           <td>0.765</td>
           <td>0.304</td>
           <td>18843.0</td>
-          <td>3.794</td>
+          <td>3.814</td>
         </tr>
         <tr>
           <th>26-connected, radius 2</th>
           <td>0.123</td>
           <td>0.055</td>
           <td>60355.0</td>
-          <td>13.547</td>
+          <td>13.735</td>
         </tr>
         <tr>
           <th>26-connected, radius 3</th>
           <td>0.043</td>
           <td>0.022</td>
           <td>144011.0</td>
-          <td>43.323</td>
+          <td>44.441</td>
         </tr>
       </tbody>
     </table>
@@ -990,27 +990,27 @@ run time and the P90 error of the finite covariance.
         <tr>
           <th>16</th>
           <td>0.363</td>
-          <td>0.013</td>
+          <td>0.011</td>
         </tr>
         <tr>
           <th>64</th>
           <td>0.173</td>
-          <td>0.017</td>
+          <td>0.015</td>
         </tr>
         <tr>
           <th>256</th>
           <td>0.069</td>
-          <td>0.023</td>
+          <td>0.027</td>
         </tr>
         <tr>
           <th>1024</th>
           <td>0.047</td>
-          <td>0.059</td>
+          <td>0.065</td>
         </tr>
         <tr>
           <th>4096</th>
           <td>0.016</td>
-          <td>0.392</td>
+          <td>0.355</td>
         </tr>
       </tbody>
     </table>
@@ -2195,8 +2195,8 @@ One row per package.
         </tr>
         <tr>
           <th>gempy_engine</th>
-          <td>2026.2.1</td>
-          <td>2026.2.1</td>
+          <td>2026.2.2</td>
+          <td>2026.2.2</td>
           <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/gempy_engine</td>
         </tr>
         <tr>
@@ -2251,7 +2251,7 @@ One row per package.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 20.258 seconds)
+   **Total running time of the script:** (0 minutes 20.482 seconds)
 
 
 .. _sphx_glr_download_tutorials_e_geological_space_c03_embeddings_and_tetrahedra.py:

@@ -1334,8 +1334,8 @@ One row per package:
         </tr>
         <tr>
           <th>gempy_engine</th>
-          <td>2026.2.1</td>
-          <td>2026.2.1</td>
+          <td>2026.2.2</td>
+          <td>2026.2.2</td>
           <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/gempy_engine</td>
         </tr>
         <tr>
@@ -1384,7 +1384,7 @@ One row per package:
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.774 seconds)
+   **Total running time of the script:** (0 minutes 1.823 seconds)
 
 
 .. _sphx_glr_download_tutorials_g_resource_estimation_g07_simulation.py:

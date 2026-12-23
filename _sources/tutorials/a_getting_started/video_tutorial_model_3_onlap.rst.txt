@@ -247,7 +247,7 @@ bowl.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1fdb34aa30>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f94eebb1950>
 
 
 
@@ -312,7 +312,7 @@ the fill. That is not what an onlap looks like, so the relation is changed next.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1fdb34a990>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f94eebb1950>
 
 
 
@@ -469,7 +469,7 @@ The fill layers now pinch out against the sides of the basin, which stays intact
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1fdee9bad0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f93fa2f75c0>
 
 
 
@@ -553,7 +553,7 @@ Plot the input data.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1fdee95350>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f93f3127850>
 
 
 
@@ -943,7 +943,7 @@ With ``show_topography=True`` the section is cut at the topography.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1ffdc5e650>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f93f9f09fd0>
 
 
 
@@ -996,14 +996,14 @@ The final model in 3D.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1fdb36fd90>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f93f9f67ed0>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 7.793 seconds)
+   **Total running time of the script:** (0 minutes 7.919 seconds)
 
 
 .. _sphx_glr_download_tutorials_a_getting_started_video_tutorial_model_3_onlap.py:

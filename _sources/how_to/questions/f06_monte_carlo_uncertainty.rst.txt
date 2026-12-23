@@ -170,7 +170,7 @@ The two deeper surfaces are added as new elements, each with three points.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f33460e50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92e5a6c3d0>
 
 
 
@@ -245,7 +245,7 @@ recompute it, so all realisations share one scaling.
 
  .. code-block:: none
 
-    40 models in 2.2 s
+    40 models in 2.7 s
 
 
 
@@ -515,7 +515,7 @@ Two pages use these ideas on wells:
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.758 seconds)
+   **Total running time of the script:** (0 minutes 3.189 seconds)
 
 
 .. _sphx_glr_download_how_to_questions_f06_monte_carlo_uncertainty.py:

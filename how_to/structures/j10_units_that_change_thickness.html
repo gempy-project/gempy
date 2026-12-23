@@ -55,7 +55,7 @@
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Testing a model and asking it questions" href="../questions/index.html" />
+    <link rel="next" title="Fine Detail with Micro Points" href="k11_detail_with_micro_points.html" />
     <link rel="prev" title="Thrusts and Repeated Stratigraphy" href="i09_thrusts.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -406,6 +406,7 @@
 <li class="toctree-l2"><a class="reference internal" href="h08_fault_networks.html">Fault Networks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="i09_thrusts.html">Thrusts and Repeated Stratigraphy</a></li>
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Units That Change Thickness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="k11_detail_with_micro_points.html">Fine Detail with Micro Points</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../questions/index.html">Testing a model and asking it questions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -418,6 +419,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../questions/g07_fault_crossing_probability.html">Will the Well Cross the Fault?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../questions/h08_tunnel_alignment.html">Ground Conditions Along a Tunnel Alignment</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../questions/i09_co2_closure_and_spill_point.html">CO2 Storage Screening: Closure and Spill Point</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/j10_leave_out_a_section.html">Predict a Cross-Section You Left Out</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../outputs/index.html">Maps, figures and hand-off</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -863,14 +865,20 @@ give it the shape of the folds, and the thickness stays free. In the example abo
 makes the layers below right again and brings the error of the sandstone down from 775 m
 to 225 m. It does not replace the missing points.</p></li>
 </ul>
+<p>Florian Wellmann uses the third way in a model of the Swiss Jura (<em>swissjura3d-gempy</em>).
+In our own test with three swisstopo sections, splitting the folded layers into groups in
+this way raised the share of contacts predicted within 30 m, on a section left out of the
+model, from 54% to 60%.</p>
 </section>
 <section id="where-to-go-next">
 <h2>Where to go next<a class="headerlink" href="#where-to-go-next" title="Link to this heading">#</a></h2>
 <ul class="simple">
+<li><p>Choose between two models with data they have not seen:
+<a class="reference internal" href="../questions/j10_leave_out_a_section.html#sphx-glr-how-to-questions-j10-leave-out-a-section-py"><span class="std std-ref">Predict a Cross-Section You Left Out</span></a>.</p></li>
 <li><p>A unit that thins to nothing:
 <a class="reference internal" href="b02_units_that_stop.html#sphx-glr-how-to-structures-b02-units-that-stop-py"><span class="std std-ref">Units That Stop: Pinch-Outs, Channels, Lenses and Empty Space</span></a>.</p></li>
-<li><p>Check a model with data it has not seen:
-<a class="reference internal" href="../questions/b02_cross_validation_boreholes.html#sphx-glr-how-to-questions-b02-cross-validation-boreholes-py"><span class="std std-ref">Cross-Validation with Boreholes</span></a>.</p></li>
+<li><p>A real case with parallel sections:
+<a class="reference internal" href="../../examples/real/Swiss_Jura.html#sphx-glr-examples-real-swiss-jura-py"><span class="std std-ref">Swiss Jura Fold-and-Thrust Belt, Switzerland</span></a>.</p></li>
 </ul>
 <section id="built-with">
 <h3>Built with<a class="headerlink" href="#built-with" title="Link to this heading">#</a></h3>
@@ -889,13 +897,13 @@ to 225 m. It does not replace the missing points.</p></li>
 </span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">installed_version</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">packages</span><span class="p">}</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">version</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>gempy           not installed
-gempy_engine         2026.2.1
+gempy_engine         2026.2.2
 matplotlib             3.11.2
 pandas                  2.3.3
 Name: version, dtype: object
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 7.835 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 7.855 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-how-to-structures-j10-units-that-change-thickness-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/9d4575bb9981b250375fc5909ed8ff6b/j10_units_that_change_thickness.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">j10_units_that_change_thickness.ipynb</span></code></a></p>
@@ -932,11 +940,11 @@ Name: version, dtype: object
       </div>
     </a>
     <a class="right-next"
-       href="../questions/index.html"
+       href="k11_detail_with_micro_points.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Testing a model and asking it questions</p>
+        <p class="prev-next-title">Fine Detail with Micro Points</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

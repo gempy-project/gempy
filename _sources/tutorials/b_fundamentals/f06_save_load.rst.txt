@@ -189,7 +189,7 @@ which gives us a clear reference before editing the input data.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f5425f750>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92fdd33550>
 
 
 
@@ -389,7 +389,7 @@ The model now contains a tilted version of the initial stratigraphy.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f5425e450>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92fde1cd50>
 
 
 
@@ -612,7 +612,7 @@ the tilted input data:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f4debf150>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f93e15d2cd0>
 
 
 
@@ -690,7 +690,7 @@ We can also inspect both loaded iterations in 3D:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f541867b0>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f92fdd8c2f0>
 
 
 

@@ -1020,7 +1020,7 @@ The package versions this page was generated with.
 
 
     gempy           not installed
-    gempy_engine         2026.2.1
+    gempy_engine         2026.2.2
     pandas                  2.3.3
     matplotlib             3.11.2
     pyvista                0.49.3
@@ -1031,7 +1031,7 @@ The package versions this page was generated with.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 6.039 seconds)
+   **Total running time of the script:** (0 minutes 6.165 seconds)
 
 
 .. _sphx_glr_download_tutorials_first_steps_j10_numbers_out.py:

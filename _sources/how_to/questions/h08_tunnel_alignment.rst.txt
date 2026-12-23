@@ -1712,7 +1712,7 @@ The package versions this page was generated with.
 
 
     gempy           not installed
-    gempy_engine         2026.2.1
+    gempy_engine         2026.2.2
     geopandas               1.2.1
     pandas                  2.3.3
     rasterio                1.5.2
@@ -1725,7 +1725,7 @@ The package versions this page was generated with.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 7.796 seconds)
+   **Total running time of the script:** (0 minutes 8.311 seconds)
 
 
 .. _sphx_glr_download_how_to_questions_h08_tunnel_alignment.py:

@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**01:35.567** total execution time for 9 files **from how_to/questions**:
+**01:50.375** total execution time for 10 files **from how_to/questions**:
 
 .. container::
 
@@ -33,29 +33,32 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_how_to_questions_d04_gravity_profile.py` (``d04_gravity_profile.py``)
-     - 00:36.219
+     - 00:38.898
      - 0.0
    * - :ref:`sphx_glr_how_to_questions_g07_fault_crossing_probability.py` (``g07_fault_crossing_probability.py``)
-     - 00:12.648
+     - 00:12.633
      - 0.0
    * - :ref:`sphx_glr_how_to_questions_e05_plan_a_deviated_well.py` (``e05_plan_a_deviated_well.py``)
-     - 00:11.573
+     - 00:11.668
+     - 0.0
+   * - :ref:`sphx_glr_how_to_questions_j10_leave_out_a_section.py` (``j10_leave_out_a_section.py``)
+     - 00:10.893
      - 0.0
    * - :ref:`sphx_glr_how_to_questions_a01_model_vs_geological_map.py` (``a01_model_vs_geological_map.py``)
-     - 00:10.474
+     - 00:09.844
      - 0.0
    * - :ref:`sphx_glr_how_to_questions_h08_tunnel_alignment.py` (``h08_tunnel_alignment.py``)
-     - 00:07.796
+     - 00:08.311
      - 0.0
    * - :ref:`sphx_glr_how_to_questions_i09_co2_closure_and_spill_point.py` (``i09_co2_closure_and_spill_point.py``)
-     - 00:06.406
+     - 00:06.614
      - 0.0
    * - :ref:`sphx_glr_how_to_questions_c03_new_borehole_update.py` (``c03_new_borehole_update.py``)
-     - 00:04.264
+     - 00:04.570
      - 0.0
    * - :ref:`sphx_glr_how_to_questions_b02_cross_validation_boreholes.py` (``b02_cross_validation_boreholes.py``)
-     - 00:03.429
+     - 00:03.755
      - 0.0
    * - :ref:`sphx_glr_how_to_questions_f06_monte_carlo_uncertainty.py` (``f06_monte_carlo_uncertainty.py``)
-     - 00:02.758
+     - 00:03.189
      - 0.0

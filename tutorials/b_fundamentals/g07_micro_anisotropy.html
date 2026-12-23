@@ -663,7 +663,7 @@ views.</p>
 </span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">base</span></a><span class="p">,</span> <span class="n">engine_config</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">ENGINE</span></a><span class="p">)</span><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">macro model: </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">(</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>macro model: 1.32 s
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>macro model: 1.34 s
 </pre></div>
 </div>
 <p>The settings behind the model, and the defaults of <code class="docutils literal notranslate"><span class="pre">micro_options</span></code>:</p>
@@ -943,7 +943,7 @@ same section.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">corrected</span></a><span class="p">,</span> <span class="n">seconds</span> <span class="o">=</span> <span class="n">run</span><span class="p">(</span><span class="n">meshes</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">with the correction: </span><span class="si">{</span><span class="n">seconds</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>with the correction: 1.42 s
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>with the correction: 1.41 s
 </pre></div>
 </div>
 <p>At each contact, the logged height, the macro surface and the corrected surface:</p>
@@ -1164,7 +1164,7 @@ footprint and the run time.</p>
       <td>161.4</td>
       <td>1</td>
       <td>8.3</td>
-      <td>0.77</td>
+      <td>0.70</td>
     </tr>
     <tr>
       <th>1</th>
@@ -1173,7 +1173,7 @@ footprint and the run time.</p>
       <td>160.5</td>
       <td>1</td>
       <td>22.3</td>
-      <td>0.78</td>
+      <td>0.71</td>
     </tr>
     <tr>
       <th>2</th>
@@ -1182,7 +1182,7 @@ footprint and the run time.</p>
       <td>160.2</td>
       <td>1</td>
       <td>34.0</td>
-      <td>0.79</td>
+      <td>0.70</td>
     </tr>
     <tr>
       <th>3</th>
@@ -1191,7 +1191,7 @@ footprint and the run time.</p>
       <td>163.6</td>
       <td>1</td>
       <td>23.2</td>
-      <td>0.79</td>
+      <td>0.69</td>
     </tr>
     <tr>
       <th>4</th>
@@ -1200,7 +1200,7 @@ footprint and the run time.</p>
       <td>160.5</td>
       <td>1</td>
       <td>22.3</td>
-      <td>0.73</td>
+      <td>0.69</td>
     </tr>
     <tr>
       <th>5</th>
@@ -1209,7 +1209,7 @@ footprint and the run time.</p>
       <td>160.3</td>
       <td>1</td>
       <td>23.0</td>
-      <td>0.70</td>
+      <td>0.69</td>
     </tr>
     <tr>
       <th>6</th>
@@ -1227,7 +1227,7 @@ footprint and the run time.</p>
       <td>160.5</td>
       <td>1</td>
       <td>22.3</td>
-      <td>0.70</td>
+      <td>0.74</td>
     </tr>
     <tr>
       <th>8</th>
@@ -1236,7 +1236,7 @@ footprint and the run time.</p>
       <td>144.1</td>
       <td>1</td>
       <td>26.1</td>
-      <td>0.70</td>
+      <td>0.72</td>
     </tr>
     <tr>
       <th>9</th>
@@ -1245,7 +1245,7 @@ footprint and the run time.</p>
       <td>163.0</td>
       <td>3</td>
       <td>11.2</td>
-      <td>0.70</td>
+      <td>0.71</td>
     </tr>
     <tr>
       <th>10</th>
@@ -1254,7 +1254,7 @@ footprint and the run time.</p>
       <td>160.5</td>
       <td>1</td>
       <td>22.3</td>
-      <td>0.72</td>
+      <td>0.69</td>
     </tr>
     <tr>
       <th>11</th>
@@ -1263,7 +1263,7 @@ footprint and the run time.</p>
       <td>160.1</td>
       <td>1</td>
       <td>23.6</td>
-      <td>0.70</td>
+      <td>0.69</td>
     </tr>
   </tbody>
 </table>
@@ -1844,6 +1844,8 @@ are figure choices.</p></li>
 <li><p>Keep <code class="docutils literal notranslate"><span class="pre">lz</span></code> above the largest offset, or check sections for detached lenses.</p></li>
 <li><p>A support reaches every surface of its stack. Check the other contacts near it.</p></li>
 <li><p>Set <code class="docutils literal notranslate"><span class="pre">align_to_macro=False</span></code> for elongated supports with a mapped trend.</p></li>
+<li><p><a class="reference internal" href="../../how_to/structures/k11_detail_with_micro_points.html#sphx-glr-how-to-structures-k11-detail-with-micro-points-py"><span class="std std-ref">Fine Detail with Micro Points</span></a> does this with three
+sections of the Swiss Jura, and tests the result on data left out.</p></li>
 <li><p>The field evaluator and tools built on it refuse a corrected model
 (<a class="reference internal" href="../d_meshing/d04_tetrahedral_volume_meshes.html#sphx-glr-tutorials-d-meshing-d04-tetrahedral-volume-meshes-py"><span class="std std-ref">Tetrahedral volume meshes</span></a>).</p></li>
 </ul>
@@ -1920,8 +1922,8 @@ differ, and the imported one is the code that ran.</p>
     </tr>
     <tr>
       <th>gempy_engine</th>
-      <td>2026.2.1</td>
-      <td>2026.2.1</td>
+      <td>2026.2.2</td>
+      <td>2026.2.2</td>
       <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/gempy_engine</td>
     </tr>
     <tr>
@@ -1953,7 +1955,7 @@ differ, and the imported one is the code that ran.</p>
 </div>
 </div>
 <br />
-<br /><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 23.565 seconds)</p>
+<br /><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 22.836 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-tutorials-b-fundamentals-g07-micro-anisotropy-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/af40b23151c19b59d5695a16723b7268/g07_micro_anisotropy.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">g07_micro_anisotropy.ipynb</span></code></a></p>

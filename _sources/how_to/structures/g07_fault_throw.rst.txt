@@ -833,7 +833,7 @@ that meet. The relations between groups are listed in
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.045 seconds)
+   **Total running time of the script:** (0 minutes 1.129 seconds)
 
 
 .. _sphx_glr_download_how_to_structures_g07_fault_throw.py:

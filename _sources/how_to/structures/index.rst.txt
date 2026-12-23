@@ -6,12 +6,14 @@ Modelling geological structures
 -------------------------------
 
 How to build folds, units that pinch out or change thickness, intrusions, dykes and sills,
-salt bodies, several unconformities, fault throw, fault networks and thrusts with GemPy's groups, relations and
-orientations, and where GemPy reaches its limits.
+salt bodies, several unconformities, fault throw, fault networks and thrusts with GemPy's
+groups, relations and orientations, how to add local detail, and where GemPy reaches its
+limits.
 
 .. container:: gp-section-meta
 
-   **Needs:** core GemPy; ``scipy`` and ``pyvista`` on the salt page. ``torch`` is optional:
+   **Needs:** core GemPy; ``scipy`` and ``pyvista`` on the salt page. The page on
+   micro points also needs ``pooch``, ``pymupdf`` and ``shapely``. ``torch`` is optional:
    the slower pages use a GPU when one is available.
 
 
@@ -196,6 +198,23 @@ orientations, and where GemPy reaches its limits.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A smooth model from a few points, bent to all the others: a real example from the Swiss Jura">
+
+.. only:: html
+
+  .. image:: /how_to/structures/images/thumb/sphx_glr_k11_detail_with_micro_points_thumb.png
+    :alt:
+
+  :doc:`/how_to/structures/k11_detail_with_micro_points`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Fine Detail with Micro Points</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -216,4 +235,5 @@ orientations, and where GemPy reaches its limits.
    /how_to/structures/h08_fault_networks
    /how_to/structures/i09_thrusts
    /how_to/structures/j10_units_that_change_thickness
+   /how_to/structures/k11_detail_with_micro_points
 

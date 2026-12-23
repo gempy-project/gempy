@@ -884,7 +884,7 @@ taken further, with assays, into a resource estimate, see
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.119 seconds)
+   **Total running time of the script:** (0 minutes 2.170 seconds)
 
 
 .. _sphx_glr_download_how_to_data_g07_boreholes_with_pandas.py:

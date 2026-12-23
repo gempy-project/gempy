@@ -1062,7 +1062,7 @@ of the faults and formations over the synthetic topography.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f337999b0>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f92e4e24e50>
 
 
 
@@ -1225,14 +1225,14 @@ topography.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f2fdd3d90>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f92d6e975b0>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 38.696 seconds)
+   **Total running time of the script:** (0 minutes 41.082 seconds)
 
 
 .. _sphx_glr_download_examples_real_Perth_basin.py:

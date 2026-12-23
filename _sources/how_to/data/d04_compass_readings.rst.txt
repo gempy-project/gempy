@@ -118,7 +118,7 @@ grid shifted to the origin, not rotated, so its +Y axis is grid north.
 
  .. code-block:: none
 
-    Notebook written to /opt/buildAgent/temp/buildTmp/compass_readings_jzwryfbm
+    Notebook written to /opt/buildAgent/temp/buildTmp/compass_readings_wmqjado3
 
 
 .. raw:: html
@@ -1384,7 +1384,7 @@ independently of core GemPy, so compare these against your own environment.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 14.614 seconds)
+   **Total running time of the script:** (0 minutes 14.870 seconds)
 
 
 .. _sphx_glr_download_how_to_data_d04_compass_readings.py:

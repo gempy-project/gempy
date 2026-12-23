@@ -547,13 +547,13 @@ Each version is computed in turn, and the timings are collected in a table.
           <th>0</th>
           <td>infinite fault</td>
           <td>Disabled</td>
-          <td>3.5</td>
+          <td>3.6</td>
         </tr>
         <tr>
           <th>1</th>
           <td>finite fault</td>
           <td>Finite</td>
-          <td>4.0</td>
+          <td>4.2</td>
         </tr>
       </tbody>
     </table>
@@ -1593,8 +1593,8 @@ differ, and the imported one is the code that ran.
         </tr>
         <tr>
           <th>gempy_engine</th>
-          <td>2026.2.1</td>
-          <td>2026.2.1</td>
+          <td>2026.2.2</td>
+          <td>2026.2.2</td>
           <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/gempy_engine</td>
         </tr>
         <tr>
@@ -1625,7 +1625,7 @@ differ, and the imported one is the code that ran.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 21.205 seconds)
+   **Total running time of the script:** (0 minutes 21.857 seconds)
 
 
 .. _sphx_glr_download_tutorials_c_advanced_f06_finite_faults.py:

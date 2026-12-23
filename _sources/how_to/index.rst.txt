@@ -238,12 +238,14 @@ Modelling geological structures
 -------------------------------
 
 How to build folds, units that pinch out or change thickness, intrusions, dykes and sills,
-salt bodies, several unconformities, fault throw, fault networks and thrusts with GemPy's groups, relations and
-orientations, and where GemPy reaches its limits.
+salt bodies, several unconformities, fault throw, fault networks and thrusts with GemPy's
+groups, relations and orientations, how to add local detail, and where GemPy reaches its
+limits.
 
 .. container:: gp-section-meta
 
-   **Needs:** core GemPy; ``scipy`` and ``pyvista`` on the salt page. ``torch`` is optional:
+   **Needs:** core GemPy; ``scipy`` and ``pyvista`` on the salt page. The page on
+   micro points also needs ``pooch``, ``pymupdf`` and ``shapely``. ``torch`` is optional:
    the slower pages use a GPU when one is available.
 
 
@@ -428,6 +430,23 @@ orientations, and where GemPy reaches its limits.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A smooth model from a few points, bent to all the others: a real example from the Swiss Jura">
+
+.. only:: html
+
+  .. image:: /how_to/structures/images/thumb/sphx_glr_k11_detail_with_micro_points_thumb.png
+    :alt:
+
+  :doc:`/how_to/structures/k11_detail_with_micro_points`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Fine Detail with Micro Points</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -437,14 +456,14 @@ orientations, and where GemPy reaches its limits.
 Testing a model and asking it questions
 ---------------------------------------
 
-How far to trust a model (against the geological map, held-out boreholes, a gravity
-profile, a new well) and how to answer project questions with it: a planned well, a
-fault-crossing risk, a tunnel route, a CO2 trap.
+How far to trust a model (against the geological map, held-out boreholes or
+sections, a gravity profile, a new well) and how to answer project questions with it: a
+planned well, a fault-crossing risk, a tunnel route, a CO2 trap.
 
 .. container:: gp-section-meta
 
    **Needs:** core GemPy and, depending on the page, ``scipy``, ``pooch``, ``geopandas``,
-   ``shapely`` and ``rasterio``. ``torch`` is optional: some pages use a GPU when one is
+   ``shapely``, ``rasterio`` and ``pymupdf``. ``torch`` is optional: some pages use a GPU when one is
    available. Each page lists its own in a **Requirements** box.
 
 
@@ -609,6 +628,23 @@ fault-crossing risk, a tunnel route, a CO2 trap.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">CO2 Storage Screening: Closure and Spill Point</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A good fit does not mean a good prediction: test it with one of your own sections">
+
+.. only:: html
+
+  .. image:: /how_to/questions/images/thumb/sphx_glr_j10_leave_out_a_section_thumb.png
+    :alt:
+
+  :doc:`/how_to/questions/j10_leave_out_a_section`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Predict a Cross-Section You Left Out</div>
     </div>
 
 

@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**01:32.953** total execution time for 9 files **from tutorials/c_advanced**:
+**01:35.248** total execution time for 9 files **from tutorials/c_advanced**:
 
 .. container::
 
@@ -33,29 +33,29 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_tutorials_c_advanced_b02_gravity.py` (``b02_gravity.py``)
-     - 00:27.038
+     - 00:27.757
      - 0.0
    * - :ref:`sphx_glr_tutorials_c_advanced_i09_meshes_to_modflow.py` (``i09_meshes_to_modflow.py``)
-     - 00:23.639
+     - 00:23.872
      - 0.0
    * - :ref:`sphx_glr_tutorials_c_advanced_f06_finite_faults.py` (``f06_finite_faults.py``)
-     - 00:21.205
+     - 00:21.857
      - 0.0
    * - :ref:`sphx_glr_tutorials_c_advanced_g07_field_queries.py` (``g07_field_queries.py``)
-     - 00:13.730
+     - 00:14.219
      - 0.0
    * - :ref:`sphx_glr_tutorials_c_advanced_e05_gradients_and_pytorch.py` (``e05_gradients_and_pytorch.py``)
-     - 00:03.832
+     - 00:03.931
      - 0.0
    * - :ref:`sphx_glr_tutorials_c_advanced_h08_subsurface_io.py` (``h08_subsurface_io.py``)
-     - 00:01.389
+     - 00:01.499
      - 0.0
    * - :ref:`sphx_glr_tutorials_c_advanced_j10_export_to_moose.py` (``j10_export_to_moose.py``)
-     - 00:01.125
+     - 00:01.127
      - 0.0
    * - :ref:`sphx_glr_tutorials_c_advanced_d04_topology.py` (``d04_topology.py``)
-     - 00:00.569
+     - 00:00.548
      - 0.0
    * - :ref:`sphx_glr_tutorials_c_advanced_a01_centered_grids.py` (``a01_centered_grids.py``)
-     - 00:00.427
+     - 00:00.439
      - 0.0

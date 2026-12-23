@@ -369,7 +369,7 @@ computation:
     Surface points hash:  4cdd54cd510cf345a583610585f2206a2936a05faaae05595b61febfc0191563
     Orientations hash:  7ba1de060fc8df668d411d0207a326bc94a6cdca9f5fe2ed511fd4db6b3f3526
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f4df75470>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f92fdc312b0>
 
 
 
@@ -421,7 +421,7 @@ computation:
     Chunking done: 13 chunks
     Chunking done: 7 chunks
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1fa87810f0>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f92fdc33770>
 
 
 
@@ -907,7 +907,7 @@ panel titles of the trace plot below can be ignored. More plotting options are i
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f540df0d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92fd6030d0>
 
 
 
@@ -931,7 +931,7 @@ panel titles of the trace plot below can be ignored. More plotting options are i
  .. code-block:: none
 
 
-    <function plot_section_traces at 0x7f200c8bbd70>
+    <function plot_section_traces at 0x7f9408db3a00>
 
 
 
@@ -1117,7 +1117,7 @@ are defined in :doc:`/guides/glossary`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 19.446 seconds)
+   **Total running time of the script:** (0 minutes 19.430 seconds)
 
 
 .. _sphx_glr_download_tutorials_b_fundamentals_c03_grids.py:

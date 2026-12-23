@@ -376,7 +376,7 @@ across the model. The section along y = 500 m cuts it across the strike.
     dyke_100m: refinement 5, computed in 2.9 s
     dyke present along 100% of the strike length
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f2fd84c50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92e4bf0dd0>
 
 
 
@@ -400,7 +400,7 @@ across the model. The section along y = 500 m cuts it across the strike.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f2f688250>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92e531c250>
 
 
 
@@ -448,7 +448,7 @@ thins the dyke to 40 m (half-width 20 m), about 2.6 cells.
     dyke_40m_sparse: refinement 5, computed in 2.5 s
     dyke present along 62% of the strike length
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f3601f2d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92e5b079d0>
 
 
 
@@ -488,10 +488,10 @@ every 100 m instead of every 250 m.
 
  .. code-block:: none
 
-    dyke_40m_dense: refinement 5, computed in 2.9 s
+    dyke_40m_dense: refinement 5, computed in 3.0 s
     dyke present along 100% of the strike length
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f36187e50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92e5405cd0>
 
 
 
@@ -595,9 +595,9 @@ the list, so that it cuts ``upper`` and ``lower``.
 
  .. code-block:: none
 
-    sill: refinement 5, computed in 3.8 s
+    sill: refinement 5, computed in 3.9 s
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f35f15850>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92e571ff50>
 
 
 
@@ -641,7 +641,7 @@ dyke is the younger one and the second dyke, striking 060 degrees, is cut by it.
 
     two_dykes: refinement 5, computed in 5.0 s
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f2f7c8dd0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92e5a39d50>
 
 
 
@@ -684,7 +684,7 @@ thick bodies with an overhang, and :doc:`/guides/performance` for the cost of a 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 17.624 seconds)
+   **Total running time of the script:** (0 minutes 17.826 seconds)
 
 
 .. _sphx_glr_download_how_to_structures_d04_dykes_sills_veins.py:

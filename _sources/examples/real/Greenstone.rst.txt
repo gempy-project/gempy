@@ -265,7 +265,7 @@ that field is cut away by the granite.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f2f0d78d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92e5a3a2d0>
 
 
 
@@ -342,14 +342,14 @@ cuts the layered rocks.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f2f727310>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f92e56135b0>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 17.657 seconds)
+   **Total running time of the script:** (0 minutes 18.846 seconds)
 
 
 .. _sphx_glr_download_examples_real_Greenstone.py:

@@ -325,7 +325,7 @@ magenta, ``CARBO`` yellow and the ``basement`` green.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f549b72d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f93f7658750>
 
 
 
@@ -362,7 +362,7 @@ viewer titles this plot "Geological map" as well, but it shows elevation only.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1ffde71bd0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92fe0bfbd0>
 
 
 
@@ -423,7 +423,7 @@ values, not the real elevations.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f549b8d50>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f92fe032250>
 
 
 
@@ -506,7 +506,7 @@ kept the 73 by 34 DEM cells. Compute again to get the map for this topography.
     Chunking done: 7 chunks
     Chunking done: 6 chunks
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1ffb6bc450>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f934c17b850>
 
 
 
@@ -587,7 +587,7 @@ the west-east direction, and the units at the surface are not the ones of the re
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f5425d450>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92fdffef50>
 
 
 
@@ -643,7 +643,7 @@ The package versions this page was generated with.
 
 
     gempy                not installed
-    gempy_engine              2026.2.1
+    gempy_engine              2026.2.2
     gempy_viewer              2026.0.5
     subsurface-terra    2026.2.6.post1
     rasterio                     1.5.2
@@ -654,7 +654,7 @@ The package versions this page was generated with.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 10.523 seconds)
+   **Total running time of the script:** (0 minutes 10.738 seconds)
 
 
 .. _sphx_glr_download_tutorials_first_steps_k11_topography_from_dem.py:

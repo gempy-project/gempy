@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**02:09.222** total execution time for 10 files **from how_to/structures**:
+**02:31.022** total execution time for 11 files **from how_to/structures**:
 
 .. container::
 
@@ -33,32 +33,35 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_how_to_structures_b02_units_that_stop.py` (``b02_units_that_stop.py``)
-     - 00:30.555
+     - 00:31.864
      - 0.0
    * - :ref:`sphx_glr_how_to_structures_f06_unconformities.py` (``f06_unconformities.py``)
-     - 00:25.157
+     - 00:25.360
+     - 0.0
+   * - :ref:`sphx_glr_how_to_structures_k11_detail_with_micro_points.py` (``k11_detail_with_micro_points.py``)
+     - 00:19.304
      - 0.0
    * - :ref:`sphx_glr_how_to_structures_d04_dykes_sills_veins.py` (``d04_dykes_sills_veins.py``)
-     - 00:17.624
+     - 00:17.826
      - 0.0
    * - :ref:`sphx_glr_how_to_structures_e05_salt_diapirs.py` (``e05_salt_diapirs.py``)
-     - 00:16.175
+     - 00:16.331
      - 0.0
    * - :ref:`sphx_glr_how_to_structures_i09_thrusts.py` (``i09_thrusts.py``)
-     - 00:11.874
+     - 00:12.048
      - 0.0
    * - :ref:`sphx_glr_how_to_structures_h08_fault_networks.py` (``h08_fault_networks.py``)
-     - 00:09.280
+     - 00:09.402
      - 0.0
    * - :ref:`sphx_glr_how_to_structures_j10_units_that_change_thickness.py` (``j10_units_that_change_thickness.py``)
-     - 00:07.835
+     - 00:07.855
      - 0.0
    * - :ref:`sphx_glr_how_to_structures_c03_intrusions.py` (``c03_intrusions.py``)
-     - 00:05.302
+     - 00:05.349
      - 0.0
    * - :ref:`sphx_glr_how_to_structures_a01_folds.py` (``a01_folds.py``)
-     - 00:04.375
+     - 00:04.554
      - 0.0
    * - :ref:`sphx_glr_how_to_structures_g07_fault_throw.py` (``g07_fault_throw.py``)
-     - 00:01.045
+     - 00:01.129
      - 0.0

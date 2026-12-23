@@ -585,7 +585,7 @@ To turn compass readings into orientations, see
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.150 seconds)
+   **Total running time of the script:** (0 minutes 1.200 seconds)
 
 
 .. _sphx_glr_download_tutorials_first_steps_b02_points_and_orientations.py:

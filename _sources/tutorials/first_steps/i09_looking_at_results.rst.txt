@@ -261,7 +261,7 @@ Cross-sections with ``plot_2d``
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1fa8751350>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9316784450>
 
 
 
@@ -300,7 +300,7 @@ middle. Several values give several panels in one figure:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1ffddf2850>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f93167860d0>
 
 
 
@@ -345,7 +345,7 @@ drawn with everything, with the contact lines only, and with the fill only:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1fa8750950>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f93564bee50>
 
 
 
@@ -383,7 +383,7 @@ section lies on the map, which is a good check before you read the section itsel
  .. code-block:: none
 
 
-    <function plot_section_traces at 0x7f200c8bbd70>
+    <function plot_section_traces at 0x7f9408db3a00>
 
 
 
@@ -414,7 +414,7 @@ along the section, so they would sit in the wrong place:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1ffded29d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f93f7551cd0>
 
 
 
@@ -455,7 +455,7 @@ Boundaries do not work on the map in the current version, so they are switched o
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1fa8701d50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f934db85350>
 
 
 
@@ -485,7 +485,7 @@ have been eroded away:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1fa8701450>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f934db84a50>
 
 
 
@@ -546,7 +546,7 @@ blocks are visible:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1fdeed7bf0>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f93b516a330>
 
 
 
@@ -597,7 +597,7 @@ the vertices on the surface itself, so they are not made of blocks like the volu
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1ffdd57680>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f93b51f45a0>
 
 
 
@@ -651,7 +651,7 @@ drawn as before:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1ffe04e9c0>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f93565738a0>
 
 
 
@@ -741,7 +741,7 @@ in 3D, cameras and custom 3D overlays.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.629 seconds)
+   **Total running time of the script:** (0 minutes 2.668 seconds)
 
 
 .. _sphx_glr_download_tutorials_first_steps_i09_looking_at_results.py:

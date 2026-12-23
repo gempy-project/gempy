@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**01:13.512** total execution time for 6 files **from how_to/outputs**:
+**01:17.469** total execution time for 6 files **from how_to/outputs**:
 
 .. container::
 
@@ -33,20 +33,20 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_how_to_outputs_b02_structure_contour_maps.py` (``b02_structure_contour_maps.py``)
-     - 00:26.449
+     - 00:28.118
      - 0.0
    * - :ref:`sphx_glr_how_to_outputs_f06_thermal_properties.py` (``f06_thermal_properties.py``)
-     - 00:15.726
+     - 00:16.515
      - 0.0
    * - :ref:`sphx_glr_how_to_outputs_c03_depth_slices_and_fences.py` (``c03_depth_slices_and_fences.py``)
-     - 00:14.010
+     - 00:14.467
      - 0.0
    * - :ref:`sphx_glr_how_to_outputs_d04_volumes_per_fault_block.py` (``d04_volumes_per_fault_block.py``)
-     - 00:10.483
+     - 00:11.145
      - 0.0
    * - :ref:`sphx_glr_how_to_outputs_a01_report_figures.py` (``a01_report_figures.py``)
-     - 00:06.503
+     - 00:06.867
      - 0.0
    * - :ref:`sphx_glr_how_to_outputs_e05_export_formats.py` (``e05_export_formats.py``)
-     - 00:00.341
+     - 00:00.357
      - 0.0

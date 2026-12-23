@@ -911,7 +911,7 @@ for plotting only (nothing is recomputed; the section results are already stored
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f361406d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92d71ada50>
 
 
 
@@ -1274,7 +1274,7 @@ The package versions this page was generated with.
 
 
     gempy           not installed
-    gempy_engine         2026.2.1
+    gempy_engine         2026.2.2
     gempy_viewer         2026.0.5
     rasterio                1.5.2
     scipy                  1.18.1
@@ -1287,7 +1287,7 @@ The package versions this page was generated with.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 14.010 seconds)
+   **Total running time of the script:** (0 minutes 14.467 seconds)
 
 
 .. _sphx_glr_download_how_to_outputs_c03_depth_slices_and_fences.py:

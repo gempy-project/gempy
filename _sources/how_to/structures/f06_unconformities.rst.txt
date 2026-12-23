@@ -702,7 +702,7 @@ GemPy adds below the last surface of the last group.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f4c9908d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92e44f3a50>
 
 
 
@@ -739,7 +739,7 @@ sides, so nothing marks it. The contact near x = 1260 m is the bedding contact b
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f36b045d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92e4d377d0>
 
 
 
@@ -937,7 +937,7 @@ Notes
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 25.157 seconds)
+   **Total running time of the script:** (0 minutes 25.360 seconds)
 
 
 .. _sphx_glr_download_how_to_structures_f06_unconformities.py:

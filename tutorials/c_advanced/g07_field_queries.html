@@ -654,7 +654,7 @@ section below.</p>
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Surface points hash:  8fe9250462c3e65080818a84d29925378664f6be46301dcdb42ed4047aa3fe6f
 Orientations hash:  58d1d28be0c52dfdcedf36c9adc3b231e67d6923554159d6484dba589b0bfc5e
-compute_model on 262,144 cells (with meshes): 1.22 s
+compute_model on 262,144 cells (with meshes): 1.27 s
 </pre></div>
 </div>
 <p>The elements of the structural frame, in the order that the page uses below.</p>
@@ -723,7 +723,7 @@ which are faults, which faults offset which stack, and each stack’s surface le
 </span><span class="n">t_prepare</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">(</span><span class="p">)</span> <span class="o">-</span> <span class="n">start</span><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">prepared in </span><span class="si">{</span><span class="n">t_prepare</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1000</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> ms; fault stacks </span><span class="si">{</span><span class="n">evaluator</span><span class="o">.</span><span class="n">fault_stacks</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>prepared in 15 ms; fault stacks (0,)
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>prepared in 16 ms; fault stacks (0,)
 </pre></div>
 </div>
 <p>One row per stack of the structural frame.</p>
@@ -805,7 +805,7 @@ stacks here).</p>
 </span><span class="n">t_query</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">(</span><span class="p">)</span> <span class="o">-</span> <span class="n">start</span><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">random_points</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> random points classified in </span><span class="si">{</span><span class="n">t_query</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>20,000 random points classified in 0.35 s
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>20,000 random points classified in 0.37 s
 </pre></div>
 </div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">share</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">random_units</span><span class="p">)</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">sort_index</span><span class="p">(</span><span class="p">)</span><span class="w">
@@ -930,7 +930,7 @@ so the two panels show the same plane.</p>
 </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">section y = </span><span class="si">{</span><span class="n">section_y</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> m, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">section_points</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> points in </span><span class="s2">&quot;</span><span class="w">
 </span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">(</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>section y = 507.8 m, 160,000 points in 1.06 s
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>section y = 507.8 m, 160,000 points in 1.10 s
 </pre></div>
 </div>
 <p>The contact between <code class="docutils literal notranslate"><span class="pre">rock2</span></code> and <code class="docutils literal notranslate"><span class="pre">rock1</span></code> on each side of the fault gives the
@@ -1321,7 +1321,7 @@ its own grid. Its gain is that new points need no grid change and no new solve.<
 </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">evaluate_fields: shape </span><span class="si">{</span><span class="n">one_shot</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">t_one_shot</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s; </span><span class="s2">&quot;</span><span class="w">
 </span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">max difference to the evaluator </span><span class="si">{</span><span class="n">difference</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>evaluate_fields: shape (2, 20000), 0.38 s; max difference to the evaluator 0.0e+00
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>evaluate_fields: shape (2, 20000), 0.40 s; max difference to the evaluator 0.0e+00
 </pre></div>
 </div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">solved</span></a> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">)</span><span class="w">
@@ -1334,7 +1334,7 @@ its own grid. Its gain is that new points need no grid change and no new solve.<
 </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">new solve: </span><span class="si">{</span><span class="n">t_resolve</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s; unit agrees at </span><span class="si">{</span><span class="n">agree</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> </span><span class="s2">&quot;</span><span class="w">
 </span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">of </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">random_points</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> points</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>new solve: 1.56 s; unit agrees at 20,000 of 20,000 points
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>new solve: 1.61 s; unit agrees at 20,000 of 20,000 points
 </pre></div>
 </div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">runs</span> <span class="o">=</span> <span class="p">(</span><span class="p">(</span><span class="s1">'</span><span class="s1">evaluator, random points</span><span class="s1">'</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">random_points</span><span class="p">)</span><span class="p">,</span> <span class="n">t_query</span><span class="p">)</span><span class="p">,</span><span class="w">
@@ -1374,29 +1374,29 @@ its own grid. Its gain is that new points need no grid change and no new solve.<
       <th>0</th>
       <td>evaluator, random points</td>
       <td>20000</td>
-      <td>0.35</td>
-      <td>57103.33</td>
+      <td>0.37</td>
+      <td>53946.77</td>
     </tr>
     <tr>
       <th>1</th>
       <td>evaluator, grid centers</td>
       <td>262144</td>
-      <td>2.79</td>
-      <td>93946.68</td>
+      <td>2.92</td>
+      <td>89643.18</td>
     </tr>
     <tr>
       <th>2</th>
       <td>compute_model, own grid</td>
       <td>262144</td>
-      <td>1.22</td>
-      <td>215219.60</td>
+      <td>1.27</td>
+      <td>206988.25</td>
     </tr>
     <tr>
       <th>3</th>
       <td>compute_model, custom grid</td>
       <td>20000</td>
-      <td>1.56</td>
-      <td>12801.49</td>
+      <td>1.61</td>
+      <td>12395.85</td>
     </tr>
   </tbody>
 </table>
@@ -1675,8 +1675,8 @@ differ, and the imported one is the code that ran.</p>
     </tr>
     <tr>
       <th>gempy_engine</th>
-      <td>2026.2.1</td>
-      <td>2026.2.1</td>
+      <td>2026.2.2</td>
+      <td>2026.2.2</td>
       <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/gempy_engine</td>
     </tr>
     <tr>
@@ -1702,7 +1702,7 @@ differ, and the imported one is the code that ran.</p>
 </div>
 </div>
 <br />
-<br /><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 13.730 seconds)</p>
+<br /><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 14.219 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-tutorials-c-advanced-g07-field-queries-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/3f1d7c486f46055999d348794f8a586f/g07_field_queries.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">g07_field_queries.ipynb</span></code></a></p>

@@ -475,7 +475,7 @@ The baseline run:
       <tbody>
         <tr>
           <th>baseline, 4 levels</th>
-          <td>1.53</td>
+          <td>1.57</td>
           <td>256</td>
           <td>450</td>
           <td>192</td>
@@ -852,7 +852,7 @@ the meshes:
       <tbody>
         <tr>
           <th>surfaces from 3 levels</th>
-          <td>0.84</td>
+          <td>0.83</td>
           <td>64</td>
           <td>98</td>
           <td>48</td>
@@ -865,7 +865,7 @@ the meshes:
         </tr>
         <tr>
           <th>surfaces from 4 levels</th>
-          <td>1.53</td>
+          <td>1.57</td>
           <td>256</td>
           <td>450</td>
           <td>192</td>
@@ -878,7 +878,7 @@ the meshes:
         </tr>
         <tr>
           <th>surfaces from 5 levels</th>
-          <td>4.85</td>
+          <td>4.90</td>
           <td>1024</td>
           <td>1922</td>
           <td>768</td>
@@ -891,7 +891,7 @@ the meshes:
         </tr>
         <tr>
           <th>5 levels, surfaces at 4</th>
-          <td>1.65</td>
+          <td>1.67</td>
           <td>256</td>
           <td>450</td>
           <td>192</td>
@@ -1062,7 +1062,7 @@ Each mode, with the crossed edges left without support, per surface:
       <tbody>
         <tr>
           <th>FAST</th>
-          <td>1.53</td>
+          <td>1.60</td>
           <td>1856</td>
           <td>True</td>
           <td>0</td>
@@ -1072,7 +1072,7 @@ Each mode, with the crossed edges left without support, per surface:
         </tr>
         <tr>
           <th>BALANCED</th>
-          <td>1.79</td>
+          <td>1.80</td>
           <td>3520</td>
           <td>True</td>
           <td>0</td>
@@ -1082,7 +1082,7 @@ Each mode, with the crossed edges left without support, per surface:
         </tr>
         <tr>
           <th>PRECISE</th>
-          <td>1.80</td>
+          <td>1.81</td>
           <td>3584</td>
           <td>True</td>
           <td>0</td>
@@ -1459,7 +1459,7 @@ cell. Masking acts between stacks: the fault plane is cropped under the cover.
       <tbody>
         <tr>
           <th>INTERSECT</th>
-          <td>1.53</td>
+          <td>1.57</td>
           <td>256</td>
           <td>450</td>
           <td>192</td>
@@ -1471,7 +1471,7 @@ cell. Masking acts between stacks: the fault plane is cropped under the cover.
         </tr>
         <tr>
           <th>DISJOINT</th>
-          <td>1.53</td>
+          <td>1.54</td>
           <td>256</td>
           <td>450</td>
           <td>192</td>
@@ -1483,7 +1483,7 @@ cell. Masking acts between stacks: the fault plane is cropped under the cover.
         </tr>
         <tr>
           <th>RAW</th>
-          <td>1.56</td>
+          <td>1.57</td>
           <td>256</td>
           <td>450</td>
           <td>256</td>
@@ -1769,7 +1769,7 @@ points each method evaluated:
         </tr>
         <tr>
           <th>dual contouring, 5 lv</th>
-          <td>4.85</td>
+          <td>4.90</td>
           <td>1024</td>
           <td>1922</td>
           <td>768</td>
@@ -2243,8 +2243,8 @@ One row per package:
         </tr>
         <tr>
           <th>gempy_engine</th>
-          <td>2026.2.1</td>
-          <td>2026.2.1</td>
+          <td>2026.2.2</td>
+          <td>2026.2.2</td>
           <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/gempy_engine</td>
         </tr>
         <tr>
@@ -2293,7 +2293,7 @@ One row per package:
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 25.452 seconds)
+   **Total running time of the script:** (0 minutes 25.593 seconds)
 
 
 .. _sphx_glr_download_tutorials_d_meshing_b02_surface_meshes.py:

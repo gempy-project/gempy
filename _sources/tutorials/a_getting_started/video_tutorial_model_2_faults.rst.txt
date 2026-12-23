@@ -167,7 +167,7 @@ sit at different heights on either side.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1ffdc9f650>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f9356568d50>
 
 
 
@@ -409,7 +409,7 @@ Plot the result on section 20 along y.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1fdee5f750>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f93f9e82f50>
 
 
 
@@ -465,7 +465,7 @@ fault, which is how the offset enters the model.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1ff6f126d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f93565ec670>
 
 
 
@@ -1716,7 +1716,7 @@ Plot the input data of the cross-cutting model.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1fc830c9f0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f93f782c940>
 
 
 
@@ -1781,14 +1781,14 @@ The layers are displaced by the faults. Through the relation matrix,
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1fc831caa0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f935657f280>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 12.836 seconds)
+   **Total running time of the script:** (0 minutes 13.154 seconds)
 
 
 .. _sphx_glr_download_tutorials_a_getting_started_video_tutorial_model_2_faults.py:

@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:57.900** total execution time for 18 files **from tutorials/g_resource_estimation**:
+**00:58.440** total execution time for 18 files **from tutorials/g_resource_estimation**:
 
 .. container::
 
@@ -32,56 +32,56 @@ Computation times
    * - Example
      - Time
      - Mem (MB)
-   * - :ref:`sphx_glr_tutorials_g_resource_estimation_o15_3d_resource_model.py` (``o15_3d_resource_model.py``)
-     - 00:06.056
-     - 0.0
    * - :ref:`sphx_glr_tutorials_g_resource_estimation_n14_industrial_minerals.py` (``n14_industrial_minerals.py``)
-     - 00:05.955
+     - 00:06.090
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_g_resource_estimation_o15_3d_resource_model.py` (``o15_3d_resource_model.py``)
+     - 00:05.926
      - 0.0
    * - :ref:`sphx_glr_tutorials_g_resource_estimation_q17_resource_report.py` (``q17_resource_report.py``)
-     - 00:05.718
+     - 00:05.831
      - 0.0
    * - :ref:`sphx_glr_tutorials_g_resource_estimation_b02_domains_and_block_model.py` (``b02_domains_and_block_model.py``)
-     - 00:04.768
+     - 00:04.842
      - 0.0
    * - :ref:`sphx_glr_tutorials_g_resource_estimation_k11_economic_extraction.py` (``k11_economic_extraction.py``)
-     - 00:04.449
+     - 00:04.485
      - 0.0
    * - :ref:`sphx_glr_tutorials_g_resource_estimation_j10_classification.py` (``j10_classification.py``)
-     - 00:04.182
+     - 00:04.179
      - 0.0
    * - :ref:`sphx_glr_tutorials_g_resource_estimation_i09_confidence_indicators.py` (``i09_confidence_indicators.py``)
-     - 00:04.087
+     - 00:04.159
      - 0.0
    * - :ref:`sphx_glr_tutorials_g_resource_estimation_l12_extrapolation.py` (``l12_extrapolation.py``)
-     - 00:04.055
+     - 00:04.115
      - 0.0
    * - :ref:`sphx_glr_tutorials_g_resource_estimation_h08_geological_uncertainty.py` (``h08_geological_uncertainty.py``)
-     - 00:03.984
+     - 00:04.009
      - 0.0
    * - :ref:`sphx_glr_tutorials_g_resource_estimation_m13_statement_and_run_record.py` (``m13_statement_and_run_record.py``)
-     - 00:03.811
+     - 00:03.871
      - 0.0
    * - :ref:`sphx_glr_tutorials_g_resource_estimation_p16_anisotropy_and_the_estimate.py` (``p16_anisotropy_and_the_estimate.py``)
-     - 00:02.825
+     - 00:02.827
      - 0.0
    * - :ref:`sphx_glr_tutorials_g_resource_estimation_g07_simulation.py` (``g07_simulation.py``)
-     - 00:01.774
+     - 00:01.823
      - 0.0
    * - :ref:`sphx_glr_tutorials_g_resource_estimation_a01_drillhole_data.py` (``a01_drillhole_data.py``)
-     - 00:01.530
+     - 00:01.533
      - 0.0
    * - :ref:`sphx_glr_tutorials_g_resource_estimation_e05_estimation.py` (``e05_estimation.py``)
-     - 00:01.366
+     - 00:01.376
      - 0.0
    * - :ref:`sphx_glr_tutorials_g_resource_estimation_d04_spatial_continuity.py` (``d04_spatial_continuity.py``)
-     - 00:01.189
+     - 00:01.197
      - 0.0
    * - :ref:`sphx_glr_tutorials_g_resource_estimation_f06_validation.py` (``f06_validation.py``)
-     - 00:00.918
+     - 00:00.924
      - 0.0
    * - :ref:`sphx_glr_tutorials_g_resource_estimation_c03_compositing_capping_declustering.py` (``c03_compositing_capping_declustering.py``)
-     - 00:00.893
+     - 00:00.911
      - 0.0
    * - :ref:`sphx_glr_tutorials_g_resource_estimation_a00_series_overview.py` (``a00_series_overview.py``)
      - 00:00.340

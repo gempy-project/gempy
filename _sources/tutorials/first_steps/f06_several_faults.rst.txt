@@ -528,7 +528,7 @@ been told that the late fault moved it.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1fc831ae50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f93f78aa9d0>
 
 
 
@@ -640,7 +640,7 @@ Nothing else in the model changes.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1ffe1ca850>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f93f9fae450>
 
 
 
@@ -979,7 +979,7 @@ For a branch fault that stops at a main fault, see
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 3.077 seconds)
+   **Total running time of the script:** (0 minutes 3.169 seconds)
 
 
 .. _sphx_glr_download_tutorials_first_steps_f06_several_faults.py:

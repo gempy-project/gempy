@@ -1255,7 +1255,7 @@ contacts as red points.</p>
 </span><span class="n">line</span> <span class="o">=</span> <span class="n">to_pyvista_line</span><span class="p">(</span><span class="n">trajectory</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">.8</span><span class="p">,</span> <span class="n">active_scalar</span><span class="o">=</span><span class="s1">'</span><span class="s1">lith_ids</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span><span class="k">for</span> <span class="n">lith_id</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">UNITS</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">:</span>           <span class="c1"># one threshold, so one color, per unit</span><span class="w">
 </span>    <span class="n">unit_line</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">threshold</span><span class="p">(</span><span class="p">(</span><span class="n">lith_id</span> <span class="o">-</span> <span class="mf">.5</span><span class="p">,</span> <span class="n">lith_id</span> <span class="o">+</span> <span class="mf">.5</span><span class="p">)</span><span class="p">,</span> <span class="n">scalars</span><span class="o">=</span><span class="s1">'</span><span class="s1">lith_ids</span><span class="s1">'</span><span class="p">)</span><span class="w">
-</span>    <span class="n">plotter</span><span class="o">.</span><span class="n">add_mesh</span><span class="p">(</span><span class="n">unit_line</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">COLORS</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="p">,</span> <span class="n">smooth_shading</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ambient</span><span class="o">=</span><span class="mf">.35</span><span class="p">)</span><span class="w">
+</span>    <span class="n">plotter</span><span class="o">.</span><span class="n">add_mesh</span><span class="p">(</span><span class="n">unit_line</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">COLORS</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="p">,</span> <span class="n">ambient</span><span class="o">=</span><span class="mf">.35</span><span class="p">)</span><span class="w">
 </span><span class="n">plotter</span><span class="o">.</span><span class="n">add_mesh</span><span class="p">(</span><span class="n">to_pyvista_mesh</span><span class="p">(</span><span class="n">surfaces</span><span class="p">)</span><span class="p">,</span> <span class="n">scalars</span><span class="o">=</span><span class="s1">'</span><span class="s1">id</span><span class="s1">'</span><span class="p">,</span> <span class="n">preference</span><span class="o">=</span><span class="s1">'</span><span class="s1">cell</span><span class="s1">'</span><span class="p">,</span><span class="w">
 </span>                 <span class="n">cmap</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">COLORS</span><span class="o">.</span><span class="n">values</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">[</span><span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">.8</span><span class="p">,</span> <span class="n">show_scalar_bar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="w">
 </span>                 <span class="n">lighting</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>              <span class="c1"># flat colors: no dark limbs</span><span class="w">
@@ -1275,206 +1275,6 @@ Static Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-0-conte
 <label aria-controls="sd-tab-item-1-content" class="sd-tab-label" for="sd-tab-item-1">
 Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
 <iframe src='../../_static/static_viewer.html?fileURL=../_images/tutorials/c_advanced/images/sphx_glr_h08_subsurface_io_004.vtksz' width='100%%' height='400px' frameborder='0'></iframe></div>
-</div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Traceback (most recent call last):
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/filters/poly_data.py", line 2034, in compute_normals
-    mesh['Normals']
-    ~~~~^^^^^^^^^^^
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/dataset.py", line 1561, in __getitem__
-    return self.get_array(name, preference=preference)
-           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/dataset.py", line 1487, in get_array
-    arr = get_array(self, name, preference=preference, err=True)
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/_deprecate_positional_args.py", line 204, in inner_f
-    return f(*args, **kwargs)
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/utilities/arrays.py", line 413, in get_array
-    raise KeyError(msg)
-KeyError: 'Data array (Normals) not present in this dataset.'
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/plotting/utilities/algorithms.py", line 575, in RequestData
-    result = surface.compute_normals(
-        cell_normals=False,
-        split_vertices=self._split_sharp_edges,
-        feature_angle=self._feature_angle,
-    )
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/_deprecate_positional_args.py", line 204, in inner_f
-    return f(*args, **kwargs)
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/filters/poly_data.py", line 2048, in compute_normals
-    raise RuntimeError(msg)
-RuntimeError: Normals could not be computed for unknown reasons.
-Please report the issue at https://github.com/pyvista/pyvista/issues.
-Traceback (most recent call last):
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/filters/poly_data.py", line 2034, in compute_normals
-    mesh['Normals']
-    ~~~~^^^^^^^^^^^
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/dataset.py", line 1561, in __getitem__
-    return self.get_array(name, preference=preference)
-           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/dataset.py", line 1487, in get_array
-    arr = get_array(self, name, preference=preference, err=True)
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/_deprecate_positional_args.py", line 204, in inner_f
-    return f(*args, **kwargs)
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/utilities/arrays.py", line 413, in get_array
-    raise KeyError(msg)
-KeyError: 'Data array (Normals) not present in this dataset.'
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/vtkmodules/util/vtkAlgorithm.py", line 152, in ProcessRequest
-    return vtkself.ProcessRequest(request, inInfo, outInfo)
-           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/vtkmodules/util/vtkAlgorithm.py", line 198, in ProcessRequest
-    return self.RequestData(request, inInfo, outInfo)
-           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/plotting/utilities/algorithms.py", line 575, in RequestData
-    result = surface.compute_normals(
-        cell_normals=False,
-        split_vertices=self._split_sharp_edges,
-        feature_angle=self._feature_angle,
-    )
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/_deprecate_positional_args.py", line 204, in inner_f
-    return f(*args, **kwargs)
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/filters/poly_data.py", line 2048, in compute_normals
-    raise RuntimeError(msg)
-RuntimeError: Normals could not be computed for unknown reasons.
-Please report the issue at https://github.com/pyvista/pyvista/issues.
-Traceback (most recent call last):
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/filters/poly_data.py", line 2034, in compute_normals
-    mesh['Normals']
-    ~~~~^^^^^^^^^^^
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/dataset.py", line 1561, in __getitem__
-    return self.get_array(name, preference=preference)
-           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/dataset.py", line 1487, in get_array
-    arr = get_array(self, name, preference=preference, err=True)
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/_deprecate_positional_args.py", line 204, in inner_f
-    return f(*args, **kwargs)
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/utilities/arrays.py", line 413, in get_array
-    raise KeyError(msg)
-KeyError: 'Data array (Normals) not present in this dataset.'
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/plotting/utilities/algorithms.py", line 575, in RequestData
-    result = surface.compute_normals(
-        cell_normals=False,
-        split_vertices=self._split_sharp_edges,
-        feature_angle=self._feature_angle,
-    )
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/_deprecate_positional_args.py", line 204, in inner_f
-    return f(*args, **kwargs)
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/filters/poly_data.py", line 2048, in compute_normals
-    raise RuntimeError(msg)
-RuntimeError: Normals could not be computed for unknown reasons.
-Please report the issue at https://github.com/pyvista/pyvista/issues.
-Traceback (most recent call last):
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/filters/poly_data.py", line 2034, in compute_normals
-    mesh['Normals']
-    ~~~~^^^^^^^^^^^
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/dataset.py", line 1561, in __getitem__
-    return self.get_array(name, preference=preference)
-           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/dataset.py", line 1487, in get_array
-    arr = get_array(self, name, preference=preference, err=True)
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/_deprecate_positional_args.py", line 204, in inner_f
-    return f(*args, **kwargs)
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/utilities/arrays.py", line 413, in get_array
-    raise KeyError(msg)
-KeyError: 'Data array (Normals) not present in this dataset.'
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/vtkmodules/util/vtkAlgorithm.py", line 152, in ProcessRequest
-    return vtkself.ProcessRequest(request, inInfo, outInfo)
-           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/vtkmodules/util/vtkAlgorithm.py", line 198, in ProcessRequest
-    return self.RequestData(request, inInfo, outInfo)
-           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/plotting/utilities/algorithms.py", line 575, in RequestData
-    result = surface.compute_normals(
-        cell_normals=False,
-        split_vertices=self._split_sharp_edges,
-        feature_angle=self._feature_angle,
-    )
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/_deprecate_positional_args.py", line 204, in inner_f
-    return f(*args, **kwargs)
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/filters/poly_data.py", line 2048, in compute_normals
-    raise RuntimeError(msg)
-RuntimeError: Normals could not be computed for unknown reasons.
-Please report the issue at https://github.com/pyvista/pyvista/issues.
-Traceback (most recent call last):
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/filters/poly_data.py", line 2034, in compute_normals
-    mesh['Normals']
-    ~~~~^^^^^^^^^^^
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/dataset.py", line 1561, in __getitem__
-    return self.get_array(name, preference=preference)
-           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/dataset.py", line 1487, in get_array
-    arr = get_array(self, name, preference=preference, err=True)
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/_deprecate_positional_args.py", line 204, in inner_f
-    return f(*args, **kwargs)
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/utilities/arrays.py", line 413, in get_array
-    raise KeyError(msg)
-KeyError: 'Data array (Normals) not present in this dataset.'
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/plotting/utilities/algorithms.py", line 575, in RequestData
-    result = surface.compute_normals(
-        cell_normals=False,
-        split_vertices=self._split_sharp_edges,
-        feature_angle=self._feature_angle,
-    )
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/_deprecate_positional_args.py", line 204, in inner_f
-    return f(*args, **kwargs)
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/filters/poly_data.py", line 2048, in compute_normals
-    raise RuntimeError(msg)
-RuntimeError: Normals could not be computed for unknown reasons.
-Please report the issue at https://github.com/pyvista/pyvista/issues.
-Traceback (most recent call last):
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/filters/poly_data.py", line 2034, in compute_normals
-    mesh['Normals']
-    ~~~~^^^^^^^^^^^
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/dataset.py", line 1561, in __getitem__
-    return self.get_array(name, preference=preference)
-           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/dataset.py", line 1487, in get_array
-    arr = get_array(self, name, preference=preference, err=True)
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/_deprecate_positional_args.py", line 204, in inner_f
-    return f(*args, **kwargs)
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/utilities/arrays.py", line 413, in get_array
-    raise KeyError(msg)
-KeyError: 'Data array (Normals) not present in this dataset.'
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/vtkmodules/util/vtkAlgorithm.py", line 152, in ProcessRequest
-    return vtkself.ProcessRequest(request, inInfo, outInfo)
-           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/vtkmodules/util/vtkAlgorithm.py", line 198, in ProcessRequest
-    return self.RequestData(request, inInfo, outInfo)
-           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/plotting/utilities/algorithms.py", line 575, in RequestData
-    result = surface.compute_normals(
-        cell_normals=False,
-        split_vertices=self._split_sharp_edges,
-        feature_angle=self._feature_angle,
-    )
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/_deprecate_positional_args.py", line 204, in inner_f
-    return f(*args, **kwargs)
-  File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/filters/poly_data.py", line 2048, in compute_normals
-    raise RuntimeError(msg)
-RuntimeError: Normals could not be computed for unknown reasons.
-Please report the issue at https://github.com/pyvista/pyvista/issues.
-</pre></div>
 </div>
 </section>
 <section id="the-lithology-grid-as-structureddata">
@@ -1592,7 +1392,7 @@ vertices as float32 (shown in 3D below). OMF renames <code class="docutils liter
 </span><span class="p">]</span><span class="w">
 </span><span class="n">omf</span><span class="o">.</span><span class="n">OMFWriter</span><span class="p">(</span><span class="n">project_omf</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s1">'</span><span class="s1">surfaces.omf</span><span class="s1">'</span><span class="p">)</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;omf.fileio.OMFWriter object at 0x7f1f33212e40&gt;
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;omf.fileio.OMFWriter object at 0x7f92fc156660&gt;
 </pre></div>
 </div>
 <p>Each file is read back by its own reader, and its vertices and triangles are
@@ -1682,7 +1482,7 @@ vertex change and the cell attributes each reader returns.</p>
     </tr>
     <tr>
       <th>surfaces.omf</th>
-      <td>23272</td>
+      <td>23270</td>
       <td>True</td>
       <td>0.0e+00</td>
       <td>Block id</td>
@@ -2070,8 +1870,8 @@ differ, and the imported one is the code that ran.</p>
     </tr>
     <tr>
       <th>gempy_engine</th>
-      <td>2026.2.1</td>
-      <td>2026.2.1</td>
+      <td>2026.2.2</td>
+      <td>2026.2.2</td>
       <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/gempy_engine</td>
     </tr>
     <tr>
@@ -2133,7 +1933,7 @@ differ, and the imported one is the code that ran.</p>
 </div>
 </div>
 <br />
-<br /><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 1.389 seconds)</p>
+<br /><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 1.499 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-tutorials-c-advanced-h08-subsurface-io-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/228a594e6a6510797c645c426d90591c/h08_subsurface_io.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">h08_subsurface_io.ipynb</span></code></a></p>

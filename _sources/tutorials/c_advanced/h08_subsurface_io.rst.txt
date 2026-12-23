@@ -1076,7 +1076,7 @@ contacts as red points.
     line = to_pyvista_line(trajectory, radius=.8, active_scalar='lith_ids')
     for lith_id, name in UNITS.items():           # one threshold, so one color, per unit
         unit_line = line.threshold((lith_id - .5, lith_id + .5), scalars='lith_ids')
-        plotter.add_mesh(unit_line, color=COLORS[name], smooth_shading=True, ambient=.35)
+        plotter.add_mesh(unit_line, color=COLORS[name], ambient=.35)
     plotter.add_mesh(to_pyvista_mesh(surfaces), scalars='id', preference='cell',
                      cmap=list(COLORS.values())[:2], opacity=.8, show_scalar_bar=False,
                      lighting=False)              # flat colors: no dark limbs
@@ -1117,209 +1117,6 @@ contacts as red points.
        .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/tutorials/c_advanced/images/sphx_glr_h08_subsurface_io_004.vtksz
 
 
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Traceback (most recent call last):
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/filters/poly_data.py", line 2034, in compute_normals
-        mesh['Normals']
-        ~~~~^^^^^^^^^^^
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/dataset.py", line 1561, in __getitem__
-        return self.get_array(name, preference=preference)
-               ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/dataset.py", line 1487, in get_array
-        arr = get_array(self, name, preference=preference, err=True)
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/_deprecate_positional_args.py", line 204, in inner_f
-        return f(*args, **kwargs)
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/utilities/arrays.py", line 413, in get_array
-        raise KeyError(msg)
-    KeyError: 'Data array (Normals) not present in this dataset.'
-
-    During handling of the above exception, another exception occurred:
-
-    Traceback (most recent call last):
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/plotting/utilities/algorithms.py", line 575, in RequestData
-        result = surface.compute_normals(
-            cell_normals=False,
-            split_vertices=self._split_sharp_edges,
-            feature_angle=self._feature_angle,
-        )
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/_deprecate_positional_args.py", line 204, in inner_f
-        return f(*args, **kwargs)
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/filters/poly_data.py", line 2048, in compute_normals
-        raise RuntimeError(msg)
-    RuntimeError: Normals could not be computed for unknown reasons.
-    Please report the issue at https://github.com/pyvista/pyvista/issues.
-    Traceback (most recent call last):
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/filters/poly_data.py", line 2034, in compute_normals
-        mesh['Normals']
-        ~~~~^^^^^^^^^^^
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/dataset.py", line 1561, in __getitem__
-        return self.get_array(name, preference=preference)
-               ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/dataset.py", line 1487, in get_array
-        arr = get_array(self, name, preference=preference, err=True)
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/_deprecate_positional_args.py", line 204, in inner_f
-        return f(*args, **kwargs)
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/utilities/arrays.py", line 413, in get_array
-        raise KeyError(msg)
-    KeyError: 'Data array (Normals) not present in this dataset.'
-
-    During handling of the above exception, another exception occurred:
-
-    Traceback (most recent call last):
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/vtkmodules/util/vtkAlgorithm.py", line 152, in ProcessRequest
-        return vtkself.ProcessRequest(request, inInfo, outInfo)
-               ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/vtkmodules/util/vtkAlgorithm.py", line 198, in ProcessRequest
-        return self.RequestData(request, inInfo, outInfo)
-               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/plotting/utilities/algorithms.py", line 575, in RequestData
-        result = surface.compute_normals(
-            cell_normals=False,
-            split_vertices=self._split_sharp_edges,
-            feature_angle=self._feature_angle,
-        )
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/_deprecate_positional_args.py", line 204, in inner_f
-        return f(*args, **kwargs)
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/filters/poly_data.py", line 2048, in compute_normals
-        raise RuntimeError(msg)
-    RuntimeError: Normals could not be computed for unknown reasons.
-    Please report the issue at https://github.com/pyvista/pyvista/issues.
-    Traceback (most recent call last):
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/filters/poly_data.py", line 2034, in compute_normals
-        mesh['Normals']
-        ~~~~^^^^^^^^^^^
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/dataset.py", line 1561, in __getitem__
-        return self.get_array(name, preference=preference)
-               ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/dataset.py", line 1487, in get_array
-        arr = get_array(self, name, preference=preference, err=True)
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/_deprecate_positional_args.py", line 204, in inner_f
-        return f(*args, **kwargs)
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/utilities/arrays.py", line 413, in get_array
-        raise KeyError(msg)
-    KeyError: 'Data array (Normals) not present in this dataset.'
-
-    During handling of the above exception, another exception occurred:
-
-    Traceback (most recent call last):
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/plotting/utilities/algorithms.py", line 575, in RequestData
-        result = surface.compute_normals(
-            cell_normals=False,
-            split_vertices=self._split_sharp_edges,
-            feature_angle=self._feature_angle,
-        )
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/_deprecate_positional_args.py", line 204, in inner_f
-        return f(*args, **kwargs)
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/filters/poly_data.py", line 2048, in compute_normals
-        raise RuntimeError(msg)
-    RuntimeError: Normals could not be computed for unknown reasons.
-    Please report the issue at https://github.com/pyvista/pyvista/issues.
-    Traceback (most recent call last):
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/filters/poly_data.py", line 2034, in compute_normals
-        mesh['Normals']
-        ~~~~^^^^^^^^^^^
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/dataset.py", line 1561, in __getitem__
-        return self.get_array(name, preference=preference)
-               ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/dataset.py", line 1487, in get_array
-        arr = get_array(self, name, preference=preference, err=True)
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/_deprecate_positional_args.py", line 204, in inner_f
-        return f(*args, **kwargs)
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/utilities/arrays.py", line 413, in get_array
-        raise KeyError(msg)
-    KeyError: 'Data array (Normals) not present in this dataset.'
-
-    During handling of the above exception, another exception occurred:
-
-    Traceback (most recent call last):
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/vtkmodules/util/vtkAlgorithm.py", line 152, in ProcessRequest
-        return vtkself.ProcessRequest(request, inInfo, outInfo)
-               ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/vtkmodules/util/vtkAlgorithm.py", line 198, in ProcessRequest
-        return self.RequestData(request, inInfo, outInfo)
-               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/plotting/utilities/algorithms.py", line 575, in RequestData
-        result = surface.compute_normals(
-            cell_normals=False,
-            split_vertices=self._split_sharp_edges,
-            feature_angle=self._feature_angle,
-        )
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/_deprecate_positional_args.py", line 204, in inner_f
-        return f(*args, **kwargs)
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/filters/poly_data.py", line 2048, in compute_normals
-        raise RuntimeError(msg)
-    RuntimeError: Normals could not be computed for unknown reasons.
-    Please report the issue at https://github.com/pyvista/pyvista/issues.
-    Traceback (most recent call last):
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/filters/poly_data.py", line 2034, in compute_normals
-        mesh['Normals']
-        ~~~~^^^^^^^^^^^
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/dataset.py", line 1561, in __getitem__
-        return self.get_array(name, preference=preference)
-               ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/dataset.py", line 1487, in get_array
-        arr = get_array(self, name, preference=preference, err=True)
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/_deprecate_positional_args.py", line 204, in inner_f
-        return f(*args, **kwargs)
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/utilities/arrays.py", line 413, in get_array
-        raise KeyError(msg)
-    KeyError: 'Data array (Normals) not present in this dataset.'
-
-    During handling of the above exception, another exception occurred:
-
-    Traceback (most recent call last):
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/plotting/utilities/algorithms.py", line 575, in RequestData
-        result = surface.compute_normals(
-            cell_normals=False,
-            split_vertices=self._split_sharp_edges,
-            feature_angle=self._feature_angle,
-        )
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/_deprecate_positional_args.py", line 204, in inner_f
-        return f(*args, **kwargs)
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/filters/poly_data.py", line 2048, in compute_normals
-        raise RuntimeError(msg)
-    RuntimeError: Normals could not be computed for unknown reasons.
-    Please report the issue at https://github.com/pyvista/pyvista/issues.
-    Traceback (most recent call last):
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/filters/poly_data.py", line 2034, in compute_normals
-        mesh['Normals']
-        ~~~~^^^^^^^^^^^
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/dataset.py", line 1561, in __getitem__
-        return self.get_array(name, preference=preference)
-               ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/dataset.py", line 1487, in get_array
-        arr = get_array(self, name, preference=preference, err=True)
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/_deprecate_positional_args.py", line 204, in inner_f
-        return f(*args, **kwargs)
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/utilities/arrays.py", line 413, in get_array
-        raise KeyError(msg)
-    KeyError: 'Data array (Normals) not present in this dataset.'
-
-    During handling of the above exception, another exception occurred:
-
-    Traceback (most recent call last):
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/vtkmodules/util/vtkAlgorithm.py", line 152, in ProcessRequest
-        return vtkself.ProcessRequest(request, inInfo, outInfo)
-               ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/vtkmodules/util/vtkAlgorithm.py", line 198, in ProcessRequest
-        return self.RequestData(request, inInfo, outInfo)
-               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/plotting/utilities/algorithms.py", line 575, in RequestData
-        result = surface.compute_normals(
-            cell_normals=False,
-            split_vertices=self._split_sharp_edges,
-            feature_angle=self._feature_angle,
-        )
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/_deprecate_positional_args.py", line 204, in inner_f
-        return f(*args, **kwargs)
-      File "/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/pyvista/core/filters/poly_data.py", line 2048, in compute_normals
-        raise RuntimeError(msg)
-    RuntimeError: Normals could not be computed for unknown reasons.
-    Please report the issue at https://github.com/pyvista/pyvista/issues.
 
 
 
@@ -1515,7 +1312,7 @@ vertices as float32 (shown in 3D below). OMF renames ``id`` to ``Block id`` from
  .. code-block:: none
 
 
-    <omf.fileio.OMFWriter object at 0x7f1f33212e40>
+    <omf.fileio.OMFWriter object at 0x7f92fc156660>
 
 
 
@@ -1652,7 +1449,7 @@ vertex change and the cell attributes each reader returns.
         </tr>
         <tr>
           <th>surfaces.omf</th>
-          <td>23272</td>
+          <td>23270</td>
           <td>True</td>
           <td>0.0e+00</td>
           <td>Block id</td>
@@ -2267,8 +2064,8 @@ One row per package.
         </tr>
         <tr>
           <th>gempy_engine</th>
-          <td>2026.2.1</td>
-          <td>2026.2.1</td>
+          <td>2026.2.2</td>
+          <td>2026.2.2</td>
           <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/gempy_engine</td>
         </tr>
         <tr>
@@ -2335,7 +2132,7 @@ One row per package.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.389 seconds)
+   **Total running time of the script:** (0 minutes 1.499 seconds)
 
 
 .. _sphx_glr_download_tutorials_c_advanced_h08_subsurface_io.py:

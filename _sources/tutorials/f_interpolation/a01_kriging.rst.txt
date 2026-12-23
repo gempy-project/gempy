@@ -343,7 +343,7 @@ model's surfaces alone:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f4cafc3d0>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f93e1593e70>
 
 
 
@@ -660,7 +660,7 @@ independently of core GemPy, so compare these against your own environment.
 
 
     gempy            not installed
-    gempy_engine          2026.2.1
+    gempy_engine          2026.2.2
     gempy_plugins         2026.2.0
     gstools                  1.7.0
     scipy                   1.18.1
@@ -674,7 +674,7 @@ independently of core GemPy, so compare these against your own environment.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 20.891 seconds)
+   **Total running time of the script:** (0 minutes 21.334 seconds)
 
 
 .. _sphx_glr_download_tutorials_f_interpolation_a01_kriging.py:

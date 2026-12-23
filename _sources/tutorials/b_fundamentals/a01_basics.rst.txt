@@ -580,7 +580,7 @@ and ``plot_3d`` shows the same data in an interactive 3D view:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f5498ac60>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f934db95310>
 
 
 
@@ -697,7 +697,7 @@ position in ``map_stack_to_surfaces``, 0-indexed) -- group 0 is the fault:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f5425cf50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92fe088950>
 
 
 
@@ -725,7 +725,7 @@ and group 1 is the stratigraphy, visibly offset by the fault:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f541bb250>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92fdd6d850>
 
 
 
@@ -775,7 +775,7 @@ The same result in 3D, with the surfaces extracted via dual contouring:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f5498b4d0>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f92fe1fe300>
 
 
 
@@ -867,7 +867,7 @@ lets a model's surfaces be intersected with real (or, as below, synthetic) terra
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1fc83fb150>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f92fde004b0>
 
 
 
@@ -1084,7 +1084,7 @@ redo the setup above:
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 39.807 seconds)
+   **Total running time of the script:** (0 minutes 40.465 seconds)
 
 
 .. _sphx_glr_download_tutorials_b_fundamentals_a01_basics.py:

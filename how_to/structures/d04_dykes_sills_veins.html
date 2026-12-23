@@ -406,6 +406,7 @@
 <li class="toctree-l2"><a class="reference internal" href="h08_fault_networks.html">Fault Networks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="i09_thrusts.html">Thrusts and Repeated Stratigraphy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="j10_units_that_change_thickness.html">Units That Change Thickness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="k11_detail_with_micro_points.html">Fine Detail with Micro Points</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../questions/index.html">Testing a model and asking it questions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -418,6 +419,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../questions/g07_fault_crossing_probability.html">Will the Well Cross the Fault?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../questions/h08_tunnel_alignment.html">Ground Conditions Along a Tunnel Alignment</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../questions/i09_co2_closure_and_spill_point.html">CO2 Storage Screening: Closure and Spill Point</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/j10_leave_out_a_section.html">Predict a Cross-Section You Left Out</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../outputs/index.html">Maps, figures and hand-off</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -693,12 +695,12 @@ across the model. The section along y = 500 m cuts it across the strike.</p>
 <img src="../../_images/sphx_glr_d04_dykes_sills_veins_001.png" srcset="../../_images/sphx_glr_d04_dykes_sills_veins_001.png" alt="Cell Number: 16 Direction: z" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>dyke_100m: refinement 5, computed in 2.9 s
 dyke present along 100% of the strike length
 
-&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f2fd84c50&gt;
+&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92e4bf0dd0&gt;
 </pre></div>
 </div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">dyke_100</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">500.0</span><span class="p">,</span> <span class="n">show_boundaries</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_d04_dykes_sills_veins_002.png" srcset="../../_images/sphx_glr_d04_dykes_sills_veins_002.png" alt="Cell Number: 32 Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f2f688250&gt;
+<img src="../../_images/sphx_glr_d04_dykes_sills_veins_002.png" srcset="../../_images/sphx_glr_d04_dykes_sills_veins_002.png" alt="Cell Number: 32 Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92e531c250&gt;
 </pre></div>
 </div>
 <p>The dyke is cut out of both layers. The strike length is measured on the layer of
@@ -725,7 +727,7 @@ thins the dyke to 40 m (half-width 20 m), about 2.6 cells.</p>
 <img src="../../_images/sphx_glr_d04_dykes_sills_veins_003.png" srcset="../../_images/sphx_glr_d04_dykes_sills_veins_003.png" alt="Cell Number: 16 Direction: z" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>dyke_40m_sparse: refinement 5, computed in 2.5 s
 dyke present along 62% of the strike length
 
-&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f3601f2d0&gt;
+&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92e5b079d0&gt;
 </pre></div>
 </div>
 <p>The map shows isolated beads instead of one strip, and the fraction of the strike
@@ -743,10 +745,10 @@ every 100 m instead of every 250 m.</p>
 </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">dyke present along </span><span class="si">{</span><span class="n">strike_fraction</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">dyke_40_dense</span></a><span class="p">)</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2"> of the strike length</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">dyke_40_dense</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">250.0</span><span class="p">,</span> <span class="n">show_boundaries</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_d04_dykes_sills_veins_004.png" srcset="../../_images/sphx_glr_d04_dykes_sills_veins_004.png" alt="Cell Number: 16 Direction: z" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>dyke_40m_dense: refinement 5, computed in 2.9 s
+<img src="../../_images/sphx_glr_d04_dykes_sills_veins_004.png" srcset="../../_images/sphx_glr_d04_dykes_sills_veins_004.png" alt="Cell Number: 16 Direction: z" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>dyke_40m_dense: refinement 5, computed in 3.0 s
 dyke present along 100% of the strike length
 
-&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f36187e50&gt;
+&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92e5405cd0&gt;
 </pre></div>
 </div>
 <p>The dyke is now continuous along the whole strike (100 %), with a nearly uniform width
@@ -813,9 +815,9 @@ the list, so that it cuts <code class="docutils literal notranslate"><span class
 </span><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">sill</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">500.0</span><span class="p">,</span> <span class="n">show_boundaries</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_d04_dykes_sills_veins_005.png" srcset="../../_images/sphx_glr_d04_dykes_sills_veins_005.png" alt="Cell Number: 32 Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>sill: refinement 5, computed in 3.8 s
+<img src="../../_images/sphx_glr_d04_dykes_sills_veins_005.png" srcset="../../_images/sphx_glr_d04_dykes_sills_veins_005.png" alt="Cell Number: 32 Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>sill: refinement 5, computed in 3.9 s
 
-&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f35f15850&gt;
+&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92e571ff50&gt;
 </pre></div>
 </div>
 <p>The sill is a continuous tabular body, about 80 m thick, that rises to the east. It
@@ -838,7 +840,7 @@ dyke is the younger one and the second dyke, striking 060 degrees, is cut by it.
 </span></pre></div></div>
 <img src="../../_images/sphx_glr_d04_dykes_sills_veins_006.png" srcset="../../_images/sphx_glr_d04_dykes_sills_veins_006.png" alt="Cell Number: 16 Direction: z" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>two_dykes: refinement 5, computed in 5.0 s
 
-&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f2f7c8dd0&gt;
+&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92e5a39d50&gt;
 </pre></div>
 </div>
 <p>The north-south dyke runs through the whole model. The 060 dyke is interrupted by
@@ -875,7 +877,7 @@ the grid or the question.</p></li>
 <p>See also: <a class="reference internal" href="b02_units_that_stop.html#sphx-glr-how-to-structures-b02-units-that-stop-py"><span class="std std-ref">Units That Stop: Pinch-Outs, Channels, Lenses and Empty Space</span></a> for units
 that end inside the model, <a class="reference internal" href="e05_salt_diapirs.html#sphx-glr-how-to-structures-e05-salt-diapirs-py"><span class="std std-ref">Salt Domes and Diapirs</span></a> for
 thick bodies with an overhang, and <a class="reference internal" href="../../guides/performance.html"><span class="doc">Performance and hardware</span></a> for the cost of a finer grid.</p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 17.624 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 17.826 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-how-to-structures-d04-dykes-sills-veins-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/188f62cca795ca984dcc41cf88f87daa/d04_dykes_sills_veins.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">d04_dykes_sills_veins.ipynb</span></code></a></p>

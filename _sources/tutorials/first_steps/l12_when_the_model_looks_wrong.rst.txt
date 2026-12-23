@@ -127,7 +127,7 @@ the scalar field grows upwards, towards the younger rock.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f54117f50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f93f76c9d50>
 
 
 
@@ -185,7 +185,7 @@ are still in the plot, but no cells carry its colour.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1ffdfedd50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92fe075cd0>
 
 
 
@@ -242,7 +242,7 @@ groups need an orientation, as they do here.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f549b7a50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92fdf1e9d0>
 
 
 
@@ -312,7 +312,7 @@ computing, GemPy re-sorts the surfaces of a group by their scalar-field value.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f54353850>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92fdfb2c50>
 
 
 
@@ -367,7 +367,7 @@ vector.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f54374bd0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f93fa0e01d0>
 
 
 
@@ -424,7 +424,7 @@ below the box, which spans z = 0 to 100.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f541a2550>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92fdff8cd0>
 
 
 
@@ -483,7 +483,7 @@ the ``basement`` colour instead.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f541fff50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92fdd89050>
 
 
 
@@ -565,7 +565,7 @@ younger, and it hides the layers there.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f541fff50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92fdfd65d0>
 
 
 
@@ -613,7 +613,7 @@ younger, and it hides the layers there.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f543522d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92fdeef150>
 
 
 
@@ -666,7 +666,7 @@ in the lower right, below the ``Shale``.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f543522d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92fdd5a050>
 
 
 
@@ -716,7 +716,7 @@ of the groups from the order of the dictionary.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f549f3cd0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92fdeef150>
 
 
 
@@ -780,7 +780,7 @@ appears next to the figure.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f54046850>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92fe0e86d0>
 
 
 
@@ -833,7 +833,7 @@ same two points per layer as in the first fault model are enough.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f540ad6d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92fdc30cd0>
 
 
 
@@ -892,7 +892,7 @@ the flat layers, because nothing constrains them there.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f549b4450>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92fe0753d0>
 
 
 
@@ -956,7 +956,7 @@ not perfectly flat; more data would flatten them further.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1ffb6bfc50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92fdf07850>
 
 
 
@@ -1043,7 +1043,7 @@ that has no surface points.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f549f0ad0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92fde1e2d0>
 
 
 
@@ -1060,7 +1060,7 @@ If it still looks wrong
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.303 seconds)
+   **Total running time of the script:** (0 minutes 2.515 seconds)
 
 
 .. _sphx_glr_download_tutorials_first_steps_l12_when_the_model_looks_wrong.py:

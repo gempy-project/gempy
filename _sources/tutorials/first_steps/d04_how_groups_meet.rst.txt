@@ -354,7 +354,7 @@ What you learned
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.473 seconds)
+   **Total running time of the script:** (0 minutes 2.540 seconds)
 
 
 .. _sphx_glr_download_tutorials_first_steps_d04_how_groups_meet.py:

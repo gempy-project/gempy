@@ -296,7 +296,7 @@ The run time is measured, since it depends strongly on the hardware.
  .. code-block:: none
 
     Engine: PyTorch on the GPU
-    compute: 26 s
+    compute: 27 s
 
 
 
@@ -1164,7 +1164,7 @@ The package versions this page was generated with.
 
 
     gempy           not installed
-    gempy_engine         2026.2.1
+    gempy_engine         2026.2.2
     numpy                2.6.0rc1
     pandas                  2.3.3
     scipy                  1.18.1
@@ -1180,7 +1180,7 @@ The package versions this page was generated with.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 26.449 seconds)
+   **Total running time of the script:** (0 minutes 28.118 seconds)
 
 
 .. _sphx_glr_download_how_to_outputs_b02_structure_contour_maps.py:

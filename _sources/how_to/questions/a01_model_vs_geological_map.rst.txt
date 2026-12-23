@@ -446,7 +446,7 @@ comparison. Its y labels are in millions of metres (5.6120 x 1e6 is 5 612 000 m)
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f2fad1fd0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92cc1681d0>
 
 
 
@@ -1233,7 +1233,7 @@ raster conversion depend on the shapely, geopandas and rasterio versions.
 
 
     gempy                not installed
-    gempy_engine              2026.2.1
+    gempy_engine              2026.2.2
     gempy_viewer              2026.0.5
     subsurface-terra    2026.2.6.post1
     geopandas                    1.2.1
@@ -1249,7 +1249,7 @@ raster conversion depend on the shapely, geopandas and rasterio versions.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 10.474 seconds)
+   **Total running time of the script:** (0 minutes 9.844 seconds)
 
 
 .. _sphx_glr_download_how_to_questions_a01_model_vs_geological_map.py:

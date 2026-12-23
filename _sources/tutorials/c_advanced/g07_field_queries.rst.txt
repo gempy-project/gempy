@@ -181,7 +181,7 @@ Compute the model once, with its surface meshes, and time the solve.
 
     Surface points hash:  8fe9250462c3e65080818a84d29925378664f6be46301dcdb42ed4047aa3fe6f
     Orientations hash:  58d1d28be0c52dfdcedf36c9adc3b231e67d6923554159d6484dba589b0bfc5e
-    compute_model on 262,144 cells (with meshes): 1.22 s
+    compute_model on 262,144 cells (with meshes): 1.27 s
 
 
 
@@ -282,7 +282,7 @@ which are faults, which faults offset which stack, and each stack's surface leve
 
  .. code-block:: none
 
-    prepared in 15 ms; fault stacks (0,)
+    prepared in 16 ms; fault stacks (0,)
 
 
 
@@ -411,7 +411,7 @@ Classify random points inside the model extent, and time the query.
 
  .. code-block:: none
 
-    20,000 random points classified in 0.35 s
+    20,000 random points classified in 0.37 s
 
 
 
@@ -602,7 +602,7 @@ so the two panels show the same plane.
 
  .. code-block:: none
 
-    section y = 507.8 m, 160,000 points in 1.06 s
+    section y = 507.8 m, 160,000 points in 1.10 s
 
 
 
@@ -1284,7 +1284,7 @@ its own grid. Its gain is that new points need no grid change and no new solve.
 
  .. code-block:: none
 
-    evaluate_fields: shape (2, 20000), 0.38 s; max difference to the evaluator 0.0e+00
+    evaluate_fields: shape (2, 20000), 0.40 s; max difference to the evaluator 0.0e+00
 
 
 
@@ -1311,7 +1311,7 @@ its own grid. Its gain is that new points need no grid change and no new solve.
 
  .. code-block:: none
 
-    new solve: 1.56 s; unit agrees at 20,000 of 20,000 points
+    new solve: 1.61 s; unit agrees at 20,000 of 20,000 points
 
 
 
@@ -1364,29 +1364,29 @@ its own grid. Its gain is that new points need no grid change and no new solve.
           <th>0</th>
           <td>evaluator, random points</td>
           <td>20000</td>
-          <td>0.35</td>
-          <td>57103.33</td>
+          <td>0.37</td>
+          <td>53946.77</td>
         </tr>
         <tr>
           <th>1</th>
           <td>evaluator, grid centers</td>
           <td>262144</td>
-          <td>2.79</td>
-          <td>93946.68</td>
+          <td>2.92</td>
+          <td>89643.18</td>
         </tr>
         <tr>
           <th>2</th>
           <td>compute_model, own grid</td>
           <td>262144</td>
-          <td>1.22</td>
-          <td>215219.60</td>
+          <td>1.27</td>
+          <td>206988.25</td>
         </tr>
         <tr>
           <th>3</th>
           <td>compute_model, custom grid</td>
           <td>20000</td>
-          <td>1.56</td>
-          <td>12801.49</td>
+          <td>1.61</td>
+          <td>12395.85</td>
         </tr>
       </tbody>
     </table>
@@ -1760,8 +1760,8 @@ differ, and the imported one is the code that ran.
         </tr>
         <tr>
           <th>gempy_engine</th>
-          <td>2026.2.1</td>
-          <td>2026.2.1</td>
+          <td>2026.2.2</td>
+          <td>2026.2.2</td>
           <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/gempy_engine</td>
         </tr>
         <tr>
@@ -1792,7 +1792,7 @@ differ, and the imported one is the code that ran.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 13.730 seconds)
+   **Total running time of the script:** (0 minutes 14.219 seconds)
 
 
 .. _sphx_glr_download_tutorials_c_advanced_g07_field_queries.py:

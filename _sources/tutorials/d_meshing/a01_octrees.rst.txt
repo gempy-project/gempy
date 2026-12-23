@@ -412,7 +412,7 @@ Each level halves the cells. ``refinement=5`` gives levels 0 to 4.
 
  .. code-block:: none
 
-    Computed in 2.18 s (1.76 s in the levels).
+    Computed in 2.18 s (1.77 s in the levels).
 
 
 
@@ -1288,7 +1288,7 @@ children of the support cells: a halo around every contact.
         </tr>
         <tr>
           <th>BALANCED</th>
-          <td>2.83</td>
+          <td>2.84</td>
           <td>32</td>
           <td>256</td>
           <td>2048</td>
@@ -1298,7 +1298,7 @@ children of the support cells: a halo around every contact.
         </tr>
         <tr>
           <th>PRECISE</th>
-          <td>3.16</td>
+          <td>3.15</td>
           <td>32</td>
           <td>256</td>
           <td>2048</td>
@@ -1522,9 +1522,9 @@ Then a regular grid with the same finest cells, from 2 levels on:
           <th>5</th>
           <td>(64, 64, 32)</td>
           <td>93808</td>
-          <td>1.80</td>
+          <td>1.79</td>
           <td>131072</td>
-          <td>2.18</td>
+          <td>2.20</td>
         </tr>
       </tbody>
     </table>
@@ -1703,8 +1703,8 @@ differ, and the imported one is the code that ran.
         </tr>
         <tr>
           <th>gempy_engine</th>
-          <td>2026.2.1</td>
-          <td>2026.2.1</td>
+          <td>2026.2.2</td>
+          <td>2026.2.2</td>
           <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/gempy_engine</td>
         </tr>
         <tr>
@@ -1735,7 +1735,7 @@ differ, and the imported one is the code that ran.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 13.948 seconds)
+   **Total running time of the script:** (0 minutes 13.931 seconds)
 
 
 .. _sphx_glr_download_tutorials_d_meshing_a01_octrees.py:

@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**21:14.610** total execution time for 114 files **from all galleries**:
+**22:27.898** total execution time for 117 files **from all galleries**:
 
 .. container::
 
@@ -33,344 +33,353 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_examples_real_Hecho.py` (``../../examples/examples/real/Hecho.py``)
-     - 01:50.761
+     - 01:58.034
      - 0.0
    * - :ref:`sphx_glr_examples_real_Claudius.py` (``../../examples/examples/real/Claudius.py``)
-     - 01:02.361
+     - 01:01.409
      - 0.0
    * - :ref:`sphx_glr_examples_real_Alesmodel.py` (``../../examples/examples/real/Alesmodel.py``)
-     - 00:45.294
+     - 00:45.277
      - 0.0
    * - :ref:`sphx_glr_how_to_data_b02_gis_layers_to_gempy.py` (``../../examples/how_to/data/b02_gis_layers_to_gempy.py``)
-     - 00:43.211
-     - 0.0
-   * - :ref:`sphx_glr_tutorials_b_fundamentals_a01_basics.py` (``../../examples/tutorials/b_fundamentals/a01_basics.py``)
-     - 00:39.807
+     - 00:43.333
      - 0.0
    * - :ref:`sphx_glr_examples_real_Perth_basin.py` (``../../examples/examples/real/Perth_basin.py``)
-     - 00:38.696
+     - 00:41.082
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_b_fundamentals_a01_basics.py` (``../../examples/tutorials/b_fundamentals/a01_basics.py``)
+     - 00:40.465
      - 0.0
    * - :ref:`sphx_glr_how_to_questions_d04_gravity_profile.py` (``../../examples/how_to/questions/d04_gravity_profile.py``)
-     - 00:36.219
+     - 00:38.898
      - 0.0
    * - :ref:`sphx_glr_how_to_structures_b02_units_that_stop.py` (``../../examples/how_to/structures/b02_units_that_stop.py``)
-     - 00:30.555
-     - 0.0
-   * - :ref:`sphx_glr_tutorials_c_advanced_b02_gravity.py` (``../../examples/tutorials/c_advanced/b02_gravity.py``)
-     - 00:27.038
+     - 00:31.864
      - 0.0
    * - :ref:`sphx_glr_how_to_outputs_b02_structure_contour_maps.py` (``../../examples/how_to/outputs/b02_structure_contour_maps.py``)
-     - 00:26.449
+     - 00:28.118
      - 0.0
-   * - :ref:`sphx_glr_tutorials_d_meshing_b02_surface_meshes.py` (``../../examples/tutorials/d_meshing/b02_surface_meshes.py``)
-     - 00:25.452
+   * - :ref:`sphx_glr_tutorials_c_advanced_b02_gravity.py` (``../../examples/tutorials/c_advanced/b02_gravity.py``)
+     - 00:27.757
      - 0.0
    * - :ref:`sphx_glr_tutorials_d_meshing_d04_tetrahedral_volume_meshes.py` (``../../examples/tutorials/d_meshing/d04_tetrahedral_volume_meshes.py``)
-     - 00:25.346
+     - 00:25.675
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_d_meshing_b02_surface_meshes.py` (``../../examples/tutorials/d_meshing/b02_surface_meshes.py``)
+     - 00:25.593
      - 0.0
    * - :ref:`sphx_glr_how_to_structures_f06_unconformities.py` (``../../examples/how_to/structures/f06_unconformities.py``)
-     - 00:25.157
-     - 0.0
-   * - :ref:`sphx_glr_tutorials_c_advanced_i09_meshes_to_modflow.py` (``../../examples/tutorials/c_advanced/i09_meshes_to_modflow.py``)
-     - 00:23.639
-     - 0.0
-   * - :ref:`sphx_glr_tutorials_b_fundamentals_g07_micro_anisotropy.py` (``../../examples/tutorials/b_fundamentals/g07_micro_anisotropy.py``)
-     - 00:23.565
+     - 00:25.360
      - 0.0
    * - :ref:`sphx_glr_how_to_data_j10_horizons_from_other_software.py` (``../../examples/how_to/data/j10_horizons_from_other_software.py``)
-     - 00:22.328
+     - 00:24.174
      - 0.0
-   * - :ref:`sphx_glr_tutorials_d_meshing_e05_volumes_and_tonnage.py` (``../../examples/tutorials/d_meshing/e05_volumes_and_tonnage.py``)
-     - 00:21.577
+   * - :ref:`sphx_glr_tutorials_c_advanced_i09_meshes_to_modflow.py` (``../../examples/tutorials/c_advanced/i09_meshes_to_modflow.py``)
+     - 00:23.872
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_b_fundamentals_g07_micro_anisotropy.py` (``../../examples/tutorials/b_fundamentals/g07_micro_anisotropy.py``)
+     - 00:22.836
      - 0.0
    * - :ref:`sphx_glr_tutorials_c_advanced_f06_finite_faults.py` (``../../examples/tutorials/c_advanced/f06_finite_faults.py``)
-     - 00:21.205
+     - 00:21.857
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_d_meshing_e05_volumes_and_tonnage.py` (``../../examples/tutorials/d_meshing/e05_volumes_and_tonnage.py``)
+     - 00:21.852
      - 0.0
    * - :ref:`sphx_glr_tutorials_f_interpolation_a01_kriging.py` (``../../examples/tutorials/f_interpolation/a01_kriging.py``)
-     - 00:20.891
+     - 00:21.334
      - 0.0
    * - :ref:`sphx_glr_tutorials_e_geological_space_c03_embeddings_and_tetrahedra.py` (``../../examples/tutorials/e_geological_space/c03_embeddings_and_tetrahedra.py``)
-     - 00:20.258
-     - 0.0
-   * - :ref:`sphx_glr_tutorials_b_fundamentals_c03_grids.py` (``../../examples/tutorials/b_fundamentals/c03_grids.py``)
-     - 00:19.446
+     - 00:20.482
      - 0.0
    * - :ref:`sphx_glr_examples_real_Moureze.py` (``../../examples/examples/real/Moureze.py``)
-     - 00:18.118
+     - 00:19.596
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_b_fundamentals_c03_grids.py` (``../../examples/tutorials/b_fundamentals/c03_grids.py``)
+     - 00:19.430
+     - 0.0
+   * - :ref:`sphx_glr_how_to_structures_k11_detail_with_micro_points.py` (``../../examples/how_to/structures/k11_detail_with_micro_points.py``)
+     - 00:19.304
      - 0.0
    * - :ref:`sphx_glr_examples_real_Greenstone.py` (``../../examples/examples/real/Greenstone.py``)
-     - 00:17.657
+     - 00:18.846
      - 0.0
    * - :ref:`sphx_glr_how_to_structures_d04_dykes_sills_veins.py` (``../../examples/how_to/structures/d04_dykes_sills_veins.py``)
-     - 00:17.624
-     - 0.0
-   * - :ref:`sphx_glr_tutorials_a_getting_started_video_tutorial_model_1.py` (``../../examples/tutorials/a_getting_started/video_tutorial_model_1.py``)
-     - 00:16.231
-     - 0.0
-   * - :ref:`sphx_glr_how_to_structures_e05_salt_diapirs.py` (``../../examples/how_to/structures/e05_salt_diapirs.py``)
-     - 00:16.175
+     - 00:17.826
      - 0.0
    * - :ref:`sphx_glr_how_to_outputs_f06_thermal_properties.py` (``../../examples/how_to/outputs/f06_thermal_properties.py``)
-     - 00:15.726
+     - 00:16.515
+     - 0.0
+   * - :ref:`sphx_glr_how_to_structures_e05_salt_diapirs.py` (``../../examples/how_to/structures/e05_salt_diapirs.py``)
+     - 00:16.331
      - 0.0
    * - :ref:`sphx_glr_examples_geometries_h08_more_examples.py` (``../../examples/examples/geometries/h08_more_examples.py``)
-     - 00:14.675
+     - 00:15.687
      - 0.0
    * - :ref:`sphx_glr_how_to_data_d04_compass_readings.py` (``../../examples/how_to/data/d04_compass_readings.py``)
-     - 00:14.614
+     - 00:14.870
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_a_getting_started_video_tutorial_model_1.py` (``../../examples/tutorials/a_getting_started/video_tutorial_model_1.py``)
+     - 00:14.847
      - 0.0
    * - :ref:`sphx_glr_how_to_outputs_c03_depth_slices_and_fences.py` (``../../examples/how_to/outputs/c03_depth_slices_and_fences.py``)
-     - 00:14.010
-     - 0.0
-   * - :ref:`sphx_glr_tutorials_d_meshing_a01_octrees.py` (``../../examples/tutorials/d_meshing/a01_octrees.py``)
-     - 00:13.948
+     - 00:14.467
      - 0.0
    * - :ref:`sphx_glr_tutorials_c_advanced_g07_field_queries.py` (``../../examples/tutorials/c_advanced/g07_field_queries.py``)
-     - 00:13.730
+     - 00:14.219
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_d_meshing_a01_octrees.py` (``../../examples/tutorials/d_meshing/a01_octrees.py``)
+     - 00:13.931
      - 0.0
    * - :ref:`sphx_glr_how_to_data_f06_cross_sections_to_3d.py` (``../../examples/how_to/data/f06_cross_sections_to_3d.py``)
-     - 00:13.392
+     - 00:13.581
      - 0.0
    * - :ref:`sphx_glr_tutorials_a_getting_started_video_tutorial_model_2_faults.py` (``../../examples/tutorials/a_getting_started/video_tutorial_model_2_faults.py``)
-     - 00:12.836
+     - 00:13.154
      - 0.0
    * - :ref:`sphx_glr_how_to_questions_g07_fault_crossing_probability.py` (``../../examples/how_to/questions/g07_fault_crossing_probability.py``)
-     - 00:12.648
+     - 00:12.633
      - 0.0
    * - :ref:`sphx_glr_how_to_structures_i09_thrusts.py` (``../../examples/how_to/structures/i09_thrusts.py``)
-     - 00:11.874
+     - 00:12.048
      - 0.0
    * - :ref:`sphx_glr_tutorials_b_fundamentals_b02_cross_section.py` (``../../examples/tutorials/b_fundamentals/b02_cross_section.py``)
-     - 00:11.737
+     - 00:11.934
      - 0.0
    * - :ref:`sphx_glr_how_to_questions_e05_plan_a_deviated_well.py` (``../../examples/how_to/questions/e05_plan_a_deviated_well.py``)
-     - 00:11.573
+     - 00:11.668
      - 0.0
-   * - :ref:`sphx_glr_tutorials_first_steps_h08_coordinates_and_extent.py` (``../../examples/tutorials/first_steps/h08_coordinates_and_extent.py``)
-     - 00:11.007
-     - 0.0
-   * - :ref:`sphx_glr_tutorials_f_interpolation_c03_conditional_simulation.py` (``../../examples/tutorials/f_interpolation/c03_conditional_simulation.py``)
-     - 00:10.611
-     - 0.0
-   * - :ref:`sphx_glr_how_to_data_h08_formation_tops.py` (``../../examples/how_to/data/h08_formation_tops.py``)
-     - 00:10.523
-     - 0.0
-   * - :ref:`sphx_glr_tutorials_first_steps_k11_topography_from_dem.py` (``../../examples/tutorials/first_steps/k11_topography_from_dem.py``)
-     - 00:10.523
+   * - :ref:`sphx_glr_examples_real_Swiss_Jura.py` (``../../examples/examples/real/Swiss_Jura.py``)
+     - 00:11.374
      - 0.0
    * - :ref:`sphx_glr_how_to_outputs_d04_volumes_per_fault_block.py` (``../../examples/how_to/outputs/d04_volumes_per_fault_block.py``)
-     - 00:10.483
+     - 00:11.145
      - 0.0
-   * - :ref:`sphx_glr_how_to_questions_a01_model_vs_geological_map.py` (``../../examples/how_to/questions/a01_model_vs_geological_map.py``)
-     - 00:10.474
+   * - :ref:`sphx_glr_tutorials_first_steps_h08_coordinates_and_extent.py` (``../../examples/tutorials/first_steps/h08_coordinates_and_extent.py``)
+     - 00:11.078
+     - 0.0
+   * - :ref:`sphx_glr_how_to_questions_j10_leave_out_a_section.py` (``../../examples/how_to/questions/j10_leave_out_a_section.py``)
+     - 00:10.893
+     - 0.0
+   * - :ref:`sphx_glr_how_to_data_h08_formation_tops.py` (``../../examples/how_to/data/h08_formation_tops.py``)
+     - 00:10.757
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_first_steps_k11_topography_from_dem.py` (``../../examples/tutorials/first_steps/k11_topography_from_dem.py``)
+     - 00:10.738
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_f_interpolation_c03_conditional_simulation.py` (``../../examples/tutorials/f_interpolation/c03_conditional_simulation.py``)
+     - 00:10.519
      - 0.0
    * - :ref:`sphx_glr_tutorials_d_meshing_c03_watertight_and_joint_meshes.py` (``../../examples/tutorials/d_meshing/c03_watertight_and_joint_meshes.py``)
-     - 00:10.288
+     - 00:10.364
+     - 0.0
+   * - :ref:`sphx_glr_how_to_questions_a01_model_vs_geological_map.py` (``../../examples/how_to/questions/a01_model_vs_geological_map.py``)
+     - 00:09.844
      - 0.0
    * - :ref:`sphx_glr_how_to_structures_h08_fault_networks.py` (``../../examples/how_to/structures/h08_fault_networks.py``)
-     - 00:09.280
+     - 00:09.402
      - 0.0
    * - :ref:`sphx_glr_how_to_data_a01_field_map.py` (``../../examples/how_to/data/a01_field_map.py``)
-     - 00:09.173
+     - 00:09.298
      - 0.0
    * - :ref:`sphx_glr_examples_geometries_g07_combination.py` (``../../examples/examples/geometries/g07_combination.py``)
-     - 00:08.222
-     - 0.0
-   * - :ref:`sphx_glr_tutorials_b_fundamentals_e05_3d_visualization.py` (``../../examples/tutorials/b_fundamentals/e05_3d_visualization.py``)
-     - 00:08.069
-     - 0.0
-   * - :ref:`sphx_glr_how_to_structures_j10_units_that_change_thickness.py` (``../../examples/how_to/structures/j10_units_that_change_thickness.py``)
-     - 00:07.835
+     - 00:08.734
      - 0.0
    * - :ref:`sphx_glr_how_to_questions_h08_tunnel_alignment.py` (``../../examples/how_to/questions/h08_tunnel_alignment.py``)
-     - 00:07.796
+     - 00:08.311
      - 0.0
    * - :ref:`sphx_glr_tutorials_a_getting_started_video_tutorial_model_3_onlap.py` (``../../examples/tutorials/a_getting_started/video_tutorial_model_3_onlap.py``)
-     - 00:07.793
+     - 00:07.919
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_b_fundamentals_e05_3d_visualization.py` (``../../examples/tutorials/b_fundamentals/e05_3d_visualization.py``)
+     - 00:07.873
+     - 0.0
+   * - :ref:`sphx_glr_how_to_structures_j10_units_that_change_thickness.py` (``../../examples/how_to/structures/j10_units_that_change_thickness.py``)
+     - 00:07.855
      - 0.0
    * - :ref:`sphx_glr_how_to_data_c03_map_contacts_on_a_dem.py` (``../../examples/how_to/data/c03_map_contacts_on_a_dem.py``)
-     - 00:06.849
+     - 00:06.895
      - 0.0
    * - :ref:`sphx_glr_how_to_outputs_a01_report_figures.py` (``../../examples/how_to/outputs/a01_report_figures.py``)
-     - 00:06.503
-     - 0.0
-   * - :ref:`sphx_glr_tutorials_e_geological_space_a01_geological_metric.py` (``../../examples/tutorials/e_geological_space/a01_geological_metric.py``)
-     - 00:06.449
+     - 00:06.867
      - 0.0
    * - :ref:`sphx_glr_how_to_questions_i09_co2_closure_and_spill_point.py` (``../../examples/how_to/questions/i09_co2_closure_and_spill_point.py``)
-     - 00:06.406
+     - 00:06.614
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_e_geological_space_a01_geological_metric.py` (``../../examples/tutorials/e_geological_space/a01_geological_metric.py``)
+     - 00:06.580
      - 0.0
    * - :ref:`sphx_glr_tutorials_b_fundamentals_g06_micro_points_step_by_step.py` (``../../examples/tutorials/b_fundamentals/g06_micro_points_step_by_step.py``)
-     - 00:06.401
-     - 0.0
-   * - :ref:`sphx_glr_tutorials_g_resource_estimation_o15_3d_resource_model.py` (``../../examples/tutorials/g_resource_estimation/o15_3d_resource_model.py``)
-     - 00:06.056
+     - 00:06.269
      - 0.0
    * - :ref:`sphx_glr_tutorials_first_steps_j10_numbers_out.py` (``../../examples/tutorials/first_steps/j10_numbers_out.py``)
-     - 00:06.039
+     - 00:06.165
      - 0.0
    * - :ref:`sphx_glr_tutorials_f_interpolation_d04_facies.py` (``../../examples/tutorials/f_interpolation/d04_facies.py``)
-     - 00:06.036
+     - 00:06.151
      - 0.0
    * - :ref:`sphx_glr_tutorials_g_resource_estimation_n14_industrial_minerals.py` (``../../examples/tutorials/g_resource_estimation/n14_industrial_minerals.py``)
-     - 00:05.955
-     - 0.0
-   * - :ref:`sphx_glr_tutorials_g_resource_estimation_q17_resource_report.py` (``../../examples/tutorials/g_resource_estimation/q17_resource_report.py``)
-     - 00:05.718
+     - 00:06.090
      - 0.0
    * - :ref:`sphx_glr_examples_geometries_c03_recumbent_fold.py` (``../../examples/examples/geometries/c03_recumbent_fold.py``)
-     - 00:05.624
+     - 00:05.990
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_g_resource_estimation_o15_3d_resource_model.py` (``../../examples/tutorials/g_resource_estimation/o15_3d_resource_model.py``)
+     - 00:05.926
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_g_resource_estimation_q17_resource_report.py` (``../../examples/tutorials/g_resource_estimation/q17_resource_report.py``)
+     - 00:05.831
      - 0.0
    * - :ref:`sphx_glr_how_to_structures_c03_intrusions.py` (``../../examples/how_to/structures/c03_intrusions.py``)
-     - 00:05.302
+     - 00:05.349
      - 0.0
    * - :ref:`sphx_glr_tutorials_e_geological_space_b02_local_anisotropy_maps.py` (``../../examples/tutorials/e_geological_space/b02_local_anisotropy_maps.py``)
-     - 00:05.061
+     - 00:05.165
      - 0.0
    * - :ref:`sphx_glr_tutorials_b_fundamentals_d04_2d_visualization.py` (``../../examples/tutorials/b_fundamentals/d04_2d_visualization.py``)
-     - 00:04.966
+     - 00:05.003
      - 0.0
    * - :ref:`sphx_glr_tutorials_f_interpolation_b02_gaussian_simulation.py` (``../../examples/tutorials/f_interpolation/b02_gaussian_simulation.py``)
-     - 00:04.959
+     - 00:04.888
      - 0.0
    * - :ref:`sphx_glr_tutorials_g_resource_estimation_b02_domains_and_block_model.py` (``../../examples/tutorials/g_resource_estimation/b02_domains_and_block_model.py``)
-     - 00:04.768
-     - 0.0
-   * - :ref:`sphx_glr_tutorials_g_resource_estimation_k11_economic_extraction.py` (``../../examples/tutorials/g_resource_estimation/k11_economic_extraction.py``)
-     - 00:04.449
-     - 0.0
-   * - :ref:`sphx_glr_how_to_structures_a01_folds.py` (``../../examples/how_to/structures/a01_folds.py``)
-     - 00:04.375
+     - 00:04.842
      - 0.0
    * - :ref:`sphx_glr_how_to_questions_c03_new_borehole_update.py` (``../../examples/how_to/questions/c03_new_borehole_update.py``)
-     - 00:04.264
+     - 00:04.570
+     - 0.0
+   * - :ref:`sphx_glr_how_to_structures_a01_folds.py` (``../../examples/how_to/structures/a01_folds.py``)
+     - 00:04.554
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_g_resource_estimation_k11_economic_extraction.py` (``../../examples/tutorials/g_resource_estimation/k11_economic_extraction.py``)
+     - 00:04.485
      - 0.0
    * - :ref:`sphx_glr_tutorials_g_resource_estimation_j10_classification.py` (``../../examples/tutorials/g_resource_estimation/j10_classification.py``)
-     - 00:04.182
+     - 00:04.179
      - 0.0
    * - :ref:`sphx_glr_tutorials_g_resource_estimation_i09_confidence_indicators.py` (``../../examples/tutorials/g_resource_estimation/i09_confidence_indicators.py``)
-     - 00:04.087
+     - 00:04.159
      - 0.0
    * - :ref:`sphx_glr_tutorials_g_resource_estimation_l12_extrapolation.py` (``../../examples/tutorials/g_resource_estimation/l12_extrapolation.py``)
-     - 00:04.055
+     - 00:04.115
      - 0.0
    * - :ref:`sphx_glr_tutorials_g_resource_estimation_h08_geological_uncertainty.py` (``../../examples/tutorials/g_resource_estimation/h08_geological_uncertainty.py``)
-     - 00:03.984
+     - 00:04.009
      - 0.0
    * - :ref:`sphx_glr_tutorials_c_advanced_e05_gradients_and_pytorch.py` (``../../examples/tutorials/c_advanced/e05_gradients_and_pytorch.py``)
-     - 00:03.832
+     - 00:03.931
      - 0.0
    * - :ref:`sphx_glr_tutorials_g_resource_estimation_m13_statement_and_run_record.py` (``../../examples/tutorials/g_resource_estimation/m13_statement_and_run_record.py``)
-     - 00:03.811
+     - 00:03.871
      - 0.0
    * - :ref:`sphx_glr_how_to_questions_b02_cross_validation_boreholes.py` (``../../examples/how_to/questions/b02_cross_validation_boreholes.py``)
-     - 00:03.429
-     - 0.0
-   * - :ref:`sphx_glr_tutorials_first_steps_f06_several_faults.py` (``../../examples/tutorials/first_steps/f06_several_faults.py``)
-     - 00:03.077
-     - 0.0
-   * - :ref:`sphx_glr_tutorials_g_resource_estimation_p16_anisotropy_and_the_estimate.py` (``../../examples/tutorials/g_resource_estimation/p16_anisotropy_and_the_estimate.py``)
-     - 00:02.825
+     - 00:03.755
      - 0.0
    * - :ref:`sphx_glr_how_to_questions_f06_monte_carlo_uncertainty.py` (``../../examples/how_to/questions/f06_monte_carlo_uncertainty.py``)
-     - 00:02.758
+     - 00:03.189
      - 0.0
-   * - :ref:`sphx_glr_tutorials_first_steps_i09_looking_at_results.py` (``../../examples/tutorials/first_steps/i09_looking_at_results.py``)
-     - 00:02.629
+   * - :ref:`sphx_glr_tutorials_first_steps_f06_several_faults.py` (``../../examples/tutorials/first_steps/f06_several_faults.py``)
+     - 00:03.169
      - 0.0
-   * - :ref:`sphx_glr_how_to_data_i09_deviated_drillholes.py` (``../../examples/how_to/data/i09_deviated_drillholes.py``)
-     - 00:02.544
+   * - :ref:`sphx_glr_tutorials_g_resource_estimation_p16_anisotropy_and_the_estimate.py` (``../../examples/tutorials/g_resource_estimation/p16_anisotropy_and_the_estimate.py``)
+     - 00:02.827
      - 0.0
    * - :ref:`sphx_glr_tutorials_first_steps_n14_editing_a_model.py` (``../../examples/tutorials/first_steps/n14_editing_a_model.py``)
-     - 00:02.498
+     - 00:02.672
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_first_steps_i09_looking_at_results.py` (``../../examples/tutorials/first_steps/i09_looking_at_results.py``)
+     - 00:02.668
+     - 0.0
+   * - :ref:`sphx_glr_how_to_data_i09_deviated_drillholes.py` (``../../examples/how_to/data/i09_deviated_drillholes.py``)
+     - 00:02.571
      - 0.0
    * - :ref:`sphx_glr_tutorials_first_steps_d04_how_groups_meet.py` (``../../examples/tutorials/first_steps/d04_how_groups_meet.py``)
-     - 00:02.473
+     - 00:02.540
      - 0.0
    * - :ref:`sphx_glr_tutorials_first_steps_l12_when_the_model_looks_wrong.py` (``../../examples/tutorials/first_steps/l12_when_the_model_looks_wrong.py``)
-     - 00:02.303
-     - 0.0
-   * - :ref:`sphx_glr_how_to_data_g07_boreholes_with_pandas.py` (``../../examples/how_to/data/g07_boreholes_with_pandas.py``)
-     - 00:02.119
+     - 00:02.515
      - 0.0
    * - :ref:`sphx_glr_examples_geometries_b02_fold.py` (``../../examples/examples/geometries/b02_fold.py``)
-     - 00:02.104
+     - 00:02.213
+     - 0.0
+   * - :ref:`sphx_glr_how_to_data_g07_boreholes_with_pandas.py` (``../../examples/how_to/data/g07_boreholes_with_pandas.py``)
+     - 00:02.170
      - 0.0
    * - :ref:`sphx_glr_examples_geometries_d04_pinchout.py` (``../../examples/examples/geometries/d04_pinchout.py``)
-     - 00:02.011
-     - 0.0
-   * - :ref:`sphx_glr_tutorials_g_resource_estimation_g07_simulation.py` (``../../examples/tutorials/g_resource_estimation/g07_simulation.py``)
-     - 00:01.774
+     - 00:02.132
      - 0.0
    * - :ref:`sphx_glr_examples_geometries_e05_fault.py` (``../../examples/examples/geometries/e05_fault.py``)
-     - 00:01.742
+     - 00:01.868
      - 0.0
    * - :ref:`sphx_glr_examples_geometries_f06_unconformity.py` (``../../examples/examples/geometries/f06_unconformity.py``)
-     - 00:01.739
+     - 00:01.860
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_g_resource_estimation_g07_simulation.py` (``../../examples/tutorials/g_resource_estimation/g07_simulation.py``)
+     - 00:01.823
      - 0.0
    * - :ref:`sphx_glr_tutorials_first_steps_m13_interpolation_settings.py` (``../../examples/tutorials/first_steps/m13_interpolation_settings.py``)
-     - 00:01.663
+     - 00:01.703
      - 0.0
    * - :ref:`sphx_glr_tutorials_g_resource_estimation_a01_drillhole_data.py` (``../../examples/tutorials/g_resource_estimation/a01_drillhole_data.py``)
-     - 00:01.530
-     - 0.0
-   * - :ref:`sphx_glr_tutorials_first_steps_a00_how_gempy_works.py` (``../../examples/tutorials/first_steps/a00_how_gempy_works.py``)
-     - 00:01.420
+     - 00:01.533
      - 0.0
    * - :ref:`sphx_glr_tutorials_c_advanced_h08_subsurface_io.py` (``../../examples/tutorials/c_advanced/h08_subsurface_io.py``)
-     - 00:01.389
+     - 00:01.499
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_first_steps_a00_how_gempy_works.py` (``../../examples/tutorials/first_steps/a00_how_gempy_works.py``)
+     - 00:01.466
      - 0.0
    * - :ref:`sphx_glr_tutorials_g_resource_estimation_e05_estimation.py` (``../../examples/tutorials/g_resource_estimation/e05_estimation.py``)
-     - 00:01.366
-     - 0.0
-   * - :ref:`sphx_glr_tutorials_g_resource_estimation_d04_spatial_continuity.py` (``../../examples/tutorials/g_resource_estimation/d04_spatial_continuity.py``)
-     - 00:01.189
+     - 00:01.376
      - 0.0
    * - :ref:`sphx_glr_tutorials_first_steps_b02_points_and_orientations.py` (``../../examples/tutorials/first_steps/b02_points_and_orientations.py``)
-     - 00:01.150
+     - 00:01.200
      - 0.0
-   * - :ref:`sphx_glr_tutorials_c_advanced_j10_export_to_moose.py` (``../../examples/tutorials/c_advanced/j10_export_to_moose.py``)
-     - 00:01.125
+   * - :ref:`sphx_glr_tutorials_g_resource_estimation_d04_spatial_continuity.py` (``../../examples/tutorials/g_resource_estimation/d04_spatial_continuity.py``)
+     - 00:01.197
      - 0.0
    * - :ref:`sphx_glr_tutorials_first_steps_c03_stacking_layers.py` (``../../examples/tutorials/first_steps/c03_stacking_layers.py``)
-     - 00:01.061
+     - 00:01.132
      - 0.0
    * - :ref:`sphx_glr_how_to_structures_g07_fault_throw.py` (``../../examples/how_to/structures/g07_fault_throw.py``)
-     - 00:01.045
+     - 00:01.129
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_c_advanced_j10_export_to_moose.py` (``../../examples/tutorials/c_advanced/j10_export_to_moose.py``)
+     - 00:01.127
      - 0.0
    * - :ref:`sphx_glr_tutorials_g_resource_estimation_f06_validation.py` (``../../examples/tutorials/g_resource_estimation/f06_validation.py``)
-     - 00:00.918
+     - 00:00.924
      - 0.0
    * - :ref:`sphx_glr_tutorials_g_resource_estimation_c03_compositing_capping_declustering.py` (``../../examples/tutorials/g_resource_estimation/c03_compositing_capping_declustering.py``)
-     - 00:00.893
+     - 00:00.911
      - 0.0
    * - :ref:`sphx_glr_examples_geometries_a01_horizontal_stratigraphic.py` (``../../examples/examples/geometries/a01_horizontal_stratigraphic.py``)
-     - 00:00.870
+     - 00:00.895
      - 0.0
    * - :ref:`sphx_glr_tutorials_b_fundamentals_f06_save_load.py` (``../../examples/tutorials/b_fundamentals/f06_save_load.py``)
-     - 00:00.814
+     - 00:00.835
      - 0.0
    * - :ref:`sphx_glr_tutorials_first_steps_e05_adding_a_fault.py` (``../../examples/tutorials/first_steps/e05_adding_a_fault.py``)
-     - 00:00.772
+     - 00:00.822
      - 0.0
    * - :ref:`sphx_glr_tutorials_first_steps_g07_your_own_data.py` (``../../examples/tutorials/first_steps/g07_your_own_data.py``)
-     - 00:00.770
+     - 00:00.786
      - 0.0
    * - :ref:`sphx_glr_how_to_data_e05_check_data_before_computing.py` (``../../examples/how_to/data/e05_check_data_before_computing.py``)
-     - 00:00.665
+     - 00:00.686
      - 0.0
    * - :ref:`sphx_glr_tutorials_c_advanced_d04_topology.py` (``../../examples/tutorials/c_advanced/d04_topology.py``)
-     - 00:00.569
+     - 00:00.548
      - 0.0
    * - :ref:`sphx_glr_tutorials_c_advanced_a01_centered_grids.py` (``../../examples/tutorials/c_advanced/a01_centered_grids.py``)
-     - 00:00.427
+     - 00:00.439
      - 0.0
    * - :ref:`sphx_glr_how_to_outputs_e05_export_formats.py` (``../../examples/how_to/outputs/e05_export_formats.py``)
-     - 00:00.341
+     - 00:00.357
      - 0.0
    * - :ref:`sphx_glr_tutorials_g_resource_estimation_a00_series_overview.py` (``../../examples/tutorials/g_resource_estimation/a00_series_overview.py``)
      - 00:00.340
      - 0.0
    * - :ref:`sphx_glr_tutorials_first_steps_a01_first_model.py` (``../../examples/tutorials/first_steps/a01_first_model.py``)
-     - 00:00.242
+     - 00:00.263
      - 0.0

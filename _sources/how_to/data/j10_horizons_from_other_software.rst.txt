@@ -99,7 +99,7 @@ read the header of your own files before trusting a reader.
 
  .. code-block:: none
 
-    Files are in a temporary folder: gempy_horizons_47x9f8u9
+    Files are in a temporary folder: gempy_horizons_a14rbnza
       base_reservoir.xyz: 1.5 MB
       top_reservoir.ts: 1.4 MB
 
@@ -419,11 +419,11 @@ The same random generator draws both subsets, the small one first.
 
  .. code-block:: none
 
-    ratio: 4.3x for 4x the points
+    ratio: 4.4x for 4x the points
 
     points
     100    2.1
-    400    8.8
+    400    9.3
     Name: time (s), dtype: float64
 
 
@@ -750,7 +750,7 @@ The 500 m model is built and timed here.
 
  .. code-block:: none
 
-    compute_model: 9.9 s
+    compute_model: 11.2 s
 
 
 
@@ -879,7 +879,7 @@ of the base surface and the Base_Reservoir points in the basement colour.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f36529550>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f92fde01e10>
 
 
 
@@ -942,7 +942,7 @@ does not apply ``ZPOSITIVE`` holds for the version listed here.
 
 
     gempy                not installed
-    gempy_engine              2026.2.1
+    gempy_engine              2026.2.2
     gempy_viewer              2026.0.5
     subsurface-terra    2026.2.6.post1
     scipy                       1.18.1
@@ -955,7 +955,7 @@ does not apply ``ZPOSITIVE`` holds for the version listed here.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 22.328 seconds)
+   **Total running time of the script:** (0 minutes 24.174 seconds)
 
 
 .. _sphx_glr_download_how_to_data_j10_horizons_from_other_software.py:

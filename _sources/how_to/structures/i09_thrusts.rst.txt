@@ -454,7 +454,7 @@ one plane and the horizons are in two stacks.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f2f702150>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92e4693850>
 
 
 
@@ -485,7 +485,7 @@ The model takes about 20 s on a CPU at refinement 6.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f2f7adb50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92d71e1250>
 
 
 
@@ -788,7 +788,7 @@ horizon of the stack and no fault group.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f2e789550>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f92d71576d0>
 
 
 
@@ -837,7 +837,7 @@ Limits
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 11.874 seconds)
+   **Total running time of the script:** (0 minutes 12.048 seconds)
 
 
 .. _sphx_glr_download_how_to_structures_i09_thrusts.py:
