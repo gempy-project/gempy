@@ -409,7 +409,7 @@ plotter = pv.Plotter()
 line = to_pyvista_line(trajectory, radius=.8, active_scalar='lith_ids')
 for lith_id, name in UNITS.items():           # one threshold, so one color, per unit
     unit_line = line.threshold((lith_id - .5, lith_id + .5), scalars='lith_ids')
-    plotter.add_mesh(unit_line, color=COLORS[name], smooth_shading=True, ambient=.35)
+    plotter.add_mesh(unit_line, color=COLORS[name], ambient=.35)
 plotter.add_mesh(to_pyvista_mesh(surfaces), scalars='id', preference='cell',
                  cmap=list(COLORS.values())[:2], opacity=.8, show_scalar_bar=False,
                  lighting=False)              # flat colors: no dark limbs
