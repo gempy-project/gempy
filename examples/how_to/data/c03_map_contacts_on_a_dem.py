@@ -312,9 +312,9 @@ assert list(all_sorts["code"][~all_sorts["code"].isin(no_contacts)]) == order
 # group, youngest first. No unconformity is evidenced inside the map area, and a single group
 # looks the same as three and runs faster.
 #
-# Contacts and orientations need the **same** ``name_id_map``. If the orientations table is
-# built without it, its names do not match the ids of the surface points and the orientations
-# are dropped without a message.
+# Contacts and orientations share one ``name_id_map``, so a formation has the same id in both
+# tables. ``from_data_tables`` then matches the two tables by name, and warns about
+# orientations of a formation that has no contacts.
 
 # %%
 name_id_map = {name: i + 1 for i, name in enumerate(order)}

@@ -154,10 +154,12 @@ between them.
 The id is derived from the name by ``from_arrays``: the index of the name in the sorted unique names of that table, times 10**8, plus a
 hash of the name. Two things follow.
 
-* Ids from two separate tables do not match by default. The id includes the position of
-  the name in that table, so ``"top"`` gets a different id in a table that holds only
-  ``"top"``, and its orientations would not attach to its surface points. Pass the
-  ``name_id_map`` of the first table to the second, as in the example above. The
+* The same surface can have different ids in two separate tables. The id includes the
+  position of the name in that table, so ``"top"`` gets a different id in a table that holds
+  only ``"top"``. ``StructuralFrame.from_data_tables`` therefore matches points and
+  orientations by name, and warns about orientations that have no surface points. If you
+  compare ids yourself, pass the ``name_id_map`` of the first table to the second, as in the
+  example above. The
   ``gp.data.ImporterHelper`` path (``create_geomodel(importer_helper=...)``) shares the map for you.
 * Do not store ids in your own files. They depend on the order of names in the table.
   Names are the stable handle; use ``get_element_by_name`` and
