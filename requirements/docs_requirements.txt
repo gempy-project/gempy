@@ -41,3 +41,8 @@ pyogrio
 pyproj
 shapely>=2.1
 mplstereonet
+
+# reading the swisstopo section sheets in examples/real/Swiss_Jura and
+# how_to/questions/j10_leave_out_a_section and how_to/structures/k11_detail_with_micro_points.
+# The code that reads them is in examples/helpers/swissjura3d
+pymupdf
