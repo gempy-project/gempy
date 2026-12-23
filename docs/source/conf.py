@@ -23,6 +23,7 @@ import sys
 import warnings
 
 import pyvista
+from docutils import nodes
 from pyvista.plotting.utilities.sphinx_gallery import DynamicScraper
 from sphinx_gallery.sorting import FileNameSortKey
 
@@ -254,4 +255,17 @@ man_pages = [(master_doc, 'gempy', 'GemPy Documentation', [author], 1)]
 warnings.filterwarnings("ignore", category=UserWarning,
                         message='Matplotlib is currently using agg, which is a'
                                 ' non-GUI backend, so cannot show the figure.')
+# endregion
+
+
+# region hidden cells
+def drop_empty_code_boxes(app, doctree):
+    """Remove the empty boxes sphinx-gallery leaves for cells whose code is all hidden."""
+    for block in list(doctree.findall(nodes.literal_block)):
+        if not block.astext().strip():
+            block.parent.remove(block)
+
+
+def setup(app):
+    app.connect('doctree-read', drop_empty_code_boxes)
 # endregion
