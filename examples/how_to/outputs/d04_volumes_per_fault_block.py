@@ -459,9 +459,17 @@ out_path.parent.rmdir()
 # ----------
 
 # %%
-from importlib.metadata import version
+from importlib.metadata import PackageNotFoundError, version
+
+
+def installed_version(package):
+    try:
+        return version(package)
+    except PackageNotFoundError:
+        return "not installed"
+
 
 packages = ["gempy", "gempy_engine", "rasterio", "scipy", "pandas", "matplotlib"]
-pd.Series({name: version(name) for name in packages}, name="version")
+pd.Series({name: installed_version(name) for name in packages}, name="version")
 
 # sphinx_gallery_thumbnail_number = 2
