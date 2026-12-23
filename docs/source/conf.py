@@ -45,6 +45,7 @@ pyvista.BUILDING_GALLERY = True
 if not os.path.exists(pyvista.FIGURE_PATH):
     os.makedirs(pyvista.FIGURE_PATH)
 
+sys.path.insert(0, os.path.abspath('../../examples/helpers'))  # code shared by several pages
 sys.path.insert(0, os.path.abspath('.'))
 from gp_gallery_style import reset_style  # noqa: E402  the house figure style, applied before every page
 
