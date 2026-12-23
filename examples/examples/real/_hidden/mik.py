@@ -1,6 +1,16 @@
 """
-Unknown Model: Importing Borehole Data and Building a 3D Geological Model with GemPy
-====================================================================================
+Borehole data: from drillhole logs to a GemPy model
+===================================================
+
+Read collars, survey and lithology logs with ``subsurface`` and turn them into GemPy structural elements.
+
+.. note::
+
+   This page lives in ``_hidden`` and is not part of the gallery. It was hidden in commit ``ccaa1aec`` because it
+   failed against the ``subsurface`` API installed at that time. The exact incompatibility was not recorded; with
+   ``subsurface_terra`` 2026.2.3 the page runs unchanged. It needs network access (or a populated ``pooch`` cache)
+   to fetch the CSV. Wells without ``inc``/``azi`` columns are treated as vertical, so ``subsurface`` warns about
+   straight boreholes; this is expected.
 """
 
 # %%
@@ -25,9 +35,6 @@ Unknown Model: Importing Borehole Data and Building a 3D Geological Model with G
 # Let's start by downloading the dataset and inspecting its content.
 
 # %%
-# sphinx_gallery_thumbnail_number = -1
-
-# List of relative paths used during the workshop
 import numpy as np
 import pandas as pd
 import pooch
@@ -45,19 +52,18 @@ from subsurface.modules.visualization import to_pyvista_points, pv_plot, to_pyvi
 import gempy as gp
 
 # %% md
-# We use `pooch` to download the dataset into a temp file:
+# We use `pooch` to download the dataset. `pooch.retrieve` stores it in the local `pooch` cache and verifies the hash:
 
 # %%
 url = "https://raw.githubusercontent.com/softwareunderground/subsurface/main/tests/data/borehole/kim_ready.csv"
 known_hash = "a91445cb960526398e25d8c1d2ab3b3a32f7d35feaf33e18887629b242256ab6"
 
-# Your code here:
 raw_borehole_data_csv = pooch.retrieve(url, known_hash)
 
 # %% md
-# Now we can use `subsurface` function to help us reading csv files into pandas dataframes that the package can understand. 
-# Since the combination of styles data is provided can highly vary from project to project, `subsurface` provides some *helpers* 
-# functions to parse different combination of .csv
+# `subsurface` provides helper functions that read CSV files into the pandas dataframes it works with. Because the
+# column layout of borehole files varies a lot between projects, the helpers take a reader configuration that
+# maps the file's columns to the expected names.
 
 # %%
 # Read the collar data from the CSV
@@ -127,7 +133,6 @@ survey
 # of each geological formation within the borehole, as well as the formation name.
 
 # %%
-# Your code here:
 lith = read_lith(
     GenericReaderFilesHelper(
         file_or_buffer=raw_borehole_data_csv,
@@ -151,7 +156,8 @@ lith
 # combines the collar, survey, and lithology data and allows us to create a 3D visualization of the borehole trajectories and
 # their associated lithologies.
 #
-# We will use `pyvista` to plot the borehole trajectories as lines, and we will color them according to their lithologies. 
+# We will use `pyvista` to plot the borehole trajectories as tubes colored by lithology id. The model is about 50 km wide
+# and 4 km deep, so we use a wide tube radius and a vertical exaggeration of 5 to keep the wells visible.
 # Additionally, we will label the collars for easy identification.
 
 # Combine collar and survey into a BoreholeSet
@@ -168,7 +174,7 @@ import matplotlib.pyplot as plt
 well_mesh = to_pyvista_line(
     line_set=borehole_set.combined_trajectory,
     active_scalar="lith_ids",
-    radius=40
+    radius=400
 )
 
 p = init_plotter()
@@ -190,6 +196,7 @@ p.add_point_labels(
 )
 
 
+p.set_scale(zscale=5)
 p.show()
 
 # %% md
@@ -299,8 +306,9 @@ structural_frame = gp.data.StructuralFrame(
 # Defining Model Extent and Grid Resolution
 # """""""""""""""""""""""""""""""""""""""""
 # We now determine the extent of our model based on the surface points provided. This ensures that the grid covers the
-# entire area where the geological data points are located. Additionally, we set a grid resolution of 50x50x50 for a 
-# balance between performance and model detail.
+# entire area where the geological data points are located. The regular grid has a resolution of 50x50x50 cells.
+# The octree refinement set in the interpolation options (``number_octree_levels=3``) is what drives the mesh
+# extraction at the end.
 
 all_surface_points_coords: gp.data.SurfacePointsTable = structural_frame.surface_points_copy
 extent_from_data = all_surface_points_coords.xyz.min(axis=0), all_surface_points_coords.xyz.max(axis=0)
@@ -333,7 +341,8 @@ gempy_plot = gpv.plot_3d(
             'show_ylabels': False,
     },
     show=True,
-    image=False
+    image=False,
+    ve=5
 )
 
 # %% md
@@ -345,13 +354,12 @@ gempy_plot = gpv.plot_3d(
 sp_mesh: pyvista.PolyData = gempy_plot.surface_points_mesh
 
 pyvista_plotter = init_plotter()
-pyvista_plotter.show_bounds(all_edges=True)
 
 # Set limits for the units to visualize
 units_limit = [0, 13]
 pyvista_plotter.add_mesh(
     well_mesh.threshold(units_limit),
-    cmap="tab20c",
+    cmap=boring_cmap,
     clim=units_limit
 )
 
@@ -373,6 +381,8 @@ pyvista_plotter.add_point_labels(
 )
 # Add surface points from the geological model
 pyvista_plotter.add_actor(gempy_plot.surface_points_actor)
+pyvista_plotter.show_bounds(all_edges=True)
+pyvista_plotter.set_scale(zscale=5)
 
 # Show the final 3D plot
 pyvista_plotter.show()
@@ -390,8 +400,10 @@ pyvista_plotter.show()
 # %% md
 # Adding Surfaces and Formations
 # """"""""""""""""""""""""""""""
-# In GemPy, surfaces mark the bottom of each geological unit. For our model, we will add the first two formations 
-# along with the basement, which always needs to be defined. After this, we can visualize the surfaces in 2D.
+# In GemPy, a surface marks the bottom of each geological unit. ``elements[:3]`` are the borehole surfaces
+# ``Basement``, ``etchgoin`` and ``macoma``. GemPy adds its own ``basement`` unit below the last surface
+# automatically, so the user does not define it (the ``Basement`` element here is just a formation surface built
+# from the logs). After this, we can visualize the surfaces in 2D.
 
 # %%
 group = gp.data.StructuralGroup(
@@ -412,8 +424,8 @@ g2d.fig
 # """"""""""""""""""""""""""""""""""""
 # To interpolate the geological layers, GemPy requires at least:
 #
-# - Two surface points per geological unit
-# - One orientation measurement per series
+# - Two surface points per surface
+# - One orientation measurement per structural group (called "series" or "stack" in older pages and API names)
 #
 # Let's add an orientation for one of the units.
 
@@ -455,8 +467,9 @@ g3d.p.show()
 # how to extract structural elements from borehole data, set up a regular grid for interpolation, and visualize the 
 # resulting model in both 2D and 3D.
 #
-# GemPy's flexibility allows you to iteratively build models and refine your inputs for more accurate results, and it
-# integrates seamlessly with borehole data for subsurface geological modeling.
+# GemPy lets you build models iteratively and refine the inputs. This example is a demonstration: only three
+# borehole surfaces are interpolated, and the single orientation is arbitrary, so the result is not a calibrated
+# model of the area.
 #
 # For further reading and resources, check out:
 #
@@ -469,7 +482,7 @@ g3d.p.show()
 # Paper:
 # https://www.gempy.org/theory
 # 
-# Gitub:
+# GitHub:
 # https://github.com/cgre-aachen/gempy
 # 
 # Further training and collaborations
@@ -478,3 +491,6 @@ g3d.p.show()
 # 
 # 
 #
+
+# %%
+# sphinx_gallery_thumbnail_number = 6

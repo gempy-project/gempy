@@ -127,3 +127,41 @@ img.gp-hero-image { display: block; max-width: min(100%, 640px); margin: 1.2rem 
 /* Gallery section headers: one lead paragraph, then a muted line of needs and links */
 .gp-section-meta { font-size: 0.9rem; color: var(--pst-color-text-muted); border-left: 3px solid var(--pst-color-border); padding-left: 0.7rem; margin: 0.2rem 0 1.2rem; }
 .gp-section-meta p { margin: 0; }
+
+/* the videos: a callout of their own on the home page and on top of the Tutorials page. The second is a
+   gallery section that sphinx-gallery generates, so it is found by the id of its title. */
+.bd-content div.gp-video-callout.container,
+section#tutorials > section#video-tutorials {
+  background: color-mix(in srgb, var(--pst-color-primary) 9%, var(--pst-color-background));
+  border: 1px solid color-mix(in srgb, var(--pst-color-primary) 30%, var(--pst-color-background));
+  border-left: 5px solid var(--pst-color-accent);
+  border-radius: 12px;
+  padding: 1.1rem 1.4rem 0.9rem;
+  margin: 1.2rem 0 1.8rem;
+}
+section#tutorials > section#video-tutorials > h2 { margin-top: 0; }
+.gp-video-title { font-size: 1.2rem; font-weight: 650; color: var(--pst-color-heading); margin-bottom: 0.8rem; }
+.gp-video-link p { margin: 0.2rem 0 0.4rem; font-size: 0.92rem; }
+section#tutorials > section#video-tutorials .sphx-glr-thumbnails { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+section#tutorials > section#video-tutorials .sphx-glr-thumbcontainer { width: auto; background: var(--pst-color-background); }
+
+/* a play mark on the pictures of the videos */
+.gp-video-callout .sd-card { position: relative; }
+.gp-video-callout .sd-card::after,
+section#video-tutorials .sphx-glr-thumbnail-title::before {
+  content: "\25B6";
+  position: absolute;
+  z-index: 1;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--pst-color-primary);
+  color: var(--pst-color-background);
+  font-size: 0.85rem;
+  line-height: 2rem;
+  text-align: center;
+  text-indent: 0.12rem;
+  pointer-events: none;
+}

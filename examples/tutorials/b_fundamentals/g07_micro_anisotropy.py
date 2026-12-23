@@ -1,5 +1,5 @@
 """
-Micro-anisotropic surfaces
+Micro-Anisotropic Surfaces
 ==========================
 
 A drillhole can log a contact tens of meters away from the modeled surface. GemPy's
@@ -25,7 +25,10 @@ and without it.
 .. admonition:: Before this page
    :class: tip
 
-   How GemPy computes surfaces (:ref:`sphx_glr_tutorials_b_fundamentals_a01_basics.py`),
+   New to micro points? Start with
+   :ref:`sphx_glr_tutorials_b_fundamentals_g06_micro_points_step_by_step.py`. This page
+   covers all options and limits. You should also know
+   how GemPy computes surfaces (:ref:`sphx_glr_tutorials_b_fundamentals_a01_basics.py`),
    the regular grid (:ref:`sphx_glr_tutorials_b_fundamentals_c03_grids.py`) and, just
    before this last Fundamentals page,
    :ref:`sphx_glr_tutorials_b_fundamentals_f06_save_load.py`. Later,

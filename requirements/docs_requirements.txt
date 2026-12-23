@@ -32,3 +32,12 @@ trame-vuetify
 # Interactive tabs silently fall back to the static image
 trame-pyvista
 nest_asyncio2
+
+# how-to sections (h1-h4): GIS vector layers, CRS transforms and contact geometry, and
+# stereonets in the compass-readings and data-check pages. scipy, pooch, rasterio,
+# subsurface-terra, wellpathpy and torch already come from the files above
+geopandas
+pyogrio
+pyproj
+shapely>=2.1
+mplstereonet

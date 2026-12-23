@@ -2,16 +2,31 @@
 Model 5 - Fault
 =================
 
-Modeling a fault
+A fault with a constant offset, defined as its own group.
 
-This script demonstrates how to create a simple fault model with constant offset using
-GemPy, a Python-based, open-source library for implicit geological modeling.
+The fault is a separate group that offsets the layers by a fixed throw.
 """
 
 # Import necessary libraries
 import gempy as gp
 import gempy_viewer as gpv
 
+
+# %%
+# What makes this geometry
+# -------------------------
+# The input is 22 surface points and 5 orientations. The layers have 8 points each on ``rock1`` and
+# ``rock2``: flat at z = 600 and 800 on the left (x = 0 and 200) and at z = 200 and 400 on the right (x =
+# 800 and 1000), with two dip-0 orientations (one per surface) at x = 100 and at x = 900. The contacts are therefore 400 m lower on
+# the right. The fault has 6 points at x = 450 to 500 and one orientation at the centre with a dip of 60.
+#
+# The fault gets its own group, ``Fault_Series``, listed first because a fault is younger than the layers
+# it cuts, and ``gp.set_is_fault`` gives that group the fault relation. The strata group stays at the
+# default erode relation.
+#
+# To try it, change the dip of the fault orientation from 60 to 80 in ``model5_orientations.csv`` (download
+# it and point ``path_to_data`` at your copy). The fault plane should become slightly steeper while the 400
+# m offset stays the same. Moving the fault points changes the plane more clearly.
 
 # %%
 # Generate the model
@@ -32,7 +47,7 @@ geo_model = gp.create_geomodel(
 )
 
 # %%
-# Map the geological series to surfaces, then compute the model.
+# Map the surfaces to groups, then compute the model.
 gp.map_stack_to_surfaces(
     gempy_model=geo_model,
     mapping_object={

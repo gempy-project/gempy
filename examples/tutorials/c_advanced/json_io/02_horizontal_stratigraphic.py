@@ -1,25 +1,33 @@
 """
-Tutorial: Loading a Horizontal Stratigraphic Model using JSON I/O
-===============================================================
+Horizontal Stratigraphy from JSON
+=================================
 
-This tutorial demonstrates how to load a horizontal stratigraphic model using GemPy's JSON I/O functionality.
-The model consists of two horizontal layers (rock1 and rock2) with surface points and orientations.
+Loading a model with two horizontal surfaces from a JSON file
+
+This page writes a small JSON file with surface points and orientations for
+two horizontal surfaces (``layer1`` and ``layer2``), loads it with ``JsonIO.load_model_from_json``, computes
+it and plots the result.
+
+JSON describes the input data only and can be written by any program. To store
+a configured GemPy model for reuse, use ``gp.save_model`` (``.gempy`` files),
+see :ref:`sphx_glr_tutorials_b_fundamentals_f06_save_load.py`.
 """
 
 # %%
-# Import necessary libraries
-import matplotlib
-matplotlib.use('Agg')  # Use non-interactive backend
+from datetime import datetime
+from pathlib import Path
+import json
+
 import gempy as gp
 import gempy_viewer as gpv
-import numpy as np
-import json
-from pathlib import Path
-import matplotlib.pyplot as plt
-from datetime import datetime
+from gempy.modules.json_io import JsonIO
 
 # %%
 # Define the model data
+# ---------------------
+#
+# The grid extent is wider than the surfaces in z (-0.5 to 1.5), so the two
+# surfaces lie inside the model and bound three units.
 model_data = {
     "metadata": {
         "name": "Horizontal Stratigraphic Model",
@@ -50,8 +58,8 @@ model_data = {
         }
     ],
     "grid_settings": {
-        "regular_grid_resolution": [10, 10, 10],
-        "regular_grid_extent": [0.0, 1.0, 0.0, 1.0, 0.0, 1.0],
+        "regular_grid_resolution": [20, 20, 40],
+        "regular_grid_extent": [0.0, 1.0, 0.0, 1.0, -0.5, 1.5],
         "octree_levels": None
     },
     "interpolation_options": {
@@ -80,7 +88,7 @@ with open(json_file, "w") as f:
 
 # %%
 # Load the model from JSON
-model = gp.modules.json_io.JsonIO.load_model_from_json(str(json_file))
+model = JsonIO.load_model_from_json(str(json_file))
 
 # %%
 # Compute the geological model
@@ -88,19 +96,13 @@ gp.compute_model(model)
 
 # %%
 # Plot the model
-# Plot the initial geological model in the y direction without results
-fig, ax = plt.subplots(figsize=(10, 6))
-gpv.plot_2d(model, direction=['y'], show_results=False, ax=ax)
-plt.title("Initial Geological Model (y direction)")
-plt.savefig('initial_model_y.png')
-plt.close()
+# --------------
+#
+# The first figure shows the input data on the section ``y``; the second shows
+# the computed units with the data.
+gpv.plot_2d(model, direction='y', show_results=False)
 
-# Plot the result of the model in the x and y direction with data and without boundaries
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 6))
-gpv.plot_2d(model, direction=['x'], show_data=True, show_boundaries=False, ax=ax1)
-ax1.set_title("Model with Data (x direction)")
-gpv.plot_2d(model, direction=['y'], show_data=True, show_boundaries=False, ax=ax2)
-ax2.set_title("Model with Data (y direction)")
-plt.tight_layout()
-plt.savefig('model_with_data.png')
-plt.close() 
+# %%
+gpv.plot_2d(model, direction='y', show_data=True)
+
+# sphinx_gallery_thumbnail_number = 2

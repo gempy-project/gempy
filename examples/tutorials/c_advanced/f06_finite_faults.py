@@ -1,5 +1,5 @@
 """
-Finite faults
+Finite Faults
 =============
 
 A GemPy fault normally cuts the whole model, with the same offset everywhere. Real faults

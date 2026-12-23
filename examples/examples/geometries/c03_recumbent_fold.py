@@ -2,16 +2,29 @@
 Model 3 - Recumbent Fold
 =========================
 
-Modeling a recumbent fold
+A fold whose limbs close around a nose, built from many points and two orientations.
 
-This script demonstrates how to create a geological model of a recumbent fold using
-GemPy, a Python-based, open-source library for implicit geological modeling.
+The fold closes because two orientations point in opposite vertical directions on its limbs.
 """
 
 # Import necessary libraries
 import gempy as gp
 import gempy_viewer as gpv
 
+
+# %%
+# What makes this geometry
+# -------------------------
+# The input is 105 surface points (55 on ``rock1``, 50 on ``rock2``) and 2 orientations. The points sit in
+# the left 700 m of the model: ``rock1`` runs from the left edge to a fold nose at x = 700, z = 500, and
+# ``rock2`` forms a smaller nose inside it, up to x = 400. Both orientations are on ``rock1`` at x = 200, y
+# = 500, one at z = 780 and one at z = 220. 185.73 has a negative cosine, so
+# that gradient points down (the upper limb); 354.27 is close to 360, so its gradient points up (the lower
+# limb); both lean slightly toward -x. That is what a closing fold needs. Both
+# surfaces share one group, so these two orientations also constrain ``rock2``. 
+#
+# To try it, download ``model3_surface_points.csv``, move the five ``rock1`` points at x = 700 to x = 550
+# and point ``path_to_data`` at your copy. The nose should shorten to about x = 550.
 
 # %%
 # Generate the model
@@ -33,7 +46,7 @@ geo_model = gp.create_geomodel(
 )
 
 # %%
-# Map the geological series to surfaces, then compute the model.
+# Map the surfaces to groups, then compute the model.
 gp.map_stack_to_surfaces(
     gempy_model=geo_model,
     mapping_object={"Strat_Series": ('rock2', 'rock1')}

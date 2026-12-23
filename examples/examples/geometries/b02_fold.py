@@ -2,16 +2,29 @@
 Model 2 - Anticline
 ====================
 
-Simple model of an anticline
+An anticline built from surface points that arch over a crest.
 
-This script demonstrates how to create a geological model of an anticline structure
-using GemPy, a Python-based, open-source library for implicit geological modeling.
+The arch comes from how the surface points rise toward the middle of the model.
 """
 
 # Import necessary libraries
 import gempy as gp
 import gempy_viewer as gpv
 
+
+# %%
+# What makes this geometry
+# -------------------------
+# The input is 36 surface points and 2 orientations. Each surface has 18 points, at x = 0, 200, 400, 600,
+# 800 and 1000 and three values of y between 100 and 900. The points trace the arch: ``rock1`` runs from z
+# = 200 at the edges to z = 600 at the crest, and ``rock2`` from z = 400 to z = 800. The two orientations
+# are horizontal (dip 0), at x = y = 500 at the crest (z = 820 and z = 620), one per surface, so they mark
+# the horizontal hinge of the fold and which side of each surface is up. Both surfaces share one group,
+# ``Strat_Series``, because the layers are conformable.
+#
+# To try it, download ``model2_surface_points.csv``, raise the Z of the ``rock2`` points at x = 400 and x =
+# 600 from 800 to 900 and point ``path_to_data`` at your copy. The upper crest should rise by about 100 m,
+# and ``rock1`` still passes through its points.
 
 # %%
 # Generate the model
@@ -32,7 +45,7 @@ geo_model = gp.create_geomodel(
 )
 
 # %%
-# Map the geological series to surfaces, then compute the model.
+# Map the surfaces to groups, then compute the model.
 gp.map_stack_to_surfaces(
     gempy_model=geo_model,
     mapping_object={"Strat_Series": ('rock2', 'rock1')}

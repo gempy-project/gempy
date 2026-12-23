@@ -1,5 +1,5 @@
-Code
-====
+API
+===
 
 .. toctree::
    :maxdepth: 3
