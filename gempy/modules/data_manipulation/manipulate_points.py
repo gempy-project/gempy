@@ -255,32 +255,39 @@ def modify_orientations(geo_model: GeoModel, slice: Optional[Union[int, slice]] 
     any_polar_fields = azimuth is not None or dip is not None or polarity is not None
     all_polar_fields = azimuth is not None and dip is not None and polarity is not None
 
+    gradients: Optional[np.ndarray] = None
     match (any_polar_fields, all_polar_fields):
         case (True, True):
             # All polar fields provided, convert to gradients
-            gx, gy, gz = convert_orientation_to_pole_vector(np.asarray(azimuth), np.asarray(dip), np.asarray(polarity))
-            orientations.data['G_x'][target_rows] = gx
-            orientations.data['G_y'][target_rows] = gy
-            orientations.data['G_z'][target_rows] = gz
+            gradients = convert_orientation_to_pole_vector(
+                np.asarray(azimuth), np.asarray(dip), np.asarray(polarity)
+            )
 
         case (True, False):
             # Some polar fields missing, compute missing fields from gradients
             prev_azimuth, prev_dip, prev_polarity = compute_adp_from_gradients(
-                orientations.data['G_x'],
-                orientations.data['G_y'],
-                orientations.data['G_z']
+                np.atleast_1d(orientations.data['G_x'][target_rows]),
+                np.atleast_1d(orientations.data['G_y'][target_rows]),
+                np.atleast_1d(orientations.data['G_z'][target_rows]),
             )
             azimuth = np.asarray(azimuth) if azimuth is not None else prev_azimuth
             dip = np.asarray(dip) if dip is not None else prev_dip
             polarity = np.asarray(polarity) if polarity is not None else prev_polarity
 
             gradients = convert_orientation_to_pole_vector(azimuth, dip, polarity)
-            orientations.data['G_x'][target_rows] = gradients[:, 0]
-            orientations.data['G_y'][target_rows] = gradients[:, 1]
-            orientations.data['G_z'][target_rows] = gradients[:, 2]
 
         case (_, _):
             pass
+
+    if gradients is not None:
+        if isinstance(target_rows, (int, np.integer)):
+            orientations.data['G_x'][target_rows] = gradients[:, 0].item()
+            orientations.data['G_y'][target_rows] = gradients[:, 1].item()
+            orientations.data['G_z'][target_rows] = gradients[:, 2].item()
+        else:
+            orientations.data['G_x'][target_rows] = gradients[:, 0]
+            orientations.data['G_y'][target_rows] = gradients[:, 1]
+            orientations.data['G_z'][target_rows] = gradients[:, 2]
 
     geo_model.orientations = orientations
     return geo_model.structural_frame
@@ -333,11 +340,9 @@ def delete_orientations():
     raise NotImplementedError
 
 
-def convert_orientation_to_pole_vector(azimuth: Sequence[float], dip: Sequence[float], polarity: Sequence[float]) -> Sequence[np.ndarray]:
+def convert_orientation_to_pole_vector(azimuth: Sequence[float], dip: Sequence[float], polarity: Sequence[float]) -> np.ndarray:
     # Convert sequences to numpy arrays for vectorized operations
-    azimuth = np.array(azimuth)
-    dip = np.array(dip)
-    polarity = np.array(polarity)
+    azimuth, dip, polarity = np.broadcast_arrays(azimuth, dip, polarity)
 
     # Calculate gradient components
     G_x = np.sin(np.deg2rad(dip)) * np.sin(np.deg2rad(azimuth)) * polarity
