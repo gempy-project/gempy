@@ -25,9 +25,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="../_static/styles/theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -36,13 +36,13 @@
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/gempy.css?v=89773a00" />
+    <link rel="stylesheet" type="text/css" href="../_static/gempy.css?v=241c9195" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=bbd35c604f57c52de8e4"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4">
 
     <script src="../_static/documentation_options.js?v=a1254998"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
@@ -82,7 +82,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
@@ -147,15 +148,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../installation.html">
-    Installation
+  <a class="nav-link nav-internal" href="../start_here.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../tutorials/index.html">
-    GemPy Tutorials
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../how_to/index.html">
+    How-to guides
   </a>
 </li>
 
@@ -168,49 +176,18 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../external/external_examples.html">
-    External Examples
-  </a>
-</li>
-
-            <li class="nav-item dropdown">
-                <button class="btn dropdown-toggle nav-item" type="button"
-                data-bs-toggle="dropdown" aria-expanded="false"
-                aria-controls="pst-nav-more-links">
-                    More
-                </button>
-                <ul id="pst-nav-more-links" class="dropdown-menu">
-                    
-<li class=" current active">
-  <a class="nav-link dropdown-item nav-internal" href="../api_reference.html">
-    Code
+  <a class="nav-link nav-internal" href="../guides/index.html">
+    Reference
   </a>
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../meshing_and_field_queries.html">
-    Meshing options and fixed-weight field queries
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../api_reference.html">
+    API
   </a>
 </li>
 
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../resource_reporting.html">
-    Resource reporting with GemPy
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../numerical_robustness.html">
-    Numerical robustness
-  </a>
-</li>
-
-                </ul>
-            </li>
-            
   </ul>
 </nav></div>
       
@@ -222,7 +199,7 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -267,7 +244,7 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -307,15 +284,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../installation.html">
-    Installation
+  <a class="nav-link nav-internal" href="../start_here.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../tutorials/index.html">
-    GemPy Tutorials
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../how_to/index.html">
+    How-to guides
   </a>
 </li>
 
@@ -328,36 +312,15 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../external/external_examples.html">
-    External Examples
+  <a class="nav-link nav-internal" href="../guides/index.html">
+    Reference
   </a>
 </li>
 
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="../api_reference.html">
-    Code
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../meshing_and_field_queries.html">
-    Meshing options and fixed-weight field queries
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../resource_reporting.html">
-    Resource reporting with GemPy
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../numerical_robustness.html">
-    Numerical robustness
+    API
   </a>
 </li>
 
@@ -521,7 +484,7 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="../api_reference.html" class="nav-link">Code</a></li>
+    <li class="breadcrumb-item"><a href="../api_reference.html" class="nav-link">API</a></li>
     
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">gempy.core.data.GeoModel</span></li>
   </ul>
@@ -548,24 +511,69 @@
 <dd><p>Class representing a geological model.</p>
 <section id="examples-using-gempy-core-data-geomodel">
 <h2>Examples using <code class="docutils literal notranslate"><span class="pre">gempy.core.data.GeoModel</span></code><a class="headerlink" href="#examples-using-gempy-core-data-geomodel" title="Link to this heading">#</a></h2>
-<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Video Tutorial &quot;code-along&quot;: Modeling step by step"><img alt="" src="../_images/sphx_glr_video_tutorial_model_1_thumb.png" />
-<p><a class="reference internal" href="../tutorials/a_getting_started/video_tutorial_model_1.html"><span class="doc">Video Tutorial “code-along”: Modeling step by step</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Video Tutorial "code-along": Modeling step by step</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Video Tutorial &quot;code-along&quot;: Faults"><img alt="" src="../_images/sphx_glr_video_tutorial_model_2_faults_thumb.png" />
-<p><a class="reference internal" href="../tutorials/a_getting_started/video_tutorial_model_2_faults.html"><span class="doc">Video Tutorial “code-along”: Faults</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Video Tutorial "code-along": Faults</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Video Tutorial &quot;code-along&quot;: Onlap relations"><img alt="" src="../_images/sphx_glr_video_tutorial_model_3_onlap_thumb.png" />
-<p><a class="reference internal" href="../tutorials/a_getting_started/video_tutorial_model_3_onlap.html"><span class="doc">Video Tutorial “code-along”: Onlap relations</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Video Tutorial "code-along": Onlap relations</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="A closer look at gempy&#x27;s data classes and modeling API"><img alt="" src="../_images/sphx_glr_a01_basics_thumb.png" />
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Video 1: Modeling Step by Step"><img alt="" src="../_images/sphx_glr_video_tutorial_model_1_thumb.png" />
+<p><a class="reference internal" href="../tutorials/a_getting_started/video_tutorial_model_1.html"><span class="doc">Video 1: Modeling Step by Step</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Video 1: Modeling Step by Step</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Video 2: Faults"><img alt="" src="../_images/sphx_glr_video_tutorial_model_2_faults_thumb.png" />
+<p><a class="reference internal" href="../tutorials/a_getting_started/video_tutorial_model_2_faults.html"><span class="doc">Video 2: Faults</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Video 2: Faults</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Video 3: Onlap Relations"><img alt="" src="../_images/sphx_glr_video_tutorial_model_3_onlap_thumb.png" />
+<p><a class="reference internal" href="../tutorials/a_getting_started/video_tutorial_model_3_onlap.html"><span class="doc">Video 3: Onlap Relations</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Video 3: Onlap Relations</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The mental model behind GemPy, before any API"><img alt="" src="../_images/sphx_glr_a00_how_gempy_works_thumb.png" />
+<p><a class="reference internal" href="../tutorials/first_steps/a00_how_gempy_works.html"><span class="doc">How GemPy Works, in Pictures</span></a></p>
+  <div class="sphx-glr-thumbnail-title">How GemPy Works, in Pictures</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A complete two-layer model, from a few points to a 2D section and a 3D view"><img alt="" src="../_images/sphx_glr_a01_first_model_thumb.png" />
+<p><a class="reference internal" href="../tutorials/first_steps/a01_first_model.html"><span class="doc">Your First Model</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Your First Model</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The two kinds of input data GemPy needs, and what happens to the model when you edit them"><img alt="" src="../_images/sphx_glr_b02_points_and_orientations_thumb.png" />
+<p><a class="reference internal" href="../tutorials/first_steps/b02_points_and_orientations.html"><span class="doc">Surface Points and Orientations</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Surface Points and Orientations</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="How GemPy decides which unit lies above which, and what a structural group is"><img alt="" src="../_images/sphx_glr_c03_stacking_layers_thumb.png" />
+<p><a class="reference internal" href="../tutorials/first_steps/c03_stacking_layers.html"><span class="doc">Stacking Layers: Order and Groups</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Stacking Layers: Order and Groups</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The same data under different group relations, one picture each"><img alt="" src="../_images/sphx_glr_d04_how_groups_meet_thumb.png" />
+<p><a class="reference internal" href="../tutorials/first_steps/d04_how_groups_meet.html"><span class="doc">How Groups Meet: Erode, Onlap and Basement</span></a></p>
+  <div class="sphx-glr-thumbnail-title">How Groups Meet: Erode, Onlap and Basement</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Adding one fault to a layered model, and what each step does"><img alt="" src="../_images/sphx_glr_e05_adding_a_fault_thumb.png" />
+<p><a class="reference internal" href="../tutorials/first_steps/e05_adding_a_fault.html"><span class="doc">Adding a Fault</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Adding a Fault</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="How GemPy orders faults in time, and how to say which groups each fault offsets"><img alt="" src="../_images/sphx_glr_f06_several_faults_thumb.png" />
+<p><a class="reference internal" href="../tutorials/first_steps/f06_several_faults.html"><span class="doc">Several Faults: Which Cuts Which</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Several Faults: Which Cuts Which</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Going from a table with your own column names to a computed model"><img alt="" src="../_images/sphx_glr_g07_your_own_data_thumb.png" />
+<p><a class="reference internal" href="../tutorials/first_steps/g07_your_own_data.html"><span class="doc">Your Own Data from a Spreadsheet</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Your Own Data from a Spreadsheet</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Using UTM coordinates directly, choosing an extent, and what a flat model costs"><img alt="" src="../_images/sphx_glr_h08_coordinates_and_extent_thumb.png" />
+<p><a class="reference internal" href="../tutorials/first_steps/h08_coordinates_and_extent.html"><span class="doc">Real-World Coordinates and the Model Extent</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Real-World Coordinates and the Model Extent</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The handful of plots a beginner needs, and what each option does"><img alt="" src="../_images/sphx_glr_i09_looking_at_results_thumb.png" />
+<p><a class="reference internal" href="../tutorials/first_steps/i09_looking_at_results.html"><span class="doc">Looking at Results: Sections, Maps and 3D</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Looking at Results: Sections, Maps and 3D</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Which unit is at this point, how thick is it, how big is it, and where is the file"><img alt="" src="../_images/sphx_glr_j10_numbers_out_thumb.png" />
+<p><a class="reference internal" href="../tutorials/first_steps/j10_numbers_out.html"><span class="doc">Getting Numbers Out</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Getting Numbers Out</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Load real terrain from a GeoTIFF and get a geological map"><img alt="" src="../_images/sphx_glr_k11_topography_from_dem_thumb.png" />
+<p><a class="reference internal" href="../tutorials/first_steps/k11_topography_from_dem.html"><span class="doc">Topography from a DEM File</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Topography from a DEM File</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A symptom, its usual cause and the fix, each reproduced on a tiny model"><img alt="" src="../_images/sphx_glr_l12_when_the_model_looks_wrong_thumb.png" />
+<p><a class="reference internal" href="../tutorials/first_steps/l12_when_the_model_looks_wrong.html"><span class="doc">When the Model Looks Wrong</span></a></p>
+  <div class="sphx-glr-thumbnail-title">When the Model Looks Wrong</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="What the few user-facing interpolation settings do to a model"><img alt="" src="../_images/sphx_glr_m13_interpolation_settings_thumb.png" />
+<p><a class="reference internal" href="../tutorials/first_steps/m13_interpolation_settings.html"><span class="doc">Interpolation Settings You Can See</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Interpolation Settings You Can See</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The everyday edits after the first compute: move data, rename and recolour units, reorder groups, resize the model"><img alt="" src="../_images/sphx_glr_n14_editing_a_model_thumb.png" />
+<p><a class="reference internal" href="../tutorials/first_steps/n14_editing_a_model.html"><span class="doc">Editing a Model</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Editing a Model</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A closer look at GemPy&#x27;s data classes and modeling API"><img alt="" src="../_images/sphx_glr_a01_basics_thumb.png" />
 <p><a class="reference internal" href="../tutorials/b_fundamentals/a01_basics.html"><span class="doc">Basics: Data Classes and Modeling API</span></a></p>
   <div class="sphx-glr-thumbnail-title">Basics: Data Classes and Modeling API</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Building a model from scratch, one borehole reading at a time"><img alt="" src="../_images/sphx_glr_b02_cross_section_thumb.png" />
 <p><a class="reference internal" href="../tutorials/b_fundamentals/b02_cross_section.html"><span class="doc">Building a Model from Scratch</span></a></p>
   <div class="sphx-glr-thumbnail-title">Building a Model from Scratch</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Why grids exist, and gempy&#x27;s different grid types"><img alt="" src="../_images/sphx_glr_c03_grids_thumb.png" />
-<p><a class="reference internal" href="../tutorials/b_fundamentals/c03_grids.html"><span class="doc">Grids: Regular, Octree, and Custom</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Grids: Regular, Octree, and Custom</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Reference for the grid container: dense, octree, custom, section, topography and centered grids"><img alt="" src="../_images/sphx_glr_c03_grids_thumb.png" />
+<p><a class="reference internal" href="../tutorials/b_fundamentals/c03_grids.html"><span class="doc">Grids: Where GemPy Evaluates a Model</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Grids: Where GemPy Evaluates a Model</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="A tour of gempy_viewer&#x27;s 2D plotting options"><img alt="" src="../_images/sphx_glr_d04_2d_visualization_thumb.png" />
 <p><a class="reference internal" href="../tutorials/b_fundamentals/d04_2d_visualization.html"><span class="doc">2D Visualization: Sections and Custom Plots</span></a></p>
   <div class="sphx-glr-thumbnail-title">2D Visualization: Sections and Custom Plots</div>
@@ -573,11 +581,11 @@
 <p><a class="reference internal" href="../tutorials/b_fundamentals/e05_3d_visualization.html"><span class="doc">3D Visualization: Interactive Model and Custom Plots</span></a></p>
   <div class="sphx-glr-thumbnail-title">3D Visualization: Interactive Model and Custom Plots</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Serializing a configured model to disk, and loading it back in a later session"><img alt="" src="../_images/sphx_glr_f06_save_load_thumb.png" />
-<p><a class="reference internal" href="../tutorials/b_fundamentals/f06_save_load.html"><span class="doc">Saving and Loading gempy Models</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Saving and Loading gempy Models</div>
+<p><a class="reference internal" href="../tutorials/b_fundamentals/f06_save_load.html"><span class="doc">Saving and Loading GemPy Models</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Saving and Loading GemPy Models</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="A drillhole can log a contact tens of meters away from the modeled surface. GemPy&#x27;s micro-anisotropic correction bends the surfaces to such local contacts. Each contact has a support: how far, and in which directions, it should reach. This page builds supports, sweeps the options, states the current limits and compares unit volumes with and without it."><img alt="" src="../_images/sphx_glr_g07_micro_anisotropy_thumb.png" />
-<p><a class="reference internal" href="../tutorials/b_fundamentals/g07_micro_anisotropy.html"><span class="doc">Micro-anisotropic surfaces</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Micro-anisotropic surfaces</div>
+<p><a class="reference internal" href="../tutorials/b_fundamentals/g07_micro_anisotropy.html"><span class="doc">Micro-Anisotropic Surfaces</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Micro-Anisotropic Surfaces</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Before any mesh exists, GemPy evaluates the model on an octree. Coarse cells cover the whole extent, and only cells that touch a contact or a fault are split into eight. This page builds the octree of a small faulted model level by level. It shows which cells refine and why, what each level costs, and how the result compares with a regular grid."><img alt="" src="../_images/sphx_glr_a01_octrees_thumb.png" />
 <p><a class="reference internal" href="../tutorials/d_meshing/a01_octrees.html"><span class="doc">Octrees: how GemPy evaluates a model</span></a></p>
   <div class="sphx-glr-thumbnail-title">Octrees: how GemPy evaluates a model</div>
@@ -614,6 +622,9 @@
 </div><div class="sphx-glr-thumbcontainer" tooltip="Facies are categories, not numbers: an average of shale and sandstone means nothing. This page builds facies by truncating a Gaussian field: thresholds turn one latent field into ordered facies with target proportions. It then conditions the facies to drillhole logs and lets continuity vary in space. That last step is still provisional, so this page is alpha while the Gaussian pages are beta."><img alt="" src="../_images/sphx_glr_d04_facies_thumb.png" />
 <p><a class="reference internal" href="../tutorials/f_interpolation/d04_facies.html"><span class="doc">Facies</span></a></p>
   <div class="sphx-glr-thumbnail-title">Facies</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="What the 17 resource-estimation pages cover, on one synthetic copper deposit, and which to read first"><img alt="" src="../_images/sphx_glr_a00_series_overview_thumb.png" />
+<p><a class="reference internal" href="../tutorials/g_resource_estimation/a00_series_overview.html"><span class="doc">0. The series at a glance</span></a></p>
+  <div class="sphx-glr-thumbnail-title">0. The series at a glance</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="A resource estimate starts from drillhole tables, not from a model. This page opens the four tables of a synthetic copper project: collar, survey, assay and lithology. It loads them into a subsurface ``BoreholeSet``, which desurveys the holes and carries the assays and logged contacts along them. It then builds positioned samples from the set and checks that they equal DrillholeSamples.from_tables, the samples that the later pages use."><img alt="" src="../_images/sphx_glr_a01_drillhole_data_thumb.png" />
 <p><a class="reference internal" href="../tutorials/g_resource_estimation/a01_drillhole_data.html"><span class="doc">1. Drillhole data: what the Competent Person receives</span></a></p>
   <div class="sphx-glr-thumbnail-title">1. Drillhole data: what the Competent Person receives</div>
@@ -641,46 +652,151 @@
 </div><div class="sphx-glr-thumbcontainer" tooltip="The same composites, covariance and estimator give different grades when the distance between them changes. This page re-runs the copper estimate with three geometries: isotropic, the project&#x27;s single anisotropy ratio, and a local ratio map near the fault. It follows each one down to tonnes and metal above the cut-off, and records the chosen ratio with its sensitivity."><img alt="" src="../_images/sphx_glr_p16_anisotropy_and_the_estimate_thumb.png" />
 <p><a class="reference internal" href="../tutorials/g_resource_estimation/p16_anisotropy_and_the_estimate.html"><span class="doc">16. Anisotropy and the estimate</span></a></p>
   <div class="sphx-glr-thumbnail-title">16. Anisotropy and the estimate</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Computing a simple gravity response for a greenstone belt model"><img alt="" src="../_images/sphx_glr_b02_gravity_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="Computing the gravity response of a geological model at a map of devices"><img alt="" src="../_images/sphx_glr_b02_gravity_thumb.png" />
 <p><a class="reference internal" href="../tutorials/c_advanced/b02_gravity.html"><span class="doc">Forward Gravity Modeling</span></a></p>
   <div class="sphx-glr-thumbnail-title">Forward Gravity Modeling</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Extracting adjacency graphs and topology relationships from a computed model"><img alt="" src="../_images/sphx_glr_d04_topology_thumb.png" />
 <p><a class="reference internal" href="../tutorials/c_advanced/d04_topology.html"><span class="doc">Analyzing Geomodel Topology</span></a></p>
   <div class="sphx-glr-thumbnail-title">Analyzing Geomodel Topology</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="GemPy can compute a model with PyTorch and return the derivatives of any result with respect to the input data. This page computes the depth of a contact in a well. It finds the input points that control it, and moves one so the contact meets a logged depth. Gradients are the basis of model fitting, sensitivity studies and Bayesian inference."><img alt="" src="../_images/sphx_glr_e05_gradients_and_pytorch_thumb.png" />
-<p><a class="reference internal" href="../tutorials/c_advanced/e05_gradients_and_pytorch.html"><span class="doc">Gradients with the PyTorch backend</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Gradients with the PyTorch backend</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="GemPy can compute a model with PyTorch and return the derivatives of any result with respect to the input data. This page computes the depth of a contact in a well. It finds the input points that control it, moves one so the contact meets a logged depth, and ranks all inputs by how much of the depth uncertainty they cause. Gradients are the basis of model fitting, sensitivity studies and Bayesian inference."><img alt="" src="../_images/sphx_glr_e05_gradients_and_pytorch_thumb.png" />
+<p><a class="reference internal" href="../tutorials/c_advanced/e05_gradients_and_pytorch.html"><span class="doc">Gradients with the PyTorch Backend</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Gradients with the PyTorch Backend</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="A GemPy fault normally cuts the whole model, with the same offset everywhere. Real faults end: their throw dies out toward a tip line. This page builds one synthetic normal fault twice, as an infinite and as a finite fault (``gp.data.FiniteFault``). It shows how the offset fades, the taper options, the slip multiplier and the limits of the method."><img alt="" src="../_images/sphx_glr_f06_finite_faults_thumb.png" />
-<p><a class="reference internal" href="../tutorials/c_advanced/f06_finite_faults.html"><span class="doc">Finite faults</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Finite faults</div>
+<p><a class="reference internal" href="../tutorials/c_advanced/f06_finite_faults.html"><span class="doc">Finite Faults</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Finite Faults</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="After gp.compute_model the interpolation weights are known. gp.prepare_field_evaluator keeps them and evaluates the fields at any points you give it, without changing the grid or solving again. This page classifies drillhole samples, a fine section and random points that way. It checks the answers against the model and times them against a new solve."><img alt="" src="../_images/sphx_glr_g07_field_queries_thumb.png" />
-<p><a class="reference internal" href="../tutorials/c_advanced/g07_field_queries.html"><span class="doc">Querying fields without a new solve</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Querying fields without a new solve</div>
+<p><a class="reference internal" href="../tutorials/c_advanced/g07_field_queries.html"><span class="doc">Querying Fields Without a New Solve</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Querying Fields Without a New Solve</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="GemPy reads drillholes and writes results through subsurface, a library of geoscience data structures. This page takes logged drillholes to a GemPy model and out to files that other tools open. It reads each file back, so you see what survives the round trip."><img alt="" src="../_images/sphx_glr_h08_subsurface_io_thumb.png" />
-<p><a class="reference internal" href="../tutorials/c_advanced/h08_subsurface_io.html"><span class="doc">Data exchange with subsurface</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Data exchange with subsurface</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="A groundwater model needs the geology of every cell. This page turns a small faulted GemPy model into a steady-state MODFLOW 6 simulation with flopy, runs it, and reads heads and flow. It shows how the throw of a fault controls the flow across it, and exports a tetrahedral mesh of the model for unstructured simulators."><img alt="" src="../_images/sphx_glr_i09_meshes_to_modflow_thumb.png" />
-<p><a class="reference internal" href="../tutorials/c_advanced/i09_meshes_to_modflow.html"><span class="doc">From a GemPy model to a MODFLOW 6 simulation</span></a></p>
-  <div class="sphx-glr-thumbnail-title">From a GemPy model to a MODFLOW 6 simulation</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Simple model of horizontally stacked layers"><img alt="" src="../_images/sphx_glr_a01_horizontal_stratigraphic_thumb.png" />
+<p><a class="reference internal" href="../tutorials/c_advanced/h08_subsurface_io.html"><span class="doc">Data Exchange with subsurface</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Data Exchange with subsurface</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A groundwater model needs the geology of every cell. This page turns a small faulted GemPy model into a steady-state MODFLOW 6 simulation with flopy, runs it, and reads heads and flow. It shows how the throw of a fault controls the flow across it, then adds what juxtaposition alone cannot give: a horizontal and a vertical K per unit, and the fault as a hydraulic barrier (the HFB package) built from GemPy&#x27;s fault-side array. Finally it exports a tetrahedral mesh of the model for unstructured simulators."><img alt="" src="../_images/sphx_glr_i09_meshes_to_modflow_thumb.png" />
+<p><a class="reference internal" href="../tutorials/c_advanced/i09_meshes_to_modflow.html"><span class="doc">From a GemPy Model to a MODFLOW 6 Simulation</span></a></p>
+  <div class="sphx-glr-thumbnail-title">From a GemPy Model to a MODFLOW 6 Simulation</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Writing the lithology block of a computed model as a MOOSE mesh input file"><img alt="" src="../_images/sphx_glr_j10_export_to_moose_thumb.png" />
+<p><a class="reference internal" href="../tutorials/c_advanced/j10_export_to_moose.html"><span class="doc">Exporting a Model to MOOSE</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Exporting a Model to MOOSE</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Turning contact traces and strike/dip measurements from a map into a model of a fold"><img alt="" src="../_images/sphx_glr_a01_field_map_thumb.png" />
+<p><a class="reference internal" href="../how_to/data/a01_field_map.html"><span class="doc">From a Field Map: Contacts and Strike/Dip</span></a></p>
+  <div class="sphx-glr-thumbnail-title">From a Field Map: Contacts and Strike/Dip</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Turning unit polygons, a table of dip measurements and a DEM into a first model with topography"><img alt="" src="../_images/sphx_glr_b02_gis_layers_to_gempy_thumb.png" />
+<p><a class="reference internal" href="../how_to/data/b02_gis_layers_to_gempy.html"><span class="doc">From GIS Layers to GemPy: A Geological Map, Field Measurements and a DEM</span></a></p>
+  <div class="sphx-glr-thumbnail-title">From GIS Layers to GemPy: A Geological Map, Field Measurements and a DEM</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Give digitised map contacts an elevation from a coarse DEM, measure what that choice costs, and check a first model against the map"><img alt="" src="../_images/sphx_glr_c03_map_contacts_on_a_dem_thumb.png" />
+<p><a class="reference internal" href="../how_to/data/c03_map_contacts_on_a_dem.html"><span class="doc">Map Contacts on a Real DEM: The Turner Syncline</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Map Contacts on a Real DEM: The Turner Syncline</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Notations, magnetic declination, grid convergence, overturned beds and lineations"><img alt="" src="../_images/sphx_glr_d04_compass_readings_thumb.png" />
+<p><a class="reference internal" href="../how_to/data/d04_compass_readings.html"><span class="doc">Compass Readings to Orientations</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Compass Readings to Orientations</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Stereonets, outliers, duplicates and name mismatches in orientation and contact tables"><img alt="" src="../_images/sphx_glr_e05_check_data_before_computing_thumb.png" />
+<p><a class="reference internal" href="../how_to/data/e05_check_data_before_computing.html"><span class="doc">Check Your Data Before You Compute</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Check Your Data Before You Compute</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Placing lines digitised on 2D sections along their map traces, and checking what a model built from them knows"><img alt="" src="../_images/sphx_glr_f06_cross_sections_to_3d_thumb.png" />
+<p><a class="reference internal" href="../how_to/data/f06_cross_sections_to_3d.html"><span class="doc">Digitised Cross-Sections to 3D Points</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Digitised Cross-Sections to 3D Points</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="From a collar table and a lithology-interval table to surface points and a GemPy model"><img alt="" src="../_images/sphx_glr_g07_boreholes_with_pandas_thumb.png" />
+<p><a class="reference internal" href="../how_to/data/g07_boreholes_with_pandas.html"><span class="doc">Boreholes to a Model with pandas</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Boreholes to a Model with pandas</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="From a well-tops table to a GemPy model: depths, picks, quality control, dips and a blind-well test"><img alt="" src="../_images/sphx_glr_h08_formation_tops_thumb.png" />
+<p><a class="reference internal" href="../how_to/data/h08_formation_tops.html"><span class="doc">Formation Tops from Wells</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Formation Tops from Wells</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="From collar, survey and lithology logs of curving holes to exact 3D contacts and a model"><img alt="" src="../_images/sphx_glr_i09_deviated_drillholes_thumb.png" />
+<p><a class="reference internal" href="../how_to/data/i09_deviated_drillholes.html"><span class="doc">Deviated Drillholes</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Deviated Drillholes</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Reading, cleaning and thinning dense surfaces before they go into GemPy"><img alt="" src="../_images/sphx_glr_j10_horizons_from_other_software_thumb.png" />
+<p><a class="reference internal" href="../how_to/data/j10_horizons_from_other_software.html"><span class="doc">Horizons from Other Software</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Horizons from Other Software</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="What the contacts, the dip readings and the polarity on one hillside each add to a fold"><img alt="" src="../_images/sphx_glr_a01_folds_thumb.png" />
+<p><a class="reference internal" href="../how_to/structures/a01_folds.html"><span class="doc">Folds: From an Outcrop to an Overturned Limb</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Folds: From an Outcrop to an Overturned Limb</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="How to model a unit that does not cover the whole model, and what the null-space flag is for"><img alt="" src="../_images/sphx_glr_b02_units_that_stop_thumb.png" />
+<p><a class="reference internal" href="../how_to/structures/b02_units_that_stop.html"><span class="doc">Units That Stop: Pinch-Outs, Channels, Lenses and Empty Space</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Units That Stop: Pinch-Outs, Channels, Lenses and Empty Space</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="How to model a body that is known by its top, such as an intrusion that cuts the layers around it"><img alt="" src="../_images/sphx_glr_c03_intrusions_thumb.png" />
+<p><a class="reference internal" href="../how_to/structures/c03_intrusions.html"><span class="doc">Intrusions and Top Surfaces</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Intrusions and Top Surfaces</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="How to model tabular intrusions as closed bodies, and how thin a body can be before GemPy loses it"><img alt="" src="../_images/sphx_glr_d04_dykes_sills_veins_thumb.png" />
+<p><a class="reference internal" href="../how_to/structures/d04_dykes_sills_veins.html"><span class="doc">Dykes, Sills and Veins: Thin Bodies</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Dykes, Sills and Veins: Thin Bodies</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="How to model a mushroom-shaped salt body with an overhang, the strata dragged up against it and the cover over its crest"><img alt="" src="../_images/sphx_glr_e05_salt_diapirs_thumb.png" />
+<p><a class="reference internal" href="../how_to/structures/e05_salt_diapirs.html"><span class="doc">Salt Domes and Diapirs</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Salt Domes and Diapirs</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="How to turn a written geological history into five structural groups, and which relations keep the cover unfaulted"><img alt="" src="../_images/sphx_glr_f06_unconformities_thumb.png" />
+<p><a class="reference internal" href="../how_to/structures/f06_unconformities.html"><span class="doc">Several Unconformities in One Model</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Several Unconformities in One Model</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="How GemPy gets the throw of a fault: from the surface points on both sides, not from a parameter"><img alt="" src="../_images/sphx_glr_g07_fault_throw_thumb.png" />
+<p><a class="reference internal" href="../how_to/structures/g07_fault_throw.html"><span class="doc">Fault Throw</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Fault Throw</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="How to stop a fault against another fault, and how to let a fault die out"><img alt="" src="../_images/sphx_glr_h08_fault_networks_thumb.png" />
+<p><a class="reference internal" href="../how_to/structures/h08_fault_networks.html"><span class="doc">Fault Networks</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Fault Networks</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A low-angle thrust that stacks the same units twice in one borehole"><img alt="" src="../_images/sphx_glr_i09_thrusts_thumb.png" />
+<p><a class="reference internal" href="../how_to/structures/i09_thrusts.html"><span class="doc">Thrusts and Repeated Stratigraphy</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Thrusts and Repeated Stratigraphy</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Where the 3D model and a mapped geology layer disagree, by how much, and in which direction"><img alt="" src="../_images/sphx_glr_a01_model_vs_geological_map_thumb.png" />
+<p><a class="reference internal" href="../how_to/questions/a01_model_vs_geological_map.html"><span class="doc">Check the Model Against the Geological Map</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Check the Model Against the Geological Map</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="How well does the model predict boreholes it has not seen?"><img alt="" src="../_images/sphx_glr_b02_cross_validation_boreholes_thumb.png" />
+<p><a class="reference internal" href="../how_to/questions/b02_cross_validation_boreholes.html"><span class="doc">Cross-Validation with Boreholes</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Cross-Validation with Boreholes</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Use the well as a blind test, add its contacts, recompute and map what changed"><img alt="" src="../_images/sphx_glr_c03_new_borehole_update_thumb.png" />
+<p><a class="reference internal" href="../how_to/questions/c03_new_borehole_update.html"><span class="doc">A New Borehole Arrives</span></a></p>
+  <div class="sphx-glr-thumbnail-title">A New Borehole Arrives</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="How to forward-model two interpretations along a measured profile and decide which one the data accept"><img alt="" src="../_images/sphx_glr_d04_gravity_profile_thumb.png" />
+<p><a class="reference internal" href="../how_to/questions/d04_gravity_profile.html"><span class="doc">Testing an Interpretation Against a Gravity Profile</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Testing an Interpretation Against a Gravity Profile</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Query a planned deviated well for the units it will meet, and for the MD, TVD and elevation where it enters the target"><img alt="" src="../_images/sphx_glr_e05_plan_a_deviated_well_thumb.png" />
+<p><a class="reference internal" href="../how_to/questions/e05_plan_a_deviated_well.html"><span class="doc">Plan a Well: Predicted Log and Depth to the Target</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Plan a Well: Predicted Log and Depth to the Target</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Perturb the input points, compute many models and map probability and entropy"><img alt="" src="../_images/sphx_glr_f06_monte_carlo_uncertainty_thumb.png" />
+<p><a class="reference internal" href="../how_to/questions/f06_monte_carlo_uncertainty.html"><span class="doc">Uncertainty by Monte Carlo</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Uncertainty by Monte Carlo</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Fault-position uncertainty along a planned borehole"><img alt="" src="../_images/sphx_glr_g07_fault_crossing_probability_thumb.png" />
+<p><a class="reference internal" href="../how_to/questions/g07_fault_crossing_probability.html"><span class="doc">Will the Well Cross the Fault?</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Will the Well Cross the Fault?</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Unit at tunnel level, depth to rockhead, rock cover and the fault crossing, by chainage"><img alt="" src="../_images/sphx_glr_h08_tunnel_alignment_thumb.png" />
+<p><a class="reference internal" href="../how_to/questions/h08_tunnel_alignment.html"><span class="doc">Ground Conditions Along a Tunnel Alignment</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Ground Conditions Along a Tunnel Alignment</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Depth to the top seal, structural closure and spill point of a saline aquifer, from horizon picks and well tops"><img alt="" src="../_images/sphx_glr_i09_co2_closure_and_spill_point_thumb.png" />
+<p><a class="reference internal" href="../how_to/questions/i09_co2_closure_and_spill_point.html"><span class="doc">CO2 Storage Screening: Closure and Spill Point</span></a></p>
+  <div class="sphx-glr-thumbnail-title">CO2 Storage Screening: Closure and Spill Point</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A labelled cross-section and geological map with legend, scale bar, vertical exaggeration and print export"><img alt="" src="../_images/sphx_glr_a01_report_figures_thumb.png" />
+<p><a class="reference internal" href="../how_to/outputs/a01_report_figures.html"><span class="doc">Report-Quality Figures: Section and Map</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Report-Quality Figures: Section and Map</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Turning a computed model into the horizon maps a GIS expects: elevation, depth and thickness"><img alt="" src="../_images/sphx_glr_b02_structure_contour_maps_thumb.png" />
+<p><a class="reference internal" href="../how_to/outputs/b02_structure_contour_maps.html"><span class="doc">Structure-Contour, Depth and Isopach Maps as GeoTIFF</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Structure-Contour, Depth and Isopach Maps as GeoTIFF</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Map views at fixed elevations and one connected section along a bent line, for a report"><img alt="" src="../_images/sphx_glr_c03_depth_slices_and_fences_thumb.png" />
+<p><a class="reference internal" href="../how_to/outputs/c03_depth_slices_and_fences.html"><span class="doc">Depth Slices and Fence Diagrams</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Depth Slices and Fence Diagrams</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Report rock volumes split by fault compartment and limited to below the ground"><img alt="" src="../_images/sphx_glr_d04_volumes_per_fault_block_thumb.png" />
+<p><a class="reference internal" href="../how_to/outputs/d04_volumes_per_fault_block.html"><span class="doc">Volumes per Unit and Fault Block</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Volumes per Unit and Fault Block</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Write the surfaces and the block model of a GemPy model to files that GIS, CAD, mine planning software and simulators can open."><img alt="" src="../_images/sphx_glr_e05_export_formats_thumb.png" />
+<p><a class="reference internal" href="../how_to/outputs/e05_export_formats.html"><span class="doc">Exporting to Other Software</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Exporting to Other Software</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Give every unit a conductivity and a heat production, check the numbers with a 1D geotherm, and write the property model for MOOSE and for any VTK reader."><img alt="" src="../_images/sphx_glr_f06_thermal_properties_thumb.png" />
+<p><a class="reference internal" href="../how_to/outputs/f06_thermal_properties.html"><span class="doc">Thermal Properties per Unit and Export to a Heat-Flow Simulator</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Thermal Properties per Unit and Export to a Heat-Flow Simulator</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Two flat surfaces, one structural group."><img alt="" src="../_images/sphx_glr_a01_horizontal_stratigraphic_thumb.png" />
 <p><a class="reference internal" href="../examples/geometries/a01_horizontal_stratigraphic.html"><span class="doc">Model 1 - Horizontal Stratigraphy</span></a></p>
   <div class="sphx-glr-thumbnail-title">Model 1 - Horizontal Stratigraphy</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Simple model of an anticline"><img alt="" src="../_images/sphx_glr_b02_fold_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="An anticline built from surface points that arch over a crest."><img alt="" src="../_images/sphx_glr_b02_fold_thumb.png" />
 <p><a class="reference internal" href="../examples/geometries/b02_fold.html"><span class="doc">Model 2 - Anticline</span></a></p>
   <div class="sphx-glr-thumbnail-title">Model 2 - Anticline</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Modeling a recumbent fold"><img alt="" src="../_images/sphx_glr_c03_recumbent_fold_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="A fold whose limbs close around a nose, built from many points and two orientations."><img alt="" src="../_images/sphx_glr_c03_recumbent_fold_thumb.png" />
 <p><a class="reference internal" href="../examples/geometries/c03_recumbent_fold.html"><span class="doc">Model 3 - Recumbent Fold</span></a></p>
   <div class="sphx-glr-thumbnail-title">Model 3 - Recumbent Fold</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Modeling of a pinchout: combining scalar fields"><img alt="" src="../_images/sphx_glr_d04_pinchout_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="Two surfaces that converge until the unit between them is thin."><img alt="" src="../_images/sphx_glr_d04_pinchout_thumb.png" />
 <p><a class="reference internal" href="../examples/geometries/d04_pinchout.html"><span class="doc">Model 4 - Pinchout</span></a></p>
   <div class="sphx-glr-thumbnail-title">Model 4 - Pinchout</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Modeling a fault"><img alt="" src="../_images/sphx_glr_e05_fault_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="A fault with a constant offset, defined as its own group."><img alt="" src="../_images/sphx_glr_e05_fault_thumb.png" />
 <p><a class="reference internal" href="../examples/geometries/e05_fault.html"><span class="doc">Model 5 - Fault</span></a></p>
   <div class="sphx-glr-thumbnail-title">Model 5 - Fault</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Modeling unconformities through the combination of scalar fields"><img alt="" src="../_images/sphx_glr_f06_unconformity_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="A flat surface that truncates an older anticline."><img alt="" src="../_images/sphx_glr_f06_unconformity_thumb.png" />
 <p><a class="reference internal" href="../examples/geometries/f06_unconformity.html"><span class="doc">Model 6 - Unconformity</span></a></p>
   <div class="sphx-glr-thumbnail-title">Model 6 - Unconformity</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Combining faults and unconformities"><img alt="" src="../_images/sphx_glr_g07_combination_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="A fold, an unconformity and a fault in one model."><img alt="" src="../_images/sphx_glr_g07_combination_thumb.png" />
 <p><a class="reference internal" href="../examples/geometries/g07_combination.html"><span class="doc">Model 7 - Combination</span></a></p>
   <div class="sphx-glr-thumbnail-title">Model 7 - Combination</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Cross-sections, topography, and geological maps of the Tertiary Alès basin"><img alt="" src="../_images/sphx_glr_Alesmodel_thumb.png" />
@@ -1049,9 +1165,9 @@ It also applies anisotropy based on the specified type and limit.</p>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">

@@ -18,7 +18,7 @@
 .. _sphx_glr_tutorials_b_fundamentals_g07_micro_anisotropy.py:
 
 
-Micro-anisotropic surfaces
+Micro-Anisotropic Surfaces
 ==========================
 
 A drillhole can log a contact tens of meters away from the modeled surface. GemPy's
@@ -44,14 +44,17 @@ and without it.
 .. admonition:: Before this page
    :class: tip
 
-   How GemPy computes surfaces (:ref:`sphx_glr_tutorials_b_fundamentals_a01_basics.py`),
+   New to micro points? Start with
+   :ref:`sphx_glr_tutorials_b_fundamentals_g06_micro_points_step_by_step.py`. This page
+   covers all options and limits. You should also know
+   how GemPy computes surfaces (:ref:`sphx_glr_tutorials_b_fundamentals_a01_basics.py`),
    the regular grid (:ref:`sphx_glr_tutorials_b_fundamentals_c03_grids.py`) and, just
    before this last Fundamentals page,
    :ref:`sphx_glr_tutorials_b_fundamentals_f06_save_load.py`. Later,
    :ref:`sphx_glr_tutorials_e_geological_space_a01_geological_metric.py` uses the
    layering differently: as a distance for estimating properties, not to move surfaces.
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-42
+.. GENERATED FROM PYTHON SOURCE LINES 40-45
 
 A small layered model
 ---------------------
@@ -59,7 +62,7 @@ Two flat surfaces split the box into ``cover``, ``host`` and ``basement``. Six
 contacts and one orientation per surface keep the coarse (macro) model flat: every
 bend here is the correction.
 
-.. GENERATED FROM PYTHON SOURCE LINES 44-55
+.. GENERATED FROM PYTHON SOURCE LINES 47-58
 
 .. code-block:: Python
 
@@ -81,12 +84,12 @@ bend here is the correction.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 64-66
+.. GENERATED FROM PYTHON SOURCE LINES 67-69
 
 The choices of this synthetic example: the box, the cells, the contacts and the
 colors.
 
-.. GENERATED FROM PYTHON SOURCE LINES 68-75
+.. GENERATED FROM PYTHON SOURCE LINES 71-78
 
 .. code-block:: Python
 
@@ -104,11 +107,11 @@ colors.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 102-103
+.. GENERATED FROM PYTHON SOURCE LINES 105-106
 
 ``element`` builds one surface: its contacts and a single orientation.
 
-.. GENERATED FROM PYTHON SOURCE LINES 105-119
+.. GENERATED FROM PYTHON SOURCE LINES 108-122
 
 .. code-block:: Python
 
@@ -133,12 +136,12 @@ colors.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 120-122
+.. GENERATED FROM PYTHON SOURCE LINES 123-125
 
 Only the limits section asks for a vertical fault at x = 600 m, which
 ``fault_group`` builds.
 
-.. GENERATED FROM PYTHON SOURCE LINES 124-135
+.. GENERATED FROM PYTHON SOURCE LINES 127-138
 
 .. code-block:: Python
 
@@ -160,11 +163,11 @@ Only the limits section asks for a vertical fault at x = 600 m, which
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 136-137
+.. GENERATED FROM PYTHON SOURCE LINES 139-140
 
 ``groups`` stacks the two flat layers, with the fault group in front when asked.
 
-.. GENERATED FROM PYTHON SOURCE LINES 139-153
+.. GENERATED FROM PYTHON SOURCE LINES 142-156
 
 .. code-block:: Python
 
@@ -189,11 +192,11 @@ Only the limits section asks for a vertical fault at x = 600 m, which
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 154-155
+.. GENERATED FROM PYTHON SOURCE LINES 157-158
 
 ``layered_model`` wraps the groups in a frame and a model, and colors the basement.
 
-.. GENERATED FROM PYTHON SOURCE LINES 157-174
+.. GENERATED FROM PYTHON SOURCE LINES 160-177
 
 .. code-block:: Python
 
@@ -221,12 +224,12 @@ Only the limits section asks for a vertical fault at x = 600 m, which
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 175-177
+.. GENERATED FROM PYTHON SOURCE LINES 178-180
 
 The macro model is computed with 5 octree levels, so that it has meshes for the 3D
 views.
 
-.. GENERATED FROM PYTHON SOURCE LINES 179-186
+.. GENERATED FROM PYTHON SOURCE LINES 182-189
 
 .. code-block:: Python
 
@@ -245,16 +248,16 @@ views.
 
  .. code-block:: none
 
-    macro model: 1.20 s
+    macro model: 1.32 s
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 187-188
+.. GENERATED FROM PYTHON SOURCE LINES 190-191
 
 The settings behind the model, and the defaults of ``micro_options``:
 
-.. GENERATED FROM PYTHON SOURCE LINES 190-194
+.. GENERATED FROM PYTHON SOURCE LINES 193-197
 
 .. code-block:: Python
 
@@ -311,7 +314,7 @@ The settings behind the model, and the defaults of ``micro_options``:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 195-197
+.. GENERATED FROM PYTHON SOURCE LINES 198-200
 
 .. code-block:: Python
 
@@ -337,7 +340,7 @@ The settings behind the model, and the defaults of ``micro_options``:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 198-206
+.. GENERATED FROM PYTHON SOURCE LINES 201-209
 
 Local contacts and their supports
 ---------------------------------
@@ -348,7 +351,7 @@ support ellipsoid, drawn in 3D below with its three scaled axes in black. Contac
 logs the base of ``host`` 40 m deep, along a channel trending 30 degrees from x.
 Contact B logs the base of ``cover`` 35 m high, round in plan.
 
-.. GENERATED FROM PYTHON SOURCE LINES 208-219
+.. GENERATED FROM PYTHON SOURCE LINES 211-222
 
 .. code-block:: Python
 
@@ -370,11 +373,11 @@ Contact B logs the base of ``cover`` 35 m high, round in plan.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 220-221
+.. GENERATED FROM PYTHON SOURCE LINES 223-224
 
 Contact A sits on ``host``, contact B on ``cover``.
 
-.. GENERATED FROM PYTHON SOURCE LINES 223-233
+.. GENERATED FROM PYTHON SOURCE LINES 226-236
 
 .. code-block:: Python
 
@@ -395,12 +398,12 @@ Contact A sits on ``host``, contact B on ``cover``.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 234-236
+.. GENERATED FROM PYTHON SOURCE LINES 237-239
 
 ``T`` of contact A. The columns are the x axis, the y axis, the z axis and the
 center.
 
-.. GENERATED FROM PYTHON SOURCE LINES 238-242
+.. GENERATED FROM PYTHON SOURCE LINES 241-245
 
 .. code-block:: Python
 
@@ -476,11 +479,11 @@ center.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 243-244
+.. GENERATED FROM PYTHON SOURCE LINES 246-247
 
 The axis lengths are the column norms of the 3 x 3 block, in meters.
 
-.. GENERATED FROM PYTHON SOURCE LINES 246-250
+.. GENERATED FROM PYTHON SOURCE LINES 249-253
 
 .. code-block:: Python
 
@@ -504,11 +507,11 @@ The axis lengths are the column norms of the 3 x 3 block, in meters.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 251-252
+.. GENERATED FROM PYTHON SOURCE LINES 254-255
 
 ``surfaces`` returns GemPy's dual-contouring meshes, back in model coordinates.
 
-.. GENERATED FROM PYTHON SOURCE LINES 254-265
+.. GENERATED FROM PYTHON SOURCE LINES 257-268
 
 .. code-block:: Python
 
@@ -530,11 +533,11 @@ The axis lengths are the column norms of the 3 x 3 block, in meters.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 266-267
+.. GENERATED FROM PYTHON SOURCE LINES 269-270
 
 ``add_support`` draws the support ellipsoid of one unit with its three scaled axes.
 
-.. GENERATED FROM PYTHON SOURCE LINES 269-280
+.. GENERATED FROM PYTHON SOURCE LINES 272-283
 
 .. code-block:: Python
 
@@ -556,7 +559,7 @@ The axis lengths are the column norms of the 3 x 3 block, in meters.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 281-297
+.. GENERATED FROM PYTHON SOURCE LINES 284-300
 
 .. code-block:: Python
 
@@ -610,7 +613,7 @@ The axis lengths are the column norms of the 3 x 3 block, in meters.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 298-306
+.. GENERATED FROM PYTHON SOURCE LINES 301-309
 
 Switching the correction on
 ---------------------------
@@ -621,7 +624,7 @@ The section through both contacts compares the two models. In plan, the shift of
 each surface follows its support: an elongated trough at A, a round dome at B. In 3D
 the corrected surfaces carry the same shift.
 
-.. GENERATED FROM PYTHON SOURCE LINES 308-318
+.. GENERATED FROM PYTHON SOURCE LINES 311-321
 
 .. code-block:: Python
 
@@ -642,12 +645,12 @@ the corrected surfaces carry the same shift.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 319-321
+.. GENERATED FROM PYTHON SOURCE LINES 322-324
 
 ``run`` builds a model, switches the correction on, sets any options and computes. It
 returns the model and the seconds the computation took.
 
-.. GENERATED FROM PYTHON SOURCE LINES 323-340
+.. GENERATED FROM PYTHON SOURCE LINES 326-343
 
 .. code-block:: Python
 
@@ -675,12 +678,12 @@ returns the model and the seconds the computation took.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 341-343
+.. GENERATED FROM PYTHON SOURCE LINES 344-346
 
 The cell centers give the section through both contacts. The 3D views are cut at the
 same section.
 
-.. GENERATED FROM PYTHON SOURCE LINES 345-350
+.. GENERATED FROM PYTHON SOURCE LINES 348-353
 
 .. code-block:: Python
 
@@ -696,12 +699,12 @@ same section.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 351-353
+.. GENERATED FROM PYTHON SOURCE LINES 354-356
 
 ``field_minus_surface`` shifts the scalar field so that a surface sits at zero.
 ``surface_z`` reads the height of that surface from it, one value per (x, y) column.
 
-.. GENERATED FROM PYTHON SOURCE LINES 355-373
+.. GENERATED FROM PYTHON SOURCE LINES 358-376
 
 .. code-block:: Python
 
@@ -730,11 +733,11 @@ same section.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 374-375
+.. GENERATED FROM PYTHON SOURCE LINES 377-378
 
 Now the corrected model, with meshes for the 3D view.
 
-.. GENERATED FROM PYTHON SOURCE LINES 377-380
+.. GENERATED FROM PYTHON SOURCE LINES 380-383
 
 .. code-block:: Python
 
@@ -749,16 +752,16 @@ Now the corrected model, with meshes for the 3D view.
 
  .. code-block:: none
 
-    with the correction: 1.27 s
+    with the correction: 1.42 s
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 381-382
+.. GENERATED FROM PYTHON SOURCE LINES 384-385
 
 At each contact, the logged height, the macro surface and the corrected surface:
 
-.. GENERATED FROM PYTHON SOURCE LINES 384-397
+.. GENERATED FROM PYTHON SOURCE LINES 387-400
 
 .. code-block:: Python
 
@@ -832,12 +835,12 @@ At each contact, the logged height, the macro surface and the corrected surface:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 398-400
+.. GENERATED FROM PYTHON SOURCE LINES 401-403
 
 The section through both contacts. Dashed lines are the macro surfaces, solid lines
 the corrected ones.
 
-.. GENERATED FROM PYTHON SOURCE LINES 402-418
+.. GENERATED FROM PYTHON SOURCE LINES 405-421
 
 .. code-block:: Python
 
@@ -869,12 +872,12 @@ the corrected ones.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 419-421
+.. GENERATED FROM PYTHON SOURCE LINES 422-424
 
 ``shift_map`` draws the vertical shift of a surface in plan. The support outline
 (dotted) is the unit circle mapped by the horizontal part of ``T``.
 
-.. GENERATED FROM PYTHON SOURCE LINES 423-436
+.. GENERATED FROM PYTHON SOURCE LINES 426-439
 
 .. code-block:: Python
 
@@ -898,11 +901,11 @@ the corrected ones.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 437-438
+.. GENERATED FROM PYTHON SOURCE LINES 440-441
 
 In plan, the shift of each surface follows its support outline.
 
-.. GENERATED FROM PYTHON SOURCE LINES 440-447
+.. GENERATED FROM PYTHON SOURCE LINES 443-450
 
 .. code-block:: Python
 
@@ -925,12 +928,12 @@ In plan, the shift of each surface follows its support outline.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 448-450
+.. GENERATED FROM PYTHON SOURCE LINES 451-453
 
 The same shift in 3D, with the corrected surfaces colored by it and the flat macro
 surfaces in gray.
 
-.. GENERATED FROM PYTHON SOURCE LINES 452-464
+.. GENERATED FROM PYTHON SOURCE LINES 455-467
 
 .. code-block:: Python
 
@@ -980,7 +983,7 @@ surfaces in gray.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 480-487
+.. GENERATED FROM PYTHON SOURCE LINES 483-490
 
 Options of the correction
 -------------------------
@@ -990,7 +993,7 @@ support length ``lz`` must exceed the offset, or the surface does not move as on
 The ``lz`` panel changes A only. The footprint is the plan area where the base of
 ``host`` moves by more than 2 m.
 
-.. GENERATED FROM PYTHON SOURCE LINES 489-498
+.. GENERATED FROM PYTHON SOURCE LINES 492-501
 
 .. code-block:: Python
 
@@ -1010,12 +1013,12 @@ The ``lz`` panel changes A only. The footprint is the plan area where the base o
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 499-501
+.. GENERATED FROM PYTHON SOURCE LINES 502-504
 
 Two measures per run: how many times A's column crosses the base of ``host``, and
 the footprint (the 2 m threshold is a figure choice).
 
-.. GENERATED FROM PYTHON SOURCE LINES 503-515
+.. GENERATED FROM PYTHON SOURCE LINES 506-518
 
 .. code-block:: Python
 
@@ -1038,12 +1041,12 @@ the footprint (the 2 m threshold is a figure choice).
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 516-518
+.. GENERATED FROM PYTHON SOURCE LINES 519-521
 
 Each option value is one run. The table lists the height at A, the crossings, the
 footprint and the run time.
 
-.. GENERATED FROM PYTHON SOURCE LINES 520-539
+.. GENERATED FROM PYTHON SOURCE LINES 523-542
 
 .. code-block:: Python
 
@@ -1073,7 +1076,7 @@ footprint and the run time.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 540-548
+.. GENERATED FROM PYTHON SOURCE LINES 543-551
 
 .. code-block:: Python
 
@@ -1127,7 +1130,7 @@ footprint and the run time.
           <td>161.4</td>
           <td>1</td>
           <td>8.3</td>
-          <td>0.64</td>
+          <td>0.77</td>
         </tr>
         <tr>
           <th>1</th>
@@ -1136,7 +1139,7 @@ footprint and the run time.
           <td>160.5</td>
           <td>1</td>
           <td>22.3</td>
-          <td>0.64</td>
+          <td>0.78</td>
         </tr>
         <tr>
           <th>2</th>
@@ -1145,7 +1148,7 @@ footprint and the run time.
           <td>160.2</td>
           <td>1</td>
           <td>34.0</td>
-          <td>0.72</td>
+          <td>0.79</td>
         </tr>
         <tr>
           <th>3</th>
@@ -1154,7 +1157,7 @@ footprint and the run time.
           <td>163.6</td>
           <td>1</td>
           <td>23.2</td>
-          <td>0.64</td>
+          <td>0.79</td>
         </tr>
         <tr>
           <th>4</th>
@@ -1163,7 +1166,7 @@ footprint and the run time.
           <td>160.5</td>
           <td>1</td>
           <td>22.3</td>
-          <td>0.64</td>
+          <td>0.73</td>
         </tr>
         <tr>
           <th>5</th>
@@ -1172,7 +1175,7 @@ footprint and the run time.
           <td>160.3</td>
           <td>1</td>
           <td>23.0</td>
-          <td>0.64</td>
+          <td>0.70</td>
         </tr>
         <tr>
           <th>6</th>
@@ -1181,7 +1184,7 @@ footprint and the run time.
           <td>184.1</td>
           <td>1</td>
           <td>15.4</td>
-          <td>0.63</td>
+          <td>0.71</td>
         </tr>
         <tr>
           <th>7</th>
@@ -1190,7 +1193,7 @@ footprint and the run time.
           <td>160.5</td>
           <td>1</td>
           <td>22.3</td>
-          <td>0.63</td>
+          <td>0.70</td>
         </tr>
         <tr>
           <th>8</th>
@@ -1199,7 +1202,7 @@ footprint and the run time.
           <td>144.1</td>
           <td>1</td>
           <td>26.1</td>
-          <td>0.64</td>
+          <td>0.70</td>
         </tr>
         <tr>
           <th>9</th>
@@ -1208,7 +1211,7 @@ footprint and the run time.
           <td>163.0</td>
           <td>3</td>
           <td>11.2</td>
-          <td>0.64</td>
+          <td>0.70</td>
         </tr>
         <tr>
           <th>10</th>
@@ -1217,7 +1220,7 @@ footprint and the run time.
           <td>160.5</td>
           <td>1</td>
           <td>22.3</td>
-          <td>0.64</td>
+          <td>0.72</td>
         </tr>
         <tr>
           <th>11</th>
@@ -1226,7 +1229,7 @@ footprint and the run time.
           <td>160.1</td>
           <td>1</td>
           <td>23.6</td>
-          <td>0.67</td>
+          <td>0.70</td>
         </tr>
       </tbody>
     </table>
@@ -1235,12 +1238,12 @@ footprint and the run time.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 549-551
+.. GENERATED FROM PYTHON SOURCE LINES 552-554
 
 One panel per option: the base of ``host`` along the section, with the star marking
 contact A. A run with a detached lens draws every crossing.
 
-.. GENERATED FROM PYTHON SOURCE LINES 553-569
+.. GENERATED FROM PYTHON SOURCE LINES 556-572
 
 .. code-block:: Python
 
@@ -1272,13 +1275,13 @@ contact A. A run with a detached lens draws every crossing.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 575-578
+.. GENERATED FROM PYTHON SOURCE LINES 578-581
 
 Two more checks. A tall support on B, a contact on the base of ``cover``, and a
 larger ``kernel_range``, both act on the base of ``host`` away from A. The table
 gives its height under B (x = 730 m) and further along the section (x = 870 m).
 
-.. GENERATED FROM PYTHON SOURCE LINES 580-585
+.. GENERATED FROM PYTHON SOURCE LINES 583-588
 
 .. code-block:: Python
 
@@ -1294,7 +1297,7 @@ gives its height under B (x = 730 m) and further along the section (x = 870 m).
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 586-596
+.. GENERATED FROM PYTHON SOURCE LINES 589-599
 
 .. code-block:: Python
 
@@ -1315,11 +1318,11 @@ gives its height under B (x = 730 m) and further along the section (x = 870 m).
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 597-598
+.. GENERATED FROM PYTHON SOURCE LINES 600-601
 
 One run per case, read at its x:
 
-.. GENERATED FROM PYTHON SOURCE LINES 600-606
+.. GENERATED FROM PYTHON SOURCE LINES 603-609
 
 .. code-block:: Python
 
@@ -1387,7 +1390,7 @@ One run per case, read at its x:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 607-618
+.. GENERATED FROM PYTHON SOURCE LINES 610-621
 
 The fit honors contact A in almost every run. ``kernel_range`` and A's ``lz`` change
 how far the trough reaches. ``strength`` below 1 stops short of the contact; above 1
@@ -1401,7 +1404,7 @@ also lifts the base of ``host`` below it (the ``B with lz`` rows of the last tab
 ``kernel_range`` = 2 scales B too. Its curve rises near x = 870 m: 203 m with B,
 about 200 m without (last two rows).
 
-.. GENERATED FROM PYTHON SOURCE LINES 620-628
+.. GENERATED FROM PYTHON SOURCE LINES 623-631
 
 Aligning supports to the layering
 ---------------------------------
@@ -1412,7 +1415,7 @@ model's tables (shown below). B's thin axis is vertical again, so its dome becom
 symmetric. A's long axis no longer trends 30 degrees: it now lies along y. Alignment
 does not keep an authored azimuth.
 
-.. GENERATED FROM PYTHON SOURCE LINES 630-633
+.. GENERATED FROM PYTHON SOURCE LINES 633-636
 
 .. code-block:: Python
 
@@ -1426,12 +1429,12 @@ does not keep an authored azimuth.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 634-636
+.. GENERATED FROM PYTHON SOURCE LINES 637-639
 
 The axes of each support (columns, in meters) as authored, and after the computation
 (written back).
 
-.. GENERATED FROM PYTHON SOURCE LINES 638-652
+.. GENERATED FROM PYTHON SOURCE LINES 641-655
 
 .. code-block:: Python
 
@@ -1568,11 +1571,11 @@ The axes of each support (columns, in meters) as authored, and after the computa
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 653-654
+.. GENERATED FROM PYTHON SOURCE LINES 656-657
 
 The base of cover through contact B, with and without alignment.
 
-.. GENERATED FROM PYTHON SOURCE LINES 656-665
+.. GENERATED FROM PYTHON SOURCE LINES 659-668
 
 .. code-block:: Python
 
@@ -1597,12 +1600,12 @@ The base of cover through contact B, with and without alignment.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 666-668
+.. GENERATED FROM PYTHON SOURCE LINES 669-671
 
 The plan maps show the effect on A: the support outline after the computation, with
 and without alignment.
 
-.. GENERATED FROM PYTHON SOURCE LINES 670-679
+.. GENERATED FROM PYTHON SOURCE LINES 673-682
 
 .. code-block:: Python
 
@@ -1627,7 +1630,7 @@ and without alignment.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 680-685
+.. GENERATED FROM PYTHON SOURCE LINES 683-688
 
 Keeping the macro contacts
 --------------------------
@@ -1635,7 +1638,7 @@ With ``preserve_macro_points`` (default on) the fit also pins the correction to 
 at the macro contacts. Off, a wide support drags those contacts too. Here
 ``kernel_range=2`` doubles A's support.
 
-.. GENERATED FROM PYTHON SOURCE LINES 687-701
+.. GENERATED FROM PYTHON SOURCE LINES 690-704
 
 .. code-block:: Python
 
@@ -1665,11 +1668,11 @@ at the macro contacts. Off, a wide support drags those contacts too. Here
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 702-703
+.. GENERATED FROM PYTHON SOURCE LINES 705-706
 
 The base of ``host`` (m) at the three contacts of the row y = 490 m:
 
-.. GENERATED FROM PYTHON SOURCE LINES 705-707
+.. GENERATED FROM PYTHON SOURCE LINES 708-710
 
 .. code-block:: Python
 
@@ -1726,7 +1729,7 @@ The base of ``host`` (m) at the three contacts of the row y = 490 m:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 708-715
+.. GENERATED FROM PYTHON SOURCE LINES 711-718
 
 Current limits
 --------------
@@ -1736,7 +1739,7 @@ faults, but it applies to any corrected model; this one has no fault. Joint dual
 contouring with a fault stack refuses it too; without a fault it meshed the
 corrected field in our test.
 
-.. GENERATED FROM PYTHON SOURCE LINES 717-731
+.. GENERATED FROM PYTHON SOURCE LINES 720-734
 
 .. code-block:: Python
 
@@ -1761,11 +1764,11 @@ corrected field in our test.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 732-733
+.. GENERATED FROM PYTHON SOURCE LINES 735-736
 
 ``quietly`` runs a check with its warnings silenced.
 
-.. GENERATED FROM PYTHON SOURCE LINES 735-742
+.. GENERATED FROM PYTHON SOURCE LINES 738-745
 
 .. code-block:: Python
 
@@ -1783,12 +1786,12 @@ corrected field in our test.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 743-745
+.. GENERATED FROM PYTHON SOURCE LINES 746-748
 
 Each check either runs or raises. The table shows which, with the start of the
 error message.
 
-.. GENERATED FROM PYTHON SOURCE LINES 747-759
+.. GENERATED FROM PYTHON SOURCE LINES 750-762
 
 .. code-block:: Python
 
@@ -1853,7 +1856,7 @@ error message.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 760-767
+.. GENERATED FROM PYTHON SOURCE LINES 763-770
 
 Unit volumes with and without the correction
 --------------------------------------------
@@ -1863,7 +1866,7 @@ cell. Every changed cell becomes ``host``: basement in A's trough, cover under B
 raised base. In 3D the regular grid is a ``pyvista.ImageData``, which orders cells x
 fastest: ``ravel(order='F')``.
 
-.. GENERATED FROM PYTHON SOURCE LINES 769-775
+.. GENERATED FROM PYTHON SOURCE LINES 772-778
 
 .. code-block:: Python
 
@@ -1886,11 +1889,11 @@ fastest: ``ravel(order='F')``.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 776-777
+.. GENERATED FROM PYTHON SOURCE LINES 779-780
 
 The volume of each unit, before and after the correction:
 
-.. GENERATED FROM PYTHON SOURCE LINES 779-794
+.. GENERATED FROM PYTHON SOURCE LINES 782-797
 
 .. code-block:: Python
 
@@ -1977,11 +1980,11 @@ The volume of each unit, before and after the correction:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 795-796
+.. GENERATED FROM PYTHON SOURCE LINES 798-799
 
 The change per unit as bars, labelled in cells.
 
-.. GENERATED FROM PYTHON SOURCE LINES 798-810
+.. GENERATED FROM PYTHON SOURCE LINES 801-813
 
 .. code-block:: Python
 
@@ -2009,12 +2012,12 @@ The change per unit as bars, labelled in cells.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 811-813
+.. GENERATED FROM PYTHON SOURCE LINES 814-816
 
 The cells that change unit, as a 3D view. First the changed cells, kept as a
 ``pyvista.ImageData`` with the unit they had before.
 
-.. GENERATED FROM PYTHON SOURCE LINES 815-826
+.. GENERATED FROM PYTHON SOURCE LINES 818-829
 
 .. code-block:: Python
 
@@ -2042,11 +2045,11 @@ The cells that change unit, as a 3D view. First the changed cells, kept as a
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 827-828
+.. GENERATED FROM PYTHON SOURCE LINES 830-831
 
 The changed cells, colored by the unit they were, with the corrected surfaces.
 
-.. GENERATED FROM PYTHON SOURCE LINES 830-847
+.. GENERATED FROM PYTHON SOURCE LINES 833-850
 
 .. code-block:: Python
 
@@ -2101,7 +2104,7 @@ The changed cells, colored by the unit they were, with the corrected surfaces.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 851-859
+.. GENERATED FROM PYTHON SOURCE LINES 854-862
 
 Choices made here
 -----------------
@@ -2112,7 +2115,7 @@ Choices made here
   are figure choices.
 * Unit volumes by counting regular-grid cells: steps of one 4000 m3 cell.
 
-.. GENERATED FROM PYTHON SOURCE LINES 861-869
+.. GENERATED FROM PYTHON SOURCE LINES 864-872
 
 With real data
 --------------
@@ -2123,7 +2126,7 @@ With real data
 * The field evaluator and tools built on it refuse a corrected model
   (:ref:`sphx_glr_tutorials_d_meshing_d04_tetrahedral_volume_meshes.py`).
 
-.. GENERATED FROM PYTHON SOURCE LINES 871-878
+.. GENERATED FROM PYTHON SOURCE LINES 874-881
 
 Exercises
 ---------
@@ -2133,7 +2136,7 @@ Exercises
   does B add?
 * Plot every crossing of the ``lz`` = 20 m run in plan. How large is the lens?
 
-.. GENERATED FROM PYTHON SOURCE LINES 880-887
+.. GENERATED FROM PYTHON SOURCE LINES 883-890
 
 Built with
 ----------
@@ -2143,7 +2146,7 @@ shows the installed metadata (``importlib.metadata``) and the module actually
 imported (its ``__version__`` and folder); with editable installs the two can
 differ, and the imported one is the code that ran.
 
-.. GENERATED FROM PYTHON SOURCE LINES 889-908
+.. GENERATED FROM PYTHON SOURCE LINES 892-911
 
 .. code-block:: Python
 
@@ -2173,11 +2176,11 @@ differ, and the imported one is the code that ran.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 909-910
+.. GENERATED FROM PYTHON SOURCE LINES 912-913
 
 One row per package.
 
-.. GENERATED FROM PYTHON SOURCE LINES 912-914
+.. GENERATED FROM PYTHON SOURCE LINES 915-917
 
 .. code-block:: Python
 
@@ -2261,7 +2264,7 @@ One row per package.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 21.053 seconds)
+   **Total running time of the script:** (0 minutes 23.565 seconds)
 
 
 .. _sphx_glr_download_tutorials_b_fundamentals_g07_micro_anisotropy.py:

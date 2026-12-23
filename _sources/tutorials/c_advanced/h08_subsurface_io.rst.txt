@@ -18,7 +18,7 @@
 .. _sphx_glr_tutorials_c_advanced_h08_subsurface_io.py:
 
 
-Data exchange with subsurface
+Data Exchange with subsurface
 =============================
 
 GemPy reads drillholes and writes results through ``subsurface``, a library of geoscience
@@ -1515,7 +1515,7 @@ vertices as float32 (shown in 3D below). OMF renames ``id`` to ``Block id`` from
  .. code-block:: none
 
 
-    <omf.fileio.OMFWriter object at 0x7fc3a7d5ef90>
+    <omf.fileio.OMFWriter object at 0x7f1f33212e40>
 
 
 
@@ -1652,7 +1652,7 @@ vertex change and the cell attributes each reader returns.
         </tr>
         <tr>
           <th>surfaces.omf</th>
-          <td>23271</td>
+          <td>23272</td>
           <td>True</td>
           <td>0.0e+00</td>
           <td>Block id</td>
@@ -2280,7 +2280,7 @@ One row per package.
         <tr>
           <th>subsurface</th>
           <td>2026.2.6.post1</td>
-          <td>unknown-20261220</td>
+          <td>unknown-20261223</td>
           <td>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/subsurface</td>
         </tr>
         <tr>
@@ -2335,7 +2335,7 @@ One row per package.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.508 seconds)
+   **Total running time of the script:** (0 minutes 1.389 seconds)
 
 
 .. _sphx_glr_download_tutorials_c_advanced_h08_subsurface_io.py:

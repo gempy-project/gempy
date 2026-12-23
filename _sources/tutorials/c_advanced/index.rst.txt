@@ -28,14 +28,14 @@ with ``subsurface``, and a MODFLOW 6 simulation.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Precomputing the gravity kernel of a measurement-centered grid">
+    <div class="sphx-glr-thumbcontainer" tooltip="Why the gravity kernel is a geometric grid, and what it costs">
 
 .. only:: html
 
-  .. image:: /tutorials/c_advanced/images/thumb/sphx_glr_a01_cell_selection_thumb.png
+  .. image:: /tutorials/c_advanced/images/thumb/sphx_glr_a01_centered_grids_thumb.png
     :alt:
 
-  :doc:`/tutorials/c_advanced/a01_cell_selection`
+  :doc:`/tutorials/c_advanced/a01_centered_grids`
 
 .. raw:: html
 
@@ -45,7 +45,7 @@ with ``subsurface``, and a MODFLOW 6 simulation.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Computing a simple gravity response for a greenstone belt model">
+    <div class="sphx-glr-thumbcontainer" tooltip="Computing the gravity response of a geological model at a map of devices">
 
 .. only:: html
 
@@ -79,7 +79,7 @@ with ``subsurface``, and a MODFLOW 6 simulation.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="GemPy can compute a model with PyTorch and return the derivatives of any result with respect to the input data. This page computes the depth of a contact in a well. It finds the input points that control it, and moves one so the contact meets a logged depth. Gradients are the basis of model fitting, sensitivity studies and Bayesian inference.">
+    <div class="sphx-glr-thumbcontainer" tooltip="GemPy can compute a model with PyTorch and return the derivatives of any result with respect to the input data. This page computes the depth of a contact in a well. It finds the input points that control it, moves one so the contact meets a logged depth, and ranks all inputs by how much of the depth uncertainty they cause. Gradients are the basis of model fitting, sensitivity studies and Bayesian inference.">
 
 .. only:: html
 
@@ -90,7 +90,7 @@ with ``subsurface``, and a MODFLOW 6 simulation.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Gradients with the PyTorch backend</div>
+      <div class="sphx-glr-thumbnail-title">Gradients with the PyTorch Backend</div>
     </div>
 
 
@@ -107,7 +107,7 @@ with ``subsurface``, and a MODFLOW 6 simulation.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Finite faults</div>
+      <div class="sphx-glr-thumbnail-title">Finite Faults</div>
     </div>
 
 
@@ -124,7 +124,7 @@ with ``subsurface``, and a MODFLOW 6 simulation.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Querying fields without a new solve</div>
+      <div class="sphx-glr-thumbnail-title">Querying Fields Without a New Solve</div>
     </div>
 
 
@@ -141,13 +141,13 @@ with ``subsurface``, and a MODFLOW 6 simulation.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Data exchange with subsurface</div>
+      <div class="sphx-glr-thumbnail-title">Data Exchange with subsurface</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="A groundwater model needs the geology of every cell. This page turns a small faulted GemPy model into a steady-state MODFLOW 6 simulation with flopy, runs it, and reads heads and flow. It shows how the throw of a fault controls the flow across it, and exports a tetrahedral mesh of the model for unstructured simulators.">
+    <div class="sphx-glr-thumbcontainer" tooltip="A groundwater model needs the geology of every cell. This page turns a small faulted GemPy model into a steady-state MODFLOW 6 simulation with flopy, runs it, and reads heads and flow. It shows how the throw of a fault controls the flow across it, then adds what juxtaposition alone cannot give: a horizontal and a vertical K per unit, and the fault as a hydraulic barrier (the HFB package) built from GemPy&#x27;s fault-side array. Finally it exports a tetrahedral mesh of the model for unstructured simulators.">
 
 .. only:: html
 
@@ -158,7 +158,24 @@ with ``subsurface``, and a MODFLOW 6 simulation.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">From a GemPy model to a MODFLOW 6 simulation</div>
+      <div class="sphx-glr-thumbnail-title">From a GemPy Model to a MODFLOW 6 Simulation</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Writing the lithology block of a computed model as a MOOSE mesh input file">
+
+.. only:: html
+
+  .. image:: /tutorials/c_advanced/images/thumb/sphx_glr_j10_export_to_moose_thumb.png
+    :alt:
+
+  :doc:`/tutorials/c_advanced/j10_export_to_moose`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Exporting a Model to MOOSE</div>
     </div>
 
 
@@ -172,7 +189,7 @@ with ``subsurface``, and a MODFLOW 6 simulation.
 .. toctree::
    :hidden:
 
-   /tutorials/c_advanced/a01_cell_selection
+   /tutorials/c_advanced/a01_centered_grids
    /tutorials/c_advanced/b02_gravity
    /tutorials/c_advanced/d04_topology
    /tutorials/c_advanced/e05_gradients_and_pytorch
@@ -180,4 +197,5 @@ with ``subsurface``, and a MODFLOW 6 simulation.
    /tutorials/c_advanced/g07_field_queries
    /tutorials/c_advanced/h08_subsurface_io
    /tutorials/c_advanced/i09_meshes_to_modflow
+   /tutorials/c_advanced/j10_export_to_moose
 

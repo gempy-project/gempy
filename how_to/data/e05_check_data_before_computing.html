@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Check Your Data Before You Compute &#8212; GemPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../_static/styles/theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=241c9195" />
+  
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=bbd35c604f57c52de8e4"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4">
+
+    <script src="../../_static/documentation_options.js?v=a1254998"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'how_to/data/e05_check_data_before_computing';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/gempy.js?v=f15e78af"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Digitised Cross-Sections to 3D Points" href="f06_cross_sections_to_3d.html" />
+    <link rel="prev" title="Compass Readings to Orientations" href="d04_compass_readings.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.2.0a1.dev11+g9c0f4e665.d20261026" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../_static/gempy.png" class="logo__image only-light" alt="GemPy - Home"/>
+    <img src="../../_static/gempy_dark.png" class="logo__image only-dark pst-js-only" alt="GemPy - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Getting your data in</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="a01_field_map.html">From a Field Map: Contacts and Strike/Dip</a></li>
+<li class="toctree-l2"><a class="reference internal" href="b02_gis_layers_to_gempy.html">From GIS Layers to GemPy: A Geological Map, Field Measurements and a DEM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c03_map_contacts_on_a_dem.html">Map Contacts on a Real DEM: The Turner Syncline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="d04_compass_readings.html">Compass Readings to Orientations</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Check Your Data Before You Compute</a></li>
+<li class="toctree-l2"><a class="reference internal" href="f06_cross_sections_to_3d.html">Digitised Cross-Sections to 3D Points</a></li>
+<li class="toctree-l2"><a class="reference internal" href="g07_boreholes_with_pandas.html">Boreholes to a Model with pandas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="h08_formation_tops.html">Formation Tops from Wells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="i09_deviated_drillholes.html">Deviated Drillholes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j10_horizons_from_other_software.html">Horizons from Other Software</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../structures/index.html">Modelling geological structures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../structures/a01_folds.html">Folds: From an Outcrop to an Overturned Limb</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/b02_units_that_stop.html">Units That Stop: Pinch-Outs, Channels, Lenses and Empty Space</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/c03_intrusions.html">Intrusions and Top Surfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/d04_dykes_sills_veins.html">Dykes, Sills and Veins: Thin Bodies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/e05_salt_diapirs.html">Salt Domes and Diapirs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/f06_unconformities.html">Several Unconformities in One Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/g07_fault_throw.html">Fault Throw</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/h08_fault_networks.html">Fault Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/i09_thrusts.html">Thrusts and Repeated Stratigraphy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/j10_units_that_change_thickness.html">Units That Change Thickness</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../questions/index.html">Testing a model and asking it questions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../questions/a01_model_vs_geological_map.html">Check the Model Against the Geological Map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/b02_cross_validation_boreholes.html">Cross-Validation with Boreholes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/c03_new_borehole_update.html">A New Borehole Arrives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/d04_gravity_profile.html">Testing an Interpretation Against a Gravity Profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/e05_plan_a_deviated_well.html">Plan a Well: Predicted Log and Depth to the Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/f06_monte_carlo_uncertainty.html">Uncertainty by Monte Carlo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/g07_fault_crossing_probability.html">Will the Well Cross the Fault?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/h08_tunnel_alignment.html">Ground Conditions Along a Tunnel Alignment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/i09_co2_closure_and_spill_point.html">CO2 Storage Screening: Closure and Spill Point</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../outputs/index.html">Maps, figures and hand-off</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/a01_report_figures.html">Report-Quality Figures: Section and Map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/b02_structure_contour_maps.html">Structure-Contour, Depth and Isopach Maps as GeoTIFF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/c03_depth_slices_and_fences.html">Depth Slices and Fence Diagrams</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/d04_volumes_per_fault_block.html">Volumes per Unit and Fault Block</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/e05_export_formats.html">Exporting to Other Software</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/f06_thermal_properties.html">Thermal Properties per Unit and Export to a Heat-Flow Simulator</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">How-to guides</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Getting your data in</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Check Your Data Before You Compute</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-how-to-data-e05-check-data-before-computing-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="check-your-data-before-you-compute">
+<span id="sphx-glr-how-to-data-e05-check-data-before-computing-py"></span><h1>Check Your Data Before You Compute<a class="headerlink" href="#check-your-data-before-you-compute" title="Link to this heading">#</a></h1>
+<p>Stereonets, outliers, duplicates and name mismatches in orientation and contact tables</p>
+<p>Most surprises in a model come from the input tables, not from the interpolation. This page
+checks the Ales tables the way GemPy will read them, without computing anything: orientations as
+stereonets per unit and per fault, outliers, units that disagree inside one group, duplicate
+points, names that do not match the mapping and points outside the extent. Afterwards you have a
+routine to run on your own tables before you build the model. The checks work on plain pandas
+tables, so they run in a few seconds.</p>
+<p>If a term is new, see the <a class="reference internal" href="../../guides/glossary.html"><span class="doc">Glossary</span></a>.</p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm gp-requirements docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Requirements</div>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-success sd-bg-text-success">stable</span> <span class="sd-sphinx-override sd-badge sd-outline-secondary sd-text-secondary">runs in a few seconds</span></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>mplstereonet<span class="w"> </span>pandas<span class="w"> </span>scipy<span class="w"> </span>matplotlib
+</pre></div>
+</div>
+<p class="sd-card-text"><strong>Beyond core GemPy:</strong> <code class="docutils literal notranslate"><span class="pre">mplstereonet</span></code> (stereonets), <code class="docutils literal notranslate"><span class="pre">pandas</span></code> and <code class="docutils literal notranslate"><span class="pre">scipy</span></code>
+(table checks and nearest-neighbour searches), <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></p>
+</div>
+</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">mplstereonet</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="nn">.</span><span class="nn">spatial</span><span class="w"> </span><span class="kn">import</span> <span class="n">cKDTree</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">gempy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gp</span><span class="w">
+</span></pre></div></div>
+<section id="a-note-on-plot-stereonet">
+<h2>A note on <code class="docutils literal notranslate"><span class="pre">plot_stereonet</span></code><a class="headerlink" href="#a-note-on-plot-stereonet" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">gempy_viewer.plot_stereonet</span></code> is GemPy 2 code. With a GemPy 3 model it fails with
+<code class="docutils literal notranslate"><span class="pre">AttributeError:</span> <span class="pre">'GeoModel'</span> <span class="pre">object</span> <span class="pre">has</span> <span class="pre">no</span> <span class="pre">attribute</span> <span class="pre">'model'</span></code>, and its code also uses
+<code class="docutils literal notranslate"><span class="pre">DataFrame.append</span></code>, which pandas 2 removed. This page does not call it. It reads the
+orientations from the GemPy 3 model and draws them with <code class="docutils literal notranslate"><span class="pre">mplstereonet</span></code> directly.</p>
+</section>
+<section id="load-the-tables">
+<h2>Load the tables<a class="headerlink" href="#load-the-tables" title="Link to this heading">#</a></h2>
+<p>The data are the Ales tables that ship with the GemPy repository, in
+<code class="docutils literal notranslate"><span class="pre">examples/data/input_data/AlesModel</span></code> (the same data as
+<a class="reference internal" href="../../tutorials/first_steps/k11_topography_from_dem.html#sphx-glr-tutorials-first-steps-k11-topography-from-dem-py"><span class="std std-ref">Topography from a DEM File</span></a>). The path works when the
+page is run from its own folder, as the documentation build does. Replace the two file names
+with yours to check your own tables. The model is built without computing it, with the same
+mapping as the topography page: three faults, one group with <code class="docutils literal notranslate"><span class="pre">TRIAS</span></code> and <code class="docutils literal notranslate"><span class="pre">LIAS</span></code> (the
+younger rocks) and one group with <code class="docutils literal notranslate"><span class="pre">CARBO</span></code> below an unconformity.
+<code class="docutils literal notranslate"><span class="pre">map_stack_to_surfaces</span></code> assigns the units to structural groups; <em>stack</em> is an older
+name for a group.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">data_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">../../data/input_data/AlesModel</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">path_orientations</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">data_dir</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">2018_orient_clust_n_init5_0.csv</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">path_surface_points</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">data_dir</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">2018_interf.csv</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">extent</span> <span class="o">=</span> <span class="p">[</span><span class="mf">729500.0</span><span class="p">,</span> <span class="mf">751500.0</span><span class="p">,</span> <span class="mf">1913400.0</span><span class="p">,</span> <span class="mf">1923700.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1800.0</span><span class="p">,</span> <span class="mf">800.0</span><span class="p">]</span><span class="w">
+</span><span class="n">mapping</span> <span class="o">=</span> <span class="p">{</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">fault_left</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">fault_left</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">fault_right</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">fault_right</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">fault_lr</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">fault_lr</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">Trias_Series</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">TRIAS</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">LIAS</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">Carbon_Series</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">CARBO</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></pre></div></div>
+<p>The model gets the two files, the groups of the mapping and the three fault flags.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.create_geomodel.html#gempy.create_geomodel" title="gempy.create_geomodel"><span class="n">gp</span><span class="o">.</span><span class="n">create_geomodel</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">project_name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">ales_data_check</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">extent</span><span class="o">=</span><span class="n">extent</span><span class="p">,</span><span class="w">
+</span>    <span class="n">refinement</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="w">
+</span>    <span class="n">importer_helper</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class reference internal" href="../../Helper%20Classes/gempy.core.data.ImporterHelper.html#gempy.core.data.ImporterHelper" title="gempy.core.data.ImporterHelper"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">ImporterHelper</span></a><span class="p">(</span><span class="w">
+</span>        <span class="n">path_to_orientations</span><span class="o">=</span><span class="n">path_orientations</span><span class="p">,</span><span class="w">
+</span>        <span class="n">path_to_surface_points</span><span class="o">=</span><span class="n">path_surface_points</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.map_stack_to_surfaces.html#gempy.map_stack_to_surfaces" title="gempy.map_stack_to_surfaces"><span class="n">gp</span><span class="o">.</span><span class="n">map_stack_to_surfaces</span></a><span class="p">(</span><span class="n">gempy_model</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">mapping_object</span><span class="o">=</span><span class="n">mapping</span><span class="p">,</span><span class="w">
+</span>                         <span class="n">remove_unused_series</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><span class="n">fault_groups</span> <span class="o">=</span> <span class="p">[</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="o">.</span><span class="n">structural_frame</span><span class="o">.</span><span class="n">get_group_by_name</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="w">
+</span>                <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">fault_left</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">fault_right</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">fault_lr</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.set_is_fault.html#gempy.set_is_fault" title="gempy.set_is_fault"><span class="n">gp</span><span class="o">.</span><span class="n">set_is_fault</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">fault_groups</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+
+        <table>
+          <tr><td>Structural Groups:</td><td>
+    <table style="border-left:1.2px solid black;>
+      <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
+      <tr><td>Name:</td><td>fault_left</td></tr>
+      <tr><td>Structural Relation:</td><td>StackRelationType.FAULT</td></tr>
+      <tr><td>Elements:</td><td>
+    <table width="50%" style="border-left:15px solid #527682;">
+      <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+      <tr><td>Name:</td><td>fault_left</td></tr>
+    </table>
+        </td></tr>
+    </table>
+        <br>
+    <table style="border-left:1.2px solid black;>
+      <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
+      <tr><td>Name:</td><td>fault_right</td></tr>
+      <tr><td>Structural Relation:</td><td>StackRelationType.FAULT</td></tr>
+      <tr><td>Elements:</td><td>
+    <table width="50%" style="border-left:15px solid #527682;">
+      <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+      <tr><td>Name:</td><td>fault_right</td></tr>
+    </table>
+        </td></tr>
+    </table>
+        <br>
+    <table style="border-left:1.2px solid black;>
+      <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
+      <tr><td>Name:</td><td>fault_lr</td></tr>
+      <tr><td>Structural Relation:</td><td>StackRelationType.FAULT</td></tr>
+      <tr><td>Elements:</td><td>
+    <table width="50%" style="border-left:15px solid #527682;">
+      <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+      <tr><td>Name:</td><td>fault_lr</td></tr>
+    </table>
+        </td></tr>
+    </table>
+        <br>
+    <table style="border-left:1.2px solid black;>
+      <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
+      <tr><td>Name:</td><td>Trias_Series</td></tr>
+      <tr><td>Structural Relation:</td><td>StackRelationType.ERODE</td></tr>
+      <tr><td>Elements:</td><td>
+    <table width="50%" style="border-left:15px solid #ffbe00;">
+      <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+      <tr><td>Name:</td><td>TRIAS</td></tr>
+    </table>
+        <br>
+    <table width="50%" style="border-left:15px solid #9f0052;">
+      <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+      <tr><td>Name:</td><td>LIAS</td></tr>
+    </table>
+        </td></tr>
+    </table>
+        <br>
+    <table style="border-left:1.2px solid black;>
+      <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
+      <tr><td>Name:</td><td>Carbon_Series</td></tr>
+      <tr><td>Structural Relation:</td><td>StackRelationType.ERODE</td></tr>
+      <tr><td>Elements:</td><td>
+    <table width="50%" style="border-left:15px solid #015482;">
+      <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+      <tr><td>Name:</td><td>CARBO</td></tr>
+    </table>
+        </td></tr>
+    </table>
+        </td></tr>
+          <tr><td>Fault Relations:</td><td><table style="border-collapse: collapse; table-layout: fixed;"><th></th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">fault_left</th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">fault_righ...</th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">fault_lr</th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Trias_Seri...</th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Carbon_Ser...</th><tr><th>fault_left</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></td></tr><tr><th>fault_right</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></td></tr><tr><th>fault_lr</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></td></tr><tr><th>Trias_Series</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td></tr><tr><th>Carbon_Series</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td></tr></table></td></tr>
+          <tr><td></td><td>
+        <table>
+          <tr>
+            <td><div style="display: inline-block; background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></div> True</td>
+            <td><div style="display: inline-block; background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></div> False</td>
+          </tr>
+        </table>
+        </td></tr>
+        </table>
+
+</div>
+<br />
+<br /><p>Nothing has been computed. Each structural element already holds its orientations as a table
+with the columns <code class="docutils literal notranslate"><span class="pre">X,</span> <span class="pre">Y,</span> <span class="pre">Z,</span> <span class="pre">G_x,</span> <span class="pre">G_y,</span> <span class="pre">G_z,</span> <span class="pre">id,</span> <span class="pre">nugget</span></code>. <code class="docutils literal notranslate"><span class="pre">GemPy</span></code> also adds an element
+<code class="docutils literal notranslate"><span class="pre">basement</span></code> below the mapped groups; it has no data, which is expected.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">elements</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-property reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame.structural_elements" title="gempy.core.data.StructuralFrame.structural_elements"><span class="n">geo_model</span><span class="o">.</span><span class="n">structural_frame</span><span class="o">.</span><span class="n">structural_elements</span></a><span class="w">
+</span><span class="n">names_with_data</span> <span class="o">=</span> <span class="p">[</span><span class="n">e</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">elements</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">orientations</span><span class="o">.</span><span class="n">data</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">{</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">orientations</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">orientations</span><span class="o">.</span><span class="n">data</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">elements</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">surface points</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">surface_points</span><span class="o">.</span><span class="n">data</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">elements</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="n">e</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">elements</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>orientations</th>
+      <th>surface points</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>fault_left</th>
+      <td>5</td>
+      <td>11</td>
+    </tr>
+    <tr>
+      <th>fault_right</th>
+      <td>1</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <th>fault_lr</th>
+      <td>3</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>TRIAS</th>
+      <td>52</td>
+      <td>38</td>
+    </tr>
+    <tr>
+      <th>LIAS</th>
+      <td>49</td>
+      <td>31</td>
+    </tr>
+    <tr>
+      <th>CARBO</th>
+      <td>88</td>
+      <td>33</td>
+    </tr>
+    <tr>
+      <th>basement</th>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /></section>
+<section id="what-gempy-stores">
+<h2>What GemPy stores<a class="headerlink" href="#what-gempy-stores" title="Link to this heading">#</a></h2>
+<p>The tables have <code class="docutils literal notranslate"><span class="pre">azimuth</span></code>, <code class="docutils literal notranslate"><span class="pre">dip</span></code> and <code class="docutils literal notranslate"><span class="pre">polarity</span></code> columns, so GemPy computes the gradient
+from them and ignores any <code class="docutils literal notranslate"><span class="pre">G_x</span></code>, <code class="docutils literal notranslate"><span class="pre">G_y</span></code>, <code class="docutils literal notranslate"><span class="pre">G_z</span></code> columns in the file:
+<code class="docutils literal notranslate"><span class="pre">G</span> <span class="pre">=</span> <span class="pre">polarity</span> <span class="pre">*</span> <span class="pre">(sin(dip)</span> <span class="pre">sin(azimuth),</span> <span class="pre">sin(dip)</span> <span class="pre">cos(azimuth),</span> <span class="pre">cos(dip))</span></code>. Every check below
+works on the pole (the normal to the bedding or fault plane), which is what the gradient is.</p>
+<p>To read a gradient back as dip and dip direction, use numpy. The pole is the gradient
+divided by its length; polarity is the sign of <code class="docutils literal notranslate"><span class="pre">G_z</span></code>. Do not use
+GemPy’s <code class="docutils literal notranslate"><span class="pre">compute_adp_from_gradients</span></code> for this: it assumes unit vectors and always returns
+polarity 1. The functions below return the dip, the dip
+direction and the right-hand-rule strike (strike = dip direction minus 90 degrees), which is
+the convention <code class="docutils literal notranslate"><span class="pre">mplstereonet</span></code> expects.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">gradients_to_planes</span><span class="p">(</span><span class="n">g</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Polarity, dip, dip direction and RHR strike (degrees) of gradients (n, 3).&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">g</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="w">
+</span>    <span class="n">polarity</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">&gt;</span><span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span>    <span class="n">n</span> <span class="o">=</span> <span class="n">g</span> <span class="o">*</span> <span class="n">polarity</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span><span class="w">
+</span>    <span class="n">dip</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arccos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">n</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">dip_dir</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">n</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">n</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="p">)</span> <span class="o">%</span> <span class="mi">360</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">polarity</span><span class="p">,</span> <span class="n">dip</span><span class="p">,</span> <span class="n">dip_dir</span><span class="p">,</span> <span class="p">(</span><span class="n">dip_dir</span> <span class="o">-</span> <span class="mi">90</span><span class="p">)</span> <span class="o">%</span> <span class="mi">360</span><span class="w">
+</span></pre></div></div>
+<p>For the other direction, from the columns of a table to the gradient, we write the
+formula above. The angle between two poles is the measure used by several checks.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">table_to_gradients</span><span class="p">(</span><span class="n">df</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;The gradient GemPy builds from azimuth, dip and polarity columns.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">az</span><span class="p">,</span> <span class="n">dip</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">azimuth</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">dip</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">df</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">polarity</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">(</span><span class="w">
+</span>        <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">dip</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">az</span><span class="p">)</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">dip</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">az</span><span class="p">)</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">dip</span><span class="p">)</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">angle_between</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Angle in degrees between vectors, ignoring the sign (a plane has two normals).&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">a</span> <span class="o">=</span> <span class="n">a</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span>    <span class="n">b</span> <span class="o">=</span> <span class="n">b</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arccos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="p">(</span><span class="n">a</span> <span class="o">*</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="p">)</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>As a round-trip check, read the gradients out of the model, convert them to dip and dip
+direction, and compare with the file. The comparison is between planes (the angle between
+the normals), so that a reading written as dip 102 degrees, which is an overturned plane that
+GemPy keeps as it is, does not count as an error of the conversion.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">csv_orient</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">path_orientations</span><span class="p">)</span><span class="w">
+</span><span class="n">frames</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span><span class="k">for</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralElement.html#gempy.core.data.StructuralElement" title="gempy.core.data.StructuralElement"><span class="n">element</span></a> <span class="ow">in</span> <span class="n">elements</span><span class="p">:</span><span class="w">
+</span>    <span class="n">o</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralElement.html#gempy.core.data.StructuralElement" title="gempy.core.data.StructuralElement"><span class="n">element</span></a><span class="o">.</span><span class="n">orientations</span><span class="o">.</span><span class="n">data</span><span class="w">
+</span>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">o</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span><span class="w">
+</span>        <span class="k">continue</span><span class="w">
+</span>    <span class="n">f</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">o</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Z</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">G_x</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">G_y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">G_z</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span>    <span class="n">f</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">formation</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralElement.html#gempy.core.data.StructuralElement" title="gempy.core.data.StructuralElement"><span class="n">element</span></a><span class="o">.</span><span class="n">name</span><span class="w">
+</span>    <span class="n">frames</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">f</span><span class="p">)</span><span class="w">
+</span><span class="n">stored</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">frames</span><span class="p">,</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><span class="n">planes</span> <span class="o">=</span> <span class="n">gradients_to_planes</span><span class="p">(</span><span class="n">stored</span><span class="p">[</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">G_x</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">G_y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">G_z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">)</span><span class="w">
+</span><span class="n">stored</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">polarity</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">stored</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">dip</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">stored</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">dip_dir</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">stored</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">strike</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">planes</span><span class="w">
+</span></pre></div></div>
+<p>The model stores the orientations per element, in the order of the stack, so rows are matched
+to the file by their coordinates.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">merged</span> <span class="o">=</span> <span class="n">stored</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">csv_orient</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">suffixes</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">_csv</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                      <span class="n">validate</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">1:1</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">from_file</span> <span class="o">=</span> <span class="n">table_to_gradients</span><span class="p">(</span><span class="w">
+</span>    <span class="n">merged</span><span class="p">[</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">azimuth</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">dip_csv</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">polarity_csv</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="w">
+</span>        <span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;</span><span class="s2">dip_csv</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">dip</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">polarity_csv</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">polarity</span><span class="s2">&quot;</span><span class="p">}</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">diff</span> <span class="o">=</span> <span class="n">angle_between</span><span class="p">(</span><span class="n">merged</span><span class="p">[</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">G_x</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">G_y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">G_z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">from_file</span><span class="p">)</span><span class="w">
+</span><span class="n">steep</span> <span class="o">=</span> <span class="n">merged</span><span class="p">[</span><span class="n">merged</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">dip_csv</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">90</span><span class="p">]</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">merged</span><span class="p">)</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">csv_orient</span><span class="p">)</span><span class="si">}</span><span class="s2"> readings matched to the file by coordinates</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">largest angle between stored and re-computed pole: </span><span class="si">{</span><span class="n">diff</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2"> degrees</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">readings with dip &gt; 90 in the file: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">steep</span><span class="p">)</span><span class="si">}</span><span class="s2">; recovered dip </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">steep</span><span class="p">[</span><span class="s1">'</span><span class="s1">dip</span><span class="s1">'</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">(</span><span class="p">)</span><span class="si">}</span><span class="s2">, polarity </span><span class="si">{</span><span class="n">steep</span><span class="p">[</span><span class="s1">'</span><span class="s1">polarity</span><span class="s1">'</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">(</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>      <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>198 of 198 readings matched to the file by coordinates
+largest angle between stored and re-computed pole: 0.00e+00 degrees
+readings with dip &gt; 90 in the file: 1; recovered dip [78.0], polarity [-1]
+</pre></div>
+</div>
+<p>The stored poles agree with the file to rounding error. The file does contain one reading
+with a dip above 90 degrees (the valid range for a dip is 0 to 90 degrees): a <code class="docutils literal notranslate"><span class="pre">CARBO</span></code>
+reading with dip 102 degrees. GemPy does not reject it, because a gradient has no such
+limit: dip 102 degrees with polarity +1 is the same plane as dip 78 degrees in the opposite
+direction with polarity -1. We come back to it in the table checks.</p>
+</section>
+<section id="orientations-as-stereonets">
+<h2>Orientations as stereonets<a class="headerlink" href="#orientations-as-stereonets" title="Link to this heading">#</a></h2>
+<p>A stereonet shows the orientation of every reading at once. For bedding, plot the poles and a
+density contour (exponential Kamb contours): a good unit gives one tight cluster. For a fault with
+only a few readings, great circles are more readable than poles. The black cross is the mean pole:
+the normalised mean of the poles of all readings of the unit, after turning every pole to the
+same side of the horizontal plane (<code class="docutils literal notranslate"><span class="pre">n_z</span> <span class="pre">&gt;=</span> <span class="pre">0</span></code>). <code class="docutils literal notranslate"><span class="pre">mplstereonet.fit_pole</span></code> gives the same
+point within 0.3 degrees on these units; the numpy version is used so that the mean is
+computed the same way in every check on this page. The marker size
+follows <code class="docutils literal notranslate"><span class="pre">n_points</span></code>, one of the extra columns in the file (see the end of the page). The
+faults have no <code class="docutils literal notranslate"><span class="pre">n_points</span></code> and few readings, so they get great circles only.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">pole_vectors</span><span class="p">(</span><span class="n">df</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Unit poles with n_z &gt;= 0 for a table with azimuth, dip, polarity columns.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">g</span> <span class="o">=</span> <span class="n">table_to_gradients</span><span class="p">(</span><span class="n">df</span><span class="p">)</span><span class="w">
+</span>    <span class="n">up</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">g</span> <span class="o">*</span> <span class="n">up</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">mean_pole</span><span class="p">(</span><span class="n">poles</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">m</span> <span class="o">=</span> <span class="n">poles</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">m</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">vector_to_strike_dip</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">atleast_2d</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w">
+</span>    <span class="n">dip</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arccos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">n</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">n</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">n</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="p">)</span> <span class="o">%</span> <span class="mi">360</span> <span class="o">-</span> <span class="mi">90</span><span class="p">)</span> <span class="o">%</span> <span class="mi">360</span><span class="p">,</span> <span class="n">dip</span><span class="w">
+</span></pre></div></div>
+<p>The readings are now split into one table per unit and per fault, each with the
+colour that the element has in the model.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">unit_names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">CARBO</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">TRIAS</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">LIAS</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span><span class="n">fault_names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">fault_left</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">fault_lr</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">fault_right</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span><span class="n">tables</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">csv_orient</span><span class="p">[</span><span class="n">csv_orient</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">formation</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span>          <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">unit_names</span> <span class="o">+</span> <span class="n">fault_names</span><span class="p">}</span><span class="w">
+</span><span class="n">colors</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="o">.</span><span class="n">structural_frame</span><span class="o">.</span><span class="n">get_element_by_name</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">color</span><span class="w">
+</span>          <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">unit_names</span> <span class="o">+</span> <span class="n">fault_names</span><span class="p">}</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">layout</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">constrained</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">unit_names</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">ax</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">projection</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">stereonet</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">df</span> <span class="o">=</span> <span class="n">tables</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="w">
+</span>    <span class="n">poles</span> <span class="o">=</span> <span class="n">pole_vectors</span><span class="p">(</span><span class="n">df</span><span class="p">)</span><span class="w">
+</span>    <span class="n">strike</span><span class="p">,</span> <span class="n">dip</span> <span class="o">=</span> <span class="n">vector_to_strike_dip</span><span class="p">(</span><span class="n">poles</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">density_contourf</span><span class="p">(</span><span class="n">strike</span><span class="p">,</span> <span class="n">dip</span><span class="p">,</span> <span class="n">measurement</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">poles</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Greys</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">*</span><span class="n">mplstereonet</span><span class="o">.</span><span class="n">pole</span><span class="p">(</span><span class="n">strike</span><span class="p">,</span> <span class="n">dip</span><span class="p">)</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span><span class="w">
+</span>               <span class="n">s</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">n_points</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span> <span class="o">*</span> <span class="mi">4</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ms</span><span class="p">,</span> <span class="n">md</span> <span class="o">=</span> <span class="n">vector_to_strike_dip</span><span class="p">(</span><span class="n">mean_pole</span><span class="p">(</span><span class="n">poles</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">pole</span><span class="p">(</span><span class="n">ms</span><span class="p">,</span> <span class="n">md</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">+</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">markeredgewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">k</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set_azimuth_ticks</span><span class="p">(</span><span class="p">[</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">  (n = </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span><span class="si">}</span><span class="s2">)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Units: poles with exponential Kamb density, mean pole (+)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_e05_check_data_before_computing_001.png" srcset="../../_images/sphx_glr_e05_check_data_before_computing_001.png" alt="Units: poles with exponential Kamb density, mean pole (+), CARBO  (n = 88), TRIAS  (n = 52), LIAS  (n = 49)" class = "sphx-glr-single-img"/><div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">layout</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">constrained</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">fault_names</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">ax</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">projection</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">stereonet</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">df</span> <span class="o">=</span> <span class="n">tables</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="w">
+</span>    <span class="n">strike</span><span class="p">,</span> <span class="n">dip</span> <span class="o">=</span> <span class="n">vector_to_strike_dip</span><span class="p">(</span><span class="n">pole_vectors</span><span class="p">(</span><span class="n">df</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">plane</span><span class="p">(</span><span class="n">strike</span><span class="p">,</span> <span class="n">dip</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set_azimuth_ticks</span><span class="p">(</span><span class="p">[</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">  (n = </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span><span class="si">}</span><span class="s2">)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Faults: great circles</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_e05_check_data_before_computing_002.png" srcset="../../_images/sphx_glr_e05_check_data_before_computing_002.png" alt="Faults: great circles, fault_left  (n = 5), fault_lr  (n = 3), fault_right  (n = 1)" class = "sphx-glr-single-img"/><p>Each unit shows one cluster with a mean pole near the vertical, so the units are gently
+dipping. <code class="docutils literal notranslate"><span class="pre">CARBO</span></code> spreads the most, which is expected in older rocks that are folded and
+faulted; its mean pole sits a little away from <code class="docutils literal notranslate"><span class="pre">TRIAS</span></code> and <code class="docutils literal notranslate"><span class="pre">LIAS</span></code>. The great circles of
+<code class="docutils literal notranslate"><span class="pre">fault_left</span></code> have dips of 70 to 80 degrees. One of them is written with polarity -1 and a
+dip direction of 57 degrees, while the other four dip towards 244 to 265 degrees: the net
+shows it as a plane dipping the other way. That may be correct for a fault, but a table check
+on polarity or on azimuth would not tell you, so look at the faults on a net.</p>
+</section>
+<section id="units-that-share-a-group">
+<h2>Units that share a group<a class="headerlink" href="#units-that-share-a-group" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">TRIAS</span></code> and <code class="docutils literal notranslate"><span class="pre">LIAS</span></code> are in one group. A group is interpolated as a single scalar field, so
+the orientations of all its units are used together. If the poles of two units in one group
+form two separate clusters, the field has to satisfy two contradictory sets of gradients. The
+group check is therefore to overlay the units of a group and compare the mean poles. <code class="docutils literal notranslate"><span class="pre">CARBO</span></code>
+is a separate group below an unconformity, so it may differ. The rule: units whose orientations
+disagree should not share a group (see <a class="reference internal" href="../../guides/geological_relations.html"><span class="doc">Geological relations reference</span></a>).</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">means</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">mean_pole</span><span class="p">(</span><span class="n">pole_vectors</span><span class="p">(</span><span class="n">tables</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="p">)</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">unit_names</span><span class="p">}</span><span class="w">
+</span><span class="n">pairs</span> <span class="o">=</span> <span class="p">[</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">TRIAS</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">LIAS</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">TRIAS</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">CARBO</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">LIAS</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">CARBO</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="p">{</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2"> / </span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">angle_between</span><span class="p">(</span><span class="n">means</span><span class="p">[</span><span class="n">a</span><span class="p">]</span><span class="p">,</span> <span class="n">means</span><span class="p">[</span><span class="n">b</span><span class="p">]</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span>          <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">angle between mean poles (degrees)</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>TRIAS / LIAS      3.6
+TRIAS / CARBO    13.1
+LIAS / CARBO     12.9
+Name: angle between mean poles (degrees), dtype: float64
+</pre></div>
+</div>
+<p>The net of a group shows the poles of its units together, each with its mean.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">plot_group</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">group</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Poles and mean pole (+) of each unit of one structural group.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">group</span><span class="p">:</span><span class="w">
+</span>        <span class="n">strike</span><span class="p">,</span> <span class="n">dip</span> <span class="o">=</span> <span class="n">vector_to_strike_dip</span><span class="p">(</span><span class="n">pole_vectors</span><span class="p">(</span><span class="n">tables</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>        <span class="n">ax</span><span class="o">.</span><span class="n">pole</span><span class="p">(</span><span class="n">strike</span><span class="p">,</span> <span class="n">dip</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">o</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span><span class="w">
+</span>                <span class="n">markersize</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">markeredgewidth</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="w">
+</span>        <span class="n">ms</span><span class="p">,</span> <span class="n">md</span> <span class="o">=</span> <span class="n">vector_to_strike_dip</span><span class="p">(</span><span class="n">means</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>        <span class="n">ax</span><span class="o">.</span><span class="n">pole</span><span class="p">(</span><span class="n">ms</span><span class="p">,</span> <span class="n">md</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">+</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">markeredgewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="w">
+</span>                <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set_azimuth_ticks</span><span class="p">(</span><span class="p">[</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">lower left</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">kind</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2"> (one group)</span><span class="s2">&quot;</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">group</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="s2">&quot;</span><span class="s2"> (own group)</span><span class="s2">&quot;</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2"> + </span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">group</span><span class="p">)</span> <span class="o">+</span> <span class="n">kind</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">layout</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">constrained</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">group</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="p">[</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">TRIAS</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">LIAS</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">CARBO</span><span class="s2">&quot;</span><span class="p">,</span><span class="p">)</span><span class="p">]</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">plot_group</span><span class="p">(</span><span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">projection</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">stereonet</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="n">group</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_e05_check_data_before_computing_003.png" srcset="../../_images/sphx_glr_e05_check_data_before_computing_003.png" alt="TRIAS + LIAS (one group), CARBO (own group)" class = "sphx-glr-single-img"/><p>The mean poles of <code class="docutils literal notranslate"><span class="pre">TRIAS</span></code> and <code class="docutils literal notranslate"><span class="pre">LIAS</span></code> are within a few degrees, so they can share a
+group. The mean pole of <code class="docutils literal notranslate"><span class="pre">CARBO</span></code> is further away, which supports putting it in its own group
+with an erosional relation.</p>
+</section>
+<section id="outliers">
+<h2>Outliers<a class="headerlink" href="#outliers" title="Link to this heading">#</a></h2>
+<p>A reading that is far from the mean pole of its unit is either a real local structure
+(a fold limb, drag along a fault) or a mistake: the wrong unit, a strike written as a dip
+direction, a typing error. GemPy cannot tell the difference, and one bad reading bends the
+scalar field around it. The function below computes the angle between each pole and the
+mean pole of its unit (a dot product) and lists the readings above a threshold.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">find_outliers</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">units</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">30.0</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">units</span><span class="p">:</span><span class="w">
+</span>        <span class="n">sub</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">formation</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">name</span><span class="p">]</span><span class="w">
+</span>        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sub</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span><span class="w">
+</span>            <span class="k">continue</span><span class="w">
+</span>        <span class="n">poles</span> <span class="o">=</span> <span class="n">pole_vectors</span><span class="p">(</span><span class="n">sub</span><span class="p">)</span><span class="w">
+</span>        <span class="n">angle</span> <span class="o">=</span> <span class="n">angle_between</span><span class="p">(</span><span class="n">poles</span><span class="p">,</span> <span class="n">mean_pole</span><span class="p">(</span><span class="n">poles</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>        <span class="n">flagged</span> <span class="o">=</span> <span class="n">sub</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">angle_from_mean</span><span class="o">=</span><span class="n">angle</span><span class="p">)</span><span class="p">[</span><span class="n">angle</span> <span class="o">&gt;</span> <span class="n">threshold</span><span class="p">]</span><span class="w">
+</span>        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">flagged</span><span class="p">)</span><span class="w">
+</span>    <span class="n">cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">formation</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Z</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">azimuth</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">dip</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">polarity</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">angle_from_mean</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="p">[</span><span class="n">cols</span><span class="p">]</span> <span class="k">if</span> <span class="n">rows</span> <span class="k">else</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">cols</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>Run it on the three units with the threshold of 30 degrees.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">outliers</span> <span class="o">=</span> <span class="n">find_outliers</span><span class="p">(</span><span class="n">csv_orient</span><span class="p">,</span> <span class="n">unit_names</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="w">
+</span>    <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">readings more than 30 degrees from the mean pole of their unit: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">outliers</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">outliers</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>readings more than 30 degrees from the mean pole of their unit: 22
+</pre></div>
+</div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>formation</th>
+      <th>X</th>
+      <th>Y</th>
+      <th>Z</th>
+      <th>azimuth</th>
+      <th>dip</th>
+      <th>polarity</th>
+      <th>angle_from_mean</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>11</th>
+      <td>CARBO</td>
+      <td>737532.8</td>
+      <td>1.917e+06</td>
+      <td>366.5</td>
+      <td>277.0</td>
+      <td>24.1</td>
+      <td>1.0</td>
+      <td>37.5</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>CARBO</td>
+      <td>737276.5</td>
+      <td>1.918e+06</td>
+      <td>334.5</td>
+      <td>230.0</td>
+      <td>45.0</td>
+      <td>1.0</td>
+      <td>53.8</td>
+    </tr>
+    <tr>
+      <th>23</th>
+      <td>CARBO</td>
+      <td>740492.5</td>
+      <td>1.918e+06</td>
+      <td>285.6</td>
+      <td>6.0</td>
+      <td>33.1</td>
+      <td>1.0</td>
+      <td>37.1</td>
+    </tr>
+    <tr>
+      <th>29</th>
+      <td>CARBO</td>
+      <td>737177.8</td>
+      <td>1.916e+06</td>
+      <td>371.0</td>
+      <td>266.0</td>
+      <td>17.3</td>
+      <td>1.0</td>
+      <td>30.4</td>
+    </tr>
+    <tr>
+      <th>30</th>
+      <td>CARBO</td>
+      <td>738199.3</td>
+      <td>1.915e+06</td>
+      <td>394.0</td>
+      <td>200.0</td>
+      <td>30.1</td>
+      <td>1.0</td>
+      <td>34.0</td>
+    </tr>
+    <tr>
+      <th>31</th>
+      <td>CARBO</td>
+      <td>738323.7</td>
+      <td>1.915e+06</td>
+      <td>384.4</td>
+      <td>238.0</td>
+      <td>30.1</td>
+      <td>1.0</td>
+      <td>40.6</td>
+    </tr>
+    <tr>
+      <th>33</th>
+      <td>CARBO</td>
+      <td>739466.8</td>
+      <td>1.923e+06</td>
+      <td>320.0</td>
+      <td>109.0</td>
+      <td>44.1</td>
+      <td>1.0</td>
+      <td>30.7</td>
+    </tr>
+    <tr>
+      <th>34</th>
+      <td>CARBO</td>
+      <td>736019.6</td>
+      <td>1.919e+06</td>
+      <td>475.9</td>
+      <td>37.0</td>
+      <td>43.2</td>
+      <td>1.0</td>
+      <td>39.5</td>
+    </tr>
+    <tr>
+      <th>37</th>
+      <td>CARBO</td>
+      <td>734399.0</td>
+      <td>1.918e+06</td>
+      <td>498.1</td>
+      <td>0.0</td>
+      <td>24.2</td>
+      <td>1.0</td>
+      <td>30.2</td>
+    </tr>
+    <tr>
+      <th>43</th>
+      <td>CARBO</td>
+      <td>742970.1</td>
+      <td>1.916e+06</td>
+      <td>326.6</td>
+      <td>73.0</td>
+      <td>41.2</td>
+      <td>1.0</td>
+      <td>30.3</td>
+    </tr>
+    <tr>
+      <th>50</th>
+      <td>CARBO</td>
+      <td>738757.8</td>
+      <td>1.920e+06</td>
+      <td>455.5</td>
+      <td>45.0</td>
+      <td>40.0</td>
+      <td>1.0</td>
+      <td>34.7</td>
+    </tr>
+    <tr>
+      <th>52</th>
+      <td>CARBO</td>
+      <td>740355.1</td>
+      <td>1.917e+06</td>
+      <td>300.3</td>
+      <td>109.0</td>
+      <td>62.7</td>
+      <td>1.0</td>
+      <td>49.3</td>
+    </tr>
+    <tr>
+      <th>69</th>
+      <td>CARBO</td>
+      <td>739575.9</td>
+      <td>1.918e+06</td>
+      <td>286.2</td>
+      <td>178.0</td>
+      <td>35.3</td>
+      <td>1.0</td>
+      <td>33.8</td>
+    </tr>
+    <tr>
+      <th>70</th>
+      <td>CARBO</td>
+      <td>740596.2</td>
+      <td>1.917e+06</td>
+      <td>271.9</td>
+      <td>43.0</td>
+      <td>40.3</td>
+      <td>1.0</td>
+      <td>35.4</td>
+    </tr>
+    <tr>
+      <th>71</th>
+      <td>CARBO</td>
+      <td>740617.2</td>
+      <td>1.917e+06</td>
+      <td>286.1</td>
+      <td>321.0</td>
+      <td>21.0</td>
+      <td>1.0</td>
+      <td>32.7</td>
+    </tr>
+    <tr>
+      <th>85</th>
+      <td>CARBO</td>
+      <td>742821.9</td>
+      <td>1.917e+06</td>
+      <td>235.3</td>
+      <td>185.0</td>
+      <td>37.3</td>
+      <td>1.0</td>
+      <td>37.3</td>
+    </tr>
+    <tr>
+      <th>86</th>
+      <td>CARBO</td>
+      <td>736443.8</td>
+      <td>1.917e+06</td>
+      <td>462.1</td>
+      <td>306.0</td>
+      <td>102.0</td>
+      <td>1.0</td>
+      <td>65.5</td>
+    </tr>
+    <tr>
+      <th>87</th>
+      <td>CARBO</td>
+      <td>736239.2</td>
+      <td>1.916e+06</td>
+      <td>444.7</td>
+      <td>264.0</td>
+      <td>20.2</td>
+      <td>1.0</td>
+      <td>33.2</td>
+    </tr>
+    <tr>
+      <th>154</th>
+      <td>TRIAS</td>
+      <td>742803.8</td>
+      <td>1.916e+06</td>
+      <td>294.9</td>
+      <td>234.0</td>
+      <td>37.7</td>
+      <td>1.0</td>
+      <td>36.1</td>
+    </tr>
+    <tr>
+      <th>166</th>
+      <td>TRIAS</td>
+      <td>744488.0</td>
+      <td>1.918e+06</td>
+      <td>394.6</td>
+      <td>252.0</td>
+      <td>31.5</td>
+      <td>1.0</td>
+      <td>30.8</td>
+    </tr>
+    <tr>
+      <th>171</th>
+      <td>TRIAS</td>
+      <td>742620.5</td>
+      <td>1.918e+06</td>
+      <td>291.8</td>
+      <td>339.0</td>
+      <td>39.1</td>
+      <td>1.0</td>
+      <td>41.8</td>
+    </tr>
+    <tr>
+      <th>126</th>
+      <td>LIAS</td>
+      <td>742795.1</td>
+      <td>1.920e+06</td>
+      <td>251.1</td>
+      <td>57.0</td>
+      <td>45.0</td>
+      <td>1.0</td>
+      <td>44.0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>Plot them on the net and on a plan-view map, together with the surface points. On the map,
+look for outliers that sit next to a fault or at the edge of the data, where a local
+deviation is plausible, and for those in the middle of a quiet area, which are more likely
+mistakes.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">outlier_net</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">bad</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Poles of the three units, with the outliers ringed in red.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">unit_names</span><span class="p">:</span><span class="w">
+</span>        <span class="n">strike</span><span class="p">,</span> <span class="n">dip</span> <span class="o">=</span> <span class="n">vector_to_strike_dip</span><span class="p">(</span><span class="n">pole_vectors</span><span class="p">(</span><span class="n">tables</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>        <span class="n">ax</span><span class="o">.</span><span class="n">pole</span><span class="p">(</span><span class="n">strike</span><span class="p">,</span> <span class="n">dip</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">o</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">name</span><span class="p">,</span><span class="w">
+</span>                <span class="n">markersize</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">markeredgewidth</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="w">
+</span>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">bad</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">strike</span><span class="p">,</span> <span class="n">dip</span> <span class="o">=</span> <span class="n">vector_to_strike_dip</span><span class="p">(</span><span class="n">pole_vectors</span><span class="p">(</span><span class="n">bad</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>        <span class="n">ax</span><span class="o">.</span><span class="n">pole</span><span class="p">(</span><span class="n">strike</span><span class="p">,</span> <span class="n">dip</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">o</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">markerfacecolor</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">none</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>                <span class="n">markeredgecolor</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">red</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">markeredgewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">outlier</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set_azimuth_ticks</span><span class="p">(</span><span class="p">[</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">lower left</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Poles of the three units</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>The map shows where the flagged readings are. The marker size of an orientation
+again follows <code class="docutils literal notranslate"><span class="pre">n_points</span></code>.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">outlier_map</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">points</span><span class="p">,</span> <span class="n">bad</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Plan view of surface points, orientations and outliers.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">unit_names</span> <span class="o">+</span> <span class="n">fault_names</span><span class="p">:</span><span class="w">
+</span>        <span class="n">p</span> <span class="o">=</span> <span class="n">points</span><span class="p">[</span><span class="n">points</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">formation</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">name</span><span class="p">]</span><span class="w">
+</span>        <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">p</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Y</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span><span class="w">
+</span>        <span class="n">o</span> <span class="o">=</span> <span class="n">tables</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="w">
+</span>        <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">o</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">o</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Y</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">o</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">n_points</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span> <span class="o">*</span> <span class="mi">3</span><span class="p">,</span><span class="w">
+</span>                   <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">k</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">name</span><span class="p">)</span><span class="w">
+</span>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">bad</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">bad</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">bad</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Y</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">140</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">none</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">red</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>                   <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">outlier</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>Both views go into one figure.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">csv_points</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">path_surface_points</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">layout</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">constrained</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">outlier_net</span><span class="p">(</span><span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">projection</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">stereonet</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="n">outliers</span><span class="p">)</span><span class="w">
+</span><span class="n">outlier_map</span><span class="p">(</span><span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="p">,</span> <span class="n">csv_points</span><span class="p">,</span> <span class="n">outliers</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_e05_check_data_before_computing_004.png" srcset="../../_images/sphx_glr_e05_check_data_before_computing_004.png" alt="Poles of the three units, Plan view: surface points (squares), orientations (circles)" class = "sphx-glr-single-img"/><p>A second, spatial check finds orientations that are far from any contact point of the same
+unit. GemPy does not need them to be close, but a reading that is kilometres from every
+surface point of its unit can be a reading assigned to the wrong unit; check it against the
+map. The search uses a k-d tree on
+the horizontal coordinates.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">far_from_contacts</span><span class="p">(</span><span class="n">orient_df</span><span class="p">,</span> <span class="n">point_df</span><span class="p">,</span> <span class="n">max_distance</span><span class="o">=</span><span class="mf">2000.0</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">sub</span> <span class="ow">in</span> <span class="n">orient_df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">formation</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">pts</span> <span class="o">=</span> <span class="n">point_df</span><span class="p">[</span><span class="n">point_df</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">formation</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">name</span><span class="p">]</span><span class="w">
+</span>        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">pts</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span><span class="w">
+</span>            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sub</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">nearest_point_m</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>            <span class="k">continue</span><span class="w">
+</span>        <span class="n">d</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">cKDTree</span><span class="p">(</span><span class="n">pts</span><span class="p">[</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Y</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">)</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">sub</span><span class="p">[</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Y</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">)</span><span class="w">
+</span>        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sub</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">nearest_point_m</span><span class="o">=</span><span class="n">d</span><span class="p">)</span><span class="p">[</span><span class="n">d</span> <span class="o">&gt;</span> <span class="n">max_distance</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="n">out</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">out</span><span class="p">[</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">formation</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Z</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">nearest_point_m</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="w">
+</span></pre></div></div>
+<p>The count per unit shows where to look first.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">far</span> <span class="o">=</span> <span class="n">far_from_contacts</span><span class="p">(</span><span class="n">csv_orient</span><span class="p">,</span> <span class="n">csv_points</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">orientations more than 2 km from the nearest surface point </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">of their unit: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">far</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>      <span class="n">far</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">formation</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">far</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>orientations more than 2 km from the nearest surface point of their unit: 29
+{'CARBO': 22, 'TRIAS': 6, 'LIAS': 1}
+</pre></div>
+</div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>formation</th>
+      <th>X</th>
+      <th>Y</th>
+      <th>Z</th>
+      <th>nearest_point_m</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>2</th>
+      <td>CARBO</td>
+      <td>735072.0</td>
+      <td>1.916e+06</td>
+      <td>398.0</td>
+      <td>2515.0</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>CARBO</td>
+      <td>737556.0</td>
+      <td>1.917e+06</td>
+      <td>398.0</td>
+      <td>2270.0</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>CARBO</td>
+      <td>736796.0</td>
+      <td>1.916e+06</td>
+      <td>413.0</td>
+      <td>2760.0</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>CARBO</td>
+      <td>736452.0</td>
+      <td>1.915e+06</td>
+      <td>255.0</td>
+      <td>2934.0</td>
+    </tr>
+    <tr>
+      <th>19</th>
+      <td>CARBO</td>
+      <td>735337.0</td>
+      <td>1.917e+06</td>
+      <td>453.0</td>
+      <td>2575.0</td>
+    </tr>
+    <tr>
+      <th>29</th>
+      <td>CARBO</td>
+      <td>737178.0</td>
+      <td>1.916e+06</td>
+      <td>371.0</td>
+      <td>2245.0</td>
+    </tr>
+    <tr>
+      <th>36</th>
+      <td>CARBO</td>
+      <td>734902.0</td>
+      <td>1.918e+06</td>
+      <td>479.0</td>
+      <td>2202.0</td>
+    </tr>
+    <tr>
+      <th>40</th>
+      <td>CARBO</td>
+      <td>744349.0</td>
+      <td>1.918e+06</td>
+      <td>387.0</td>
+      <td>4111.0</td>
+    </tr>
+    <tr>
+      <th>41</th>
+      <td>CARBO</td>
+      <td>744355.0</td>
+      <td>1.916e+06</td>
+      <td>231.0</td>
+      <td>4231.0</td>
+    </tr>
+    <tr>
+      <th>42</th>
+      <td>CARBO</td>
+      <td>742214.0</td>
+      <td>1.916e+06</td>
+      <td>233.0</td>
+      <td>2069.0</td>
+    </tr>
+    <tr>
+      <th>43</th>
+      <td>CARBO</td>
+      <td>742970.0</td>
+      <td>1.916e+06</td>
+      <td>327.0</td>
+      <td>2855.0</td>
+    </tr>
+    <tr>
+      <th>44</th>
+      <td>CARBO</td>
+      <td>742969.0</td>
+      <td>1.918e+06</td>
+      <td>294.0</td>
+      <td>2692.0</td>
+    </tr>
+    <tr>
+      <th>45</th>
+      <td>CARBO</td>
+      <td>742839.0</td>
+      <td>1.917e+06</td>
+      <td>238.0</td>
+      <td>2562.0</td>
+    </tr>
+    <tr>
+      <th>46</th>
+      <td>CARBO</td>
+      <td>742862.0</td>
+      <td>1.917e+06</td>
+      <td>232.0</td>
+      <td>2601.0</td>
+    </tr>
+    <tr>
+      <th>79</th>
+      <td>CARBO</td>
+      <td>744123.0</td>
+      <td>1.917e+06</td>
+      <td>233.0</td>
+      <td>3920.0</td>
+    </tr>
+    <tr>
+      <th>80</th>
+      <td>CARBO</td>
+      <td>743636.0</td>
+      <td>1.917e+06</td>
+      <td>296.0</td>
+      <td>3355.0</td>
+    </tr>
+    <tr>
+      <th>81</th>
+      <td>CARBO</td>
+      <td>743698.0</td>
+      <td>1.916e+06</td>
+      <td>251.0</td>
+      <td>3549.0</td>
+    </tr>
+    <tr>
+      <th>83</th>
+      <td>CARBO</td>
+      <td>742843.0</td>
+      <td>1.917e+06</td>
+      <td>238.0</td>
+      <td>2605.0</td>
+    </tr>
+    <tr>
+      <th>84</th>
+      <td>CARBO</td>
+      <td>742781.0</td>
+      <td>1.917e+06</td>
+      <td>233.0</td>
+      <td>2552.0</td>
+    </tr>
+    <tr>
+      <th>85</th>
+      <td>CARBO</td>
+      <td>742822.0</td>
+      <td>1.917e+06</td>
+      <td>235.0</td>
+      <td>2591.0</td>
+    </tr>
+    <tr>
+      <th>86</th>
+      <td>CARBO</td>
+      <td>736444.0</td>
+      <td>1.917e+06</td>
+      <td>462.0</td>
+      <td>2442.0</td>
+    </tr>
+    <tr>
+      <th>87</th>
+      <td>CARBO</td>
+      <td>736239.0</td>
+      <td>1.916e+06</td>
+      <td>445.0</td>
+      <td>2768.0</td>
+    </tr>
+    <tr>
+      <th>108</th>
+      <td>LIAS</td>
+      <td>741895.0</td>
+      <td>1.913e+06</td>
+      <td>300.0</td>
+      <td>2123.0</td>
+    </tr>
+    <tr>
+      <th>172</th>
+      <td>TRIAS</td>
+      <td>742675.0</td>
+      <td>1.920e+06</td>
+      <td>224.0</td>
+      <td>2377.0</td>
+    </tr>
+    <tr>
+      <th>173</th>
+      <td>TRIAS</td>
+      <td>742639.0</td>
+      <td>1.921e+06</td>
+      <td>188.0</td>
+      <td>2688.0</td>
+    </tr>
+    <tr>
+      <th>174</th>
+      <td>TRIAS</td>
+      <td>742706.0</td>
+      <td>1.920e+06</td>
+      <td>227.0</td>
+      <td>2488.0</td>
+    </tr>
+    <tr>
+      <th>184</th>
+      <td>TRIAS</td>
+      <td>742533.0</td>
+      <td>1.920e+06</td>
+      <td>226.0</td>
+      <td>2053.0</td>
+    </tr>
+    <tr>
+      <th>185</th>
+      <td>TRIAS</td>
+      <td>742599.0</td>
+      <td>1.920e+06</td>
+      <td>208.0</td>
+      <td>2246.0</td>
+    </tr>
+    <tr>
+      <th>188</th>
+      <td>TRIAS</td>
+      <td>742597.0</td>
+      <td>1.920e+06</td>
+      <td>221.0</td>
+      <td>2139.0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The tables cannot tell whether a flagged reading lies in an outcrop with no mapped contact
+or is assigned to the wrong unit. The flagged <code class="docutils literal notranslate"><span class="pre">CARBO</span></code> readings form two groups. Nine are in
+the west (X 734.9 to 737.6 km), among the 33 <code class="docutils literal notranslate"><span class="pre">CARBO</span></code> contact points, which lie between
+X 732.6 and 740.3 km. The other 13 form a cluster at X 742.2 to 744.4 km, Y 1916.0 to
+1918.0 km, 2 to 4 km east of the easternmost <code class="docutils literal notranslate"><span class="pre">CARBO</span></code> contact point. Check that eastern
+cluster, and the six <code class="docutils literal notranslate"><span class="pre">TRIAS</span></code> readings at X 742.5 to 742.7 km, Y 1919.6 to 1920.7 km,
+against the geological map. The one <code class="docutils literal notranslate"><span class="pre">LIAS</span></code> reading (X 741.9 km, Y 1913.3 km) lies just
+south of the model extent.</p>
+</section>
+<section id="table-checks-before-building-anything">
+<h2>Table checks before building anything<a class="headerlink" href="#table-checks-before-building-anything" title="Link to this heading">#</a></h2>
+<p>The rest are checks on the tables themselves. They do not need GemPy, so you can run them
+the moment you have the files. <code class="docutils literal notranslate"><span class="pre">check_tables</span></code> collects the checks of this page. For each
+check it prints either what is wrong or that the table passes.</p>
+<ul class="simple">
+<li><p><strong>Names.</strong> Every formation name in the files must appear in the mapping, and every mapped
+name must have data. <code class="docutils literal notranslate"><span class="pre">map_stack_to_surfaces</span></code> prints <code class="docutils literal notranslate"><span class="pre">Could</span> <span class="pre">not</span> <span class="pre">find</span> <span class="pre">element</span> <span class="pre">...</span></code> for a
+mapped name without data. A misspelt name has two outcomes. In the surface-points file it
+stays as an element in a leftover import group (<code class="docutils literal notranslate"><span class="pre">default_formation</span></code>) at the bottom of
+the stack. A name that appears only in the orientations file makes
+<code class="docutils literal notranslate"><span class="pre">gp.create_geomodel</span></code> raise <code class="docutils literal notranslate"><span class="pre">KeyError</span></code>.</p></li>
+<li><p><strong>Duplicates.</strong> Points at the same place make the interpolation matrix singular without
+the nugget. With GemPy’s small default nugget on every surface point the model still
+computes, but the system is badly conditioned. Near-duplicates (here: closer than 1 m) make it nearly
+singular; see <a class="reference internal" href="../../numerical_robustness.html"><span class="doc">Numerical robustness</span></a>.</p></li>
+<li><p><strong>Extent.</strong> Points outside the extent are not an error, but they do not constrain the
+model where it is evaluated and often point to a wrong coordinate system.</p></li>
+<li><p><strong>Counts.</strong> Every group needs at least one orientation. A unit needs at least two surface
+points (a rule of this page, not a GemPy
+requirement, that catches units with a single stray point).</p></li>
+<li><p><strong>Ranges.</strong> Azimuth 0 to 360, dip 0 to 90, polarity either +1 or -1.</p></li>
+</ul>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">report</span><span class="p">(</span><span class="n">ok</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Print one line of the report and return the number of problems (0 or 1).&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">pass  </span><span class="s2">&quot;</span> <span class="k">if</span> <span class="n">ok</span> <span class="k">else</span> <span class="s2">&quot;</span><span class="s2">FAIL  </span><span class="s2">&quot;</span><span class="p">)</span> <span class="o">+</span> <span class="n">text</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">ok</span> <span class="k">else</span> <span class="mi">1</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">check_names</span><span class="p">(</span><span class="n">orient_df</span><span class="p">,</span> <span class="n">point_df</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">mapped</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">mapping</span><span class="o">.</span><span class="n">values</span><span class="p">(</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">v</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span>    <span class="n">in_files</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">orient_df</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">formation</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span> <span class="o">|</span> <span class="nb">set</span><span class="p">(</span><span class="n">point_df</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">formation</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="n">unknown</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">in_files</span> <span class="o">-</span> <span class="n">mapped</span><span class="p">)</span><span class="w">
+</span>    <span class="n">unused</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">mapped</span> <span class="o">-</span> <span class="n">in_files</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="p">(</span><span class="n">report</span><span class="p">(</span><span class="ow">not</span> <span class="n">unknown</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">names in the files but not in the mapping: </span><span class="si">{</span><span class="n">unknown</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>            <span class="o">+</span> <span class="n">report</span><span class="p">(</span><span class="ow">not</span> <span class="n">unused</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">mapped names without data: </span><span class="si">{</span><span class="n">unused</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>Exact and near duplicates are counted separately. A k-d tree finds the pairs of
+surface points that are closer than <code class="docutils literal notranslate"><span class="pre">near</span></code> metres.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">check_duplicates</span><span class="p">(</span><span class="n">orient_df</span><span class="p">,</span> <span class="n">point_df</span><span class="p">,</span> <span class="n">near</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">xyz</span> <span class="o">=</span> <span class="n">point_df</span><span class="p">[</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="w">
+</span>    <span class="n">dup</span> <span class="o">=</span> <span class="n">point_df</span><span class="o">.</span><span class="n">duplicated</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">keep</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">first</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">near_pairs</span> <span class="o">=</span> <span class="p">[</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">cKDTree</span><span class="p">(</span><span class="n">xyz</span><span class="o">.</span><span class="n">values</span><span class="p">)</span><span class="o">.</span><span class="n">query_pairs</span><span class="p">(</span><span class="n">near</span><span class="p">)</span><span class="w">
+</span>                  <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">xyz</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="n">xyz</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span>    <span class="n">dup_o</span> <span class="o">=</span> <span class="n">orient_df</span><span class="o">.</span><span class="n">duplicated</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">keep</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">first</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="p">(</span><span class="w">
+</span>        <span class="n">report</span><span class="p">(</span><span class="ow">not</span> <span class="n">dup</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">exact duplicate surface points: </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">dup</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>        <span class="o">+</span> <span class="n">report</span><span class="p">(</span><span class="ow">not</span> <span class="n">near_pairs</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">near-duplicate surface points </span><span class="s2">&quot;</span><span class="w">
+</span>                 <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">(closer than </span><span class="si">{</span><span class="n">near</span><span class="si">}</span><span class="s2"> m): </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">near_pairs</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>        <span class="o">+</span> <span class="n">report</span><span class="p">(</span><span class="ow">not</span> <span class="n">dup_o</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">exact duplicate orientations: </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">dup_o</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>The extent check looks at both tables.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">check_extent</span><span class="p">(</span><span class="n">orient_df</span><span class="p">,</span> <span class="n">point_df</span><span class="p">,</span> <span class="n">extent</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">problems</span> <span class="o">=</span> <span class="mi">0</span><span class="w">
+</span>    <span class="n">x0</span><span class="p">,</span> <span class="n">x1</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="n">z0</span><span class="p">,</span> <span class="n">z1</span> <span class="o">=</span> <span class="n">extent</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">df</span> <span class="ow">in</span> <span class="p">(</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">surface points</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">point_df</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">orientations</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">orient_df</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">outside</span> <span class="o">=</span> <span class="o">~</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">x1</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">df</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Y</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="n">y0</span><span class="p">,</span> <span class="n">y1</span><span class="p">)</span><span class="w">
+</span>                    <span class="o">&amp;</span> <span class="n">df</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Z</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="n">z0</span><span class="p">,</span> <span class="n">z1</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>        <span class="n">problems</span> <span class="o">+</span><span class="o">=</span> <span class="n">report</span><span class="p">(</span><span class="ow">not</span> <span class="n">outside</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                           <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> outside the extent: </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">outside</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">problems</span><span class="w">
+</span></pre></div></div>
+<p>The counts are checked for every group of the mapping and every element.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">check_counts</span><span class="p">(</span><span class="n">orient_df</span><span class="p">,</span> <span class="n">point_df</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">problems</span> <span class="o">=</span> <span class="mi">0</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">group</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">mapping</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">members</span> <span class="o">=</span> <span class="p">[</span><span class="n">value</span><span class="p">]</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="w">
+</span>        <span class="n">n_o</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">orient_df</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">formation</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">members</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>        <span class="n">problems</span> <span class="o">+</span><span class="o">=</span> <span class="n">report</span><span class="p">(</span><span class="n">n_o</span> <span class="o">&gt;</span><span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">group </span><span class="si">{</span><span class="n">group</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">n_o</span><span class="si">}</span><span class="s2"> orientation(s)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">counts</span> <span class="o">=</span> <span class="n">point_df</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">formation</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="n">few</span> <span class="o">=</span> <span class="n">counts</span><span class="p">[</span><span class="n">counts</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">]</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">problems</span> <span class="o">+</span> <span class="n">report</span><span class="p">(</span><span class="w">
+</span>        <span class="n">few</span><span class="o">.</span><span class="n">empty</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">elements with fewer than 2 surface points: </span><span class="si">{</span><span class="nb">dict</span><span class="p">(</span><span class="n">few</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>Last come the ranges of the angles. <code class="docutils literal notranslate"><span class="pre">check_tables</span></code> then runs all the checks and
+returns the number that failed.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">check_ranges</span><span class="p">(</span><span class="n">orient_df</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">bad_dip</span> <span class="o">=</span> <span class="n">orient_df</span><span class="p">[</span><span class="o">~</span><span class="n">orient_df</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">dip</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span>    <span class="k">return</span> <span class="p">(</span><span class="w">
+</span>        <span class="n">report</span><span class="p">(</span><span class="n">orient_df</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">azimuth</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">360</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">azimuth within 0-360</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>        <span class="o">+</span> <span class="n">report</span><span class="p">(</span><span class="n">bad_dip</span><span class="o">.</span><span class="n">empty</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">dip within 0-90 (outside: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">bad_dip</span><span class="p">)</span><span class="si">}</span><span class="s2">)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>        <span class="o">+</span> <span class="n">report</span><span class="p">(</span><span class="n">orient_df</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">polarity</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">polarity is +1 or -1</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">check_tables</span><span class="p">(</span><span class="n">orient_df</span><span class="p">,</span> <span class="n">point_df</span><span class="p">,</span> <span class="n">mapping</span><span class="p">,</span> <span class="n">extent</span><span class="p">,</span> <span class="n">near</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">return</span> <span class="p">(</span><span class="n">check_names</span><span class="p">(</span><span class="n">orient_df</span><span class="p">,</span> <span class="n">point_df</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span><span class="w">
+</span>            <span class="o">+</span> <span class="n">check_duplicates</span><span class="p">(</span><span class="n">orient_df</span><span class="p">,</span> <span class="n">point_df</span><span class="p">,</span> <span class="n">near</span><span class="p">)</span><span class="w">
+</span>            <span class="o">+</span> <span class="n">check_extent</span><span class="p">(</span><span class="n">orient_df</span><span class="p">,</span> <span class="n">point_df</span><span class="p">,</span> <span class="n">extent</span><span class="p">)</span><span class="w">
+</span>            <span class="o">+</span> <span class="n">check_counts</span><span class="p">(</span><span class="n">orient_df</span><span class="p">,</span> <span class="n">point_df</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span><span class="w">
+</span>            <span class="o">+</span> <span class="n">check_ranges</span><span class="p">(</span><span class="n">orient_df</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">n_problems</span> <span class="o">=</span> <span class="n">check_tables</span><span class="p">(</span><span class="n">csv_orient</span><span class="p">,</span> <span class="n">csv_points</span><span class="p">,</span> <span class="n">mapping</span><span class="p">,</span> <span class="n">extent</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">checks failed:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">n_problems</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>pass  names in the files but not in the mapping: []
+pass  mapped names without data: []
+FAIL  exact duplicate surface points: 2
+pass  near-duplicate surface points (closer than 1.0 m): 0
+pass  exact duplicate orientations: 0
+FAIL  surface points outside the extent: 3
+FAIL  orientations outside the extent: 7
+pass  group fault_left: 5 orientation(s)
+pass  group fault_right: 1 orientation(s)
+pass  group fault_lr: 3 orientation(s)
+pass  group Trias_Series: 101 orientation(s)
+pass  group Carbon_Series: 88 orientation(s)
+pass  elements with fewer than 2 surface points: {}
+pass  azimuth within 0-360
+FAIL  dip within 0-90 (outside: 1)
+pass  polarity is +1 or -1
+
+checks failed: 4
+</pre></div>
+</div>
+<p>The Ales tables have few problems and none of the typical typing errors: they pass the name,
+near-duplicate, count, azimuth and polarity checks. They fail four others (three kinds of
+finding, because the extent check counts twice, for points and for orientations). These are
+real findings in a file that has been used for published examples, and none of them stops a
+model from computing:</p>
+<ul class="simple">
+<li><p><strong>Duplicates.</strong> One surface point of <code class="docutils literal notranslate"><span class="pre">fault_right</span></code> is listed three times (two extra
+copies). Identical points add nothing and make the system badly conditioned, so
+remove the copies.</p></li>
+<li><p><strong>Extent.</strong> Three surface points and seven orientations lie south of the extent used on
+the topography page, by up to about 1 km (<code class="docutils literal notranslate"><span class="pre">Y</span></code> below 1913400 m). They do not constrain the
+model inside the extent in the same way as points within it. The remedy is either to
+widen the extent or to drop the points, and the choice depends on the question.</p></li>
+<li><p><strong>Dip range.</strong> The <code class="docutils literal notranslate"><span class="pre">CARBO</span></code> reading with dip 102 degrees. GemPy handles it correctly (see
+the round trip above), but a dip above 90 in your own table is worth a look: it can be a real
+overturned reading, a typing error, or a convention that records overturned beds with dips of 90 to
+180 degrees.</p></li>
+</ul>
+</section>
+<section id="what-a-failure-looks-like">
+<h2>What a failure looks like<a class="headerlink" href="#what-a-failure-looks-like" title="Link to this heading">#</a></h2>
+<p>Real tables rarely pass on the first try. To show what the
+checks report, the next (hidden) cell writes a copy of the two files into a temporary
+folder with three errors <strong>injected on purpose</strong>: one formation name misspelt (<code class="docutils literal notranslate"><span class="pre">TRIAS</span></code> in
+three orientations is written <code class="docutils literal notranslate"><span class="pre">TRAIS</span></code>), one surface point repeated, and the azimuth of one
+<code class="docutils literal notranslate"><span class="pre">CARBO</span></code> reading written as a strike (dip direction minus 90 degrees). The original files
+are not touched. These copies would already fail at <code class="docutils literal notranslate"><span class="pre">gp.create_geomodel</span></code> (the name that
+appears only in the orientations file raises <code class="docutils literal notranslate"><span class="pre">KeyError</span></code>), which is why the checks of this
+page run on pandas tables.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="w">
+</span></pre></div></div>
+<p>The visible code reads the copy and runs the same checks.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">copy_o</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">tmp_dir</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">orientations_with_errors.csv</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">copy_p</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">tmp_dir</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">points_with_errors.csv</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">n_problems</span> <span class="o">=</span> <span class="n">check_tables</span><span class="p">(</span><span class="n">copy_o</span><span class="p">,</span> <span class="n">copy_p</span><span class="p">,</span> <span class="n">mapping</span><span class="p">,</span> <span class="n">extent</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">checks failed:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">n_problems</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>FAIL  names in the files but not in the mapping: ['TRAIS']
+pass  mapped names without data: []
+FAIL  exact duplicate surface points: 3
+pass  near-duplicate surface points (closer than 1.0 m): 0
+pass  exact duplicate orientations: 0
+FAIL  surface points outside the extent: 3
+FAIL  orientations outside the extent: 7
+pass  group fault_left: 5 orientation(s)
+pass  group fault_right: 1 orientation(s)
+pass  group fault_lr: 3 orientation(s)
+pass  group Trias_Series: 98 orientation(s)
+pass  group Carbon_Series: 88 orientation(s)
+pass  elements with fewer than 2 surface points: {}
+pass  azimuth within 0-360
+FAIL  dip within 0-90 (outside: 1)
+pass  polarity is +1 or -1
+
+checks failed: 5
+</pre></div>
+</div>
+<p>Two of the three injected errors are caught by the table checks: the misspelt name is
+reported as a name that is not in the mapping (and the <code class="docutils literal notranslate"><span class="pre">Trias_Series</span></code> group has three
+orientations fewer), and the repeated point raises the number of exact duplicates from 2 to 3.
+The other findings are the ones of the original tables. The wrong azimuth passes every
+table check, because the number is a valid azimuth. Only the outlier check can find it.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">copy_outliers</span> <span class="o">=</span> <span class="n">find_outliers</span><span class="p">(</span><span class="n">copy_o</span><span class="p">,</span> <span class="n">unit_names</span><span class="p">)</span><span class="w">
+</span><span class="n">is_new</span> <span class="o">=</span> <span class="o">~</span><span class="n">copy_outliers</span><span class="p">[</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="nb">tuple</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="w">
+</span>    <span class="n">outliers</span><span class="p">[</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="nb">tuple</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">outliers in the copy: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">copy_outliers</span><span class="p">)</span><span class="si">}</span><span class="s2"> (the original has </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">outliers</span><span class="p">)</span><span class="si">}</span><span class="s2">)</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>      <span class="s2">&quot;</span><span class="s2">outliers that are not in the original list:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">copy_outliers</span><span class="p">[</span><span class="n">is_new</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>outliers in the copy: 21 (the original has 22)
+outliers that are not in the original list:
+</pre></div>
+</div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>formation</th>
+      <th>X</th>
+      <th>Y</th>
+      <th>Z</th>
+      <th>azimuth</th>
+      <th>dip</th>
+      <th>polarity</th>
+      <th>angle_from_mean</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>58</th>
+      <td>CARBO</td>
+      <td>740166.6</td>
+      <td>1.922e+06</td>
+      <td>335.0</td>
+      <td>3.0</td>
+      <td>42.6</td>
+      <td>1.0</td>
+      <td>46.1</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The total is not 22 plus one. The renamed <code class="docutils literal notranslate"><span class="pre">TRAIS</span></code> readings were not outliers, and the
+three <code class="docutils literal notranslate"><span class="pre">TRIAS</span></code> outliers stay in the list. Two <code class="docutils literal notranslate"><span class="pre">CARBO</span></code> readings (30.4 and 30.2 degrees)
+drop out, because the changed azimuth shifts the mean pole of <code class="docutils literal notranslate"><span class="pre">CARBO</span></code> and they fall slightly
+below 30 degrees. The table shows the readings that are new in the list. It holds the
+reading whose azimuth was changed. Before the change it was 29 degrees from the mean pole of
+<code class="docutils literal notranslate"><span class="pre">CARBO</span></code>, close to the threshold; with the strike written as azimuth it is 46 degrees
+away. A mistake of this kind is not always large: on a
+gentle dip the pole moves little, so the outlier check complements the table checks and does
+not replace them.</p>
+</section>
+<section id="the-extra-columns">
+<h2>The extra columns<a class="headerlink" href="#the-extra-columns" title="Link to this heading">#</a></h2>
+<p>The file has three columns that GemPy ignores: <code class="docutils literal notranslate"><span class="pre">beta</span></code>, <code class="docutils literal notranslate"><span class="pre">kappa</span></code> and <code class="docutils literal notranslate"><span class="pre">n_points</span></code>. By
+their values, <code class="docutils literal notranslate"><span class="pre">kappa</span></code> and <code class="docutils literal notranslate"><span class="pre">n_points</span></code> look like the concentration (Fisher’s kappa) and the
+number of raw measurements of orientations that were clustered into one mean orientation.
+Many <code class="docutils literal notranslate"><span class="pre">kappa</span></code> values look like placeholders, not concentrations: of the 189 unit readings,
+116 have <code class="docutils literal notranslate"><span class="pre">kappa</span></code> exactly 666 or 9999, and every row with <code class="docutils literal notranslate"><span class="pre">n_points</span></code> of 1 has 9999.
+Limit the Fisher reading to the other rows. The
+history of the file is not documented, so treat that as a reading of the numbers, not as
+a fact. If your own table has such columns, they are a better quality measure than the
+outlier angle: a reading with <code class="docutils literal notranslate"><span class="pre">n_points</span></code> of 1 deserves less trust than one that averages
+twenty. GemPy has no per-orientation weight except <code class="docutils literal notranslate"><span class="pre">nugget</span></code>, a column of the orientations
+table (see <a class="reference internal" href="../../numerical_robustness.html"><span class="doc">Numerical robustness</span></a>); a large nugget lets the interpolation deviate from
+that reading.</p>
+</section>
+<section id="a-checklist">
+<h2>A checklist<a class="headerlink" href="#a-checklist" title="Link to this heading">#</a></h2>
+<p>Before you compute a model from your own tables:</p>
+<ol class="arabic simple">
+<li><p>Names in the files match the names in the mapping, in both directions.</p></li>
+<li><p>No exact duplicates, and no near-duplicates that are closer than your data accuracy.</p></li>
+<li><p>All points are inside the extent, in the same coordinate system.</p></li>
+<li><p>Every group has at least one orientation, every unit at least two surface points.</p></li>
+<li><p>Azimuth, dip and polarity are in range; know what a dip above 90 means in your file.</p></li>
+<li><p>One stereonet per unit and per fault. Poles of one unit form one cluster.</p></li>
+<li><p>Units that share a group have mean poles that agree; units that do not agree go into
+different groups.</p></li>
+<li><p>Readings more than about 30 degrees from the unit mean are read once more against the
+field notes or the map.</p></li>
+<li><p>Readings far from every contact of their unit are in the right unit.</p></li>
+</ol>
+<p>These are checks on the input. When a model fails to compute or looks wrong, GemPy runs its own
+checks and can raise a <code class="docutils literal notranslate"><span class="pre">ModelValidationError</span></code>; see
+<a class="reference internal" href="../../tutorials/first_steps/l12_when_the_model_looks_wrong.html#sphx-glr-tutorials-first-steps-l12-when-the-model-looks-wrong-py"><span class="std std-ref">When the Model Looks Wrong</span></a>. To turn compass
+notebooks into tables like these, see
+<a class="reference internal" href="d04_compass_readings.html#sphx-glr-how-to-data-d04-compass-readings-py"><span class="std std-ref">Compass Readings to Orientations</span></a>; for the points
+and orientations themselves, see
+<a class="reference internal" href="../../tutorials/first_steps/b02_points_and_orientations.html#sphx-glr-tutorials-first-steps-b02-points-and-orientations-py"><span class="std std-ref">Surface Points and Orientations</span></a>.</p>
+</section>
+<section id="built-with">
+<h2>Built with<a class="headerlink" href="#built-with" title="Link to this heading">#</a></h2>
+<p>The package versions this page was generated with.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">importlib</span><span class="nn">.</span><span class="nn">metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">PackageNotFoundError</span><span class="p">,</span> <span class="n">version</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">installed_version</span><span class="p">(</span><span class="n">package</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">try</span><span class="p">:</span><span class="w">
+</span>        <span class="k">return</span> <span class="n">version</span><span class="p">(</span><span class="n">package</span><span class="p">)</span><span class="w">
+</span>    <span class="k">except</span> <span class="n">PackageNotFoundError</span><span class="p">:</span><span class="w">
+</span>        <span class="k">return</span> <span class="s2">&quot;</span><span class="s2">not installed</span><span class="s2">&quot;</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="n">packages</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">gempy</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">mplstereonet</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">pandas</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">scipy</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">matplotlib</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">installed_version</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">packages</span><span class="p">}</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">version</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>gempy           not installed
+mplstereonet            0.6.3
+pandas                  2.3.3
+scipy                  1.18.1
+matplotlib             3.11.2
+Name: version, dtype: object
+</pre></div>
+</div>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-how-to-data-e05-check-data-before-computing-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/c287a41784abeacfae12588644c8b88d/e05_check_data_before_computing.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">e05_check_data_before_computing.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/2f30b2ac6bbf5e566dd0a8756fc562af/e05_check_data_before_computing.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">e05_check_data_before_computing.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/7c0bd7315c95712072b43c6f1656705d/e05_check_data_before_computing.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">e05_check_data_before_computing.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="d04_compass_readings.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Compass Readings to Orientations</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="f06_cross_sections_to_3d.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Digitised Cross-Sections to 3D Points</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-note-on-plot-stereonet">A note on <code class="docutils literal notranslate"><span class="pre">plot_stereonet</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#load-the-tables">Load the tables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-gempy-stores">What GemPy stores</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#orientations-as-stereonets">Orientations as stereonets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#units-that-share-a-group">Units that share a group</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#outliers">Outliers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#table-checks-before-building-anything">Table checks before building anything</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-a-failure-looks-like">What a failure looks like</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-extra-columns">The extra columns</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-checklist">A checklist</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#built-with">Built with</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+
+  <div class="sphx-glr-sidebar-component">
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-python-sidebar" title="e05_check_data_before_computing.py">
+          <a download href="../../_downloads/2f30b2ac6bbf5e566dd0a8756fc562af/e05_check_data_before_computing.py">
+            <i class="fa-solid fa-download"></i>
+            Download source code
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-jupyter-sidebar" title="e05_check_data_before_computing.ipynb">
+          <a download href="../../_downloads/c287a41784abeacfae12588644c8b88d/e05_check_data_before_computing.ipynb">
+            <i class="fa-solid fa-download"></i>
+            Download Jupyter notebook
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-zip-sidebar" title="e05_check_data_before_computing.zip">
+          <a download href="../../_downloads/7c0bd7315c95712072b43c6f1656705d/e05_check_data_before_computing.zip">
+            <i class="fa-solid fa-download"></i>
+            Download zipped
+          </a>
+        </div>
+      
+    
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2017-2026, Gempy Developers.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

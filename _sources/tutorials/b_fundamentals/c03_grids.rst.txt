@@ -18,19 +18,22 @@
 .. _sphx_glr_tutorials_b_fundamentals_c03_grids.py:
 
 
-Grids: Regular, Octree, and Custom
-=====================================
+Grids: Where GemPy Evaluates a Model
+====================================
 
-Why grids exist, and gempy's different grid types
+Reference for the grid container: dense, octree, custom, section, topography and centered grids
 
-gempy solves for lithology and structure by interpolating an implicit potential-field
-function -- but that function can only ever be evaluated at a finite set of points, not
-truly continuously across space. That finite set of 3D query points is what gempy calls
-a "grid". This tutorial explains why several different grid types exist side by side --
-a fixed-resolution volume, an adaptively refined version of the same volume, arbitrary
-custom points, and a few special-purpose ones -- and how to use each.
+GemPy builds a continuous scalar field from your data, but it can only read that field
+at a finite set of points. That set of points is the *grid*. A model holds several grids
+side by side. This page shows how to see which are active, switch them, name groups of
+query points, read each grid's result array (including a vertical section as a 2D
+array), cut an exact horizontal slice, and avoid the side effect of
+:func:`gp.compute_model_at <gempy.compute_model_at>`.
 
-.. GENERATED FROM PYTHON SOURCE LINES 16-24
+The model is the simple fault model used elsewhere in the documentation (data from
+``gempy_data``).
+
+.. GENERATED FROM PYTHON SOURCE LINES 19-31
 
 .. code-block:: Python
 
@@ -42,6 +45,9 @@ custom points, and a few special-purpose ones -- and how to use each.
 
     np.random.seed(1234)
 
+    CONFIG = gp.data.GemPyEngineConfig(
+        backend=gp.data.AvailableBackends.numpy, dtype="float64"
+    )
 
 
 
@@ -49,16 +55,18 @@ custom points, and a few special-purpose ones -- and how to use each.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 25-31
+
+.. GENERATED FROM PYTHON SOURCE LINES 32-39
 
 Model setup
 -----------
 The model below is the same simple fault model used throughout these tutorials. This
 section demonstrates several different grid configurations, so building it is wrapped
 in a small helper to avoid repeating the same setup for each one. The helper comes in
-three pieces; the first fetches the model's CSV files:
+three pieces; the first fetches the model's CSV files (real example data from
+``gempy_data``, checked by hash):
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-51
+.. GENERATED FROM PYTHON SOURCE LINES 41-59
 
 .. code-block:: Python
 
@@ -87,11 +95,13 @@ three pieces; the first fetches the model's CSV files:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 52-53
+.. GENERATED FROM PYTHON SOURCE LINES 60-63
 
-A second helper groups the elements into a fault and a stratigraphic series:
+A second helper puts the elements into a fault group and a stratigraphic group.
+``map_stack_to_surfaces`` assigns the units to structural groups; *stack* is an older
+name for a group.
 
-.. GENERATED FROM PYTHON SOURCE LINES 55-67
+.. GENERATED FROM PYTHON SOURCE LINES 65-77
 
 .. code-block:: Python
 
@@ -114,11 +124,11 @@ A second helper groups the elements into a fault and a stratigraphic series:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 68-69
+.. GENERATED FROM PYTHON SOURCE LINES 78-79
 
 The model builder then creates the model with the requested grid settings:
 
-.. GENERATED FROM PYTHON SOURCE LINES 71-86
+.. GENERATED FROM PYTHON SOURCE LINES 81-96
 
 .. code-block:: Python
 
@@ -144,12 +154,12 @@ The model builder then creates the model with the requested grid settings:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 87-90
+.. GENERATED FROM PYTHON SOURCE LINES 97-100
 
 .. code-block:: Python
 
     geo_model = build_model('grids_dense', resolution=[20, 20, 20], refinement=4)
-    gp.compute_model(geo_model)
+    gp.compute_model(geo_model, engine_config=CONFIG)
 
 
 
@@ -171,15 +181,17 @@ The model builder then creates the model with the requested grid settings:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 91-96
+.. GENERATED FROM PYTHON SOURCE LINES 101-108
 
-Regular grid vs. octree grid
--------------------------------
-``geo_model.grid`` is a container of several grid types at once, each contributing its
-own points to the coordinates that actually get interpolated. Which ones are
-currently contributing is shown by ``active_grids``:
+The grid container
+------------------
+``geo_model.grid`` holds several grids. Which of them contribute points to the
+interpolation is the flag ``grid.active_grids``, a combination of
+``gp.data.Grid.GridTypes`` members: ``OCTREE``, ``DENSE``, ``CUSTOM``,
+``TOPOGRAPHY``, ``SECTIONS`` and ``CENTERED``. The printed flag may also show
+``|NONE``; it carries no meaning.
 
-.. GENERATED FROM PYTHON SOURCE LINES 98-100
+.. GENERATED FROM PYTHON SOURCE LINES 110-112
 
 .. code-block:: Python
 
@@ -198,14 +210,14 @@ currently contributing is shown by ``active_grids``:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 101-105
+.. GENERATED FROM PYTHON SOURCE LINES 113-117
 
-Passing an explicit ``resolution=[nx, ny, nz]`` to ``create_geomodel``, as above, gives
-you the **regular grid**: a literal, fixed voxel grid spanning the model's extent at
-exactly that resolution. ``geo_model.grid.regular_grid`` is this dense grid, and the
-lithology block returned by ``compute_model`` matches its shape exactly:
+``grid.values`` is the points of all active grids, concatenated in the order of the
+list above. Passing ``resolution=[nx, ny, nz]`` to ``create_geomodel``, as the first
+model does, activates the **dense** grid: a fixed voxel grid over the extent. The
+lithology block from ``compute_model`` has exactly that shape:
 
-.. GENERATED FROM PYTHON SOURCE LINES 107-109
+.. GENERATED FROM PYTHON SOURCE LINES 119-121
 
 .. code-block:: Python
 
@@ -224,7 +236,7 @@ lithology block returned by ``compute_model`` matches its shape exactly:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 110-112
+.. GENERATED FROM PYTHON SOURCE LINES 122-124
 
 .. code-block:: Python
 
@@ -243,14 +255,12 @@ lithology block returned by ``compute_model`` matches its shape exactly:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 113-117
+.. GENERATED FROM PYTHON SOURCE LINES 125-127
 
-Leaving ``resolution=None`` instead gives you the **octree grid** -- an adaptively
-refined grid that concentrates resolution near surface contacts rather than spreading
-it evenly, controlled by ``refinement`` (the number of octree levels) instead of an
-explicit resolution:
+Leaving ``resolution=None`` activates the **octree** grid instead. It refines only
+near surface contacts, controlled by ``refinement`` (the number of octree levels):
 
-.. GENERATED FROM PYTHON SOURCE LINES 119-122
+.. GENERATED FROM PYTHON SOURCE LINES 129-132
 
 .. code-block:: Python
 
@@ -272,14 +282,13 @@ explicit resolution:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 123-127
+.. GENERATED FROM PYTHON SOURCE LINES 133-136
 
-Its effective resolution is derived, not given directly: gempy picks a coarse base
-resolution from the extent's aspect ratio, then doubles it per axis for each
-additional octree level beyond the first. For this cubic-ish extent and
-``refinement=4``, that works out to:
+Its effective resolution is derived: GemPy chooses a coarse base resolution from the
+extent's aspect ratio and doubles it per axis for each level after the first. For this
+extent and ``refinement=4``:
 
-.. GENERATED FROM PYTHON SOURCE LINES 129-131
+.. GENERATED FROM PYTHON SOURCE LINES 138-140
 
 .. code-block:: Python
 
@@ -298,32 +307,28 @@ additional octree level beyond the first. For this cubic-ish extent and
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 132-147
+.. GENERATED FROM PYTHON SOURCE LINES 141-152
 
-A model can only ever have one of the two active at a time -- passing a real
-``resolution`` always selects the regular grid, full stop. This matters because every
-other tutorial in this series passes *both* ``resolution`` and ``refinement`` together
-(as the very first model on this page just did), which raises the obvious question:
-what does ``refinement`` actually do once an explicit ``resolution`` has already
-settled which grid is active?
+If both the dense and octree grids are active, GemPy warns, and the raw arrays refer
+to the dense grid. See :ref:`sphx_glr_tutorials_d_meshing_a01_octrees.py` for how the
+octree is built and used.
 
-Surface smoothing
-~~~~~~~~~~~~~~~~~~
-The answer: ``refinement`` still controls how many octree levels gempy builds
-internally to extract the smooth 3D surface meshes seen in ``plot_3d`` (via dual
-contouring) -- entirely independently of the regular grid's resolution. A higher
-``refinement`` gives smoother, more detailed surfaces from the *same* lithology block,
-at the cost of more computation. Compare a low and a high value with the resolution
-held fixed:
+What ``refinement`` does with a dense grid
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+With an explicit ``resolution`` the lithology block is fixed by that resolution.
+``refinement`` then only sets how many octree levels GemPy builds internally to
+extract the surface meshes shown by ``plot_3d`` (dual contouring). A higher value
+gives smoother surfaces from the same lithology block, at the cost of more
+computation:
 
-.. GENERATED FROM PYTHON SOURCE LINES 149-155
+.. GENERATED FROM PYTHON SOURCE LINES 154-160
 
 .. code-block:: Python
 
     geo_model_coarse = build_model(
         'grids_coarse_mesh', resolution=[20, 20, 20], refinement=2
     )
-    gp.compute_model(geo_model_coarse)
+    gp.compute_model(geo_model_coarse, engine_config=CONFIG)
     gpv.plot_3d(geo_model_coarse, show_data=False)
 
 
@@ -364,16 +369,16 @@ held fixed:
     Surface points hash:  4cdd54cd510cf345a583610585f2206a2936a05faaae05595b61febfc0191563
     Orientations hash:  7ba1de060fc8df668d411d0207a326bc94a6cdca9f5fe2ed511fd4db6b3f3526
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdae2ef6dd0>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f4df75470>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 156-160
+.. GENERATED FROM PYTHON SOURCE LINES 161-165
 
 .. code-block:: Python
 
     geo_model_fine = build_model('grids_fine_mesh', resolution=[20, 20, 20], refinement=6)
-    gp.compute_model(geo_model_fine)
+    gp.compute_model(geo_model_fine, engine_config=CONFIG)
     gpv.plot_3d(geo_model_fine, show_data=False)
 
 
@@ -416,26 +421,25 @@ held fixed:
     Chunking done: 13 chunks
     Chunking done: 7 chunks
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdae2ef6350>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1fa87810f0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 161-169
+.. GENERATED FROM PYTHON SOURCE LINES 166-170
 
-Both models have the exact same 20x20x20 lithology block -- only the extracted surface
-mesh changes.
+Both models have the same 20x20x20 lithology block; only the surface mesh differs.
+A ``refinement`` below 2 cannot be used for surface extraction, so GemPy replaces it
+with 4 levels. The default of 1 therefore gives four levels, not one. A model built
+with ``refinement=1`` shows it without any computation:
 
-One gotcha worth knowing: ``refinement`` defaults to 1, but a value below 2 isn't
-actually usable for surface extraction, so gempy silently substitutes a floor of 4
-levels in that case rather than erroring. Passing ``refinement=1`` (or omitting it
-entirely, as most examples in this documentation do) therefore already gets you that
-floor, not a literal single level:
-
-.. GENERATED FROM PYTHON SOURCE LINES 171-173
+.. GENERATED FROM PYTHON SOURCE LINES 172-177
 
 .. code-block:: Python
 
-    geo_model.interpolation_options.evaluation_options.number_octree_levels
+    default_refinement_model = build_model(
+        'grids_default_refinement', resolution=[20, 20, 20], refinement=1
+    )
+    default_refinement_model.interpolation_options.evaluation_options.number_octree_levels
 
 
 
@@ -445,30 +449,42 @@ floor, not a literal single level:
 
  .. code-block:: none
 
+    Surface points hash:  4cdd54cd510cf345a583610585f2206a2936a05faaae05595b61febfc0191563
+    Orientations hash:  7ba1de060fc8df668d411d0207a326bc94a6cdca9f5fe2ed511fd4db6b3f3526
 
     4
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 174-179
+.. GENERATED FROM PYTHON SOURCE LINES 178-187
 
-Custom grid
--------------
-A custom grid is an arbitrary set of XYZ points -- useful for querying the model at
-specific locations that don't line up with a regular grid at all, such as borehole
-positions:
+Switching grids on and off
+--------------------------
+``gp.set_active_grid(grid, grid_type=[...], reset=False)`` adds grids to the active
+flag. With ``reset=True`` only the listed grids stay active. Every ``set_*`` function
+(custom, section, topography, centered) also switches its own grid on, additively.
+A grid that is switched off keeps its object and its points, so it can be switched on
+again.
 
-.. GENERATED FROM PYTHON SOURCE LINES 181-189
+The next sections use this on the dense model. The custom grid comes first.
+
+.. GENERATED FROM PYTHON SOURCE LINES 189-194
+
+Custom grid with named segments
+-------------------------------
+A custom grid is any set of XYZ points: borehole positions, a map lattice, the
+vertices of a mesh. Give each group of points a name by passing a dict. The synthetic
+boreholes below are two vertical lines of 30 points each, from z = 0 to 750 m:
+
+.. GENERATED FROM PYTHON SOURCE LINES 196-202
 
 .. code-block:: Python
 
-    borehole_xyz = np.array([
-        [1000, 1000, 700],
-        [1000, 1000, 400],
-        [1000, 1000, 100],
-    ])
-    gp.set_custom_grid(geo_model.grid, borehole_xyz)
-    geo_model.grid.active_grids
+    z = np.linspace(0, 750, 30)
+    bh1 = np.column_stack([np.full(30, 500.0), np.full(30, 500.0), z])
+    bh2 = np.column_stack([np.full(30, 1500.0), np.full(30, 1500.0), z])
+
+    gp.set_custom_grid(geo_model.grid, {'BH-1': bh1, 'BH-2': bh2})
 
 
 
@@ -480,23 +496,119 @@ positions:
 
     Active grids: GridTypes.DENSE|CUSTOM|NONE
 
-    <GridTypes.DENSE|CUSTOM|NONE: 1030>
+    CustomGrid(values=array([[ 500.        ,  500.        ,    0.        ],
+           [ 500.        ,  500.        ,   25.86206897],
+           [ 500.        ,  500.        ,   51.72413793],
+           [ 500.        ,  500.        ,   77.5862069 ],
+           [ 500.        ,  500.        ,  103.44827586],
+           [ 500.        ,  500.        ,  129.31034483],
+           [ 500.        ,  500.        ,  155.17241379],
+           [ 500.        ,  500.        ,  181.03448276],
+           [ 500.        ,  500.        ,  206.89655172],
+           [ 500.        ,  500.        ,  232.75862069],
+           [ 500.        ,  500.        ,  258.62068966],
+           [ 500.        ,  500.        ,  284.48275862],
+           [ 500.        ,  500.        ,  310.34482759],
+           [ 500.        ,  500.        ,  336.20689655],
+           [ 500.        ,  500.        ,  362.06896552],
+           [ 500.        ,  500.        ,  387.93103448],
+           [ 500.        ,  500.        ,  413.79310345],
+           [ 500.        ,  500.        ,  439.65517241],
+           [ 500.        ,  500.        ,  465.51724138],
+           [ 500.        ,  500.        ,  491.37931034],
+           [ 500.        ,  500.        ,  517.24137931],
+           [ 500.        ,  500.        ,  543.10344828],
+           [ 500.        ,  500.        ,  568.96551724],
+           [ 500.        ,  500.        ,  594.82758621],
+           [ 500.        ,  500.        ,  620.68965517],
+           [ 500.        ,  500.        ,  646.55172414],
+           [ 500.        ,  500.        ,  672.4137931 ],
+           [ 500.        ,  500.        ,  698.27586207],
+           [ 500.        ,  500.        ,  724.13793103],
+           [ 500.        ,  500.        ,  750.        ],
+           [1500.        , 1500.        ,    0.        ],
+           [1500.        , 1500.        ,   25.86206897],
+           [1500.        , 1500.        ,   51.72413793],
+           [1500.        , 1500.        ,   77.5862069 ],
+           [1500.        , 1500.        ,  103.44827586],
+           [1500.        , 1500.        ,  129.31034483],
+           [1500.        , 1500.        ,  155.17241379],
+           [1500.        , 1500.        ,  181.03448276],
+           [1500.        , 1500.        ,  206.89655172],
+           [1500.        , 1500.        ,  232.75862069],
+           [1500.        , 1500.        ,  258.62068966],
+           [1500.        , 1500.        ,  284.48275862],
+           [1500.        , 1500.        ,  310.34482759],
+           [1500.        , 1500.        ,  336.20689655],
+           [1500.        , 1500.        ,  362.06896552],
+           [1500.        , 1500.        ,  387.93103448],
+           [1500.        , 1500.        ,  413.79310345],
+           [1500.        , 1500.        ,  439.65517241],
+           [1500.        , 1500.        ,  465.51724138],
+           [1500.        , 1500.        ,  491.37931034],
+           [1500.        , 1500.        ,  517.24137931],
+           [1500.        , 1500.        ,  543.10344828],
+           [1500.        , 1500.        ,  568.96551724],
+           [1500.        , 1500.        ,  594.82758621],
+           [1500.        , 1500.        ,  620.68965517],
+           [1500.        , 1500.        ,  646.55172414],
+           [1500.        , 1500.        ,  672.4137931 ],
+           [1500.        , 1500.        ,  698.27586207],
+           [1500.        , 1500.        ,  724.13793103],
+           [1500.        , 1500.        ,  750.        ]]))
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 190-194
+.. GENERATED FROM PYTHON SOURCE LINES 203-207
 
-Setting a custom grid, like any other grid type, requires recomputing before its
-values are available. The interpolated lithology at each custom grid point then shows
-up in its own dedicated array, ``solutions.raw_arrays.custom`` -- one value per point,
-in the same order they were given:
+More segments can be appended with ``gp.add_custom_grid_segment``. Here a map
+lattice at 300 m elevation, 80 x 80 points. ``add_custom_grid_segment`` raises
+``ValueError`` if the custom grid was set from a plain array (no names) or if the
+name is already used.
 
-.. GENERATED FROM PYTHON SOURCE LINES 196-199
+.. GENERATED FROM PYTHON SOURCE LINES 209-216
 
 .. code-block:: Python
 
-    gp.compute_model(geo_model)
-    geo_model.solutions.raw_arrays.custom
+    x = np.linspace(0, 2000, 80)
+    y = np.linspace(0, 2000, 80)
+    xx, yy = np.meshgrid(x, y, indexing='ij')
+    lattice_z300 = np.column_stack([xx.ravel(), yy.ravel(), np.full(xx.size, 300.0)])
+
+    gp.add_custom_grid_segment(geo_model.grid, 'map_z300', lattice_z300)
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Active grids: GridTypes.DENSE|CUSTOM|NONE
+
+    CustomGrid(values=array([[ 500.        ,  500.        ,    0.        ],
+           [ 500.        ,  500.        ,   25.86206897],
+           [ 500.        ,  500.        ,   51.72413793],
+           ...,
+           [2000.        , 1949.36708861,  300.        ],
+           [2000.        , 1974.6835443 ,  300.        ],
+           [2000.        , 2000.        ,  300.        ]], shape=(6460, 3)))
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 217-219
+
+After the next computation, ``raw_arrays.custom`` holds one value per custom point,
+in order. ``grid.custom_grid.split`` returns them by name:
+
+.. GENERATED FROM PYTHON SOURCE LINES 221-225
+
+.. code-block:: Python
+
+    gp.compute_model(geo_model, engine_config=CONFIG)
+    custom = geo_model.grid.custom_grid.split(geo_model.solutions.raw_arrays.custom)
+    {name: values.shape for name, values in custom.items()}
 
 
 
@@ -507,35 +619,87 @@ in the same order they were given:
  .. code-block:: none
 
 
-    array([2., 6., 6.])
+    {'BH-1': (30,), 'BH-2': (30,), 'map_z300': (6400,)}
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 200-202
+.. GENERATED FROM PYTHON SOURCE LINES 226-231
 
-The three points sit along a vertical line -- exactly what a borehole looks like --
-each colored here by its interpolated lithology:
+The values are lithology ids stored as floats (they are within rounding error of
+integers, also on contacts), so round them with ``np.rint`` and cast to ``int``
+before using them as indices. Id ``k`` is
+``structural_frame.structural_elements[k - 1]``, faults included, so unit ids start
+after the fault ids:
 
-.. GENERATED FROM PYTHON SOURCE LINES 204-215
+.. GENERATED FROM PYTHON SOURCE LINES 233-236
 
 .. code-block:: Python
 
-    fig = plt.figure()
-    ax = fig.add_subplot(111, projection='3d')
-    ax.scatter(
-        borehole_xyz[:, 0], borehole_xyz[:, 1], borehole_xyz[:, 2],
-        c=geo_model.solutions.raw_arrays.custom, cmap='viridis', s=100
-    )
-    ax.set_xlabel('X')
-    ax.set_ylabel('Y')
-    ax.set_zlabel('Z')
+    elements = geo_model.structural_frame.structural_elements
+    {k + 1: el.name for k, el in enumerate(elements)}
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    {1: 'Main_Fault', 2: 'Sandstone_2', 3: 'Siltstone', 4: 'Shale', 5: 'Sandstone_1', 6: 'basement'}
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 237-238
+
+The two boreholes as unit columns, with ids mapped to names and colours:
+
+.. GENERATED FROM PYTHON SOURCE LINES 240-248
+
+.. code-block:: Python
+
+    from matplotlib.colors import ListedColormap
+    from matplotlib.patches import Patch
+
+    colors = [el.color for el in elements]
+    cmap = ListedColormap(colors)
+
+    dz = z[1] - z[0]  # each sample is drawn as one cell of this height
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 249-250
+
+Each borehole is one narrow image: the ids from the top down, coloured like the units.
+
+.. GENERATED FROM PYTHON SOURCE LINES 252-265
+
+.. code-block:: Python
+
+    fig, axes = plt.subplots(1, 2, sharey=True)
+    for ax, name in zip(axes, ['BH-1', 'BH-2']):
+        ids = np.rint(custom[name]).astype(int)
+        ax.imshow(ids[::-1, None], cmap=cmap, vmin=0.5, vmax=len(colors) + 0.5,
+                  extent=(0, 1, z[0] - dz / 2, z[-1] + dz / 2), aspect='auto',
+                  interpolation='nearest')
+        ax.set_title(name)
+        ax.set_xticks([])
+    axes[0].set_ylabel('Z (m)')
+    axes[1].legend(handles=[Patch(color=el.color, label=el.name) for el in elements],
+                   loc='center left', bbox_to_anchor=(1.02, 0.5))
     plt.show()
 
 
 
 
 .. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_c03_grids_003.png
-   :alt: c03 grids
+   :alt: BH-1, BH-2
    :srcset: /tutorials/b_fundamentals/images/sphx_glr_c03_grids_003.png
    :class: sphx-glr-single-img
 
@@ -543,29 +707,23 @@ each colored here by its interpolated lithology:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 220-227
+.. GENERATED FROM PYTHON SOURCE LINES 266-273
 
-Centered grid
----------------
-A centered grid is an irregular grid where voxels are concentrated around one or more
-center points and get coarser with distance -- suited to forward physics computations
-where the influence of a source falls off with distance, such as gravity. See
-:doc:`../c_advanced/a01_cell_selection` for the full worked example (precomputing
-the gravity kernel):
+With ``reset=True``, ``set_custom_grid`` activates only the custom grid. This is the
+fast way to query many points, because no dense or octree volume is computed.
 
-.. GENERATED FROM PYTHON SOURCE LINES 229-239
+To drop the custom points from the next computation, keep only the volume grid with
+``set_active_grid(..., reset=True)``. The custom points stay in the model, but the
+next computation leaves ``raw_arrays.custom`` empty (shape ``(0,)``); the dense
+block returns:
+
+.. GENERATED FROM PYTHON SOURCE LINES 275-279
 
 .. code-block:: Python
 
-    centers = np.array([[1000, 1000, 750]])
-    gp.set_centered_grid(
-        geo_model.grid,
-        centers=centers,
-        resolution=[10, 10, 20],
-        radius=np.array([1000, 1000, 1000])
-    )
-    geo_model.grid.active_grids
-    gp.compute_model(geo_model)
+    gp.set_active_grid(geo_model.grid, [gp.data.Grid.GridTypes.DENSE], reset=True)
+    gp.compute_model(geo_model, engine_config=CONFIG)
+    geo_model.solutions.raw_arrays.custom.shape
 
 
 
@@ -575,46 +733,36 @@ the gravity kernel):
 
  .. code-block:: none
 
-    Active grids: GridTypes.DENSE|CUSTOM|CENTERED|NONE
+    Active grids: GridTypes.DENSE|NONE
+
+    (0,)
 
 
-.. raw:: html
 
-    <div class="output_subarea output_html rendered_html output_result">
-    <b>Solutions:</b> 4 Octree Levels, 5 DualContouringMeshes
-    </div>
-    <br />
-    <br />
+.. GENERATED FROM PYTHON SOURCE LINES 280-290
 
-.. GENERATED FROM PYTHON SOURCE LINES 240-243
+Horizontal slice at a fixed elevation
+-------------------------------------
+Two ways to map the units at z = 300 m:
 
-Resolution and radius create a geometrically spaced kernel (blue) around each center
-point (red), coarsening with distance rather than staying uniform like the regular
-grid:
+(a) ``gpv.plot_2d(geo_model, direction='z', position=300)`` cuts the dense (or
+octree) block at one cell layer. The panel title shows a cell number, not the
+elevation. The viewer picks the layer by rounding ``(position - z_min) / dz``, so
+for 300 m it shows layer 8, centred at 318.75 m, which is 18.75 m above the
+requested level. In general the slice can be up to one cell height (37.5 m here)
+from the requested elevation.
 
-.. GENERATED FROM PYTHON SOURCE LINES 245-259
+.. GENERATED FROM PYTHON SOURCE LINES 292-294
 
 .. code-block:: Python
 
-    fig = plt.figure()
-    ax = fig.add_subplot(111, projection='3d')
-    ax.scatter(
-        geo_model.grid.centered_grid.values[:, 0],
-        geo_model.grid.centered_grid.values[:, 1],
-        geo_model.grid.centered_grid.values[:, 2],
-        alpha=.2
-    )
-    ax.scatter(centers[:, 0], centers[:, 1], centers[:, 2], c='r', s=30)
-    ax.set_xlabel('X')
-    ax.set_ylabel('Y')
-    ax.set_zlabel('Z')
-    plt.show()
+    p2d = gpv.plot_2d(geo_model, direction='z', position=300, show_data=False)
 
 
 
 
 .. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_c03_grids_004.png
-   :alt: c03 grids
+   :alt: Cell Number: 8 Direction: z
    :srcset: /tutorials/b_fundamentals/images/sphx_glr_c03_grids_004.png
    :class: sphx-glr-single-img
 
@@ -622,21 +770,354 @@ grid:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 264-272
+.. GENERATED FROM PYTHON SOURCE LINES 295-298
 
-Topography and section grids
--------------------------------
-Topography (:func:`gp.set_topography_from_random <gempy.set_topography_from_random>`
-and related functions) and custom sections (:func:`gp.set_section_grid
-<gempy.set_section_grid>`) are also just grid types under the hood -- each adds its
-own entry to ``active_grids`` exactly like the regular, octree, custom, and centered
-grids above. They're covered in their own right, together with all of gempy_viewer's
-plotting options for them, in :doc:`d04_2d_visualization`.
+(b) Exactly z = 300 m: the x-y lattice defined above was already evaluated as the
+custom segment ``map_z300``. Reshape its result to 80 x 80 and show it. GemPy has no grid type for horizontal sections;
+``set_section_grid`` sections are always vertical.
+
+.. GENERATED FROM PYTHON SOURCE LINES 300-312
+
+.. code-block:: Python
+
+    map_ids = np.rint(custom['map_z300']).astype(int).reshape(80, 80)
+
+    fig, ax = plt.subplots()
+    ax.imshow(
+        map_ids.T, origin='lower', extent=(0, 2000, 0, 2000), cmap=cmap,
+        vmin=0.5, vmax=len(colors) + 0.5, interpolation='nearest'
+    )
+    ax.set_xlabel('X (m)')
+    ax.set_ylabel('Y (m)')
+    ax.set_title('Units at z = 300 m')
+    plt.show()
+
+
+
+
+.. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_c03_grids_005.png
+   :alt: Units at z = 300 m
+   :srcset: /tutorials/b_fundamentals/images/sphx_glr_c03_grids_005.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 313-319
+
+Sections
+--------
+``gp.set_section_grid(grid, {name: ([x0, y0], [x1, y1], [n_along, n_z])})`` adds
+vertical sections. The first two entries are the end points on the map, the third the
+number of points along the section and in depth. Results are in
+``raw_arrays.sections`` as one flat array: consecutive blocks, one per section.
+
+.. GENERATED FROM PYTHON SOURCE LINES 321-329
+
+.. code-block:: Python
+
+    gp.set_active_grid(geo_model.grid, [gp.data.Grid.GridTypes.DENSE], reset=True)
+    gp.set_section_grid(geo_model.grid, {
+        'diagonal': ([0, 0], [2000, 2000], [100, 50]),
+        'west_east': ([0, 1000], [2000, 1000], [100, 50]),
+    })
+    gp.compute_model(geo_model, engine_config=CONFIG)
+    geo_model.solutions.raw_arrays.sections.shape
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Active grids: GridTypes.DENSE|NONE
+    Active grids: GridTypes.DENSE|SECTIONS|NONE
+
+    (10000,)
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 330-332
+
+To read one section as an image, find its slice and resolution, then reshape. The
+horizontal axis runs from 0 to the section length, ``df.loc[name, 'dist']``:
+
+.. GENERATED FROM PYTHON SOURCE LINES 334-350
+
+.. code-block:: Python
+
+    name = 'diagonal'
+    l0, l1 = geo_model.grid.sections.get_section_args(name)
+    res = geo_model.grid.sections.df.loc[name, 'resolution']
+    dist = geo_model.grid.sections.df.loc[name, 'dist']
+    img = np.rint(geo_model.solutions.raw_arrays.sections[l0:l1]).reshape(res[0], res[1]).T
+
+    fig, ax = plt.subplots()
+    ax.imshow(
+        img, origin='lower', extent=(0, dist, 0, 750), cmap=cmap,
+        vmin=0.5, vmax=len(colors) + 0.5, interpolation='nearest', aspect='auto'
+    )
+    ax.set_xlabel('Distance along section (m)')
+    ax.set_ylabel('Z (m)')
+    ax.set_title(name)
+    plt.show()
+
+
+
+
+.. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_c03_grids_006.png
+   :alt: diagonal
+   :srcset: /tutorials/b_fundamentals/images/sphx_glr_c03_grids_006.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 351-358
+
+To plot sections with the viewer, use ``section_names`` and ``plot_section_traces``.
+Pass ``show_data=False`` for custom sections: the viewer measures the distance of
+data points to the section from a line through the origin, so data are projected
+wrongly for sections that do not pass through it. The ``Cell Number: -1`` in the
+panel titles of the trace plot below can be ignored. More plotting options are in
+:ref:`sphx_glr_tutorials_first_steps_i09_looking_at_results.py` and
+:ref:`sphx_glr_tutorials_b_fundamentals_d04_2d_visualization.py`.
+
+.. GENERATED FROM PYTHON SOURCE LINES 360-362
+
+.. code-block:: Python
+
+    gpv.plot_2d(geo_model, section_names=['diagonal', 'west_east'], show_data=False)
+
+
+
+
+.. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_c03_grids_007.png
+   :alt: diagonal, west_east
+   :srcset: /tutorials/b_fundamentals/images/sphx_glr_c03_grids_007.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f540df0d0>
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 363-365
+
+.. code-block:: Python
+
+    gpv.plot_section_traces(geo_model)
+
+
+
+
+.. image-sg:: /tutorials/b_fundamentals/images/sphx_glr_c03_grids_008.png
+   :alt: Cell Number: -1 Direction: z
+   :srcset: /tutorials/b_fundamentals/images/sphx_glr_c03_grids_008.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    <function plot_section_traces at 0x7f200c8bbd70>
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 366-374
+
+Pitfall: ``compute_model_at`` replaces the grids
+------------------------------------------------
+``gp.compute_model_at(model, xyz)`` is a convenient way to ask for lithology at a few
+points, but it calls ``set_custom_grid(..., reset=True)``. It replaces the custom
+grid and switches off every other grid. It returns ids as floats. Afterwards the next
+``gp.compute_model`` returns an empty ``lith_block`` (shape ``(0,)``), and
+``gpv.plot_2d`` raises ``AttributeError``, until you reactivate a volume grid and
+recompute:
+
+.. GENERATED FROM PYTHON SOURCE LINES 376-380
+
+.. code-block:: Python
+
+    query_xyz = np.array([[500.0, 500.0, 100.0], [1500.0, 1500.0, 600.0]])
+    ids = gp.compute_model_at(geo_model, query_xyz, engine_config=CONFIG)
+    ids
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    WARNING: This function sets a custom grid and computes the model so be wary of side effects.
+    Active grids: GridTypes.CUSTOM|NONE
+
+    array([6., 2.])
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 381-384
+
+.. code-block:: Python
+
+    gp.compute_model(geo_model, engine_config=CONFIG)
+    geo_model.solutions.raw_arrays.lith_block.shape
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    (0,)
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 385-386
+
+Restore the dense grid before plotting:
+
+.. GENERATED FROM PYTHON SOURCE LINES 388-392
+
+.. code-block:: Python
+
+    gp.set_active_grid(geo_model.grid, [gp.data.Grid.GridTypes.DENSE], reset=True)
+    gp.compute_model(geo_model, engine_config=CONFIG)
+    geo_model.solutions.raw_arrays.lith_block.shape
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Active grids: GridTypes.DENSE|NONE
+
+    (8000,)
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 393-397
+
+Use ``set_custom_grid`` without ``reset`` to add query points next to the volume. To
+query a model at points without touching its grids at all, see
+:ref:`sphx_glr_tutorials_c_advanced_g07_field_queries.py`
+(``gp.evaluate_fields`` and ``gp.prepare_field_evaluator``).
+
+.. GENERATED FROM PYTHON SOURCE LINES 399-413
+
+Topography
+----------
+Topography is a grid too: ``gp.set_topography_from_file`` or
+``gp.set_topography_from_arrays`` switch it on. After a computation the geological map
+is ``raw_arrays.geological_map``, which you reshape to
+``geo_model.grid.topography.values_2d.shape[:2]``. The worked example is
+:ref:`sphx_glr_tutorials_first_steps_k11_topography_from_dem.py`.
+
+Centered grid
+-------------
+A centered grid concentrates points around one or more centres and coarsens with
+distance. It suits forward physics where a source's influence decays, such as
+gravity. The worked example is
+:ref:`sphx_glr_tutorials_c_advanced_a01_centered_grids.py`. The call is:
+
+.. GENERATED FROM PYTHON SOURCE LINES 415-423
+
+.. code-block:: Python
+
+    gp.set_centered_grid(
+        geo_model.grid,
+        centers=np.array([[1000, 1000, 750]]),
+        resolution=[10, 10, 20],
+        radius=np.array([1000, 1000, 1000])
+    )
+    geo_model.grid.centered_grid.values.shape
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Active grids: GridTypes.DENSE|CENTERED|NONE
+
+    (2541, 3)
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 424-470
+
+Summary
+-------
+.. list-table::
+   :header-rows: 1
+   :widths: 14 30 26 30
+
+   * - Grid
+     - How to set it
+     - Result array
+     - How to plot it
+   * - Dense
+     - ``resolution=`` in ``create_geomodel``
+     - ``raw_arrays.lith_block``
+     - ``gpv.plot_2d``, ``gpv.plot_3d``
+   * - Octree
+     - no ``resolution``; ``refinement=``
+     - ``raw_arrays.lith_block`` at the finest octree level's resolution
+       (``regular_grid.resolution``)
+     - ``gpv.plot_2d``, ``gpv.plot_3d``
+   * - Custom
+     - ``gp.set_custom_grid``, ``gp.add_custom_grid_segment``
+     - ``raw_arrays.custom``; ``custom_grid.split``
+     - ``imshow`` or a column plot of your own
+   * - Sections
+     - ``gp.set_section_grid``
+     - ``raw_arrays.sections``; ``get_section_args``
+     - ``gpv.plot_2d(section_names=...)``
+   * - Topography
+     - ``gp.set_topography_from_file`` / ``_from_arrays``
+     - ``raw_arrays.geological_map``
+     - ``gpv.plot_2d`` with topography, ``gpv.plot_3d``
+   * - Centered
+     - ``gp.set_centered_grid``
+     - ``geo_model.solutions.gravity`` (needs ``geophysics_input``)
+     - see the gravity and centered-grid pages
+
+Worked examples that use these mechanics: depth slices and fences
+(:ref:`sphx_glr_how_to_outputs_c03_depth_slices_and_fences.py`) and a
+tunnel alignment
+(:ref:`sphx_glr_how_to_questions_h08_tunnel_alignment.py`).
+
+To choose the extent, see
+:ref:`sphx_glr_tutorials_first_steps_h08_coordinates_and_extent.py`; to turn a grid
+into depths and volumes, see :ref:`sphx_glr_tutorials_first_steps_j10_numbers_out.py`.
+Where the grids sit in a model is described in :doc:`/guides/data_model`, and terms
+are defined in :doc:`/guides/glossary`.
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 4.809 seconds)
+   **Total running time of the script:** (0 minutes 19.446 seconds)
 
 
 .. _sphx_glr_download_tutorials_b_fundamentals_c03_grids.py:

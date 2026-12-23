@@ -21,12 +21,11 @@
 Model 2 - Anticline
 ====================
 
-Simple model of an anticline
+An anticline built from surface points that arch over a crest.
 
-This script demonstrates how to create a geological model of an anticline structure
-using GemPy, a Python-based, open-source library for implicit geological modeling.
+The arch comes from how the surface points rise toward the middle of the model.
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-16
+.. GENERATED FROM PYTHON SOURCE LINES 9-15
 
 .. code-block:: Python
 
@@ -43,13 +42,28 @@ using GemPy, a Python-based, open-source library for implicit geological modelin
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 17-20
+.. GENERATED FROM PYTHON SOURCE LINES 16-28
+
+What makes this geometry
+-------------------------
+The input is 36 surface points and 2 orientations. Each surface has 18 points, at x = 0, 200, 400, 600,
+800 and 1000 and three values of y between 100 and 900. The points trace the arch: ``rock1`` runs from z
+= 200 at the edges to z = 600 at the crest, and ``rock2`` from z = 400 to z = 800. The two orientations
+are horizontal (dip 0), at x = y = 500 at the crest (z = 820 and z = 620), one per surface, so they mark
+the horizontal hinge of the fold and which side of each surface is up. Both surfaces share one group,
+``Strat_Series``, because the layers are conformable.
+
+To try it, download ``model2_surface_points.csv``, raise the Z of the ``rock2`` points at x = 400 and x =
+600 from 800 to 900 and point ``path_to_data`` at your copy. The upper crest should rise by about 100 m,
+and ``rock1`` still passes through its points.
+
+.. GENERATED FROM PYTHON SOURCE LINES 30-33
 
 Generate the model
 -------------------
 Define the path to the input data
 
-.. GENERATED FROM PYTHON SOURCE LINES 20-34
+.. GENERATED FROM PYTHON SOURCE LINES 33-47
 
 .. code-block:: Python
 
@@ -81,11 +95,11 @@ Define the path to the input data
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 35-36
+.. GENERATED FROM PYTHON SOURCE LINES 48-49
 
-Map the geological series to surfaces, then compute the model.
+Map the surfaces to groups, then compute the model.
 
-.. GENERATED FROM PYTHON SOURCE LINES 36-44
+.. GENERATED FROM PYTHON SOURCE LINES 49-57
 
 .. code-block:: Python
 
@@ -101,12 +115,6 @@ Map the geological series to surfaces, then compute the model.
 
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Chunking done: 7 chunks
-
 
 .. raw:: html
 
@@ -116,13 +124,13 @@ Map the geological series to surfaces, then compute the model.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 45-48
+.. GENERATED FROM PYTHON SOURCE LINES 58-61
 
 2D visualization
 -----------------
 Plot the initial input data in the y direction, without computed results
 
-.. GENERATED FROM PYTHON SOURCE LINES 48-50
+.. GENERATED FROM PYTHON SOURCE LINES 61-63
 
 .. code-block:: Python
 
@@ -142,15 +150,15 @@ Plot the initial input data in the y direction, without computed results
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fda201d8650>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f36492850>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 51-52
+.. GENERATED FROM PYTHON SOURCE LINES 64-65
 
 Plot the computed result in the y and x directions, with data
 
-.. GENERATED FROM PYTHON SOURCE LINES 52-55
+.. GENERATED FROM PYTHON SOURCE LINES 65-68
 
 .. code-block:: Python
 
@@ -183,17 +191,17 @@ Plot the computed result in the y and x directions, with data
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fda20429a50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f4c991150>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 56-59
+.. GENERATED FROM PYTHON SOURCE LINES 69-72
 
 3D visualization
 -----------------
 Display the computed model in 3D
 
-.. GENERATED FROM PYTHON SOURCE LINES 59-61
+.. GENERATED FROM PYTHON SOURCE LINES 72-74
 
 .. code-block:: Python
 
@@ -235,14 +243,14 @@ Display the computed model in 3D
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fda206797f0>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f2f7c6dd0>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.865 seconds)
+   **Total running time of the script:** (0 minutes 2.104 seconds)
 
 
 .. _sphx_glr_download_examples_geometries_b02_fold.py:

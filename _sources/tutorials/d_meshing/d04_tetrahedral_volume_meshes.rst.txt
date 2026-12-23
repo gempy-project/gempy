@@ -1734,7 +1734,7 @@ The cut mesh and the three MMG settings:
           <td>179.99</td>
           <td>0.15</td>
           <td>9.8e-05</td>
-          <td>3.0</td>
+          <td>3.1</td>
         </tr>
         <tr>
           <th>hausd=0.001, hgrad=2.3</th>
@@ -1746,7 +1746,7 @@ The cut mesh and the three MMG settings:
           <td>180.0</td>
           <td>0.15</td>
           <td>1.5e-04</td>
-          <td>2.6</td>
+          <td>2.7</td>
         </tr>
         <tr>
           <th>hausd=0.01, hgrad=1.4</th>
@@ -2506,7 +2506,7 @@ One row per package:
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 25.598 seconds)
+   **Total running time of the script:** (0 minutes 25.346 seconds)
 
 
 .. _sphx_glr_download_tutorials_d_meshing_d04_tetrahedral_volume_meshes.py:

@@ -1,0 +1,30 @@
+
+
+.. _sphx_glr_examples_z_other_projects:
+
+From Other Projects
+-------------------
+
+Models that other projects build with GemPy, on their own sites. These are from the
+`Vector project <https://vector-raw-materials.github.io/vector-geology/>`_.
+
+.. include:: /external/external_examples.txt
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+

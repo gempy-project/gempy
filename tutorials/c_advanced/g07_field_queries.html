@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Querying fields without a new solve &#8212; GemPy</title>
+    <title>Querying Fields Without a New Solve &#8212; GemPy</title>
   
   
   
@@ -25,9 +25,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="../../_static/styles/theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
@@ -36,13 +36,13 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=89773a00" />
+    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=241c9195" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=bbd35c604f57c52de8e4"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4">
 
     <script src="../../_static/documentation_options.js?v=a1254998"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -55,8 +55,8 @@
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Data exchange with subsurface" href="h08_subsurface_io.html" />
-    <link rel="prev" title="Finite faults" href="f06_finite_faults.html" />
+    <link rel="next" title="Data Exchange with subsurface" href="h08_subsurface_io.html" />
+    <link rel="prev" title="Finite Faults" href="f06_finite_faults.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -82,7 +82,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../../search.html"
@@ -147,15 +148,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../installation.html">
-    Installation
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="../index.html">
-    GemPy Tutorials
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how_to/index.html">
+    How-to guides
   </a>
 </li>
 
@@ -168,49 +176,18 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../external/external_examples.html">
-    External Examples
-  </a>
-</li>
-
-            <li class="nav-item dropdown">
-                <button class="btn dropdown-toggle nav-item" type="button"
-                data-bs-toggle="dropdown" aria-expanded="false"
-                aria-controls="pst-nav-more-links">
-                    More
-                </button>
-                <ul id="pst-nav-more-links" class="dropdown-menu">
-                    
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../api_reference.html">
-    Code
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
   </a>
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../meshing_and_field_queries.html">
-    Meshing options and fixed-weight field queries
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    API
   </a>
 </li>
 
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../resource_reporting.html">
-    Resource reporting with GemPy
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../numerical_robustness.html">
-    Numerical robustness
-  </a>
-</li>
-
-                </ul>
-            </li>
-            
   </ul>
 </nav></div>
       
@@ -222,7 +199,7 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -267,7 +244,7 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -307,15 +284,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../installation.html">
-    Installation
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="../index.html">
-    GemPy Tutorials
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how_to/index.html">
+    How-to guides
   </a>
 </li>
 
@@ -328,36 +312,15 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../external/external_examples.html">
-    External Examples
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../api_reference.html">
-    Code
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../meshing_and_field_queries.html">
-    Meshing options and fixed-weight field queries
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../resource_reporting.html">
-    Resource reporting with GemPy
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../numerical_robustness.html">
-    Numerical robustness
+    API
   </a>
 </li>
 
@@ -419,20 +382,39 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../a_getting_started/index.html">Getting Started (Video Tutorials)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_1.html">Video Tutorial “code-along”: Modeling step by step</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_2_faults.html">Video Tutorial “code-along”: Faults</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_3_onlap.html">Video Tutorial “code-along”: Onlap relations</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../a_getting_started/index.html">Video tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_1.html">Video 1: Modeling Step by Step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_2_faults.html">Video 2: Faults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_3_onlap.html">Video 3: Onlap Relations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../first_steps/index.html">First steps</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/a00_how_gempy_works.html">How GemPy Works, in Pictures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/a01_first_model.html">Your First Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/b02_points_and_orientations.html">Surface Points and Orientations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/c03_stacking_layers.html">Stacking Layers: Order and Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/d04_how_groups_meet.html">How Groups Meet: Erode, Onlap and Basement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/e05_adding_a_fault.html">Adding a Fault</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/f06_several_faults.html">Several Faults: Which Cuts Which</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/g07_your_own_data.html">Your Own Data from a Spreadsheet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/h08_coordinates_and_extent.html">Real-World Coordinates and the Model Extent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/i09_looking_at_results.html">Looking at Results: Sections, Maps and 3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/j10_numbers_out.html">Getting Numbers Out</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/k11_topography_from_dem.html">Topography from a DEM File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/l12_when_the_model_looks_wrong.html">When the Model Looks Wrong</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/m13_interpolation_settings.html">Interpolation Settings You Can See</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/n14_editing_a_model.html">Editing a Model</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../b_fundamentals/index.html">Fundamentals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/a01_basics.html">Basics: Data Classes and Modeling API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/b02_cross_section.html">Building a Model from Scratch</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/c03_grids.html">Grids: Regular, Octree, and Custom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/c03_grids.html">Grids: Where GemPy Evaluates a Model</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/d04_2d_visualization.html">2D Visualization: Sections and Custom Plots</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/e05_3d_visualization.html">3D Visualization: Interactive Model and Custom Plots</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/f06_save_load.html">Saving and Loading gempy Models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/g07_micro_anisotropy.html">Micro-anisotropic surfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/f06_save_load.html">Saving and Loading GemPy Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/g06_micro_points_step_by_step.html">Micro Points, Step by Step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/g07_micro_anisotropy.html">Micro-Anisotropic Surfaces</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../d_meshing/index.html">Meshes from GemPy models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -457,6 +439,7 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../g_resource_estimation/index.html">Resource estimation and reporting</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/a00_series_overview.html">0. The series at a glance</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/a01_drillhole_data.html">1. Drillhole data: what the Competent Person receives</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/b02_domains_and_block_model.html">2. Domains and the block model</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/c03_compositing_capping_declustering.html">3. Compositing, capping and declustering</a></li>
@@ -477,14 +460,15 @@
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Advanced</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="a01_cell_selection.html">Centered Grids for Geophysics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="a01_centered_grids.html">Centered Grids for Geophysics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="b02_gravity.html">Forward Gravity Modeling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="d04_topology.html">Analyzing Geomodel Topology</a></li>
-<li class="toctree-l2"><a class="reference internal" href="e05_gradients_and_pytorch.html">Gradients with the PyTorch backend</a></li>
-<li class="toctree-l2"><a class="reference internal" href="f06_finite_faults.html">Finite faults</a></li>
-<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Querying fields without a new solve</a></li>
-<li class="toctree-l2"><a class="reference internal" href="h08_subsurface_io.html">Data exchange with subsurface</a></li>
-<li class="toctree-l2"><a class="reference internal" href="i09_meshes_to_modflow.html">From a GemPy model to a MODFLOW 6 simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="e05_gradients_and_pytorch.html">Gradients with the PyTorch Backend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="f06_finite_faults.html">Finite Faults</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Querying Fields Without a New Solve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="h08_subsurface_io.html">Data Exchange with subsurface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="i09_meshes_to_modflow.html">From a GemPy Model to a MODFLOW 6 Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j10_export_to_moose.html">Exporting a Model to MOOSE</a></li>
 </ul>
 </details></li>
 </ul>
@@ -528,12 +512,12 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">GemPy Tutorials</a></li>
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Tutorials</a></li>
     
     
     <li class="breadcrumb-item"><a href="index.html" class="nav-link">Advanced</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Querying fields without a new solve</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Querying Fields Without a New Solve</span></li>
   </ul>
 </nav>
 </div>
@@ -556,7 +540,7 @@
 to download the full example code.</p>
 </div>
 <section class="sphx-glr-example-title" id="querying-fields-without-a-new-solve">
-<span id="sphx-glr-tutorials-c-advanced-g07-field-queries-py"></span><h1>Querying fields without a new solve<a class="headerlink" href="#querying-fields-without-a-new-solve" title="Link to this heading">#</a></h1>
+<span id="sphx-glr-tutorials-c-advanced-g07-field-queries-py"></span><h1>Querying Fields Without a New Solve<a class="headerlink" href="#querying-fields-without-a-new-solve" title="Link to this heading">#</a></h1>
 <p>After <code class="docutils literal notranslate"><span class="pre">gp.compute_model</span></code> the interpolation weights are known.
 <code class="docutils literal notranslate"><span class="pre">gp.prepare_field_evaluator</span></code> keeps them and evaluates the fields at any points you
 give it, without changing the grid or solving again. This page classifies drillhole
@@ -577,7 +561,7 @@ Requirements</div>
 </div>
 <div class="tip admonition">
 <p class="admonition-title">Before this page</p>
-<p><a class="reference internal" href="../b_fundamentals/c03_grids.html#sphx-glr-tutorials-b-fundamentals-c03-grids-py"><span class="std std-ref">Grids: Regular, Octree, and Custom</span></a> introduces the regular and
+<p><a class="reference internal" href="../b_fundamentals/c03_grids.html#sphx-glr-tutorials-b-fundamentals-c03-grids-py"><span class="std std-ref">Grids: Where GemPy Evaluates a Model</span></a> introduces the regular and
 custom grids.
 <a class="reference internal" href="../d_meshing/d04_tetrahedral_volume_meshes.html#sphx-glr-tutorials-d-meshing-d04-tetrahedral-volume-meshes-py"><span class="std std-ref">Tetrahedral volume meshes</span></a> uses the same
 evaluator to cut tetrahedral meshes. <a class="reference internal" href="../../meshing_and_field_queries.html"><span class="doc">Meshing options and fixed-weight field queries</span></a> is the
@@ -670,7 +654,7 @@ section below.</p>
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Surface points hash:  8fe9250462c3e65080818a84d29925378664f6be46301dcdb42ed4047aa3fe6f
 Orientations hash:  58d1d28be0c52dfdcedf36c9adc3b231e67d6923554159d6484dba589b0bfc5e
-compute_model on 262,144 cells (with meshes): 1.13 s
+compute_model on 262,144 cells (with meshes): 1.22 s
 </pre></div>
 </div>
 <p>The elements of the structural frame, in the order that the page uses below.</p>
@@ -821,7 +805,7 @@ stacks here).</p>
 </span><span class="n">t_query</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">(</span><span class="p">)</span> <span class="o">-</span> <span class="n">start</span><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">random_points</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> random points classified in </span><span class="si">{</span><span class="n">t_query</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>20,000 random points classified in 0.32 s
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>20,000 random points classified in 0.35 s
 </pre></div>
 </div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">share</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">random_units</span><span class="p">)</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">sort_index</span><span class="p">(</span><span class="p">)</span><span class="w">
@@ -885,11 +869,6 @@ one. The sign of <code class="docutils literal notranslate"><span class="pre">fa
 </span><span class="n">t_centers</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">(</span><span class="p">)</span> <span class="o">-</span> <span class="n">start</span><span class="w">
 </span><a class="sphx-glr-backref-module-gempy_engine-core-data-raw_arrays_solution sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.RawArraysSolution.html#gempy.core.data.RawArraysSolution" title="gempy_engine.core.data.raw_arrays_solution.RawArraysSolution"><span class="n">raw</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="o">.</span><span class="n">solutions</span><span class="o">.</span><span class="n">raw_arrays</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Chunking done: 6 chunks
-Chunking done: 16 chunks
-Chunking done: 6 chunks
-</pre></div>
-</div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">lith_ok</span> <span class="o">=</span> <span class="n">center_units</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">==</span> <a class="sphx-glr-backref-module-gempy_engine-core-data-raw_arrays_solution sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.RawArraysSolution.html#gempy.core.data.RawArraysSolution" title="gempy_engine.core.data.raw_arrays_solution.RawArraysSolution"><span class="n">raw</span></a><span class="o">.</span><span class="n">lith_block</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="w">
 </span><span class="n">block_ok</span> <span class="o">=</span> <span class="n">fault_side</span> <span class="o">==</span> <span class="p">(</span><a class="sphx-glr-backref-module-gempy_engine-core-data-raw_arrays_solution sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.RawArraysSolution.html#gempy.core.data.RawArraysSolution" title="gempy_engine.core.data.raw_arrays_solution.RawArraysSolution"><span class="n">raw</span></a><span class="o">.</span><span class="n">fault_block</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span><span class="w">
 </span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">{</span><span class="s1">'</span><span class="s1">centers queried</span><span class="s1">'</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">centers</span><span class="p">)</span><span class="p">,</span><span class="w">
@@ -951,8 +930,7 @@ so the two panels show the same plane.</p>
 </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">section y = </span><span class="si">{</span><span class="n">section_y</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> m, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">section_points</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> points in </span><span class="s2">&quot;</span><span class="w">
 </span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">(</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Chunking done: 10 chunks
-section y = 507.8 m, 160,000 points in 0.98 s
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>section y = 507.8 m, 160,000 points in 1.06 s
 </pre></div>
 </div>
 <p>The contact between <code class="docutils literal notranslate"><span class="pre">rock2</span></code> and <code class="docutils literal notranslate"><span class="pre">rock1</span></code> on each side of the fault gives the
@@ -1033,9 +1011,6 @@ solve. On each face, the fault trace is where <code class="docutils literal notr
 </span>         <span class="n">queried_face</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">1000.</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span><span class="p">,</span> <span class="n">y_north</span><span class="p">,</span> <span class="n">top</span><span class="p">)</span><span class="p">,</span>     <span class="c1"># top</span><span class="w">
 </span>         <span class="n">queried_face</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">extent</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">,</span> <span class="n">y_north</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="n">top</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span><span class="p">)</span><span class="p">]</span>  <span class="c1"># east</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Chunking done: 7 chunks
-</pre></div>
-</div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">plotter</span> <span class="o">=</span> <span class="n">pv</span><span class="o">.</span><span class="n">Plotter</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="k">for</span> <span class="n">face</span> <span class="ow">in</span> <span class="n">faces</span><span class="p">:</span><span class="w">
 </span>    <span class="n">plotter</span><span class="o">.</span><span class="n">add_mesh</span><span class="p">(</span><span class="n">face</span><span class="p">,</span> <span class="n">scalars</span><span class="o">=</span><span class="s1">'</span><span class="s1">unit</span><span class="s1">'</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">colors</span><span class="p">,</span> <span class="n">clim</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mf">.5</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">)</span> <span class="o">-</span> <span class="mf">.5</span><span class="p">]</span><span class="p">,</span><span class="w">
@@ -1255,10 +1230,7 @@ equals one of its <code class="docutils literal notranslate"><span class="pre">s
 </span>       <span class="n">title</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Raw field of stack 1 (</span><span class="si">{</span><span class="n">groups</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">), y = </span><span class="si">{</span><span class="n">section_y</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> m</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">scalar field value (-)</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_g07_field_queries_006.png" srcset="../../_images/sphx_glr_g07_field_queries_006.png" alt="Raw field of stack 1 (Strat_Series), y = 507.8 m" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Chunking done: 10 chunks
-</pre></div>
-</div>
-</section>
+<img src="../../_images/sphx_glr_g07_field_queries_006.png" srcset="../../_images/sphx_glr_g07_field_queries_006.png" alt="Raw field of stack 1 (Strat_Series), y = 507.8 m" class = "sphx-glr-single-img"/></section>
 <section id="fault-values-and-fault-sides">
 <h2>Fault values and fault sides<a class="headerlink" href="#fault-values-and-fault-sides" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">fault_values</span></code> is each fault’s field minus its surface level, with opposite signs
@@ -1349,7 +1321,7 @@ its own grid. Its gain is that new points need no grid change and no new solve.<
 </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">evaluate_fields: shape </span><span class="si">{</span><span class="n">one_shot</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">t_one_shot</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s; </span><span class="s2">&quot;</span><span class="w">
 </span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">max difference to the evaluator </span><span class="si">{</span><span class="n">difference</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>evaluate_fields: shape (2, 20000), 0.35 s; max difference to the evaluator 0.0e+00
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>evaluate_fields: shape (2, 20000), 0.38 s; max difference to the evaluator 0.0e+00
 </pre></div>
 </div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">solved</span></a> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">)</span><span class="w">
@@ -1362,8 +1334,7 @@ its own grid. Its gain is that new points need no grid change and no new solve.<
 </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">new solve: </span><span class="si">{</span><span class="n">t_resolve</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s; unit agrees at </span><span class="si">{</span><span class="n">agree</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> </span><span class="s2">&quot;</span><span class="w">
 </span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">of </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">random_points</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> points</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Active grids: GridTypes.CUSTOM|NONE
-new solve: 1.44 s; unit agrees at 20,000 of 20,000 points
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>new solve: 1.56 s; unit agrees at 20,000 of 20,000 points
 </pre></div>
 </div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">runs</span> <span class="o">=</span> <span class="p">(</span><span class="p">(</span><span class="s1">'</span><span class="s1">evaluator, random points</span><span class="s1">'</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">random_points</span><span class="p">)</span><span class="p">,</span> <span class="n">t_query</span><span class="p">)</span><span class="p">,</span><span class="w">
@@ -1403,29 +1374,29 @@ new solve: 1.44 s; unit agrees at 20,000 of 20,000 points
       <th>0</th>
       <td>evaluator, random points</td>
       <td>20000</td>
-      <td>0.32</td>
-      <td>61576.58</td>
+      <td>0.35</td>
+      <td>57103.33</td>
     </tr>
     <tr>
       <th>1</th>
       <td>evaluator, grid centers</td>
       <td>262144</td>
-      <td>2.61</td>
-      <td>100602.46</td>
+      <td>2.79</td>
+      <td>93946.68</td>
     </tr>
     <tr>
       <th>2</th>
       <td>compute_model, own grid</td>
       <td>262144</td>
-      <td>1.13</td>
-      <td>231221.88</td>
+      <td>1.22</td>
+      <td>215219.60</td>
     </tr>
     <tr>
       <th>3</th>
       <td>compute_model, custom grid</td>
       <td>20000</td>
-      <td>1.44</td>
-      <td>13865.40</td>
+      <td>1.56</td>
+      <td>12801.49</td>
     </tr>
   </tbody>
 </table>
@@ -1532,7 +1503,7 @@ how fault drift is rebuilt and its error. Keep it with any result made from quer
 until the model is recomputed. Some inputs cannot be queried; the table below shows
 what happens in each case. The backend must stay the one used to compute (documented
 in <a class="reference internal" href="../../meshing_and_field_queries.html"><span class="doc">Meshing options and fixed-weight field queries</span></a>, not run here). Other tools that refuse micro
-points are listed in <a class="reference internal" href="../b_fundamentals/g07_micro_anisotropy.html#sphx-glr-tutorials-b-fundamentals-g07-micro-anisotropy-py"><span class="std std-ref">Micro-anisotropic surfaces</span></a>.</p>
+points are listed in <a class="reference internal" href="../b_fundamentals/g07_micro_anisotropy.html#sphx-glr-tutorials-b-fundamentals-g07-micro-anisotropy-py"><span class="std std-ref">Micro-Anisotropic Surfaces</span></a>.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">edited</span></a> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">)</span><span class="w">
 </span><span class="n">rock2_z</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">edited</span></a><span class="o">.</span><span class="n">structural_frame</span><span class="o">.</span><span class="n">get_element_by_name</span><span class="p">(</span><span class="s1">'</span><span class="s1">rock2</span><span class="s1">'</span><span class="p">)</span><span class="o">.</span><span class="n">surface_points</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s1">'</span><span class="s1">Z</span><span class="s1">'</span><span class="p">]</span><span class="w">
 </span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.modify_surface_points.html#gempy.modify_surface_points" title="gempy.modify_surface_points"><span class="n">gp</span><span class="o">.</span><span class="n">modify_surface_points</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">edited</span></a><span class="p">,</span> <span class="n">elements_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="s1">rock2</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">Z</span><span class="o">=</span><span class="n">rock2_z</span> <span class="o">+</span> <span class="mf">100.</span><span class="p">)</span><span class="w">
@@ -1731,7 +1702,7 @@ differ, and the imported one is the code that ran.</p>
 </div>
 </div>
 <br />
-<br /><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 12.859 seconds)</p>
+<br /><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 13.730 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-tutorials-c-advanced-g07-field-queries-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/3f1d7c486f46055999d348794f8a586f/g07_field_queries.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">g07_field_queries.ipynb</span></code></a></p>
@@ -1763,7 +1734,7 @@ differ, and the imported one is the code that ran.</p>
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Finite faults</p>
+        <p class="prev-next-title">Finite Faults</p>
       </div>
     </a>
     <a class="right-next"
@@ -1771,7 +1742,7 @@ differ, and the imported one is the code that ran.</p>
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Data exchange with subsurface</p>
+        <p class="prev-next-title">Data Exchange with subsurface</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1860,9 +1831,9 @@ differ, and the imported one is the code that ran.</p>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">

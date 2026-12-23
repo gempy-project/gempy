@@ -25,9 +25,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="_static/styles/theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+<link href="_static/styles/pydata-sphinx-theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
@@ -36,13 +36,13 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="_static/gempy.css?v=89773a00" />
+    <link rel="stylesheet" type="text/css" href="_static/gempy.css?v=241c9195" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="_static/scripts/fontawesome.js?digest=bbd35c604f57c52de8e4"></script>
+  
+  <link rel=preload as=script href="_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4">
+<link rel=preload as=script href="_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4">
 
     <script src="_static/documentation_options.js?v=a1254998"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
@@ -55,8 +55,8 @@
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="GemPy Tutorials" href="tutorials/index.html" />
-    <link rel="prev" title="GemPy" href="index.html" />
+    <link rel="next" title="Tutorials" href="tutorials/index.html" />
+    <link rel="prev" title="Get started" href="start_here.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -82,7 +82,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="search.html"
@@ -147,15 +148,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#" aria-current="page">
-    Installation
+  <a class="nav-link nav-internal" href="start_here.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tutorials/index.html">
-    GemPy Tutorials
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="how_to/index.html">
+    How-to guides
   </a>
 </li>
 
@@ -168,49 +176,18 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="external/external_examples.html">
-    External Examples
-  </a>
-</li>
-
-            <li class="nav-item dropdown">
-                <button class="btn dropdown-toggle nav-item" type="button"
-                data-bs-toggle="dropdown" aria-expanded="false"
-                aria-controls="pst-nav-more-links">
-                    More
-                </button>
-                <ul id="pst-nav-more-links" class="dropdown-menu">
-                    
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="api_reference.html">
-    Code
+  <a class="nav-link nav-internal" href="guides/index.html">
+    Reference
   </a>
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="meshing_and_field_queries.html">
-    Meshing options and fixed-weight field queries
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api_reference.html">
+    API
   </a>
 </li>
 
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="resource_reporting.html">
-    Resource reporting with GemPy
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="numerical_robustness.html">
-    Numerical robustness
-  </a>
-</li>
-
-                </ul>
-            </li>
-            
   </ul>
 </nav></div>
       
@@ -222,7 +199,7 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -267,7 +244,7 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -307,15 +284,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#" aria-current="page">
-    Installation
+  <a class="nav-link nav-internal" href="start_here.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tutorials/index.html">
-    GemPy Tutorials
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="how_to/index.html">
+    How-to guides
   </a>
 </li>
 
@@ -328,36 +312,15 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="external/external_examples.html">
-    External Examples
+  <a class="nav-link nav-internal" href="guides/index.html">
+    Reference
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="api_reference.html">
-    Code
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="meshing_and_field_queries.html">
-    Meshing options and fixed-weight field queries
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="resource_reporting.html">
-    Resource reporting with GemPy
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="numerical_robustness.html">
-    Numerical robustness
+    API
   </a>
 </li>
 
@@ -418,7 +381,10 @@
 <nav class="bd-docs-nav bd-links"
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
-  <div class="bd-toc-item navbar-nav"></div>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Installation</a></li>
+</ul>
+</div>
 </nav></div>
     </div>
   
@@ -457,6 +423,9 @@
         <i class="fa-solid fa-house"></i>
       </a>
     </li>
+    
+    <li class="breadcrumb-item"><a href="start_here.html" class="nav-link">Get started</a></li>
+    
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Installation</span></li>
   </ul>
 </nav>
@@ -476,55 +445,179 @@
                   
   <section id="installation">
 <h1>Installation<a class="headerlink" href="#installation" title="Link to this heading">#</a></h1>
-<section id="installing-gempy">
-<h2>Installing <code class="docutils literal notranslate"><span class="pre">GemPy</span></code><a class="headerlink" href="#installing-gempy" title="Link to this heading">#</a></h2>
-<p>The latest release version of <code class="docutils literal notranslate"><span class="pre">GemPy</span></code> is available via <strong>PyPi</strong>. To install the core version, simply use pip:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>gempy
+<section id="quickstart">
+<h2>Quickstart<a class="headerlink" href="#quickstart" title="Link to this heading">#</a></h2>
+<p>GemPy needs Python 3.10 or newer (<code class="docutils literal notranslate"><span class="pre">setup.py</span></code> lists 3.10, 3.11 and 3.12 as tested). To install GemPy with
+the 2-D and 3-D plotting packages, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"gempy[base]"</span><span class="w"> </span>pyvista
 </pre></div>
 </div>
-<p>This will install <code class="docutils literal notranslate"><span class="pre">GemPy</span></code> with the minimal required dependencies.</p>
-</section>
-<section id="gempy-viewer">
-<h2>GemPy viewer<a class="headerlink" href="#gempy-viewer" title="Link to this heading">#</a></h2>
-<p>For visualization in 2-D and 3-D, the additional package <code class="docutils literal notranslate"><span class="pre">gempy-viewer</span></code> can be used and installed with:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>gempy-viewer
-</pre></div>
-</div>
-<p>The 3-D visualization is based on <cite>pyvista</cite>. This package needs to be installed separately. Please check:</p>
+<p>This installs:</p>
 <ul class="simple">
-<li><p>PyVista: Installation guide available on the <a class="reference external" href="https://docs.pyvista.org/getting-started/installation.html">PyVista installation page</a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">gempy</span></code>, the package you import in your scripts.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">gempy_engine</span></code>, the computation core. It is a dependency of every GemPy install.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">gempy-viewer</span></code>, <code class="docutils literal notranslate"><span class="pre">pandas</span></code> and <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>, through the <code class="docutils literal notranslate"><span class="pre">base</span></code> extra. <code class="docutils literal notranslate"><span class="pre">gempy-viewer</span></code> draws the
+2-D sections and the 3-D views.</p></li>
 </ul>
+<p><code class="docutils literal notranslate"><span class="pre">pyvista</span></code> draws the 3-D views and is not part of <code class="docutils literal notranslate"><span class="pre">gempy[base]</span></code>, so the command lists it
+explicitly. <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">gempy</span></code> alone installs only <code class="docutils literal notranslate"><span class="pre">gempy</span></code> and <code class="docutils literal notranslate"><span class="pre">gempy_engine</span></code>. That is enough to
+build and compute models, but not to plot them.</p>
 </section>
-<section id="enhanced-installation-options">
-<h2>Enhanced Installation Options<a class="headerlink" href="#enhanced-installation-options" title="Link to this heading">#</a></h2>
-<p>For additional features, <code class="docutils literal notranslate"><span class="pre">GemPy</span></code> offers enhanced installation options:</p>
-<ul>
-<li><p>Base Features: For the majority of functionalities, install with base dependencies:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>gempy<span class="o">[</span>base<span class="o">]</span>
+<section id="check-that-it-works">
+<h2>Check that it works<a class="headerlink" href="#check-that-it-works" title="Link to this heading">#</a></h2>
+<p>Run this in a Python session or a script. It builds a small example model, computes it and plots a
+2-D section.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gempy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">gempy_viewer</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gpv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">gempy.core.data.enumerators</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExampleModel</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"gempy"</span><span class="p">,</span> <span class="n">gp</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">generate_example_model</span><span class="p">(</span><span class="n">ExampleModel</span><span class="o">.</span><span class="n">ANTICLINE</span><span class="p">,</span> <span class="n">compute_model</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">solutions</span><span class="o">.</span><span class="n">raw_arrays</span><span class="o">.</span><span class="n">lith_block</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+
+<span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
 </pre></div>
 </div>
-</li>
-<li><p>Optional Features: To access optional features such as data download support, install with optional dependencies:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>gempy<span class="o">[</span>opt<span class="o">]</span>
+<p>It prints the GemPy version and the shape of the computed lithology block, and then shows a section
+through the model. To test the 3-D view as well, add <code class="docutils literal notranslate"><span class="pre">gpv.plot_3d(model)</span></code>. This opens an interactive
+window, or an inline scene in a notebook (see below).</p>
+</section>
+<section id="virtual-environments">
+<h2>Virtual environments<a class="headerlink" href="#virtual-environments" title="Link to this heading">#</a></h2>
+<p>Install GemPy into a dedicated environment, so that its dependencies do not clash with other projects.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">venv</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>gempy-env
+<span class="nb">source</span><span class="w"> </span>gempy-env/bin/activate<span class="w">        </span><span class="c1"># on Windows: gempy-env\Scripts\activate</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"gempy[base]"</span><span class="w"> </span>pyvista
 </pre></div>
 </div>
-</li>
-<li><p>Development Version: For development purposes, including testing tools:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>gempy<span class="o">[</span>dev<span class="o">]</span>
+<p>With <code class="docutils literal notranslate"><span class="pre">conda</span></code> or <code class="docutils literal notranslate"><span class="pre">mamba</span></code> (use <code class="docutils literal notranslate"><span class="pre">conda</span></code> in place of <code class="docutils literal notranslate"><span class="pre">mamba</span></code> if you do not have it). The packages
+come from PyPI through <code class="docutils literal notranslate"><span class="pre">pip</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mamba<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>gempy-env<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.12
+mamba<span class="w"> </span>activate<span class="w"> </span>gempy-env
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"gempy[base]"</span><span class="w"> </span>pyvista
 </pre></div>
 </div>
-</li>
+</section>
+<section id="jupyter-notebooks">
+<h2>Jupyter notebooks<a class="headerlink" href="#jupyter-notebooks" title="Link to this heading">#</a></h2>
+<p>To work in JupyterLab, install it in the same environment as GemPy and start it from there:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>jupyterlab
+jupyter<span class="w"> </span>lab
+</pre></div>
+</div>
+<p>2-D plots work in a notebook without further setup. Interactive 3-D views need the PyVista
+<code class="docutils literal notranslate"><span class="pre">jupyter</span></code> extra, which installs <code class="docutils literal notranslate"><span class="pre">trame</span></code> and the other packages PyVista uses to render in the browser:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pyvista[jupyter]"</span>
+</pre></div>
+</div>
+<p>If 3-D views do not show in the notebook, select the <code class="docutils literal notranslate"><span class="pre">trame</span></code> backend once at the top of the notebook
+(see also <a class="reference internal" href="guides/jupyter.html"><span class="doc">Working in Jupyter</span></a>):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pyvista</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pv</span>
+
+<span class="n">pv</span><span class="o">.</span><span class="n">set_jupyter_backend</span><span class="p">(</span><span class="s2">"trame"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>See the <a class="reference external" href="https://docs.pyvista.org/user-guide/jupyter/index.html">PyVista Jupyter documentation</a> for
+the other backends and for running on a remote server.</p>
+</section>
+<section id="optional-installs">
+<h2>Optional installs<a class="headerlink" href="#optional-installs" title="Link to this heading">#</a></h2>
+<p>GemPy defines two extras:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">gempy[base]</span></code>: <code class="docutils literal notranslate"><span class="pre">gempy-viewer</span></code>, <code class="docutils literal notranslate"><span class="pre">pandas</span></code> and <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> on top of the core install.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">gempy[opt]</span></code>: everything in <code class="docutils literal notranslate"><span class="pre">base</span></code>, plus <code class="docutils literal notranslate"><span class="pre">gempy_plugins</span></code> and <code class="docutils literal notranslate"><span class="pre">gstools</span></code> (see <a class="reference internal" href="#optional-plugins"><span class="std std-ref">Optional plugins</span></a>),
+and <code class="docutils literal notranslate"><span class="pre">pooch</span></code>, <code class="docutils literal notranslate"><span class="pre">scipy</span></code> and <code class="docutils literal notranslate"><span class="pre">scikit-image</span></code>, which are used to download example data and to process
+it.</p></li>
 </ul>
-<p>Note: Some advanced functionalities in <code class="docutils literal notranslate"><span class="pre">GemPy</span></code> require <cite>PyTorch</cite>. For installation, please follow the
-instructions on the <a class="reference external" href="https://pytorch.org/get-started/locally/">PyTorch installation page</a>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"gempy[opt]"</span><span class="w"> </span>pyvista
+</pre></div>
+</div>
+<p>There is no <code class="docutils literal notranslate"><span class="pre">dev</span></code> extra on <code class="docutils literal notranslate"><span class="pre">gempy</span></code>. To work on GemPy itself, see the manual installation below.</p>
+</section>
+<section id="which-package-does-what">
+<h2>Which package does what<a class="headerlink" href="#which-package-does-what" title="Link to this heading">#</a></h2>
+<p>Several package names appear in the documentation. This table shows what each one does and when you
+need to install it yourself.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 20.0%" />
+<col style="width: 32.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Package (import name)</p></th>
+<th class="head"><p>Install</p></th>
+<th class="head"><p>What it does</p></th>
+<th class="head"><p>You need it when</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gempy</span></code> (<code class="docutils literal notranslate"><span class="pre">gempy</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">gempy</span></code></p></td>
+<td><p>The model API: data, structural frame, grids, <code class="docutils literal notranslate"><span class="pre">gp.compute_model</span></code>.</p></td>
+<td><p>Always.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gempy_engine</span></code> (<code class="docutils literal notranslate"><span class="pre">gempy_engine</span></code>)</p></td>
+<td><p>Installed with <code class="docutils literal notranslate"><span class="pre">gempy</span></code></p></td>
+<td><p>The numerical core. You configure it through <code class="docutils literal notranslate"><span class="pre">gp.data.GemPyEngineConfig</span></code>.</p></td>
+<td><p>Never installed on its own for normal use.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gempy-viewer</span></code> (<code class="docutils literal notranslate"><span class="pre">gempy_viewer</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">gempy-viewer</span></code>; installed by <code class="docutils literal notranslate"><span class="pre">gempy[base]</span></code></p></td>
+<td><p>2-D and 3-D plots (<code class="docutils literal notranslate"><span class="pre">gpv.plot_2d</span></code>, <code class="docutils literal notranslate"><span class="pre">gpv.plot_3d</span></code>).</p></td>
+<td><p>You want to look at a model.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pyvista</span></code> (<code class="docutils literal notranslate"><span class="pre">pyvista</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">pyvista</span></code>; not part of any <code class="docutils literal notranslate"><span class="pre">gempy</span></code> extra</p></td>
+<td><p>Renders the 3-D views.</p></td>
+<td><p>You use <code class="docutils literal notranslate"><span class="pre">gpv.plot_3d</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gempy_plugins</span></code> (<code class="docutils literal notranslate"><span class="pre">gempy_plugins</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;gempy[opt]&quot;</span></code> or its own extras</p></td>
+<td><p>Property estimation, topology and other workflows kept outside core GemPy
+(see <a class="reference internal" href="#optional-plugins"><span class="std std-ref">Optional plugins</span></a>).</p></td>
+<td><p>You use one of those workflows.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">subsurface-terra</span></code> (<code class="docutils literal notranslate"><span class="pre">subsurface</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">subsurface-terra</span></code>; not installed by any <code class="docutils literal notranslate"><span class="pre">gempy</span></code> extra</p></td>
+<td><p>Data formats and readers. GemPy uses it for <code class="docutils literal notranslate"><span class="pre">gp.set_topography_from_file</span></code> (together with
+<code class="docutils literal notranslate"><span class="pre">rasterio</span></code>), borehole desurveying and data exchange.</p></td>
+<td><p>You load a topography file or boreholes, or exchange data with other tools. See
+<a class="reference internal" href="tutorials/c_advanced/h08_subsurface_io.html#sphx-glr-tutorials-c-advanced-h08-subsurface-io-py"><span class="std std-ref">Data Exchange with subsurface</span></a> and
+<a class="reference internal" href="tutorials/first_steps/k11_topography_from_dem.html#sphx-glr-tutorials-first-steps-k11-topography-from-dem-py"><span class="std std-ref">Topography from a DEM File</span></a>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Pages in the how-to guides list the packages they need beyond core GemPy (for example <code class="docutils literal notranslate"><span class="pre">geopandas</span></code>,
+<code class="docutils literal notranslate"><span class="pre">rasterio</span></code> or <code class="docutils literal notranslate"><span class="pre">mplstereonet</span></code>) in a Requirements card at the top.</p>
+</section>
+<section id="gpu-and-pytorch">
+<h2>GPU and PyTorch<a class="headerlink" href="#gpu-and-pytorch" title="Link to this heading">#</a></h2>
+<p>By default GemPy computes with NumPy on the CPU. Some features, such as GPU computation, use the PyTorch
+backend and require <a class="reference external" href="https://pytorch.org/get-started/locally/">PyTorch</a>. Follow the PyTorch
+instructions to pick the build that matches your CUDA version, then select the backend and GPU in the
+engine configuration, for example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gempy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gp</span>
+
+<span class="n">config</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">GemPyEngineConfig</span><span class="p">(</span><span class="n">backend</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">AvailableBackends</span><span class="o">.</span><span class="n">PYTORCH</span><span class="p">,</span> <span class="n">use_gpu</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Pass it to <code class="docutils literal notranslate"><span class="pre">gp.compute_model(model,</span> <span class="pre">engine_config=config)</span></code>. The default backend and the <code class="docutils literal notranslate"><span class="pre">use_gpu</span></code> default are read from the
+<code class="docutils literal notranslate"><span class="pre">DEFAULT_BACKEND</span></code> and <code class="docutils literal notranslate"><span class="pre">GEMPY_USE_GPU</span></code> environment variables (or a <code class="docutils literal notranslate"><span class="pre">.env</span></code> file such as
+<code class="docutils literal notranslate"><span class="pre">~/.env_gempy_engine</span></code>). The default backend is NumPy unless <code class="docutils literal notranslate"><span class="pre">DEFAULT_BACKEND</span></code> is set; installing
+PyTorch does not change it. See <a class="reference internal" href="guides/performance.html"><span class="doc">Performance and hardware</span></a>.</p>
 </section>
 <section id="optional-plugins">
 <span id="id1"></span><h2>Optional plugins<a class="headerlink" href="#optional-plugins" title="Link to this heading">#</a></h2>
 <p>Some workflows, such as property estimation and topology analysis, live in <code class="docutils literal notranslate"><span class="pre">gempy_plugins</span></code>,
-a separate package maintained in its own repository rather than in core <code class="docutils literal notranslate"><span class="pre">GemPy</span></code>.
-<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">gempy[opt]</span></code> already pulls in <code class="docutils literal notranslate"><span class="pre">gempy_plugins</span></code> and <code class="docutils literal notranslate"><span class="pre">gstools</span></code>. To install only
+a separate package maintained in its own repository rather than in core GemPy.
+<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;gempy[opt]&quot;</span></code> already pulls in <code class="docutils literal notranslate"><span class="pre">gempy_plugins</span></code> and <code class="docutils literal notranslate"><span class="pre">gstools</span></code>. To install only
 what a given workflow needs, use the matching extra:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"gempy_plugins[property-estimation]"</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"gempy_plugins[property-estimation]"</span>
 </pre></div>
 </div>
 <p>The extras are:</p>
@@ -535,41 +628,30 @@ what a given workflow needs, use the matching extra:</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">resource-reporting</span></code>, <code class="docutils literal notranslate"><span class="pre">resource-reporting-viz</span></code> and <code class="docutils literal notranslate"><span class="pre">resource-reporting-ensembles</span></code>: resource-reporting
 evidence, its plots, and ensemble runs (alpha).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">geological-simulation</span></code> and <code class="docutils literal notranslate"><span class="pre">geological-simulation-viz</span></code>: geological simulation and its plots.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">dev</span></code>: everything needed to run the <code class="docutils literal notranslate"><span class="pre">gempy_plugins</span></code> test suite.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">property-estimation-drillholes</span></code>: <code class="docutils literal notranslate"><span class="pre">subsurface-terra</span></code> and <code class="docutils literal notranslate"><span class="pre">pandas</span></code>, for <code class="docutils literal notranslate"><span class="pre">DrillholeSamples.from_borehole_set</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">resource-reporting-report</span></code>: <code class="docutils literal notranslate"><span class="pre">weasyprint</span></code> for report output (HTML output also needs <code class="docutils literal notranslate"><span class="pre">pandoc</span></code> on the PATH).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dev</span></code>: test tooling only (<code class="docutils literal notranslate"><span class="pre">pytest</span></code>, <code class="docutils literal notranslate"><span class="pre">approvaltests</span></code>). Combine it with the extras of the plugins you
+test, for example <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;gempy_plugins[dev,topology]&quot;</span></code>.</p></li>
 </ul>
 <p>The <code class="docutils literal notranslate"><span class="pre">gempy_plugins</span></code> <code class="docutils literal notranslate"><span class="pre">setup.py</span></code> and README are the source of truth for what each extra installs.</p>
 <p>Every tutorial that uses a plugin follows the same convention. It opens with a <strong>Requirements</strong>
-box that gives the install command, each package used beyond core <code class="docutils literal notranslate"><span class="pre">GemPy</span></code> and what it is used
+box that gives the install command, each package used beyond core GemPy and what it is used
 for, the module’s maturity (<code class="docutils literal notranslate"><span class="pre">stable</span></code>, <code class="docutils literal notranslate"><span class="pre">beta</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha</span></code> or <code class="docutils literal notranslate"><span class="pre">wip</span></code>) and where it is maintained. It ends with a
 <strong>Built with</strong> cell that prints the package versions the page was generated with. See
 <a class="reference internal" href="tutorials/f_interpolation/a01_kriging.html#sphx-glr-tutorials-f-interpolation-a01-kriging-py"><span class="std std-ref">Populating a Structural Model with Properties</span></a> and
 <a class="reference internal" href="tutorials/c_advanced/d04_topology.html#sphx-glr-tutorials-c-advanced-d04-topology-py"><span class="std std-ref">Analyzing Geomodel Topology</span></a> for examples.</p>
 </section>
 <section id="manual-installation">
-<h2>Manual Installation<a class="headerlink" href="#manual-installation" title="Link to this heading">#</a></h2>
-<p>For the latest, cutting-edge version of <code class="docutils literal notranslate"><span class="pre">GemPy</span></code>, you can clone the repository and install it manually:</p>
-<ol class="arabic">
-<li><p>Clone the repository:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/cgre-aachen/gempy.git
+<h2>Manual installation<a class="headerlink" href="#manual-installation" title="Link to this heading">#</a></h2>
+<p>To work on the latest development version, clone the repository and install it in editable mode:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/gempy-project/gempy.git
+<span class="nb">cd</span><span class="w"> </span>gempy
+pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements/dev-requirements.txt
 </pre></div>
 </div>
-</li>
-<li><p>Navigate to the root of the cloned repository and install using pip:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
-</pre></div>
-</div>
-</li>
-</ol>
-</section>
-<section id="dependencies">
-<h2>Dependencies<a class="headerlink" href="#dependencies" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">GemPy</span></code> relies on numerous open-source libraries. Core dependencies are automatically installed with the package. Enhanced functionalities require additional dependencies, structured as follows:</p>
-<ul class="simple">
-<li><p>Core Dependencies: Installed with the basic package.</p></li>
-<li><p>Base Dependencies: Additional libraries for extended functionalities (<cite>base-requirements.txt</cite>).</p></li>
-<li><p>Optional Dependencies: Libraries for optional features (<cite>optional-requirements.txt</cite>).</p></li>
-<li><p>Development Dependencies: Tools needed for development (<cite>dev-requirements.txt</cite>).</p></li>
-</ul>
+<p><code class="docutils literal notranslate"><span class="pre">requirements/dev-requirements.txt</span></code> includes the optional and base requirements, <code class="docutils literal notranslate"><span class="pre">pytest</span></code> and PyTorch.
+The documentation build uses <code class="docutils literal notranslate"><span class="pre">requirements/docs_requirements.txt</span></code>.</p>
 </section>
 </section>
 
@@ -584,12 +666,12 @@ for, the module’s maturity (<code class="docutils literal notranslate"><span c
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="index.html"
+       href="start_here.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">GemPy</p>
+        <p class="prev-next-title">Get started</p>
       </div>
     </a>
     <a class="right-next"
@@ -597,7 +679,7 @@ for, the module’s maturity (<code class="docutils literal notranslate"><span c
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">GemPy Tutorials</p>
+        <p class="prev-next-title">Tutorials</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -620,12 +702,15 @@ for, the module’s maturity (<code class="docutils literal notranslate"><span c
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-gempy">Installing <code class="docutils literal notranslate"><span class="pre">GemPy</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gempy-viewer">GemPy viewer</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#enhanced-installation-options">Enhanced Installation Options</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quickstart">Quickstart</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#check-that-it-works">Check that it works</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#virtual-environments">Virtual environments</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jupyter-notebooks">Jupyter notebooks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-installs">Optional installs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-package-does-what">Which package does what</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gpu-and-pytorch">GPU and PyTorch</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-plugins">Optional plugins</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#manual-installation">Manual Installation</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dependencies">Dependencies</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#manual-installation">Manual installation</a></li>
 </ul>
   </nav></div>
 
@@ -641,9 +726,9 @@ for, the module’s maturity (<code class="docutils literal notranslate"><span c
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Gradients with the PyTorch backend &#8212; GemPy</title>
+    <title>Gradients with the PyTorch Backend &#8212; GemPy</title>
   
   
   
@@ -25,9 +25,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="../../_static/styles/theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
@@ -36,13 +36,13 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=89773a00" />
+    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=241c9195" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=bbd35c604f57c52de8e4"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4">
 
     <script src="../../_static/documentation_options.js?v=a1254998"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -55,7 +55,7 @@
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Finite faults" href="f06_finite_faults.html" />
+    <link rel="next" title="Finite Faults" href="f06_finite_faults.html" />
     <link rel="prev" title="Analyzing Geomodel Topology" href="d04_topology.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -82,7 +82,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../../search.html"
@@ -147,15 +148,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../installation.html">
-    Installation
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="../index.html">
-    GemPy Tutorials
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how_to/index.html">
+    How-to guides
   </a>
 </li>
 
@@ -168,49 +176,18 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../external/external_examples.html">
-    External Examples
-  </a>
-</li>
-
-            <li class="nav-item dropdown">
-                <button class="btn dropdown-toggle nav-item" type="button"
-                data-bs-toggle="dropdown" aria-expanded="false"
-                aria-controls="pst-nav-more-links">
-                    More
-                </button>
-                <ul id="pst-nav-more-links" class="dropdown-menu">
-                    
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../api_reference.html">
-    Code
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
   </a>
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../meshing_and_field_queries.html">
-    Meshing options and fixed-weight field queries
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    API
   </a>
 </li>
 
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../resource_reporting.html">
-    Resource reporting with GemPy
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../numerical_robustness.html">
-    Numerical robustness
-  </a>
-</li>
-
-                </ul>
-            </li>
-            
   </ul>
 </nav></div>
       
@@ -222,7 +199,7 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -267,7 +244,7 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -307,15 +284,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../installation.html">
-    Installation
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="../index.html">
-    GemPy Tutorials
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how_to/index.html">
+    How-to guides
   </a>
 </li>
 
@@ -328,36 +312,15 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../external/external_examples.html">
-    External Examples
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../api_reference.html">
-    Code
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../meshing_and_field_queries.html">
-    Meshing options and fixed-weight field queries
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../resource_reporting.html">
-    Resource reporting with GemPy
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../numerical_robustness.html">
-    Numerical robustness
+    API
   </a>
 </li>
 
@@ -419,20 +382,39 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../a_getting_started/index.html">Getting Started (Video Tutorials)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_1.html">Video Tutorial “code-along”: Modeling step by step</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_2_faults.html">Video Tutorial “code-along”: Faults</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_3_onlap.html">Video Tutorial “code-along”: Onlap relations</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../a_getting_started/index.html">Video tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_1.html">Video 1: Modeling Step by Step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_2_faults.html">Video 2: Faults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_3_onlap.html">Video 3: Onlap Relations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../first_steps/index.html">First steps</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/a00_how_gempy_works.html">How GemPy Works, in Pictures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/a01_first_model.html">Your First Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/b02_points_and_orientations.html">Surface Points and Orientations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/c03_stacking_layers.html">Stacking Layers: Order and Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/d04_how_groups_meet.html">How Groups Meet: Erode, Onlap and Basement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/e05_adding_a_fault.html">Adding a Fault</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/f06_several_faults.html">Several Faults: Which Cuts Which</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/g07_your_own_data.html">Your Own Data from a Spreadsheet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/h08_coordinates_and_extent.html">Real-World Coordinates and the Model Extent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/i09_looking_at_results.html">Looking at Results: Sections, Maps and 3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/j10_numbers_out.html">Getting Numbers Out</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/k11_topography_from_dem.html">Topography from a DEM File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/l12_when_the_model_looks_wrong.html">When the Model Looks Wrong</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/m13_interpolation_settings.html">Interpolation Settings You Can See</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/n14_editing_a_model.html">Editing a Model</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../b_fundamentals/index.html">Fundamentals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/a01_basics.html">Basics: Data Classes and Modeling API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/b02_cross_section.html">Building a Model from Scratch</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/c03_grids.html">Grids: Regular, Octree, and Custom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/c03_grids.html">Grids: Where GemPy Evaluates a Model</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/d04_2d_visualization.html">2D Visualization: Sections and Custom Plots</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/e05_3d_visualization.html">3D Visualization: Interactive Model and Custom Plots</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/f06_save_load.html">Saving and Loading gempy Models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/g07_micro_anisotropy.html">Micro-anisotropic surfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/f06_save_load.html">Saving and Loading GemPy Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/g06_micro_points_step_by_step.html">Micro Points, Step by Step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/g07_micro_anisotropy.html">Micro-Anisotropic Surfaces</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../d_meshing/index.html">Meshes from GemPy models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -457,6 +439,7 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../g_resource_estimation/index.html">Resource estimation and reporting</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/a00_series_overview.html">0. The series at a glance</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/a01_drillhole_data.html">1. Drillhole data: what the Competent Person receives</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/b02_domains_and_block_model.html">2. Domains and the block model</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/c03_compositing_capping_declustering.html">3. Compositing, capping and declustering</a></li>
@@ -477,14 +460,15 @@
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Advanced</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="a01_cell_selection.html">Centered Grids for Geophysics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="a01_centered_grids.html">Centered Grids for Geophysics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="b02_gravity.html">Forward Gravity Modeling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="d04_topology.html">Analyzing Geomodel Topology</a></li>
-<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Gradients with the PyTorch backend</a></li>
-<li class="toctree-l2"><a class="reference internal" href="f06_finite_faults.html">Finite faults</a></li>
-<li class="toctree-l2"><a class="reference internal" href="g07_field_queries.html">Querying fields without a new solve</a></li>
-<li class="toctree-l2"><a class="reference internal" href="h08_subsurface_io.html">Data exchange with subsurface</a></li>
-<li class="toctree-l2"><a class="reference internal" href="i09_meshes_to_modflow.html">From a GemPy model to a MODFLOW 6 simulation</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Gradients with the PyTorch Backend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="f06_finite_faults.html">Finite Faults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="g07_field_queries.html">Querying Fields Without a New Solve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="h08_subsurface_io.html">Data Exchange with subsurface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="i09_meshes_to_modflow.html">From a GemPy Model to a MODFLOW 6 Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j10_export_to_moose.html">Exporting a Model to MOOSE</a></li>
 </ul>
 </details></li>
 </ul>
@@ -528,12 +512,12 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">GemPy Tutorials</a></li>
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Tutorials</a></li>
     
     
     <li class="breadcrumb-item"><a href="index.html" class="nav-link">Advanced</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Gradients with the PyTorch backend</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Gradients with the PyTorch Backend</span></li>
   </ul>
 </nav>
 </div>
@@ -556,16 +540,17 @@
 to download the full example code.</p>
 </div>
 <section class="sphx-glr-example-title" id="gradients-with-the-pytorch-backend">
-<span id="sphx-glr-tutorials-c-advanced-e05-gradients-and-pytorch-py"></span><h1>Gradients with the PyTorch backend<a class="headerlink" href="#gradients-with-the-pytorch-backend" title="Link to this heading">#</a></h1>
+<span id="sphx-glr-tutorials-c-advanced-e05-gradients-and-pytorch-py"></span><h1>Gradients with the PyTorch Backend<a class="headerlink" href="#gradients-with-the-pytorch-backend" title="Link to this heading">#</a></h1>
 <p>GemPy can compute a model with PyTorch and return the derivatives of any result with
 respect to the input data. This page computes the depth of a contact in a well. It finds
-the input points that control it, and moves one so the contact meets a logged depth.
+the input points that control it, moves one so the contact meets a logged depth, and
+ranks all inputs by how much of the depth uncertainty they cause.
 Gradients are the basis of model fitting, sensitivity studies and Bayesian inference.</p>
 <div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm gp-requirements docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 Requirements</div>
-<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">beta</span> <span class="sd-sphinx-override sd-badge sd-outline-secondary sd-text-secondary">runs in about 4 s</span>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info">beta</span> <span class="sd-sphinx-override sd-badge sd-outline-secondary sd-text-secondary">runs in about 5 s</span>
 <span class="sd-sphinx-override sd-badge sd-outline-secondary sd-text-secondary">maintained in core GemPy</span></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>gempy<span class="w"> </span>torch<span class="w"> </span>pyvista<span class="w"> </span>pandas
 </pre></div>
@@ -578,7 +563,7 @@ differentiation), <code class="docutils literal notranslate"><span class="pre">p
 <div class="tip admonition">
 <p class="admonition-title">Before this page</p>
 <p><a class="reference internal" href="../b_fundamentals/a01_basics.html#sphx-glr-tutorials-b-fundamentals-a01-basics-py"><span class="std std-ref">Basics: Data Classes and Modeling API</span></a> builds and computes a model.
-<a class="reference internal" href="../b_fundamentals/c03_grids.html#sphx-glr-tutorials-b-fundamentals-c03-grids-py"><span class="std std-ref">Grids: Regular, Octree, and Custom</span></a> introduces the custom grid used
+<a class="reference internal" href="../b_fundamentals/c03_grids.html#sphx-glr-tutorials-b-fundamentals-c03-grids-py"><span class="std std-ref">Grids: Where GemPy Evaluates a Model</span></a> introduces the custom grid used
 here for the well. Surface meshes are explained in
 <a class="reference internal" href="../d_meshing/b02_surface_meshes.html#sphx-glr-tutorials-d-meshing-b02-surface-meshes-py"><span class="std std-ref">Surface meshes by dual contouring</span></a>.</p>
 </div>
@@ -750,12 +735,8 @@ a mesh.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">configure</span><span class="p">(</span><span class="n">for_gradients</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">NUMPY</span></a><span class="p">)</span><span class="w">
 </span><span class="n">before</span> <span class="o">=</span> <span class="n">mesh_of</span><span class="p">(</span><span class="s1">'</span><span class="s1">shale</span><span class="s1">'</span><span class="p">)</span><span class="w">
-</span><span class="n">sp_world</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-property reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel.surface_points_copy" title="gempy.core.data.GeoModel.surface_points_copy"><span class="n">model</span><span class="o">.</span><span class="n">surface_points_copy</span><span class="o">.</span><span class="n">xyz</span></a>     <span class="c1"># input points in meters, T0..T7, B0..B5</span><span class="w">
+</span><span class="n">sp_world</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-property reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel.surface_points_copy" title="gempy.core.data.GeoModel.surface_points_copy"><span class="n">model</span><span class="o">.</span><span class="n">surface_points_copy</span><span class="o">.</span><span class="n">xyz</span></a>     <span class="c1"># input points in metres, T0..T7, B0..B5</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Active grids: GridTypes.DENSE|CUSTOM|NONE
-Active grids: GridTypes.DENSE|CUSTOM|NONE
-</pre></div>
-</div>
 <p>The figure shows both contacts, the 14 input points and the well.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">plotter</span> <span class="o">=</span> <span class="n">new_plotter</span><span class="p">(</span><span class="s1">'</span><span class="s1">Contacts, input points and well W (numpy, float64)</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span><span class="n">plotter</span><span class="o">.</span><span class="n">add_mesh</span><span class="p">(</span><span class="n">before</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">#d1495b</span><span class="s1">'</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">.6</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">top of sandstone</span><span class="s1">'</span><span class="p">)</span><span class="w">
@@ -819,9 +800,6 @@ float32 with gradients.</p>
 </span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">TORCH32</span></a><span class="p">)</span><span class="w">
 </span><span class="n">phi_t</span><span class="p">,</span> <span class="n">levels_t</span> <span class="o">=</span> <span class="n">well_field</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Active grids: GridTypes.CUSTOM|NONE
-</pre></div>
-</div>
 <p>The state of the engine and of the field after the PyTorch run.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="p">{</span><span class="w">
 </span>    <span class="s1">'</span><span class="s1">engine backend</span><span class="s1">'</span><span class="p">:</span> <span class="n">BackendTensor</span><span class="o">.</span><span class="n">engine_backend</span><span class="o">.</span><span class="n">name</span><span class="p">,</span><span class="w">
@@ -946,7 +924,7 @@ the top of the sandstone at W.</p>
 <h2>Gradients at chosen points<a class="headerlink" href="#gradients-at-chosen-points" title="Link to this heading">#</a></h2>
 <p>To differentiate, the surface point coordinates must be tensors with <code class="docutils literal notranslate"><span class="pre">requires_grad</span></code>.
 We build the engine input from the model and replace its coordinates by our own leaf
-tensor in meters. The engine works in rescaled coordinates; the transform is a shift and
+tensor in metres. The engine works in rescaled coordinates; the transform is a shift and
 one scale.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_engine-core-data-transforms sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.Transform.html#gempy.core.data.Transform" title="gempy_engine.core.data.transforms.Transform"><span class="n">transform</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy_engine-core-data-transforms sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.Transform.html#gempy.core.data.Transform" title="gempy_engine.core.data.transforms.Transform"><span class="n">model</span><span class="o">.</span><span class="n">input_transform</span></a><span class="w">
 </span><span class="n">SHIFT</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy_engine-core-data-transforms sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.Transform.html#gempy.core.data.Transform" title="gempy_engine.core.data.transforms.Transform"><span class="n">transform</span></a><span class="o">.</span><span class="n">position</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span><span class="w">
@@ -1001,7 +979,7 @@ one scale.</p>
 </div>
 </div>
 <br />
-<br /><p><code class="docutils literal notranslate"><span class="pre">run_engine</span></code> computes the model from a tensor of points in meters and returns the
+<br /><p><code class="docutils literal notranslate"><span class="pre">run_engine</span></code> computes the model from a tensor of points in metres and returns the
 field along the well and at each contact. Because <code class="docutils literal notranslate"><span class="pre">sp_m</span></code> is a leaf tensor with
 <code class="docutils literal notranslate"><span class="pre">requires_grad</span></code>, the result can be differentiated with respect to it.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">run_engine</span><span class="p">(</span><span class="n">sp_m</span><span class="p">)</span><span class="p">:</span><span class="w">
@@ -1112,7 +1090,7 @@ the field reaches them.</p>
 <section id="sensitivity-of-the-depth-to-every-input-point">
 <h2>Sensitivity of the depth to every input point<a class="headerlink" href="#sensitivity-of-the-depth-to-every-input-point" title="Link to this heading">#</a></h2>
 <p>One backward pass gives the derivative of the depth with respect to all 42 coordinates.
-The scale is isotropic, so the derivatives are in meters per meter. A value of 0.5 means:
+The scale is isotropic, so the derivatives are in metres per metre. A value of 0.5 means:
 raise the point 1 m, the contact at W rises 0.5 m.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">sensitivity</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">autograd</span><span class="o">.</span><span class="n">grad</span><span class="p">(</span><span class="n">depth</span><span class="p">,</span> <span class="n">sp_m</span><span class="p">)</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">cpu</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">numpy</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">sensitivity</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="w">
@@ -1443,10 +1421,6 @@ until <code class="docutils literal notranslate"><span class="pre">model.update_
 </span><span class="n">after</span> <span class="o">=</span> <span class="n">mesh_of</span><span class="p">(</span><span class="s1">'</span><span class="s1">shale</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span><span class="n">phi_check</span><span class="p">,</span> <span class="n">values_check</span> <span class="o">=</span> <span class="n">well_field</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Active grids: GridTypes.CUSTOM|NONE
-Active grids: GridTypes.DENSE|CUSTOM|NONE
-</pre></div>
-</div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="p">{</span><span class="w">
 </span>    <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">LABELS</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="si">}</span><span class="s1"> before (m)</span><span class="s1">'</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">old_z</span><span class="p">)</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="p">,</span><span class="w">
 </span>    <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">LABELS</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="si">}</span><span class="s1"> after (m)</span><span class="s1">'</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">history</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="p">,</span><span class="w">
@@ -1539,6 +1513,614 @@ Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-5-
 <iframe src='../../_static/static_viewer.html?fileURL=../_images/tutorials/c_advanced/images/sphx_glr_e05_gradients_and_pytorch_007.vtksz' width='100%%' height='400px' frameborder='0'></iframe></div>
 </div>
 </section>
+<section id="which-input-matters-most">
+<h2>Which input matters most<a class="headerlink" href="#which-input-matters-most" title="Link to this heading">#</a></h2>
+<p>A gradient says how much the depth moves per unit change of an input. It does not say
+which input to improve first: a point may be very influential and also well known. The
+first-order estimate multiplies each gradient by how wrong that input may be, and
+squares the product. For independent inputs the variance of the depth is
+the sum of these squares, and each term is that input’s share. The section needs the
+PyTorch backend, so it comes before the engine is restored.</p>
+<p>The descent moved the point of T6 in the model’s table. First we put it back and run
+the gradient set-up again.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">set_z</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">old_z</span><span class="p">)</span><span class="w">
+</span><span class="n">configure</span><span class="p">(</span><span class="n">for_gradients</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">TORCH32</span></a><span class="p">)</span><span class="w">
+</span><span class="n">phi_0</span><span class="p">,</span> <span class="n">values_0</span> <span class="o">=</span> <span class="n">well_field</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">well_depth</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">crossing_z</span><span class="p">(</span><span class="n">phi_0</span><span class="p">,</span> <span class="n">values_0</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">detach</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="s1">top of sandstone at W, original inputs: </span><span class="si">{</span><span class="n">well_depth</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> m</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>top of sandstone at W, original inputs: -165.99 m
+</pre></div>
+</div>
+<p>The orientations are inputs too. The model has one per element, both pointing straight
+up. <code class="docutils literal notranslate"><span class="pre">run_engine_all</span></code> is <code class="docutils literal notranslate"><span class="pre">run_engine</span></code> with a second leaf tensor <code class="docutils literal notranslate"><span class="pre">g</span></code>, the
+orientation vectors as the engine holds them. As with the points, the result can be
+differentiated with respect to both tensors.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">G0</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="o">.</span><span class="n">orientations_copy_transformed</span><span class="o">.</span><span class="n">grads</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">run_engine_all</span><span class="p">(</span><span class="n">sp_m</span><span class="p">,</span> <span class="n">g</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Like run_engine, with the orientation vectors g (one row per orientation).&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">engine_input</span> <span class="o">=</span> <span class="n">interpolation_input_from_structural_frame</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">)</span><span class="w">
+</span>    <span class="n">engine_input</span><span class="o">.</span><span class="n">surface_points</span><span class="o">.</span><span class="n">sp_coords</span> <span class="o">=</span> <span class="p">(</span><span class="n">sp_m</span> <span class="o">+</span> <span class="n">SHIFT</span><span class="p">)</span> <span class="o">*</span> <span class="n">SCALE</span><span class="w">
+</span>    <span class="n">engine_input</span><span class="o">.</span><span class="n">orientations</span><span class="o">.</span><span class="n">dip_gradients</span> <span class="o">=</span> <span class="n">g</span><span class="w">
+</span>    <span class="n">solution</span> <span class="o">=</span> <span class="n">gempy_engine</span><span class="o">.</span><span class="n">compute_model</span><span class="p">(</span><span class="w">
+</span>        <span class="n">interpolation_input</span><span class="o">=</span><span class="n">engine_input</span><span class="p">,</span><span class="w">
+</span>        <span class="n">options</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="o">.</span><span class="n">interpolation_options</span><span class="p">,</span><span class="w">
+</span>        <span class="n">data_descriptor</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="o">.</span><span class="n">input_data_descriptor</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">well_field</span><span class="p">(</span><span class="n">solution</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>We differentiate the depth at W with respect to the points and the orientations in one
+call, and check that the point gradients are the ones found before.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">sp_m</span> <span class="o">=</span> <span class="n">SP_M</span><span class="o">.</span><span class="n">clone</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">requires_grad_</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><span class="n">g</span> <span class="o">=</span> <span class="n">G0</span><span class="o">.</span><span class="n">clone</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">requires_grad_</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><span class="n">phi</span><span class="p">,</span> <span class="n">contact_values</span> <span class="o">=</span> <span class="n">run_engine_all</span><span class="p">(</span><span class="n">sp_m</span><span class="p">,</span> <span class="n">g</span><span class="p">)</span><span class="w">
+</span><span class="n">depth</span> <span class="o">=</span> <span class="n">crossing_z</span><span class="p">(</span><span class="n">phi</span><span class="p">,</span> <span class="n">contact_values</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">d_sp</span><span class="p">,</span> <span class="n">d_g</span> <span class="o">=</span> <span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">cpu</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">numpy</span><span class="p">(</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">torch</span><span class="o">.</span><span class="n">autograd</span><span class="o">.</span><span class="n">grad</span><span class="p">(</span><span class="n">depth</span><span class="p">,</span> <span class="p">[</span><span class="n">sp_m</span><span class="p">,</span> <span class="n">g</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="p">{</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">orientation vectors</span><span class="s1">'</span><span class="p">:</span> <span class="n">G0</span><span class="o">.</span><span class="n">cpu</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">numpy</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">point gradients equal the earlier ones</span><span class="s1">'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">d_sp</span><span class="p">,</span> <span class="n">sensitivity</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'</span><span class="s1">value</span><span class="s1">'</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>orientation vectors</th>
+      <td>[[0.0, 0.0, 1.0], [0.0, 0.0, 1.0]]</td>
+    </tr>
+    <tr>
+      <th>point gradients equal the earlier ones</th>
+      <td>True</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p><code class="docutils literal notranslate"><span class="pre">d_g</span></code> holds the derivative of the depth with respect to the three components of
+each orientation vector. Both vectors are vertical, so tilting a pole by an angle
+theta (degrees) changes its horizontal components <code class="docutils literal notranslate"><span class="pre">(G_x,</span> <span class="pre">G_y)</span></code> by
+<code class="docutils literal notranslate"><span class="pre">theta</span> <span class="pre">*</span> <span class="pre">pi</span> <span class="pre">/</span> <span class="pre">180</span></code> in the direction of the tilt, and the largest change of depth per
+degree is <code class="docutils literal notranslate"><span class="pre">pi</span> <span class="pre">/</span> <span class="pre">180</span></code> times the length of <code class="docutils literal notranslate"><span class="pre">(d</span> <span class="pre">depth</span> <span class="pre">/</span> <span class="pre">d</span> <span class="pre">G_x,</span> <span class="pre">d</span> <span class="pre">depth</span> <span class="pre">/</span> <span class="pre">d</span> <span class="pre">G_y)</span></code>. The
+derivative with respect to <code class="docutils literal notranslate"><span class="pre">G_z</span></code> is a change of the vector’s length, not of its
+direction; a tilt of a unit vector leaves it unchanged to first order, so we ignore it.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">per_degree</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">180.</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">d_g</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">{</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">d depth / d G_x</span><span class="s1">'</span><span class="p">:</span> <span class="n">d_g</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="s1">'</span><span class="s1">d depth / d G_y</span><span class="s1">'</span><span class="p">:</span> <span class="n">d_g</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">d depth / d G_z</span><span class="s1">'</span><span class="p">:</span> <span class="n">d_g</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="p">,</span> <span class="s1">'</span><span class="s1">depth change per degree of tilt (m)</span><span class="s1">'</span><span class="p">:</span> <span class="n">per_degree</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="s1">shale (top)</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">sandstone (base)</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>d depth / d G_x</th>
+      <th>d depth / d G_y</th>
+      <th>d depth / d G_z</th>
+      <th>depth change per degree of tilt (m)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>shale (top)</th>
+      <td>13.872</td>
+      <td>32.847</td>
+      <td>-1.478</td>
+      <td>0.622</td>
+    </tr>
+    <tr>
+      <th>sandstone (base)</th>
+      <td>6.510</td>
+      <td>9.392</td>
+      <td>1.478</td>
+      <td>0.199</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>This holds for vertical orientations only; the page does not check other dips.</p>
+</section>
+<section id="uncertainty-of-each-input">
+<h2>Uncertainty of each input<a class="headerlink" href="#uncertainty-of-each-input" title="Link to this heading">#</a></h2>
+<p>The standard deviations below are assumptions, not measurements. Points on the top (T)
+are assumed well located; points on the base (B) were picked from a seismic-like
+image and are assumed poor. All errors are independent and normal. A tilt acts in a
+random direction.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">SIGMA</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="w">
+</span>    <span class="n">top_xy_m</span><span class="o">=</span><span class="mf">5.</span><span class="p">,</span> <span class="n">top_z_m</span><span class="o">=</span><span class="mf">2.</span><span class="p">,</span> <span class="n">base_xy_m</span><span class="o">=</span><span class="mf">25.</span><span class="p">,</span> <span class="n">base_z_m</span><span class="o">=</span><span class="mf">15.</span><span class="p">,</span> <span class="n">tilt_deg</span><span class="o">=</span><span class="mf">5.</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">SIGMA</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'</span><span class="s1">assumed standard deviation</span><span class="s1">'</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>assumed standard deviation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>top_xy_m</th>
+      <td>5.0</td>
+    </tr>
+    <tr>
+      <th>top_z_m</th>
+      <td>2.0</td>
+    </tr>
+    <tr>
+      <th>base_xy_m</th>
+      <td>25.0</td>
+    </tr>
+    <tr>
+      <th>base_z_m</th>
+      <td>15.0</td>
+    </tr>
+    <tr>
+      <th>tilt_deg</th>
+      <td>5.0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>For a point, the contribution is
+<code class="docutils literal notranslate"><span class="pre">sqrt((d/dx</span> <span class="pre">*</span> <span class="pre">sigma_xy)**2</span> <span class="pre">+</span> <span class="pre">(d/dy</span> <span class="pre">*</span> <span class="pre">sigma_xy)**2</span> <span class="pre">+</span> <span class="pre">(d/dz</span> <span class="pre">*</span> <span class="pre">sigma_z)**2)</span></code>; for an
+orientation, the change per degree times <code class="docutils literal notranslate"><span class="pre">tilt_deg</span> <span class="pre">/</span> <span class="pre">sqrt(2)</span></code>. A tilt of <code class="docutils literal notranslate"><span class="pre">tilt_deg</span></code>
+in a random direction puts, on average, only <code class="docutils literal notranslate"><span class="pre">tilt_deg</span> <span class="pre">/</span> <span class="pre">sqrt(2)</span></code> along the direction
+the depth is most sensitive to; the other half of the variance goes into the direction
+it does not respond to. The table ranks the 16 inputs by their share of the variance
+of the depth.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">point_rows</span><span class="p">(</span><span class="n">sigma</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;One row per surface point: gradient, assumed sigma and contribution.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">label</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">LABELS</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">kind</span> <span class="o">=</span> <span class="s1">'</span><span class="s1">top</span><span class="s1">'</span> <span class="k">if</span> <span class="n">label</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'</span><span class="s1">T</span><span class="s1">'</span><span class="p">)</span> <span class="k">else</span> <span class="s1">'</span><span class="s1">base</span><span class="s1">'</span><span class="w">
+</span>        <span class="n">s_xy</span><span class="p">,</span> <span class="n">s_z</span> <span class="o">=</span> <span class="n">sigma</span><span class="p">[</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s1">_xy_m</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">sigma</span><span class="p">[</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s1">_z_m</span><span class="s1">'</span><span class="p">]</span><span class="w">
+</span>        <span class="n">contribution</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="p">(</span><span class="p">(</span><span class="n">d_sp</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span> <span class="o">*</span> <span class="n">s_xy</span><span class="p">)</span> <span class="o">*</span><span class="o">*</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="w">
+</span>            <span class="n">d_sp</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">*</span> <span class="n">s_z</span><span class="p">)</span> <span class="o">*</span><span class="o">*</span> <span class="mi">2</span><span class="p">)</span><span class="w">
+</span>        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s1"> point</span><span class="s1">'</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">d_sp</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="p">)</span><span class="p">,</span> <span class="s1">'</span><span class="s1">m per m</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>                     <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">s_xy</span><span class="si">:</span><span class="s1">g</span><span class="si">}</span><span class="s1"> m xy, </span><span class="si">{</span><span class="n">s_z</span><span class="si">:</span><span class="s1">g</span><span class="si">}</span><span class="s1"> m z</span><span class="s1">'</span><span class="p">,</span> <span class="n">contribution</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">rows</span><span class="w">
+</span></pre></div></div>
+<p>The two orientations get rows of the same form, with the change per degree of tilt as
+their gradient.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">orientation_rows</span><span class="p">(</span><span class="n">sigma</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;One row per orientation.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">change</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="p">(</span><span class="s1">'</span><span class="s1">orientation shale</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">orientation sandstone</span><span class="s1">'</span><span class="p">)</span><span class="p">,</span> <span class="n">per_degree</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s1">'</span><span class="s1">orientation</span><span class="s1">'</span><span class="p">,</span> <span class="n">change</span><span class="p">,</span> <span class="s1">'</span><span class="s1">m per degree</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>                     <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">sigma</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">tilt_deg</span><span class="s2">&quot;</span><span class="p">]</span><span class="si">:</span><span class="s1">g</span><span class="si">}</span><span class="s1"> deg</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>                     <span class="n">change</span> <span class="o">*</span> <span class="n">sigma</span><span class="p">[</span><span class="s1">'</span><span class="s1">tilt_deg</span><span class="s1">'</span><span class="p">]</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">rows</span><span class="w">
+</span></pre></div></div>
+<p>Together they make the ranking. The variances of independent inputs add, so the root
+of the sum of squares is the standard deviation of the depth.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">ranking</span><span class="p">(</span><span class="n">sigma</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Inputs ranked by the first-order variance of the depth at W they contribute.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'</span><span class="s1">input</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">type</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">gradient</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">unit</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">sigma</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">contribution (m)</span><span class="s1">'</span><span class="p">]</span><span class="w">
+</span>    <span class="n">table</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">point_rows</span><span class="p">(</span><span class="n">sigma</span><span class="p">)</span> <span class="o">+</span> <span class="n">orientation_rows</span><span class="p">(</span><span class="n">sigma</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                         <span class="n">columns</span><span class="o">=</span><span class="n">columns</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'</span><span class="s1">input</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>    <span class="n">variance</span> <span class="o">=</span> <span class="n">table</span><span class="p">[</span><span class="s1">'</span><span class="s1">contribution (m)</span><span class="s1">'</span><span class="p">]</span> <span class="o">*</span><span class="o">*</span> <span class="mi">2</span><span class="w">
+</span>    <span class="n">table</span><span class="p">[</span><span class="s1">'</span><span class="s1">share</span><span class="s1">'</span><span class="p">]</span> <span class="o">=</span> <span class="n">variance</span> <span class="o">/</span> <span class="n">variance</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">table</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">'</span><span class="s1">share</span><span class="s1">'</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="n">ranked</span> <span class="o">=</span> <span class="n">ranking</span><span class="p">(</span><span class="n">SIGMA</span><span class="p">)</span><span class="w">
+</span><span class="n">linear_std</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="p">(</span><span class="n">ranked</span><span class="p">[</span><span class="s1">'</span><span class="s1">contribution (m)</span><span class="s1">'</span><span class="p">]</span> <span class="o">*</span><span class="o">*</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="s1">linearised standard deviation of the depth at W: </span><span class="si">{</span><span class="n">linear_std</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> m</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ranked</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>linearised standard deviation of the depth at W: 4.14 m
+</pre></div>
+</div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>type</th>
+      <th>gradient</th>
+      <th>unit</th>
+      <th>sigma</th>
+      <th>contribution (m)</th>
+      <th>share</th>
+    </tr>
+    <tr>
+      <th>input</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>B3</th>
+      <td>base point</td>
+      <td>0.133</td>
+      <td>m per m</td>
+      <td>25 m xy, 15 m z</td>
+      <td>2.237</td>
+      <td>0.292</td>
+    </tr>
+    <tr>
+      <th>orientation shale</th>
+      <td>orientation</td>
+      <td>0.622</td>
+      <td>m per degree</td>
+      <td>5 deg</td>
+      <td>2.200</td>
+      <td>0.283</td>
+    </tr>
+    <tr>
+      <th>B1</th>
+      <td>base point</td>
+      <td>0.139</td>
+      <td>m per m</td>
+      <td>25 m xy, 15 m z</td>
+      <td>2.080</td>
+      <td>0.253</td>
+    </tr>
+    <tr>
+      <th>T6</th>
+      <td>top point</td>
+      <td>0.542</td>
+      <td>m per m</td>
+      <td>5 m xy, 2 m z</td>
+      <td>1.281</td>
+      <td>0.096</td>
+    </tr>
+    <tr>
+      <th>T1</th>
+      <td>top point</td>
+      <td>0.374</td>
+      <td>m per m</td>
+      <td>5 m xy, 2 m z</td>
+      <td>0.781</td>
+      <td>0.036</td>
+    </tr>
+    <tr>
+      <th>orientation sandstone</th>
+      <td>orientation</td>
+      <td>0.199</td>
+      <td>m per degree</td>
+      <td>5 deg</td>
+      <td>0.705</td>
+      <td>0.029</td>
+    </tr>
+    <tr>
+      <th>B0</th>
+      <td>base point</td>
+      <td>0.015</td>
+      <td>m per m</td>
+      <td>25 m xy, 15 m z</td>
+      <td>0.232</td>
+      <td>0.003</td>
+    </tr>
+    <tr>
+      <th>T0</th>
+      <td>top point</td>
+      <td>0.063</td>
+      <td>m per m</td>
+      <td>5 m xy, 2 m z</td>
+      <td>0.190</td>
+      <td>0.002</td>
+    </tr>
+    <tr>
+      <th>T2</th>
+      <td>top point</td>
+      <td>0.065</td>
+      <td>m per m</td>
+      <td>5 m xy, 2 m z</td>
+      <td>0.189</td>
+      <td>0.002</td>
+    </tr>
+    <tr>
+      <th>T7</th>
+      <td>top point</td>
+      <td>0.075</td>
+      <td>m per m</td>
+      <td>5 m xy, 2 m z</td>
+      <td>0.177</td>
+      <td>0.002</td>
+    </tr>
+    <tr>
+      <th>B2</th>
+      <td>base point</td>
+      <td>0.010</td>
+      <td>m per m</td>
+      <td>25 m xy, 15 m z</td>
+      <td>0.157</td>
+      <td>0.001</td>
+    </tr>
+    <tr>
+      <th>B4</th>
+      <td>base point</td>
+      <td>0.007</td>
+      <td>m per m</td>
+      <td>25 m xy, 15 m z</td>
+      <td>0.110</td>
+      <td>0.001</td>
+    </tr>
+    <tr>
+      <th>T5</th>
+      <td>top point</td>
+      <td>0.028</td>
+      <td>m per m</td>
+      <td>5 m xy, 2 m z</td>
+      <td>0.069</td>
+      <td>0.000</td>
+    </tr>
+    <tr>
+      <th>B5</th>
+      <td>base point</td>
+      <td>0.002</td>
+      <td>m per m</td>
+      <td>25 m xy, 15 m z</td>
+      <td>0.029</td>
+      <td>0.000</td>
+    </tr>
+    <tr>
+      <th>T4</th>
+      <td>top point</td>
+      <td>0.009</td>
+      <td>m per m</td>
+      <td>5 m xy, 2 m z</td>
+      <td>0.020</td>
+      <td>0.000</td>
+    </tr>
+    <tr>
+      <th>T3</th>
+      <td>top point</td>
+      <td>0.007</td>
+      <td>m per m</td>
+      <td>5 m xy, 2 m z</td>
+      <td>0.016</td>
+      <td>0.000</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The shares of the variance, by input and by type of input.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">colors</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'</span><span class="s1">top point</span><span class="s1">'</span><span class="p">:</span> <span class="s1">'</span><span class="s1">#9aa5b1</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">base point</span><span class="s1">'</span><span class="p">:</span> <span class="s1">'</span><span class="s1">#e9c46a</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">orientation</span><span class="s1">'</span><span class="p">:</span> <span class="s1">'</span><span class="s1">#d1495b</span><span class="s1">'</span><span class="p">}</span><span class="w">
+</span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plot</span> <span class="o">=</span> <span class="n">ranked</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="p">:</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">barh</span><span class="p">(</span><span class="n">plot</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">plot</span><span class="p">[</span><span class="s1">'</span><span class="s1">share</span><span class="s1">'</span><span class="p">]</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="n">colors</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">plot</span><span class="p">[</span><span class="s1">'</span><span class="s1">type</span><span class="s1">'</span><span class="p">]</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">share of the variance of the depth at W (</span><span class="s1">%</span><span class="s1">)</span><span class="s1">'</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">input</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>       <span class="n">title</span><span class="o">=</span><span class="sa">f</span><span class="s1">'</span><span class="s1">Which input matters most (linearised std </span><span class="si">{</span><span class="n">linear_std</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> m)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">handles</span> <span class="o">=</span> <span class="p">[</span><span class="n">plt</span><span class="o">.</span><span class="n">Rectangle</span><span class="p">(</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">colors</span><span class="o">.</span><span class="n">values</span><span class="p">(</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="n">_</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">handles</span><span class="p">,</span> <span class="n">colors</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s1">'</span><span class="s1">lower right</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_e05_gradients_and_pytorch_008.png" srcset="../../_images/sphx_glr_e05_gradients_and_pytorch_008.png" alt="Which input matters most (linearised std 4.1 m)" class = "sphx-glr-single-img"/><div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">by_type</span> <span class="o">=</span> <span class="n">ranked</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">'</span><span class="s1">type</span><span class="s1">'</span><span class="p">)</span><span class="p">[</span><span class="s1">'</span><span class="s1">share</span><span class="s1">'</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">mul</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="n">points</span> <span class="o">=</span> <span class="n">ranked</span><span class="p">[</span><span class="n">ranked</span><span class="p">[</span><span class="s1">'</span><span class="s1">unit</span><span class="s1">'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'</span><span class="s1">m per m</span><span class="s1">'</span><span class="p">]</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="s1">point with the largest gradient: </span><span class="si">{</span><span class="n">points</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">gradient</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">idxmax</span><span class="p">(</span><span class="p">)</span><span class="si">}</span><span class="s1">; </span><span class="s1">'</span><span class="w">
+</span>      <span class="sa">f</span><span class="s1">'</span><span class="s1">point with the largest contribution: </span><span class="si">{</span><span class="n">points</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>      <span class="sa">f</span><span class="s1">'</span><span class="s1">share by type of input (%): </span><span class="si">{</span><span class="n">by_type</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>      <span class="n">sep</span><span class="o">=</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>point with the largest gradient: T6; point with the largest contribution: B3
+share by type of input (%): {'base point': 55.0, 'orientation': 31.2, 'top point': 13.8}
+</pre></div>
+</div>
+<p>The largest gradient is not always the largest contributor, because a contribution is
+the gradient times the uncertainty. Among the points, T6 has the largest gradient
+(0.54 m per m), but B3 contributes more (2.2 m against 1.3 m): its gradient is four
+times smaller and its sigma is several times larger. B3, the tilt of the shale
+orientation and B1 come out about equal, at roughly 29 %, 28 % and 25 % of the
+variance, and together they cause about 80 % of it. By type, the base points carry
+about 55 %, the orientations 31 % and the top points 14 %. In this model, the inputs to
+re-measure first are these three. The numbers hold for the sigmas assumed above, not
+for the data of a real project.</p>
+</section>
+<section id="check-with-a-monte-carlo-run">
+<h2>Check with a Monte Carlo run<a class="headerlink" href="#check-with-a-monte-carlo-run" title="Link to this heading">#</a></h2>
+<p>The first-order estimate is linear. To check it, we draw 200 realisations of all inputs
+from the same distributions, compute each with numpy in float64 on the well grid, and
+read the depth. Points move with <code class="docutils literal notranslate"><span class="pre">gp.modify_surface_points</span></code>; the orientations are
+set through their pole-vector components <code class="docutils literal notranslate"><span class="pre">G_x</span></code>, <code class="docutils literal notranslate"><span class="pre">G_y</span></code>, <code class="docutils literal notranslate"><span class="pre">G_z</span></code> in each element’s
+table (the helper <code class="docutils literal notranslate"><span class="pre">set_orientation</span></code> below). A tilt <code class="docutils literal notranslate"><span class="pre">t</span></code> in direction <code class="docutils literal notranslate"><span class="pre">a</span></code> gives the unit vector
+<code class="docutils literal notranslate"><span class="pre">(sin</span> <span class="pre">t</span> <span class="pre">cos</span> <span class="pre">a,</span> <span class="pre">sin</span> <span class="pre">t</span> <span class="pre">sin</span> <span class="pre">a,</span> <span class="pre">cos</span> <span class="pre">t)</span></code>.
+<a class="reference internal" href="../../how_to/questions/f06_monte_carlo_uncertainty.html#sphx-glr-how-to-questions-f06-monte-carlo-uncertainty-py"><span class="std std-ref">Uncertainty by Monte Carlo</span></a> shows the same
+method on a whole model.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span><span class="w">
+</span><span class="n">is_top_pt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">LABELS</span><span class="p">)</span><span class="p">)</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">TOP_XY</span><span class="p">)</span><span class="w">
+</span><span class="n">sigma_xy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">is_top_pt</span><span class="p">,</span> <span class="n">SIGMA</span><span class="p">[</span><span class="s1">'</span><span class="s1">top_xy_m</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">SIGMA</span><span class="p">[</span><span class="s1">'</span><span class="s1">base_xy_m</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">sigma_z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">is_top_pt</span><span class="p">,</span> <span class="n">SIGMA</span><span class="p">[</span><span class="s1">'</span><span class="s1">top_z_m</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">SIGMA</span><span class="p">[</span><span class="s1">'</span><span class="s1">base_z_m</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="c1"># shale and sandstone; the third element, the basement, has no orientation</span><span class="w">
+</span><span class="n">elements</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-property reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame.structural_elements" title="gempy.core.data.StructuralFrame.structural_elements"><span class="n">model</span><span class="o">.</span><span class="n">structural_frame</span><span class="o">.</span><span class="n">structural_elements</span></a><span class="p">[</span><span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">set_orientation</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">tilt_deg</span><span class="p">,</span> <span class="n">azimuth</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Set the orientation vector of an element to a tilt from vertical (degrees).&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">tilt_deg</span><span class="p">)</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">component</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">(</span><span class="p">(</span><span class="s1">'</span><span class="s1">G_x</span><span class="s1">'</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">azimuth</span><span class="p">)</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                             <span class="p">(</span><span class="s1">'</span><span class="s1">G_y</span><span class="s1">'</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">azimuth</span><span class="p">)</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="s1">'</span><span class="s1">G_z</span><span class="s1">'</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">element</span><span class="o">.</span><span class="n">orientations</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="n">component</span><span class="p">]</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span><span class="w">
+</span></pre></div></div>
+<p>One realisation moves every point and tilts both orientations.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">draw_inputs</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Write one random draw of all inputs into the model.&quot;&quot;&quot;</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.modify_surface_points.html#gempy.modify_surface_points" title="gempy.modify_surface_points"><span class="n">gp</span><span class="o">.</span><span class="n">modify_surface_points</span></a><span class="p">(</span><span class="w">
+</span>        <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span><span class="w">
+</span>        <span class="n">X</span><span class="o">=</span><span class="n">sp_world</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">LABELS</span><span class="p">)</span><span class="p">)</span> <span class="o">*</span> <span class="n">sigma_xy</span><span class="p">,</span><span class="w">
+</span>        <span class="n">Y</span><span class="o">=</span><span class="n">sp_world</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">LABELS</span><span class="p">)</span><span class="p">)</span> <span class="o">*</span> <span class="n">sigma_xy</span><span class="p">,</span><span class="w">
+</span>        <span class="n">Z</span><span class="o">=</span><span class="n">sp_world</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">LABELS</span><span class="p">)</span><span class="p">)</span> <span class="o">*</span> <span class="n">sigma_z</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="k">for</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralElement.html#gempy.core.data.StructuralElement" title="gempy.core.data.StructuralElement"><span class="n">element_</span></a> <span class="ow">in</span> <span class="n">elements</span><span class="p">:</span><span class="w">
+</span>        <span class="n">set_orientation</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralElement.html#gempy.core.data.StructuralElement" title="gempy.core.data.StructuralElement"><span class="n">element_</span></a><span class="p">,</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">SIGMA</span><span class="p">[</span><span class="s1">'</span><span class="s1">tilt_deg</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                        <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>Each of the 200 draws is computed and its depth at W is read. Afterwards the model
+gets its original inputs back.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">mc_depth</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span><span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">200</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">draw_inputs</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">NUMPY</span></a><span class="p">)</span><span class="w">
+</span>    <span class="n">phi_r</span><span class="p">,</span> <span class="n">values_r</span> <span class="o">=</span> <span class="n">well_field</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="n">mc_depth</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">crossing_z</span><span class="p">(</span><span class="n">phi_r</span><span class="p">,</span> <span class="n">values_r</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">mc_depth</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">mc_depth</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># the inputs go back to their original values</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.modify_surface_points.html#gempy.modify_surface_points" title="gempy.modify_surface_points"><span class="n">gp</span><span class="o">.</span><span class="n">modify_surface_points</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="n">X</span><span class="o">=</span><span class="n">sp_world</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">Y</span><span class="o">=</span><span class="n">sp_world</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="p">,</span> <span class="n">Z</span><span class="o">=</span><span class="n">sp_world</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralElement.html#gempy.core.data.StructuralElement" title="gempy.core.data.StructuralElement"><span class="n">element_</span></a> <span class="ow">in</span> <span class="n">elements</span><span class="p">:</span><span class="w">
+</span>    <span class="n">set_orientation</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralElement.html#gempy.core.data.StructuralElement" title="gempy.core.data.StructuralElement"><span class="n">element_</span></a><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="p">{</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">linearised std (m)</span><span class="s1">'</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">linear_std</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">Monte Carlo std (m)</span><span class="s1">'</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">mc_depth</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="p">)</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">Monte Carlo mean minus original depth (m)</span><span class="s1">'</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="w">
+</span>        <span class="n">mc_depth</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="p">)</span> <span class="o">-</span> <span class="n">well_depth</span><span class="p">)</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">realisations</span><span class="s1">'</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">mc_depth</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'</span><span class="s1">depth at W</span><span class="s1">'</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>depth at W</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>linearised std (m)</th>
+      <td>4.14</td>
+    </tr>
+    <tr>
+      <th>Monte Carlo std (m)</th>
+      <td>4.17</td>
+    </tr>
+    <tr>
+      <th>Monte Carlo mean minus original depth (m)</th>
+      <td>-0.37</td>
+    </tr>
+    <tr>
+      <th>realisations</th>
+      <td>200.00</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The histogram of the 200 depths with the normal curve of the linear estimate.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">mc_depth</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">density</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">#9aa5b1</span><span class="s1">'</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s1">'</span><span class="s1">k</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>        <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">Monte Carlo (float64)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">mc_depth</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">mc_depth</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">.5</span> <span class="o">*</span> <span class="p">(</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">well_depth</span><span class="p">)</span> <span class="o">/</span> <span class="n">linear_std</span><span class="p">)</span> <span class="o">*</span><span class="o">*</span> <span class="mi">2</span><span class="p">)</span><span class="w">
+</span>        <span class="o">/</span> <span class="p">(</span><span class="n">linear_std</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span><span class="p">)</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">#d1495b</span><span class="s1">'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="w">
+</span>        <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">linear estimate (float32 gradients)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">well_depth</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">k</span><span class="s1">'</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">'</span><span class="s1">--</span><span class="s1">'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">original depth</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">top of sandstone at W (m)</span><span class="s1">'</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">density (1/m)</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>       <span class="n">title</span><span class="o">=</span><span class="s1">'</span><span class="s1">Depth at W under input uncertainty</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">_</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s1">'</span><span class="s1">upper left</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_e05_gradients_and_pytorch_009.png" srcset="../../_images/sphx_glr_e05_gradients_and_pytorch_009.png" alt="Depth at W under input uncertainty" class = "sphx-glr-single-img"/><p>The linear estimate and the Monte Carlo run give 4.1 m and 4.2 m, which agree within
+the sampling error of about 5 % that 200 realisations leave in the Monte Carlo standard
+deviation. The Monte Carlo mean depth differs from the original depth by a small
+fraction of the 4 m spread, so the response is close to linear. Both halves use the same error model, a tilt of 5 degrees in a random
+direction. The gradients are float32 and taken at the original inputs, and the Monte
+Carlo run is float64, so no exact agreement is claimed. The ranking is what matters here.</p>
+<p>The linear estimate fails when the sigmas are large against the wavelength of the fold,
+because the gradients change over the range of the inputs, or when a contact lies near
+the end of the well: if a perturbed contact leaves the 0 to -600 m well, no crossing
+is found and <code class="docutils literal notranslate"><span class="pre">crossing_z</span></code> raises an <code class="docutils literal notranslate"><span class="pre">IndexError</span></code>. Larger sigmas make this more likely.</p>
+<p>Gravity is different. With the PyTorch backend the gradients of <code class="docutils literal notranslate"><span class="pre">sol.gravity</span></code> exist
+with respect to the densities only: the voxel ids pass through a rounding that
+blocks the gradient, and <code class="docutils literal notranslate"><span class="pre">torch.autograd.grad(...,</span> <span class="pre">allow_unused=True)</span></code> returns
+<code class="docutils literal notranslate"><span class="pre">None</span></code> for the surface points. The sensitivity of the gravity to geometry needs forward
+runs of perturbed geometries; <a class="reference internal" href="../../how_to/questions/d04_gravity_profile.html#sphx-glr-how-to-questions-d04-gravity-profile-py"><span class="std std-ref">Testing an Interpretation Against a Gravity Profile</span></a>
+compares two interpretations this way.</p>
+</section>
 <section id="leaving-gempy-as-we-found-it">
 <h2>Leaving GemPy as we found it<a class="headerlink" href="#leaving-gempy-as-we-found-it" title="Link to this heading">#</a></h2>
 <p>The PyTorch backend changes global state: the engine backend, the torch grad mode and
@@ -1610,11 +2192,18 @@ some functions of the <code class="docutils literal notranslate"><span class="pr
 <li><p>The contact depth comes from linear interpolation of the field between 2 m samples.</p></li>
 <li><p>PyTorch in float32 for gradients; numpy in float64 for figures and checks.</p></li>
 <li><p>Gradient descent moves one point in z, with learning rate 1 for 6 steps.</p></li>
+<li><p>Assumed standard deviations for the ranking: top points 5 m in x and y and 2 m in z;
+base points 25 m in x and y and 15 m in z; both orientations 5 degrees of tilt. They
+are invented for the example. The Monte Carlo check draws 200 realisations with a
+fixed seed.</p></li>
 </ul>
 </section>
 <section id="with-real-data">
 <h2>With real data<a class="headerlink" href="#with-real-data" title="Link to this heading">#</a></h2>
 <ul class="simple">
+<li><p>The sigmas come from the data: a measurement error of a compass, the positional error of
+a pick on a map or section. Correlated errors, such as one wrong velocity model
+shifting every pick, break the independence assumed in the ranking.</p></li>
 <li><p>Many wells and many points call for an optimizer such as <code class="docutils literal notranslate"><span class="pre">torch.optim.Adam</span></code> and a
 misfit summed over wells. Move several points, or orientations, together.</p></li>
 <li><p>A good fit to a few wells is not a unique model. Bayesian inference gives the spread
@@ -1624,12 +2213,16 @@ of models that fit; it is the subject of
 solution, in the warm start of the solver. This page’s model has no faults.</p></li>
 <li><p>Gradients are local. Large moves change which points matter; recompute them.</p></li>
 </ul>
+<p>For the same kind of uncertainty by sampling instead of gradients, see
+<a class="reference internal" href="../../how_to/questions/g07_fault_crossing_probability.html#sphx-glr-how-to-questions-g07-fault-crossing-probability-py"><span class="std std-ref">Will the Well Cross the Fault?</span></a>.</p>
 </section>
 <section id="exercises">
 <h2>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>Move the two most sensitive points together. Does the descent need fewer steps?</p></li>
 <li><p>Differentiate the thickness of the sandstone at W. Which base points matter?</p></li>
+<li><p>Make the B points as precise as the T points. Which input leads now?</p></li>
+<li><p>Multiply all sigmas by 4. Does the Monte Carlo std still follow the linear estimate?</p></li>
 </ul>
 </section>
 <section id="built-with">
@@ -1722,7 +2315,7 @@ differ, and the imported one is the code that ran.</p>
 </div>
 </div>
 <br />
-<br /><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 2.763 seconds)</p>
+<br /><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 3.832 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-tutorials-c-advanced-e05-gradients-and-pytorch-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/d590dcb9784a75fdbd53961d9b9fec4f/e05_gradients_and_pytorch.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">e05_gradients_and_pytorch.ipynb</span></code></a></p>
@@ -1762,7 +2355,7 @@ differ, and the imported one is the code that ran.</p>
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Finite faults</p>
+        <p class="prev-next-title">Finite Faults</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1791,6 +2384,9 @@ differ, and the imported one is the code that ran.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#depth-of-the-contact-at-the-well">Depth of the contact at the well</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sensitivity-of-the-depth-to-every-input-point">Sensitivity of the depth to every input point</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#moving-one-point-to-match-the-well">Moving one point to match the well</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-input-matters-most">Which input matters most</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#uncertainty-of-each-input">Uncertainty of each input</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#check-with-a-monte-carlo-run">Check with a Monte Carlo run</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#leaving-gempy-as-we-found-it">Leaving GemPy as we found it</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choices-made-here">Choices made here</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#with-real-data">With real data</a></li>
@@ -1846,9 +2442,9 @@ differ, and the imported one is the code that ran.</p>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">

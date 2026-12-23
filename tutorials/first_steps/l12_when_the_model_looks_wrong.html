@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>When the Model Looks Wrong &#8212; GemPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../_static/styles/theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=241c9195" />
+  
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=bbd35c604f57c52de8e4"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4">
+
+    <script src="../../_static/documentation_options.js?v=a1254998"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'tutorials/first_steps/l12_when_the_model_looks_wrong';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/gempy.js?v=f15e78af"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Interpolation Settings You Can See" href="m13_interpolation_settings.html" />
+    <link rel="prev" title="Topography from a DEM File" href="k11_topography_from_dem.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.2.0a1.dev11+g9c0f4e665.d20261026" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../_static/gempy.png" class="logo__image only-light" alt="GemPy - Home"/>
+    <img src="../../_static/gempy_dark.png" class="logo__image only-dark pst-js-only" alt="GemPy - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how_to/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how_to/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../a_getting_started/index.html">Video tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_1.html">Video 1: Modeling Step by Step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_2_faults.html">Video 2: Faults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_3_onlap.html">Video 3: Onlap Relations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">First steps</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="a00_how_gempy_works.html">How GemPy Works, in Pictures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="a01_first_model.html">Your First Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="b02_points_and_orientations.html">Surface Points and Orientations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c03_stacking_layers.html">Stacking Layers: Order and Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="d04_how_groups_meet.html">How Groups Meet: Erode, Onlap and Basement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="e05_adding_a_fault.html">Adding a Fault</a></li>
+<li class="toctree-l2"><a class="reference internal" href="f06_several_faults.html">Several Faults: Which Cuts Which</a></li>
+<li class="toctree-l2"><a class="reference internal" href="g07_your_own_data.html">Your Own Data from a Spreadsheet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="h08_coordinates_and_extent.html">Real-World Coordinates and the Model Extent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="i09_looking_at_results.html">Looking at Results: Sections, Maps and 3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j10_numbers_out.html">Getting Numbers Out</a></li>
+<li class="toctree-l2"><a class="reference internal" href="k11_topography_from_dem.html">Topography from a DEM File</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">When the Model Looks Wrong</a></li>
+<li class="toctree-l2"><a class="reference internal" href="m13_interpolation_settings.html">Interpolation Settings You Can See</a></li>
+<li class="toctree-l2"><a class="reference internal" href="n14_editing_a_model.html">Editing a Model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../b_fundamentals/index.html">Fundamentals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/a01_basics.html">Basics: Data Classes and Modeling API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/b02_cross_section.html">Building a Model from Scratch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/c03_grids.html">Grids: Where GemPy Evaluates a Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/d04_2d_visualization.html">2D Visualization: Sections and Custom Plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/e05_3d_visualization.html">3D Visualization: Interactive Model and Custom Plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/f06_save_load.html">Saving and Loading GemPy Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/g06_micro_points_step_by_step.html">Micro Points, Step by Step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/g07_micro_anisotropy.html">Micro-Anisotropic Surfaces</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../d_meshing/index.html">Meshes from GemPy models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/a01_octrees.html">Octrees: how GemPy evaluates a model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/b02_surface_meshes.html">Surface meshes by dual contouring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/c03_watertight_and_joint_meshes.html">Watertight and joint meshes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/d04_tetrahedral_volume_meshes.html">Tetrahedral volume meshes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/e05_volumes_and_tonnage.html">Volumes and tonnage</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../e_geological_space/index.html">Geological space and local anisotropy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../e_geological_space/a01_geological_metric.html">The geological metric</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../e_geological_space/b02_local_anisotropy_maps.html">Local anisotropy maps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../e_geological_space/c03_embeddings_and_tetrahedra.html">Embeddings and tetrahedra</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../f_interpolation/index.html">Interpolating properties</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../f_interpolation/a01_kriging.html">Populating a Structural Model with Properties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../f_interpolation/b02_gaussian_simulation.html">Gaussian simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../f_interpolation/c03_conditional_simulation.html">Conditional simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../f_interpolation/d04_facies.html">Facies</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../g_resource_estimation/index.html">Resource estimation and reporting</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/a00_series_overview.html">0. The series at a glance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/a01_drillhole_data.html">1. Drillhole data: what the Competent Person receives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/b02_domains_and_block_model.html">2. Domains and the block model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/c03_compositing_capping_declustering.html">3. Compositing, capping and declustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/d04_spatial_continuity.html">4. Spatial continuity on geological coordinates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/e05_estimation.html">5. Estimation on geological coordinates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/f06_validation.html">6. Validating the estimate against the composites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/g07_simulation.html">7. Simulation and uncertainty</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/h08_geological_uncertainty.html">8. Geological uncertainty</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/i09_confidence_indicators.html">9. Confidence indicators and drill spacing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/j10_classification.html">10. Classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/k11_economic_extraction.html">11. Economic extraction: cut-off and constraining shell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/l12_extrapolation.html">12. Extrapolation of Inferred material</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/m13_statement_and_run_record.html">13. The statement and the run record</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/n14_industrial_minerals.html">14. Industrial minerals: two products from quality specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/o15_3d_resource_model.html">15. The resource model in 3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/p16_anisotropy_and_the_estimate.html">16. Anisotropy and the estimate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/q17_resource_report.html">17. The resource report</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../c_advanced/index.html">Advanced</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/a01_centered_grids.html">Centered Grids for Geophysics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/b02_gravity.html">Forward Gravity Modeling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/d04_topology.html">Analyzing Geomodel Topology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/e05_gradients_and_pytorch.html">Gradients with the PyTorch Backend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/f06_finite_faults.html">Finite Faults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/g07_field_queries.html">Querying Fields Without a New Solve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/h08_subsurface_io.html">Data Exchange with subsurface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/i09_meshes_to_modflow.html">From a GemPy Model to a MODFLOW 6 Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/j10_export_to_moose.html">Exporting a Model to MOOSE</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Tutorials</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">First steps</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">When the Model Looks Wrong</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-tutorials-first-steps-l12-when-the-model-looks-wrong-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="when-the-model-looks-wrong">
+<span id="sphx-glr-tutorials-first-steps-l12-when-the-model-looks-wrong-py"></span><h1>When the Model Looks Wrong<a class="headerlink" href="#when-the-model-looks-wrong" title="Link to this heading">#</a></h1>
+<p>A symptom, its usual cause and the fix, each reproduced on a tiny model</p>
+<p>A model that computes without an error can still look wrong. This page goes through
+the most common symptoms. For each one, a small model reproduces it, a short section
+names the cause, and a second figure shows the fixed model. The last section covers
+the errors GemPy raises when you call <code class="docutils literal notranslate"><span class="pre">compute_model</span></code>.</p>
+<p>All models here are small 3D models (a 100 x 100 x 100 box) with inline data, all at
+y = 50. Each figure shows the vertical section at y = 50, so the data are visible in it. Terms used below (<em>surface
+points</em>, <em>orientations</em>, <em>structural groups</em>) are defined in <a class="reference internal" href="../../guides/glossary.html"><span class="doc">Glossary</span></a>.
+Structural groups are called <em>series</em> or <em>stacks</em> in older pages and in API names such
+as <code class="docutils literal notranslate"><span class="pre">map_stack_to_surfaces</span></code>. The first group in the list is the youngest.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When a symptom survives everything below, the cause may be numerical rather than
+geological. See <a class="reference internal" href="../../numerical_robustness.html"><span class="doc">Numerical robustness</span></a> for those.</p>
+</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">gempy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gp</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">gempy_viewer</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gpv</span><span class="w">
+</span></pre></div></div>
+<section id="the-reference-a-working-model">
+<h2>The reference: a working model<a class="headerlink" href="#the-reference-a-working-model" title="Link to this heading">#</a></h2>
+<p>A small helper, hidden on this page, builds every model below with public calls.
+It creates the model with <code class="docutils literal notranslate"><span class="pre">gp.create_geomodel</span></code> (extent 0 to 100 in each
+direction, refinement 5), places all data at y = 50, maps the groups with
+<code class="docutils literal notranslate"><span class="pre">gp.map_stack_to_surfaces</span></code> and calls <code class="docutils literal notranslate"><span class="pre">gp.set_is_fault</span></code> for the groups named in
+<code class="docutils literal notranslate"><span class="pre">faults</span></code>. Points are given as <code class="docutils literal notranslate"><span class="pre">{surface:</span> <span class="pre">[(x,</span> <span class="pre">z),</span> <span class="pre">...]}</span></code>, orientations as
+<code class="docutils literal notranslate"><span class="pre">(surface,</span> <span class="pre">x,</span> <span class="pre">z,</span> <span class="pre">gradient_x,</span> <span class="pre">gradient_z)</span></code> and groups as a dictionary, youngest
+group first. To build a model step by step with the public API, see
+<a class="reference internal" href="../b_fundamentals/a01_basics.html#sphx-glr-tutorials-b-fundamentals-a01-basics-py"><span class="std std-ref">Basics: Data Classes and Modeling API</span></a>.</p>
+<p>GemPy computes a <em>scalar field</em>, a number at every point of the box. Each surface is
+the line where this number takes one value, and the number grows towards younger
+rock.</p>
+<p>Every case below starts from this one. Two surfaces, <code class="docutils literal notranslate"><span class="pre">Sandstone</span></code> at z = 70 and
+<code class="docutils literal notranslate"><span class="pre">Shale</span></code> at z = 40, with three surface points each. A surface marks the <em>bottom</em>
+of the unit that carries its name, so <code class="docutils literal notranslate"><span class="pre">Sandstone</span></code> is the unit above z = 70. Below
+<code class="docutils literal notranslate"><span class="pre">Shale</span></code> is the <code class="docutils literal notranslate"><span class="pre">basement</span></code>, which GemPy adds itself. One orientation says which
+way the layers face: a gradient pointing up, <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">1)</span></code> in x and z, means that
+the scalar field grows upwards, towards the younger rock.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">points</span> <span class="o">=</span> <span class="p">{</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">70</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">70</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="mi">70</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">Shale</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span><span class="n">orientations</span> <span class="o">=</span> <span class="p">[</span><span class="p">(</span><span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">]</span>   <span class="c1"># name, x, z, gradient x, gradient z</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a> <span class="o">=</span> <span class="n">make_model</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">orientations</span><span class="p">,</span> <span class="p">{</span><span class="s1">'</span><span class="s1">Strat</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Shale</span><span class="s1">'</span><span class="p">)</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<b>Solutions:</b> 5 Octree Levels, 2 DualContouringMeshes
+</div>
+<br />
+<br /><div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s1">'</span><span class="s1">y</span><span class="s1">'</span><span class="p">,</span> <span class="n">cell_number</span><span class="o">=</span><span class="s1">'</span><span class="s1">mid</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_l12_when_the_model_looks_wrong_001.png" srcset="../../_images/sphx_glr_l12_when_the_model_looks_wrong_001.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f54117f50&gt;
+</pre></div>
+</div>
+</section>
+<section id="symptom-1-a-unit-is-missing">
+<h2>Symptom 1: a unit is missing<a class="headerlink" href="#symptom-1-a-unit-is-missing" title="Link to this heading">#</a></h2>
+<p>Here <code class="docutils literal notranslate"><span class="pre">Sandstone</span></code> has been put in its own group, and that group is listed
+<em>after</em> the group holding <code class="docutils literal notranslate"><span class="pre">Shale</span></code>. The order of groups is the order of age,
+youngest first, and a group erodes everything below it in the list. The
+<code class="docutils literal notranslate"><span class="pre">Shale</span></code> group is now the youngest and cuts away the <code class="docutils literal notranslate"><span class="pre">Sandstone</span></code>. Its points
+are still in the plot, but no cells carry its colour.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a> <span class="o">=</span> <span class="n">make_model</span><span class="p">(</span><span class="w">
+</span>    <span class="n">points</span><span class="p">,</span><span class="w">
+</span>    <span class="p">[</span><span class="p">(</span><span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="s1">'</span><span class="s1">Shale</span><span class="s1">'</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="p">{</span><span class="s1">'</span><span class="s1">Shale_group</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'</span><span class="s1">Shale</span><span class="s1">'</span><span class="p">,</span><span class="p">)</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Sandstone_group</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">,</span><span class="p">)</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<b>Solutions:</b> 5 Octree Levels, 2 DualContouringMeshes
+</div>
+<br />
+<br /><div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s1">'</span><span class="s1">y</span><span class="s1">'</span><span class="p">,</span> <span class="n">cell_number</span><span class="o">=</span><span class="s1">'</span><span class="s1">mid</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_l12_when_the_model_looks_wrong_002.png" srcset="../../_images/sphx_glr_l12_when_the_model_looks_wrong_002.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1ffdfedd50&gt;
+</pre></div>
+</div>
+<p><strong>Cause.</strong> A group erodes the groups after it in the list. A unit that sits above
+another one in the field must be in a group that comes earlier, or in the same
+group.</p>
+<p><strong>Fix.</strong> Put the younger group first, or put both surfaces in one group. Both
+groups need an orientation, as they do here.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a> <span class="o">=</span> <span class="n">make_model</span><span class="p">(</span><span class="w">
+</span>    <span class="n">points</span><span class="p">,</span><span class="w">
+</span>    <span class="p">[</span><span class="p">(</span><span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="s1">'</span><span class="s1">Shale</span><span class="s1">'</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="p">{</span><span class="s1">'</span><span class="s1">Sandstone_group</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">,</span><span class="p">)</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Shale_group</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'</span><span class="s1">Shale</span><span class="s1">'</span><span class="p">,</span><span class="p">)</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<b>Solutions:</b> 5 Octree Levels, 2 DualContouringMeshes
+</div>
+<br />
+<br /><div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s1">'</span><span class="s1">y</span><span class="s1">'</span><span class="p">,</span> <span class="n">cell_number</span><span class="o">=</span><span class="s1">'</span><span class="s1">mid</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_l12_when_the_model_looks_wrong_003.png" srcset="../../_images/sphx_glr_l12_when_the_model_looks_wrong_003.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f549b7a50&gt;
+</pre></div>
+</div>
+<p>Inside one group the order in the mapping does not matter in this model. After
+computing, GemPy sorts the surfaces of a group by the value of the scalar field at
+their points, so listing
+<code class="docutils literal notranslate"><span class="pre">('Shale',</span> <span class="pre">'Sandstone')</span></code> gives the same result as the reference model.</p>
+<p>A related mistake is to give points the wrong surface name, for example by
+swapping the names of two surfaces when reading a table. The surface then
+follows the wrong points, and a unit can end up in the wrong place.
+Plot the input data on its own and check which colour each point has:
+<code class="docutils literal notranslate"><span class="pre">gpv.plot_2d(model,</span> <span class="pre">show_lith=False)</span></code>.</p>
+</section>
+<section id="symptom-2-the-layers-are-upside-down">
+<h2>Symptom 2: the layers are upside down<a class="headerlink" href="#symptom-2-the-layers-are-upside-down" title="Link to this heading">#</a></h2>
+<p>An orientation is a gradient vector: it points towards higher values of the
+scalar field, which is the younger side of the surface. Give it the opposite sign
+(the polarity) and the field is inverted. In the figure the <code class="docutils literal notranslate"><span class="pre">basement</span></code> now sits
+on top and each unit lies <em>below</em> its own surface instead of above it: <code class="docutils literal notranslate"><span class="pre">Sandstone</span></code>
+fills the old <code class="docutils literal notranslate"><span class="pre">Shale</span></code> band and <code class="docutils literal notranslate"><span class="pre">Shale</span></code> fills everything below z = 40, although
+every surface point is where it was. The legend lists <code class="docutils literal notranslate"><span class="pre">Shale</span></code> first because, after
+computing, GemPy re-sorts the surfaces of a group by their scalar-field value.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a> <span class="o">=</span> <span class="n">make_model</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="p">[</span><span class="p">(</span><span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                   <span class="p">{</span><span class="s1">'</span><span class="s1">Strat</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Shale</span><span class="s1">'</span><span class="p">)</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<b>Solutions:</b> 5 Octree Levels, 2 DualContouringMeshes
+</div>
+<br />
+<br /><div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s1">'</span><span class="s1">y</span><span class="s1">'</span><span class="p">,</span> <span class="n">cell_number</span><span class="o">=</span><span class="s1">'</span><span class="s1">mid</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_l12_when_the_model_looks_wrong_004.png" srcset="../../_images/sphx_glr_l12_when_the_model_looks_wrong_004.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f54353850&gt;
+</pre></div>
+</div>
+<p><strong>Cause.</strong> The gradient of the orientation points down, so the younger rock is
+below the surface.</p>
+<p><strong>Fix.</strong> Flip the sign of the gradient so that it points towards the younger
+unit. If you enter orientations with <code class="docutils literal notranslate"><span class="pre">gp.add_orientations</span></code> as azimuth, dip and
+polarity, change the sign of the polarity; if you use <code class="docutils literal notranslate"><span class="pre">pole_vector</span></code>, flip the
+vector.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a> <span class="o">=</span> <span class="n">make_model</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="p">[</span><span class="p">(</span><span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                   <span class="p">{</span><span class="s1">'</span><span class="s1">Strat</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Shale</span><span class="s1">'</span><span class="p">)</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<b>Solutions:</b> 5 Octree Levels, 2 DualContouringMeshes
+</div>
+<br />
+<br /><div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s1">'</span><span class="s1">y</span><span class="s1">'</span><span class="p">,</span> <span class="n">cell_number</span><span class="o">=</span><span class="s1">'</span><span class="s1">mid</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_l12_when_the_model_looks_wrong_005.png" srcset="../../_images/sphx_glr_l12_when_the_model_looks_wrong_005.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f54374bd0&gt;
+</pre></div>
+</div>
+</section>
+<section id="symptom-3-everything-is-one-colour">
+<h2>Symptom 3: everything is one colour<a class="headerlink" href="#symptom-3-everything-is-one-colour" title="Link to this heading">#</a></h2>
+<p>The section shows a single unit, or the whole box has one colour. Here the depths
+were entered as negative numbers, so every surface point and the orientation lie
+below the box, which spans z = 0 to 100.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">below_points</span> <span class="o">=</span> <span class="p">{</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="o">-</span><span class="mi">30</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="o">-</span><span class="mi">30</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="o">-</span><span class="mi">30</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">Shale</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="o">-</span><span class="mi">60</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="o">-</span><span class="mi">60</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="o">-</span><span class="mi">60</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a> <span class="o">=</span> <span class="n">make_model</span><span class="p">(</span><span class="n">below_points</span><span class="p">,</span> <span class="p">[</span><span class="p">(</span><span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="o">-</span><span class="mi">30</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                   <span class="p">{</span><span class="s1">'</span><span class="s1">Strat</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Shale</span><span class="s1">'</span><span class="p">)</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<b>Solutions:</b> 5 Octree Levels, 2 DualContouringMeshes
+</div>
+<br />
+<br /><div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s1">'</span><span class="s1">y</span><span class="s1">'</span><span class="p">,</span> <span class="n">cell_number</span><span class="o">=</span><span class="s1">'</span><span class="s1">mid</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_l12_when_the_model_looks_wrong_006.png" srcset="../../_images/sphx_glr_l12_when_the_model_looks_wrong_006.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f541a2550&gt;
+</pre></div>
+</div>
+<p><strong>Cause.</strong> The data lie outside the model extent, so no surface crosses the box and
+every cell falls on the same side of all of them. Typical reasons are depths entered
+as positive numbers below the surface, a wrong sign, or data and extent in different
+units or coordinate systems. With the data above the box, the whole section takes
+the <code class="docutils literal notranslate"><span class="pre">basement</span></code> colour instead.</p>
+<p><strong>Fix.</strong> Correct the values, or set the extent so that it contains the data.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">below_fixed</span> <span class="o">=</span> <span class="p">{</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">70</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">70</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="mi">70</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">Shale</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a> <span class="o">=</span> <span class="n">make_model</span><span class="p">(</span><span class="n">below_fixed</span><span class="p">,</span> <span class="p">[</span><span class="p">(</span><span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                   <span class="p">{</span><span class="s1">'</span><span class="s1">Strat</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Shale</span><span class="s1">'</span><span class="p">)</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<b>Solutions:</b> 5 Octree Levels, 2 DualContouringMeshes
+</div>
+<br />
+<br /><div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s1">'</span><span class="s1">y</span><span class="s1">'</span><span class="p">,</span> <span class="n">cell_number</span><span class="o">=</span><span class="s1">'</span><span class="s1">mid</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_l12_when_the_model_looks_wrong_007.png" srcset="../../_images/sphx_glr_l12_when_the_model_looks_wrong_007.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f541fff50&gt;
+</pre></div>
+</div>
+</section>
+<section id="symptom-4-the-fault-does-not-offset-anything">
+<h2>Symptom 4: the fault does not offset anything<a class="headerlink" href="#symptom-4-the-fault-does-not-offset-anything" title="Link to this heading">#</a></h2>
+<p>The next model has a vertical fault at x = 55. The right block has moved down by
+ten units. The fault is a surface of its own, with its own group and an orientation
+that points to the right.</p>
+<p>The data for the layers: the <code class="docutils literal notranslate"><span class="pre">Sandstone</span></code> is at z = 60 on the left and z = 50
+on the right, the <code class="docutils literal notranslate"><span class="pre">Shale</span></code> at z = 30 and z = 20.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fault_points</span> <span class="o">=</span> <span class="p">{</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">Fault</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="p">(</span><span class="mi">55</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">55</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">55</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">70</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">Shale</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">70</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span><span class="n">fault_orientations</span> <span class="o">=</span> <span class="p">[</span><span class="p">(</span><span class="s1">'</span><span class="s1">Fault</span><span class="s1">'</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="n">fault_groups</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'</span><span class="s1">Fault_group</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'</span><span class="s1">Fault</span><span class="s1">'</span><span class="p">,</span><span class="p">)</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Strat</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Shale</span><span class="s1">'</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span></pre></div></div>
+<p><strong>4a. The group is not marked as a fault.</strong> Without <code class="docutils literal notranslate"><span class="pre">set_is_fault</span></code> the fault
+group is a normal stratigraphic group. Its surface becomes the boundary of a unit
+called <code class="docutils literal notranslate"><span class="pre">Fault</span></code>, and nothing is offset. In the figure the <code class="docutils literal notranslate"><span class="pre">Fault</span></code> unit fills the
+right half, because its orientation points right and the right side counts as
+younger, and it hides the layers there.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a> <span class="o">=</span> <span class="n">make_model</span><span class="p">(</span><span class="n">fault_points</span><span class="p">,</span> <span class="n">fault_orientations</span><span class="p">,</span> <span class="n">fault_groups</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<b>Solutions:</b> 5 Octree Levels, 3 DualContouringMeshes
+</div>
+<br />
+<br /><div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s1">'</span><span class="s1">y</span><span class="s1">'</span><span class="p">,</span> <span class="n">cell_number</span><span class="o">=</span><span class="s1">'</span><span class="s1">mid</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_l12_when_the_model_looks_wrong_008.png" srcset="../../_images/sphx_glr_l12_when_the_model_looks_wrong_008.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f541fff50&gt;
+</pre></div>
+</div>
+<p><strong>Fix.</strong> Call <code class="docutils literal notranslate"><span class="pre">gp.set_is_fault</span></code> with the name of the group, then compute again.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.set_is_fault.html#gempy.set_is_fault" title="gempy.set_is_fault"><span class="n">gp</span><span class="o">.</span><span class="n">set_is_fault</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="p">[</span><span class="s1">'</span><span class="s1">Fault_group</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<b>Solutions:</b> 5 Octree Levels, 3 DualContouringMeshes
+</div>
+<br />
+<br /><div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s1">'</span><span class="s1">y</span><span class="s1">'</span><span class="p">,</span> <span class="n">cell_number</span><span class="o">=</span><span class="s1">'</span><span class="s1">mid</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_l12_when_the_model_looks_wrong_009.png" srcset="../../_images/sphx_glr_l12_when_the_model_looks_wrong_009.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f543522d0&gt;
+</pre></div>
+</div>
+<p><strong>4b. The fault group is listed after the layers.</strong> A fault can only offset the
+groups that come after it. Listed last, it does not offset the layers: they bend
+smoothly between the data on the two sides, and a <code class="docutils literal notranslate"><span class="pre">Fault</span></code>-coloured unit appears
+in the lower right, below the <code class="docutils literal notranslate"><span class="pre">Shale</span></code>.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a> <span class="o">=</span> <span class="n">make_model</span><span class="p">(</span><span class="n">fault_points</span><span class="p">,</span> <span class="n">fault_orientations</span><span class="p">,</span><span class="w">
+</span>                   <span class="p">{</span><span class="s1">'</span><span class="s1">Strat</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Shale</span><span class="s1">'</span><span class="p">)</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Fault_group</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'</span><span class="s1">Fault</span><span class="s1">'</span><span class="p">,</span><span class="p">)</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span>                   <span class="n">faults</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="s1">Fault_group</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<b>Solutions:</b> 5 Octree Levels, 3 DualContouringMeshes
+</div>
+<br />
+<br /><div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s1">'</span><span class="s1">y</span><span class="s1">'</span><span class="p">,</span> <span class="n">cell_number</span><span class="o">=</span><span class="s1">'</span><span class="s1">mid</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_l12_when_the_model_looks_wrong_010.png" srcset="../../_images/sphx_glr_l12_when_the_model_looks_wrong_010.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f543522d0&gt;
+</pre></div>
+</div>
+<p><strong>Fix.</strong> Put the fault group first. <code class="docutils literal notranslate"><span class="pre">gp.map_stack_to_surfaces</span></code> sets the order
+of the groups from the order of the dictionary.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a> <span class="o">=</span> <span class="n">make_model</span><span class="p">(</span><span class="n">fault_points</span><span class="p">,</span> <span class="n">fault_orientations</span><span class="p">,</span> <span class="n">fault_groups</span><span class="p">,</span><span class="w">
+</span>                   <span class="n">faults</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="s1">Fault_group</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<b>Solutions:</b> 5 Octree Levels, 3 DualContouringMeshes
+</div>
+<br />
+<br /><div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s1">'</span><span class="s1">y</span><span class="s1">'</span><span class="p">,</span> <span class="n">cell_number</span><span class="o">=</span><span class="s1">'</span><span class="s1">mid</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_l12_when_the_model_looks_wrong_011.png" srcset="../../_images/sphx_glr_l12_when_the_model_looks_wrong_011.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f549f3cd0&gt;
+</pre></div>
+</div>
+<p><strong>4c. There are no layer data on both sides.</strong> A fault can only offset a layer if
+the layer has data on each side of it. Here the layers have points only to the left
+of x = 55. The engine warns that the fault does not separate the data, drops the
+relation and the layers continue straight through. In the warning, stack 0 is
+<code class="docutils literal notranslate"><span class="pre">Fault_group</span></code> and stack 1 is <code class="docutils literal notranslate"><span class="pre">Strat</span></code>. The warning is captured here so that it
+appears next to the figure.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">one_sided_points</span> <span class="o">=</span> <span class="p">{</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">Fault</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="p">(</span><span class="mi">55</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">55</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">55</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">Shale</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a> <span class="o">=</span> <span class="n">make_model</span><span class="p">(</span><span class="n">one_sided_points</span><span class="p">,</span> <span class="n">fault_orientations</span><span class="p">,</span> <span class="n">fault_groups</span><span class="p">,</span><span class="w">
+</span>                   <span class="n">faults</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="s1">Fault_group</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">(</span><span class="n">record</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">caught</span><span class="p">:</span><span class="w">
+</span>    <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s1">'</span><span class="s1">always</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">caught</span><span class="p">:</span><span class="w">
+</span>    <span class="k">if</span> <span class="s1">'</span><span class="s1">fault</span><span class="s1">'</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">w</span><span class="o">.</span><span class="n">message</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="nb">print</span><span class="p">(</span><span class="n">w</span><span class="o">.</span><span class="n">message</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>fault_one_sided: fault stack 0 does not separate the data of stack 1: all its surface points lie on one side of the fault, so the relation is dropped and the fault no longer offsets or ends the layers of stack 1
+</pre></div>
+</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s1">'</span><span class="s1">y</span><span class="s1">'</span><span class="p">,</span> <span class="n">cell_number</span><span class="o">=</span><span class="s1">'</span><span class="s1">mid</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_l12_when_the_model_looks_wrong_012.png" srcset="../../_images/sphx_glr_l12_when_the_model_looks_wrong_012.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f54046850&gt;
+</pre></div>
+</div>
+<p><strong>Fix.</strong> Add surface points to the layers on the other side of the fault. The
+same two points per layer as in the first fault model are enough.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.add_surface_points.html#gempy.add_surface_points" title="gempy.add_surface_points"><span class="n">gp</span><span class="o">.</span><span class="n">add_surface_points</span></a><span class="p">(</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">x</span><span class="o">=</span><span class="p">[</span><span class="mi">70</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">90</span><span class="p">]</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="p">[</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">]</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="p">[</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">elements_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Shale</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Shale</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<b>Solutions:</b> 5 Octree Levels, 3 DualContouringMeshes
+</div>
+<br />
+<br /><div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s1">'</span><span class="s1">y</span><span class="s1">'</span><span class="p">,</span> <span class="n">cell_number</span><span class="o">=</span><span class="s1">'</span><span class="s1">mid</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_l12_when_the_model_looks_wrong_013.png" srcset="../../_images/sphx_glr_l12_when_the_model_looks_wrong_013.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f540ad6d0&gt;
+</pre></div>
+</div>
+</section>
+<section id="symptom-5-wild-bulges-far-from-the-data">
+<h2>Symptom 5: wild bulges far from the data<a class="headerlink" href="#symptom-5-wild-bulges-far-from-the-data" title="Link to this heading">#</a></h2>
+<p>The interpolation fills the space between data with the smoothest field that
+honours them. Where there are no data, it has nothing to hold on to. Below, all
+the points are in the left part of the box, and one orientation sets the dip. On
+the right the surfaces carry on the trend of the nearest data and drift away from
+the flat layers, because nothing constrains them there.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">sparse_points</span> <span class="o">=</span> <span class="p">{</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">70</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">74</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">25</span><span class="p">,</span> <span class="mi">70</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">Shale</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">44</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">25</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a> <span class="o">=</span> <span class="n">make_model</span><span class="p">(</span><span class="n">sparse_points</span><span class="p">,</span> <span class="p">[</span><span class="p">(</span><span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">74</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                   <span class="p">{</span><span class="s1">'</span><span class="s1">Strat</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Shale</span><span class="s1">'</span><span class="p">)</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<b>Solutions:</b> 5 Octree Levels, 2 DualContouringMeshes
+</div>
+<br />
+<br /><div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s1">'</span><span class="s1">y</span><span class="s1">'</span><span class="p">,</span> <span class="n">cell_number</span><span class="o">=</span><span class="s1">'</span><span class="s1">mid</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_l12_when_the_model_looks_wrong_014.png" srcset="../../_images/sphx_glr_l12_when_the_model_looks_wrong_014.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f549b4450&gt;
+</pre></div>
+</div>
+<p><strong>Cause.</strong> Too few data, and all of them in one place. The model is a
+prediction there, not a measurement.</p>
+<p><strong>Fix.</strong> Add data where the model is uncertain: surface points on the far side, and
+an orientation there. One orientation per group is the minimum, but it does
+not control a surface that is a long way from it. Here two points per surface and
+one orientation on the right reduce the bulge a lot. The surfaces are still
+not perfectly flat; more data would flatten them further.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.add_surface_points.html#gempy.add_surface_points" title="gempy.add_surface_points"><span class="n">gp</span><span class="o">.</span><span class="n">add_surface_points</span></a><span class="p">(</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">x</span><span class="o">=</span><span class="p">[</span><span class="mi">80</span><span class="p">,</span> <span class="mi">95</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">95</span><span class="p">]</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="p">[</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">]</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="p">[</span><span class="mi">68</span><span class="p">,</span> <span class="mi">68</span><span class="p">,</span> <span class="mi">38</span><span class="p">,</span> <span class="mi">38</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">elements_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Shale</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Shale</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.add_orientations.html#gempy.add_orientations" title="gempy.add_orientations"><span class="n">gp</span><span class="o">.</span><span class="n">add_orientations</span></a><span class="p">(</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">x</span><span class="o">=</span><span class="p">[</span><span class="mi">88</span><span class="p">]</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="p">[</span><span class="mi">50</span><span class="p">]</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="p">[</span><span class="mi">68</span><span class="p">]</span><span class="p">,</span> <span class="n">elements_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">pole_vector</span><span class="o">=</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<b>Solutions:</b> 5 Octree Levels, 2 DualContouringMeshes
+</div>
+<br />
+<br /><div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s1">'</span><span class="s1">y</span><span class="s1">'</span><span class="p">,</span> <span class="n">cell_number</span><span class="o">=</span><span class="s1">'</span><span class="s1">mid</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_l12_when_the_model_looks_wrong_015.png" srcset="../../_images/sphx_glr_l12_when_the_model_looks_wrong_015.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1ffb6bfc50&gt;
+</pre></div>
+</div>
+</section>
+<section id="errors-when-computing">
+<h2>Errors when computing<a class="headerlink" href="#errors-when-computing" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">gp.compute_model</span></code> first validates the model and raises an error before
+computing anything if the input is not enough. The most common one is a group
+with surface points but no orientation. Here the model of the first section is
+built without any orientation:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a> <span class="o">=</span> <span class="n">make_model</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="p">[</span><span class="p">]</span><span class="p">,</span> <span class="p">{</span><span class="s1">'</span><span class="s1">Strat</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Shale</span><span class="s1">'</span><span class="p">)</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="k">try</span><span class="p">:</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">)</span><span class="w">
+</span><span class="k">except</span> <span class="n">gp</span><span class="o">.</span><span class="n">ModelValidationError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">error</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>ModelValidationError
+[structural_groups[0].elements] missing_orientations: Group 'Strat' has no orientations. Add at least one orientation to it, then compute again.
+</pre></div>
+</div>
+<p>GemPy raises <code class="docutils literal notranslate"><span class="pre">gp.ModelValidationError</span></code>, so you can catch it by name. The error names the group.
+The message itself says what to do: add an orientation to that group and compute again. The same check also raises an error for a surface
+that has no surface points.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.add_orientations.html#gempy.add_orientations" title="gempy.add_orientations"><span class="n">gp</span><span class="o">.</span><span class="n">add_orientations</span></a><span class="p">(</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">x</span><span class="o">=</span><span class="p">[</span><span class="mi">50</span><span class="p">]</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="p">[</span><span class="mi">50</span><span class="p">]</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="p">[</span><span class="mi">70</span><span class="p">]</span><span class="p">,</span> <span class="n">elements_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">pole_vector</span><span class="o">=</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<b>Solutions:</b> 5 Octree Levels, 2 DualContouringMeshes
+</div>
+<br />
+<br /><div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s1">'</span><span class="s1">y</span><span class="s1">'</span><span class="p">,</span> <span class="n">cell_number</span><span class="o">=</span><span class="s1">'</span><span class="s1">mid</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_l12_when_the_model_looks_wrong_016.png" srcset="../../_images/sphx_glr_l12_when_the_model_looks_wrong_016.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f549f0ad0&gt;
+</pre></div>
+</div>
+</section>
+<section id="if-it-still-looks-wrong">
+<h2>If it still looks wrong<a class="headerlink" href="#if-it-still-looks-wrong" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Plot the input data alone, with <code class="docutils literal notranslate"><span class="pre">show_lith=False</span></code>, and check each point’s colour
+and each orientation’s direction.</p></li>
+<li><p>Check that all data lie inside the model extent.</p></li>
+<li><p>When the geology is right but a few cells in the units change with the
+precision, or the fault surface is rough, read <a class="reference internal" href="../../numerical_robustness.html"><span class="doc">Numerical robustness</span></a>.</p></li>
+</ul>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 2.303 seconds)</p>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-tutorials-first-steps-l12-when-the-model-looks-wrong-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/13b3456fdb6dea965f7e5cbb23ab8e40/l12_when_the_model_looks_wrong.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">l12_when_the_model_looks_wrong.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/2cb3a99631c34dae7f61ddb92e4fa804/l12_when_the_model_looks_wrong.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">l12_when_the_model_looks_wrong.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/e21d8cc05c3eded63a36df9b8dd0447d/l12_when_the_model_looks_wrong.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">l12_when_the_model_looks_wrong.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="k11_topography_from_dem.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Topography from a DEM File</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="m13_interpolation_settings.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Interpolation Settings You Can See</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-reference-a-working-model">The reference: a working model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#symptom-1-a-unit-is-missing">Symptom 1: a unit is missing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#symptom-2-the-layers-are-upside-down">Symptom 2: the layers are upside down</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#symptom-3-everything-is-one-colour">Symptom 3: everything is one colour</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#symptom-4-the-fault-does-not-offset-anything">Symptom 4: the fault does not offset anything</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#symptom-5-wild-bulges-far-from-the-data">Symptom 5: wild bulges far from the data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#errors-when-computing">Errors when computing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#if-it-still-looks-wrong">If it still looks wrong</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+
+  <div class="sphx-glr-sidebar-component">
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-python-sidebar" title="l12_when_the_model_looks_wrong.py">
+          <a download href="../../_downloads/2cb3a99631c34dae7f61ddb92e4fa804/l12_when_the_model_looks_wrong.py">
+            <i class="fa-solid fa-download"></i>
+            Download source code
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-jupyter-sidebar" title="l12_when_the_model_looks_wrong.ipynb">
+          <a download href="../../_downloads/13b3456fdb6dea965f7e5cbb23ab8e40/l12_when_the_model_looks_wrong.ipynb">
+            <i class="fa-solid fa-download"></i>
+            Download Jupyter notebook
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-zip-sidebar" title="l12_when_the_model_looks_wrong.zip">
+          <a download href="../../_downloads/e21d8cc05c3eded63a36df9b8dd0447d/l12_when_the_model_looks_wrong.zip">
+            <i class="fa-solid fa-download"></i>
+            Download zipped
+          </a>
+        </div>
+      
+    
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2017-2026, Gempy Developers.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1158,21 +1158,6 @@ So far we have not specified which series/faults are actual faults:
 
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Chunking done: 73 chunks
-    Chunking done: 13 chunks
-    Chunking done: 31 chunks
-    Chunking done: 7 chunks
-    Chunking done: 34 chunks
-    Chunking done: 6 chunks
-    Chunking done: 14 chunks
-    Chunking done: 19 chunks
-    Chunking done: 8 chunks
-    Chunking done: 10 chunks
-
 
 .. raw:: html
 
@@ -1319,14 +1304,14 @@ So far we have not specified which series/faults are actual faults:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fda2c5c26d0>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f4c269c50>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 56.646 seconds)
+   **Total running time of the script:** (1 minutes 2.361 seconds)
 
 
 .. _sphx_glr_download_examples_real_Claudius.py:

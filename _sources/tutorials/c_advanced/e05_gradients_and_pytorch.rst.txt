@@ -18,18 +18,19 @@
 .. _sphx_glr_tutorials_c_advanced_e05_gradients_and_pytorch.py:
 
 
-Gradients with the PyTorch backend
+Gradients with the PyTorch Backend
 ==================================
 
 GemPy can compute a model with PyTorch and return the derivatives of any result with
 respect to the input data. This page computes the depth of a contact in a well. It finds
-the input points that control it, and moves one so the contact meets a logged depth.
+the input points that control it, moves one so the contact meets a logged depth, and
+ranks all inputs by how much of the depth uncertainty they cause.
 Gradients are the basis of model fitting, sensitivity studies and Bayesian inference.
 
 .. card:: Requirements
    :class-card: gp-requirements
 
-   :bdg-info:`beta` :bdg-secondary-line:`runs in about 4 s`
+   :bdg-info:`beta` :bdg-secondary-line:`runs in about 5 s`
    :bdg-secondary-line:`maintained in core GemPy`
 
    .. code-block:: bash
@@ -48,7 +49,7 @@ Gradients are the basis of model fitting, sensitivity studies and Bayesian infer
    here for the well. Surface meshes are explained in
    :ref:`sphx_glr_tutorials_d_meshing_b02_surface_meshes.py`.
 
-.. GENERATED FROM PYTHON SOURCE LINES 35-40
+.. GENERATED FROM PYTHON SOURCE LINES 36-41
 
 A folded sandstone and a well
 -----------------------------
@@ -56,7 +57,7 @@ A sandstone layer is folded into a gentle anticline under a shale cover. A verti
 well W crosses the top of the sandstone between the input points. Figures need the
 regular grid and meshes. Gradients need only the well: a custom grid, one octree level.
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-58
+.. GENERATED FROM PYTHON SOURCE LINES 43-59
 
 .. code-block:: Python
 
@@ -83,11 +84,11 @@ regular grid and meshes. Gradients need only the well: a custom grid, one octree
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 67-68
+.. GENERATED FROM PYTHON SOURCE LINES 68-69
 
 Every choice of the page sits in one dictionary; the table lists them.
 
-.. GENERATED FROM PYTHON SOURCE LINES 70-76
+.. GENERATED FROM PYTHON SOURCE LINES 71-77
 
 .. code-block:: Python
 
@@ -158,12 +159,12 @@ Every choice of the page sits in one dictionary; the table lists them.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 77-79
+.. GENERATED FROM PYTHON SOURCE LINES 78-80
 
 The input points: 8 on the top and 6 on the base of the sandstone. Both surfaces
 follow the same fold, ``fold_z``, and the base lies 120 m below the top.
 
-.. GENERATED FROM PYTHON SOURCE LINES 81-94
+.. GENERATED FROM PYTHON SOURCE LINES 82-95
 
 .. code-block:: Python
 
@@ -187,12 +188,12 @@ follow the same fold, ``fold_z``, and the base lies 120 m below the top.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 95-97
+.. GENERATED FROM PYTHON SOURCE LINES 96-98
 
 ``element`` makes one structural element from its points and one orientation that
 points up.
 
-.. GENERATED FROM PYTHON SOURCE LINES 99-112
+.. GENERATED FROM PYTHON SOURCE LINES 100-113
 
 .. code-block:: Python
 
@@ -216,11 +217,11 @@ points up.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 113-114
+.. GENERATED FROM PYTHON SOURCE LINES 114-115
 
 Both elements go in one eroding group, and GemPy builds the model.
 
-.. GENERATED FROM PYTHON SOURCE LINES 116-132
+.. GENERATED FROM PYTHON SOURCE LINES 117-133
 
 .. code-block:: Python
 
@@ -247,12 +248,12 @@ Both elements go in one eroding group, and GemPy builds the model.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 133-135
+.. GENERATED FROM PYTHON SOURCE LINES 134-136
 
 The well W is a vertical line of samples every 2 m. A GemPy element is the unit above
 its surface: the shale points (T) lie on the top of the sandstone.
 
-.. GENERATED FROM PYTHON SOURCE LINES 137-147
+.. GENERATED FROM PYTHON SOURCE LINES 138-148
 
 .. code-block:: Python
 
@@ -273,13 +274,13 @@ its surface: the shale points (T) lie on the top of the sandstone.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 148-151
+.. GENERATED FROM PYTHON SOURCE LINES 149-152
 
 ``configure`` switches the model between two set-ups: the regular grid with 4 octree
 levels and meshes for figures, and the well as custom grid with one level for
 gradients. ``mesh_of`` reads a surface mesh.
 
-.. GENERATED FROM PYTHON SOURCE LINES 153-168
+.. GENERATED FROM PYTHON SOURCE LINES 154-169
 
 .. code-block:: Python
 
@@ -305,11 +306,11 @@ gradients. ``mesh_of`` reads a surface mesh.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 169-170
+.. GENERATED FROM PYTHON SOURCE LINES 170-171
 
 ``set_z`` edits one input point in the model's tables.
 
-.. GENERATED FROM PYTHON SOURCE LINES 172-178
+.. GENERATED FROM PYTHON SOURCE LINES 173-179
 
 .. code-block:: Python
 
@@ -326,39 +327,32 @@ gradients. ``mesh_of`` reads a surface mesh.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 179-181
+.. GENERATED FROM PYTHON SOURCE LINES 180-182
 
 First, compute the model with numpy in float64 and keep the top of the sandstone as
 a mesh.
 
-.. GENERATED FROM PYTHON SOURCE LINES 183-188
+.. GENERATED FROM PYTHON SOURCE LINES 184-189
 
 .. code-block:: Python
 
     configure(for_gradients=False)
     gp.compute_model(model, NUMPY)
     before = mesh_of('shale')
-    sp_world = model.surface_points_copy.xyz     # input points in meters, T0..T7, B0..B5
+    sp_world = model.surface_points_copy.xyz     # input points in metres, T0..T7, B0..B5
 
 
 
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Active grids: GridTypes.DENSE|CUSTOM|NONE
-    Active grids: GridTypes.DENSE|CUSTOM|NONE
 
 
 
-
-.. GENERATED FROM PYTHON SOURCE LINES 189-190
+.. GENERATED FROM PYTHON SOURCE LINES 190-191
 
 The figure shows both contacts, the 14 input points and the well.
 
-.. GENERATED FROM PYTHON SOURCE LINES 190-202
+.. GENERATED FROM PYTHON SOURCE LINES 191-203
 
 .. code-block:: Python
 
@@ -408,7 +402,7 @@ The figure shows both contacts, the 14 input points and the well.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 238-248
+.. GENERATED FROM PYTHON SOURCE LINES 239-249
 
 The PyTorch backend
 -------------------
@@ -421,7 +415,7 @@ Two helpers read the result. ``well_field`` returns the scalar field along the w
 and the field value of each contact. ``crossing_z`` finds the depth where the field
 along the well reaches a value.
 
-.. GENERATED FROM PYTHON SOURCE LINES 250-267
+.. GENERATED FROM PYTHON SOURCE LINES 251-268
 
 .. code-block:: Python
 
@@ -449,12 +443,12 @@ along the well reaches a value.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 268-270
+.. GENERATED FROM PYTHON SOURCE LINES 269-271
 
 We compute the well twice: with numpy in float64 as reference, then with PyTorch in
 float32 with gradients.
 
-.. GENERATED FROM PYTHON SOURCE LINES 272-285
+.. GENERATED FROM PYTHON SOURCE LINES 273-286
 
 .. code-block:: Python
 
@@ -475,20 +469,14 @@ float32 with gradients.
 
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Active grids: GridTypes.CUSTOM|NONE
 
 
 
-
-.. GENERATED FROM PYTHON SOURCE LINES 286-287
+.. GENERATED FROM PYTHON SOURCE LINES 287-288
 
 The state of the engine and of the field after the PyTorch run.
 
-.. GENERATED FROM PYTHON SOURCE LINES 289-298
+.. GENERATED FROM PYTHON SOURCE LINES 290-299
 
 .. code-block:: Python
 
@@ -562,12 +550,12 @@ The state of the engine and of the field after the PyTorch run.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 299-301
+.. GENERATED FROM PYTHON SOURCE LINES 300-302
 
 The two runs along the well: the largest difference of the field, and the depth of
 the top of the sandstone at W.
 
-.. GENERATED FROM PYTHON SOURCE LINES 303-312
+.. GENERATED FROM PYTHON SOURCE LINES 304-313
 
 .. code-block:: Python
 
@@ -633,21 +621,21 @@ the top of the sandstone at W.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 313-315
+.. GENERATED FROM PYTHON SOURCE LINES 314-316
 
 The contact depths agree to the millimeter. On this unfaulted model float64 also runs;
 *With real data* gives a known limit that affects both.
 
-.. GENERATED FROM PYTHON SOURCE LINES 317-323
+.. GENERATED FROM PYTHON SOURCE LINES 318-324
 
 Gradients at chosen points
 --------------------------
 To differentiate, the surface point coordinates must be tensors with ``requires_grad``.
 We build the engine input from the model and replace its coordinates by our own leaf
-tensor in meters. The engine works in rescaled coordinates; the transform is a shift and
+tensor in metres. The engine works in rescaled coordinates; the transform is a shift and
 one scale.
 
-.. GENERATED FROM PYTHON SOURCE LINES 325-338
+.. GENERATED FROM PYTHON SOURCE LINES 326-339
 
 .. code-block:: Python
 
@@ -713,13 +701,13 @@ one scale.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 339-342
+.. GENERATED FROM PYTHON SOURCE LINES 340-343
 
-``run_engine`` computes the model from a tensor of points in meters and returns the
+``run_engine`` computes the model from a tensor of points in metres and returns the
 field along the well and at each contact. Because ``sp_m`` is a leaf tensor with
 ``requires_grad``, the result can be differentiated with respect to it.
 
-.. GENERATED FROM PYTHON SOURCE LINES 344-355
+.. GENERATED FROM PYTHON SOURCE LINES 345-356
 
 .. code-block:: Python
 
@@ -741,12 +729,12 @@ field along the well and at each contact. Because ``sp_m`` is a leaf tensor with
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 356-358
+.. GENERATED FROM PYTHON SOURCE LINES 357-359
 
 The gradient of the field at three depths of W, with respect to the z of every input
 point. Each depth takes one backward pass.
 
-.. GENERATED FROM PYTHON SOURCE LINES 360-369
+.. GENERATED FROM PYTHON SOURCE LINES 361-370
 
 .. code-block:: Python
 
@@ -766,13 +754,13 @@ point. Each depth takes one backward pass.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 370-373
+.. GENERATED FROM PYTHON SOURCE LINES 371-374
 
 Each row is the gradient of the field at one depth of W. The three rows look alike,
 and T6 matters most. Many points, such as T3, shift the field and the value of the
 contact together. Their effects cancel in the depth of the contact, computed next.
 
-.. GENERATED FROM PYTHON SOURCE LINES 373-387
+.. GENERATED FROM PYTHON SOURCE LINES 374-388
 
 .. code-block:: Python
 
@@ -802,7 +790,7 @@ contact together. Their effects cancel in the depth of the contact, computed nex
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 388-394
+.. GENERATED FROM PYTHON SOURCE LINES 389-395
 
 Depth of the contact at the well
 --------------------------------
@@ -811,7 +799,7 @@ value of the top of the sandstone is a geological quantity. Linear interpolation
 samples keeps it differentiable: both the samples and the contact value depend on the
 inputs.
 
-.. GENERATED FROM PYTHON SOURCE LINES 396-403
+.. GENERATED FROM PYTHON SOURCE LINES 397-404
 
 .. code-block:: Python
 
@@ -867,12 +855,12 @@ inputs.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 404-406
+.. GENERATED FROM PYTHON SOURCE LINES 405-407
 
 The field along the well, the field values of the two contacts and the depths where
 the field reaches them.
 
-.. GENERATED FROM PYTHON SOURCE LINES 408-422
+.. GENERATED FROM PYTHON SOURCE LINES 409-423
 
 .. code-block:: Python
 
@@ -902,15 +890,15 @@ the field reaches them.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 423-428
+.. GENERATED FROM PYTHON SOURCE LINES 424-429
 
 Sensitivity of the depth to every input point
 ---------------------------------------------
 One backward pass gives the derivative of the depth with respect to all 42 coordinates.
-The scale is isotropic, so the derivatives are in meters per meter. A value of 0.5 means:
+The scale is isotropic, so the derivatives are in metres per metre. A value of 0.5 means:
 raise the point 1 m, the contact at W rises 0.5 m.
 
-.. GENERATED FROM PYTHON SOURCE LINES 430-442
+.. GENERATED FROM PYTHON SOURCE LINES 431-443
 
 .. code-block:: Python
 
@@ -1029,13 +1017,13 @@ raise the point 1 m, the contact at W rises 0.5 m.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 443-446
+.. GENERATED FROM PYTHON SOURCE LINES 444-447
 
 The sum is close to 1: raising every point by 1 m raises the contact by about 1 m. We
 check the two largest values with finite differences in numpy float64. Each moves the
 point 2 m up and down in the model and computes again.
 
-.. GENERATED FROM PYTHON SOURCE LINES 448-465
+.. GENERATED FROM PYTHON SOURCE LINES 449-466
 
 .. code-block:: Python
 
@@ -1109,12 +1097,12 @@ point 2 m up and down in the model and computes again.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 466-468
+.. GENERATED FROM PYTHON SOURCE LINES 467-469
 
 The derivative of the depth with respect to the z of each point, on a map of the
 points and as bars for every coordinate.
 
-.. GENERATED FROM PYTHON SOURCE LINES 468-483
+.. GENERATED FROM PYTHON SOURCE LINES 469-484
 
 .. code-block:: Python
 
@@ -1145,12 +1133,12 @@ points and as bars for every coordinate.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 499-501
+.. GENERATED FROM PYTHON SOURCE LINES 500-502
 
 T6 and T1 dominate. B3 and T2 have negative values: raising them lowers the contact at
 W, through the shape of the fold. In 3D, the points colored by the same derivative.
 
-.. GENERATED FROM PYTHON SOURCE LINES 503-515
+.. GENERATED FROM PYTHON SOURCE LINES 504-516
 
 .. code-block:: Python
 
@@ -1200,7 +1188,7 @@ W, through the shape of the fold. In 3D, the points colored by the same derivati
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 516-521
+.. GENERATED FROM PYTHON SOURCE LINES 517-522
 
 Moving one point to match the well
 ----------------------------------
@@ -1208,7 +1196,7 @@ Suppose W logs the top of the sandstone at a depth the model misses. We move onl
 most sensitive point, and only in z. Each step computes the misfit squared, its
 gradient, and moves the point down that gradient. First, the variables of the descent.
 
-.. GENERATED FROM PYTHON SOURCE LINES 523-531
+.. GENERATED FROM PYTHON SOURCE LINES 524-532
 
 .. code-block:: Python
 
@@ -1233,12 +1221,12 @@ gradient, and moves the point down that gradient. First, the variables of the de
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 532-534
+.. GENERATED FROM PYTHON SOURCE LINES 533-535
 
 Each step runs the model with the moved point, takes the depth of the contact at W,
 computes the misfit squared and its gradient, and updates the point.
 
-.. GENERATED FROM PYTHON SOURCE LINES 536-550
+.. GENERATED FROM PYTHON SOURCE LINES 537-551
 
 .. code-block:: Python
 
@@ -1343,7 +1331,7 @@ computes the misfit squared and its gradient, and updates the point.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 551-557
+.. GENERATED FROM PYTHON SOURCE LINES 552-558
 
 One point did the work: T6 dropped about twice as far as the contact at W. Matching W
 this way bends the fold; real fits move many inputs a little each.
@@ -1352,7 +1340,7 @@ The result goes back into the model as an ordinary number. A numpy float64 run c
 it and draws the new surfaces. The rescaling stays as set when the model was created,
 until ``model.update_transform()`` is called.
 
-.. GENERATED FROM PYTHON SOURCE LINES 559-566
+.. GENERATED FROM PYTHON SOURCE LINES 560-567
 
 .. code-block:: Python
 
@@ -1367,17 +1355,10 @@ until ``model.update_transform()`` is called.
 
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Active grids: GridTypes.CUSTOM|NONE
-    Active grids: GridTypes.DENSE|CUSTOM|NONE
 
 
 
-
-.. GENERATED FROM PYTHON SOURCE LINES 567-575
+.. GENERATED FROM PYTHON SOURCE LINES 568-576
 
 .. code-block:: Python
 
@@ -1442,12 +1423,12 @@ until ``model.update_transform()`` is called.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 576-578
+.. GENERATED FROM PYTHON SOURCE LINES 577-579
 
 The descent per step, and two sections of the top of the sandstone before and after:
 through the well and through the moved point.
 
-.. GENERATED FROM PYTHON SOURCE LINES 578-591
+.. GENERATED FROM PYTHON SOURCE LINES 579-592
 
 .. code-block:: Python
 
@@ -1476,11 +1457,11 @@ through the well and through the moved point.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 614-615
+.. GENERATED FROM PYTHON SOURCE LINES 615-616
 
 In 3D, the surface after the change is colored by its distance to the surface before.
 
-.. GENERATED FROM PYTHON SOURCE LINES 617-632
+.. GENERATED FROM PYTHON SOURCE LINES 618-633
 
 .. code-block:: Python
 
@@ -1533,14 +1514,867 @@ In 3D, the surface after the change is colored by its distance to the surface be
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 633-637
+.. GENERATED FROM PYTHON SOURCE LINES 634-645
+
+Which input matters most
+------------------------
+A gradient says how much the depth moves per unit change of an input. It does not say
+which input to improve first: a point may be very influential and also well known. The
+first-order estimate multiplies each gradient by how wrong that input may be, and
+squares the product. For independent inputs the variance of the depth is
+the sum of these squares, and each term is that input's share. The section needs the
+PyTorch backend, so it comes before the engine is restored.
+
+The descent moved the point of T6 in the model's table. First we put it back and run
+the gradient set-up again.
+
+.. GENERATED FROM PYTHON SOURCE LINES 647-654
+
+.. code-block:: Python
+
+    set_z(k, old_z)
+    configure(for_gradients=True)
+    gp.compute_model(model, TORCH32)
+    phi_0, values_0 = well_field()
+    well_depth = float(crossing_z(phi_0, values_0[0]).detach())
+    print(f'top of sandstone at W, original inputs: {well_depth:.2f} m')
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    top of sandstone at W, original inputs: -165.99 m
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 655-659
+
+The orientations are inputs too. The model has one per element, both pointing straight
+up. ``run_engine_all`` is ``run_engine`` with a second leaf tensor ``g``, the
+orientation vectors as the engine holds them. As with the points, the result can be
+differentiated with respect to both tensors.
+
+.. GENERATED FROM PYTHON SOURCE LINES 661-677
+
+.. code-block:: Python
+
+    G0 = torch.tensor(model.orientations_copy_transformed.grads, dtype=torch.float32)
+
+
+    def run_engine_all(sp_m, g):
+        """Like run_engine, with the orientation vectors g (one row per orientation)."""
+        engine_input = interpolation_input_from_structural_frame(model)
+        engine_input.surface_points.sp_coords = (sp_m + SHIFT) * SCALE
+        engine_input.orientations.dip_gradients = g
+        solution = gempy_engine.compute_model(
+            interpolation_input=engine_input,
+            options=model.interpolation_options,
+            data_descriptor=model.input_data_descriptor,
+        )
+        return well_field(solution)
+
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 678-680
+
+We differentiate the depth at W with respect to the points and the orientations in one
+call, and check that the point gradients are the ones found before.
+
+.. GENERATED FROM PYTHON SOURCE LINES 682-692
+
+.. code-block:: Python
+
+    sp_m = SP_M.clone().requires_grad_(True)
+    g = G0.clone().requires_grad_(True)
+    phi, contact_values = run_engine_all(sp_m, g)
+    depth = crossing_z(phi, contact_values[0])
+    d_sp, d_g = (t.cpu().numpy() for t in torch.autograd.grad(depth, [sp_m, g]))
+    pd.Series({
+        'orientation vectors': G0.cpu().numpy().round(3).tolist(),
+        'point gradients equal the earlier ones': np.allclose(d_sp, sensitivity, atol=1e-3),
+    }, name='value').to_frame()
+
+
+
+
+
+
+.. raw:: html
+
+    <div class="output_subarea output_html rendered_html output_result">
+    <div>
+    <style scoped>
+        .dataframe tbody tr th:only-of-type {
+            vertical-align: middle;
+        }
+
+        .dataframe tbody tr th {
+            vertical-align: top;
+        }
+
+        .dataframe thead th {
+            text-align: right;
+        }
+    </style>
+    <table border="1" class="dataframe">
+      <thead>
+        <tr style="text-align: right;">
+          <th></th>
+          <th>value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>orientation vectors</th>
+          <td>[[0.0, 0.0, 1.0], [0.0, 0.0, 1.0]]</td>
+        </tr>
+        <tr>
+          <th>point gradients equal the earlier ones</th>
+          <td>True</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    </div>
+    <br />
+    <br />
+
+.. GENERATED FROM PYTHON SOURCE LINES 693-700
+
+``d_g`` holds the derivative of the depth with respect to the three components of
+each orientation vector. Both vectors are vertical, so tilting a pole by an angle
+theta (degrees) changes its horizontal components ``(G_x, G_y)`` by
+``theta * pi / 180`` in the direction of the tilt, and the largest change of depth per
+degree is ``pi / 180`` times the length of ``(d depth / d G_x, d depth / d G_y)``. The
+derivative with respect to ``G_z`` is a change of the vector's length, not of its
+direction; a tilt of a unit vector leaves it unchanged to first order, so we ignore it.
+
+.. GENERATED FROM PYTHON SOURCE LINES 702-708
+
+.. code-block:: Python
+
+    per_degree = np.pi / 180. * np.linalg.norm(d_g[:, :2], axis=1)
+    pd.DataFrame({
+        'd depth / d G_x': d_g[:, 0], 'd depth / d G_y': d_g[:, 1],
+        'd depth / d G_z': d_g[:, 2], 'depth change per degree of tilt (m)': per_degree,
+    }, index=['shale (top)', 'sandstone (base)']).round(3)
+
+
+
+
+
+
+.. raw:: html
+
+    <div class="output_subarea output_html rendered_html output_result">
+    <div>
+    <style scoped>
+        .dataframe tbody tr th:only-of-type {
+            vertical-align: middle;
+        }
+
+        .dataframe tbody tr th {
+            vertical-align: top;
+        }
+
+        .dataframe thead th {
+            text-align: right;
+        }
+    </style>
+    <table border="1" class="dataframe">
+      <thead>
+        <tr style="text-align: right;">
+          <th></th>
+          <th>d depth / d G_x</th>
+          <th>d depth / d G_y</th>
+          <th>d depth / d G_z</th>
+          <th>depth change per degree of tilt (m)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>shale (top)</th>
+          <td>13.872</td>
+          <td>32.847</td>
+          <td>-1.478</td>
+          <td>0.622</td>
+        </tr>
+        <tr>
+          <th>sandstone (base)</th>
+          <td>6.510</td>
+          <td>9.392</td>
+          <td>1.478</td>
+          <td>0.199</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    </div>
+    <br />
+    <br />
+
+.. GENERATED FROM PYTHON SOURCE LINES 709-717
+
+This holds for vertical orientations only; the page does not check other dips.
+
+Uncertainty of each input
+-------------------------
+The standard deviations below are assumptions, not measurements. Points on the top (T)
+are assumed well located; points on the base (B) were picked from a seismic-like
+image and are assumed poor. All errors are independent and normal. A tilt acts in a
+random direction.
+
+.. GENERATED FROM PYTHON SOURCE LINES 719-724
+
+.. code-block:: Python
+
+    SIGMA = dict(
+        top_xy_m=5., top_z_m=2., base_xy_m=25., base_z_m=15., tilt_deg=5.,
+    )
+    pd.Series(SIGMA, name='assumed standard deviation').to_frame()
+
+
+
+
+
+
+.. raw:: html
+
+    <div class="output_subarea output_html rendered_html output_result">
+    <div>
+    <style scoped>
+        .dataframe tbody tr th:only-of-type {
+            vertical-align: middle;
+        }
+
+        .dataframe tbody tr th {
+            vertical-align: top;
+        }
+
+        .dataframe thead th {
+            text-align: right;
+        }
+    </style>
+    <table border="1" class="dataframe">
+      <thead>
+        <tr style="text-align: right;">
+          <th></th>
+          <th>assumed standard deviation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>top_xy_m</th>
+          <td>5.0</td>
+        </tr>
+        <tr>
+          <th>top_z_m</th>
+          <td>2.0</td>
+        </tr>
+        <tr>
+          <th>base_xy_m</th>
+          <td>25.0</td>
+        </tr>
+        <tr>
+          <th>base_z_m</th>
+          <td>15.0</td>
+        </tr>
+        <tr>
+          <th>tilt_deg</th>
+          <td>5.0</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    </div>
+    <br />
+    <br />
+
+.. GENERATED FROM PYTHON SOURCE LINES 725-732
+
+For a point, the contribution is
+``sqrt((d/dx * sigma_xy)**2 + (d/dy * sigma_xy)**2 + (d/dz * sigma_z)**2)``; for an
+orientation, the change per degree times ``tilt_deg / sqrt(2)``. A tilt of ``tilt_deg``
+in a random direction puts, on average, only ``tilt_deg / sqrt(2)`` along the direction
+the depth is most sensitive to; the other half of the variance goes into the direction
+it does not respond to. The table ranks the 16 inputs by their share of the variance
+of the depth.
+
+.. GENERATED FROM PYTHON SOURCE LINES 734-747
+
+.. code-block:: Python
+
+    def point_rows(sigma):
+        """One row per surface point: gradient, assumed sigma and contribution."""
+        rows = []
+        for i, label in enumerate(LABELS):
+            kind = 'top' if label.startswith('T') else 'base'
+            s_xy, s_z = sigma[f'{kind}_xy_m'], sigma[f'{kind}_z_m']
+            contribution = np.sqrt(((d_sp[i, :2] * s_xy) ** 2).sum() + (
+                d_sp[i, 2] * s_z) ** 2)
+            rows.append((label, f'{kind} point', np.linalg.norm(d_sp[i]), 'm per m',
+                         f'{s_xy:g} m xy, {s_z:g} m z', contribution))
+        return rows
+
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 748-750
+
+The two orientations get rows of the same form, with the change per degree of tilt as
+their gradient.
+
+.. GENERATED FROM PYTHON SOURCE LINES 752-762
+
+.. code-block:: Python
+
+    def orientation_rows(sigma):
+        """One row per orientation."""
+        rows = []
+        for name, change in zip(('orientation shale', 'orientation sandstone'), per_degree):
+            rows.append((name, 'orientation', change, 'm per degree',
+                         f'{sigma["tilt_deg"]:g} deg',
+                         change * sigma['tilt_deg'] / np.sqrt(2)))
+        return rows
+
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 763-765
+
+Together they make the ranking. The variances of independent inputs add, so the root
+of the sum of squares is the standard deviation of the depth.
+
+.. GENERATED FROM PYTHON SOURCE LINES 767-782
+
+.. code-block:: Python
+
+    def ranking(sigma):
+        """Inputs ranked by the first-order variance of the depth at W they contribute."""
+        columns = ['input', 'type', 'gradient', 'unit', 'sigma', 'contribution (m)']
+        table = pd.DataFrame(point_rows(sigma) + orientation_rows(sigma),
+                             columns=columns).set_index('input')
+        variance = table['contribution (m)'] ** 2
+        table['share'] = variance / variance.sum()
+        return table.sort_values('share', ascending=False)
+
+
+    ranked = ranking(SIGMA)
+    linear_std = float(np.sqrt((ranked['contribution (m)'] ** 2).sum()))
+    print(f'linearised standard deviation of the depth at W: {linear_std:.2f} m')
+    ranked.round(3)
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    linearised standard deviation of the depth at W: 4.14 m
+
+
+.. raw:: html
+
+    <div class="output_subarea output_html rendered_html output_result">
+    <div>
+    <style scoped>
+        .dataframe tbody tr th:only-of-type {
+            vertical-align: middle;
+        }
+
+        .dataframe tbody tr th {
+            vertical-align: top;
+        }
+
+        .dataframe thead th {
+            text-align: right;
+        }
+    </style>
+    <table border="1" class="dataframe">
+      <thead>
+        <tr style="text-align: right;">
+          <th></th>
+          <th>type</th>
+          <th>gradient</th>
+          <th>unit</th>
+          <th>sigma</th>
+          <th>contribution (m)</th>
+          <th>share</th>
+        </tr>
+        <tr>
+          <th>input</th>
+          <th></th>
+          <th></th>
+          <th></th>
+          <th></th>
+          <th></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>B3</th>
+          <td>base point</td>
+          <td>0.133</td>
+          <td>m per m</td>
+          <td>25 m xy, 15 m z</td>
+          <td>2.237</td>
+          <td>0.292</td>
+        </tr>
+        <tr>
+          <th>orientation shale</th>
+          <td>orientation</td>
+          <td>0.622</td>
+          <td>m per degree</td>
+          <td>5 deg</td>
+          <td>2.200</td>
+          <td>0.283</td>
+        </tr>
+        <tr>
+          <th>B1</th>
+          <td>base point</td>
+          <td>0.139</td>
+          <td>m per m</td>
+          <td>25 m xy, 15 m z</td>
+          <td>2.080</td>
+          <td>0.253</td>
+        </tr>
+        <tr>
+          <th>T6</th>
+          <td>top point</td>
+          <td>0.542</td>
+          <td>m per m</td>
+          <td>5 m xy, 2 m z</td>
+          <td>1.281</td>
+          <td>0.096</td>
+        </tr>
+        <tr>
+          <th>T1</th>
+          <td>top point</td>
+          <td>0.374</td>
+          <td>m per m</td>
+          <td>5 m xy, 2 m z</td>
+          <td>0.781</td>
+          <td>0.036</td>
+        </tr>
+        <tr>
+          <th>orientation sandstone</th>
+          <td>orientation</td>
+          <td>0.199</td>
+          <td>m per degree</td>
+          <td>5 deg</td>
+          <td>0.705</td>
+          <td>0.029</td>
+        </tr>
+        <tr>
+          <th>B0</th>
+          <td>base point</td>
+          <td>0.015</td>
+          <td>m per m</td>
+          <td>25 m xy, 15 m z</td>
+          <td>0.232</td>
+          <td>0.003</td>
+        </tr>
+        <tr>
+          <th>T0</th>
+          <td>top point</td>
+          <td>0.063</td>
+          <td>m per m</td>
+          <td>5 m xy, 2 m z</td>
+          <td>0.190</td>
+          <td>0.002</td>
+        </tr>
+        <tr>
+          <th>T2</th>
+          <td>top point</td>
+          <td>0.065</td>
+          <td>m per m</td>
+          <td>5 m xy, 2 m z</td>
+          <td>0.189</td>
+          <td>0.002</td>
+        </tr>
+        <tr>
+          <th>T7</th>
+          <td>top point</td>
+          <td>0.075</td>
+          <td>m per m</td>
+          <td>5 m xy, 2 m z</td>
+          <td>0.177</td>
+          <td>0.002</td>
+        </tr>
+        <tr>
+          <th>B2</th>
+          <td>base point</td>
+          <td>0.010</td>
+          <td>m per m</td>
+          <td>25 m xy, 15 m z</td>
+          <td>0.157</td>
+          <td>0.001</td>
+        </tr>
+        <tr>
+          <th>B4</th>
+          <td>base point</td>
+          <td>0.007</td>
+          <td>m per m</td>
+          <td>25 m xy, 15 m z</td>
+          <td>0.110</td>
+          <td>0.001</td>
+        </tr>
+        <tr>
+          <th>T5</th>
+          <td>top point</td>
+          <td>0.028</td>
+          <td>m per m</td>
+          <td>5 m xy, 2 m z</td>
+          <td>0.069</td>
+          <td>0.000</td>
+        </tr>
+        <tr>
+          <th>B5</th>
+          <td>base point</td>
+          <td>0.002</td>
+          <td>m per m</td>
+          <td>25 m xy, 15 m z</td>
+          <td>0.029</td>
+          <td>0.000</td>
+        </tr>
+        <tr>
+          <th>T4</th>
+          <td>top point</td>
+          <td>0.009</td>
+          <td>m per m</td>
+          <td>5 m xy, 2 m z</td>
+          <td>0.020</td>
+          <td>0.000</td>
+        </tr>
+        <tr>
+          <th>T3</th>
+          <td>top point</td>
+          <td>0.007</td>
+          <td>m per m</td>
+          <td>5 m xy, 2 m z</td>
+          <td>0.016</td>
+          <td>0.000</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    </div>
+    <br />
+    <br />
+
+.. GENERATED FROM PYTHON SOURCE LINES 783-784
+
+The shares of the variance, by input and by type of input.
+
+.. GENERATED FROM PYTHON SOURCE LINES 786-795
+
+.. code-block:: Python
+
+    colors = {'top point': '#9aa5b1', 'base point': '#e9c46a', 'orientation': '#d1495b'}
+    fig, ax = plt.subplots()
+    plot = ranked.iloc[::-1]
+    ax.barh(plot.index, plot['share'] * 100, color=[colors[t] for t in plot['type']])
+    ax.set(xlabel='share of the variance of the depth at W (%)', ylabel='input',
+           title=f'Which input matters most (linearised std {linear_std:.1f} m)')
+    handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in colors.values()]
+    _ = ax.legend(handles, colors, loc='lower right')
+
+
+
+
+.. image-sg:: /tutorials/c_advanced/images/sphx_glr_e05_gradients_and_pytorch_008.png
+   :alt: Which input matters most (linearised std 4.1 m)
+   :srcset: /tutorials/c_advanced/images/sphx_glr_e05_gradients_and_pytorch_008.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 796-803
+
+.. code-block:: Python
+
+    by_type = ranked.groupby('type')['share'].sum().mul(100).round(1)
+    points = ranked[ranked['unit'] == 'm per m']
+    print(f'point with the largest gradient: {points["gradient"].idxmax()}; '
+          f'point with the largest contribution: {points.index[0]}',
+          f'share by type of input (%): {by_type.to_dict()}',
+          sep='\n')
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    point with the largest gradient: T6; point with the largest contribution: B3
+    share by type of input (%): {'base point': 55.0, 'orientation': 31.2, 'top point': 13.8}
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 804-813
+
+The largest gradient is not always the largest contributor, because a contribution is
+the gradient times the uncertainty. Among the points, T6 has the largest gradient
+(0.54 m per m), but B3 contributes more (2.2 m against 1.3 m): its gradient is four
+times smaller and its sigma is several times larger. B3, the tilt of the shale
+orientation and B1 come out about equal, at roughly 29 %, 28 % and 25 % of the
+variance, and together they cause about 80 % of it. By type, the base points carry
+about 55 %, the orientations 31 % and the top points 14 %. In this model, the inputs to
+re-measure first are these three. The numbers hold for the sigmas assumed above, not
+for the data of a real project.
+
+.. GENERATED FROM PYTHON SOURCE LINES 815-825
+
+Check with a Monte Carlo run
+----------------------------
+The first-order estimate is linear. To check it, we draw 200 realisations of all inputs
+from the same distributions, compute each with numpy in float64 on the well grid, and
+read the depth. Points move with ``gp.modify_surface_points``; the orientations are
+set through their pole-vector components ``G_x``, ``G_y``, ``G_z`` in each element's
+table (the helper ``set_orientation`` below). A tilt ``t`` in direction ``a`` gives the unit vector
+``(sin t cos a, sin t sin a, cos t)``.
+:ref:`sphx_glr_how_to_questions_f06_monte_carlo_uncertainty.py` shows the same
+method on a whole model.
+
+.. GENERATED FROM PYTHON SOURCE LINES 827-843
+
+.. code-block:: Python
+
+    rng = np.random.default_rng(7)
+    is_top_pt = np.arange(len(LABELS)) < len(TOP_XY)
+    sigma_xy = np.where(is_top_pt, SIGMA['top_xy_m'], SIGMA['base_xy_m'])
+    sigma_z = np.where(is_top_pt, SIGMA['top_z_m'], SIGMA['base_z_m'])
+    # shale and sandstone; the third element, the basement, has no orientation
+    elements = model.structural_frame.structural_elements[:2]
+
+
+    def set_orientation(element, tilt_deg, azimuth):
+        """Set the orientation vector of an element to a tilt from vertical (degrees)."""
+        t = np.radians(tilt_deg)
+        for component, value in (('G_x', np.sin(t) * np.cos(azimuth)),
+                                 ('G_y', np.sin(t) * np.sin(azimuth)), ('G_z', np.cos(t))):
+            element.orientations.data[component][0] = value
+
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 844-845
+
+One realisation moves every point and tilts both orientations.
+
+.. GENERATED FROM PYTHON SOURCE LINES 847-860
+
+.. code-block:: Python
+
+    def draw_inputs():
+        """Write one random draw of all inputs into the model."""
+        gp.modify_surface_points(
+            model,
+            X=sp_world[:, 0] + rng.normal(0, 1, len(LABELS)) * sigma_xy,
+            Y=sp_world[:, 1] + rng.normal(0, 1, len(LABELS)) * sigma_xy,
+            Z=sp_world[:, 2] + rng.normal(0, 1, len(LABELS)) * sigma_z,
+        )
+        for element_ in elements:
+            set_orientation(element_, rng.normal(0, SIGMA['tilt_deg']),
+                            rng.uniform(0, 2 * np.pi))
+
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 861-863
+
+Each of the 200 draws is computed and its depth at W is read. Afterwards the model
+gets its original inputs back.
+
+.. GENERATED FROM PYTHON SOURCE LINES 865-878
+
+.. code-block:: Python
+
+    mc_depth = []
+    for _ in range(200):
+        draw_inputs()
+        gp.compute_model(model, NUMPY)
+        phi_r, values_r = well_field()
+        mc_depth.append(crossing_z(phi_r, values_r[0]))
+    mc_depth = np.array(mc_depth)
+
+    # the inputs go back to their original values
+    gp.modify_surface_points(model, X=sp_world[:, 0], Y=sp_world[:, 1], Z=sp_world[:, 2])
+    for element_ in elements:
+        set_orientation(element_, 0., 0.)
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 879-887
+
+.. code-block:: Python
+
+    pd.Series({
+        'linearised std (m)': round(linear_std, 2),
+        'Monte Carlo std (m)': round(float(mc_depth.std(ddof=1)), 2),
+        'Monte Carlo mean minus original depth (m)': round(float(
+            mc_depth.mean() - well_depth), 2),
+        'realisations': len(mc_depth),
+    }, name='depth at W').to_frame()
+
+
+
+
+
+
+.. raw:: html
+
+    <div class="output_subarea output_html rendered_html output_result">
+    <div>
+    <style scoped>
+        .dataframe tbody tr th:only-of-type {
+            vertical-align: middle;
+        }
+
+        .dataframe tbody tr th {
+            vertical-align: top;
+        }
+
+        .dataframe thead th {
+            text-align: right;
+        }
+    </style>
+    <table border="1" class="dataframe">
+      <thead>
+        <tr style="text-align: right;">
+          <th></th>
+          <th>depth at W</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>linearised std (m)</th>
+          <td>4.14</td>
+        </tr>
+        <tr>
+          <th>Monte Carlo std (m)</th>
+          <td>4.17</td>
+        </tr>
+        <tr>
+          <th>Monte Carlo mean minus original depth (m)</th>
+          <td>-0.37</td>
+        </tr>
+        <tr>
+          <th>realisations</th>
+          <td>200.00</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    </div>
+    <br />
+    <br />
+
+.. GENERATED FROM PYTHON SOURCE LINES 888-889
+
+The histogram of the 200 depths with the normal curve of the linear estimate.
+
+.. GENERATED FROM PYTHON SOURCE LINES 891-903
+
+.. code-block:: Python
+
+    fig, ax = plt.subplots()
+    ax.hist(mc_depth, bins=20, density=True, color='#9aa5b1', edgecolor='k',
+            label='Monte Carlo (float64)')
+    x = np.linspace(mc_depth.min(), mc_depth.max(), 200)
+    ax.plot(x, np.exp(-.5 * ((x - well_depth) / linear_std) ** 2)
+            / (linear_std * np.sqrt(2 * np.pi)), color='#d1495b', lw=2,
+            label='linear estimate (float32 gradients)')
+    ax.axvline(well_depth, color='k', ls='--', label='original depth')
+    ax.set(xlabel='top of sandstone at W (m)', ylabel='density (1/m)',
+           title='Depth at W under input uncertainty')
+    _ = ax.legend(loc='upper left')
+
+
+
+
+.. image-sg:: /tutorials/c_advanced/images/sphx_glr_e05_gradients_and_pytorch_009.png
+   :alt: Depth at W under input uncertainty
+   :srcset: /tutorials/c_advanced/images/sphx_glr_e05_gradients_and_pytorch_009.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 904-922
+
+The linear estimate and the Monte Carlo run give 4.1 m and 4.2 m, which agree within
+the sampling error of about 5 % that 200 realisations leave in the Monte Carlo standard
+deviation. The Monte Carlo mean depth differs from the original depth by a small
+fraction of the 4 m spread, so the response is close to linear. Both halves use the same error model, a tilt of 5 degrees in a random
+direction. The gradients are float32 and taken at the original inputs, and the Monte
+Carlo run is float64, so no exact agreement is claimed. The ranking is what matters here.
+
+The linear estimate fails when the sigmas are large against the wavelength of the fold,
+because the gradients change over the range of the inputs, or when a contact lies near
+the end of the well: if a perturbed contact leaves the 0 to -600 m well, no crossing
+is found and ``crossing_z`` raises an ``IndexError``. Larger sigmas make this more likely.
+
+Gravity is different. With the PyTorch backend the gradients of ``sol.gravity`` exist
+with respect to the densities only: the voxel ids pass through a rounding that
+blocks the gradient, and ``torch.autograd.grad(..., allow_unused=True)`` returns
+``None`` for the surface points. The sensitivity of the gravity to geometry needs forward
+runs of perturbed geometries; :ref:`sphx_glr_how_to_questions_d04_gravity_profile.py`
+compares two interpretations this way.
+
+.. GENERATED FROM PYTHON SOURCE LINES 924-928
 
 Leaving GemPy as we found it
 ----------------------------
 The PyTorch backend changes global state: the engine backend, the torch grad mode and
 some functions of the ``torch`` module itself. Later code expects numpy and float64.
 
-.. GENERATED FROM PYTHON SOURCE LINES 639-654
+.. GENERATED FROM PYTHON SOURCE LINES 930-945
 
 .. code-block:: Python
 
@@ -1612,7 +2446,7 @@ some functions of the ``torch`` module itself. Later code expects numpy and floa
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 655-661
+.. GENERATED FROM PYTHON SOURCE LINES 946-956
 
 Choices made here
 -----------------
@@ -1620,11 +2454,18 @@ Choices made here
 * The contact depth comes from linear interpolation of the field between 2 m samples.
 * PyTorch in float32 for gradients; numpy in float64 for figures and checks.
 * Gradient descent moves one point in z, with learning rate 1 for 6 steps.
+* Assumed standard deviations for the ranking: top points 5 m in x and y and 2 m in z;
+  base points 25 m in x and y and 15 m in z; both orientations 5 degrees of tilt. They
+  are invented for the example. The Monte Carlo check draws 200 realisations with a
+  fixed seed.
 
-.. GENERATED FROM PYTHON SOURCE LINES 663-673
+.. GENERATED FROM PYTHON SOURCE LINES 958-974
 
 With real data
 --------------
+* The sigmas come from the data: a measurement error of a compass, the positional error of
+  a pick on a map or section. Correlated errors, such as one wrong velocity model
+  shifting every pick, break the independence assumed in the ranking.
 * Many wells and many points call for an optimizer such as ``torch.optim.Adam`` and a
   misfit summed over wells. Move several points, or orientations, together.
 * A good fit to a few wells is not a unique model. Bayesian inference gives the spread
@@ -1634,14 +2475,19 @@ With real data
   solution, in the warm start of the solver. This page's model has no faults.
 * Gradients are local. Large moves change which points matter; recompute them.
 
-.. GENERATED FROM PYTHON SOURCE LINES 675-679
+For the same kind of uncertainty by sampling instead of gradients, see
+:ref:`sphx_glr_how_to_questions_g07_fault_crossing_probability.py`.
+
+.. GENERATED FROM PYTHON SOURCE LINES 976-982
 
 Exercises
 ---------
 * Move the two most sensitive points together. Does the descent need fewer steps?
 * Differentiate the thickness of the sandstone at W. Which base points matter?
+* Make the B points as precise as the T points. Which input leads now?
+* Multiply all sigmas by 4. Does the Monte Carlo std still follow the linear estimate?
 
-.. GENERATED FROM PYTHON SOURCE LINES 681-688
+.. GENERATED FROM PYTHON SOURCE LINES 984-991
 
 Built with
 ----------
@@ -1651,7 +2497,7 @@ line shows the installed metadata (``importlib.metadata``) and the module actual
 imported (its ``__version__`` and folder); with editable installs the two can
 differ, and the imported one is the code that ran.
 
-.. GENERATED FROM PYTHON SOURCE LINES 690-706
+.. GENERATED FROM PYTHON SOURCE LINES 993-1009
 
 .. code-block:: Python
 
@@ -1749,7 +2595,7 @@ differ, and the imported one is the code that ran.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.763 seconds)
+   **Total running time of the script:** (0 minutes 3.832 seconds)
 
 
 .. _sphx_glr_download_tutorials_c_advanced_e05_gradients_and_pytorch.py:

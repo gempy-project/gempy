@@ -18,7 +18,7 @@
 .. _sphx_glr_tutorials_b_fundamentals_f06_save_load.py:
 
 
-Saving and Loading gempy Models
+Saving and Loading GemPy Models
 ===============================
 
 Serializing a configured model to disk, and loading it back in a later session
@@ -42,9 +42,10 @@ both model iterations for comparison.
    below). This matters most for models that are expensive to compute. gempy
    does not natively support saving computed solutions, but they can be saved
    with Python's built-in ``pickle`` module instead; an example is shown at
-   the end of this tutorial.
+   the end of this tutorial. The section *Which file keeps what* compares
+   ``.gempy`` files, JSON files, pickles and the result exports.
 
-.. GENERATED FROM PYTHON SOURCE LINES 30-37
+.. GENERATED FROM PYTHON SOURCE LINES 31-38
 
 .. code-block:: Python
 
@@ -62,15 +63,17 @@ both model iterations for comparison.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 46-51
+.. GENERATED FROM PYTHON SOURCE LINES 47-54
 
 Setting up the initial model
 ----------------------------
 We start by recreating the simple horizontal stratigraphy model from the
 example gallery (see `Model 1
 <https://docs.gempy.org/examples/geometries/a01_horizontal_stratigraphic.html>`_).
+``map_stack_to_surfaces`` assigns the units to structural groups; *stack* is an older
+name for a group.
 
-.. GENERATED FROM PYTHON SOURCE LINES 53-71
+.. GENERATED FROM PYTHON SOURCE LINES 56-74
 
 .. code-block:: Python
 
@@ -142,12 +145,12 @@ example gallery (see `Model 1
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 72-74
+.. GENERATED FROM PYTHON SOURCE LINES 75-77
 
 We can now compute and plot the initial model. The layers are fully horizontal,
 which gives us a clear reference before editing the input data.
 
-.. GENERATED FROM PYTHON SOURCE LINES 76-78
+.. GENERATED FROM PYTHON SOURCE LINES 79-81
 
 .. code-block:: Python
 
@@ -166,7 +169,7 @@ which gives us a clear reference before editing the input data.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 79-81
+.. GENERATED FROM PYTHON SOURCE LINES 82-84
 
 .. code-block:: Python
 
@@ -186,11 +189,11 @@ which gives us a clear reference before editing the input data.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae58e02d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f5425f750>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 82-89
+.. GENERATED FROM PYTHON SOURCE LINES 85-92
 
 Saving the initial model
 ------------------------
@@ -200,7 +203,7 @@ If the supplied path has no file extension, ``.gempy`` is added
 automatically. Here we save the horizontal model before making any changes,
 so we can compare this iteration with a modified one later.
 
-.. GENERATED FROM PYTHON SOURCE LINES 91-98
+.. GENERATED FROM PYTHON SOURCE LINES 94-101
 
 .. code-block:: Python
 
@@ -224,7 +227,7 @@ so we can compare this iteration with a modified one later.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 99-111
+.. GENERATED FROM PYTHON SOURCE LINES 102-114
 
 ``save_model`` returns the actual path that was written. In this case, the
 resulting file is ``horizontal_initial_model.gempy``.
@@ -239,7 +242,7 @@ By default, gempy validates the serialization by reconstructing the model in
 memory before writing it to disk. This check can be disabled with
 ``validate_serialization=False`` if needed.
 
-.. GENERATED FROM PYTHON SOURCE LINES 113-123
+.. GENERATED FROM PYTHON SOURCE LINES 116-126
 
 .. note::
    Model serialization is still in development, and compatibility across gempy
@@ -252,7 +255,7 @@ memory before writing it to disk. This check can be disabled with
    used to save the model. The current gempy version can also be checked
    directly:
 
-.. GENERATED FROM PYTHON SOURCE LINES 125-127
+.. GENERATED FROM PYTHON SOURCE LINES 128-130
 
 .. code-block:: Python
 
@@ -271,15 +274,15 @@ memory before writing it to disk. This check can be disabled with
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 128-133
+.. GENERATED FROM PYTHON SOURCE LINES 131-136
 
 Modifying the input data
 ------------------------
 Now we make the model less horizontal by raising the surface points on the
 right side of the model and lowering them on the left side. This changes the
-model definition itself, not just the computed result.
+model definition itself, not only the computed result.
 
-.. GENERATED FROM PYTHON SOURCE LINES 135-146
+.. GENERATED FROM PYTHON SOURCE LINES 138-149
 
 .. code-block:: Python
 
@@ -307,13 +310,13 @@ model definition itself, not just the computed result.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 147-150
+.. GENERATED FROM PYTHON SOURCE LINES 150-153
 
 The initial orientations were horizontal. Because the edited contacts now dip
 along the x direction, we also update the orientation vectors before
 recomputing.
 
-.. GENERATED FROM PYTHON SOURCE LINES 152-163
+.. GENERATED FROM PYTHON SOURCE LINES 155-166
 
 .. code-block:: Python
 
@@ -341,13 +344,13 @@ recomputing.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 164-167
+.. GENERATED FROM PYTHON SOURCE LINES 167-170
 
 Recomputing and visualizing the modified model
 ----------------------------------------------
 The model now contains a tilted version of the initial stratigraphy.
 
-.. GENERATED FROM PYTHON SOURCE LINES 169-171
+.. GENERATED FROM PYTHON SOURCE LINES 172-174
 
 .. code-block:: Python
 
@@ -366,7 +369,7 @@ The model now contains a tilted version of the initial stratigraphy.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 172-174
+.. GENERATED FROM PYTHON SOURCE LINES 175-177
 
 .. code-block:: Python
 
@@ -386,18 +389,18 @@ The model now contains a tilted version of the initial stratigraphy.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdab019fd50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f5425e450>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 175-179
+.. GENERATED FROM PYTHON SOURCE LINES 178-182
 
 Saving the modified model
 -------------------------
 Saving again gives us a second model file that represents a later iteration
 of the same modeling workflow.
 
-.. GENERATED FROM PYTHON SOURCE LINES 181-188
+.. GENERATED FROM PYTHON SOURCE LINES 184-191
 
 .. code-block:: Python
 
@@ -421,14 +424,14 @@ of the same modeling workflow.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 189-193
+.. GENERATED FROM PYTHON SOURCE LINES 192-196
 
 Loading both model iterations
 -----------------------------
 A saved model can be reconstructed with ``load_model``. When loading, the
 ``.gempy`` extension must be included explicitly.
 
-.. GENERATED FROM PYTHON SOURCE LINES 195-198
+.. GENERATED FROM PYTHON SOURCE LINES 198-201
 
 .. code-block:: Python
 
@@ -442,7 +445,7 @@ A saved model can be reconstructed with ``load_model``. When loading, the
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 199-205
+.. GENERATED FROM PYTHON SOURCE LINES 202-208
 
 Model definition vs. computed solution
 --------------------------------------
@@ -451,7 +454,103 @@ preserves the model definition and the data required to reconstruct it, but
 not the computed ``Solutions`` object -- loaded models need to be computed
 again before their results are used.
 
-.. GENERATED FROM PYTHON SOURCE LINES 207-210
+.. GENERATED FROM PYTHON SOURCE LINES 210-213
+
+Before recomputing, we can check what the loaded model holds. The table
+compares the model we saved last (``geo_model``, already computed) with the
+model loaded from that file (``loaded_tilted_model``):
+
+.. GENERATED FROM PYTHON SOURCE LINES 215-233
+
+.. code-block:: Python
+
+    import pandas as pd
+
+
+    def describe(model):
+        return {
+            "active grids": model.grid.active_grids.name.replace("|NONE", ""),
+            "kernel range": model.interpolation_options.kernel_options.range,
+            "surface points": len(model.surface_points_copy.data),
+            "orientations": len(model.orientations_copy.data),
+            "solutions is None": model.solutions is None,
+        }
+
+
+    pd.DataFrame({
+        "geo_model": describe(geo_model),
+        "loaded_tilted_model": describe(loaded_tilted_model),
+    })
+
+
+
+
+
+
+.. raw:: html
+
+    <div class="output_subarea output_html rendered_html output_result">
+    <div>
+    <style scoped>
+        .dataframe tbody tr th:only-of-type {
+            vertical-align: middle;
+        }
+
+        .dataframe tbody tr th {
+            vertical-align: top;
+        }
+
+        .dataframe thead th {
+            text-align: right;
+        }
+    </style>
+    <table border="1" class="dataframe">
+      <thead>
+        <tr style="text-align: right;">
+          <th></th>
+          <th>geo_model</th>
+          <th>loaded_tilted_model</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>active grids</th>
+          <td>OCTREE</td>
+          <td>OCTREE</td>
+        </tr>
+        <tr>
+          <th>kernel range</th>
+          <td>1.7</td>
+          <td>1.7</td>
+        </tr>
+        <tr>
+          <th>surface points</th>
+          <td>12</td>
+          <td>12</td>
+        </tr>
+        <tr>
+          <th>orientations</th>
+          <td>2</td>
+          <td>2</td>
+        </tr>
+        <tr>
+          <th>solutions is None</th>
+          <td>False</td>
+          <td>True</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    </div>
+    <br />
+    <br />
+
+.. GENERATED FROM PYTHON SOURCE LINES 234-236
+
+Everything that defines the model is equal. Only ``solutions`` differs: the
+loaded model has none yet.
+
+.. GENERATED FROM PYTHON SOURCE LINES 238-241
 
 .. code-block:: Python
 
@@ -471,7 +570,7 @@ again before their results are used.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 211-217
+.. GENERATED FROM PYTHON SOURCE LINES 242-248
 
 Comparing the loaded models
 ---------------------------
@@ -480,7 +579,7 @@ other gempy model. The initial saved model (``loaded_initial_model``) is still
 horizontal, while the second saved model (``loaded_tilted_model``) contains
 the tilted input data:
 
-.. GENERATED FROM PYTHON SOURCE LINES 219-222
+.. GENERATED FROM PYTHON SOURCE LINES 250-253
 
 .. code-block:: Python
 
@@ -513,15 +612,15 @@ the tilted input data:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdab019fd50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f4debf150>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 223-224
+.. GENERATED FROM PYTHON SOURCE LINES 254-255
 
 We can also inspect both loaded iterations in 3D:
 
-.. GENERATED FROM PYTHON SOURCE LINES 226-229
+.. GENERATED FROM PYTHON SOURCE LINES 257-260
 
 .. code-block:: Python
 
@@ -591,11 +690,95 @@ We can also inspect both loaded iterations in 3D:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdae2f9e5f0>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f541867b0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 230-244
+.. GENERATED FROM PYTHON SOURCE LINES 261-342
+
+Which file keeps what
+---------------------
+Besides ``.gempy`` files, a model can be written as JSON, as a pickle, or
+exported as meshes and grids. They keep different parts of a model:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 32 17 17 17 17
+
+   * - Kept
+     - ``.gempy``
+     - JSON
+     - pickle
+     - exports
+   * - Input data with nuggets
+     - yes
+     - yes
+     - yes
+     - no
+   * - Groups, relations and fault relations
+     - yes
+     - yes
+     - yes
+     - no
+   * - Colours
+     - yes
+     - yes
+     - yes
+     - no
+   * - Interpolation options
+     - yes
+     - range, ``c_o``, octree levels, mesh extraction and evaluation options
+     - yes
+     - no
+   * - Grid extent and resolution
+     - yes
+     - dense grid only
+     - yes
+     - as the exported array or mesh
+   * - Extra grids (topography, sections, custom with segment names, centered)
+     - yes
+     - no
+     - yes
+     - no
+   * - Computed solutions
+     - no
+     - no
+     - yes
+     - yes, as results only
+   * - Loads back into GemPy
+     - ``gp.load_model``
+     - ``JsonIO.load_model_from_json``
+     - ``pickle.load``, same environment only
+     - no
+
+**.gempy** (``gp.save_model`` / ``gp.load_model``) is the format to save
+models with. It keeps the whole definition, including topography, sections,
+custom grids and the centered grid, but not the solutions. As noted above,
+compatibility across GemPy versions is not guaranteed.
+
+**JSON** (``JsonIO.save_model_to_json`` / ``JsonIO.load_model_from_json``,
+imported from ``gempy.modules.json_io``) is a readable way to exchange input data. It
+writes surface points with their nuggets, orientations as gradient vectors (polarity
+is written as 1), groups, relation types, fault relations, colours, the kernel range
+and ``c_o``, the evaluation options, and the extent and resolution of the dense grid.
+It does not write topography, sections, custom grids or the centered grid, and it
+fills an empty ``owner`` metadata field with ``GemPy Modeller``. A model that only has
+an octree grid, such as the one on this page, cannot be written to JSON: saving raises
+an ``AttributeError`` because there is no dense grid to describe. Because of these
+gaps, after loading a JSON file compare ``element.number_of_points`` and
+``element.number_of_orientations`` with the original, and keep ``.gempy`` as the file
+you save models to. For the format, see the scripts in
+``examples/tutorials/c_advanced/json_io`` of the GemPy repository.
+
+**pickle** keeps everything in memory, solutions included, but only loads in
+the same Python, GemPy and dependency versions (see below).
+
+**Exports** (meshes as ``.vtp``, ``.obj`` or ``.stl``; grids as ``.vti`` or
+``.csv``) hold results only. They cannot be loaded back as a model. The
+how-to :ref:`sphx_glr_how_to_outputs_e05_export_formats.py` shows each
+export, and :doc:`/guides/data_model` explains what a ``GeoModel`` contains.
+
+.. GENERATED FROM PYTHON SOURCE LINES 344-358
 
 Saving computed results instead
 --------------------------------
@@ -612,7 +795,7 @@ Python's built-in ``pickle`` module, computed solutions included.
    different environment, so treat this as a short-term convenience rather
    than a durable storage format.
 
-.. GENERATED FROM PYTHON SOURCE LINES 246-253
+.. GENERATED FROM PYTHON SOURCE LINES 360-367
 
 .. code-block:: Python
 
@@ -630,12 +813,12 @@ Python's built-in ``pickle`` module, computed solutions included.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 254-256
+.. GENERATED FROM PYTHON SOURCE LINES 368-370
 
 Loading the pickle file back restores the model exactly as it was, including
 its computed solutions -- no ``compute_model`` call needed:
 
-.. GENERATED FROM PYTHON SOURCE LINES 258-263
+.. GENERATED FROM PYTHON SOURCE LINES 372-377
 
 .. code-block:: Python
 
@@ -657,11 +840,11 @@ its computed solutions -- no ``compute_model`` call needed:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 264-265
+.. GENERATED FROM PYTHON SOURCE LINES 378-379
 
 Remove the example files created by this tutorial:
 
-.. GENERATED FROM PYTHON SOURCE LINES 267-271
+.. GENERATED FROM PYTHON SOURCE LINES 381-385
 
 .. code-block:: Python
 

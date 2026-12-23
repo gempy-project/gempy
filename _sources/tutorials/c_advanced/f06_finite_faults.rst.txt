@@ -18,7 +18,7 @@
 .. _sphx_glr_tutorials_c_advanced_f06_finite_faults.py:
 
 
-Finite faults
+Finite Faults
 =============
 
 A GemPy fault normally cuts the whole model, with the same offset everywhere. Real faults
@@ -515,13 +515,6 @@ Each version is computed in turn, and the timings are collected in a table.
 
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Chunking done: 10 chunks
-    Chunking done: 10 chunks
-
 
 .. raw:: html
 
@@ -554,7 +547,7 @@ Each version is computed in turn, and the timings are collected in a table.
           <th>0</th>
           <td>infinite fault</td>
           <td>Disabled</td>
-          <td>3.4</td>
+          <td>3.5</td>
         </tr>
         <tr>
           <th>1</th>
@@ -1215,13 +1208,6 @@ The taper matters where data are sparse, between and beyond the data.
 
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Chunking done: 10 chunks
-    Chunking done: 10 chunks
-
 
 
 
@@ -1458,7 +1444,6 @@ and the opposite-pole result at z = 290 m.
 
  .. code-block:: none
 
-    Chunking done: 10 chunks
 
     orientation pole: max difference from the engine    0.0
     opposite pole: max difference from the engine       0.6
@@ -1640,7 +1625,7 @@ differ, and the imported one is the code that ran.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 21.025 seconds)
+   **Total running time of the script:** (0 minutes 21.205 seconds)
 
 
 .. _sphx_glr_download_tutorials_c_advanced_f06_finite_faults.py:

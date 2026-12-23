@@ -25,9 +25,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="../../_static/styles/theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
@@ -36,13 +36,13 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=89773a00" />
+    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=241c9195" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=bbd35c604f57c52de8e4"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4">
 
     <script src="../../_static/documentation_options.js?v=a1254998"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -82,7 +82,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../../search.html"
@@ -147,15 +148,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../installation.html">
-    Installation
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../tutorials/index.html">
-    GemPy Tutorials
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how_to/index.html">
+    How-to guides
   </a>
 </li>
 
@@ -168,49 +176,18 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../external/external_examples.html">
-    External Examples
-  </a>
-</li>
-
-            <li class="nav-item dropdown">
-                <button class="btn dropdown-toggle nav-item" type="button"
-                data-bs-toggle="dropdown" aria-expanded="false"
-                aria-controls="pst-nav-more-links">
-                    More
-                </button>
-                <ul id="pst-nav-more-links" class="dropdown-menu">
-                    
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../api_reference.html">
-    Code
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
   </a>
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../meshing_and_field_queries.html">
-    Meshing options and fixed-weight field queries
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    API
   </a>
 </li>
 
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../resource_reporting.html">
-    Resource reporting with GemPy
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../numerical_robustness.html">
-    Numerical robustness
-  </a>
-</li>
-
-                </ul>
-            </li>
-            
   </ul>
 </nav></div>
       
@@ -222,7 +199,7 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -267,7 +244,7 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -307,15 +284,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../installation.html">
-    Installation
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../tutorials/index.html">
-    GemPy Tutorials
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how_to/index.html">
+    How-to guides
   </a>
 </li>
 
@@ -328,36 +312,15 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../external/external_examples.html">
-    External Examples
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../api_reference.html">
-    Code
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../meshing_and_field_queries.html">
-    Meshing options and fixed-weight field queries
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../resource_reporting.html">
-    Resource reporting with GemPy
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../numerical_robustness.html">
-    Numerical robustness
+    API
   </a>
 </li>
 
@@ -427,7 +390,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../geometries/e05_fault.html">Model 5 - Fault</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../geometries/f06_unconformity.html">Model 6 - Unconformity</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../geometries/g07_combination.html">Model 7 - Combination</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../geometries/h08_more_examples.html">Set of more complex examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometries/h08_more_examples.html">More example geometries</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Real Case Studies</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
@@ -439,6 +402,7 @@
 <li class="toctree-l2"><a class="reference internal" href="Perth_basin.html">Perth Basin, Western Australia</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1"><a class="reference internal" href="../z_other_projects/index.html">From Other Projects</a></li>
 </ul>
 </div>
 </nav></div>
@@ -555,9 +519,6 @@ disappears in that section.</p>
 </span>    <span class="p">}</span><span class="w">
 </span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Active grids: GridTypes.OCTREE|SECTIONS|NONE
-</pre></div>
-</div>
 <div class="output_subarea output_html rendered_html output_result">
 <table border="1" class="dataframe">
   <thead>
@@ -691,7 +652,7 @@ disappears in that section.</p>
 <img src="../../_images/sphx_glr_Alesmodel_001.png" srcset="../../_images/sphx_glr_Alesmodel_001.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><p>Plotting section traces</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">gpv</span><span class="o">.</span><span class="n">plot_section_traces</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_Alesmodel_002.png" srcset="../../_images/sphx_glr_Alesmodel_002.png" alt="Cell Number: -1 Direction: z" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;function plot_section_traces at 0x7fdaf228fc10&gt;
+<img src="../../_images/sphx_glr_Alesmodel_002.png" srcset="../../_images/sphx_glr_Alesmodel_002.png" alt="Cell Number: -1 Direction: z" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;function plot_section_traces at 0x7f200c8bbd70&gt;
 </pre></div>
 </div>
 <p>Setting faults</p>
@@ -806,9 +767,7 @@ Static Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-0-conte
 Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
 <iframe src='../../_static/static_viewer.html?fileURL=../_images/examples/real/images/sphx_glr_Alesmodel_003.vtksz' width='100%%' height='400px' frameborder='0'></iframe></div>
 </div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Active grids: GridTypes.OCTREE|TOPOGRAPHY|SECTIONS|NONE
-
-&lt;gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fda1fc9bcb0&gt;
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f2f83d2b0&gt;
 </pre></div>
 </div>
 <p>Getting the Carbon Series</p>
@@ -823,10 +782,6 @@ Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-1-
 </span>    <span class="n">nugget</span><span class="o">=</span><span class="mf">0.005</span><span class="w">
 </span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/gempy_engine/core/data/options/interpolation_options.py:291: DeprecationWarning: The number_octree_levels_surface attribute is deprecated and will be removed in the future. Useevaluation_options.number_octree_levels_surface instead.
-  warnings.warn("The number_octree_levels_surface attribute is deprecated and will be removed in the future. Use"
-</pre></div>
-</div>
 <div class="output_subarea output_html rendered_html output_result">
 
         <table>
@@ -1031,9 +986,7 @@ the kernel without building it in memory, which is what makes this model practic
 </span>    <span class="p">)</span><span class="w">
 </span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>/opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/gempy_engine/core/data/options/interpolation_options.py:200: DeprecationWarning: The mesh_extraction attribute is deprecated and will be removed in the future. Useevaluation_options.mesh_extraction instead.
-  warnings.warn(
-[KeOps] Generating code for Sum_Reduction reduction (with parameters 1) of formula (w*(o*((((-7*(Sqrt(Sum((a-b)**2)+c)/d)**2+(35*Pow(Sqrt(Sum((a-b)**2)+c),3))/e)-(7*Pow(Sqrt(Sum((a-b)**2)+c),5))/f)+(3*Pow(Sqrt(Sum((a-b)**2)+c),7))/g)-(((-7*(Sqrt(Sum((h-i)**2)+j)/k)**2+(35*Pow(Sqrt(Sum((h-i)**2)+j),3))/l)-(7*Pow(Sqrt(Sum((h-i)**2)+j),5))/m)+(3*Pow(Sqrt(Sum((h-i)**2)+j),7))/n))+v*(((h-i)|(p*q))*(((s+(105*Sqrt(Sum((h-i)**2)+j))/r)-(35*Pow(Sqrt(Sum((h-i)**2)+j),3))/t)+(21*Pow(Sqrt(Sum((h-i)**2)+j),5))/u)))+(x|(y+1))*(|*(z|{)+*((}|~)*(|))))* with a=Var(0,3,0), b=Var(1,3,1), c=Var(2,1,2), d=Var(3,1,2), e=Var(4,1,2), f=Var(5,1,2), g=Var(6,1,2), h=Var(7,3,0), i=Var(8,3,1), j=Var(9,1,2), k=Var(10,1,2), l=Var(11,1,2), m=Var(12,1,2), n=Var(13,1,2), o=Var(14,1,2), p=Var(15,3,0), q=Var(16,3,1), r=Var(17,1,2), s=Var(18,1,2), t=Var(19,1,2), u=Var(20,1,2), v=Var(21,1,2), w=Var(22,1,2), x=Var(23,2,0), y=Var(24,2,1), z=Var(25,3,0), {=Var(26,3,1), |=Var(27,1,2), }=Var(28,3,0), ~=Var(29,3,1), =Var(30,3,0), =Var(31,3,1), =Var(32,1,2), =Var(33,1,0) ... OK
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>[KeOps] Generating code for Sum_Reduction reduction (with parameters 1) of formula (w*(o*((((-7*(Sqrt(Sum((a-b)**2)+c)/d)**2+(35*Pow(Sqrt(Sum((a-b)**2)+c),3))/e)-(7*Pow(Sqrt(Sum((a-b)**2)+c),5))/f)+(3*Pow(Sqrt(Sum((a-b)**2)+c),7))/g)-(((-7*(Sqrt(Sum((h-i)**2)+j)/k)**2+(35*Pow(Sqrt(Sum((h-i)**2)+j),3))/l)-(7*Pow(Sqrt(Sum((h-i)**2)+j),5))/m)+(3*Pow(Sqrt(Sum((h-i)**2)+j),7))/n))+v*(((h-i)|(p*q))*(((s+(105*Sqrt(Sum((h-i)**2)+j))/r)-(35*Pow(Sqrt(Sum((h-i)**2)+j),3))/t)+(21*Pow(Sqrt(Sum((h-i)**2)+j),5))/u)))+(x|(y+1))*(|*(z|{)+*((}|~)*(|))))* with a=Var(0,3,0), b=Var(1,3,1), c=Var(2,1,2), d=Var(3,1,2), e=Var(4,1,2), f=Var(5,1,2), g=Var(6,1,2), h=Var(7,3,0), i=Var(8,3,1), j=Var(9,1,2), k=Var(10,1,2), l=Var(11,1,2), m=Var(12,1,2), n=Var(13,1,2), o=Var(14,1,2), p=Var(15,3,0), q=Var(16,3,1), r=Var(17,1,2), s=Var(18,1,2), t=Var(19,1,2), u=Var(20,1,2), v=Var(21,1,2), w=Var(22,1,2), x=Var(23,2,0), y=Var(24,2,1), z=Var(25,3,0), {=Var(26,3,1), |=Var(27,1,2), }=Var(28,3,0), ~=Var(29,3,1), =Var(30,3,0), =Var(31,3,1), =Var(32,1,2), =Var(33,1,0) ... OK
 [KeOps] Generating code for Sum_Reduction reduction (with parameters 1) of formula ((w*(o*((((-7*(Sqrt(Sum((a-b)**2)+c)/d)**2+(35*Pow(Sqrt(Sum((a-b)**2)+c),3))/e)-(7*Pow(Sqrt(Sum((a-b)**2)+c),5))/f)+(3*Pow(Sqrt(Sum((a-b)**2)+c),7))/g)-(((-7*(Sqrt(Sum((h-i)**2)+j)/k)**2+(35*Pow(Sqrt(Sum((h-i)**2)+j),3))/l)-(7*Pow(Sqrt(Sum((h-i)**2)+j),5))/m)+(3*Pow(Sqrt(Sum((h-i)**2)+j),7))/n))+v*(((h-i)|(p*q))*(((s+(105*Sqrt(Sum((h-i)**2)+j))/r)-(35*Pow(Sqrt(Sum((h-i)**2)+j),3))/t)+(21*Pow(Sqrt(Sum((h-i)**2)+j),5))/u)))+(x|(y+1))*(|*(z|{)+*((}|~)*(|))))+(|(+1))*(|
 ))* with a=Var(0,3,0), b=Var(1,3,1), c=Var(2,1,2), d=Var(3,1,2), e=Var(4,1,2), f=Var(5,1,2), g=Var(6,1,2), h=Var(7,3,0), i=Var(8,3,1), j=Var(9,1,2), k=Var(10,1,2), l=Var(11,1,2), m=Var(12,1,2), n=Var(13,1,2), o=Var(14,1,2), p=Var(15,3,0), q=Var(16,3,1), r=Var(17,1,2), s=Var(18,1,2), t=Var(19,1,2), u=Var(20,1,2), v=Var(21,1,2), w=Var(22,1,2), x=Var(23,2,0), y=Var(24,2,1), z=Var(25,3,0), {=Var(26,3,1), |=Var(27,1,2), }=Var(28,3,0), ~=Var(29,3,1), =Var(30,3,0), =Var(31,3,1), =Var(32,1,2), =Var(33,2,0), =Var(34,2,1), =Var(35,3,0),
 =Var(36,3,1), =Var(37,1,0) ... OK
@@ -1081,10 +1034,10 @@ Static Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-2-conte
 Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
 <iframe src='../../_static/static_viewer.html?fileURL=../_images/examples/real/images/sphx_glr_Alesmodel_007.vtksz' width='100%%' height='400px' frameborder='0'></iframe></div>
 </div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fda219bb690&gt;
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f4cbc6dd0&gt;
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 44.554 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 45.294 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-real-alesmodel-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/3c3dba831e64790e5048f3455451e5b3/Alesmodel.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">Alesmodel.ipynb</span></code></a></p>
@@ -1185,9 +1138,9 @@ Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-3-
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">

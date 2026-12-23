@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Set of more complex examples &#8212; GemPy</title>
+    <title>More example geometries &#8212; GemPy</title>
   
   
   
@@ -25,9 +25,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="../../_static/styles/theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
@@ -36,13 +36,13 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=89773a00" />
+    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=241c9195" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=bbd35c604f57c52de8e4"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4">
 
     <script src="../../_static/documentation_options.js?v=a1254998"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -82,7 +82,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../../search.html"
@@ -147,15 +148,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../installation.html">
-    Installation
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../tutorials/index.html">
-    GemPy Tutorials
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how_to/index.html">
+    How-to guides
   </a>
 </li>
 
@@ -168,49 +176,18 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../external/external_examples.html">
-    External Examples
-  </a>
-</li>
-
-            <li class="nav-item dropdown">
-                <button class="btn dropdown-toggle nav-item" type="button"
-                data-bs-toggle="dropdown" aria-expanded="false"
-                aria-controls="pst-nav-more-links">
-                    More
-                </button>
-                <ul id="pst-nav-more-links" class="dropdown-menu">
-                    
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../api_reference.html">
-    Code
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
   </a>
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../meshing_and_field_queries.html">
-    Meshing options and fixed-weight field queries
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    API
   </a>
 </li>
 
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../resource_reporting.html">
-    Resource reporting with GemPy
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../numerical_robustness.html">
-    Numerical robustness
-  </a>
-</li>
-
-                </ul>
-            </li>
-            
   </ul>
 </nav></div>
       
@@ -222,7 +199,7 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -267,7 +244,7 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -307,15 +284,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../installation.html">
-    Installation
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../tutorials/index.html">
-    GemPy Tutorials
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how_to/index.html">
+    How-to guides
   </a>
 </li>
 
@@ -328,36 +312,15 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../external/external_examples.html">
-    External Examples
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../api_reference.html">
-    Code
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../meshing_and_field_queries.html">
-    Meshing options and fixed-weight field queries
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../resource_reporting.html">
-    Resource reporting with GemPy
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../numerical_robustness.html">
-    Numerical robustness
+    API
   </a>
 </li>
 
@@ -427,7 +390,7 @@
 <li class="toctree-l2"><a class="reference internal" href="e05_fault.html">Model 5 - Fault</a></li>
 <li class="toctree-l2"><a class="reference internal" href="f06_unconformity.html">Model 6 - Unconformity</a></li>
 <li class="toctree-l2"><a class="reference internal" href="g07_combination.html">Model 7 - Combination</a></li>
-<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Set of more complex examples</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">More example geometries</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../real/index.html">Real Case Studies</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -439,6 +402,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../real/Perth_basin.html">Perth Basin, Western Australia</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1"><a class="reference internal" href="../z_other_projects/index.html">From Other Projects</a></li>
 </ul>
 </div>
 </nav></div>
@@ -485,7 +449,7 @@
     
     <li class="breadcrumb-item"><a href="index.html" class="nav-link">Simple Geometries</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Set of more complex examples</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">More example geometries</span></li>
   </ul>
 </nav>
 </div>
@@ -507,9 +471,18 @@
 <p><a class="reference internal" href="#sphx-glr-download-examples-geometries-h08-more-examples-py"><span class="std std-ref">Go to the end</span></a>
 to download the full example code.</p>
 </div>
-<section class="sphx-glr-example-title" id="set-of-more-complex-examples">
-<span id="sphx-glr-examples-geometries-h08-more-examples-py"></span><h1>Set of more complex examples<a class="headerlink" href="#set-of-more-complex-examples" title="Link to this heading">#</a></h1>
-<p>A set of more complex examples</p>
+<section class="sphx-glr-example-title" id="more-example-geometries">
+<span id="sphx-glr-examples-geometries-h08-more-examples-py"></span><h1>More example geometries<a class="headerlink" href="#more-example-geometries" title="Link to this heading">#</a></h1>
+<p>Eight small models of common structures: discordance, anticline, syncline, faults, graben</p>
+<p>Each model is a 2 km by 2 km by 1.6 km block, built from a set of surface points and
+orientations that ship with <code class="docutils literal notranslate"><span class="pre">gempy_data</span></code>. We do not have a citation for the source of
+these data sets. They are a good way to see how a structural group, a fault and the
+group order change the result: the data are small and clean, and the structures are the
+ones you meet most often in real models. The page defines three helper functions, then
+computes and plots each model with the same code. A group (see
+<a class="reference internal" href="../../guides/glossary.html"><span class="doc">Glossary</span></a>; older pages and API names call it a series or a stack) is a
+set of surfaces that share one scalar field. Models 3 and 9 use the same data, so the
+page has eight different models and nine sections.</p>
 <p>Importing gempy</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">gempy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gp</span><span class="w">
 </span><span class="kn">import</span><span class="w"> </span><span class="nn">gempy_viewer</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gpv</span><span class="w">
@@ -517,17 +490,20 @@ to download the full example code.</p>
 </span><span class="c1"># Aux imports</span><span class="w">
 </span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="w">
 </span></pre></div></div>
-<section id="choose-a-model-and-load-the-corresponding-data-set-in-the-line-below">
-<h2>Choose a model and load the corresponding data set in the line below<a class="headerlink" href="#choose-a-model-and-load-the-corresponding-data-set-in-the-line-below" title="Link to this heading">#</a></h2>
-<p>Model 1: Discordant layering</p>
-<p>Model 2: Anticlinal layering</p>
-<p>Model 3: Parallel steep dipping layers</p>
-<p>Model 5: Normal faulting</p>
-<p>Model 6: Synclinal layering</p>
-<p>Model 7: Graben structure with two faults</p>
-<p>Model 8: Similar to Model 5</p>
-<p>Model 9: Parallel flat dipping layers</p>
-<p>The data sets of these models ship with the GemPy examples. Their file names end in
+<section id="the-models">
+<h2>The models<a class="headerlink" href="#the-models" title="Link to this heading">#</a></h2>
+<p>The numbers below are the ones in the file names; there is no Model 4 in this page.</p>
+<ul class="simple">
+<li><p>Model 1: Discordant layering</p></li>
+<li><p>Model 2: Anticlinal layering</p></li>
+<li><p>Model 3: Parallel layers dipping about 35 degrees to the south-east</p></li>
+<li><p>Model 5: Normal faulting</p></li>
+<li><p>Model 6: Synclinal layering</p></li>
+<li><p>Model 7: Graben structure with two faults</p></li>
+<li><p>Model 8: Normal fault with layers that bend from flat to dipping</p></li>
+<li><p>Model 9: The same data as Model 3</p></li>
+</ul>
+<p>The data sets of these models ship with <code class="docutils literal notranslate"><span class="pre">gempy_data</span></code>. Their file names end in
 the number of the model.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">data_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="s1">'</span><span class="s1">../..</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span><span class="n">LISA_DATA</span> <span class="o">=</span> <span class="n">data_path</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="s2">/data/input_data/lisa_models/</span><span class="s2">&quot;</span><span class="w">
@@ -545,19 +521,19 @@ the number of the model.</p>
 </span>        <span class="n">project_name</span><span class="o">=</span><span class="n">name_model</span><span class="p">,</span><span class="w">
 </span>        <span class="n">extent</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2000</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2000</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1600</span><span class="p">]</span><span class="p">,</span><span class="w">
 </span>        <span class="n">resolution</span><span class="o">=</span><span class="p">[</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">]</span><span class="p">,</span><span class="w">
-</span>        <span class="c1"># For this model it is better not to use octrees, because we want to see what</span><span class="w">
-</span>        <span class="c1"># is happening in the scalar fields</span><span class="w">
-</span>        <span class="n">refinement</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span><span class="w">
+</span>        <span class="c1"># The 50x50x50 dense grid gives the 2D sections. ``refinement`` still sets</span><span class="w">
+</span>        <span class="c1"># the octree that is used for the 3D surfaces, so we keep it low.</span><span class="w">
+</span>        <span class="n">refinement</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span><span class="w">
 </span>        <span class="n">importer_helper</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class reference internal" href="../../Helper%20Classes/gempy.core.data.ImporterHelper.html#gempy.core.data.ImporterHelper" title="gempy.core.data.ImporterHelper"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">ImporterHelper</span></a><span class="p">(</span><span class="w">
 </span>            <span class="n">path_to_orientations</span><span class="o">=</span><span class="n">LISA_DATA</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="s2">foliations</span><span class="s2">&quot;</span> <span class="o">+</span> <span class="n">n_model</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="s2">.csv</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
 </span>            <span class="n">path_to_surface_points</span><span class="o">=</span><span class="n">LISA_DATA</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="s2">interfaces</span><span class="s2">&quot;</span> <span class="o">+</span> <span class="n">n_model</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="s2">.csv</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
 </span>        <span class="p">)</span><span class="w">
 </span>    <span class="p">)</span><span class="w">
 </span></pre></div></div>
-<p>Each model needs its sequential pile: which surfaces form which series. Model 1 has
-two discordant series. Models 5 and 8 have one normal fault and Model 7, a graben,
-has two. Models 2, 3, 6 and 9 share a single series: Model 2 is an uplift (perhaps
-over a salt dome), Models 3 and 9 are parallel NNE layering without a fault and
+<p>Each model needs a group setup: which surfaces form which group. Model 1 has
+two discordant groups. Models 5 and 8 have one normal fault and Model 7, a graben,
+has two. Models 2, 3, 6 and 9 share a single group: Model 2 is an uplift (perhaps
+over a salt dome), Models 3 and 9 are parallel layers without a fault and
 Model 6 is a syncline.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">strata</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'</span><span class="s1">Sandstone</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Siltstone</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Shale</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Sandstone_2</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Schist</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Gneiss</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span><span class="n">discordant</span> <span class="o">=</span> <span class="p">{</span><span class="w">
@@ -568,7 +544,7 @@ Model 6 is a syncline.</p>
 </span><span class="n">graben</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Fault_1</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s1">'</span><span class="s1">Fault_1</span><span class="s1">'</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Fault_2</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s1">'</span><span class="s1">Fault_2</span><span class="s1">'</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Strat_Series</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">strata</span><span class="p">}</span><span class="w">
 </span><span class="n">one_series</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Strat_Series</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">strata</span><span class="p">}</span><span class="w">
 </span></pre></div></div>
-<p>Each model then gets its pile and the list of its fault series.</p>
+<p>Each model then gets its group setup and the list of its fault groups.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">PILES</span> <span class="o">=</span> <span class="p">{</span><span class="w">
 </span>    <span class="s1">'</span><span class="s1">Model 1</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="n">discordant</span><span class="p">,</span> <span class="p">[</span><span class="p">]</span><span class="p">)</span><span class="p">,</span><span class="w">
 </span>    <span class="s1">'</span><span class="s1">Model 2</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="n">one_series</span><span class="p">,</span> <span class="p">[</span><span class="p">]</span><span class="p">)</span><span class="p">,</span><span class="w">
@@ -580,9 +556,9 @@ Model 6 is a syncline.</p>
 </span>    <span class="s1">'</span><span class="s1">Model 9</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="n">one_series</span><span class="p">,</span> <span class="p">[</span><span class="p">]</span><span class="p">)</span><span class="p">,</span><span class="w">
 </span><span class="p">}</span><span class="w">
 </span></pre></div></div>
-<p><code class="docutils literal notranslate"><span class="pre">set_pile</span></code> maps the series of a model to its surfaces and marks its faults.</p>
+<p><code class="docutils literal notranslate"><span class="pre">set_pile</span></code> maps the groups of a model to its surfaces and marks its faults.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">set_pile</span><span class="p">(</span><span class="n">geo_model</span><span class="p">,</span> <span class="n">name_model</span><span class="p">)</span><span class="p">:</span><span class="w">
-</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Set the right sequential pile of one example model.&quot;&quot;&quot;</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Set the groups of one example model.&quot;&quot;&quot;</span><span class="w">
 </span>    <span class="k">if</span> <span class="n">name_model</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">PILES</span><span class="p">:</span><span class="w">
 </span>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'</span><span class="s1">You would never reach this point. Look for the bug</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span>    <span class="n">mapping</span><span class="p">,</span> <span class="n">faults</span> <span class="o">=</span> <span class="n">PILES</span><span class="p">[</span><span class="n">name_model</span><span class="p">]</span><span class="w">
@@ -590,7 +566,7 @@ Model 6 is a syncline.</p>
 </span>    <span class="k">if</span> <span class="n">faults</span><span class="p">:</span><span class="w">
 </span>        <a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.set_is_fault.html#gempy.set_is_fault" title="gempy.set_is_fault"><span class="n">gp</span><span class="o">.</span><span class="n">set_is_fault</span></a><span class="p">(</span><span class="n">geo_model</span><span class="p">,</span> <span class="n">faults</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<p><code class="docutils literal notranslate"><span class="pre">create_example</span></code> loads a model, sets its pile and computes it. With
+<p><code class="docutils literal notranslate"><span class="pre">create_example</span></code> loads a model, sets its groups and computes it. With
 <code class="docutils literal notranslate"><span class="pre">plot_section=True</span></code> it also plots the middle section and the 3D view.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">create_example</span><span class="p">(</span><span class="n">name_model</span><span class="p">,</span> <span class="n">plot_section</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="p">:</span><span class="w">
 </span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Compute one example model and, if asked, plot it.&quot;&quot;&quot;</span><span class="w">
@@ -612,8 +588,19 @@ Model 6 is a syncline.</p>
 </span><span class="w">
 </span>    <span class="k">return</span> <span class="n">geo_model</span><span class="o">.</span><span class="n">structural_frame</span><span class="w">
 </span></pre></div></div>
-<section id="discordant-layering-1">
-<h3>Discordant layering 1<a class="headerlink" href="#discordant-layering-1" title="Link to this heading">#</a></h3>
+</section>
+<section id="what-to-look-at">
+<h2>What to look at<a class="headerlink" href="#what-to-look-at" title="Link to this heading">#</a></h2>
+<p>Each model below produces two figures: a section through the middle of the block in
+the y direction, with the input data on top, and a 3D view of the units and their
+boundaries. In the section, check that the colours follow the dips of the
+orientations and that the units are cut where a fault or an erosive group is
+expected.</p>
+</section>
+<section id="discordant-layering">
+<h2>Discordant layering<a class="headerlink" href="#discordant-layering" title="Link to this heading">#</a></h2>
+<p>Model 1 has two groups. The older one is cut by the younger one, which is the default
+relation between groups (erosion), so the lower layers end against the unconformity.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">create_example</span><span class="p">(</span><span class="s1">'</span><span class="s1">Model 1</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="sd-tab-set docutils">
@@ -688,8 +675,9 @@ Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-1-
 </div>
 <br />
 <br /></section>
-<section id="discordant-layering-2">
-<h3>Discordant layering 2<a class="headerlink" href="#discordant-layering-2" title="Link to this heading">#</a></h3>
+<section id="anticline">
+<h2>Anticline<a class="headerlink" href="#anticline" title="Link to this heading">#</a></h2>
+<p>Model 2 has a single group, so the surfaces fold together as one field.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">create_example</span><span class="p">(</span><span class="s1">'</span><span class="s1">Model 2</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="sd-tab-set docutils">
@@ -702,11 +690,7 @@ Static Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-2-conte
 Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
 <iframe src='../../_static/static_viewer.html?fileURL=../_images/examples/geometries/images/sphx_glr_h08_more_examples_003.vtksz' width='100%%' height='400px' frameborder='0'></iframe></div>
 </div>
-<img src="../../_images/sphx_glr_h08_more_examples_004.png" srcset="../../_images/sphx_glr_h08_more_examples_004.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Chunking done: 6 chunks
-Chunking done: 9 chunks
-</pre></div>
-</div>
-<div class="output_subarea output_html rendered_html output_result">
+<img src="../../_images/sphx_glr_h08_more_examples_004.png" srcset="../../_images/sphx_glr_h08_more_examples_004.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="output_subarea output_html rendered_html output_result">
 
         <table>
           <tr><td>Structural Groups:</td><td>
@@ -761,8 +745,10 @@ Chunking done: 9 chunks
 </div>
 <br />
 <br /></section>
-<section id="discordant-layering-3">
-<h3>Discordant layering 3<a class="headerlink" href="#discordant-layering-3" title="Link to this heading">#</a></h3>
+<section id="parallel-dipping-layers">
+<h2>Parallel dipping layers<a class="headerlink" href="#parallel-dipping-layers" title="Link to this heading">#</a></h2>
+<p>Model 3: parallel layers dipping about 35 degrees to the south-east, in one group,
+without a fault.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">create_example</span><span class="p">(</span><span class="s1">'</span><span class="s1">Model 3</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="sd-tab-set docutils">
@@ -775,10 +761,7 @@ Static Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-4-conte
 Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-5-content">
 <iframe src='../../_static/static_viewer.html?fileURL=../_images/examples/geometries/images/sphx_glr_h08_more_examples_005.vtksz' width='100%%' height='400px' frameborder='0'></iframe></div>
 </div>
-<img src="../../_images/sphx_glr_h08_more_examples_006.png" srcset="../../_images/sphx_glr_h08_more_examples_006.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Chunking done: 6 chunks
-</pre></div>
-</div>
-<div class="output_subarea output_html rendered_html output_result">
+<img src="../../_images/sphx_glr_h08_more_examples_006.png" srcset="../../_images/sphx_glr_h08_more_examples_006.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="output_subarea output_html rendered_html output_result">
 
         <table>
           <tr><td>Structural Groups:</td><td>
@@ -833,8 +816,10 @@ Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-5-
 </div>
 <br />
 <br /></section>
-<section id="one-normal-fault-1">
-<h3>One normal Fault 1<a class="headerlink" href="#one-normal-fault-1" title="Link to this heading">#</a></h3>
+<section id="normal-fault-1">
+<h2>Normal fault 1<a class="headerlink" href="#normal-fault-1" title="Link to this heading">#</a></h2>
+<p>Model 5 has one fault. The fault is a group of its own and comes first, so it offsets
+the stratigraphic group.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">create_example</span><span class="p">(</span><span class="s1">'</span><span class="s1">Model 5</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="sd-tab-set docutils">
@@ -847,10 +832,7 @@ Static Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-6-conte
 Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-7-content">
 <iframe src='../../_static/static_viewer.html?fileURL=../_images/examples/geometries/images/sphx_glr_h08_more_examples_007.vtksz' width='100%%' height='400px' frameborder='0'></iframe></div>
 </div>
-<img src="../../_images/sphx_glr_h08_more_examples_008.png" srcset="../../_images/sphx_glr_h08_more_examples_008.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Chunking done: 7 chunks
-</pre></div>
-</div>
-<div class="output_subarea output_html rendered_html output_result">
+<img src="../../_images/sphx_glr_h08_more_examples_008.png" srcset="../../_images/sphx_glr_h08_more_examples_008.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="output_subarea output_html rendered_html output_result">
 
         <table>
           <tr><td>Structural Groups:</td><td>
@@ -917,8 +899,9 @@ Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-7-
 </div>
 <br />
 <br /></section>
-<section id="fold">
-<h3>Fold<a class="headerlink" href="#fold" title="Link to this heading">#</a></h3>
+<section id="syncline">
+<h2>Syncline<a class="headerlink" href="#syncline" title="Link to this heading">#</a></h2>
+<p>Model 6 is a syncline, again in a single group.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">create_example</span><span class="p">(</span><span class="s1">'</span><span class="s1">Model 6</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="sd-tab-set docutils">
@@ -931,11 +914,7 @@ Static Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-8-conte
 Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-9-content">
 <iframe src='../../_static/static_viewer.html?fileURL=../_images/examples/geometries/images/sphx_glr_h08_more_examples_009.vtksz' width='100%%' height='400px' frameborder='0'></iframe></div>
 </div>
-<img src="../../_images/sphx_glr_h08_more_examples_010.png" srcset="../../_images/sphx_glr_h08_more_examples_010.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Chunking done: 7 chunks
-Chunking done: 7 chunks
-</pre></div>
-</div>
-<div class="output_subarea output_html rendered_html output_result">
+<img src="../../_images/sphx_glr_h08_more_examples_010.png" srcset="../../_images/sphx_glr_h08_more_examples_010.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="output_subarea output_html rendered_html output_result">
 
         <table>
           <tr><td>Structural Groups:</td><td>
@@ -991,7 +970,8 @@ Chunking done: 7 chunks
 <br />
 <br /></section>
 <section id="graben">
-<h3>Graben<a class="headerlink" href="#graben" title="Link to this heading">#</a></h3>
+<h2>Graben<a class="headerlink" href="#graben" title="Link to this heading">#</a></h2>
+<p>Model 7 has two faults, each in its own group. Between them the block has dropped.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">create_example</span><span class="p">(</span><span class="s1">'</span><span class="s1">Model 7</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="sd-tab-set docutils">
@@ -1004,12 +984,7 @@ Static Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-10-cont
 Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-11-content">
 <iframe src='../../_static/static_viewer.html?fileURL=../_images/examples/geometries/images/sphx_glr_h08_more_examples_011.vtksz' width='100%%' height='400px' frameborder='0'></iframe></div>
 </div>
-<img src="../../_images/sphx_glr_h08_more_examples_012.png" srcset="../../_images/sphx_glr_h08_more_examples_012.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Chunking done: 19 chunks
-Chunking done: 21 chunks
-Chunking done: 10 chunks
-</pre></div>
-</div>
-<div class="output_subarea output_html rendered_html output_result">
+<img src="../../_images/sphx_glr_h08_more_examples_012.png" srcset="../../_images/sphx_glr_h08_more_examples_012.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="output_subarea output_html rendered_html output_result">
 
         <table>
           <tr><td>Structural Groups:</td><td>
@@ -1088,8 +1063,11 @@ Chunking done: 10 chunks
 </div>
 <br />
 <br /></section>
-<section id="one-normal-fault-2">
-<h3>One normal Fault 2<a class="headerlink" href="#one-normal-fault-2" title="Link to this heading">#</a></h3>
+<section id="normal-fault-2">
+<h2>Normal fault 2<a class="headerlink" href="#normal-fault-2" title="Link to this heading">#</a></h2>
+<p>Model 8 has the same group setup and the same fault (same points and orientation) as
+Model 5. What changes is the layering: in the west the layers are flat, and they
+bend to dip about 35 degrees in the east.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">create_example</span><span class="p">(</span><span class="s1">'</span><span class="s1">Model 8</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="sd-tab-set docutils">
@@ -1102,12 +1080,7 @@ Static Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-12-cont
 Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-13-content">
 <iframe src='../../_static/static_viewer.html?fileURL=../_images/examples/geometries/images/sphx_glr_h08_more_examples_013.vtksz' width='100%%' height='400px' frameborder='0'></iframe></div>
 </div>
-<img src="../../_images/sphx_glr_h08_more_examples_014.png" srcset="../../_images/sphx_glr_h08_more_examples_014.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Chunking done: 11 chunks
-Chunking done: 13 chunks
-Chunking done: 7 chunks
-</pre></div>
-</div>
-<div class="output_subarea output_html rendered_html output_result">
+<img src="../../_images/sphx_glr_h08_more_examples_014.png" srcset="../../_images/sphx_glr_h08_more_examples_014.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="output_subarea output_html rendered_html output_result">
 
         <table>
           <tr><td>Structural Groups:</td><td>
@@ -1174,8 +1147,10 @@ Chunking done: 7 chunks
 </div>
 <br />
 <br /></section>
-<section id="horizontal-tilted">
-<h3>Horizontal tilted<a class="headerlink" href="#horizontal-tilted" title="Link to this heading">#</a></h3>
+<section id="model-3-again">
+<h2>Model 3 again<a class="headerlink" href="#model-3-again" title="Link to this heading">#</a></h2>
+<p>Model 9 repeats Model 3: its surface points and orientations are identical (dip 35,
+azimuth 146), so the figures are the same.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">create_example</span><span class="p">(</span><span class="s1">'</span><span class="s1">Model 9</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="sd-tab-set docutils">
@@ -1188,10 +1163,7 @@ Static Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-14-cont
 Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-15-content">
 <iframe src='../../_static/static_viewer.html?fileURL=../_images/examples/geometries/images/sphx_glr_h08_more_examples_015.vtksz' width='100%%' height='400px' frameborder='0'></iframe></div>
 </div>
-<img src="../../_images/sphx_glr_h08_more_examples_016.png" srcset="../../_images/sphx_glr_h08_more_examples_016.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Chunking done: 6 chunks
-</pre></div>
-</div>
-<div class="output_subarea output_html rendered_html output_result">
+<img src="../../_images/sphx_glr_h08_more_examples_016.png" srcset="../../_images/sphx_glr_h08_more_examples_016.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="output_subarea output_html rendered_html output_result">
 
         <table>
           <tr><td>Structural Groups:</td><td>
@@ -1245,11 +1217,7 @@ Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-15
 
 </div>
 <br />
-<br /><div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># generate_all_models(['Model 1', 'Model 2', 'Model 3',</span><span class="w">
-</span><span class="c1">#                     'Model 5', 'Model 6', 'Model 7',</span><span class="w">
-</span><span class="c1">#                     'Model 8', 'Model 9'])</span><span class="w">
-</span></pre></div></div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 26.578 seconds)</p>
+<br /><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 14.675 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-geometries-h08-more-examples-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/63104c414841e116bba92672ce2656c3/h08_more_examples.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">h08_more_examples.ipynb</span></code></a></p>
@@ -1262,7 +1230,6 @@ Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-15
 </div>
 </div>
 <p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
-</section>
 </section>
 </section>
 
@@ -1313,17 +1280,16 @@ Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-15
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-a-model-and-load-the-corresponding-data-set-in-the-line-below">Choose a model and load the corresponding data set in the line below</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#discordant-layering-1">Discordant layering 1</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#discordant-layering-2">Discordant layering 2</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#discordant-layering-3">Discordant layering 3</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#one-normal-fault-1">One normal Fault 1</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fold">Fold</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graben">Graben</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#one-normal-fault-2">One normal Fault 2</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#horizontal-tilted">Horizontal tilted</a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-models">The models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-to-look-at">What to look at</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#discordant-layering">Discordant layering</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anticline">Anticline</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parallel-dipping-layers">Parallel dipping layers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#normal-fault-1">Normal fault 1</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#syncline">Syncline</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#graben">Graben</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#normal-fault-2">Normal fault 2</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-3-again">Model 3 again</a></li>
 </ul>
   </nav></div>
 
@@ -1374,9 +1340,9 @@ Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-15
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">

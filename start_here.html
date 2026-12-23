@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Get started &#8212; GemPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="_static/styles/theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+<link href="_static/styles/pydata-sphinx-theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/gempy.css?v=241c9195" />
+  
+  
+  <script defer src="_static/scripts/fontawesome.js?digest=bbd35c604f57c52de8e4"></script>
+  
+  <link rel=preload as=script href="_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4">
+<link rel=preload as=script href="_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4">
+
+    <script src="_static/documentation_options.js?v=a1254998"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'start_here';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="_static/gempy.js?v=f15e78af"></script>
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Installation" href="installation.html" />
+    <link rel="prev" title="GemPy" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.2.0a1.dev11+g9c0f4e665.d20261026" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="_static/gempy.png" class="logo__image only-light" alt="GemPy - Home"/>
+    <img src="_static/gempy_dark.png" class="logo__image only-dark pst-js-only" alt="GemPy - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="how_to/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="guides/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api_reference.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="how_to/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="guides/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api_reference.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Get started</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="get-started">
+<span id="start-here"></span><h1>Get started<a class="headerlink" href="#get-started" title="Link to this heading">#</a></h1>
+<p>New here? <a class="reference internal" href="installation.html"><span class="doc">Install GemPy</span></a>, then follow the first hour below. After that,
+pick the path closest to your work: each one lists the pages worth reading, in order.</p>
+<ul class="simple">
+<li><p><strong>Tutorials</strong> teach GemPy step by step: the
+<a class="reference internal" href="tutorials/a_getting_started/index.html#sphx-glr-tutorials-a-getting-started"><span class="std std-ref">videos</span></a>,
+<a class="reference internal" href="tutorials/first_steps/index.html#sphx-glr-tutorials-first-steps"><span class="std std-ref">First steps</span></a> and the specialist series.</p></li>
+<li><p><a class="reference internal" href="how_to/index.html"><span class="doc">How-to guides</span></a> are recipes for one task each.</p></li>
+<li><p><a class="reference internal" href="examples/index.html"><span class="doc">Examples</span></a> are finished models to look at and copy from.</p></li>
+<li><p><a class="reference internal" href="guides/index.html"><span class="doc">Reference</span></a> is for looking things up.</p></li>
+</ul>
+<p>One term to know before you start: GemPy calls a set of layers that share one scalar field a
+<em>group</em>; older pages and API names say <em>series</em> or <em>stack</em>. The <a class="reference internal" href="guides/glossary.html"><span class="doc">Glossary</span></a> defines
+the other terms used here.</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-3 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+<svg version="1.1" width="1.2em" height="1.2em" class="sd-octicon sd-octicon-mortar-board" viewBox="0 0 16 16" aria-hidden="true"><path d="M7.693 1.066a.747.747 0 0 1 .614 0l7.25 3.25a.75.75 0 0 1 0 1.368L13 6.831v2.794c0 1.024-.81 1.749-1.66 2.173-.893.447-2.075.702-3.34.702-.278 0-.55-.012-.816-.036a.75.75 0 0 1 .133-1.494c.22.02.45.03.683.03 1.082 0 2.025-.221 2.67-.543.69-.345.83-.682.83-.832V7.503L8.307 8.934a.747.747 0 0 1-.614 0L4 7.28v1.663c.296.105.575.275.812.512.438.438.688 1.059.688 1.796v3a.75.75 0 0 1-.75.75h-3a.75.75 0 0 1-.75-.75v-3c0-.737.25-1.358.688-1.796.237-.237.516-.407.812-.512V6.606L.443 5.684a.75.75 0 0 1 0-1.368ZM2.583 5 8 7.428 13.416 5 8 2.572ZM2.5 11.25v2.25H4v-2.25c0-.388-.125-.611-.25-.735a.697.697 0 0 0-.5-.203.707.707 0 0 0-.5.203c-.125.124-.25.347-.25.735Z"></path></svg> Student</div>
+<p class="sd-card-text">Learn how structural models work, with pictures first.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="#start-here-student"><span class="std std-ref">Student path</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+<svg version="1.1" width="1.2em" height="1.2em" class="sd-octicon sd-octicon-location" viewBox="0 0 16 16" aria-hidden="true"><path d="m12.596 11.596-3.535 3.536a1.5 1.5 0 0 1-2.122 0l-3.535-3.536a6.5 6.5 0 1 1 9.192-9.193 6.5 6.5 0 0 1 0 9.193Zm-1.06-8.132v-.001a5 5 0 1 0-7.072 7.072L8 14.07l3.536-3.534a5 5 0 0 0 0-7.072ZM8 9a2 2 0 1 1-.001-3.999A2 2 0 0 1 8 9Z"></path></svg> Field geologist</div>
+<p class="sd-card-text">From a field map, strike/dip readings and a DEM to a model and a map.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="#start-here-field"><span class="std std-ref">Field geologist path</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+<svg version="1.1" width="1.2em" height="1.2em" class="sd-octicon sd-octicon-database" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3.5c0-.626.292-1.165.7-1.59.406-.422.956-.767 1.579-1.041C4.525.32 6.195 0 8 0c1.805 0 3.475.32 4.722.869.622.274 1.172.62 1.578 1.04.408.426.7.965.7 1.591v9c0 .626-.292 1.165-.7 1.59-.406.422-.956.767-1.579 1.041C11.476 15.68 9.806 16 8 16c-1.805 0-3.475-.32-4.721-.869-.623-.274-1.173-.62-1.579-1.04-.408-.426-.7-.965-.7-1.591Zm1.5 0c0 .133.058.318.282.551.227.237.591.483 1.101.707C4.898 5.205 6.353 5.5 8 5.5c1.646 0 3.101-.295 4.118-.742.508-.224.873-.471 1.1-.708.224-.232.282-.417.282-.55 0-.133-.058-.318-.282-.551-.227-.237-.591-.483-1.101-.707C11.102 1.795 9.647 1.5 8 1.5c-1.646 0-3.101.295-4.118.742-.508.224-.873.471-1.1.708-.224.232-.282.417-.282.55Zm0 4.5c0 .133.058.318.282.551.227.237.591.483 1.101.707C4.898 9.705 6.353 10 8 10c1.646 0 3.101-.295 4.118-.742.508-.224.873-.471 1.1-.708.224-.232.282-.417.282-.55V5.724c-.241.15-.503.286-.778.407C11.475 6.68 9.805 7 8 7c-1.805 0-3.475-.32-4.721-.869a6.15 6.15 0 0 1-.779-.407Zm0 2.225V12.5c0 .133.058.318.282.55.227.237.592.484 1.1.708 1.016.447 2.471.742 4.118.742 1.647 0 3.102-.295 4.117-.742.51-.224.874-.47 1.101-.707.224-.233.282-.418.282-.551v-2.275c-.241.15-.503.285-.778.406-1.247.549-2.917.869-4.722.869-1.805 0-3.475-.32-4.721-.869a6.327 6.327 0 0 1-.779-.406Z"></path></svg> Mining and exploration</div>
+<p class="sd-card-text">From drillholes to volumes, uncertainty and files for mine planning.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="#start-here-mining"><span class="std std-ref">Mining and exploration path</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+<svg version="1.1" width="1.2em" height="1.2em" class="sd-octicon sd-octicon-sync" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z"></path></svg> Hydrogeologist</div>
+<p class="sd-card-text">From boreholes and topography to the geology of every cell of a flow model.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="#start-here-hydro"><span class="std std-ref">Hydrogeologist path</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+<svg version="1.1" width="1.2em" height="1.2em" class="sd-octicon sd-octicon-code" viewBox="0 0 16 16" aria-hidden="true"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"></path></svg> Developer</div>
+<p class="sd-card-text">The data model, grids, fields, gradients and how to extend the docs.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="#start-here-developer"><span class="std std-ref">Developer path</span></a></div>
+</div>
+</div>
+</div>
+<section id="the-first-hour">
+<span id="start-here-first-hour"></span><h2>The first hour<a class="headerlink" href="#the-first-hour" title="Link to this heading">#</a></h2>
+<p>Everyone follows these pages, in this order.</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="installation.html"><span class="doc">Installation</span></a>: install GemPy and check that it runs.</p></li>
+<li><p><a class="reference internal" href="tutorials/first_steps/a00_how_gempy_works.html#sphx-glr-tutorials-first-steps-a00-how-gempy-works-py"><span class="std std-ref">How GemPy Works, in Pictures</span></a>: explain, without code, how
+scattered points become a continuous model.</p></li>
+<li><p><a class="reference internal" href="tutorials/first_steps/a01_first_model.html#sphx-glr-tutorials-first-steps-a01-first-model-py"><span class="std std-ref">Your First Model</span></a>: build, compute and plot a
+two-layer model from a few points.</p></li>
+<li><p><a class="reference internal" href="tutorials/first_steps/b02_points_and_orientations.html#sphx-glr-tutorials-first-steps-b02-points-and-orientations-py"><span class="std std-ref">Surface Points and Orientations</span></a>: tell the two kinds of
+input data apart and predict what editing them does.</p></li>
+<li><p><a class="reference internal" href="tutorials/first_steps/c03_stacking_layers.html#sphx-glr-tutorials-first-steps-c03-stacking-layers-py"><span class="std std-ref">Stacking Layers: Order and Groups</span></a>: order units in time and put
+them into groups.</p></li>
+<li><p><a class="reference internal" href="tutorials/first_steps/i09_looking_at_results.html#sphx-glr-tutorials-first-steps-i09-looking-at-results-py"><span class="std std-ref">Looking at Results: Sections, Maps and 3D</span></a>: draw a section, a geological
+map and a 3D view, and choose their options.</p></li>
+</ul>
+<p>After the first hour, pick your path below.</p>
+</section>
+<section id="student-path">
+<span id="start-here-student"></span><h2>Student path<a class="headerlink" href="#student-path" title="Link to this heading">#</a></h2>
+<p>For learning how structural geology turns into a model. After the first hour:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="tutorials/first_steps/d04_how_groups_meet.html#sphx-glr-tutorials-first-steps-d04-how-groups-meet-py"><span class="std std-ref">How Groups Meet: Erode, Onlap and Basement</span></a>: choose between erode, onlap and
+basement for a pair of groups, one picture each.</p></li>
+<li><p><a class="reference internal" href="tutorials/first_steps/e05_adding_a_fault.html#sphx-glr-tutorials-first-steps-e05-adding-a-fault-py"><span class="std std-ref">Adding a Fault</span></a>: add a fault and say what it offsets.</p></li>
+<li><p><a class="reference internal" href="tutorials/first_steps/f06_several_faults.html#sphx-glr-tutorials-first-steps-f06-several-faults-py"><span class="std std-ref">Several Faults: Which Cuts Which</span></a>: order several faults in time and
+say which groups each one cuts.</p></li>
+<li><p><a class="reference internal" href="tutorials/first_steps/l12_when_the_model_looks_wrong.html#sphx-glr-tutorials-first-steps-l12-when-the-model-looks-wrong-py"><span class="std std-ref">When the Model Looks Wrong</span></a>: recognise a wrong
+model by its symptom and fix its usual cause.</p></li>
+<li><p><a class="reference internal" href="tutorials/first_steps/m13_interpolation_settings.html#sphx-glr-tutorials-first-steps-m13-interpolation-settings-py"><span class="std std-ref">Interpolation Settings You Can See</span></a>: see what the few
+interpolation settings do.</p></li>
+<li><p><a class="reference internal" href="examples/geometries/index.html#sphx-glr-examples-geometries"><span class="std std-ref">Example models</span></a>: look at folds, faults, pinch-outs and
+unconformities as finished models.</p></li>
+<li><p><a class="reference internal" href="tutorials/a_getting_started/index.html#sphx-glr-tutorials-a-getting-started"><span class="std std-ref">Video tutorials</span></a>: follow three short models
+while watching them being built.</p></li>
+<li><p><a class="reference internal" href="guides/glossary.html"><span class="doc">Glossary</span></a>: look up a term when a page uses it.</p></li>
+<li><p><a class="reference internal" href="how_to/structures/a01_folds.html#sphx-glr-how-to-structures-a01-folds-py"><span class="std std-ref">Folds: From an Outcrop to an Overturned Limb</span></a>: model a fold and check its limbs.</p></li>
+<li><p><a class="reference internal" href="how_to/structures/b02_units_that_stop.html#sphx-glr-how-to-structures-b02-units-that-stop-py"><span class="std std-ref">Units That Stop: Pinch-Outs, Channels, Lenses and Empty Space</span></a>: model a unit that
+pinches out.</p></li>
+<li><p><a class="reference internal" href="how_to/structures/g07_fault_throw.html#sphx-glr-how-to-structures-g07-fault-throw-py"><span class="std std-ref">Fault Throw</span></a>: see where fault throw comes
+from.</p></li>
+</ul>
+</section>
+<section id="field-geologist-path">
+<span id="start-here-field"></span><h2>Field geologist path<a class="headerlink" href="#field-geologist-path" title="Link to this heading">#</a></h2>
+<p>For a model made from a geological map and measurements. After the first hour:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="tutorials/first_steps/g07_your_own_data.html#sphx-glr-tutorials-first-steps-g07-your-own-data-py"><span class="std std-ref">Your Own Data from a Spreadsheet</span></a>: turn a spreadsheet with your
+own column names into a computed model.</p></li>
+<li><p><a class="reference internal" href="how_to/data/a01_field_map.html#sphx-glr-how-to-data-a01-field-map-py"><span class="std std-ref">From a Field Map: Contacts and Strike/Dip</span></a>: turn contact traces and strike/dip
+readings from a map into a model of a fold.</p></li>
+<li><p><a class="reference internal" href="tutorials/first_steps/h08_coordinates_and_extent.html#sphx-glr-tutorials-first-steps-h08-coordinates-and-extent-py"><span class="std std-ref">Real-World Coordinates and the Model Extent</span></a>: use UTM coordinates
+and choose the model extent.</p></li>
+<li><p><a class="reference internal" href="tutorials/first_steps/k11_topography_from_dem.html#sphx-glr-tutorials-first-steps-k11-topography-from-dem-py"><span class="std std-ref">Topography from a DEM File</span></a>: load a DEM and get a
+geological map on real terrain.</p></li>
+<li><p><a class="reference internal" href="tutorials/first_steps/d04_how_groups_meet.html#sphx-glr-tutorials-first-steps-d04-how-groups-meet-py"><span class="std std-ref">How Groups Meet: Erode, Onlap and Basement</span></a>: pick the relation between
+groups for an unconformity or an onlap.</p></li>
+<li><p><a class="reference internal" href="tutorials/first_steps/e05_adding_a_fault.html#sphx-glr-tutorials-first-steps-e05-adding-a-fault-py"><span class="std std-ref">Adding a Fault</span></a> and
+<a class="reference internal" href="tutorials/first_steps/f06_several_faults.html#sphx-glr-tutorials-first-steps-f06-several-faults-py"><span class="std std-ref">Several Faults: Which Cuts Which</span></a>: add one fault and then several.</p></li>
+<li><p><a class="reference internal" href="how_to/structures/c03_intrusions.html#sphx-glr-how-to-structures-c03-intrusions-py"><span class="std std-ref">Intrusions and Top Surfaces</span></a>: model a body known by its
+top, such as an intrusion.</p></li>
+<li><p><a class="reference internal" href="tutorials/first_steps/i09_looking_at_results.html#sphx-glr-tutorials-first-steps-i09-looking-at-results-py"><span class="std std-ref">Looking at Results: Sections, Maps and 3D</span></a>: plot sections, maps and 3D views.</p></li>
+<li><p><a class="reference internal" href="tutorials/first_steps/n14_editing_a_model.html#sphx-glr-tutorials-first-steps-n14-editing-a-model-py"><span class="std std-ref">Editing a Model</span></a>: move data and reorder groups
+after the first compute.</p></li>
+<li><p><a class="reference internal" href="how_to/outputs/e05_export_formats.html#sphx-glr-how-to-outputs-e05-export-formats-py"><span class="std std-ref">Exporting to Other Software</span></a>: write surfaces and blocks
+to files that GIS and CAD software open.</p></li>
+<li><p><a class="reference internal" href="how_to/data/b02_gis_layers_to_gempy.html#sphx-glr-how-to-data-b02-gis-layers-to-gempy-py"><span class="std std-ref">From GIS Layers to GemPy: A Geological Map, Field Measurements and a DEM</span></a>: read a map, measurements
+and a DEM from GIS files.</p></li>
+<li><p><a class="reference internal" href="how_to/data/d04_compass_readings.html#sphx-glr-how-to-data-d04-compass-readings-py"><span class="std std-ref">Compass Readings to Orientations</span></a>: convert compass notation,
+declination and overturned beds.</p></li>
+<li><p><a class="reference internal" href="how_to/data/e05_check_data_before_computing.html#sphx-glr-how-to-data-e05-check-data-before-computing-py"><span class="std std-ref">Check Your Data Before You Compute</span></a>: check data on a
+stereonet before computing.</p></li>
+<li><p><a class="reference internal" href="how_to/structures/a01_folds.html#sphx-glr-how-to-structures-a01-folds-py"><span class="std std-ref">Folds: From an Outcrop to an Overturned Limb</span></a>: model a fold and close its hinge.</p></li>
+<li><p><a class="reference internal" href="how_to/structures/d04_dykes_sills_veins.html#sphx-glr-how-to-structures-d04-dykes-sills-veins-py"><span class="std std-ref">Dykes, Sills and Veins: Thin Bodies</span></a>: model thin bodies.</p></li>
+<li><p><a class="reference internal" href="how_to/questions/a01_model_vs_geological_map.html#sphx-glr-how-to-questions-a01-model-vs-geological-map-py"><span class="std std-ref">Check the Model Against the Geological Map</span></a>: compare the
+model with the geological map.</p></li>
+</ul>
+</section>
+<section id="mining-and-exploration-path">
+<span id="start-here-mining"></span><h2>Mining and exploration path<a class="headerlink" href="#mining-and-exploration-path" title="Link to this heading">#</a></h2>
+<p>For models built from drillholes and used for volumes. After the first hour:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="tutorials/first_steps/g07_your_own_data.html#sphx-glr-tutorials-first-steps-g07-your-own-data-py"><span class="std std-ref">Your Own Data from a Spreadsheet</span></a>: turn a spreadsheet into a model.</p></li>
+<li><p><a class="reference internal" href="how_to/data/g07_boreholes_with_pandas.html#sphx-glr-how-to-data-g07-boreholes-with-pandas-py"><span class="std std-ref">Boreholes to a Model with pandas</span></a>: turn a collar table and a
+lithology-interval table into surface points.</p></li>
+<li><p><a class="reference internal" href="tutorials/c_advanced/h08_subsurface_io.html#sphx-glr-tutorials-c-advanced-h08-subsurface-io-py"><span class="std std-ref">Data Exchange with subsurface</span></a>: read logged drillholes through
+<code class="docutils literal notranslate"><span class="pre">subsurface</span></code> and write results to files.</p></li>
+<li><p><a class="reference internal" href="tutorials/first_steps/e05_adding_a_fault.html#sphx-glr-tutorials-first-steps-e05-adding-a-fault-py"><span class="std std-ref">Adding a Fault</span></a> and
+<a class="reference internal" href="tutorials/first_steps/f06_several_faults.html#sphx-glr-tutorials-first-steps-f06-several-faults-py"><span class="std std-ref">Several Faults: Which Cuts Which</span></a>: add the faults that offset the
+deposit.</p></li>
+<li><p><a class="reference internal" href="tutorials/first_steps/j10_numbers_out.html#sphx-glr-tutorials-first-steps-j10-numbers-out-py"><span class="std std-ref">Getting Numbers Out</span></a>: read the unit at a point, its
+thickness and its volume.</p></li>
+<li><p><a class="reference internal" href="tutorials/d_meshing/e05_volumes_and_tonnage.html#sphx-glr-tutorials-d-meshing-e05-volumes-and-tonnage-py"><span class="std std-ref">Volumes and tonnage</span></a>: measure volumes and turn
+them into tonnes.</p></li>
+<li><p><a class="reference internal" href="how_to/questions/f06_monte_carlo_uncertainty.html#sphx-glr-how-to-questions-f06-monte-carlo-uncertainty-py"><span class="std std-ref">Uncertainty by Monte Carlo</span></a>: perturb the
+input and map probability and entropy.</p></li>
+<li><p><a class="reference internal" href="tutorials/g_resource_estimation/index.html#sphx-glr-tutorials-g-resource-estimation"><span class="std std-ref">Resource estimation and reporting</span></a>: follow one synthetic copper deposit from
+drillholes to a reported estimate.</p></li>
+<li><p><a class="reference internal" href="resource_reporting.html"><span class="doc">Resource reporting with GemPy</span></a>: see what the resource-reporting plug-in records and what it does
+not decide.</p></li>
+<li><p><a class="reference internal" href="how_to/outputs/e05_export_formats.html#sphx-glr-how-to-outputs-e05-export-formats-py"><span class="std std-ref">Exporting to Other Software</span></a>: write files that mine planning
+software opens.</p></li>
+<li><p><a class="reference internal" href="how_to/data/i09_deviated_drillholes.html#sphx-glr-how-to-data-i09-deviated-drillholes-py"><span class="std std-ref">Deviated Drillholes</span></a>: build contacts from
+collar, survey and lithology logs of deviated holes.</p></li>
+<li><p><a class="reference internal" href="how_to/questions/b02_cross_validation_boreholes.html#sphx-glr-how-to-questions-b02-cross-validation-boreholes-py"><span class="std std-ref">Cross-Validation with Boreholes</span></a>: test how well
+the model predicts holes it has not seen.</p></li>
+<li><p><a class="reference internal" href="how_to/questions/e05_plan_a_deviated_well.html#sphx-glr-how-to-questions-e05-plan-a-deviated-well-py"><span class="std std-ref">Plan a Well: Predicted Log and Depth to the Target</span></a>: predict the log and
+the depth to target along a planned path.</p></li>
+<li><p><a class="reference internal" href="how_to/questions/g07_fault_crossing_probability.html#sphx-glr-how-to-questions-g07-fault-crossing-probability-py"><span class="std std-ref">Will the Well Cross the Fault?</span></a>: estimate the
+chance that a planned hole crosses a fault.</p></li>
+<li><p><a class="reference internal" href="how_to/outputs/b02_structure_contour_maps.html#sphx-glr-how-to-outputs-b02-structure-contour-maps-py"><span class="std std-ref">Structure-Contour, Depth and Isopach Maps as GeoTIFF</span></a>: export
+structure-contour, depth and isopach maps as GeoTIFF.</p></li>
+<li><p><a class="reference internal" href="how_to/outputs/d04_volumes_per_fault_block.html#sphx-glr-how-to-outputs-d04-volumes-per-fault-block-py"><span class="std std-ref">Volumes per Unit and Fault Block</span></a>: report volumes per
+unit and fault block.</p></li>
+</ul>
+</section>
+<section id="hydrogeologist-path">
+<span id="start-here-hydro"></span><h2>Hydrogeologist path<a class="headerlink" href="#hydrogeologist-path" title="Link to this heading">#</a></h2>
+<p>For a model that gives the geology to a groundwater model. After the first hour:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="tutorials/first_steps/g07_your_own_data.html#sphx-glr-tutorials-first-steps-g07-your-own-data-py"><span class="std std-ref">Your Own Data from a Spreadsheet</span></a>: turn a spreadsheet into a model.</p></li>
+<li><p><a class="reference internal" href="how_to/data/g07_boreholes_with_pandas.html#sphx-glr-how-to-data-g07-boreholes-with-pandas-py"><span class="std std-ref">Boreholes to a Model with pandas</span></a>: turn borehole tables into
+surface points.</p></li>
+<li><p><a class="reference internal" href="tutorials/first_steps/h08_coordinates_and_extent.html#sphx-glr-tutorials-first-steps-h08-coordinates-and-extent-py"><span class="std std-ref">Real-World Coordinates and the Model Extent</span></a>: set coordinates and
+extent for a model in real-world coordinates.</p></li>
+<li><p><a class="reference internal" href="tutorials/first_steps/d04_how_groups_meet.html#sphx-glr-tutorials-first-steps-d04-how-groups-meet-py"><span class="std std-ref">How Groups Meet: Erode, Onlap and Basement</span></a>: model unconformities between
+aquifers and aquitards.</p></li>
+<li><p><a class="reference internal" href="tutorials/first_steps/k11_topography_from_dem.html#sphx-glr-tutorials-first-steps-k11-topography-from-dem-py"><span class="std std-ref">Topography from a DEM File</span></a>: cut the model by the land
+surface.</p></li>
+<li><p><a class="reference internal" href="tutorials/first_steps/j10_numbers_out.html#sphx-glr-tutorials-first-steps-j10-numbers-out-py"><span class="std std-ref">Getting Numbers Out</span></a>: read the unit at a point, its
+thickness and its volume.</p></li>
+<li><p><a class="reference internal" href="tutorials/f_interpolation/a01_kriging.html#sphx-glr-tutorials-f-interpolation-a01-kriging-py"><span class="std std-ref">Populating a Structural Model with Properties</span></a>: fill each unit with a property
+such as hydraulic conductivity.</p></li>
+<li><p><a class="reference internal" href="tutorials/c_advanced/i09_meshes_to_modflow.html#sphx-glr-tutorials-c-advanced-i09-meshes-to-modflow-py"><span class="std std-ref">From a GemPy Model to a MODFLOW 6 Simulation</span></a>: turn a faulted model into a
+MODFLOW 6 simulation and run it.</p></li>
+<li><p><a class="reference internal" href="how_to/outputs/e05_export_formats.html#sphx-glr-how-to-outputs-e05-export-formats-py"><span class="std std-ref">Exporting to Other Software</span></a>: write the block model for
+other simulators.</p></li>
+<li><p><a class="reference internal" href="how_to/data/h08_formation_tops.html#sphx-glr-how-to-data-h08-formation-tops-py"><span class="std std-ref">Formation Tops from Wells</span></a>: build a model from a well-tops
+table.</p></li>
+<li><p><a class="reference internal" href="how_to/outputs/b02_structure_contour_maps.html#sphx-glr-how-to-outputs-b02-structure-contour-maps-py"><span class="std std-ref">Structure-Contour, Depth and Isopach Maps as GeoTIFF</span></a>: export depth and
+isopach maps as GeoTIFF.</p></li>
+</ul>
+</section>
+<section id="developer-path">
+<span id="start-here-developer"></span><h2>Developer path<a class="headerlink" href="#developer-path" title="Link to this heading">#</a></h2>
+<p>For people who script GemPy, extend it or write its documentation. After the first hour:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="guides/data_model.html"><span class="doc">The GemPy data model</span></a>: find which object holds which part of a model.</p></li>
+<li><p><a class="reference internal" href="guides/cheat_sheet.html"><span class="doc">Cheat sheet</span></a>: look up the most-used calls by task.</p></li>
+<li><p><a class="reference internal" href="guides/geological_relations.html"><span class="doc">Geological relations reference</span></a>: check exactly what each group relation does.</p></li>
+<li><p><a class="reference internal" href="tutorials/b_fundamentals/a01_basics.html#sphx-glr-tutorials-b-fundamentals-a01-basics-py"><span class="std std-ref">Basics: Data Classes and Modeling API</span></a>: read the data classes and the
+modelling API in detail.</p></li>
+<li><p><a class="reference internal" href="tutorials/b_fundamentals/c03_grids.html#sphx-glr-tutorials-b-fundamentals-c03-grids-py"><span class="std std-ref">Grids: Where GemPy Evaluates a Model</span></a>: choose between regular, octree and
+custom grids.</p></li>
+<li><p><a class="reference internal" href="tutorials/d_meshing/a01_octrees.html#sphx-glr-tutorials-d-meshing-a01-octrees-py"><span class="std std-ref">Octrees: how GemPy evaluates a model</span></a>: see how GemPy evaluates a model on an octree.</p></li>
+<li><p><a class="reference internal" href="tutorials/c_advanced/g07_field_queries.html#sphx-glr-tutorials-c-advanced-g07-field-queries-py"><span class="std std-ref">Querying Fields Without a New Solve</span></a>: evaluate fields at new points
+without a new solve.</p></li>
+<li><p><a class="reference internal" href="tutorials/c_advanced/e05_gradients_and_pytorch.html#sphx-glr-tutorials-c-advanced-e05-gradients-and-pytorch-py"><span class="std std-ref">Gradients with the PyTorch Backend</span></a>: get derivatives of a
+result with respect to the input data.</p></li>
+<li><p><a class="reference internal" href="guides/performance.html"><span class="doc">Performance and hardware</span></a>: measure and reduce compute time and memory.</p></li>
+<li><p><a class="reference internal" href="numerical_robustness.html"><span class="doc">Numerical robustness</span></a>: recognise a numerically fragile model.</p></li>
+<li><p><a class="reference internal" href="meshing_and_field_queries.html"><span class="doc">Meshing options and fixed-weight field queries</span></a>: look up the meshing options and field queries.</p></li>
+<li><p><a class="reference internal" href="guides/jupyter.html"><span class="doc">Working in Jupyter</span></a>: run the gallery as notebooks, and on a machine without a screen.</p></li>
+<li><p><a class="reference internal" href="api_reference.html"><span class="doc">API</span></a>: look up any public function or class.</p></li>
+<li><p><a class="reference internal" href="guides/writing_docs.html"><span class="doc">Writing a documentation page</span></a>: add a page to the gallery or a guide.</p></li>
+<li><p><a class="reference internal" href="tutorials/b_fundamentals/f06_save_load.html#sphx-glr-tutorials-b-fundamentals-f06-save-load-py"><span class="std std-ref">Saving and Loading GemPy Models</span></a>: save and reload models, and see what
+each file format keeps (<code class="docutils literal notranslate"><span class="pre">.gempy</span></code>, JSON and the others).</p></li>
+</ul>
+</section>
+<section id="when-the-model-looks-wrong">
+<h2>When the model looks wrong<a class="headerlink" href="#when-the-model-looks-wrong" title="Link to this heading">#</a></h2>
+<p>Start with
+<a class="reference internal" href="tutorials/first_steps/l12_when_the_model_looks_wrong.html#sphx-glr-tutorials-first-steps-l12-when-the-model-looks-wrong-py"><span class="std std-ref">When the Model Looks Wrong</span></a>, which lists symptoms,
+their usual causes and the fix, each reproduced on a tiny model. Then read the
+<a class="reference internal" href="guides/faq.html"><span class="doc">Frequently asked questions</span></a> for the questions that come up most often.</p>
+</section>
+<section id="coming-from-gempy-2">
+<h2>Coming from GemPy 2<a class="headerlink" href="#coming-from-gempy-2" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="guides/migrating_from_gempy2.html"><span class="doc">Migrating from GemPy 2</span></a> lists the old calls with their GemPy 3 equivalents, so
+that you can port your scripts.</p>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">GemPy</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="installation.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Installation</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-first-hour">The first hour</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#student-path">Student path</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#field-geologist-path">Field geologist path</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mining-and-exploration-path">Mining and exploration path</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hydrogeologist-path">Hydrogeologist path</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#developer-path">Developer path</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-the-model-looks-wrong">When the model looks wrong</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#coming-from-gempy-2">Coming from GemPy 2</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2017-2026, Gempy Developers.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

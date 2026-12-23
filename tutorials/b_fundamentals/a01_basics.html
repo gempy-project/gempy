@@ -25,9 +25,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="../../_static/styles/theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
@@ -36,13 +36,13 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=89773a00" />
+    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=241c9195" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=bbd35c604f57c52de8e4"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4">
 
     <script src="../../_static/documentation_options.js?v=a1254998"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -82,7 +82,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../../search.html"
@@ -147,15 +148,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../installation.html">
-    Installation
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="../index.html">
-    GemPy Tutorials
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how_to/index.html">
+    How-to guides
   </a>
 </li>
 
@@ -168,49 +176,18 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../external/external_examples.html">
-    External Examples
-  </a>
-</li>
-
-            <li class="nav-item dropdown">
-                <button class="btn dropdown-toggle nav-item" type="button"
-                data-bs-toggle="dropdown" aria-expanded="false"
-                aria-controls="pst-nav-more-links">
-                    More
-                </button>
-                <ul id="pst-nav-more-links" class="dropdown-menu">
-                    
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../api_reference.html">
-    Code
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
   </a>
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../meshing_and_field_queries.html">
-    Meshing options and fixed-weight field queries
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    API
   </a>
 </li>
 
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../resource_reporting.html">
-    Resource reporting with GemPy
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../numerical_robustness.html">
-    Numerical robustness
-  </a>
-</li>
-
-                </ul>
-            </li>
-            
   </ul>
 </nav></div>
       
@@ -222,7 +199,7 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -267,7 +244,7 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -307,15 +284,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../installation.html">
-    Installation
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="../index.html">
-    GemPy Tutorials
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how_to/index.html">
+    How-to guides
   </a>
 </li>
 
@@ -328,36 +312,15 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../external/external_examples.html">
-    External Examples
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../api_reference.html">
-    Code
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../meshing_and_field_queries.html">
-    Meshing options and fixed-weight field queries
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../resource_reporting.html">
-    Resource reporting with GemPy
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../numerical_robustness.html">
-    Numerical robustness
+    API
   </a>
 </li>
 
@@ -419,20 +382,39 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../a_getting_started/index.html">Getting Started (Video Tutorials)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_1.html">Video Tutorial “code-along”: Modeling step by step</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_2_faults.html">Video Tutorial “code-along”: Faults</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_3_onlap.html">Video Tutorial “code-along”: Onlap relations</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../a_getting_started/index.html">Video tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_1.html">Video 1: Modeling Step by Step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_2_faults.html">Video 2: Faults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_3_onlap.html">Video 3: Onlap Relations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../first_steps/index.html">First steps</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/a00_how_gempy_works.html">How GemPy Works, in Pictures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/a01_first_model.html">Your First Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/b02_points_and_orientations.html">Surface Points and Orientations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/c03_stacking_layers.html">Stacking Layers: Order and Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/d04_how_groups_meet.html">How Groups Meet: Erode, Onlap and Basement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/e05_adding_a_fault.html">Adding a Fault</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/f06_several_faults.html">Several Faults: Which Cuts Which</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/g07_your_own_data.html">Your Own Data from a Spreadsheet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/h08_coordinates_and_extent.html">Real-World Coordinates and the Model Extent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/i09_looking_at_results.html">Looking at Results: Sections, Maps and 3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/j10_numbers_out.html">Getting Numbers Out</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/k11_topography_from_dem.html">Topography from a DEM File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/l12_when_the_model_looks_wrong.html">When the Model Looks Wrong</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/m13_interpolation_settings.html">Interpolation Settings You Can See</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/n14_editing_a_model.html">Editing a Model</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Fundamentals</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Basics: Data Classes and Modeling API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="b02_cross_section.html">Building a Model from Scratch</a></li>
-<li class="toctree-l2"><a class="reference internal" href="c03_grids.html">Grids: Regular, Octree, and Custom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c03_grids.html">Grids: Where GemPy Evaluates a Model</a></li>
 <li class="toctree-l2"><a class="reference internal" href="d04_2d_visualization.html">2D Visualization: Sections and Custom Plots</a></li>
 <li class="toctree-l2"><a class="reference internal" href="e05_3d_visualization.html">3D Visualization: Interactive Model and Custom Plots</a></li>
-<li class="toctree-l2"><a class="reference internal" href="f06_save_load.html">Saving and Loading gempy Models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="g07_micro_anisotropy.html">Micro-anisotropic surfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="f06_save_load.html">Saving and Loading GemPy Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="g06_micro_points_step_by_step.html">Micro Points, Step by Step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="g07_micro_anisotropy.html">Micro-Anisotropic Surfaces</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../d_meshing/index.html">Meshes from GemPy models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -457,6 +439,7 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../g_resource_estimation/index.html">Resource estimation and reporting</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/a00_series_overview.html">0. The series at a glance</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/a01_drillhole_data.html">1. Drillhole data: what the Competent Person receives</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/b02_domains_and_block_model.html">2. Domains and the block model</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/c03_compositing_capping_declustering.html">3. Compositing, capping and declustering</a></li>
@@ -477,14 +460,15 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../c_advanced/index.html">Advanced</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../c_advanced/a01_cell_selection.html">Centered Grids for Geophysics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/a01_centered_grids.html">Centered Grids for Geophysics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../c_advanced/b02_gravity.html">Forward Gravity Modeling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../c_advanced/d04_topology.html">Analyzing Geomodel Topology</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../c_advanced/e05_gradients_and_pytorch.html">Gradients with the PyTorch backend</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../c_advanced/f06_finite_faults.html">Finite faults</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../c_advanced/g07_field_queries.html">Querying fields without a new solve</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../c_advanced/h08_subsurface_io.html">Data exchange with subsurface</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../c_advanced/i09_meshes_to_modflow.html">From a GemPy model to a MODFLOW 6 simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/e05_gradients_and_pytorch.html">Gradients with the PyTorch Backend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/f06_finite_faults.html">Finite Faults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/g07_field_queries.html">Querying Fields Without a New Solve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/h08_subsurface_io.html">Data Exchange with subsurface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/i09_meshes_to_modflow.html">From a GemPy Model to a MODFLOW 6 Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/j10_export_to_moose.html">Exporting a Model to MOOSE</a></li>
 </ul>
 </details></li>
 </ul>
@@ -528,7 +512,7 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">GemPy Tutorials</a></li>
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Tutorials</a></li>
     
     
     <li class="breadcrumb-item"><a href="index.html" class="nav-link">Fundamentals</a></li>
@@ -557,9 +541,9 @@ to download the full example code.</p>
 </div>
 <section class="sphx-glr-example-title" id="basics-data-classes-and-modeling-api">
 <span id="sphx-glr-tutorials-b-fundamentals-a01-basics-py"></span><h1>Basics: Data Classes and Modeling API<a class="headerlink" href="#basics-data-classes-and-modeling-api" title="Link to this heading">#</a></h1>
-<p>A closer look at gempy’s data classes and modeling API</p>
+<p>A closer look at GemPy’s data classes and modeling API</p>
 <p>This tutorial is a written companion to the video tutorials, covering the same simple
-fault model but going into more technical depth: the data classes gempy is built on,
+fault model but going into more technical depth: the data classes GemPy is built on,
 constructing structural elements and groups directly rather than through a CSV import,
 inspecting a computed model’s solutions and meshes, and saving a model to disk.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
@@ -568,8 +552,8 @@ inspecting a computed model’s solutions and meshes, and saving a model to disk
 </span><span class="kn">import</span><span class="w"> </span><span class="nn">gempy_viewer</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gpv</span><span class="w">
 </span></pre></div></div>
 <section id="gempy-s-data-classes">
-<h2>gempy’s data classes<a class="headerlink" href="#gempy-s-data-classes" title="Link to this heading">#</a></h2>
-<p>gempy uses a small set of Python classes to store everything that goes into a model:</p>
+<h2>GemPy’s data classes<a class="headerlink" href="#gempy-s-data-classes" title="Link to this heading">#</a></h2>
+<p>GemPy uses a small set of Python classes to store everything that goes into a model:</p>
 <blockquote>
 <div><ul class="simple">
 <li><p><a class="reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">gempy.core.data.GeoModel</span></code></a></p></li>
@@ -582,9 +566,11 @@ inspecting a computed model’s solutions and meshes, and saving a model to disk
 </ul>
 </div></blockquote>
 <p>A <code class="docutils literal notranslate"><span class="pre">GeoModel</span></code> holds one <code class="docutils literal notranslate"><span class="pre">StructuralFrame</span></code>, which is an ordered list of
-<code class="docutils literal notranslate"><span class="pre">StructuralGroup</span></code> objects (also called series or stacks), each containing one or
+<code class="docutils literal notranslate"><span class="pre">StructuralGroup</span></code> objects (“group” for short), each containing one or
 more <code class="docutils literal notranslate"><span class="pre">StructuralElement</span></code> objects – a lithological unit or a fault surface, defined
-by a <code class="docutils literal notranslate"><span class="pre">SurfacePointsTable</span></code> and an <code class="docutils literal notranslate"><span class="pre">OrientationsTable</span></code>. The rest of this tutorial
+by a <code class="docutils literal notranslate"><span class="pre">SurfacePointsTable</span></code> and an <code class="docutils literal notranslate"><span class="pre">OrientationsTable</span></code>. Older pages and API names
+such as <code class="docutils literal notranslate"><span class="pre">map_stack_to_surfaces</span></code> call groups “series” or “stacks”; see
+<a class="reference internal" href="../../guides/glossary.html"><span class="doc">Glossary</span></a>. The rest of this tutorial
 builds up a model through these classes and looks at each one along the way.</p>
 </section>
 <section id="model-setup">
@@ -638,15 +624,8 @@ other tutorial in this documentation.</p>
 <table><tr><th>X</th><th>Y</th><th>Z</th><th>G_x</th><th>G_y</th><th>G_z</th><th>id</th><th>nugget</th></tr><tr><td>500.00</td><td>1000.00</td><td>300.00</td><td>-0.95</td><td>-0.00</td><td>0.32</td><td>49745034</td><td>0.01</td></tr><tr><td>400.00</td><td>1000.00</td><td>420.00</td><td>0.32</td><td>0.00</td><td>0.95</td><td>247016868</td><td>0.01</td></tr><tr><td>1000.00</td><td>1000.00</td><td>300.00</td><td>0.32</td><td>0.00</td><td>0.95</td><td>332313703</td><td>0.01</td></tr></table>
 </div>
 <br />
-<br /><p>Each orientation constrains the gradient of its group’s scalar field at one place.
-Two kinds of input contradict each other:</p>
-<ul class="simple">
-<li><p>two orientations at the same location in one group;</p></li>
-<li><p>close orientations of different surfaces of one group that disagree.</p></li>
-</ul>
-<p>One field cannot have two dips at one place. Such input makes the interpolation
-weights large and the model fragile in float32, so check for it before modelling.
-The <code class="docutils literal notranslate"><span class="pre">nugget</span></code> column is not a fix for it (see <a class="reference internal" href="../../numerical_robustness.html"><span class="doc">Numerical robustness</span></a>).</p>
+<br /><p>Each orientation constrains the gradient of its group’s scalar field at one place,
+so contradicting orientations should be avoided (see the note below).</p>
 <p>Each structural element is internally tracked by a numeric ID. Note these aren’t the
 small, sequential IDs used to color the lithology block in plots – they’re derived
 directly from each element’s name and used for tracking identity regardless of
@@ -657,10 +636,10 @@ reordering. <code class="docutils literal notranslate"><span class="pre">element
 </pre></div>
 </div>
 </section>
-<section id="structural-groups-and-series">
-<h2>Structural groups and series<a class="headerlink" href="#structural-groups-and-series" title="Link to this heading">#</a></h2>
+<section id="structural-groups">
+<h2>Structural groups<a class="headerlink" href="#structural-groups" title="Link to this heading">#</a></h2>
 <p>Geological units need to appear in the correct chronological order – a sequence of
-deposition, unconformities, intrusions, and so on. In gempy this is expressed by
+deposition, unconformities, intrusions, and so on. In GemPy this is expressed by
 assigning each unit (and each fault) to a <strong>structural group</strong>, using
 <code class="docutils literal notranslate"><span class="pre">map_stack_to_surfaces</span></code>. Units in the same group share one continuous scalar field,
 so the order <em>within</em> a group only affects the default color; the order <em>between</em>
@@ -672,8 +651,8 @@ relationship (the first entry is the youngest).</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.map_stack_to_surfaces.html#gempy.map_stack_to_surfaces" title="gempy.map_stack_to_surfaces"><span class="n">gp</span><span class="o">.</span><span class="n">map_stack_to_surfaces</span></a><span class="p">(</span><span class="w">
 </span>    <span class="n">gempy_model</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span><span class="w">
 </span>    <span class="n">mapping_object</span><span class="o">=</span><span class="p">{</span><span class="w">
-</span>        <span class="s2">&quot;</span><span class="s2">Fault_Series</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s1">'</span><span class="s1">Main_Fault</span><span class="s1">'</span><span class="p">,</span><span class="w">
-</span>        <span class="s2">&quot;</span><span class="s2">Strat_Series</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">(</span><span class="s1">'</span><span class="s1">Sandstone_2</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Siltstone</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Shale</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Sandstone_1</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">Fault_Group</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s1">'</span><span class="s1">Main_Fault</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">Strat_Group</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">(</span><span class="s1">'</span><span class="s1">Sandstone_2</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Siltstone</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Shale</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Sandstone_1</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span>    <span class="p">}</span><span class="w">
 </span><span class="p">)</span><span class="w">
 </span></pre></div></div>
@@ -683,7 +662,7 @@ relationship (the first entry is the youngest).</p>
           <tr><td>Structural Groups:</td><td>
     <table style="border-left:1.2px solid black;>
       <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
-      <tr><td>Name:</td><td>Fault_Series</td></tr>
+      <tr><td>Name:</td><td>Fault_Group</td></tr>
       <tr><td>Structural Relation:</td><td>StackRelationType.ERODE</td></tr>
       <tr><td>Elements:</td><td>
     <table width="50%" style="border-left:15px solid #015482;">
@@ -695,7 +674,7 @@ relationship (the first entry is the youngest).</p>
         <br>
     <table style="border-left:1.2px solid black;>
       <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
-      <tr><td>Name:</td><td>Strat_Series</td></tr>
+      <tr><td>Name:</td><td>Strat_Group</td></tr>
       <tr><td>Structural Relation:</td><td>StackRelationType.ERODE</td></tr>
       <tr><td>Elements:</td><td>
     <table width="50%" style="border-left:15px solid #ffbe00;">
@@ -720,7 +699,7 @@ relationship (the first entry is the youngest).</p>
         </td></tr>
     </table>
         </td></tr>
-          <tr><td>Fault Relations:</td><td><table style="border-collapse: collapse; table-layout: fixed;"><th></th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Fault_Seri...</th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Strat_Seri...</th><tr><th>Fault_Series</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td></tr><tr><th>Strat_Series</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td></tr></table></td></tr>
+          <tr><td>Fault Relations:</td><td><table style="border-collapse: collapse; table-layout: fixed;"><th></th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Fault_Grou...</th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Strat_Grou...</th><tr><th>Fault_Group</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td></tr><tr><th>Strat_Group</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td></tr></table></td></tr>
           <tr><td></td><td>
         <table>
           <tr>
@@ -733,10 +712,10 @@ relationship (the first entry is the youngest).</p>
 
 </div>
 <br />
-<br /><p><code class="docutils literal notranslate"><span class="pre">map_stack_to_surfaces</span></code> doesn’t yet mark <code class="docutils literal notranslate"><span class="pre">Fault_Series</span></code> as a fault – every group
+<br /><p><code class="docutils literal notranslate"><span class="pre">map_stack_to_surfaces</span></code> doesn’t yet mark <code class="docutils literal notranslate"><span class="pre">Fault_Group</span></code> as a fault – every group
 defaults to an <code class="docutils literal notranslate"><span class="pre">ERODE</span></code> relation (the next section explains what that means).
 <code class="docutils literal notranslate"><span class="pre">set_is_fault</span></code> does that:</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.set_is_fault.html#gempy.set_is_fault" title="gempy.set_is_fault"><span class="n">gp</span><span class="o">.</span><span class="n">set_is_fault</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">Fault_Series</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.set_is_fault.html#gempy.set_is_fault" title="gempy.set_is_fault"><span class="n">gp</span><span class="o">.</span><span class="n">set_is_fault</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">Fault_Group</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="output_subarea output_html rendered_html output_result">
 
@@ -744,7 +723,7 @@ defaults to an <code class="docutils literal notranslate"><span class="pre">EROD
           <tr><td>Structural Groups:</td><td>
     <table style="border-left:1.2px solid black;>
       <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
-      <tr><td>Name:</td><td>Fault_Series</td></tr>
+      <tr><td>Name:</td><td>Fault_Group</td></tr>
       <tr><td>Structural Relation:</td><td>StackRelationType.FAULT</td></tr>
       <tr><td>Elements:</td><td>
     <table width="50%" style="border-left:15px solid #527682;">
@@ -756,7 +735,7 @@ defaults to an <code class="docutils literal notranslate"><span class="pre">EROD
         <br>
     <table style="border-left:1.2px solid black;>
       <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
-      <tr><td>Name:</td><td>Strat_Series</td></tr>
+      <tr><td>Name:</td><td>Strat_Group</td></tr>
       <tr><td>Structural Relation:</td><td>StackRelationType.ERODE</td></tr>
       <tr><td>Elements:</td><td>
     <table width="50%" style="border-left:15px solid #ffbe00;">
@@ -781,7 +760,7 @@ defaults to an <code class="docutils literal notranslate"><span class="pre">EROD
         </td></tr>
     </table>
         </td></tr>
-          <tr><td>Fault Relations:</td><td><table style="border-collapse: collapse; table-layout: fixed;"><th></th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Fault_Seri...</th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Strat_Seri...</th><tr><th>Fault_Series</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></td></tr><tr><th>Strat_Series</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td></tr></table></td></tr>
+          <tr><td>Fault Relations:</td><td><table style="border-collapse: collapse; table-layout: fixed;"><th></th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Fault_Grou...</th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Strat_Grou...</th><tr><th>Fault_Group</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></td></tr><tr><th>Strat_Group</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td></tr></table></td></tr>
           <tr><td></td><td>
         <table>
           <tr>
@@ -795,19 +774,35 @@ defaults to an <code class="docutils literal notranslate"><span class="pre">EROD
 </div>
 <br />
 <br /><p>Setting a group as a fault also populates <code class="docutils literal notranslate"><span class="pre">fault_relations</span></code>: a boolean matrix of
-which groups each fault offsets. Here, <code class="docutils literal notranslate"><span class="pre">Fault_Series</span></code> (row 0) affects
-<code class="docutils literal notranslate"><span class="pre">Strat_Series</span></code> (column 1), and nothing affects the fault itself:</p>
+which groups each fault offsets. Here, <code class="docutils literal notranslate"><span class="pre">Fault_Group</span></code> (row 0) affects
+<code class="docutils literal notranslate"><span class="pre">Strat_Group</span></code> (column 1), and nothing affects the fault itself:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-property reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame.fault_relations" title="gempy.core.data.StructuralFrame.fault_relations"><span class="n">geo_model</span><span class="o">.</span><span class="n">structural_frame</span><span class="o">.</span><span class="n">fault_relations</span></a><span class="w">
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>array([[False,  True],
        [False, False]])
 </pre></div>
 </div>
-<p>Let a fault offset only the groups it actually cuts, that is, groups with data on both
-of its sides: where all of a group’s data lie on one side, the result is numerically
-fragile today and changes with pending GemPy releases. Keep surface points clear of the fault
-surface, more than about 1e-4 of the model size away: in float32 a point closer than
-that can end up on the wrong side of the fault (see <a class="reference internal" href="../../numerical_robustness.html"><span class="doc">Numerical robustness</span></a>).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Robustness caveats.</strong> The first two problems below show mainly in float32 (for
+example on the GemPy server); the default float64 rarely shows them. The third
+can occur in any precision. Details and remedies are in <a class="reference internal" href="../../numerical_robustness.html"><span class="doc">Numerical robustness</span></a>.</p>
+<ul class="simple">
+<li><p><em>Contradicting orientations.</em> One scalar field cannot have two dips at one place.
+Avoid two orientations at the same location in one group, and close orientations
+of different surfaces of one group that disagree. Such input makes the
+interpolation weights large and the model fragile in float32. The <code class="docutils literal notranslate"><span class="pre">nugget</span></code>
+column is not a fix for it.</p></li>
+<li><p><em>Points near a fault.</em> Keep surface points more than about 1e-4 of the model size
+away from a fault surface. In float32 a closer point can end up on the wrong
+side of the fault.</p></li>
+<li><p><em>One-sided fault relations.</em> Let a fault offset only the groups it actually cuts,
+that is, groups with data on both sides of it; check
+<code class="docutils literal notranslate"><span class="pre">structural_frame.fault_relations</span></code>. Where all of a group’s data lie on one
+side, the result is fragile in any precision (it depends on the kernel
+settings) and changes with pending GemPy releases.</p></li>
+</ul>
+</div>
 </section>
 <section id="building-structural-elements-and-groups-directly">
 <h2>Building structural elements and groups directly<a class="headerlink" href="#building-structural-elements-and-groups-directly" title="Link to this heading">#</a></h2>
@@ -842,7 +837,7 @@ somewhere in its group before a model can be computed:</p>
 <br /><p>A <code class="docutils literal notranslate"><span class="pre">StructuralGroup</span></code> is likewise just a name, a list of elements, and a relation
 type:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralGroup.html#gempy.core.data.StructuralGroup" title="gempy.core.data.StructuralGroup"><span class="n">new_group</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralGroup.html#gempy.core.data.StructuralGroup" title="gempy.core.data.StructuralGroup"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">StructuralGroup</span></a><span class="p">(</span><span class="w">
-</span>    <span class="n">name</span><span class="o">=</span><span class="s1">'</span><span class="s1">Example_Series</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>    <span class="n">name</span><span class="o">=</span><span class="s1">'</span><span class="s1">Example_Group</span><span class="s1">'</span><span class="p">,</span><span class="w">
 </span>    <span class="n">elements</span><span class="o">=</span><span class="p">[</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralElement.html#gempy.core.data.StructuralElement" title="gempy.core.data.StructuralElement"><span class="n">new_element</span></a><span class="p">]</span><span class="p">,</span><span class="w">
 </span>    <span class="n">structural_relation</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy_engine-core-data-stack_relation_type sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StackRelationType.html#gempy.core.data.StackRelationType" title="gempy_engine.core.data.stack_relation_type.StackRelationType"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">StackRelationType</span><span class="o">.</span><span class="n">ERODE</span></a><span class="w">
 </span><span class="p">)</span><span class="w">
@@ -852,7 +847,7 @@ type:</p>
 
     <table style="border-left:1.2px solid black;>
       <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
-      <tr><td>Name:</td><td>Example_Series</td></tr>
+      <tr><td>Name:</td><td>Example_Group</td></tr>
       <tr><td>Structural Relation:</td><td>StackRelationType.ERODE</td></tr>
       <tr><td>Elements:</td><td>
     <table width="50%" style="border-left:15px solid #5DA629;">
@@ -891,7 +886,7 @@ Static Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-0-conte
 Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
 <iframe src='../../_static/static_viewer.html?fileURL=../_images/tutorials/b_fundamentals/images/sphx_glr_a01_basics_002.vtksz' width='100%%' height='400px' frameborder='0'></iframe></div>
 </div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdac47550f0&gt;
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f5498ac60&gt;
 </pre></div>
 </div>
 </section>
@@ -930,16 +925,16 @@ a section through the middle of the model:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">show_data</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">cell_number</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">mid</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s1">'</span><span class="s1">y</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <img src="../../_images/sphx_glr_a01_basics_003.png" srcset="../../_images/sphx_glr_a01_basics_003.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><p>Each structural group has its own scalar field, selectable via <code class="docutils literal notranslate"><span class="pre">series_n</span></code> (its
-position in <code class="docutils literal notranslate"><span class="pre">map_stack_to_surfaces</span></code>, 0-indexed) – series 0 is the fault:</p>
+position in <code class="docutils literal notranslate"><span class="pre">map_stack_to_surfaces</span></code>, 0-indexed) – group 0 is the fault:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">series_n</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">show_data</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">show_scalar</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">show_lith</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_a01_basics_004.png" srcset="../../_images/sphx_glr_a01_basics_004.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae5a65850&gt;
+<img src="../../_images/sphx_glr_a01_basics_004.png" srcset="../../_images/sphx_glr_a01_basics_004.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f5425cf50&gt;
 </pre></div>
 </div>
-<p>and series 1 is the stratigraphy, visibly offset by the fault:</p>
+<p>and group 1 is the stratigraphy, visibly offset by the fault:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">series_n</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">show_data</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">show_scalar</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">show_lith</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_a01_basics_005.png" srcset="../../_images/sphx_glr_a01_basics_005.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae5805b50&gt;
+<img src="../../_images/sphx_glr_a01_basics_005.png" srcset="../../_images/sphx_glr_a01_basics_005.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f541bb250&gt;
 </pre></div>
 </div>
 <p>The same result in 3D, with the surfaces extracted via dual contouring:</p>
@@ -955,13 +950,13 @@ Static Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-2-conte
 Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
 <iframe src='../../_static/static_viewer.html?fileURL=../_images/tutorials/b_fundamentals/images/sphx_glr_a01_basics_006.vtksz' width='100%%' height='400px' frameborder='0'></iframe></div>
 </div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdac4755350&gt;
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f5498b4d0&gt;
 </pre></div>
 </div>
 </section>
 <section id="adding-topography">
 <h2>Adding topography<a class="headerlink" href="#adding-topography" title="Link to this heading">#</a></h2>
-<p>gempy supports several other grid types for different purposes – the Grids tutorial
+<p>GemPy supports several other grid types for different purposes – the Grids tutorial
 covers all of them in depth. A quick, practical one to see here is topography, which
 lets a model’s surfaces be intersected with real (or, as below, synthetic) terrain:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.set_topography_from_random.html#gempy.set_topography_from_random" title="gempy.set_topography_from_random"><span class="n">gp</span><span class="o">.</span><span class="n">set_topography_from_random</span></a><span class="p">(</span><span class="w">
@@ -995,7 +990,7 @@ Static Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-4-conte
 Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-5-content">
 <iframe src='../../_static/static_viewer.html?fileURL=../_images/tutorials/b_fundamentals/images/sphx_glr_a01_basics_008.vtksz' width='100%%' height='400px' frameborder='0'></iframe></div>
 </div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdae5a8e330&gt;
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1fc83fb150&gt;
 </pre></div>
 </div>
 </section>
@@ -1012,7 +1007,7 @@ element, the fault:</p>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>((1656, 3), (3171, 3))
 </pre></div>
 </div>
-<p>These vertex coordinates are in gempy’s internal, rescaled coordinate system rather
+<p>These vertex coordinates are in GemPy’s internal, rescaled coordinate system rather
 than the model’s real-world extent. <code class="docutils literal notranslate"><span class="pre">input_transform</span></code> (the same transform used to
 normalize input data before interpolation) maps them back:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="o">.</span><span class="n">input_transform</span><span class="o">.</span><span class="n">apply_inverse</span><span class="p">(</span><span class="n">vertices</span><span class="p">)</span><span class="w">
@@ -1047,26 +1042,19 @@ the grid’s actual resolution to index into as a volume:</p>
 redo the setup above:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.save_model.html#gempy.save_model" title="gempy.save_model"><span class="n">gp</span><span class="o">.</span><span class="n">save_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="s1">'</span><span class="s1">tutorial_basics_model.gempy</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>/opt/buildAgent/work/3a8738c25f60c3c9/examples/tutorials/b_fundamentals/a01_basics.py:339: UserWarning: GemPy model serialization is still in development, and compatibility across GemPy versions is not guaranteed. .gempy files include version metadata to help identify the GemPy version used to save the model.
-  gp.save_model(geo_model, path='tutorial_basics_model.gempy')
-
-'tutorial_basics_model.gempy'
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>'tutorial_basics_model.gempy'
 </pre></div>
 </div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">reloaded_model</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.load_model.html#gempy.load_model" title="gempy.load_model"><span class="n">gp</span><span class="o">.</span><span class="n">load_model</span></a><span class="p">(</span><span class="s1">'</span><span class="s1">tutorial_basics_model.gempy</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame" title="gempy.core.data.StructuralFrame"><span class="n">reloaded_model</span><span class="o">.</span><span class="n">structural_frame</span></a><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>/opt/buildAgent/work/3a8738c25f60c3c9/examples/tutorials/b_fundamentals/a01_basics.py:342: UserWarning: GemPy model serialization is still in development, and compatibility across GemPy versions is not guaranteed. .gempy files include version metadata to help identify the GemPy version used to save the model.
-  reloaded_model = gp.load_model('tutorial_basics_model.gempy')
-</pre></div>
-</div>
 <div class="output_subarea output_html rendered_html output_result">
 
         <table>
           <tr><td>Structural Groups:</td><td>
     <table style="border-left:1.2px solid black;>
       <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
-      <tr><td>Name:</td><td>Fault_Series</td></tr>
+      <tr><td>Name:</td><td>Fault_Group</td></tr>
       <tr><td>Structural Relation:</td><td>StackRelationType.FAULT</td></tr>
       <tr><td>Elements:</td><td>
     <table width="50%" style="border-left:15px solid #527682;">
@@ -1078,7 +1066,7 @@ redo the setup above:</p>
         <br>
     <table style="border-left:1.2px solid black;>
       <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
-      <tr><td>Name:</td><td>Strat_Series</td></tr>
+      <tr><td>Name:</td><td>Strat_Group</td></tr>
       <tr><td>Structural Relation:</td><td>StackRelationType.ERODE</td></tr>
       <tr><td>Elements:</td><td>
     <table width="50%" style="border-left:15px solid #ffbe00;">
@@ -1103,7 +1091,7 @@ redo the setup above:</p>
         </td></tr>
     </table>
         </td></tr>
-          <tr><td>Fault Relations:</td><td><table style="border-collapse: collapse; table-layout: fixed;"><th></th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Fault_Seri...</th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Strat_Seri...</th><tr><th>Fault_Series</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></td></tr><tr><th>Strat_Series</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td></tr></table></td></tr>
+          <tr><td>Fault Relations:</td><td><table style="border-collapse: collapse; table-layout: fixed;"><th></th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Fault_Grou...</th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Strat_Grou...</th><tr><th>Fault_Group</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></td></tr><tr><th>Strat_Group</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td></tr></table></td></tr>
           <tr><td></td><td>
         <table>
           <tr>
@@ -1118,11 +1106,10 @@ redo the setup above:</p>
 <br />
 <br /><div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Model serialization is still marked as under active development in gempy (you’ll
-see a <code class="docutils literal notranslate"><span class="pre">UserWarning</span></code> when saving/loading) – it works, but the format may still
-change in a future release.</p>
+<p>Saving and loading emit a <code class="docutils literal notranslate"><span class="pre">UserWarning</span></code>: serialization is still in development
+and compatibility of <code class="docutils literal notranslate"><span class="pre">.gempy</span></code> files across GemPy versions is not guaranteed.</p>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 37.381 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 39.807 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-tutorials-b-fundamentals-a01-basics-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/3208e45dad6676218bdfa5746078e216/a01_basics.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">a01_basics.ipynb</span></code></a></p>
@@ -1185,10 +1172,10 @@ change in a future release.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gempy-s-data-classes">gempy’s data classes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gempy-s-data-classes">GemPy’s data classes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-setup">Model setup</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reviewing-the-imported-data">Reviewing the imported data</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#structural-groups-and-series">Structural groups and series</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#structural-groups">Structural groups</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#building-structural-elements-and-groups-directly">Building structural elements and groups directly</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#visualizing-input-data">Visualizing input data</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#computing-the-model">Computing the model</a></li>
@@ -1246,9 +1233,9 @@ change in a future release.</p>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">

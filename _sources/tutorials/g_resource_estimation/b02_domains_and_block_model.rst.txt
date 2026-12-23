@@ -878,12 +878,6 @@ share of each domain. It costs about 3 s here.
 
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Chunking done: 14 chunks
-
 
 
 
@@ -1413,7 +1407,7 @@ One row per package:
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 4.658 seconds)
+   **Total running time of the script:** (0 minutes 4.768 seconds)
 
 
 .. _sphx_glr_download_tutorials_g_resource_estimation_b02_domains_and_block_model.py:

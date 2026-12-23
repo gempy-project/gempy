@@ -21,13 +21,11 @@
 Model 1 - Horizontal Stratigraphy
 ====================================
 
-Simple model of horizontally stacked layers
+Two flat surfaces, one structural group.
 
-This script demonstrates how to create a geological model with horizontally stacked
-layers using GemPy, a Python-based, open-source library for implicit geological
-modeling.
+All the points lie on two flat planes, so one group and two horizontal orientations are enough.
 
-.. GENERATED FROM PYTHON SOURCE LINES 11-17
+.. GENERATED FROM PYTHON SOURCE LINES 9-15
 
 .. code-block:: Python
 
@@ -44,13 +42,33 @@ modeling.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 19-22
+.. GENERATED FROM PYTHON SOURCE LINES 17-34
+
+What makes this geometry
+-------------------------
+A *structural group* ("group" for short) holds the units that share one scalar field, the continuous
+function whose iso-surfaces are the geological surfaces; see :doc:`/guides/glossary`. Older pages and API
+names such as ``map_stack_to_surfaces`` call groups "series" or "stacks".
+
+The input is 12 surface points and 2 orientations on a 1000 m cube. Six surface points lie on ``rock1``
+at z = 400 and six on ``rock2`` at z = 600, at x = 100, 500, 900 and y = 200, 800. The two orientations
+sit at x = y = 500, one on each surface, with a dip of 0, so the gradient points straight up.
+
+Both surfaces go into a single group, ``Strat_Series``, because the layers are conformable and one scalar
+field can describe both. The group lists ``rock2`` first because the first entry is the youngest, and
+GemPy adds a ``basement`` unit below the lowest surface.
+
+To try it, download ``model1_surface_points.csv``, set the Z of all six ``rock2`` points to 700 and point
+``path_to_data`` at your copy. The upper contact should move up by 100 m and ``rock1`` becomes 300 m
+thick.
+
+.. GENERATED FROM PYTHON SOURCE LINES 36-39
 
 Generate the model
 -------------------
 Define the path to the input data
 
-.. GENERATED FROM PYTHON SOURCE LINES 22-36
+.. GENERATED FROM PYTHON SOURCE LINES 39-53
 
 .. code-block:: Python
 
@@ -82,11 +100,11 @@ Define the path to the input data
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-38
+.. GENERATED FROM PYTHON SOURCE LINES 54-55
 
-Map the geological series to surfaces, then compute the model.
+Map the surfaces to groups, then compute the model.
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-46
+.. GENERATED FROM PYTHON SOURCE LINES 55-63
 
 .. code-block:: Python
 
@@ -111,13 +129,13 @@ Map the geological series to surfaces, then compute the model.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 47-50
+.. GENERATED FROM PYTHON SOURCE LINES 64-67
 
 2D visualization
 -----------------
 Plot the initial input data in the y direction, without computed results
 
-.. GENERATED FROM PYTHON SOURCE LINES 50-52
+.. GENERATED FROM PYTHON SOURCE LINES 67-69
 
 .. code-block:: Python
 
@@ -137,15 +155,15 @@ Plot the initial input data in the y direction, without computed results
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fda21b0c7d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f36493550>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 53-54
+.. GENERATED FROM PYTHON SOURCE LINES 70-71
 
 Plot the computed result in the x and y directions, with data
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-57
+.. GENERATED FROM PYTHON SOURCE LINES 71-74
 
 .. code-block:: Python
 
@@ -178,17 +196,17 @@ Plot the computed result in the x and y directions, with data
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fda22444250>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f334748d0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 58-61
+.. GENERATED FROM PYTHON SOURCE LINES 75-78
 
 3D visualization
 -----------------
 Display the computed model in 3D
 
-.. GENERATED FROM PYTHON SOURCE LINES 61-62
+.. GENERATED FROM PYTHON SOURCE LINES 78-79
 
 .. code-block:: Python
 
@@ -229,7 +247,7 @@ Display the computed model in 3D
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fda2067baf0>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f2f8b90f0>
 
 
 

@@ -1,0 +1,64 @@
+
+:orphan:
+
+.. _sphx_glr_how_to_structures_sg_execution_times:
+
+
+Computation times
+=================
+**02:09.222** total execution time for 10 files **from how_to/structures**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_how_to_structures_b02_units_that_stop.py` (``b02_units_that_stop.py``)
+     - 00:30.555
+     - 0.0
+   * - :ref:`sphx_glr_how_to_structures_f06_unconformities.py` (``f06_unconformities.py``)
+     - 00:25.157
+     - 0.0
+   * - :ref:`sphx_glr_how_to_structures_d04_dykes_sills_veins.py` (``d04_dykes_sills_veins.py``)
+     - 00:17.624
+     - 0.0
+   * - :ref:`sphx_glr_how_to_structures_e05_salt_diapirs.py` (``e05_salt_diapirs.py``)
+     - 00:16.175
+     - 0.0
+   * - :ref:`sphx_glr_how_to_structures_i09_thrusts.py` (``i09_thrusts.py``)
+     - 00:11.874
+     - 0.0
+   * - :ref:`sphx_glr_how_to_structures_h08_fault_networks.py` (``h08_fault_networks.py``)
+     - 00:09.280
+     - 0.0
+   * - :ref:`sphx_glr_how_to_structures_j10_units_that_change_thickness.py` (``j10_units_that_change_thickness.py``)
+     - 00:07.835
+     - 0.0
+   * - :ref:`sphx_glr_how_to_structures_c03_intrusions.py` (``c03_intrusions.py``)
+     - 00:05.302
+     - 0.0
+   * - :ref:`sphx_glr_how_to_structures_a01_folds.py` (``a01_folds.py``)
+     - 00:04.375
+     - 0.0
+   * - :ref:`sphx_glr_how_to_structures_g07_fault_throw.py` (``g07_fault_throw.py``)
+     - 00:01.045
+     - 0.0

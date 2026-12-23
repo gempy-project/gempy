@@ -24,9 +24,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="../../../../_static/styles/theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
@@ -35,13 +35,13 @@
     <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/gempy.css?v=89773a00" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/gempy.css?v=241c9195" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=bbd35c604f57c52de8e4"></script>
+  
+  <link rel=preload as=script href="../../../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4">
+<link rel=preload as=script href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4">
 
     <script src="../../../../_static/documentation_options.js?v=a1254998"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -79,7 +79,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../../../../search.html"
@@ -144,15 +145,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../installation.html">
-    Installation
+  <a class="nav-link nav-internal" href="../../../../start_here.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../../tutorials/index.html">
-    GemPy Tutorials
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../how_to/index.html">
+    How-to guides
   </a>
 </li>
 
@@ -165,49 +173,18 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../external/external_examples.html">
-    External Examples
-  </a>
-</li>
-
-            <li class="nav-item dropdown">
-                <button class="btn dropdown-toggle nav-item" type="button"
-                data-bs-toggle="dropdown" aria-expanded="false"
-                aria-controls="pst-nav-more-links">
-                    More
-                </button>
-                <ul id="pst-nav-more-links" class="dropdown-menu">
-                    
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../../../api_reference.html">
-    Code
+  <a class="nav-link nav-internal" href="../../../../guides/index.html">
+    Reference
   </a>
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../../../meshing_and_field_queries.html">
-    Meshing options and fixed-weight field queries
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api_reference.html">
+    API
   </a>
 </li>
 
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../../../resource_reporting.html">
-    Resource reporting with GemPy
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../../../numerical_robustness.html">
-    Numerical robustness
-  </a>
-</li>
-
-                </ul>
-            </li>
-            
   </ul>
 </nav></div>
       
@@ -219,7 +196,7 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -264,7 +241,7 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -302,15 +279,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../installation.html">
-    Installation
+  <a class="nav-link nav-internal" href="../../../../start_here.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../../tutorials/index.html">
-    GemPy Tutorials
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../how_to/index.html">
+    How-to guides
   </a>
 </li>
 
@@ -323,36 +307,15 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../external/external_examples.html">
-    External Examples
+  <a class="nav-link nav-internal" href="../../../../guides/index.html">
+    Reference
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../../api_reference.html">
-    Code
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../meshing_and_field_queries.html">
-    Meshing options and fixed-weight field queries
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../resource_reporting.html">
-    Resource reporting with GemPy
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../numerical_robustness.html">
-    Numerical robustness
+    API
   </a>
 </li>
 
@@ -470,6 +433,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">gempy_engine.core.data.kernel_classes.faults</span><span class="w"> </span><span class="kn">import</span> <span class="n">FaultsData</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">gempy_engine.core.data.stack_relation_type</span><span class="w"> </span><span class="kn">import</span> <span class="n">StackRelationType</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">._data_points_helpers</span><span class="w"> </span><span class="kn">import</span> <span class="n">ids_as_stored</span><span class="p">,</span> <span class="n">match_orientations_to_surface_points</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.encoders.binary_encoder</span><span class="w"> </span><span class="kn">import</span> <span class="n">deserialize_input_data_tables</span><span class="p">,</span> <span class="n">deserialize_micro_points</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.encoders.converters</span><span class="w"> </span><span class="kn">import</span> <span class="n">loading_model_context</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.micro_points</span><span class="w"> </span><span class="kn">import</span> <span class="n">MicroPointsTable</span>
@@ -512,8 +476,17 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">pass</span>
 
+<div class="viewcode-block" id="StructuralFrame.from_data_tables">
+<a class="viewcode-back" href="../../../../Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame.from_data_tables">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">from_data_tables</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">surface_points</span><span class="p">:</span> <span class="n">SurfacePointsTable</span><span class="p">,</span> <span class="n">orientations</span><span class="p">:</span> <span class="n">OrientationsTable</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Build a frame with one group that holds one element per surface in the surface points table.</span>
+
+<span class="sd">        Orientations are matched to the surfaces by name, also when the two tables give a name different ids. A</span>
+<span class="sd">        warning says which orientations could not be matched by name.</span>
+<span class="sd">        """</span>
+        <span class="n">orientations</span> <span class="o">=</span> <span class="n">match_orientations_to_surface_points</span><span class="p">(</span><span class="n">surface_points</span><span class="p">,</span> <span class="n">orientations</span><span class="p">)</span>
+        <span class="n">id_to_name</span> <span class="o">=</span> <span class="p">{</span><span class="n">id_</span><span class="p">:</span> <span class="n">name</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">id_</span> <span class="ow">in</span> <span class="n">ids_as_stored</span><span class="p">(</span><span class="n">surface_points</span><span class="o">.</span><span class="n">name_id_map</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
         <span class="n">surface_points_groups</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">SurfacePointsTable</span><span class="p">]</span> <span class="o">=</span> <span class="n">surface_points</span><span class="o">.</span><span class="n">get_surface_points_by_id_groups</span><span class="p">()</span>
         <span class="n">colors_generator</span> <span class="o">=</span> <span class="n">ColorsGenerator</span><span class="p">()</span>
 
@@ -525,7 +498,7 @@
                 <span class="n">orientation_i</span> <span class="o">=</span> <span class="n">OrientationsTable</span><span class="o">.</span><span class="n">empty_orientation</span><span class="p">(</span><span class="n">id_</span><span class="p">)</span>
 
             <span class="n">structural_element</span><span class="p">:</span> <span class="n">StructuralElement</span> <span class="o">=</span> <span class="n">StructuralElement</span><span class="p">(</span>
-                <span class="n">name</span><span class="o">=</span><span class="n">surface_points</span><span class="o">.</span><span class="n">id_to_name</span><span class="p">(</span><span class="n">i</span><span class="p">),</span>
+                <span class="n">name</span><span class="o">=</span><span class="n">id_to_name</span><span class="p">[</span><span class="n">id_</span><span class="p">]</span> <span class="k">if</span> <span class="n">id_</span> <span class="ow">in</span> <span class="n">id_to_name</span> <span class="k">else</span> <span class="n">surface_points</span><span class="o">.</span><span class="n">id_to_name</span><span class="p">(</span><span class="n">i</span><span class="p">),</span>
                 <span class="nb">id</span><span class="o">=</span><span class="n">id_</span><span class="p">,</span>
                 <span class="n">surface_points</span><span class="o">=</span><span class="n">surface_points_groups</span><span class="p">[</span><span class="n">i</span><span class="p">],</span>
                 <span class="n">orientations</span><span class="o">=</span><span class="n">orientation_i</span><span class="p">,</span>
@@ -545,7 +518,8 @@
             <span class="n">color_gen</span><span class="o">=</span><span class="n">colors_generator</span>
         <span class="p">)</span>
 
-        <span class="k">return</span> <span class="n">structural_frame</span>
+        <span class="k">return</span> <span class="n">structural_frame</span></div>
+
 
 <div class="viewcode-block" id="StructuralFrame.initialize_default_structure">
 <a class="viewcode-back" href="../../../../Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame.initialize_default_structure">[docs]</a>
@@ -747,14 +721,7 @@
                     <span class="k">for</span> <span class="n">fault_group</span> <span class="ow">in</span> <span class="n">fault_groups</span><span class="p">:</span>
                         <span class="n">j</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">structural_groups</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">fault_group</span><span class="p">)</span>
                         <span class="k">if</span> <span class="n">j</span> <span class="o">&lt;=</span> <span class="n">i</span><span class="p">:</span>  <span class="c1"># Only consider groups that are </span>
-                            <span class="k">raise</span> <span class="n">ModelValidationError</span><span class="p">(</span>
-                                <span class="n">field</span><span class="o">=</span><span class="sa">f</span><span class="s2">"structural_groups[</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">].fault_relations"</span><span class="p">,</span>
-                                <span class="n">reason</span><span class="o">=</span><span class="s2">"fault_offsets_older_group"</span><span class="p">,</span>
-                                <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Fault </span><span class="si">{</span><span class="n">group</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> cannot affect older fault </span><span class="si">{</span><span class="n">fault_group</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">. A fault can only "</span>
-                                        <span class="sa">f</span><span class="s2">"offset groups below it: remove '</span><span class="si">{</span><span class="n">fault_group</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">' from the offset list of "</span>
-                                        <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">group</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">', then compute again."</span><span class="p">,</span>
-                                <span class="n">context</span><span class="o">=</span><span class="p">{</span><span class="s2">"fault_name"</span><span class="p">:</span> <span class="n">group</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">"group_name"</span><span class="p">:</span> <span class="n">fault_group</span><span class="o">.</span><span class="n">name</span><span class="p">},</span>
-                            <span class="p">)</span>
+                            <span class="k">raise</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fault_offsets_older_group_error</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">fault_group</span><span class="p">)</span>
                         <span class="n">fault_relations</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
                 <span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">StackRelationType</span><span class="o">.</span><span class="n">FAULT</span><span class="p">,</span> <span class="k">_</span><span class="p">):</span>
                     <span class="k">raise</span> <span class="n">ModelValidationError</span><span class="p">(</span>
@@ -770,8 +737,21 @@
 
     <span class="nd">@fault_relations</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">fault_relations</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">matrix</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Sets the fault relations between structural groups using the provided matrix."""</span>
+<span class="w">        </span><span class="sd">"""Sets the fault relations between structural groups using the provided matrix.</span>
+
+<span class="sd">        Row ``i``, column ``j`` is true when fault group ``i`` offsets group ``j``. A fault can only offset groups</span>
+<span class="sd">        listed below it, so for a fault every true entry must lie above the diagonal.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ModelValidationError: If a fault is set to offset itself or a group listed above it.</span>
+<span class="sd">        """</span>
         <span class="k">assert</span> <span class="n">matrix</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">structural_groups</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">structural_groups</span><span class="p">))</span>
+
+        <span class="c1"># Check every row before changing any group, so that a rejected matrix leaves the frame as it was</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">group</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">structural_groups</span><span class="p">):</span>
+            <span class="n">not_below</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">])</span>
+            <span class="k">if</span> <span class="n">group</span><span class="o">.</span><span class="n">structural_relation</span> <span class="o">==</span> <span class="n">StackRelationType</span><span class="o">.</span><span class="n">FAULT</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">not_below</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fault_offsets_older_group_error</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">structural_groups</span><span class="p">[</span><span class="n">not_below</span><span class="p">[</span><span class="mi">0</span><span class="p">]])</span>
 
         <span class="c1"># Iterate over each StructuralGroup</span>
         <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">group</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">structural_groups</span><span class="p">):</span>
@@ -780,13 +760,26 @@
             <span class="c1"># If all younger groups are affected</span>
             <span class="n">all_younger_groups_affected</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">affected_groups</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:])</span>
             <span class="n">any_younger_groups_affected</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">affected_groups</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:])</span>
+            <span class="c1"># Only possible here if the group is not a fault (yet). Keep the list, so that it is rejected if it becomes one</span>
+            <span class="n">any_older_groups_affected</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">affected_groups</span><span class="p">[:</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">])</span>
 
-            <span class="k">if</span> <span class="n">all_younger_groups_affected</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">all_younger_groups_affected</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">any_older_groups_affected</span><span class="p">:</span>
                 <span class="n">group</span><span class="o">.</span><span class="n">fault_relations</span> <span class="o">=</span> <span class="n">FaultsRelationSpecialCase</span><span class="o">.</span><span class="n">OFFSET_ALL</span>
-            <span class="k">elif</span> <span class="ow">not</span> <span class="n">any_younger_groups_affected</span><span class="p">:</span>
+            <span class="k">elif</span> <span class="ow">not</span> <span class="n">any_younger_groups_affected</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">any_older_groups_affected</span><span class="p">:</span>
                 <span class="n">group</span><span class="o">.</span><span class="n">fault_relations</span> <span class="o">=</span> <span class="n">FaultsRelationSpecialCase</span><span class="o">.</span><span class="n">OFFSET_NONE</span>
             <span class="k">else</span><span class="p">:</span>  <span class="c1"># * A specific set of groups are affected</span>
                 <span class="n">group</span><span class="o">.</span><span class="n">fault_relations</span> <span class="o">=</span> <span class="p">[</span><span class="n">g</span> <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">structural_groups</span><span class="p">)</span> <span class="k">if</span> <span class="n">affected_groups</span><span class="p">[</span><span class="n">j</span><span class="p">]]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_fault_offsets_older_group_error</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fault_index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">offset_group</span><span class="p">:</span> <span class="n">StructuralGroup</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ModelValidationError</span><span class="p">:</span>
+        <span class="n">fault</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">structural_groups</span><span class="p">[</span><span class="n">fault_index</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">ModelValidationError</span><span class="p">(</span>
+            <span class="n">field</span><span class="o">=</span><span class="sa">f</span><span class="s2">"structural_groups[</span><span class="si">{</span><span class="n">fault_index</span><span class="si">}</span><span class="s2">].fault_relations"</span><span class="p">,</span>
+            <span class="n">reason</span><span class="o">=</span><span class="s2">"fault_offsets_older_group"</span><span class="p">,</span>
+            <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Fault </span><span class="si">{</span><span class="n">fault</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> cannot affect older fault </span><span class="si">{</span><span class="n">offset_group</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">. A fault can only "</span>
+                    <span class="sa">f</span><span class="s2">"offset groups below it: remove '</span><span class="si">{</span><span class="n">offset_group</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">' from the offset list of "</span>
+                    <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">fault</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">', then compute again."</span><span class="p">,</span>
+            <span class="n">context</span><span class="o">=</span><span class="p">{</span><span class="s2">"fault_name"</span><span class="p">:</span> <span class="n">fault</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">"group_name"</span><span class="p">:</span> <span class="n">offset_group</span><span class="o">.</span><span class="n">name</span><span class="p">},</span>
+        <span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">group_is_fault</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">bool</span><span class="p">]:</span>
@@ -1189,9 +1182,9 @@
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">

@@ -2120,7 +2120,7 @@ One row per package.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 10.014 seconds)
+   **Total running time of the script:** (0 minutes 10.288 seconds)
 
 
 .. _sphx_glr_download_tutorials_d_meshing_c03_watertight_and_joint_meshes.py:

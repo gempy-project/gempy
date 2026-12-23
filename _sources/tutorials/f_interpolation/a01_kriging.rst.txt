@@ -148,14 +148,6 @@ The fault gets its own series, and the model is computed on the regular grid.
 
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Chunking done: 26 chunks
-    Chunking done: 11 chunks
-    Chunking done: 131 chunks
-
 
 .. raw:: html
 
@@ -351,7 +343,7 @@ model's surfaces alone:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fda58310590>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f4cafc3d0>
 
 
 
@@ -682,7 +674,7 @@ independently of core GemPy, so compare these against your own environment.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 19.494 seconds)
+   **Total running time of the script:** (0 minutes 20.891 seconds)
 
 
 .. _sphx_glr_download_tutorials_f_interpolation_a01_kriging.py:

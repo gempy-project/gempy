@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:40.017** total execution time for 4 files **from tutorials/f_interpolation**:
+**00:42.496** total execution time for 4 files **from tutorials/f_interpolation**:
 
 .. container::
 
@@ -33,14 +33,14 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_tutorials_f_interpolation_a01_kriging.py` (``a01_kriging.py``)
-     - 00:19.494
+     - 00:20.891
      - 0.0
    * - :ref:`sphx_glr_tutorials_f_interpolation_c03_conditional_simulation.py` (``c03_conditional_simulation.py``)
-     - 00:09.643
+     - 00:10.611
      - 0.0
    * - :ref:`sphx_glr_tutorials_f_interpolation_d04_facies.py` (``d04_facies.py``)
-     - 00:06.147
+     - 00:06.036
      - 0.0
    * - :ref:`sphx_glr_tutorials_f_interpolation_b02_gaussian_simulation.py` (``b02_gaussian_simulation.py``)
-     - 00:04.732
+     - 00:04.959
      - 0.0

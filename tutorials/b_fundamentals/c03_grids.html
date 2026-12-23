@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Grids: Regular, Octree, and Custom &#8212; GemPy</title>
+    <title>Grids: Where GemPy Evaluates a Model &#8212; GemPy</title>
   
   
   
@@ -25,9 +25,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="../../_static/styles/theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
@@ -36,13 +36,13 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=89773a00" />
+    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=241c9195" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=bbd35c604f57c52de8e4"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4">
 
     <script src="../../_static/documentation_options.js?v=a1254998"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -82,7 +82,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../../search.html"
@@ -147,15 +148,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../installation.html">
-    Installation
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="../index.html">
-    GemPy Tutorials
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how_to/index.html">
+    How-to guides
   </a>
 </li>
 
@@ -168,49 +176,18 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../external/external_examples.html">
-    External Examples
-  </a>
-</li>
-
-            <li class="nav-item dropdown">
-                <button class="btn dropdown-toggle nav-item" type="button"
-                data-bs-toggle="dropdown" aria-expanded="false"
-                aria-controls="pst-nav-more-links">
-                    More
-                </button>
-                <ul id="pst-nav-more-links" class="dropdown-menu">
-                    
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../api_reference.html">
-    Code
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
   </a>
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../meshing_and_field_queries.html">
-    Meshing options and fixed-weight field queries
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    API
   </a>
 </li>
 
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../resource_reporting.html">
-    Resource reporting with GemPy
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../numerical_robustness.html">
-    Numerical robustness
-  </a>
-</li>
-
-                </ul>
-            </li>
-            
   </ul>
 </nav></div>
       
@@ -222,7 +199,7 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -267,7 +244,7 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -307,15 +284,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../installation.html">
-    Installation
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="../index.html">
-    GemPy Tutorials
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how_to/index.html">
+    How-to guides
   </a>
 </li>
 
@@ -328,36 +312,15 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../external/external_examples.html">
-    External Examples
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../api_reference.html">
-    Code
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../meshing_and_field_queries.html">
-    Meshing options and fixed-weight field queries
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../resource_reporting.html">
-    Resource reporting with GemPy
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../numerical_robustness.html">
-    Numerical robustness
+    API
   </a>
 </li>
 
@@ -419,20 +382,39 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../a_getting_started/index.html">Getting Started (Video Tutorials)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_1.html">Video Tutorial “code-along”: Modeling step by step</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_2_faults.html">Video Tutorial “code-along”: Faults</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_3_onlap.html">Video Tutorial “code-along”: Onlap relations</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../a_getting_started/index.html">Video tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_1.html">Video 1: Modeling Step by Step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_2_faults.html">Video 2: Faults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_3_onlap.html">Video 3: Onlap Relations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../first_steps/index.html">First steps</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/a00_how_gempy_works.html">How GemPy Works, in Pictures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/a01_first_model.html">Your First Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/b02_points_and_orientations.html">Surface Points and Orientations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/c03_stacking_layers.html">Stacking Layers: Order and Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/d04_how_groups_meet.html">How Groups Meet: Erode, Onlap and Basement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/e05_adding_a_fault.html">Adding a Fault</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/f06_several_faults.html">Several Faults: Which Cuts Which</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/g07_your_own_data.html">Your Own Data from a Spreadsheet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/h08_coordinates_and_extent.html">Real-World Coordinates and the Model Extent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/i09_looking_at_results.html">Looking at Results: Sections, Maps and 3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/j10_numbers_out.html">Getting Numbers Out</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/k11_topography_from_dem.html">Topography from a DEM File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/l12_when_the_model_looks_wrong.html">When the Model Looks Wrong</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/m13_interpolation_settings.html">Interpolation Settings You Can See</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/n14_editing_a_model.html">Editing a Model</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Fundamentals</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="a01_basics.html">Basics: Data Classes and Modeling API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="b02_cross_section.html">Building a Model from Scratch</a></li>
-<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Grids: Regular, Octree, and Custom</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Grids: Where GemPy Evaluates a Model</a></li>
 <li class="toctree-l2"><a class="reference internal" href="d04_2d_visualization.html">2D Visualization: Sections and Custom Plots</a></li>
 <li class="toctree-l2"><a class="reference internal" href="e05_3d_visualization.html">3D Visualization: Interactive Model and Custom Plots</a></li>
-<li class="toctree-l2"><a class="reference internal" href="f06_save_load.html">Saving and Loading gempy Models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="g07_micro_anisotropy.html">Micro-anisotropic surfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="f06_save_load.html">Saving and Loading GemPy Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="g06_micro_points_step_by_step.html">Micro Points, Step by Step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="g07_micro_anisotropy.html">Micro-Anisotropic Surfaces</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../d_meshing/index.html">Meshes from GemPy models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -457,6 +439,7 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../g_resource_estimation/index.html">Resource estimation and reporting</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/a00_series_overview.html">0. The series at a glance</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/a01_drillhole_data.html">1. Drillhole data: what the Competent Person receives</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/b02_domains_and_block_model.html">2. Domains and the block model</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/c03_compositing_capping_declustering.html">3. Compositing, capping and declustering</a></li>
@@ -477,14 +460,15 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../c_advanced/index.html">Advanced</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../c_advanced/a01_cell_selection.html">Centered Grids for Geophysics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/a01_centered_grids.html">Centered Grids for Geophysics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../c_advanced/b02_gravity.html">Forward Gravity Modeling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../c_advanced/d04_topology.html">Analyzing Geomodel Topology</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../c_advanced/e05_gradients_and_pytorch.html">Gradients with the PyTorch backend</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../c_advanced/f06_finite_faults.html">Finite faults</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../c_advanced/g07_field_queries.html">Querying fields without a new solve</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../c_advanced/h08_subsurface_io.html">Data exchange with subsurface</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../c_advanced/i09_meshes_to_modflow.html">From a GemPy model to a MODFLOW 6 simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/e05_gradients_and_pytorch.html">Gradients with the PyTorch Backend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/f06_finite_faults.html">Finite Faults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/g07_field_queries.html">Querying Fields Without a New Solve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/h08_subsurface_io.html">Data Exchange with subsurface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/i09_meshes_to_modflow.html">From a GemPy Model to a MODFLOW 6 Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/j10_export_to_moose.html">Exporting a Model to MOOSE</a></li>
 </ul>
 </details></li>
 </ul>
@@ -528,12 +512,12 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">GemPy Tutorials</a></li>
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Tutorials</a></li>
     
     
     <li class="breadcrumb-item"><a href="index.html" class="nav-link">Fundamentals</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Grids: Regular, Octree, and Custom</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Grids: Where GemPy Evaluates a Model</span></li>
   </ul>
 </nav>
 </div>
@@ -555,15 +539,17 @@
 <p><a class="reference internal" href="#sphx-glr-download-tutorials-b-fundamentals-c03-grids-py"><span class="std std-ref">Go to the end</span></a>
 to download the full example code.</p>
 </div>
-<section class="sphx-glr-example-title" id="grids-regular-octree-and-custom">
-<span id="sphx-glr-tutorials-b-fundamentals-c03-grids-py"></span><h1>Grids: Regular, Octree, and Custom<a class="headerlink" href="#grids-regular-octree-and-custom" title="Link to this heading">#</a></h1>
-<p>Why grids exist, and gempy’s different grid types</p>
-<p>gempy solves for lithology and structure by interpolating an implicit potential-field
-function – but that function can only ever be evaluated at a finite set of points, not
-truly continuously across space. That finite set of 3D query points is what gempy calls
-a “grid”. This tutorial explains why several different grid types exist side by side –
-a fixed-resolution volume, an adaptively refined version of the same volume, arbitrary
-custom points, and a few special-purpose ones – and how to use each.</p>
+<section class="sphx-glr-example-title" id="grids-where-gempy-evaluates-a-model">
+<span id="sphx-glr-tutorials-b-fundamentals-c03-grids-py"></span><h1>Grids: Where GemPy Evaluates a Model<a class="headerlink" href="#grids-where-gempy-evaluates-a-model" title="Link to this heading">#</a></h1>
+<p>Reference for the grid container: dense, octree, custom, section, topography and centered grids</p>
+<p>GemPy builds a continuous scalar field from your data, but it can only read that field
+at a finite set of points. That set of points is the <em>grid</em>. A model holds several grids
+side by side. This page shows how to see which are active, switch them, name groups of
+query points, read each grid’s result array (including a vertical section as a 2D
+array), cut an exact horizontal slice, and avoid the side effect of
+<code class="xref py py-func docutils literal notranslate"><span class="pre">gp.compute_model_at</span></code>.</p>
+<p>The model is the simple fault model used elsewhere in the documentation (data from
+<code class="docutils literal notranslate"><span class="pre">gempy_data</span></code>).</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
 </span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
 </span><span class="w">
@@ -571,13 +557,18 @@ custom points, and a few special-purpose ones – and how to use each.</p>
 </span><span class="kn">import</span><span class="w"> </span><span class="nn">gempy_viewer</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gpv</span><span class="w">
 </span><span class="w">
 </span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">1234</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">CONFIG</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">GemPyEngineConfig</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">backend</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy_engine-config sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.AvailableBackends.html#gempy.core.data.AvailableBackends" title="gempy_engine.config.AvailableBackends"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">AvailableBackends</span><span class="o">.</span><span class="n">numpy</span></a><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">float64</span><span class="s2">&quot;</span><span class="w">
+</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <section id="model-setup">
 <h2>Model setup<a class="headerlink" href="#model-setup" title="Link to this heading">#</a></h2>
 <p>The model below is the same simple fault model used throughout these tutorials. This
 section demonstrates several different grid configurations, so building it is wrapped
 in a small helper to avoid repeating the same setup for each one. The helper comes in
-three pieces; the first fetches the model’s CSV files:</p>
+three pieces; the first fetches the model’s CSV files (real example data from
+<code class="docutils literal notranslate"><span class="pre">gempy_data</span></code>, checked by hash):</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">data_path</span> <span class="o">=</span> <span class="s1">'</span><span class="s1">https://raw.githubusercontent.com/cgre-aachen/gempy_data/master/</span><span class="s1">'</span><span class="w">
 </span><span class="n">input_dir</span> <span class="o">=</span> <span class="n">data_path</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="s2">/data/input_data/getting_started/</span><span class="s2">&quot;</span><span class="w">
 </span><span class="w">
@@ -595,7 +586,9 @@ three pieces; the first fetches the model’s CSV files:</p>
 </span>        <span class="p">)</span><span class="p">,</span><span class="w">
 </span>    <span class="p">)</span><span class="w">
 </span></pre></div></div>
-<p>A second helper groups the elements into a fault and a stratigraphic series:</p>
+<p>A second helper puts the elements into a fault group and a stratigraphic group.
+<code class="docutils literal notranslate"><span class="pre">map_stack_to_surfaces</span></code> assigns the units to structural groups; <em>stack</em> is an older
+name for a group.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">set_up_groups</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">)</span><span class="p">:</span><span class="w">
 </span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Map the elements to a fault group and a stratigraphic group.&quot;&quot;&quot;</span><span class="w">
 </span>    <a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.map_stack_to_surfaces.html#gempy.map_stack_to_surfaces" title="gempy.map_stack_to_surfaces"><span class="n">gp</span><span class="o">.</span><span class="n">map_stack_to_surfaces</span></a><span class="p">(</span><span class="w">
@@ -623,7 +616,7 @@ three pieces; the first fetches the model’s CSV files:</p>
 </span>    <span class="k">return</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="w">
 </span></pre></div></div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a> <span class="o">=</span> <span class="n">build_model</span><span class="p">(</span><span class="s1">'</span><span class="s1">grids_dense</span><span class="s1">'</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="p">[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">]</span><span class="p">,</span> <span class="n">refinement</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="w">
-</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">engine_config</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">CONFIG</span></a><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Surface points hash:  4cdd54cd510cf345a583610585f2206a2936a05faaae05595b61febfc0191563
 Orientations hash:  7ba1de060fc8df668d411d0207a326bc94a6cdca9f5fe2ed511fd4db6b3f3526
@@ -634,20 +627,22 @@ Orientations hash:  7ba1de060fc8df668d411d0207a326bc94a6cdca9f5fe2ed511fd4db6b3f
 </div>
 <br />
 <br /></section>
-<section id="regular-grid-vs-octree-grid">
-<h2>Regular grid vs. octree grid<a class="headerlink" href="#regular-grid-vs-octree-grid" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">geo_model.grid</span></code> is a container of several grid types at once, each contributing its
-own points to the coordinates that actually get interpolated. Which ones are
-currently contributing is shown by <code class="docutils literal notranslate"><span class="pre">active_grids</span></code>:</p>
+<section id="the-grid-container">
+<h2>The grid container<a class="headerlink" href="#the-grid-container" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">geo_model.grid</span></code> holds several grids. Which of them contribute points to the
+interpolation is the flag <code class="docutils literal notranslate"><span class="pre">grid.active_grids</span></code>, a combination of
+<code class="docutils literal notranslate"><span class="pre">gp.data.Grid.GridTypes</span></code> members: <code class="docutils literal notranslate"><span class="pre">OCTREE</span></code>, <code class="docutils literal notranslate"><span class="pre">DENSE</span></code>, <code class="docutils literal notranslate"><span class="pre">CUSTOM</span></code>,
+<code class="docutils literal notranslate"><span class="pre">TOPOGRAPHY</span></code>, <code class="docutils literal notranslate"><span class="pre">SECTIONS</span></code> and <code class="docutils literal notranslate"><span class="pre">CENTERED</span></code>. The printed flag may also show
+<code class="docutils literal notranslate"><span class="pre">|NONE</span></code>; it carries no meaning.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.Grid.html#gempy.core.data.Grid" title="gempy.core.data.Grid"><span class="n">geo_model</span><span class="o">.</span><span class="n">grid</span></a><span class="o">.</span><span class="n">active_grids</span><span class="w">
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;GridTypes.DENSE|NONE: 1026&gt;
 </pre></div>
 </div>
-<p>Passing an explicit <code class="docutils literal notranslate"><span class="pre">resolution=[nx,</span> <span class="pre">ny,</span> <span class="pre">nz]</span></code> to <code class="docutils literal notranslate"><span class="pre">create_geomodel</span></code>, as above, gives
-you the <strong>regular grid</strong>: a literal, fixed voxel grid spanning the model’s extent at
-exactly that resolution. <code class="docutils literal notranslate"><span class="pre">geo_model.grid.regular_grid</span></code> is this dense grid, and the
-lithology block returned by <code class="docutils literal notranslate"><span class="pre">compute_model</span></code> matches its shape exactly:</p>
+<p><code class="docutils literal notranslate"><span class="pre">grid.values</span></code> is the points of all active grids, concatenated in the order of the
+list above. Passing <code class="docutils literal notranslate"><span class="pre">resolution=[nx,</span> <span class="pre">ny,</span> <span class="pre">nz]</span></code> to <code class="docutils literal notranslate"><span class="pre">create_geomodel</span></code>, as the first
+model does, activates the <strong>dense</strong> grid: a fixed voxel grid over the extent. The
+lithology block from <code class="docutils literal notranslate"><span class="pre">compute_model</span></code> has exactly that shape:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.Grid.html#gempy.core.data.Grid" title="gempy.core.data.Grid"><span class="n">geo_model</span><span class="o">.</span><span class="n">grid</span></a><span class="o">.</span><span class="n">regular_grid</span><span class="o">.</span><span class="n">resolution</span><span class="w">
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>array([20, 20, 20])
@@ -658,10 +653,8 @@ lithology block returned by <code class="docutils literal notranslate"><span cla
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>(8000,)
 </pre></div>
 </div>
-<p>Leaving <code class="docutils literal notranslate"><span class="pre">resolution=None</span></code> instead gives you the <strong>octree grid</strong> – an adaptively
-refined grid that concentrates resolution near surface contacts rather than spreading
-it evenly, controlled by <code class="docutils literal notranslate"><span class="pre">refinement</span></code> (the number of octree levels) instead of an
-explicit resolution:</p>
+<p>Leaving <code class="docutils literal notranslate"><span class="pre">resolution=None</span></code> activates the <strong>octree</strong> grid instead. It refines only
+near surface contacts, controlled by <code class="docutils literal notranslate"><span class="pre">refinement</span></code> (the number of octree levels):</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model_octree</span></a> <span class="o">=</span> <span class="n">build_model</span><span class="p">(</span><span class="s1">'</span><span class="s1">grids_octree</span><span class="s1">'</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">refinement</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model_octree</span></a><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">active_grids</span><span class="w">
 </span></pre></div></div>
@@ -671,33 +664,28 @@ Orientations hash:  7ba1de060fc8df668d411d0207a326bc94a6cdca9f5fe2ed511fd4db6b3f
 &lt;GridTypes.OCTREE|NONE: 1025&gt;
 </pre></div>
 </div>
-<p>Its effective resolution is derived, not given directly: gempy picks a coarse base
-resolution from the extent’s aspect ratio, then doubles it per axis for each
-additional octree level beyond the first. For this cubic-ish extent and
-<code class="docutils literal notranslate"><span class="pre">refinement=4</span></code>, that works out to:</p>
+<p>Its effective resolution is derived: GemPy chooses a coarse base resolution from the
+extent’s aspect ratio and doubles it per axis for each level after the first. For this
+extent and <code class="docutils literal notranslate"><span class="pre">refinement=4</span></code>:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model_octree</span></a><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">regular_grid</span><span class="o">.</span><span class="n">resolution</span><span class="w">
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>array([48, 48, 16])
 </pre></div>
 </div>
-<p>A model can only ever have one of the two active at a time – passing a real
-<code class="docutils literal notranslate"><span class="pre">resolution</span></code> always selects the regular grid, full stop. This matters because every
-other tutorial in this series passes <em>both</em> <code class="docutils literal notranslate"><span class="pre">resolution</span></code> and <code class="docutils literal notranslate"><span class="pre">refinement</span></code> together
-(as the very first model on this page just did), which raises the obvious question:
-what does <code class="docutils literal notranslate"><span class="pre">refinement</span></code> actually do once an explicit <code class="docutils literal notranslate"><span class="pre">resolution</span></code> has already
-settled which grid is active?</p>
-<section id="surface-smoothing">
-<h3>Surface smoothing<a class="headerlink" href="#surface-smoothing" title="Link to this heading">#</a></h3>
-<p>The answer: <code class="docutils literal notranslate"><span class="pre">refinement</span></code> still controls how many octree levels gempy builds
-internally to extract the smooth 3D surface meshes seen in <code class="docutils literal notranslate"><span class="pre">plot_3d</span></code> (via dual
-contouring) – entirely independently of the regular grid’s resolution. A higher
-<code class="docutils literal notranslate"><span class="pre">refinement</span></code> gives smoother, more detailed surfaces from the <em>same</em> lithology block,
-at the cost of more computation. Compare a low and a high value with the resolution
-held fixed:</p>
+<p>If both the dense and octree grids are active, GemPy warns, and the raw arrays refer
+to the dense grid. See <a class="reference internal" href="../d_meshing/a01_octrees.html#sphx-glr-tutorials-d-meshing-a01-octrees-py"><span class="std std-ref">Octrees: how GemPy evaluates a model</span></a> for how the
+octree is built and used.</p>
+<section id="what-refinement-does-with-a-dense-grid">
+<h3>What <code class="docutils literal notranslate"><span class="pre">refinement</span></code> does with a dense grid<a class="headerlink" href="#what-refinement-does-with-a-dense-grid" title="Link to this heading">#</a></h3>
+<p>With an explicit <code class="docutils literal notranslate"><span class="pre">resolution</span></code> the lithology block is fixed by that resolution.
+<code class="docutils literal notranslate"><span class="pre">refinement</span></code> then only sets how many octree levels GemPy builds internally to
+extract the surface meshes shown by <code class="docutils literal notranslate"><span class="pre">plot_3d</span></code> (dual contouring). A higher value
+gives smoother surfaces from the same lithology block, at the cost of more
+computation:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model_coarse</span></a> <span class="o">=</span> <span class="n">build_model</span><span class="p">(</span><span class="w">
 </span>    <span class="s1">'</span><span class="s1">grids_coarse_mesh</span><span class="s1">'</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="p">[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">]</span><span class="p">,</span> <span class="n">refinement</span><span class="o">=</span><span class="mi">2</span><span class="w">
 </span><span class="p">)</span><span class="w">
-</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model_coarse</span></a><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model_coarse</span></a><span class="p">,</span> <span class="n">engine_config</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">CONFIG</span></a><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_3d.html#gempy_viewer.plot_3d" title="gempy_viewer.plot_3d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_3d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model_coarse</span></a><span class="p">,</span> <span class="n">show_data</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="sd-tab-set docutils">
@@ -713,11 +701,11 @@ Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-1-
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Surface points hash:  4cdd54cd510cf345a583610585f2206a2936a05faaae05595b61febfc0191563
 Orientations hash:  7ba1de060fc8df668d411d0207a326bc94a6cdca9f5fe2ed511fd4db6b3f3526
 
-&lt;gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdae2ef6dd0&gt;
+&lt;gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f4df75470&gt;
 </pre></div>
 </div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model_fine</span></a> <span class="o">=</span> <span class="n">build_model</span><span class="p">(</span><span class="s1">'</span><span class="s1">grids_fine_mesh</span><span class="s1">'</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="p">[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">]</span><span class="p">,</span> <span class="n">refinement</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span><span class="w">
-</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model_fine</span></a><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model_fine</span></a><span class="p">,</span> <span class="n">engine_config</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">CONFIG</span></a><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_3d.html#gempy_viewer.plot_3d" title="gempy_viewer.plot_3d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_3d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model_fine</span></a><span class="p">,</span> <span class="n">show_data</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="sd-tab-set docutils">
@@ -735,115 +723,402 @@ Orientations hash:  7ba1de060fc8df668d411d0207a326bc94a6cdca9f5fe2ed511fd4db6b3f
 Chunking done: 13 chunks
 Chunking done: 7 chunks
 
-&lt;gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdae2ef6350&gt;
+&lt;gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1fa87810f0&gt;
 </pre></div>
 </div>
-<p>Both models have the exact same 20x20x20 lithology block – only the extracted surface
-mesh changes.</p>
-<p>One gotcha worth knowing: <code class="docutils literal notranslate"><span class="pre">refinement</span></code> defaults to 1, but a value below 2 isn’t
-actually usable for surface extraction, so gempy silently substitutes a floor of 4
-levels in that case rather than erroring. Passing <code class="docutils literal notranslate"><span class="pre">refinement=1</span></code> (or omitting it
-entirely, as most examples in this documentation do) therefore already gets you that
-floor, not a literal single level:</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="o">.</span><span class="n">interpolation_options</span><span class="o">.</span><span class="n">evaluation_options</span><span class="o">.</span><span class="n">number_octree_levels</span><span class="w">
+<p>Both models have the same 20x20x20 lithology block; only the surface mesh differs.
+A <code class="docutils literal notranslate"><span class="pre">refinement</span></code> below 2 cannot be used for surface extraction, so GemPy replaces it
+with 4 levels. The default of 1 therefore gives four levels, not one. A model built
+with <code class="docutils literal notranslate"><span class="pre">refinement=1</span></code> shows it without any computation:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">default_refinement_model</span></a> <span class="o">=</span> <span class="n">build_model</span><span class="p">(</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">grids_default_refinement</span><span class="s1">'</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="p">[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">]</span><span class="p">,</span> <span class="n">refinement</span><span class="o">=</span><span class="mi">1</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">default_refinement_model</span></a><span class="o">.</span><span class="n">interpolation_options</span><span class="o">.</span><span class="n">evaluation_options</span><span class="o">.</span><span class="n">number_octree_levels</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>4
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Surface points hash:  4cdd54cd510cf345a583610585f2206a2936a05faaae05595b61febfc0191563
+Orientations hash:  7ba1de060fc8df668d411d0207a326bc94a6cdca9f5fe2ed511fd4db6b3f3526
+
+4
 </pre></div>
 </div>
 </section>
 </section>
-<section id="custom-grid">
-<h2>Custom grid<a class="headerlink" href="#custom-grid" title="Link to this heading">#</a></h2>
-<p>A custom grid is an arbitrary set of XYZ points – useful for querying the model at
-specific locations that don’t line up with a regular grid at all, such as borehole
-positions:</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">borehole_xyz</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="w">
-</span>    <span class="p">[</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">700</span><span class="p">]</span><span class="p">,</span><span class="w">
-</span>    <span class="p">[</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">400</span><span class="p">]</span><span class="p">,</span><span class="w">
-</span>    <span class="p">[</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">100</span><span class="p">]</span><span class="p">,</span><span class="w">
-</span><span class="p">]</span><span class="p">)</span><span class="w">
-</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.set_custom_grid.html#gempy.set_custom_grid" title="gempy.set_custom_grid"><span class="n">gp</span><span class="o">.</span><span class="n">set_custom_grid</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.Grid.html#gempy.core.data.Grid" title="gempy.core.data.Grid"><span class="n">geo_model</span><span class="o">.</span><span class="n">grid</span></a><span class="p">,</span> <span class="n">borehole_xyz</span><span class="p">)</span><span class="w">
-</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.Grid.html#gempy.core.data.Grid" title="gempy.core.data.Grid"><span class="n">geo_model</span><span class="o">.</span><span class="n">grid</span></a><span class="o">.</span><span class="n">active_grids</span><span class="w">
+<section id="switching-grids-on-and-off">
+<h2>Switching grids on and off<a class="headerlink" href="#switching-grids-on-and-off" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">gp.set_active_grid(grid,</span> <span class="pre">grid_type=[...],</span> <span class="pre">reset=False)</span></code> adds grids to the active
+flag. With <code class="docutils literal notranslate"><span class="pre">reset=True</span></code> only the listed grids stay active. Every <code class="docutils literal notranslate"><span class="pre">set_*</span></code> function
+(custom, section, topography, centered) also switches its own grid on, additively.
+A grid that is switched off keeps its object and its points, so it can be switched on
+again.</p>
+<p>The next sections use this on the dense model. The custom grid comes first.</p>
+</section>
+<section id="custom-grid-with-named-segments">
+<h2>Custom grid with named segments<a class="headerlink" href="#custom-grid-with-named-segments" title="Link to this heading">#</a></h2>
+<p>A custom grid is any set of XYZ points: borehole positions, a map lattice, the
+vertices of a mesh. Give each group of points a name by passing a dict. The synthetic
+boreholes below are two vertical lines of 30 points each, from z = 0 to 750 m:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">750</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span><span class="w">
+</span><span class="n">bh1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">(</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mf">500.0</span><span class="p">)</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mf">500.0</span><span class="p">)</span><span class="p">,</span> <span class="n">z</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">bh2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">(</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mf">1500.0</span><span class="p">)</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mf">1500.0</span><span class="p">)</span><span class="p">,</span> <span class="n">z</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.set_custom_grid.html#gempy.set_custom_grid" title="gempy.set_custom_grid"><span class="n">gp</span><span class="o">.</span><span class="n">set_custom_grid</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.Grid.html#gempy.core.data.Grid" title="gempy.core.data.Grid"><span class="n">geo_model</span><span class="o">.</span><span class="n">grid</span></a><span class="p">,</span> <span class="p">{</span><span class="s1">'</span><span class="s1">BH-1</span><span class="s1">'</span><span class="p">:</span> <span class="n">bh1</span><span class="p">,</span> <span class="s1">'</span><span class="s1">BH-2</span><span class="s1">'</span><span class="p">:</span> <span class="n">bh2</span><span class="p">}</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Active grids: GridTypes.DENSE|CUSTOM|NONE
 
-&lt;GridTypes.DENSE|CUSTOM|NONE: 1030&gt;
+CustomGrid(values=array([[ 500.        ,  500.        ,    0.        ],
+       [ 500.        ,  500.        ,   25.86206897],
+       [ 500.        ,  500.        ,   51.72413793],
+       [ 500.        ,  500.        ,   77.5862069 ],
+       [ 500.        ,  500.        ,  103.44827586],
+       [ 500.        ,  500.        ,  129.31034483],
+       [ 500.        ,  500.        ,  155.17241379],
+       [ 500.        ,  500.        ,  181.03448276],
+       [ 500.        ,  500.        ,  206.89655172],
+       [ 500.        ,  500.        ,  232.75862069],
+       [ 500.        ,  500.        ,  258.62068966],
+       [ 500.        ,  500.        ,  284.48275862],
+       [ 500.        ,  500.        ,  310.34482759],
+       [ 500.        ,  500.        ,  336.20689655],
+       [ 500.        ,  500.        ,  362.06896552],
+       [ 500.        ,  500.        ,  387.93103448],
+       [ 500.        ,  500.        ,  413.79310345],
+       [ 500.        ,  500.        ,  439.65517241],
+       [ 500.        ,  500.        ,  465.51724138],
+       [ 500.        ,  500.        ,  491.37931034],
+       [ 500.        ,  500.        ,  517.24137931],
+       [ 500.        ,  500.        ,  543.10344828],
+       [ 500.        ,  500.        ,  568.96551724],
+       [ 500.        ,  500.        ,  594.82758621],
+       [ 500.        ,  500.        ,  620.68965517],
+       [ 500.        ,  500.        ,  646.55172414],
+       [ 500.        ,  500.        ,  672.4137931 ],
+       [ 500.        ,  500.        ,  698.27586207],
+       [ 500.        ,  500.        ,  724.13793103],
+       [ 500.        ,  500.        ,  750.        ],
+       [1500.        , 1500.        ,    0.        ],
+       [1500.        , 1500.        ,   25.86206897],
+       [1500.        , 1500.        ,   51.72413793],
+       [1500.        , 1500.        ,   77.5862069 ],
+       [1500.        , 1500.        ,  103.44827586],
+       [1500.        , 1500.        ,  129.31034483],
+       [1500.        , 1500.        ,  155.17241379],
+       [1500.        , 1500.        ,  181.03448276],
+       [1500.        , 1500.        ,  206.89655172],
+       [1500.        , 1500.        ,  232.75862069],
+       [1500.        , 1500.        ,  258.62068966],
+       [1500.        , 1500.        ,  284.48275862],
+       [1500.        , 1500.        ,  310.34482759],
+       [1500.        , 1500.        ,  336.20689655],
+       [1500.        , 1500.        ,  362.06896552],
+       [1500.        , 1500.        ,  387.93103448],
+       [1500.        , 1500.        ,  413.79310345],
+       [1500.        , 1500.        ,  439.65517241],
+       [1500.        , 1500.        ,  465.51724138],
+       [1500.        , 1500.        ,  491.37931034],
+       [1500.        , 1500.        ,  517.24137931],
+       [1500.        , 1500.        ,  543.10344828],
+       [1500.        , 1500.        ,  568.96551724],
+       [1500.        , 1500.        ,  594.82758621],
+       [1500.        , 1500.        ,  620.68965517],
+       [1500.        , 1500.        ,  646.55172414],
+       [1500.        , 1500.        ,  672.4137931 ],
+       [1500.        , 1500.        ,  698.27586207],
+       [1500.        , 1500.        ,  724.13793103],
+       [1500.        , 1500.        ,  750.        ]]))
 </pre></div>
 </div>
-<p>Setting a custom grid, like any other grid type, requires recomputing before its
-values are available. The interpolated lithology at each custom grid point then shows
-up in its own dedicated array, <code class="docutils literal notranslate"><span class="pre">solutions.raw_arrays.custom</span></code> – one value per point,
-in the same order they were given:</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">)</span><span class="w">
-</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="o">.</span><span class="n">solutions</span><span class="o">.</span><span class="n">raw_arrays</span><span class="o">.</span><span class="n">custom</span><span class="w">
+<p>More segments can be appended with <code class="docutils literal notranslate"><span class="pre">gp.add_custom_grid_segment</span></code>. Here a map
+lattice at 300 m elevation, 80 x 80 points. <code class="docutils literal notranslate"><span class="pre">add_custom_grid_segment</span></code> raises
+<code class="docutils literal notranslate"><span class="pre">ValueError</span></code> if the custom grid was set from a plain array (no names) or if the
+name is already used.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2000</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span><span class="w">
+</span><span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2000</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span><span class="w">
+</span><span class="n">xx</span><span class="p">,</span> <span class="n">yy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">indexing</span><span class="o">=</span><span class="s1">'</span><span class="s1">ij</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">lattice_z300</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">(</span><span class="p">[</span><span class="n">xx</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">yy</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">xx</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="mf">300.0</span><span class="p">)</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">gp</span><span class="o">.</span><span class="n">add_custom_grid_segment</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.Grid.html#gempy.core.data.Grid" title="gempy.core.data.Grid"><span class="n">geo_model</span><span class="o">.</span><span class="n">grid</span></a><span class="p">,</span> <span class="s1">'</span><span class="s1">map_z300</span><span class="s1">'</span><span class="p">,</span> <span class="n">lattice_z300</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>array([2., 6., 6.])
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Active grids: GridTypes.DENSE|CUSTOM|NONE
+
+CustomGrid(values=array([[ 500.        ,  500.        ,    0.        ],
+       [ 500.        ,  500.        ,   25.86206897],
+       [ 500.        ,  500.        ,   51.72413793],
+       ...,
+       [2000.        , 1949.36708861,  300.        ],
+       [2000.        , 1974.6835443 ,  300.        ],
+       [2000.        , 2000.        ,  300.        ]], shape=(6460, 3)))
 </pre></div>
 </div>
-<p>The three points sit along a vertical line – exactly what a borehole looks like –
-each colored here by its interpolated lithology:</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="p">)</span><span class="w">
-</span><span class="n">ax</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="mi">111</span><span class="p">,</span> <span class="n">projection</span><span class="o">=</span><span class="s1">'</span><span class="s1">3d</span><span class="s1">'</span><span class="p">)</span><span class="w">
-</span><span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="w">
-</span>    <span class="n">borehole_xyz</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">borehole_xyz</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="p">,</span> <span class="n">borehole_xyz</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="p">,</span><span class="w">
-</span>    <span class="n">c</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="o">.</span><span class="n">solutions</span><span class="o">.</span><span class="n">raw_arrays</span><span class="o">.</span><span class="n">custom</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'</span><span class="s1">viridis</span><span class="s1">'</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">100</span><span class="w">
-</span><span class="p">)</span><span class="w">
-</span><span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'</span><span class="s1">X</span><span class="s1">'</span><span class="p">)</span><span class="w">
-</span><span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'</span><span class="s1">Y</span><span class="s1">'</span><span class="p">)</span><span class="w">
-</span><span class="n">ax</span><span class="o">.</span><span class="n">set_zlabel</span><span class="p">(</span><span class="s1">'</span><span class="s1">Z</span><span class="s1">'</span><span class="p">)</span><span class="w">
+<p>After the next computation, <code class="docutils literal notranslate"><span class="pre">raw_arrays.custom</span></code> holds one value per custom point,
+in order. <code class="docutils literal notranslate"><span class="pre">grid.custom_grid.split</span></code> returns them by name:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">engine_config</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">CONFIG</span></a><span class="p">)</span><span class="w">
+</span><span class="n">custom</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.Grid.html#gempy.core.data.Grid" title="gempy.core.data.Grid"><span class="n">geo_model</span><span class="o">.</span><span class="n">grid</span></a><span class="o">.</span><span class="n">custom_grid</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="o">.</span><span class="n">solutions</span><span class="o">.</span><span class="n">raw_arrays</span><span class="o">.</span><span class="n">custom</span><span class="p">)</span><span class="w">
+</span><span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">values</span><span class="o">.</span><span class="n">shape</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">values</span> <span class="ow">in</span> <span class="n">custom</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>{'BH-1': (30,), 'BH-2': (30,), 'map_z300': (6400,)}
+</pre></div>
+</div>
+<p>The values are lithology ids stored as floats (they are within rounding error of
+integers, also on contacts), so round them with <code class="docutils literal notranslate"><span class="pre">np.rint</span></code> and cast to <code class="docutils literal notranslate"><span class="pre">int</span></code>
+before using them as indices. Id <code class="docutils literal notranslate"><span class="pre">k</span></code> is
+<code class="docutils literal notranslate"><span class="pre">structural_frame.structural_elements[k</span> <span class="pre">-</span> <span class="pre">1]</span></code>, faults included, so unit ids start
+after the fault ids:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">elements</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-property reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame.structural_elements" title="gempy.core.data.StructuralFrame.structural_elements"><span class="n">geo_model</span><span class="o">.</span><span class="n">structural_frame</span><span class="o">.</span><span class="n">structural_elements</span></a><span class="w">
+</span><span class="p">{</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:</span> <span class="n">el</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">el</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">elements</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>{1: 'Main_Fault', 2: 'Sandstone_2', 3: 'Siltstone', 4: 'Shale', 5: 'Sandstone_1', 6: 'basement'}
+</pre></div>
+</div>
+<p>The two boreholes as unit columns, with ids mapped to names and colours:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">colors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ListedColormap</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">Patch</span><span class="w">
+</span><span class="w">
+</span><span class="n">colors</span> <span class="o">=</span> <span class="p">[</span><span class="n">el</span><span class="o">.</span><span class="n">color</span> <span class="k">for</span> <span class="n">el</span> <span class="ow">in</span> <span class="n">elements</span><span class="p">]</span><span class="w">
+</span><span class="n">cmap</span> <span class="o">=</span> <span class="n">ListedColormap</span><span class="p">(</span><span class="n">colors</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">dz</span> <span class="o">=</span> <span class="n">z</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">z</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># each sample is drawn as one cell of this height</span><span class="w">
+</span></pre></div></div>
+<p>Each borehole is one narrow image: the ids from the top down, coloured like the units.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="p">[</span><span class="s1">'</span><span class="s1">BH-1</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">BH-2</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">ids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">rint</span><span class="p">(</span><span class="n">custom</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">ids</span><span class="p">[</span><span class="p">:</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">cmap</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">colors</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">,</span><span class="w">
+</span>              <span class="n">extent</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">z</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">dz</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">z</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">dz</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span><span class="p">,</span> <span class="n">aspect</span><span class="o">=</span><span class="s1">'</span><span class="s1">auto</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>              <span class="n">interpolation</span><span class="o">=</span><span class="s1">'</span><span class="s1">nearest</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="p">[</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'</span><span class="s1">Z (m)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">handles</span><span class="o">=</span><span class="p">[</span><span class="n">Patch</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="n">el</span><span class="o">.</span><span class="n">color</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">el</span><span class="o">.</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">el</span> <span class="ow">in</span> <span class="n">elements</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>               <span class="n">loc</span><span class="o">=</span><span class="s1">'</span><span class="s1">center left</span><span class="s1">'</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.02</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span><span class="p">)</span><span class="w">
 </span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_c03_grids_003.png" srcset="../../_images/sphx_glr_c03_grids_003.png" alt="c03 grids" class = "sphx-glr-single-img"/></section>
+<img src="../../_images/sphx_glr_c03_grids_003.png" srcset="../../_images/sphx_glr_c03_grids_003.png" alt="BH-1, BH-2" class = "sphx-glr-single-img"/><p>With <code class="docutils literal notranslate"><span class="pre">reset=True</span></code>, <code class="docutils literal notranslate"><span class="pre">set_custom_grid</span></code> activates only the custom grid. This is the
+fast way to query many points, because no dense or octree volume is computed.</p>
+<p>To drop the custom points from the next computation, keep only the volume grid with
+<code class="docutils literal notranslate"><span class="pre">set_active_grid(...,</span> <span class="pre">reset=True)</span></code>. The custom points stay in the model, but the
+next computation leaves <code class="docutils literal notranslate"><span class="pre">raw_arrays.custom</span></code> empty (shape <code class="docutils literal notranslate"><span class="pre">(0,)</span></code>); the dense
+block returns:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.set_active_grid.html#gempy.set_active_grid" title="gempy.set_active_grid"><span class="n">gp</span><span class="o">.</span><span class="n">set_active_grid</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.Grid.html#gempy.core.data.Grid" title="gempy.core.data.Grid"><span class="n">geo_model</span><span class="o">.</span><span class="n">grid</span></a><span class="p">,</span> <span class="p">[</span><a class="sphx-glr-backref-module-gempy-core-data-Grid sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.Grid.html#gempy.core.data.Grid.GridTypes" title="gempy.core.data.Grid.GridTypes"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">Grid</span><span class="o">.</span><span class="n">GridTypes</span><span class="o">.</span><span class="n">DENSE</span></a><span class="p">]</span><span class="p">,</span> <span class="n">reset</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">engine_config</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">CONFIG</span></a><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="o">.</span><span class="n">solutions</span><span class="o">.</span><span class="n">raw_arrays</span><span class="o">.</span><span class="n">custom</span><span class="o">.</span><span class="n">shape</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Active grids: GridTypes.DENSE|NONE
+
+(0,)
+</pre></div>
+</div>
+</section>
+<section id="horizontal-slice-at-a-fixed-elevation">
+<h2>Horizontal slice at a fixed elevation<a class="headerlink" href="#horizontal-slice-at-a-fixed-elevation" title="Link to this heading">#</a></h2>
+<p>Two ways to map the units at z = 300 m:</p>
+<p>(a) <code class="docutils literal notranslate"><span class="pre">gpv.plot_2d(geo_model,</span> <span class="pre">direction='z',</span> <span class="pre">position=300)</span></code> cuts the dense (or
+octree) block at one cell layer. The panel title shows a cell number, not the
+elevation. The viewer picks the layer by rounding <code class="docutils literal notranslate"><span class="pre">(position</span> <span class="pre">-</span> <span class="pre">z_min)</span> <span class="pre">/</span> <span class="pre">dz</span></code>, so
+for 300 m it shows layer 8, centred at 318.75 m, which is 18.75 m above the
+requested level. In general the slice can be up to one cell height (37.5 m here)
+from the requested elevation.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">p2d</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s1">'</span><span class="s1">z</span><span class="s1">'</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">show_data</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_c03_grids_004.png" srcset="../../_images/sphx_glr_c03_grids_004.png" alt="Cell Number: 8 Direction: z" class = "sphx-glr-single-img"/><p>(b) Exactly z = 300 m: the x-y lattice defined above was already evaluated as the
+custom segment <code class="docutils literal notranslate"><span class="pre">map_z300</span></code>. Reshape its result to 80 x 80 and show it. GemPy has no grid type for horizontal sections;
+<code class="docutils literal notranslate"><span class="pre">set_section_grid</span></code> sections are always vertical.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">map_ids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">rint</span><span class="p">(</span><span class="n">custom</span><span class="p">[</span><span class="s1">'</span><span class="s1">map_z300</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="w">
+</span>    <span class="n">map_ids</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'</span><span class="s1">lower</span><span class="s1">'</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2000</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2000</span><span class="p">)</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">cmap</span><span class="p">,</span><span class="w">
+</span>    <span class="n">vmin</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">colors</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">interpolation</span><span class="o">=</span><span class="s1">'</span><span class="s1">nearest</span><span class="s1">'</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'</span><span class="s1">X (m)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'</span><span class="s1">Y (m)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'</span><span class="s1">Units at z = 300 m</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_c03_grids_005.png" srcset="../../_images/sphx_glr_c03_grids_005.png" alt="Units at z = 300 m" class = "sphx-glr-single-img"/></section>
+<section id="sections">
+<h2>Sections<a class="headerlink" href="#sections" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">gp.set_section_grid(grid,</span> <span class="pre">{name:</span> <span class="pre">([x0,</span> <span class="pre">y0],</span> <span class="pre">[x1,</span> <span class="pre">y1],</span> <span class="pre">[n_along,</span> <span class="pre">n_z])})</span></code> adds
+vertical sections. The first two entries are the end points on the map, the third the
+number of points along the section and in depth. Results are in
+<code class="docutils literal notranslate"><span class="pre">raw_arrays.sections</span></code> as one flat array: consecutive blocks, one per section.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.set_active_grid.html#gempy.set_active_grid" title="gempy.set_active_grid"><span class="n">gp</span><span class="o">.</span><span class="n">set_active_grid</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.Grid.html#gempy.core.data.Grid" title="gempy.core.data.Grid"><span class="n">geo_model</span><span class="o">.</span><span class="n">grid</span></a><span class="p">,</span> <span class="p">[</span><a class="sphx-glr-backref-module-gempy-core-data-Grid sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.Grid.html#gempy.core.data.Grid.GridTypes" title="gempy.core.data.Grid.GridTypes"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">Grid</span><span class="o">.</span><span class="n">GridTypes</span><span class="o">.</span><span class="n">DENSE</span></a><span class="p">]</span><span class="p">,</span> <span class="n">reset</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.set_section_grid.html#gempy.set_section_grid" title="gempy.set_section_grid"><span class="n">gp</span><span class="o">.</span><span class="n">set_section_grid</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.Grid.html#gempy.core.data.Grid" title="gempy.core.data.Grid"><span class="n">geo_model</span><span class="o">.</span><span class="n">grid</span></a><span class="p">,</span> <span class="p">{</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">diagonal</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="mi">2000</span><span class="p">,</span> <span class="mi">2000</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">]</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">west_east</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1000</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="mi">2000</span><span class="p">,</span> <span class="mi">1000</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">]</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">engine_config</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">CONFIG</span></a><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="o">.</span><span class="n">solutions</span><span class="o">.</span><span class="n">raw_arrays</span><span class="o">.</span><span class="n">sections</span><span class="o">.</span><span class="n">shape</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Active grids: GridTypes.DENSE|NONE
+Active grids: GridTypes.DENSE|SECTIONS|NONE
+
+(10000,)
+</pre></div>
+</div>
+<p>To read one section as an image, find its slice and resolution, then reshape. The
+horizontal axis runs from 0 to the section length, <code class="docutils literal notranslate"><span class="pre">df.loc[name,</span> <span class="pre">'dist']</span></code>:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">name</span> <span class="o">=</span> <span class="s1">'</span><span class="s1">diagonal</span><span class="s1">'</span><span class="w">
+</span><span class="n">l0</span><span class="p">,</span> <span class="n">l1</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.Grid.html#gempy.core.data.Grid" title="gempy.core.data.Grid"><span class="n">geo_model</span><span class="o">.</span><span class="n">grid</span></a><span class="o">.</span><span class="n">sections</span><span class="o">.</span><span class="n">get_section_args</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="w">
+</span><span class="n">res</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.Grid.html#gempy.core.data.Grid" title="gempy.core.data.Grid"><span class="n">geo_model</span><span class="o">.</span><span class="n">grid</span></a><span class="o">.</span><span class="n">sections</span><span class="o">.</span><span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">name</span><span class="p">,</span> <span class="s1">'</span><span class="s1">resolution</span><span class="s1">'</span><span class="p">]</span><span class="w">
+</span><span class="n">dist</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.Grid.html#gempy.core.data.Grid" title="gempy.core.data.Grid"><span class="n">geo_model</span><span class="o">.</span><span class="n">grid</span></a><span class="o">.</span><span class="n">sections</span><span class="o">.</span><span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">name</span><span class="p">,</span> <span class="s1">'</span><span class="s1">dist</span><span class="s1">'</span><span class="p">]</span><span class="w">
+</span><span class="n">img</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">rint</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="o">.</span><span class="n">solutions</span><span class="o">.</span><span class="n">raw_arrays</span><span class="o">.</span><span class="n">sections</span><span class="p">[</span><span class="n">l0</span><span class="p">:</span><span class="n">l1</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">res</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">res</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="w">
+</span><span class="w">
+</span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="w">
+</span>    <span class="n">img</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'</span><span class="s1">lower</span><span class="s1">'</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">dist</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">750</span><span class="p">)</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">cmap</span><span class="p">,</span><span class="w">
+</span>    <span class="n">vmin</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">colors</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">interpolation</span><span class="o">=</span><span class="s1">'</span><span class="s1">nearest</span><span class="s1">'</span><span class="p">,</span> <span class="n">aspect</span><span class="o">=</span><span class="s1">'</span><span class="s1">auto</span><span class="s1">'</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'</span><span class="s1">Distance along section (m)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'</span><span class="s1">Z (m)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_c03_grids_006.png" srcset="../../_images/sphx_glr_c03_grids_006.png" alt="diagonal" class = "sphx-glr-single-img"/><p>To plot sections with the viewer, use <code class="docutils literal notranslate"><span class="pre">section_names</span></code> and <code class="docutils literal notranslate"><span class="pre">plot_section_traces</span></code>.
+Pass <code class="docutils literal notranslate"><span class="pre">show_data=False</span></code> for custom sections: the viewer measures the distance of
+data points to the section from a line through the origin, so data are projected
+wrongly for sections that do not pass through it. The <code class="docutils literal notranslate"><span class="pre">Cell</span> <span class="pre">Number:</span> <span class="pre">-1</span></code> in the
+panel titles of the trace plot below can be ignored. More plotting options are in
+<a class="reference internal" href="../first_steps/i09_looking_at_results.html#sphx-glr-tutorials-first-steps-i09-looking-at-results-py"><span class="std std-ref">Looking at Results: Sections, Maps and 3D</span></a> and
+<a class="reference internal" href="d04_2d_visualization.html#sphx-glr-tutorials-b-fundamentals-d04-2d-visualization-py"><span class="std std-ref">2D Visualization: Sections and Custom Plots</span></a>.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">section_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="s1">diagonal</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">west_east</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">show_data</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_c03_grids_007.png" srcset="../../_images/sphx_glr_c03_grids_007.png" alt="diagonal, west_east" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f540df0d0&gt;
+</pre></div>
+</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">gpv</span><span class="o">.</span><span class="n">plot_section_traces</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_c03_grids_008.png" srcset="../../_images/sphx_glr_c03_grids_008.png" alt="Cell Number: -1 Direction: z" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;function plot_section_traces at 0x7f200c8bbd70&gt;
+</pre></div>
+</div>
+</section>
+<section id="pitfall-compute-model-at-replaces-the-grids">
+<h2>Pitfall: <code class="docutils literal notranslate"><span class="pre">compute_model_at</span></code> replaces the grids<a class="headerlink" href="#pitfall-compute-model-at-replaces-the-grids" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">gp.compute_model_at(model,</span> <span class="pre">xyz)</span></code> is a convenient way to ask for lithology at a few
+points, but it calls <code class="docutils literal notranslate"><span class="pre">set_custom_grid(...,</span> <span class="pre">reset=True)</span></code>. It replaces the custom
+grid and switches off every other grid. It returns ids as floats. Afterwards the next
+<code class="docutils literal notranslate"><span class="pre">gp.compute_model</span></code> returns an empty <code class="docutils literal notranslate"><span class="pre">lith_block</span></code> (shape <code class="docutils literal notranslate"><span class="pre">(0,)</span></code>), and
+<code class="docutils literal notranslate"><span class="pre">gpv.plot_2d</span></code> raises <code class="docutils literal notranslate"><span class="pre">AttributeError</span></code>, until you reactivate a volume grid and
+recompute:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">query_xyz</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="p">[</span><span class="mf">500.0</span><span class="p">,</span> <span class="mf">500.0</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="mf">1500.0</span><span class="p">,</span> <span class="mf">1500.0</span><span class="p">,</span> <span class="mf">600.0</span><span class="p">]</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">ids</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">compute_model_at</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">query_xyz</span><span class="p">,</span> <span class="n">engine_config</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">CONFIG</span></a><span class="p">)</span><span class="w">
+</span><span class="n">ids</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>WARNING: This function sets a custom grid and computes the model so be wary of side effects.
+Active grids: GridTypes.CUSTOM|NONE
+
+array([6., 2.])
+</pre></div>
+</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">engine_config</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">CONFIG</span></a><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="o">.</span><span class="n">solutions</span><span class="o">.</span><span class="n">raw_arrays</span><span class="o">.</span><span class="n">lith_block</span><span class="o">.</span><span class="n">shape</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>(0,)
+</pre></div>
+</div>
+<p>Restore the dense grid before plotting:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.set_active_grid.html#gempy.set_active_grid" title="gempy.set_active_grid"><span class="n">gp</span><span class="o">.</span><span class="n">set_active_grid</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.Grid.html#gempy.core.data.Grid" title="gempy.core.data.Grid"><span class="n">geo_model</span><span class="o">.</span><span class="n">grid</span></a><span class="p">,</span> <span class="p">[</span><a class="sphx-glr-backref-module-gempy-core-data-Grid sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.Grid.html#gempy.core.data.Grid.GridTypes" title="gempy.core.data.Grid.GridTypes"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">Grid</span><span class="o">.</span><span class="n">GridTypes</span><span class="o">.</span><span class="n">DENSE</span></a><span class="p">]</span><span class="p">,</span> <span class="n">reset</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">engine_config</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">CONFIG</span></a><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="o">.</span><span class="n">solutions</span><span class="o">.</span><span class="n">raw_arrays</span><span class="o">.</span><span class="n">lith_block</span><span class="o">.</span><span class="n">shape</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Active grids: GridTypes.DENSE|NONE
+
+(8000,)
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">set_custom_grid</span></code> without <code class="docutils literal notranslate"><span class="pre">reset</span></code> to add query points next to the volume. To
+query a model at points without touching its grids at all, see
+<a class="reference internal" href="../c_advanced/g07_field_queries.html#sphx-glr-tutorials-c-advanced-g07-field-queries-py"><span class="std std-ref">Querying Fields Without a New Solve</span></a>
+(<code class="docutils literal notranslate"><span class="pre">gp.evaluate_fields</span></code> and <code class="docutils literal notranslate"><span class="pre">gp.prepare_field_evaluator</span></code>).</p>
+</section>
+<section id="topography">
+<h2>Topography<a class="headerlink" href="#topography" title="Link to this heading">#</a></h2>
+<p>Topography is a grid too: <code class="docutils literal notranslate"><span class="pre">gp.set_topography_from_file</span></code> or
+<code class="docutils literal notranslate"><span class="pre">gp.set_topography_from_arrays</span></code> switch it on. After a computation the geological map
+is <code class="docutils literal notranslate"><span class="pre">raw_arrays.geological_map</span></code>, which you reshape to
+<code class="docutils literal notranslate"><span class="pre">geo_model.grid.topography.values_2d.shape[:2]</span></code>. The worked example is
+<a class="reference internal" href="../first_steps/k11_topography_from_dem.html#sphx-glr-tutorials-first-steps-k11-topography-from-dem-py"><span class="std std-ref">Topography from a DEM File</span></a>.</p>
+</section>
 <section id="centered-grid">
 <h2>Centered grid<a class="headerlink" href="#centered-grid" title="Link to this heading">#</a></h2>
-<p>A centered grid is an irregular grid where voxels are concentrated around one or more
-center points and get coarser with distance – suited to forward physics computations
-where the influence of a source falls off with distance, such as gravity. See
-<a class="reference internal" href="../c_advanced/a01_cell_selection.html"><span class="doc">Centered Grids for Geophysics</span></a> for the full worked example (precomputing
-the gravity kernel):</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">centers</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="p">[</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">750</span><span class="p">]</span><span class="p">]</span><span class="p">)</span><span class="w">
-</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.set_centered_grid.html#gempy.set_centered_grid" title="gempy.set_centered_grid"><span class="n">gp</span><span class="o">.</span><span class="n">set_centered_grid</span></a><span class="p">(</span><span class="w">
+<p>A centered grid concentrates points around one or more centres and coarsens with
+distance. It suits forward physics where a source’s influence decays, such as
+gravity. The worked example is
+<a class="reference internal" href="../c_advanced/a01_centered_grids.html#sphx-glr-tutorials-c-advanced-a01-centered-grids-py"><span class="std std-ref">Centered Grids for Geophysics</span></a>. The call is:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.set_centered_grid.html#gempy.set_centered_grid" title="gempy.set_centered_grid"><span class="n">gp</span><span class="o">.</span><span class="n">set_centered_grid</span></a><span class="p">(</span><span class="w">
 </span>    <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.Grid.html#gempy.core.data.Grid" title="gempy.core.data.Grid"><span class="n">geo_model</span><span class="o">.</span><span class="n">grid</span></a><span class="p">,</span><span class="w">
-</span>    <span class="n">centers</span><span class="o">=</span><span class="n">centers</span><span class="p">,</span><span class="w">
+</span>    <span class="n">centers</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="p">[</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">750</span><span class="p">]</span><span class="p">]</span><span class="p">)</span><span class="p">,</span><span class="w">
 </span>    <span class="n">resolution</span><span class="o">=</span><span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">]</span><span class="p">,</span><span class="w">
 </span>    <span class="n">radius</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">1000</span><span class="p">]</span><span class="p">)</span><span class="w">
 </span><span class="p">)</span><span class="w">
-</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.Grid.html#gempy.core.data.Grid" title="gempy.core.data.Grid"><span class="n">geo_model</span><span class="o">.</span><span class="n">grid</span></a><span class="o">.</span><span class="n">active_grids</span><span class="w">
-</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.Grid.html#gempy.core.data.Grid" title="gempy.core.data.Grid"><span class="n">geo_model</span><span class="o">.</span><span class="n">grid</span></a><span class="o">.</span><span class="n">centered_grid</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">shape</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Active grids: GridTypes.DENSE|CUSTOM|CENTERED|NONE
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Active grids: GridTypes.DENSE|CENTERED|NONE
+
+(2541, 3)
 </pre></div>
 </div>
-<div class="output_subarea output_html rendered_html output_result">
-<b>Solutions:</b> 4 Octree Levels, 5 DualContouringMeshes
+</section>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 14.0%" />
+<col style="width: 30.0%" />
+<col style="width: 26.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Grid</p></th>
+<th class="head"><p>How to set it</p></th>
+<th class="head"><p>Result array</p></th>
+<th class="head"><p>How to plot it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Dense</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">resolution=</span></code> in <code class="docutils literal notranslate"><span class="pre">create_geomodel</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">raw_arrays.lith_block</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gpv.plot_2d</span></code>, <code class="docutils literal notranslate"><span class="pre">gpv.plot_3d</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Octree</p></td>
+<td><p>no <code class="docutils literal notranslate"><span class="pre">resolution</span></code>; <code class="docutils literal notranslate"><span class="pre">refinement=</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">raw_arrays.lith_block</span></code> at the finest octree level’s resolution
+(<code class="docutils literal notranslate"><span class="pre">regular_grid.resolution</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gpv.plot_2d</span></code>, <code class="docutils literal notranslate"><span class="pre">gpv.plot_3d</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Custom</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gp.set_custom_grid</span></code>, <code class="docutils literal notranslate"><span class="pre">gp.add_custom_grid_segment</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">raw_arrays.custom</span></code>; <code class="docutils literal notranslate"><span class="pre">custom_grid.split</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">imshow</span></code> or a column plot of your own</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sections</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gp.set_section_grid</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">raw_arrays.sections</span></code>; <code class="docutils literal notranslate"><span class="pre">get_section_args</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gpv.plot_2d(section_names=...)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Topography</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gp.set_topography_from_file</span></code> / <code class="docutils literal notranslate"><span class="pre">_from_arrays</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">raw_arrays.geological_map</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gpv.plot_2d</span></code> with topography, <code class="docutils literal notranslate"><span class="pre">gpv.plot_3d</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Centered</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gp.set_centered_grid</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">geo_model.solutions.gravity</span></code> (needs <code class="docutils literal notranslate"><span class="pre">geophysics_input</span></code>)</p></td>
+<td><p>see the gravity and centered-grid pages</p></td>
+</tr>
+</tbody>
+</table>
 </div>
-<br />
-<br /><p>Resolution and radius create a geometrically spaced kernel (blue) around each center
-point (red), coarsening with distance rather than staying uniform like the regular
-grid:</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="p">)</span><span class="w">
-</span><span class="n">ax</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="mi">111</span><span class="p">,</span> <span class="n">projection</span><span class="o">=</span><span class="s1">'</span><span class="s1">3d</span><span class="s1">'</span><span class="p">)</span><span class="w">
-</span><span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="w">
-</span>    <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.Grid.html#gempy.core.data.Grid" title="gempy.core.data.Grid"><span class="n">geo_model</span><span class="o">.</span><span class="n">grid</span></a><span class="o">.</span><span class="n">centered_grid</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">,</span><span class="w">
-</span>    <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.Grid.html#gempy.core.data.Grid" title="gempy.core.data.Grid"><span class="n">geo_model</span><span class="o">.</span><span class="n">grid</span></a><span class="o">.</span><span class="n">centered_grid</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="p">,</span><span class="w">
-</span>    <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.Grid.html#gempy.core.data.Grid" title="gempy.core.data.Grid"><span class="n">geo_model</span><span class="o">.</span><span class="n">grid</span></a><span class="o">.</span><span class="n">centered_grid</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="p">,</span><span class="w">
-</span>    <span class="n">alpha</span><span class="o">=</span><span class="mf">.2</span><span class="w">
-</span><span class="p">)</span><span class="w">
-</span><span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">centers</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">centers</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="p">,</span> <span class="n">centers</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s1">'</span><span class="s1">r</span><span class="s1">'</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span><span class="w">
-</span><span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'</span><span class="s1">X</span><span class="s1">'</span><span class="p">)</span><span class="w">
-</span><span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'</span><span class="s1">Y</span><span class="s1">'</span><span class="p">)</span><span class="w">
-</span><span class="n">ax</span><span class="o">.</span><span class="n">set_zlabel</span><span class="p">(</span><span class="s1">'</span><span class="s1">Z</span><span class="s1">'</span><span class="p">)</span><span class="w">
-</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
-</span></pre></div></div>
-<img src="../../_images/sphx_glr_c03_grids_004.png" srcset="../../_images/sphx_glr_c03_grids_004.png" alt="c03 grids" class = "sphx-glr-single-img"/></section>
-<section id="topography-and-section-grids">
-<h2>Topography and section grids<a class="headerlink" href="#topography-and-section-grids" title="Link to this heading">#</a></h2>
-<p>Topography (<a class="reference internal" href="../../GemPy%20API/gempy.set_topography_from_random.html#gempy.set_topography_from_random" title="gempy.set_topography_from_random"><code class="xref py py-func docutils literal notranslate"><span class="pre">gp.set_topography_from_random</span></code></a>
-and related functions) and custom sections (<a class="reference internal" href="../../GemPy%20API/gempy.set_section_grid.html#gempy.set_section_grid" title="gempy.set_section_grid"><code class="xref py py-func docutils literal notranslate"><span class="pre">gp.set_section_grid</span></code></a>) are also just grid types under the hood – each adds its
-own entry to <code class="docutils literal notranslate"><span class="pre">active_grids</span></code> exactly like the regular, octree, custom, and centered
-grids above. They’re covered in their own right, together with all of gempy_viewer’s
-plotting options for them, in <a class="reference internal" href="d04_2d_visualization.html"><span class="doc">2D Visualization: Sections and Custom Plots</span></a>.</p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 4.809 seconds)</p>
+<p>Worked examples that use these mechanics: depth slices and fences
+(<a class="reference internal" href="../../how_to/outputs/c03_depth_slices_and_fences.html#sphx-glr-how-to-outputs-c03-depth-slices-and-fences-py"><span class="std std-ref">Depth Slices and Fence Diagrams</span></a>) and a
+tunnel alignment
+(<a class="reference internal" href="../../how_to/questions/h08_tunnel_alignment.html#sphx-glr-how-to-questions-h08-tunnel-alignment-py"><span class="std std-ref">Ground Conditions Along a Tunnel Alignment</span></a>).</p>
+<p>To choose the extent, see
+<a class="reference internal" href="../first_steps/h08_coordinates_and_extent.html#sphx-glr-tutorials-first-steps-h08-coordinates-and-extent-py"><span class="std std-ref">Real-World Coordinates and the Model Extent</span></a>; to turn a grid
+into depths and volumes, see <a class="reference internal" href="../first_steps/j10_numbers_out.html#sphx-glr-tutorials-first-steps-j10-numbers-out-py"><span class="std std-ref">Getting Numbers Out</span></a>.
+Where the grids sit in a model is described in <a class="reference internal" href="../../guides/data_model.html"><span class="doc">The GemPy data model</span></a>, and terms
+are defined in <a class="reference internal" href="../../guides/glossary.html"><span class="doc">Glossary</span></a>.</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 19.446 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-tutorials-b-fundamentals-c03-grids-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/548a81fce05be005e3a48dc221a0ec19/c03_grids.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">c03_grids.ipynb</span></code></a></p>
@@ -907,13 +1182,18 @@ plotting options for them, in <a class="reference internal" href="d04_2d_visuali
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-setup">Model setup</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regular-grid-vs-octree-grid">Regular grid vs. octree grid</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#surface-smoothing">Surface smoothing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-grid-container">The grid container</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-refinement-does-with-a-dense-grid">What <code class="docutils literal notranslate"><span class="pre">refinement</span></code> does with a dense grid</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#custom-grid">Custom grid</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#switching-grids-on-and-off">Switching grids on and off</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#custom-grid-with-named-segments">Custom grid with named segments</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#horizontal-slice-at-a-fixed-elevation">Horizontal slice at a fixed elevation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sections">Sections</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pitfall-compute-model-at-replaces-the-grids">Pitfall: <code class="docutils literal notranslate"><span class="pre">compute_model_at</span></code> replaces the grids</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#topography">Topography</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#centered-grid">Centered grid</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#topography-and-section-grids">Topography and section grids</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
 </ul>
   </nav></div>
 
@@ -964,9 +1244,9 @@ plotting options for them, in <a class="reference internal" href="d04_2d_visuali
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">

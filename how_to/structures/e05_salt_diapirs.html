@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Salt Domes and Diapirs &#8212; GemPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../_static/styles/theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=241c9195" />
+  
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=bbd35c604f57c52de8e4"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4">
+
+    <script src="../../_static/documentation_options.js?v=a1254998"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'how_to/structures/e05_salt_diapirs';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/gempy.js?v=f15e78af"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Several Unconformities in One Model" href="f06_unconformities.html" />
+    <link rel="prev" title="Dykes, Sills and Veins: Thin Bodies" href="d04_dykes_sills_veins.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.2.0a1.dev11+g9c0f4e665.d20261026" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../_static/gempy.png" class="logo__image only-light" alt="GemPy - Home"/>
+    <img src="../../_static/gempy_dark.png" class="logo__image only-dark pst-js-only" alt="GemPy - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../data/index.html">Getting your data in</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../data/a01_field_map.html">From a Field Map: Contacts and Strike/Dip</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/b02_gis_layers_to_gempy.html">From GIS Layers to GemPy: A Geological Map, Field Measurements and a DEM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/c03_map_contacts_on_a_dem.html">Map Contacts on a Real DEM: The Turner Syncline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/d04_compass_readings.html">Compass Readings to Orientations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/e05_check_data_before_computing.html">Check Your Data Before You Compute</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/f06_cross_sections_to_3d.html">Digitised Cross-Sections to 3D Points</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/g07_boreholes_with_pandas.html">Boreholes to a Model with pandas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/h08_formation_tops.html">Formation Tops from Wells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/i09_deviated_drillholes.html">Deviated Drillholes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/j10_horizons_from_other_software.html">Horizons from Other Software</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Modelling geological structures</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="a01_folds.html">Folds: From an Outcrop to an Overturned Limb</a></li>
+<li class="toctree-l2"><a class="reference internal" href="b02_units_that_stop.html">Units That Stop: Pinch-Outs, Channels, Lenses and Empty Space</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c03_intrusions.html">Intrusions and Top Surfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="d04_dykes_sills_veins.html">Dykes, Sills and Veins: Thin Bodies</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Salt Domes and Diapirs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="f06_unconformities.html">Several Unconformities in One Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="g07_fault_throw.html">Fault Throw</a></li>
+<li class="toctree-l2"><a class="reference internal" href="h08_fault_networks.html">Fault Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="i09_thrusts.html">Thrusts and Repeated Stratigraphy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j10_units_that_change_thickness.html">Units That Change Thickness</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../questions/index.html">Testing a model and asking it questions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../questions/a01_model_vs_geological_map.html">Check the Model Against the Geological Map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/b02_cross_validation_boreholes.html">Cross-Validation with Boreholes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/c03_new_borehole_update.html">A New Borehole Arrives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/d04_gravity_profile.html">Testing an Interpretation Against a Gravity Profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/e05_plan_a_deviated_well.html">Plan a Well: Predicted Log and Depth to the Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/f06_monte_carlo_uncertainty.html">Uncertainty by Monte Carlo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/g07_fault_crossing_probability.html">Will the Well Cross the Fault?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/h08_tunnel_alignment.html">Ground Conditions Along a Tunnel Alignment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/i09_co2_closure_and_spill_point.html">CO2 Storage Screening: Closure and Spill Point</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../outputs/index.html">Maps, figures and hand-off</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/a01_report_figures.html">Report-Quality Figures: Section and Map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/b02_structure_contour_maps.html">Structure-Contour, Depth and Isopach Maps as GeoTIFF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/c03_depth_slices_and_fences.html">Depth Slices and Fence Diagrams</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/d04_volumes_per_fault_block.html">Volumes per Unit and Fault Block</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/e05_export_formats.html">Exporting to Other Software</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/f06_thermal_properties.html">Thermal Properties per Unit and Export to a Heat-Flow Simulator</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">How-to guides</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Modelling geological structures</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Salt Domes and Diapirs</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-how-to-structures-e05-salt-diapirs-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="salt-domes-and-diapirs">
+<span id="sphx-glr-how-to-structures-e05-salt-diapirs-py"></span><h1>Salt Domes and Diapirs<a class="headerlink" href="#salt-domes-and-diapirs" title="Link to this heading">#</a></h1>
+<p>How to model a mushroom-shaped salt body with an overhang, the strata dragged up against it and the cover over its crest</p>
+<p>A salt diapir is a closed body that pierces the strata around it. Its cap can be wider
+than its stem, so a vertical well beside the stem meets strata, then salt, then strata
+again. This page builds such a body from picks of its boundary, first as a 2.5D salt
+wall extruded along y and then as a full 3D diapir. It checks the overhang with a well
+column, shows why the younger cover cannot be an <code class="docutils literal notranslate"><span class="pre">ONLAP</span></code> group, and ends with the
+cover draped over the crest. All data on this page are synthetic.</p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm gp-requirements docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Requirements</div>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-success sd-bg-text-success">stable</span>
+<span class="sd-sphinx-override sd-badge sd-outline-secondary sd-text-secondary">runs in about 30 s on a CPU, faster on a GPU</span>
+<span class="sd-sphinx-override sd-badge sd-outline-secondary sd-text-secondary">maintained in core GemPy</span></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>gempy<span class="w"> </span>gempy_viewer<span class="w"> </span>matplotlib<span class="w"> </span>pandas<span class="w"> </span>scipy<span class="w"> </span>pyvista
+</pre></div>
+</div>
+<p class="sd-card-text"><strong>Beyond core GemPy:</strong> <code class="docutils literal notranslate"><span class="pre">gempy_viewer</span></code> (2D and 3D views), <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> (figures),
+<code class="docutils literal notranslate"><span class="pre">pandas</span></code> (reading the pick files), <code class="docutils literal notranslate"><span class="pre">scipy</span></code> (connected-body check), <code class="docutils literal notranslate"><span class="pre">pyvista</span></code> (3D view of the salt)</p>
+</div>
+</div>
+<div class="tip admonition">
+<p class="admonition-title">Before this page</p>
+<p><a class="reference internal" href="c03_intrusions.html#sphx-glr-how-to-structures-c03-intrusions-py"><span class="std std-ref">Intrusions and Top Surfaces</span></a> explains polarity: the unit lies
+on the side the orientations point to. <a class="reference internal" href="../../guides/glossary.html"><span class="doc">Glossary</span></a> defines the terms. For how groups meet see
+<a class="reference internal" href="../../tutorials/first_steps/d04_how_groups_meet.html#sphx-glr-tutorials-first-steps-d04-how-groups-meet-py"><span class="std std-ref">How Groups Meet: Erode, Onlap and Basement</span></a> and
+<a class="reference internal" href="../../guides/geological_relations.html"><span class="doc">Geological relations reference</span></a>; for other closed bodies see
+<a class="reference internal" href="d04_dykes_sills_veins.html#sphx-glr-how-to-structures-d04-dykes-sills-veins-py"><span class="std std-ref">Dykes, Sills and Veins: Thin Bodies</span></a>.</p>
+</div>
+<section id="what-the-model-needs">
+<h2>What the model needs<a class="headerlink" href="#what-the-model-needs" title="Link to this heading">#</a></h2>
+<p>A <em>surface</em> is a boundary and a <em>unit</em> is the rock between surfaces. A salt body is
+one unit enclosed by one closed surface. In GemPy it is one structural element in its
+own structural group (a “group”; older names are series or stack) with the relation
+<code class="docutils literal notranslate"><span class="pre">ERODE</span></code>, and its orientations point <strong>into</strong> the salt, because the unit lies on the
+side the orientations point to. The first group in the mapping is the youngest, so the
+order is <code class="docutils literal notranslate"><span class="pre">[cover,</span> <span class="pre">salt,</span> <span class="pre">strata]</span></code>: the salt cuts away the strata it pierces, and the
+cover, being the youngest, sits on top of everything.</p>
+<p>The overhang needs no special treatment. It is part of the closed surface: on the
+underside of the cap the surface faces down, so the orientation that points into the
+salt points <em>up</em>. A vertical well through the cap then crosses strata, salt, strata.</p>
+<p>GemPy does not create the upturn of the strata against the salt (drag). It exists in
+the model only if the picks of the horizons near the salt rise toward it.</p>
+</section>
+<section id="engine-configuration">
+<h2>Engine configuration<a class="headerlink" href="#engine-configuration" title="Link to this heading">#</a></h2>
+<p>The page uses a GPU when PyTorch can find one and otherwise runs on the CPU with
+NumPy. Measured CPU time is about 30 s; it is faster on a GPU.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">gempy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gp</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">gempy_viewer</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gpv</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">pyvista</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pv</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">ndimage</span><span class="w">
+</span></pre></div></div>
+<p>One engine configuration is used for every model on the page.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">try</span><span class="p">:</span><span class="w">
+</span>    <span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  <span class="c1"># optional: only used to find a GPU</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">use_gpu</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span><span class="w">
+</span>    <span class="n">use_gpu</span> <span class="o">=</span> <span class="kc">False</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">engine_config</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">GemPyEngineConfig</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">backend</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy_engine-config sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.AvailableBackends.html#gempy.core.data.AvailableBackends" title="gempy_engine.config.AvailableBackends"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">AvailableBackends</span><span class="o">.</span><span class="n">PYTORCH</span></a> <span class="k">if</span> <span class="n">use_gpu</span><span class="w">
+</span>    <span class="k">else</span> <a class="sphx-glr-backref-module-gempy_engine-config sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.AvailableBackends.html#gempy.core.data.AvailableBackends" title="gempy_engine.config.AvailableBackends"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">AvailableBackends</span><span class="o">.</span><span class="n">numpy</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">use_gpu</span><span class="o">=</span><span class="n">use_gpu</span><span class="p">,</span><span class="w">
+</span>    <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">float64</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy_engine-core-data-stack_relation_type sphx-glr-backref-type-py-class reference internal" href="../../Modeling%20Classes/gempy.core.data.StackRelationType.html#gempy.core.data.StackRelationType" title="gempy_engine.core.data.stack_relation_type.StackRelationType"><span class="n">RELATION</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy_engine-core-data-stack_relation_type sphx-glr-backref-type-py-class reference internal" href="../../Modeling%20Classes/gempy.core.data.StackRelationType.html#gempy.core.data.StackRelationType" title="gempy_engine.core.data.stack_relation_type.StackRelationType"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">StackRelationType</span></a><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Engine:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">PyTorch on the GPU</span><span class="s2">&quot;</span> <span class="k">if</span> <span class="n">use_gpu</span> <span class="k">else</span> <span class="s2">&quot;</span><span class="s2">NumPy on the CPU</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Engine: PyTorch on the GPU
+</pre></div>
+</div>
+</section>
+<section id="the-picks">
+<h2>The picks<a class="headerlink" href="#the-picks" title="Link to this heading">#</a></h2>
+<p>A salt interpretation usually arrives as three kinds of file: picks of the salt
+boundary, dips measured on it, and picks of the horizons. The next (hidden) cell
+writes synthetic versions of them into a temporary folder; the code after it reads
+them like your own files. The files are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">salt_picks.csv</span></code>: <code class="docutils literal notranslate"><span class="pre">X,</span> <span class="pre">Y,</span> <span class="pre">Z,</span> <span class="pre">formation</span></code>, picks on the closed salt boundary,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">salt_dips.csv</span></code>: <code class="docutils literal notranslate"><span class="pre">X,</span> <span class="pre">Y,</span> <span class="pre">Z,</span> <span class="pre">G_x,</span> <span class="pre">G_y,</span> <span class="pre">G_z,</span> <span class="pre">formation</span></code>, orientations on the
+boundary, pointing into the salt,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">horizons.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">horizon_dips.csv</span></code>: picks (<code class="docutils literal notranslate"><span class="pre">X,</span> <span class="pre">Y,</span> <span class="pre">Z,</span> <span class="pre">formation</span></code>) and flat
+orientations of two strata, <code class="docutils literal notranslate"><span class="pre">s1</span></code> and <code class="docutils literal notranslate"><span class="pre">s2</span></code>,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cover_flat.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">cover_draped.csv</span></code>: picks of the base of the cover.</p></li>
+</ul>
+<p>The model is 2000 x 1000 x 1000 m. The salt wall runs along y; the five pick lines
+are at y = 100, 300, 500, 700 and 900 m.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="w">
+</span></pre></div></div>
+<p>(The files were written to a temporary folder; the page does not write into the
+source tree.)</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">salt_picks</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">DATA</span> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">salt_picks.csv</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">salt_dips</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">DATA</span> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">salt_dips.csv</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">horizons</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">DATA</span> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">horizons.csv</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">horizon_dips</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">DATA</span> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">horizon_dips.csv</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="n">salt_picks</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">salt_dips</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">horizons</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">horizon_dips</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span><span class="w">
+</span><span class="n">salt_dips</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>(85, 4) (35, 7) (80, 4) (4, 7)
+</pre></div>
+</div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>X</th>
+      <th>Y</th>
+      <th>Z</th>
+      <th>G_x</th>
+      <th>G_y</th>
+      <th>G_z</th>
+      <th>formation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>880.0</td>
+      <td>100.0</td>
+      <td>400.0</td>
+      <td>1.000</td>
+      <td>0.0</td>
+      <td>-0.029</td>
+      <td>salt</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>750.0</td>
+      <td>100.0</td>
+      <td>620.0</td>
+      <td>0.563</td>
+      <td>0.0</td>
+      <td>0.826</td>
+      <td>salt</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>650.0</td>
+      <td>100.0</td>
+      <td>700.0</td>
+      <td>0.964</td>
+      <td>0.0</td>
+      <td>0.268</td>
+      <td>salt</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>1000.0</td>
+      <td>100.0</td>
+      <td>880.0</td>
+      <td>0.000</td>
+      <td>0.0</td>
+      <td>-1.000</td>
+      <td>salt</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>1350.0</td>
+      <td>100.0</td>
+      <td>700.0</td>
+      <td>-0.964</td>
+      <td>0.0</td>
+      <td>0.268</td>
+      <td>salt</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>Before computing anything, look at the orientations on one pick line. They are unit
+vectors normal to the boundary and all point into the salt. On the stem they point
+sideways, on the roof down, and on the underside of the overhang up and inward. If
+one of them pointed out of the salt, GemPy would receive contradictory data on that
+flank.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">line</span> <span class="o">=</span> <span class="n">salt_picks</span><span class="p">[</span><span class="n">salt_picks</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Y</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="mi">500</span><span class="p">]</span><span class="w">
+</span><span class="n">dips</span> <span class="o">=</span> <span class="n">salt_dips</span><span class="p">[</span><span class="n">salt_dips</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Y</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="mi">500</span><span class="p">]</span><span class="w">
+</span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">line</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">line</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">k.-</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">salt picks</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">quiver</span><span class="p">(</span><span class="n">dips</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">dips</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">dips</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">G_x</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">dips</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">G_z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">tab:red</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">angles</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">xy</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>          <span class="n">scale_units</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">xy</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">80</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">0.005</span><span class="p">,</span><span class="w">
+</span>          <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">orientations (into the salt)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">equal</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">X (m)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Z (m)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Picks and orientations on the line y = 500 m</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">upper center</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.15</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_e05_salt_diapirs_001.png" srcset="../../_images/sphx_glr_e05_salt_diapirs_001.png" alt="Picks and orientations on the line y = 500 m" class = "sphx-glr-single-img"/></section>
+<section id="a-helper-to-build-a-structural-element">
+<h2>A helper to build a structural element<a class="headerlink" href="#a-helper-to-build-a-structural-element" title="Link to this heading">#</a></h2>
+<p>Surface points come from a <code class="docutils literal notranslate"><span class="pre">X,</span> <span class="pre">Y,</span> <span class="pre">Z</span></code> table and orientations from a
+<code class="docutils literal notranslate"><span class="pre">X,</span> <span class="pre">Y,</span> <span class="pre">Z,</span> <span class="pre">G_x,</span> <span class="pre">G_y,</span> <span class="pre">G_z</span></code> table.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">element</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="n">points</span><span class="p">,</span> <span class="n">dips</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;A structural element from a table of picks and a table of orientations.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">surface_points</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-method reference internal" href="../../Modeling%20Classes/gempy.core.data.SurfacePointsTable.html#gempy.core.data.SurfacePointsTable.from_arrays" title="gempy.core.data.SurfacePointsTable.from_arrays"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">SurfacePointsTable</span><span class="o">.</span><span class="n">from_arrays</span></a><span class="p">(</span><span class="w">
+</span>        <span class="n">x</span><span class="o">=</span><span class="n">points</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">points</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Y</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="n">points</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Z</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="n">names</span><span class="o">=</span><span class="n">name</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="n">orientations</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-method reference internal" href="../../Modeling%20Classes/gempy.core.data.OrientationsTable.html#gempy.core.data.OrientationsTable.from_arrays" title="gempy.core.data.OrientationsTable.from_arrays"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">OrientationsTable</span><span class="o">.</span><span class="n">from_arrays</span></a><span class="p">(</span><span class="w">
+</span>        <span class="n">x</span><span class="o">=</span><span class="n">dips</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">dips</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Y</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="n">dips</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Z</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="n">G_x</span><span class="o">=</span><span class="n">dips</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">G_x</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">G_y</span><span class="o">=</span><span class="n">dips</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">G_y</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="n">G_z</span><span class="o">=</span><span class="n">dips</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">G_z</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="n">names</span><span class="o">=</span><span class="n">name</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralElement.html#gempy.core.data.StructuralElement" title="gempy.core.data.StructuralElement"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">StructuralElement</span></a><span class="p">(</span><span class="w">
+</span>        <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">surface_points</span><span class="o">=</span><span class="n">surface_points</span><span class="p">,</span> <span class="n">orientations</span><span class="o">=</span><span class="n">orientations</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>The strata and the cover are made with the same helper. The two strata come from the
+horizon files.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">strata_elements</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">return</span> <span class="p">[</span><span class="w">
+</span>        <span class="n">element</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="n">horizons</span><span class="p">[</span><span class="n">horizons</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">formation</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">name</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                <span class="n">horizon_dips</span><span class="p">[</span><span class="n">horizon_dips</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">formation</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">name</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="p">[</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">s1</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">#a1c349</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">s2</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">#e5a03c</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span>    <span class="p">]</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">cover_element</span><span class="p">(</span><span class="n">table</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="c1"># The cover base needs one orientation: flat, pointing up (the cover lies above it).</span><span class="w">
+</span>    <span class="n">dip</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">{</span><span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">100.0</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Y</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">500.0</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Z</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">750.0</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">G_x</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                        <span class="s2">&quot;</span><span class="s2">G_y</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">G_z</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">element</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">cover</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">#ffcc00</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">table</span><span class="p">,</span> <span class="n">dip</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p><code class="docutils literal notranslate"><span class="pre">build</span></code> turns a list of groups into a computed model.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">groups</span><span class="p">,</span> <span class="n">extent</span><span class="p">,</span> <span class="n">refinement</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">frame</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame" title="gempy.core.data.StructuralFrame"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">StructuralFrame</span></a><span class="p">(</span><span class="n">structural_groups</span><span class="o">=</span><span class="n">groups</span><span class="p">,</span><span class="w">
+</span>                                    <span class="n">color_gen</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-color_generator sphx-glr-backref-type-py-class reference internal" href="../../Helper%20Classes/gempy.core.data.ColorsGenerator.html#gempy.core.data.ColorsGenerator" title="gempy.core.color_generator.ColorsGenerator"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">ColorsGenerator</span></a><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">model</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.create_geomodel.html#gempy.create_geomodel" title="gempy.create_geomodel"><span class="n">gp</span><span class="o">.</span><span class="n">create_geomodel</span></a><span class="p">(</span><span class="n">project_name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">extent</span><span class="p">,</span> <span class="n">refinement</span><span class="o">=</span><span class="n">refinement</span><span class="p">,</span><span class="w">
+</span>                               <span class="n">structural_frame</span><span class="o">=</span><span class="n">frame</span><span class="p">)</span><span class="w">
+</span>    <span class="c1"># only the lithology block is used here</span><span class="w">
+</span>    <span class="n">model</span><span class="o">.</span><span class="n">interpolation_options</span><span class="o">.</span><span class="n">mesh_extraction</span> <span class="o">=</span> <span class="kc">False</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><span class="n">model</span><span class="p">,</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">engine_config</span></a><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">engine_config</span></a><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">model</span><span class="w">
+</span></pre></div></div>
+<p>The page combines three groups in different ways, so each has its own definition.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">EXTENT_WALL</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2000</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1000</span><span class="p">]</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralGroup.html#gempy.core.data.StructuralGroup" title="gempy.core.data.StructuralGroup"><span class="n">salt_group</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralGroup.html#gempy.core.data.StructuralGroup" title="gempy.core.data.StructuralGroup"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">StructuralGroup</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">salt</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">structural_relation</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy_engine-core-data-stack_relation_type sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StackRelationType.html#gempy.core.data.StackRelationType" title="gempy_engine.core.data.stack_relation_type.StackRelationType"><span class="n">RELATION</span><span class="o">.</span><span class="n">ERODE</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">elements</span><span class="o">=</span><span class="p">[</span><span class="n">element</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">salt</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">#b9c4f5</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">salt_picks</span><span class="p">,</span> <span class="n">salt_dips</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">strata_group</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">return</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralGroup.html#gempy.core.data.StructuralGroup" title="gempy.core.data.StructuralGroup"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">StructuralGroup</span></a><span class="p">(</span><span class="w">
+</span>        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">strata</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">structural_relation</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy_engine-core-data-stack_relation_type sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StackRelationType.html#gempy.core.data.StackRelationType" title="gempy_engine.core.data.stack_relation_type.StackRelationType"><span class="n">RELATION</span><span class="o">.</span><span class="n">ERODE</span></a><span class="p">,</span> <span class="n">elements</span><span class="o">=</span><span class="n">strata_elements</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">cover_group</span><span class="p">(</span><span class="n">csv_name</span><span class="p">,</span> <span class="n">relation</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">return</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralGroup.html#gempy.core.data.StructuralGroup" title="gempy.core.data.StructuralGroup"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">StructuralGroup</span></a><span class="p">(</span><span class="w">
+</span>        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">cover</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">structural_relation</span><span class="o">=</span><span class="n">relation</span><span class="p">,</span><span class="w">
+</span>        <span class="n">elements</span><span class="o">=</span><span class="p">[</span><span class="n">cover_element</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">DATA</span> <span class="o">/</span> <span class="n">csv_name</span><span class="p">)</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>The last two helpers read a well from a computed model. The first finds the grid cell
+that holds a coordinate.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">grid_index</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">low</span><span class="p">,</span> <span class="n">high</span><span class="p">,</span> <span class="n">n_cells</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Index of the grid cell that holds `value`, limited to the grid.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="p">(</span><span class="n">value</span> <span class="o">-</span> <span class="n">low</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">high</span> <span class="o">-</span> <span class="n">low</span><span class="p">)</span> <span class="o">*</span> <span class="n">n_cells</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">n_cells</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>The second lists the units met in one column of the regular grid, each once per
+interval.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">well_column</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Unit names in the grid column nearest to (x, y), from bottom to top.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">grid</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">regular_grid</span><span class="w">
+</span>    <span class="n">blocks</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">solutions</span><span class="o">.</span><span class="n">raw_arrays</span><span class="o">.</span><span class="n">lith_block</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">resolution</span><span class="p">)</span><span class="w">
+</span>    <span class="n">i</span> <span class="o">=</span> <span class="n">grid_index</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">grid</span><span class="o">.</span><span class="n">extent</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">grid</span><span class="o">.</span><span class="n">extent</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">,</span> <span class="n">grid</span><span class="o">.</span><span class="n">resolution</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="n">j</span> <span class="o">=</span> <span class="n">grid_index</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">grid</span><span class="o">.</span><span class="n">extent</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="p">,</span> <span class="n">grid</span><span class="o">.</span><span class="n">extent</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="p">,</span> <span class="n">grid</span><span class="o">.</span><span class="n">resolution</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="c1"># lith id k is names[k - 1]</span><span class="w">
+</span>    <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">e</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">structural_frame</span><span class="o">.</span><span class="n">structural_elements</span><span class="p">]</span><span class="w">
+</span>    <span class="n">column</span> <span class="o">=</span> <span class="n">blocks</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="p">:</span><span class="p">]</span><span class="w">
+</span>    <span class="n">sequence</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">column</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">column</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="p">]</span><span class="p">:</span><span class="w">
+</span>        <span class="k">if</span> <span class="n">value</span> <span class="o">!=</span> <span class="n">sequence</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="p">:</span><span class="w">
+</span>            <span class="n">sequence</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="p">[</span><span class="n">names</span><span class="p">[</span><span class="n">k</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">sequence</span><span class="p">]</span><span class="w">
+</span></pre></div></div>
+</section>
+<section id="the-salt-wall-and-the-strata">
+<h2>The salt wall and the strata<a class="headerlink" href="#the-salt-wall-and-the-strata" title="Link to this heading">#</a></h2>
+<p>First the salt and the two strata, without cover. The group order is
+<code class="docutils literal notranslate"><span class="pre">[salt,</span> <span class="pre">strata]</span></code>.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">wall</span></a> <span class="o">=</span> <span class="n">build</span><span class="p">(</span><span class="p">[</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralGroup.html#gempy.core.data.StructuralGroup" title="gempy.core.data.StructuralGroup"><span class="n">salt_group</span></a><span class="p">,</span> <span class="n">strata_group</span><span class="p">(</span><span class="p">)</span><span class="p">]</span><span class="p">,</span> <span class="n">EXTENT_WALL</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">salt_wall</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">wall</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">500.0</span><span class="p">,</span> <span class="n">show_boundaries</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">show_data</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_e05_salt_diapirs_002.png" srcset="../../_images/sphx_glr_e05_salt_diapirs_002.png" alt="Cell Number: 16 Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f2f33b050&gt;
+</pre></div>
+</div>
+<p>The strata rise toward the salt on both sides. That is the drag in the picks of
+<code class="docutils literal notranslate"><span class="pre">horizons.csv</span></code> (the nearest picks, about 210 m from the stem at x = 650 m and
+1350 m, are about 37 m above the regional level; the 150 m of the generating formula
+is only reached at the salt itself, where there are no picks), not something GemPy
+adds. The upturn is therefore small, which is why thin drag zones need picks close
+to the salt (see the pitfalls). The overhang is visible: the cap is wider than the stem.</p>
+<p>Check it with a well. <code class="docutils literal notranslate"><span class="pre">well_column</span></code> reads the lithology of one column of the
+regular grid (<code class="docutils literal notranslate"><span class="pre">lith_block</span></code> reshaped to the grid resolution, bottom to top along the
+last axis; index 0 is the lowest cell). The lithology ids run 1, 2, … in the order of the elements in the
+frame, and the basement comes last. <code class="docutils literal notranslate"><span class="pre">element.id</span></code> is a hash and is not the lithology
+id.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">wall_names</span> <span class="o">=</span> <span class="p">[</span><span class="n">e</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-property reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame.structural_elements" title="gempy.core.data.StructuralFrame.structural_elements"><span class="n">wall</span><span class="o">.</span><span class="n">structural_frame</span><span class="o">.</span><span class="n">structural_elements</span></a><span class="p">]</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">elements: </span><span class="si">{</span><span class="n">wall_names</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">well at x = 720 m, bottom to top: </span><span class="si">{</span><span class="n">well_column</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">wall</span></a><span class="p">,</span><span class="w"> </span><span class="mf">720.0</span><span class="p">,</span><span class="w"> </span><span class="mf">500.0</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">well at x = 300 m, bottom to top: </span><span class="si">{</span><span class="n">well_column</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">wall</span></a><span class="p">,</span><span class="w"> </span><span class="mf">300.0</span><span class="p">,</span><span class="w"> </span><span class="mf">500.0</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>      <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>elements: ['salt', 's1', 's2', 'basement']
+well at x = 720 m, bottom to top: ['basement', 's2', 's1', 'salt', 's1']
+well at x = 300 m, bottom to top: ['basement', 's2', 's1']
+</pre></div>
+</div>
+<p>At x = 720 m the well starts in the basement, crosses <code class="docutils literal notranslate"><span class="pre">s2</span></code> and <code class="docutils literal notranslate"><span class="pre">s1</span></code>, enters the
+salt below the cap, leaves it above the cap and finishes in <code class="docutils literal notranslate"><span class="pre">s1</span></code> again. The sequence
+<code class="docutils literal notranslate"><span class="pre">s2,</span> <span class="pre">s1,</span> <span class="pre">salt,</span> <span class="pre">s1</span></code> is the overhang. The well at x = 300 m, away from the salt, has
+no salt. A compute with <code class="docutils literal notranslate"><span class="pre">compute_model_at</span></code> would not give this column: that call
+switches off the regular grid, so use the grid itself for a well check (see
+<a class="reference internal" href="../../tutorials/b_fundamentals/c03_grids.html#sphx-glr-tutorials-b-fundamentals-c03-grids-py"><span class="std std-ref">Grids: Where GemPy Evaluates a Model</span></a>).</p>
+</section>
+<section id="cover-over-the-salt">
+<h2>Cover over the salt<a class="headerlink" href="#cover-over-the-salt" title="Link to this heading">#</a></h2>
+<p>The cover is younger than the salt and lies above it. Three ways to model its base,
+in the order a modeller tends to try them.</p>
+<p><strong>Attempt 1: ``ONLAP`` onto the salt.</strong> It looks natural, since the cover onlaps
+the flanks of a diapir. In GemPy it does not work. An <code class="docutils literal notranslate"><span class="pre">ONLAP</span></code> group is truncated
+against the older surface using that surface’s scalar field, and the side that the
+rule keeps is the “above” side of the salt field, which is the <em>inside</em> of the salt.
+The cover therefore appears only in the top of the cap.</p>
+<p>The two failed attempts are computed at refinement 4 to save time; the lower
+resolution shows in the staircase edges.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">onlap</span></a> <span class="o">=</span> <span class="n">build</span><span class="p">(</span><span class="w">
+</span>    <span class="p">[</span><span class="n">cover_group</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">cover_flat.csv</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-gempy_engine-core-data-stack_relation_type sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StackRelationType.html#gempy.core.data.StackRelationType" title="gempy_engine.core.data.stack_relation_type.StackRelationType"><span class="n">RELATION</span><span class="o">.</span><span class="n">ONLAP</span></a><span class="p">)</span><span class="p">,</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralGroup.html#gempy.core.data.StructuralGroup" title="gempy.core.data.StructuralGroup"><span class="n">salt_group</span></a><span class="p">,</span> <span class="n">strata_group</span><span class="p">(</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">EXTENT_WALL</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">cover_onlap</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">onlap</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">500.0</span><span class="p">,</span> <span class="n">show_boundaries</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="w">
+</span>            <span class="n">show_data</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_e05_salt_diapirs_003.png" srcset="../../_images/sphx_glr_e05_salt_diapirs_003.png" alt="Cell Number: 8 Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f4c254cd0&gt;
+</pre></div>
+</div>
+<p>The yellow cover is a patch at the top of the cap, where the salt body is, not a layer on top of the structure.
+This reflects how the rule works for a closed body; GemPy gives no warning.</p>
+<p><strong>Attempt 2: a flat ``ERODE`` cover.</strong> An <code class="docutils literal notranslate"><span class="pre">ERODE</span></code> group cuts everything below its
+base. With the base at 750 m everywhere, it works for the strata and cuts the top of
+the cap off.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">flat</span></a> <span class="o">=</span> <span class="n">build</span><span class="p">(</span><span class="w">
+</span>    <span class="p">[</span><span class="n">cover_group</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">cover_flat.csv</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-gempy_engine-core-data-stack_relation_type sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StackRelationType.html#gempy.core.data.StackRelationType" title="gempy_engine.core.data.stack_relation_type.StackRelationType"><span class="n">RELATION</span><span class="o">.</span><span class="n">ERODE</span></a><span class="p">)</span><span class="p">,</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralGroup.html#gempy.core.data.StructuralGroup" title="gempy.core.data.StructuralGroup"><span class="n">salt_group</span></a><span class="p">,</span> <span class="n">strata_group</span><span class="p">(</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">EXTENT_WALL</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">cover_flat</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">flat</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">500.0</span><span class="p">,</span> <span class="n">show_boundaries</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">show_data</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_e05_salt_diapirs_004.png" srcset="../../_images/sphx_glr_e05_salt_diapirs_004.png" alt="Cell Number: 8 Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f2e7d5e50&gt;
+</pre></div>
+</div>
+<p>The salt now ends at 750 m and the cover lies on a flat truncated cap. That is a
+valid geological model of a salt body whose top was eroded, but not of a diapir whose
+crest reaches 880 m.</p>
+<p><strong>Attempt 3: a draped ``ERODE`` cover.</strong> The base of the cover must stay <em>above</em> the
+crest of the salt everywhere and may be lower in the rim synclines on either side.
+<code class="docutils literal notranslate"><span class="pre">cover_draped.csv</span></code> has the base at 750 m away from the salt and at 900 m over the
+crest, with points over the flanks too. The cover is still an <code class="docutils literal notranslate"><span class="pre">ERODE</span></code> group; the
+drape is in the picks.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">draped</span></a> <span class="o">=</span> <span class="n">build</span><span class="p">(</span><span class="w">
+</span>    <span class="p">[</span><span class="n">cover_group</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">cover_draped.csv</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-gempy_engine-core-data-stack_relation_type sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StackRelationType.html#gempy.core.data.StackRelationType" title="gempy_engine.core.data.stack_relation_type.StackRelationType"><span class="n">RELATION</span><span class="o">.</span><span class="n">ERODE</span></a><span class="p">)</span><span class="p">,</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralGroup.html#gempy.core.data.StructuralGroup" title="gempy.core.data.StructuralGroup"><span class="n">salt_group</span></a><span class="p">,</span> <span class="n">strata_group</span><span class="p">(</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">EXTENT_WALL</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">cover_draped</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">draped</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">500.0</span><span class="p">,</span> <span class="n">show_boundaries</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="w">
+</span>            <span class="n">show_data</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_e05_salt_diapirs_005.png" srcset="../../_images/sphx_glr_e05_salt_diapirs_005.png" alt="Cell Number: 16 Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f36baa250&gt;
+</pre></div>
+</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">well at x = 720 m, bottom to top: </span><span class="si">{</span><span class="n">well_column</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">draped</span></a><span class="p">,</span><span class="w"> </span><span class="mf">720.0</span><span class="p">,</span><span class="w"> </span><span class="mf">500.0</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">well at x = 1000 m, bottom to top: </span><span class="si">{</span><span class="n">well_column</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">draped</span></a><span class="p">,</span><span class="w"> </span><span class="mf">1000.0</span><span class="p">,</span><span class="w"> </span><span class="mf">500.0</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>      <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>well at x = 720 m, bottom to top: ['basement', 's2', 's1', 'salt', 's1', 'cover']
+well at x = 1000 m, bottom to top: ['salt', 's1', 'cover']
+</pre></div>
+</div>
+<p>The salt is complete and the cover lies over its crest. The well at x = 1000 m reads
+salt, <code class="docutils literal notranslate"><span class="pre">s1</span></code>, cover: a thin roof of <code class="docutils literal notranslate"><span class="pre">s1</span></code>, one cell, lies between the salt crest
+(880 m) and the cover base (900 m). That roof is the 20 m gap between the picks of the
+crest and of the cover base, and it is the green strip over the crest in the figure.</p>
+</section>
+<section id="a-full-3d-diapir">
+<h2>A full 3D diapir<a class="headerlink" href="#a-full-3d-diapir" title="Link to this heading">#</a></h2>
+<p>The same recipe works for a body that is round in plan. The profile below gives the
+radius <code class="docutils literal notranslate"><span class="pre">r</span></code> of the boundary at each height <code class="docutils literal notranslate"><span class="pre">z</span></code> (stem radius 140 m, cap radius
+up to 350 m at 700 m height, crest at 880 m) around the centre (1000, 1000). The code
+rotates it onto eight azimuths to get surface points, and puts 20 orientations on four
+azimuths. The strata are picked on a 9 x 9 grid that excludes the stem
+(r &lt; 160 m), with the same drag as before. The cover base is 750 m at distance
+r &gt; 600 m and rises over the crest. Everything is generated here in code because the
+recipe is the point.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">CENTER</span> <span class="o">=</span> <span class="mf">1000.0</span><span class="w">
+</span><span class="n">EXTENT_3D</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2000</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2000</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1000</span><span class="p">]</span><span class="w">
+</span><span class="n">profile_rz</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="w">
+</span>    <span class="p">[</span><span class="p">[</span><span class="mi">140</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="mi">140</span><span class="p">,</span> <span class="mi">200</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="mi">140</span><span class="p">,</span> <span class="mi">400</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="mi">140</span><span class="p">,</span> <span class="mi">550</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="mi">250</span><span class="p">,</span> <span class="mi">620</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="mi">350</span><span class="p">,</span> <span class="mi">700</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="mi">300</span><span class="p">,</span> <span class="mi">800</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>     <span class="p">[</span><span class="mi">150</span><span class="p">,</span> <span class="mi">860</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">880</span><span class="p">]</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">arc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">profile_rz</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="c1"># 16 points on the profile, plus the apex added below</span><span class="w">
+</span><span class="n">sample</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">arc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="p">,</span> <span class="mi">17</span><span class="p">)</span><span class="p">[</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="w">
+</span><span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="n">arc</span><span class="p">,</span> <span class="n">profile_rz</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="n">arc</span><span class="p">,</span> <span class="n">profile_rz</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">dr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]</span><span class="p">)</span><span class="p">[</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="w">
+</span><span class="n">dz</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">z</span><span class="p">,</span> <span class="mf">880.0</span><span class="p">]</span><span class="p">)</span><span class="p">[</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="w">
+</span><span class="n">inward</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">(</span><span class="p">[</span><span class="o">-</span><span class="n">dz</span><span class="p">,</span> <span class="n">dr</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="c1"># (radial, vertical) components, pointing into the salt</span><span class="w">
+</span><span class="n">inward</span> <span class="o">/</span><span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">inward</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span><span class="w">
+</span></pre></div></div>
+<p>Rotating the profile around the centre turns those distances and inward directions
+into 3D points and vectors.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">azimuths</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">360</span><span class="p">,</span> <span class="mi">45</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">points</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">{</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">CENTER</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="p">[</span><span class="n">CENTER</span> <span class="o">+</span> <span class="n">r</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">azimuths</span><span class="p">]</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">Y</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">CENTER</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="p">[</span><span class="n">CENTER</span> <span class="o">+</span> <span class="n">r</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">azimuths</span><span class="p">]</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">Z</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="mf">880.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">tile</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">azimuths</span><span class="o">.</span><span class="n">size</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span><span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mi">270</span><span class="p">]</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">14</span><span class="p">]</span><span class="p">:</span><span class="w">
+</span>        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="p">(</span><span class="n">CENTER</span> <span class="o">+</span> <span class="n">r</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="p">,</span> <span class="n">CENTER</span> <span class="o">+</span> <span class="n">r</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="p">,</span> <span class="n">z</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                     <span class="n">inward</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="p">,</span> <span class="n">inward</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="p">,</span> <span class="n">inward</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">dips3d</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Z</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">G_x</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">G_y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">G_z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">points</span><span class="p">)</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">surface points,</span><span class="s2">&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">dips3d</span><span class="p">)</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">orientations</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>129 surface points, 20 orientations
+</pre></div>
+</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2000</span><span class="p">,</span> <span class="mi">9</span><span class="p">)</span><span class="w">
+</span><span class="n">gx</span><span class="p">,</span> <span class="n">gy</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">grid</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">radius</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">gx</span> <span class="o">-</span> <span class="n">CENTER</span><span class="p">,</span> <span class="n">gy</span> <span class="o">-</span> <span class="n">CENTER</span><span class="p">)</span><span class="w">
+</span><span class="n">keep</span> <span class="o">=</span> <span class="n">radius</span> <span class="o">&gt;</span><span class="o">=</span> <span class="mi">160</span><span class="w">
+</span><span class="n">strata3d</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="n">z0</span> <span class="ow">in</span> <span class="p">[</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">s1</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">#a1c349</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mf">500.0</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">s2</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">#e5a03c</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mf">300.0</span><span class="p">)</span><span class="p">]</span><span class="p">:</span><span class="w">
+</span>    <span class="n">table</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">{</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">gx</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Y</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">gy</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">Z</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">z0</span> <span class="o">+</span> <span class="mi">150</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="p">(</span><span class="n">radius</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span> <span class="o">-</span> <span class="mi">150</span><span class="p">)</span> <span class="o">/</span> <span class="mi">150</span><span class="p">)</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span>    <span class="n">flat_dips</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">{</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">1900.0</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">,</span> <span class="mf">1900.0</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Y</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">,</span> <span class="mf">1900.0</span><span class="p">,</span> <span class="mf">1900.0</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                              <span class="s2">&quot;</span><span class="s2">Z</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">z0</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">G_x</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">G_y</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">G_z</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span>    <span class="n">strata3d</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">element</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="n">table</span><span class="p">,</span> <span class="n">flat_dips</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>The cover base is picked on the whole grid, including the points over the salt, and
+the three groups are listed youngest first.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">cover_z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">radius</span> <span class="o">&gt;</span> <span class="mi">600</span><span class="p">,</span> <span class="mf">750.0</span><span class="p">,</span> <span class="mi">750</span> <span class="o">+</span> <span class="mi">150</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="p">(</span><span class="p">(</span><span class="n">radius</span> <span class="o">/</span> <span class="mi">450</span><span class="p">)</span> <span class="o">*</span><span class="o">*</span> <span class="mi">2</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralElement.html#gempy.core.data.StructuralElement" title="gempy.core.data.StructuralElement"><span class="n">cover3d</span></a> <span class="o">=</span> <span class="n">element</span><span class="p">(</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">cover</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">#ffcc00</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">{</span><span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">gx</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Y</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">gy</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Z</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">cover_z</span><span class="p">}</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">{</span><span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">1900.0</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Y</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">1900.0</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Z</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">750.0</span><span class="p">,</span> <span class="mf">750.0</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                  <span class="s2">&quot;</span><span class="s2">G_x</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">G_y</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">G_z</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">}</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">groups3d</span> <span class="o">=</span> <span class="p">[</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralGroup.html#gempy.core.data.StructuralGroup" title="gempy.core.data.StructuralGroup"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">StructuralGroup</span></a><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">cover</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">structural_relation</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy_engine-core-data-stack_relation_type sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StackRelationType.html#gempy.core.data.StackRelationType" title="gempy_engine.core.data.stack_relation_type.StackRelationType"><span class="n">RELATION</span><span class="o">.</span><span class="n">ERODE</span></a><span class="p">,</span><span class="w">
+</span>                            <span class="n">elements</span><span class="o">=</span><span class="p">[</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralElement.html#gempy.core.data.StructuralElement" title="gempy.core.data.StructuralElement"><span class="n">cover3d</span></a><span class="p">]</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralGroup.html#gempy.core.data.StructuralGroup" title="gempy.core.data.StructuralGroup"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">StructuralGroup</span></a><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">salt</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">structural_relation</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy_engine-core-data-stack_relation_type sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StackRelationType.html#gempy.core.data.StackRelationType" title="gempy_engine.core.data.stack_relation_type.StackRelationType"><span class="n">RELATION</span><span class="o">.</span><span class="n">ERODE</span></a><span class="p">,</span><span class="w">
+</span>                            <span class="n">elements</span><span class="o">=</span><span class="p">[</span><span class="n">element</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">salt</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">#b9c4f5</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">points</span><span class="p">,</span> <span class="n">dips3d</span><span class="p">)</span><span class="p">]</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralGroup.html#gempy.core.data.StructuralGroup" title="gempy.core.data.StructuralGroup"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">StructuralGroup</span></a><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">strata</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">structural_relation</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy_engine-core-data-stack_relation_type sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StackRelationType.html#gempy.core.data.StackRelationType" title="gempy_engine.core.data.stack_relation_type.StackRelationType"><span class="n">RELATION</span><span class="o">.</span><span class="n">ERODE</span></a><span class="p">,</span><span class="w">
+</span>                            <span class="n">elements</span><span class="o">=</span><span class="n">strata3d</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">]</span><span class="w">
+</span></pre></div></div>
+<p>This cell runs at refinement 4 (about 18 s on a CPU); at refinement 5 the 3D compute
+alone took 52 to 58 s. At refinement 4 the stem, 280 m across, is only a few cells wide,
+so its walls are stepped.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">diapir</span></a> <span class="o">=</span> <span class="n">build</span><span class="p">(</span><span class="n">groups3d</span><span class="p">,</span> <span class="n">EXTENT_3D</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">diapir_3d</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>Check that the salt is one body, and read the well in the grid column at about r = 300 m (the column from x = 1250 to 1375 m), which passes beside
+the stem and through the cap.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">grid3d</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">diapir</span></a><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">regular_grid</span><span class="w">
+</span><span class="n">blocks</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">diapir</span></a><span class="o">.</span><span class="n">solutions</span><span class="o">.</span><span class="n">raw_arrays</span><span class="o">.</span><span class="n">lith_block</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">grid3d</span><span class="o">.</span><span class="n">resolution</span><span class="p">)</span><span class="w">
+</span><span class="n">names3d</span> <span class="o">=</span> <span class="p">[</span><span class="n">e</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-property reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame.structural_elements" title="gempy.core.data.StructuralFrame.structural_elements"><span class="n">diapir</span><span class="o">.</span><span class="n">structural_frame</span><span class="o">.</span><span class="n">structural_elements</span></a><span class="p">]</span><span class="w">
+</span><span class="n">salt_id</span> <span class="o">=</span> <span class="n">names3d</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">salt</span><span class="s2">&quot;</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="w">
+</span><span class="n">_</span><span class="p">,</span> <span class="n">n_bodies</span> <span class="o">=</span> <span class="n">ndimage</span><span class="o">.</span><span class="n">label</span><span class="p">(</span><span class="n">blocks</span> <span class="o">==</span> <span class="n">salt_id</span><span class="p">)</span><span class="w">
+</span><span class="n">well_3d</span> <span class="o">=</span> <span class="n">well_column</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">diapir</span></a><span class="p">,</span> <span class="n">CENTER</span> <span class="o">+</span> <span class="mf">300.0</span><span class="p">,</span> <span class="n">CENTER</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">lithology ids: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">blocks</span><span class="p">)</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">names3d</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">connected salt bodies: </span><span class="si">{</span><span class="n">n_bodies</span><span class="si">}</span><span class="s2"> | salt cells: </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="p">(</span><span class="n">blocks</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">salt_id</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">well at r = 300 m, bottom to top: </span><span class="si">{</span><span class="n">well_3d</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>lithology ids: [1 2 3 4 5] ['cover', 'salt', 's1', 's2', 'basement']
+connected salt bodies: 1 | salt cells: 452
+well at r = 300 m, bottom to top: ['basement', 's2', 's1', 'salt', 's1', 'cover']
+</pre></div>
+</div>
+<p>One connected salt body, and a well at r = 300 m that reads basement, <code class="docutils literal notranslate"><span class="pre">s2</span></code>, <code class="docutils literal notranslate"><span class="pre">s1</span></code>,
+salt, <code class="docutils literal notranslate"><span class="pre">s1</span></code>, cover: the overhang again, now in 3D.</p>
+<p>Plan slices make the overhang visible. Below the cap (z = 500 m) the salt is the
+narrow stem, surrounded by a ring of <code class="docutils literal notranslate"><span class="pre">s2</span></code> where the dragged base of <code class="docutils literal notranslate"><span class="pre">s1</span></code> has been lifted above this level; at z = 700 m the cap is wider.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">diapir</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">500.0</span><span class="p">,</span> <span class="n">show_boundaries</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="w">
+</span>            <span class="n">show_data</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_e05_salt_diapirs_006.png" srcset="../../_images/sphx_glr_e05_salt_diapirs_006.png" alt="Cell Number: 8 Direction: z" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f2e7d5e50&gt;
+</pre></div>
+</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">diapir</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">700.0</span><span class="p">,</span> <span class="n">show_boundaries</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="w">
+</span>            <span class="n">show_data</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_e05_salt_diapirs_007.png" srcset="../../_images/sphx_glr_e05_salt_diapirs_007.png" alt="Cell Number: 11 Direction: z" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f35f15350&gt;
+</pre></div>
+</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">diapir</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">1000.0</span><span class="p">,</span> <span class="n">show_boundaries</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="w">
+</span>            <span class="n">show_data</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_e05_salt_diapirs_008.png" srcset="../../_images/sphx_glr_e05_salt_diapirs_008.png" alt="Cell Number: 16 Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f33920150&gt;
+</pre></div>
+</div>
+<p>The section at y = 1000 m through the centre: the stem, the cap overhanging both
+sides, a thin layer of <code class="docutils literal notranslate"><span class="pre">s1</span></code> over the shoulders of the cap, under the draped cover,
+and the strata rising toward the stem. The picks are hidden in these three views
+because the viewer would draw picks from half the model, not only those near the
+slice.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">cells</span> <span class="o">=</span> <span class="n">pv</span><span class="o">.</span><span class="n">ImageData</span><span class="p">(</span><span class="w">
+</span>    <span class="n">dimensions</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">blocks</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">spacing</span><span class="o">=</span><span class="p">(</span><span class="p">(</span><span class="mf">2000.0</span> <span class="o">/</span> <span class="n">blocks</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mf">2000.0</span> <span class="o">/</span> <span class="n">blocks</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>             <span class="p">(</span><span class="mf">1000.0</span> <span class="o">/</span> <span class="n">blocks</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">origin</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">cells</span><span class="o">.</span><span class="n">cell_data</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">lith</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">blocks</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">order</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">F</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># PyVista runs x fastest</span><span class="w">
+</span><span class="n">salt_body</span> <span class="o">=</span> <span class="n">cells</span><span class="o">.</span><span class="n">threshold</span><span class="p">(</span><span class="p">[</span><span class="n">salt_id</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">salt_id</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">]</span><span class="p">,</span> <span class="n">scalars</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">lith</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span> <span class="o">=</span> <span class="n">pv</span><span class="o">.</span><span class="n">Plotter</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span><span class="o">.</span><span class="n">add_mesh</span><span class="p">(</span><span class="n">cells</span><span class="o">.</span><span class="n">outline</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">black</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span><span class="o">.</span><span class="n">add_mesh</span><span class="p">(</span><span class="n">salt_body</span><span class="o">.</span><span class="n">extract_surface</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">#b9c4f5</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">show_edges</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span><span class="o">.</span><span class="n">show_bounds</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">back</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">location</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">outer</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">xtitle</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">X (m)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ytitle</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Y (m)</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>                    <span class="n">ztitle</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Z (m)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">%.0f</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">n_zlabels</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="w">
+</span><span class="n">plotter</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" for="sd-tab-item-0">
+Static Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
+<img src="../../_images/sphx_glr_e05_salt_diapirs_009.png" srcset="../../_images/sphx_glr_e05_salt_diapirs_009.png" alt="e05 salt diapirs" class = "sphx-glr-single-img"/></div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" for="sd-tab-item-1">
+Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
+<iframe src='../../_static/static_viewer.html?fileURL=../_images/how_to/structures/images/sphx_glr_e05_salt_diapirs_009.vtksz' width='100%%' height='400px' frameborder='0'></iframe></div>
+</div>
+<p>The salt body alone, extracted from the lithology block: the stem, the cap that is
+wider than the stem and the crest.</p>
+</section>
+<section id="pitfalls">
+<h2>Pitfalls<a class="headerlink" href="#pitfalls" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Polarity on every flank.</strong> All orientations on the salt boundary must point into
+the salt. A flank whose orientations point out contradicts the other data. In a test with the right-flank
+orientations flipped, the salt swapped sides along that flank: strata filled the
+right part of the stem and cap, and the whole section to the right of the salt
+became salt, from the base of the model to the top.</p></li>
+<li><p><strong>The cover must clear the crest.</strong> Everywhere the cover base is below the salt
+top, the cover erodes the salt, as in attempt 2. Check the picks against the
+highest salt pick.</p></li>
+<li><p><strong>Thin drag zones need picks close to the salt.</strong> The strata rise over a few
+hundred metres at the flank; with picks only far from the salt the model has no
+way of knowing about the upturn.</p></li>
+<li><p><strong>Resolution.</strong> The stem is 280 m across in the 3D model, which is only a few cells
+at refinement 4. Narrower stems need a finer octree, or a smaller extent.</p></li>
+</ul>
+<section id="built-with">
+<h3>Built with<a class="headerlink" href="#built-with" title="Link to this heading">#</a></h3>
+<p>The package versions this page was generated with.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">importlib</span><span class="nn">.</span><span class="nn">metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">PackageNotFoundError</span><span class="p">,</span> <span class="n">version</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">installed_version</span><span class="p">(</span><span class="n">package</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">try</span><span class="p">:</span><span class="w">
+</span>        <span class="k">return</span> <span class="n">version</span><span class="p">(</span><span class="n">package</span><span class="p">)</span><span class="w">
+</span>    <span class="k">except</span> <span class="n">PackageNotFoundError</span><span class="p">:</span><span class="w">
+</span>        <span class="k">return</span> <span class="s2">&quot;</span><span class="s2">not installed</span><span class="s2">&quot;</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="n">packages</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">gempy</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">gempy_engine</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">gempy_viewer</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">pandas</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">pyvista</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">scipy</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">installed_version</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">packages</span><span class="p">}</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">version</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>gempy           not installed
+gempy_engine         2026.2.1
+gempy_viewer         2026.0.5
+pandas                  2.3.3
+pyvista                0.49.3
+scipy                  1.18.1
+Name: version, dtype: object
+</pre></div>
+</div>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 16.175 seconds)</p>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-how-to-structures-e05-salt-diapirs-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/cb8d4733c0d7ae4cf03ca9f681abcc1e/e05_salt_diapirs.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">e05_salt_diapirs.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/76d6a414aeec74a7ad8a28a41bdd0173/e05_salt_diapirs.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">e05_salt_diapirs.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/99ac304e5f1e53e54aade662f436b058/e05_salt_diapirs.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">e05_salt_diapirs.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="d04_dykes_sills_veins.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Dykes, Sills and Veins: Thin Bodies</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="f06_unconformities.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Several Unconformities in One Model</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-model-needs">What the model needs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#engine-configuration">Engine configuration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-picks">The picks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-helper-to-build-a-structural-element">A helper to build a structural element</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-salt-wall-and-the-strata">The salt wall and the strata</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cover-over-the-salt">Cover over the salt</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-full-3d-diapir">A full 3D diapir</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pitfalls">Pitfalls</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#built-with">Built with</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+
+  <div class="sphx-glr-sidebar-component">
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-python-sidebar" title="e05_salt_diapirs.py">
+          <a download href="../../_downloads/76d6a414aeec74a7ad8a28a41bdd0173/e05_salt_diapirs.py">
+            <i class="fa-solid fa-download"></i>
+            Download source code
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-jupyter-sidebar" title="e05_salt_diapirs.ipynb">
+          <a download href="../../_downloads/cb8d4733c0d7ae4cf03ca9f681abcc1e/e05_salt_diapirs.ipynb">
+            <i class="fa-solid fa-download"></i>
+            Download Jupyter notebook
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-zip-sidebar" title="e05_salt_diapirs.zip">
+          <a download href="../../_downloads/99ac304e5f1e53e54aade662f436b058/e05_salt_diapirs.zip">
+            <i class="fa-solid fa-download"></i>
+            Download zipped
+          </a>
+        </div>
+      
+    
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2017-2026, Gempy Developers.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+
+:orphan:
+
+.. _sphx_glr_how_to_data_sg_execution_times:
+
+
+Computation times
+=================
+**02:05.419** total execution time for 10 files **from how_to/data**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_how_to_data_b02_gis_layers_to_gempy.py` (``b02_gis_layers_to_gempy.py``)
+     - 00:43.211
+     - 0.0
+   * - :ref:`sphx_glr_how_to_data_j10_horizons_from_other_software.py` (``j10_horizons_from_other_software.py``)
+     - 00:22.328
+     - 0.0
+   * - :ref:`sphx_glr_how_to_data_d04_compass_readings.py` (``d04_compass_readings.py``)
+     - 00:14.614
+     - 0.0
+   * - :ref:`sphx_glr_how_to_data_f06_cross_sections_to_3d.py` (``f06_cross_sections_to_3d.py``)
+     - 00:13.392
+     - 0.0
+   * - :ref:`sphx_glr_how_to_data_h08_formation_tops.py` (``h08_formation_tops.py``)
+     - 00:10.523
+     - 0.0
+   * - :ref:`sphx_glr_how_to_data_a01_field_map.py` (``a01_field_map.py``)
+     - 00:09.173
+     - 0.0
+   * - :ref:`sphx_glr_how_to_data_c03_map_contacts_on_a_dem.py` (``c03_map_contacts_on_a_dem.py``)
+     - 00:06.849
+     - 0.0
+   * - :ref:`sphx_glr_how_to_data_i09_deviated_drillholes.py` (``i09_deviated_drillholes.py``)
+     - 00:02.544
+     - 0.0
+   * - :ref:`sphx_glr_how_to_data_g07_boreholes_with_pandas.py` (``g07_boreholes_with_pandas.py``)
+     - 00:02.119
+     - 0.0
+   * - :ref:`sphx_glr_how_to_data_e05_check_data_before_computing.py` (``e05_check_data_before_computing.py``)
+     - 00:00.665
+     - 0.0

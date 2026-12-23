@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Will the Well Cross the Fault? &#8212; GemPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../_static/styles/theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=241c9195" />
+  
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=bbd35c604f57c52de8e4"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4">
+
+    <script src="../../_static/documentation_options.js?v=a1254998"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'how_to/questions/g07_fault_crossing_probability';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/gempy.js?v=f15e78af"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Ground Conditions Along a Tunnel Alignment" href="h08_tunnel_alignment.html" />
+    <link rel="prev" title="Uncertainty by Monte Carlo" href="f06_monte_carlo_uncertainty.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.2.0a1.dev11+g9c0f4e665.d20261026" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../_static/gempy.png" class="logo__image only-light" alt="GemPy - Home"/>
+    <img src="../../_static/gempy_dark.png" class="logo__image only-dark pst-js-only" alt="GemPy - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../data/index.html">Getting your data in</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../data/a01_field_map.html">From a Field Map: Contacts and Strike/Dip</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/b02_gis_layers_to_gempy.html">From GIS Layers to GemPy: A Geological Map, Field Measurements and a DEM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/c03_map_contacts_on_a_dem.html">Map Contacts on a Real DEM: The Turner Syncline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/d04_compass_readings.html">Compass Readings to Orientations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/e05_check_data_before_computing.html">Check Your Data Before You Compute</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/f06_cross_sections_to_3d.html">Digitised Cross-Sections to 3D Points</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/g07_boreholes_with_pandas.html">Boreholes to a Model with pandas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/h08_formation_tops.html">Formation Tops from Wells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/i09_deviated_drillholes.html">Deviated Drillholes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/j10_horizons_from_other_software.html">Horizons from Other Software</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../structures/index.html">Modelling geological structures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../structures/a01_folds.html">Folds: From an Outcrop to an Overturned Limb</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/b02_units_that_stop.html">Units That Stop: Pinch-Outs, Channels, Lenses and Empty Space</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/c03_intrusions.html">Intrusions and Top Surfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/d04_dykes_sills_veins.html">Dykes, Sills and Veins: Thin Bodies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/e05_salt_diapirs.html">Salt Domes and Diapirs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/f06_unconformities.html">Several Unconformities in One Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/g07_fault_throw.html">Fault Throw</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/h08_fault_networks.html">Fault Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/i09_thrusts.html">Thrusts and Repeated Stratigraphy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/j10_units_that_change_thickness.html">Units That Change Thickness</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Testing a model and asking it questions</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="a01_model_vs_geological_map.html">Check the Model Against the Geological Map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="b02_cross_validation_boreholes.html">Cross-Validation with Boreholes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c03_new_borehole_update.html">A New Borehole Arrives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="d04_gravity_profile.html">Testing an Interpretation Against a Gravity Profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="e05_plan_a_deviated_well.html">Plan a Well: Predicted Log and Depth to the Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="f06_monte_carlo_uncertainty.html">Uncertainty by Monte Carlo</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Will the Well Cross the Fault?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="h08_tunnel_alignment.html">Ground Conditions Along a Tunnel Alignment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="i09_co2_closure_and_spill_point.html">CO2 Storage Screening: Closure and Spill Point</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../outputs/index.html">Maps, figures and hand-off</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/a01_report_figures.html">Report-Quality Figures: Section and Map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/b02_structure_contour_maps.html">Structure-Contour, Depth and Isopach Maps as GeoTIFF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/c03_depth_slices_and_fences.html">Depth Slices and Fence Diagrams</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/d04_volumes_per_fault_block.html">Volumes per Unit and Fault Block</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/e05_export_formats.html">Exporting to Other Software</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/f06_thermal_properties.html">Thermal Properties per Unit and Export to a Heat-Flow Simulator</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">How-to guides</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Testing a model and asking it questions</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Will the Well Cross the Fault?</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-how-to-questions-g07-fault-crossing-probability-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="will-the-well-cross-the-fault">
+<span id="sphx-glr-how-to-questions-g07-fault-crossing-probability-py"></span><h1>Will the Well Cross the Fault?<a class="headerlink" href="#will-the-well-cross-the-fault" title="Link to this heading">#</a></h1>
+<p>Fault-position uncertainty along a planned borehole</p>
+<p>A vertical well is planned in the hanging wall of a normal fault to reach a target unit.
+The fault was mapped from a handful of picks, and each pick carries a lateral error. The
+question for the drilling programme is practical: will the well leave the hanging wall
+and run into the fault before it reaches total depth (TD), and if so, how likely is
+that? This page answers it with Monte Carlo sampling (see
+<a class="reference internal" href="f06_monte_carlo_uncertainty.html#sphx-glr-how-to-questions-f06-monte-carlo-uncertainty-py"><span class="std std-ref">Uncertainty by Monte Carlo</span></a> for the method on a
+layer-cake model). The fault picks are perturbed, one model is computed per
+perturbation, and the depth at which the well crosses the fault is recorded in each
+model. The result is a histogram of crossing depths, a probability of crossing above TD
+and above the target, and a risk curve against the well’s distance from the fault.</p>
+<p>The model is the one-fault model from the <code class="docutils literal notranslate"><span class="pre">gempy_data</span></code> repository, also used in
+<a class="reference internal" href="../../examples/geometries/e05_fault.html#sphx-glr-examples-geometries-e05-fault-py"><span class="std std-ref">Model 5 - Fault</span></a>. The error model, the well and the
+target depth are assumptions made for this page; they are not part of the data.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">copy</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">time</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">patheffects</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pe</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">gempy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gp</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">gempy_viewer</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gpv</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">ticker</span><span class="w"> </span><span class="kn">import</span> <span class="n">MaxNLocator</span><span class="w">
+</span></pre></div></div>
+<section id="the-reference-model">
+<h2>The reference model<a class="headerlink" href="#the-reference-model" title="Link to this heading">#</a></h2>
+<p>The input files are downloaded from <code class="docutils literal notranslate"><span class="pre">gempy_data</span></code> and checked against their SHA-256
+hashes. The fault is the youngest group, so it is the first one in the mapping; the
+group below it holds the two stratigraphic units <code class="docutils literal notranslate"><span class="pre">rock2</span></code> (upper) and <code class="docutils literal notranslate"><span class="pre">rock1</span></code>. The
+grid has three cells along y, which is enough for a section through the middle of
+the model.</p>
+<p><code class="docutils literal notranslate"><span class="pre">map_stack_to_surfaces</span></code> assigns the units to structural groups; <em>stack</em> is an older
+name for a group.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">data_url</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">https://raw.githubusercontent.com/cgre-aachen/gempy_data/</span><span class="s2">&quot;</span><span class="w">
+</span>            <span class="s2">&quot;</span><span class="s2">master/data/input_data/jan_models/</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.create_geomodel.html#gempy.create_geomodel" title="gempy.create_geomodel"><span class="n">gp</span><span class="o">.</span><span class="n">create_geomodel</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">project_name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">fault</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">extent</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1000</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">resolution</span><span class="o">=</span><span class="p">[</span><span class="mi">50</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">50</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">importer_helper</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class reference internal" href="../../Helper%20Classes/gempy.core.data.ImporterHelper.html#gempy.core.data.ImporterHelper" title="gempy.core.data.ImporterHelper"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">ImporterHelper</span></a><span class="p">(</span><span class="w">
+</span>        <span class="n">path_to_orientations</span><span class="o">=</span><span class="n">data_url</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="s2">model5_orientations.csv</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="n">path_to_surface_points</span><span class="o">=</span><span class="n">data_url</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="s2">model5_surface_points.csv</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="n">hash_surface_points</span><span class="o">=</span><span class="p">(</span><span class="w">
+</span>            <span class="s2">&quot;</span><span class="s2">8fe9250462c3e65080818a84d29925378664f6be46301dcdb42ed4047aa3fe6f</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="n">hash_orientations</span><span class="o">=</span><span class="p">(</span><span class="w">
+</span>            <span class="s2">&quot;</span><span class="s2">58d1d28be0c52dfdcedf36c9adc3b231e67d6923554159d6484dba589b0bfc5e</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Surface points hash:  8fe9250462c3e65080818a84d29925378664f6be46301dcdb42ed4047aa3fe6f
+Orientations hash:  58d1d28be0c52dfdcedf36c9adc3b231e67d6923554159d6484dba589b0bfc5e
+</pre></div>
+</div>
+<p>The fault goes into a group of its own and is declared a fault. The page computes
+about 100 models. The field evaluator used below runs on the backend of the
+configuration, so the same configuration (numpy, float64) is passed to every
+computation.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.map_stack_to_surfaces.html#gempy.map_stack_to_surfaces" title="gempy.map_stack_to_surfaces"><span class="n">gp</span><span class="o">.</span><span class="n">map_stack_to_surfaces</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span><span class="w">
+</span>                         <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Fault_Series</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">fault</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Strat_Series</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">rock2</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">rock1</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.set_is_fault.html#gempy.set_is_fault" title="gempy.set_is_fault"><span class="n">gp</span><span class="o">.</span><span class="n">set_is_fault</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">Fault_Series</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">engine_config</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">GemPyEngineConfig</span></a><span class="p">(</span><span class="n">backend</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy_engine-config sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.AvailableBackends.html#gempy.core.data.AvailableBackends" title="gempy_engine.config.AvailableBackends"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">AvailableBackends</span><span class="o">.</span><span class="n">numpy</span></a><span class="p">,</span><span class="w">
+</span>                                          <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">float64</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">engine_config</span></a><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">engine_config</span></a><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">One model: </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">(</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>One model: 0.42 s
+</pre></div>
+</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">show_data</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_g07_fault_crossing_probability_001.png" srcset="../../_images/sphx_glr_g07_fault_crossing_probability_001.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f2ee7cd50&gt;
+</pre></div>
+</div>
+<p>The fault strikes along y and dips about 60 degrees to the east. It is normal: the
+east side (the hanging wall) has dropped by 400 m. The <code class="docutils literal notranslate"><span class="pre">rock2</span></code> surface lies at 800 m
+elevation in the footwall and at 400 m in the hanging wall; the <code class="docutils literal notranslate"><span class="pre">rock1</span></code> surface lies
+at 600 m and 200 m.</p>
+</section>
+<section id="the-fault-field-and-its-sign">
+<h2>The fault field and its sign<a class="headerlink" href="#the-fault-field-and-its-sign" title="Link to this heading">#</a></h2>
+<p>To find where a well meets the fault we need the fault’s scalar field along the well.
+<code class="xref py py-func docutils literal notranslate"><span class="pre">gempy.prepare_field_evaluator()</span></code> returns an evaluator for a computed model, and
+its <code class="docutils literal notranslate"><span class="pre">fault_values</span></code> method gives the value of each fault’s field at arbitrary
+points. The field changes sign across the fault, but which sign belongs to which side
+is not documented, so we test it at two points whose side we know from the picture:
+one far east (hanging wall) and one far west (footwall).</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">evaluator</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">prepare_field_evaluator</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">)</span><span class="w">
+</span><span class="n">test_points</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="p">[</span><span class="mf">900.0</span><span class="p">,</span> <span class="mf">500.0</span><span class="p">,</span> <span class="mf">900.0</span><span class="p">]</span><span class="p">,</span>   <span class="c1"># east of the fault: hanging wall</span><span class="w">
+</span>                        <span class="p">[</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">500.0</span><span class="p">,</span> <span class="mf">900.0</span><span class="p">]</span><span class="p">]</span><span class="p">)</span>  <span class="c1"># west of the fault: footwall</span><span class="w">
+</span><span class="n">fault_values</span> <span class="o">=</span> <span class="n">evaluator</span><span class="o">.</span><span class="n">fault_values</span><span class="p">(</span><span class="n">test_points</span><span class="p">)</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">fault value, hanging-wall test point: </span><span class="si">{</span><span class="n">fault_values</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">fault value, footwall test point:     </span><span class="si">{</span><span class="n">fault_values</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>fault value, hanging-wall test point: 0.53
+fault value, footwall test point:     -0.191
+</pre></div>
+</div>
+<p>The hanging wall has a positive fault value. The same holds for the dense
+<code class="docutils literal notranslate"><span class="pre">fault_block</span></code> array of the solution, which holds 1 on the hanging-wall side and 0
+on the footwall side; the cell checks below confirm it.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fault_block</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="o">.</span><span class="n">solutions</span><span class="o">.</span><span class="n">raw_arrays</span><span class="o">.</span><span class="n">fault_block</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">regular_grid</span><span class="o">.</span><span class="n">resolution</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">fault_block, east cell:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">fault_block</span><span class="p">[</span><span class="mi">45</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">45</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">| west cell:</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>      <span class="n">fault_block</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">45</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>fault_block, east cell: 1 | west cell: 0
+</pre></div>
+</div>
+</section>
+<section id="the-planned-well">
+<h2>The planned well<a class="headerlink" href="#the-planned-well" title="Link to this heading">#</a></h2>
+<p>Well W is vertical at x = 600 m, y = 500 m. It starts at the top of the model
+(z = 1000 m) and is planned to TD at z = 350 m. The target is <code class="docutils literal notranslate"><span class="pre">rock1</span></code> in the hanging
+wall, whose top is the <code class="docutils literal notranslate"><span class="pre">rock2</span></code> surface at z = 400 m. The helper below samples a
+vertical well every 2 m. The samples continue below TD to z = 0, so that a crossing
+below TD is still found and can be reported as ‘not above TD’.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">TD</span> <span class="o">=</span> <span class="mf">350.0</span><span class="w">
+</span><span class="n">TARGET_TOP</span> <span class="o">=</span> <span class="mf">400.0</span><span class="w">
+</span><span class="n">z_samples</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">1000.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.0</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">well_points</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">500.0</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">(</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">z_samples</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">z_samples</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                            <span class="n">z_samples</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>Along a well, the crossing is where the fault field changes sign between two
+samples. Linear interpolation between them refines the depth.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">crossing_depths</span><span class="p">(</span><span class="n">fault_field</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Elevation at which each well leaves the hanging wall, nan if it never does.
+
+    ``fault_field`` has one row per well and one column per sample in ``z_samples``.
+    &quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">fault_field</span><span class="p">)</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">f</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">fault_field</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">j</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">!=</span> <span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">j</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>            <span class="n">j</span> <span class="o">=</span> <span class="n">j</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w">
+</span>            <span class="n">frac</span> <span class="o">=</span> <span class="n">f</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">-</span> <span class="n">f</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>            <span class="n">out</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">z_samples</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="n">frac</span> <span class="o">*</span> <span class="p">(</span><span class="n">z_samples</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">z_samples</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">out</span><span class="w">
+</span></pre></div></div>
+<p>First the reference model, without any perturbation:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">ref_field</span> <span class="o">=</span> <span class="n">evaluator</span><span class="o">.</span><span class="n">fault_values</span><span class="p">(</span><span class="n">well_points</span><span class="p">(</span><span class="mf">600.0</span><span class="p">)</span><span class="p">)</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w">
+</span><span class="n">ref_crossing</span> <span class="o">=</span> <span class="n">crossing_depths</span><span class="p">(</span><span class="n">ref_field</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:</span><span class="p">]</span><span class="p">)</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Reference crossing of well W: z = </span><span class="si">{</span><span class="n">ref_crossing</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> m, </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">TD</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">ref_crossing</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> m below TD</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Reference crossing of well W: z = 322 m, 28 m below TD
+</pre></div>
+</div>
+<p>In the reference model well W runs through the hanging wall down to its target and
+TD, and would reach the fault only below TD. The pick uncertainty could move the
+fault enough to change this.</p>
+</section>
+<section id="the-error-model">
+<h2>The error model<a class="headerlink" href="#the-error-model" title="Link to this heading">#</a></h2>
+<p>The fault is defined by six surface points. Their errors are an assumption, and the
+answer is only as good as this assumption. We take two components, both applied to
+the X coordinate only:</p>
+<ul class="simple">
+<li><p>a common lateral shift for all six picks, drawn from N(0, 30 m), representing a
+systematic positioning error such as seismic migration, depth conversion or a
+mislocated trace;</p></li>
+<li><p>an independent error per pick, drawn from N(0, 10 m).</p></li>
+</ul>
+<p>Y and Z of the picks, the orientations and the layer picks are not perturbed. As in
+the Monte Carlo how-to, each realisation is a deep copy of the reference model, new X
+values are written with <a class="reference internal" href="../../GemPy%20API/gempy.modify_surface_points.html#gempy.modify_surface_points" title="gempy.modify_surface_points"><code class="xref py py-func docutils literal notranslate"><span class="pre">gempy.modify_surface_points()</span></code></a>, and the copy is
+recomputed. <code class="docutils literal notranslate"><span class="pre">elements_names</span></code> must be a list: a bare string would be iterated
+character by character.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.SurfacePointsTable.html#gempy.core.data.SurfacePointsTable" title="gempy.core.data.SurfacePointsTable"><span class="n">points</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-property reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel.surface_points_copy" title="gempy.core.data.GeoModel.surface_points_copy"><span class="n">geo_model</span><span class="o">.</span><span class="n">surface_points_copy</span></a><span class="w">
+</span><span class="n">fault_id</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.SurfacePointsTable.html#gempy.core.data.SurfacePointsTable" title="gempy.core.data.SurfacePointsTable"><span class="n">points</span></a><span class="o">.</span><span class="n">name_id_map</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">fault</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span><span class="n">x_ref</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.SurfacePointsTable.html#gempy.core.data.SurfacePointsTable" title="gempy.core.data.SurfacePointsTable"><span class="n">points</span></a><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.SurfacePointsTable.html#gempy.core.data.SurfacePointsTable" title="gempy.core.data.SurfacePointsTable"><span class="n">points</span></a><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">id</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">fault_id</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Fault picks, X:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">x_ref</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Fault picks, X: [500. 450. 500. 450. 500. 450.]
+</pre></div>
+</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">wells_x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">500.0</span><span class="p">,</span> <span class="mf">741.0</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">)</span>      <span class="c1"># candidate wells; W is x = 600</span><span class="w">
+</span><span class="n">all_wells</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="p">[</span><span class="n">well_points</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">wells_x</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">w_index</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">wells_x</span> <span class="o">==</span> <span class="mf">600.0</span><span class="p">)</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">resolution</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">regular_grid</span><span class="o">.</span><span class="n">resolution</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>One realisation draws the common shift and the independent errors, applies them to
+the X of the six picks and computes the copy.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">perturbed_model</span><span class="p">(</span><span class="n">rng</span><span class="p">,</span> <span class="n">sigma_common</span><span class="p">,</span> <span class="n">sigma_indep</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;A computed copy of the reference model with perturbed fault picks.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">shift</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">sigma_common</span><span class="p">)</span> <span class="k">if</span> <span class="n">sigma_common</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span><span class="w">
+</span>    <span class="n">noise</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">sigma_indep</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">x_ref</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span><span class="w">
+</span>    <span class="n">model_i</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">)</span><span class="w">
+</span>    <span class="c1"># The page needs only the fault field and fault_block, not meshes.</span><span class="w">
+</span>    <span class="n">model_i</span><span class="o">.</span><span class="n">interpolation_options</span><span class="o">.</span><span class="n">mesh_extraction</span> <span class="o">=</span> <span class="kc">False</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.modify_surface_points.html#gempy.modify_surface_points" title="gempy.modify_surface_points"><span class="n">gp</span><span class="o">.</span><span class="n">modify_surface_points</span></a><span class="p">(</span><span class="n">model_i</span><span class="p">,</span> <span class="n">elements_names</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">fault</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                             <span class="n">X</span><span class="o">=</span><span class="n">x_ref</span> <span class="o">+</span> <span class="n">shift</span> <span class="o">+</span> <span class="n">noise</span><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><span class="n">model_i</span><span class="p">,</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">engine_config</span></a><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">engine_config</span></a><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">model_i</span><span class="w">
+</span></pre></div></div>
+<p>For every realisation we keep the crossing depth of each candidate well and the
+vertical slice through the middle of <code class="docutils literal notranslate"><span class="pre">fault_block</span></code>.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">run_monte_carlo</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">sigma_common</span><span class="p">,</span> <span class="n">sigma_indep</span><span class="p">,</span> <span class="n">seed</span><span class="p">,</span> <span class="n">keep_section</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Return crossing depths (n, len(wells_x)) and hanging-wall slices (n, nx, nz).&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span><span class="w">
+</span>    <span class="n">crossings</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">wells_x</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">sections</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">model_i</span> <span class="o">=</span> <span class="n">perturbed_model</span><span class="p">(</span><span class="n">rng</span><span class="p">,</span> <span class="n">sigma_common</span><span class="p">,</span> <span class="n">sigma_indep</span><span class="p">)</span><span class="w">
+</span>        <span class="n">field</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">prepare_field_evaluator</span><span class="p">(</span><span class="n">model_i</span><span class="p">)</span><span class="o">.</span><span class="n">fault_values</span><span class="p">(</span><span class="n">all_wells</span><span class="p">)</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w">
+</span>        <span class="n">crossings</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">crossing_depths</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">wells_x</span><span class="p">)</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>        <span class="k">if</span> <span class="n">keep_section</span><span class="p">:</span><span class="w">
+</span>            <span class="n">fb</span> <span class="o">=</span> <span class="n">model_i</span><span class="o">.</span><span class="n">solutions</span><span class="o">.</span><span class="n">raw_arrays</span><span class="o">.</span><span class="n">fault_block</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">resolution</span><span class="p">)</span><span class="w">
+</span>            <span class="n">sections</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">fb</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="n">resolution</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span><span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="p">:</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">crossings</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">sections</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">crossings</span><span class="p">,</span> <span class="n">sections</span> <span class="o">=</span> <span class="n">run_monte_carlo</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="n">sigma_common</span><span class="o">=</span><span class="mf">30.0</span><span class="p">,</span> <span class="n">sigma_indep</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">100 realisations: </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">(</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>100 realisations: 12 s
+</pre></div>
+</div>
+<p>The time printed above is the measured CPU time of the 100 realisations; each one
+takes a fraction of a second because mesh extraction is switched off. The random generator
+has a fixed seed, so the page is reproducible. A realisation in which the well never
+leaves the hanging wall would give <code class="docutils literal notranslate"><span class="pre">nan</span></code>; the count below shows there is none for
+well W.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">cross_w</span> <span class="o">=</span> <span class="n">crossings</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="n">w_index</span><span class="p">]</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Realisations without a crossing for W:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">cross_w</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Realisations without a crossing for W: 0
+</pre></div>
+</div>
+</section>
+<section id="where-the-fault-is-as-a-probability">
+<h2>Where the fault is, as a probability<a class="headerlink" href="#where-the-fault-is-as-a-probability" title="Link to this heading">#</a></h2>
+<p>The mean of the 0/1 hanging-wall slices is, for each cell, the fraction of
+realisations in which the cell lies in the hanging wall. The next cell also takes the
+same slice of the reference model and the cell size.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">p_hw</span> <span class="o">=</span> <span class="n">sections</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="w">
+</span><span class="n">extent</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">extent</span><span class="w">
+</span><span class="n">ref_section</span> <span class="o">=</span> <span class="n">fault_block</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="n">resolution</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span><span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="p">:</span><span class="p">]</span><span class="w">
+</span><span class="n">dx</span> <span class="o">=</span> <span class="p">(</span><span class="n">extent</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">extent</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span> <span class="o">/</span> <span class="n">resolution</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w">
+</span><span class="n">dz</span> <span class="o">=</span> <span class="p">(</span><span class="n">extent</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span> <span class="o">-</span> <span class="n">extent</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="p">)</span> <span class="o">/</span> <span class="n">resolution</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w">
+</span></pre></div></div>
+<p>The figure draws the probability with the fault trace of the reference model, the
+planned well, TD and the target top.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">im</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">p_hw</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">lower</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>               <span class="n">extent</span><span class="o">=</span><span class="p">[</span><span class="n">extent</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">extent</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">,</span> <span class="n">extent</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="p">,</span> <span class="n">extent</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>               <span class="n">aspect</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">equal</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">contour</span><span class="p">(</span><span class="n">extent</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">dx</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">dx</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">resolution</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>           <span class="n">extent</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span> <span class="o">+</span> <span class="n">dz</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">dz</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">resolution</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>           <span class="n">ref_section</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="p">[</span><span class="mf">0.5</span><span class="p">]</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">k</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">linewidths</span><span class="o">=</span><span class="mf">1.2</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="p">[</span><span class="mi">600</span><span class="p">,</span> <span class="mi">600</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="mi">1000</span><span class="p">,</span> <span class="n">TD</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">w-</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">2.5</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="p">[</span><span class="mi">600</span><span class="p">,</span> <span class="mi">600</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="mi">1000</span><span class="p">,</span> <span class="n">TD</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">r--</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Well W (to TD)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">outline</span> <span class="o">=</span> <span class="p">[</span><span class="n">pe</span><span class="o">.</span><span class="n">withStroke</span><span class="p">(</span><span class="n">linewidth</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">foreground</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">w</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">TD</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">r</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">path_effects</span><span class="o">=</span><span class="n">outline</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">TD</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">TARGET_TOP</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">m</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">path_effects</span><span class="o">=</span><span class="n">outline</span><span class="p">,</span><span class="w">
+</span>           <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Target top</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">P(hanging wall)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_g07_fault_crossing_probability_002.png" srcset="../../_images/sphx_glr_g07_fault_crossing_probability_002.png" alt="Probability of being in the hanging wall (black: reference fault)" class = "sphx-glr-single-img"/><p>The band between the 0 and 1 colours is the zone where the fault may be. The row of
+cells at TD gives its width, and the distance of well W from the reference trace.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">td_row</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">extent</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span> <span class="o">+</span> <span class="n">dz</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">dz</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">resolution</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="p">)</span> <span class="o">-</span> <span class="n">TD</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">x_cells</span> <span class="o">=</span> <span class="n">extent</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">dx</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">dx</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">resolution</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">band</span> <span class="o">=</span> <span class="n">x_cells</span><span class="p">[</span><span class="p">(</span><span class="n">p_hw</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="n">td_row</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.05</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">p_hw</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="n">td_row</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">0.95</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="n">ref_trace</span> <span class="o">=</span> <span class="n">x_cells</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">ref_section</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="n">td_row</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.5</span><span class="p">)</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">]</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">At TD, 0.05 &lt; P(hanging wall) &lt; 0.95 for </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">x = </span><span class="si">{</span><span class="n">band</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="p">)</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">band</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> m </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">(</span><span class="si">{</span><span class="n">band</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">band</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="p">)</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> m wide); </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">reference fault trace at x = </span><span class="si">{</span><span class="n">ref_trace</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> m</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>At TD, 0.05 &lt; P(hanging wall) &lt; 0.95 for x = 550 to 610 m (60 m wide); reference fault trace at x = 590 m
+</pre></div>
+</div>
+<p>The band is the range where the hanging-wall probability is between 5 % and 95 %. It
+is measured on cells 20 m wide, so its edges are only known to about one cell. Well W
+lies inside the band near TD, so the question is a fair one.</p>
+</section>
+<section id="the-crossing-depth-of-well-w">
+<h2>The crossing depth of well W<a class="headerlink" href="#the-crossing-depth-of-well-w" title="Link to this heading">#</a></h2>
+<p>From the 100 crossing depths we take the P10, P50 and P90 and the probability that the
+crossing is above TD, that is, at an elevation greater than TD, and above the top of
+the target. The standard error of each probability is that of a binomial proportion,
+sqrt(p(1 - p) / n); it measures the sampling noise of the estimate, not the error of
+the assumptions.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">cross_w</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">prob</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">threshold</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">values</span> <span class="o">&gt;</span> <span class="n">threshold</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">p</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">p</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">p</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="n">p_td</span><span class="p">,</span> <span class="n">se_td</span> <span class="o">=</span> <span class="n">prob</span><span class="p">(</span><span class="n">cross_w</span><span class="p">,</span> <span class="n">TD</span><span class="p">)</span><span class="w">
+</span><span class="n">p_tg</span><span class="p">,</span> <span class="n">se_tg</span> <span class="o">=</span> <span class="n">prob</span><span class="p">(</span><span class="n">cross_w</span><span class="p">,</span> <span class="n">TARGET_TOP</span><span class="p">)</span><span class="w">
+</span><span class="n">summary</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="w">
+</span>    <span class="p">{</span><span class="s2">&quot;</span><span class="s2">value</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">cross_w</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="w">
+</span>        <span class="n">p_td</span><span class="p">,</span> <span class="n">se_td</span><span class="p">,</span> <span class="n">p_tg</span><span class="p">,</span> <span class="n">se_tg</span><span class="p">]</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span>    <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">P10 crossing z (m)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">P50 crossing z (m)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">P90 crossing z (m)</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>           <span class="s2">&quot;</span><span class="s2">P(cross above TD)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">SE of P(above TD)</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>           <span class="s2">&quot;</span><span class="s2">P(cross above target top)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">SE of P(above target)</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">summary</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>P10 crossing z (m)</th>
+      <td>255.695</td>
+    </tr>
+    <tr>
+      <th>P50 crossing z (m)</th>
+      <td>316.004</td>
+    </tr>
+    <tr>
+      <th>P90 crossing z (m)</th>
+      <td>377.688</td>
+    </tr>
+    <tr>
+      <th>P(cross above TD)</th>
+      <td>0.260</td>
+    </tr>
+    <tr>
+      <th>SE of P(above TD)</th>
+      <td>0.044</td>
+    </tr>
+    <tr>
+      <th>P(cross above target top)</th>
+      <td>0.050</td>
+    </tr>
+    <tr>
+      <th>SE of P(above target)</th>
+      <td>0.022</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>P10 is the elevation that 10 % of the realisations fall below; 90 % of the crossings
+are higher. P90 is the reverse. This is the percentile convention of <code class="docutils literal notranslate"><span class="pre">np.percentile</span></code>,
+not the exceedance convention of reserves estimation, where P90 is the low case.
+A crossing at an elevation higher than TD (350 m) means the well leaves the hanging
+wall before TD.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">cross_w</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">ref_crossing</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">k</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Reference model</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">TD</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">r</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">TD</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">TARGET_TOP</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">m</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Target top</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Elevation where W crosses the fault (m)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Realisations</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">yaxis</span><span class="o">.</span><span class="n">set_major_locator</span><span class="p">(</span><span class="n">MaxNLocator</span><span class="p">(</span><span class="n">integer</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">P(cross above TD) = </span><span class="si">{</span><span class="n">p_td</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> +/- </span><span class="si">{</span><span class="n">se_td</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_g07_fault_crossing_probability_003.png" srcset="../../_images/sphx_glr_g07_fault_crossing_probability_003.png" alt="P(cross above TD) = 0.26 +/- 0.04" class = "sphx-glr-single-img"/></section>
+<section id="risk-against-distance-from-the-fault">
+<h2>Risk against distance from the fault<a class="headerlink" href="#risk-against-distance-from-the-fault" title="Link to this heading">#</a></h2>
+<p>The same 100 models also answer the planning question: how far east must the well be
+to keep the risk acceptably low? Each candidate well was evaluated in every
+realisation, so the risk curve costs no extra models. A 10 % threshold is an example,
+set by the project, not by GemPy.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">risk</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="n">prob</span><span class="p">(</span><span class="n">crossings</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span><span class="p">,</span> <span class="n">TD</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">wells_x</span><span class="p">)</span><span class="p">)</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">threshold</span> <span class="o">=</span> <span class="mf">0.10</span><span class="w">
+</span><span class="n">ok</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">risk</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span><span class="o">=</span> <span class="n">threshold</span><span class="p">)</span><span class="w">
+</span><span class="n">x_ok</span> <span class="o">=</span> <span class="n">wells_x</span><span class="p">[</span><span class="n">ok</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">]</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">ok</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span><span class="w">
+</span><span class="n">distance</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">&quot;</span><span class="w">
+</span><span class="k">if</span> <span class="n">x_ok</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span><span class="w">
+</span>    <span class="n">distance</span> <span class="o">=</span> <span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">That is </span><span class="si">{</span><span class="n">x_ok</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">ref_trace</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> m east of the reference fault </span><span class="s2">&quot;</span><span class="w">
+</span>                <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">trace at TD</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">First candidate well with risk &lt;= 10 %: </span><span class="si">{</span><span class="n">x_ok</span><span class="si">}</span><span class="si">{</span><span class="n">distance</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>First candidate well with risk &lt;= 10 %: 620.0
+That is 30 m east of the reference fault trace at TD
+</pre></div>
+</div>
+<p>The curve of this probability against well position, with its standard errors, shows
+how fast the risk falls off and how close the candidates are to the threshold.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">errorbar</span><span class="p">(</span><span class="n">wells_x</span><span class="p">,</span> <span class="n">risk</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">yerr</span><span class="o">=</span><span class="n">risk</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">o-</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">capsize</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">threshold</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">r</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">--</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">10 </span><span class="s2">%</span><span class="s2"> threshold</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mi">600</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">k</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Well W</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Well x (m)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">P(cross above TD)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Risk curve (bars: 1 standard error)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_g07_fault_crossing_probability_004.png" srcset="../../_images/sphx_glr_g07_fault_crossing_probability_004.png" alt="Risk curve (bars: 1 standard error)" class = "sphx-glr-single-img"/><p>The curve falls from near 1 for wells at x = 500 to 540 m to near 0 for wells east of
+about x = 660 m. The first well that stays at or below the threshold is the one
+printed above. Its estimate lies within about one standard error of the 10 % threshold,
+so 100 realisations cannot decide between it and the next candidate. A margin, or more
+realisations, is needed before choosing between them.</p>
+</section>
+<section id="how-many-realisations">
+<h2>How many realisations<a class="headerlink" href="#how-many-realisations" title="Link to this heading">#</a></h2>
+<p>The probability from the first 50 realisations is compared with the one from all 100.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">p50</span><span class="p">,</span> <span class="n">se50</span> <span class="o">=</span> <span class="n">prob</span><span class="p">(</span><span class="n">cross_w</span><span class="p">[</span><span class="p">:</span><span class="mi">50</span><span class="p">]</span><span class="p">,</span> <span class="n">TD</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="w">
+</span>    <span class="p">{</span><span class="s2">&quot;</span><span class="s2">P(cross above TD)</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">p50</span><span class="p">,</span> <span class="n">p_td</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">standard error</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">se50</span><span class="p">,</span> <span class="n">se_td</span><span class="p">]</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span>    <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">first 50</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">all 100</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>P(cross above TD)</th>
+      <th>standard error</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>first 50</th>
+      <td>0.32</td>
+      <td>0.066</td>
+    </tr>
+    <tr>
+      <th>all 100</th>
+      <td>0.26</td>
+      <td>0.044</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The two estimates agree within about one standard error, and they share 50
+realisations, so this is a weak check; 100 realisations are enough for this page and a
+report would use more. The result also depends on how the errors are
+shared among the picks, not only on how large they are. Independent errors of 30 m on
+picks that are only 50 m apart horizontally and 100 m apart vertically can tilt and bend
+the fault below the picks, which can change the spread of the crossing depth.
+Choose the error model from how the picks were made, and report which one was used.</p>
+</section>
+<section id="limits">
+<h2>Limits<a class="headerlink" href="#limits" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>The fault is treated as one infinite, nearly planar surface.
+The docstring of <code class="docutils literal notranslate"><span class="pre">gp.prepare_field_evaluator</span></code> limits it to independent infinite
+faults without micro corrections; a fault that cuts another fault is rejected.</p></li>
+<li><p>Only the X coordinate of the six fault picks is uncertain. The layer picks and the
+fault orientation measurement are fixed; the fault dip changes only through the pick
+errors.</p></li>
+<li><p>The probabilities are as good as the standard deviations assumed. Replace the 30 m
+and 10 m with values from your own mapping accuracy.</p></li>
+<li><p>The crossing is that of a straight vertical well; for a deviated path see
+<a class="reference internal" href="e05_plan_a_deviated_well.html#sphx-glr-how-to-questions-e05-plan-a-deviated-well-py"><span class="std std-ref">Plan a Well: Predicted Log and Depth to the Target</span></a>.</p></li>
+</ul>
+<p>Related pages: <a class="reference internal" href="../../tutorials/c_advanced/g07_field_queries.html#sphx-glr-tutorials-c-advanced-g07-field-queries-py"><span class="std std-ref">Querying Fields Without a New Solve</span></a> describes the
+field evaluator and <a class="reference internal" href="../../guides/glossary.html"><span class="doc">Glossary</span></a> defines the terms used here.</p>
+<p>For how a fault is built in the first place, see
+<a class="reference internal" href="../../tutorials/first_steps/e05_adding_a_fault.html#sphx-glr-tutorials-first-steps-e05-adding-a-fault-py"><span class="std std-ref">Adding a Fault</span></a>.</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 12.648 seconds)</p>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-how-to-questions-g07-fault-crossing-probability-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/2bdfccf8ced9dd0d3903705186cf873c/g07_fault_crossing_probability.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">g07_fault_crossing_probability.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/ce741345e1f035581421f398443cad37/g07_fault_crossing_probability.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">g07_fault_crossing_probability.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/365cad95893b4fa9271ed7f2ad7fdca2/g07_fault_crossing_probability.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">g07_fault_crossing_probability.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="f06_monte_carlo_uncertainty.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Uncertainty by Monte Carlo</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="h08_tunnel_alignment.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Ground Conditions Along a Tunnel Alignment</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-reference-model">The reference model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-fault-field-and-its-sign">The fault field and its sign</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-planned-well">The planned well</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-error-model">The error model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-the-fault-is-as-a-probability">Where the fault is, as a probability</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-crossing-depth-of-well-w">The crossing depth of well W</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#risk-against-distance-from-the-fault">Risk against distance from the fault</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-many-realisations">How many realisations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limits">Limits</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+
+  <div class="sphx-glr-sidebar-component">
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-python-sidebar" title="g07_fault_crossing_probability.py">
+          <a download href="../../_downloads/ce741345e1f035581421f398443cad37/g07_fault_crossing_probability.py">
+            <i class="fa-solid fa-download"></i>
+            Download source code
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-jupyter-sidebar" title="g07_fault_crossing_probability.ipynb">
+          <a download href="../../_downloads/2bdfccf8ced9dd0d3903705186cf873c/g07_fault_crossing_probability.ipynb">
+            <i class="fa-solid fa-download"></i>
+            Download Jupyter notebook
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-zip-sidebar" title="g07_fault_crossing_probability.zip">
+          <a download href="../../_downloads/365cad95893b4fa9271ed7f2ad7fdca2/g07_fault_crossing_probability.zip">
+            <i class="fa-solid fa-download"></i>
+            Download zipped
+          </a>
+        </div>
+      
+    
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2017-2026, Gempy Developers.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

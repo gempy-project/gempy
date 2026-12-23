@@ -1852,7 +1852,7 @@ The rest of ``ReportPaths``, and what the report folder holds:
         </tr>
         <tr>
           <th>folder</th>
-          <td>/opt/buildAgent/temp/buildTmp/resource_report_wf7_dt4u/report</td>
+          <td>/opt/buildAgent/temp/buildTmp/resource_report_g32w4gv5/report</td>
         </tr>
         <tr>
           <th>folder holds</th>
@@ -2389,7 +2389,7 @@ One row per package:
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 5.872 seconds)
+   **Total running time of the script:** (0 minutes 5.718 seconds)
 
 
 .. _sphx_glr_download_tutorials_g_resource_estimation_q17_resource_report.py:

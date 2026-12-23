@@ -1,0 +1,148 @@
+
+
+.. _sphx_glr_how_to_outputs:
+
+Maps, figures and hand-off
+--------------------------
+
+Getting results out of a model in the form other people and other software need: report
+figures, structure-contour and isopach GeoTIFFs, depth slices and fences, volumes per fault
+block, files for other software, and property models for simulators.
+
+.. container:: gp-section-meta
+
+   **Needs:** core GemPy and, depending on the page, ``scipy``, ``rasterio``, ``pyvista``,
+   ``pooch``, ``geopandas`` and ``shapely``. ``torch`` is optional: the GeoTIFF page uses
+   a GPU when one is available. Each page lists its own in a **Requirements** box.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A labelled cross-section and geological map with legend, scale bar, vertical exaggeration and print export">
+
+.. only:: html
+
+  .. image:: /how_to/outputs/images/thumb/sphx_glr_a01_report_figures_thumb.png
+    :alt:
+
+  :doc:`/how_to/outputs/a01_report_figures`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Report-Quality Figures: Section and Map</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Turning a computed model into the horizon maps a GIS expects: elevation, depth and thickness">
+
+.. only:: html
+
+  .. image:: /how_to/outputs/images/thumb/sphx_glr_b02_structure_contour_maps_thumb.png
+    :alt:
+
+  :doc:`/how_to/outputs/b02_structure_contour_maps`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Structure-Contour, Depth and Isopach Maps as GeoTIFF</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Map views at fixed elevations and one connected section along a bent line, for a report">
+
+.. only:: html
+
+  .. image:: /how_to/outputs/images/thumb/sphx_glr_c03_depth_slices_and_fences_thumb.png
+    :alt:
+
+  :doc:`/how_to/outputs/c03_depth_slices_and_fences`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Depth Slices and Fence Diagrams</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Report rock volumes split by fault compartment and limited to below the ground">
+
+.. only:: html
+
+  .. image:: /how_to/outputs/images/thumb/sphx_glr_d04_volumes_per_fault_block_thumb.png
+    :alt:
+
+  :doc:`/how_to/outputs/d04_volumes_per_fault_block`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Volumes per Unit and Fault Block</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Write the surfaces and the block model of a GemPy model to files that GIS, CAD, mine planning software and simulators can open.">
+
+.. only:: html
+
+  .. image:: /how_to/outputs/images/thumb/sphx_glr_e05_export_formats_thumb.png
+    :alt:
+
+  :doc:`/how_to/outputs/e05_export_formats`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Exporting to Other Software</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Give every unit a conductivity and a heat production, check the numbers with a 1D geotherm, and write the property model for MOOSE and for any VTK reader.">
+
+.. only:: html
+
+  .. image:: /how_to/outputs/images/thumb/sphx_glr_f06_thermal_properties_thumb.png
+    :alt:
+
+  :doc:`/how_to/outputs/f06_thermal_properties`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Thermal Properties per Unit and Export to a Heat-Flow Simulator</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /how_to/outputs/a01_report_figures
+   /how_to/outputs/b02_structure_contour_maps
+   /how_to/outputs/c03_depth_slices_and_fences
+   /how_to/outputs/d04_volumes_per_fault_block
+   /how_to/outputs/e05_export_formats
+   /how_to/outputs/f06_thermal_properties
+

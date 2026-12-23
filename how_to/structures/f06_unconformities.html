@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Several Unconformities in One Model &#8212; GemPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../_static/styles/theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=241c9195" />
+  
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=bbd35c604f57c52de8e4"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4">
+
+    <script src="../../_static/documentation_options.js?v=a1254998"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'how_to/structures/f06_unconformities';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/gempy.js?v=f15e78af"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Fault Throw" href="g07_fault_throw.html" />
+    <link rel="prev" title="Salt Domes and Diapirs" href="e05_salt_diapirs.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.2.0a1.dev11+g9c0f4e665.d20261026" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../_static/gempy.png" class="logo__image only-light" alt="GemPy - Home"/>
+    <img src="../../_static/gempy_dark.png" class="logo__image only-dark pst-js-only" alt="GemPy - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../data/index.html">Getting your data in</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../data/a01_field_map.html">From a Field Map: Contacts and Strike/Dip</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/b02_gis_layers_to_gempy.html">From GIS Layers to GemPy: A Geological Map, Field Measurements and a DEM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/c03_map_contacts_on_a_dem.html">Map Contacts on a Real DEM: The Turner Syncline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/d04_compass_readings.html">Compass Readings to Orientations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/e05_check_data_before_computing.html">Check Your Data Before You Compute</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/f06_cross_sections_to_3d.html">Digitised Cross-Sections to 3D Points</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/g07_boreholes_with_pandas.html">Boreholes to a Model with pandas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/h08_formation_tops.html">Formation Tops from Wells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/i09_deviated_drillholes.html">Deviated Drillholes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/j10_horizons_from_other_software.html">Horizons from Other Software</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Modelling geological structures</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="a01_folds.html">Folds: From an Outcrop to an Overturned Limb</a></li>
+<li class="toctree-l2"><a class="reference internal" href="b02_units_that_stop.html">Units That Stop: Pinch-Outs, Channels, Lenses and Empty Space</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c03_intrusions.html">Intrusions and Top Surfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="d04_dykes_sills_veins.html">Dykes, Sills and Veins: Thin Bodies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="e05_salt_diapirs.html">Salt Domes and Diapirs</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Several Unconformities in One Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="g07_fault_throw.html">Fault Throw</a></li>
+<li class="toctree-l2"><a class="reference internal" href="h08_fault_networks.html">Fault Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="i09_thrusts.html">Thrusts and Repeated Stratigraphy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j10_units_that_change_thickness.html">Units That Change Thickness</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../questions/index.html">Testing a model and asking it questions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../questions/a01_model_vs_geological_map.html">Check the Model Against the Geological Map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/b02_cross_validation_boreholes.html">Cross-Validation with Boreholes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/c03_new_borehole_update.html">A New Borehole Arrives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/d04_gravity_profile.html">Testing an Interpretation Against a Gravity Profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/e05_plan_a_deviated_well.html">Plan a Well: Predicted Log and Depth to the Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/f06_monte_carlo_uncertainty.html">Uncertainty by Monte Carlo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/g07_fault_crossing_probability.html">Will the Well Cross the Fault?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/h08_tunnel_alignment.html">Ground Conditions Along a Tunnel Alignment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/i09_co2_closure_and_spill_point.html">CO2 Storage Screening: Closure and Spill Point</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../outputs/index.html">Maps, figures and hand-off</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/a01_report_figures.html">Report-Quality Figures: Section and Map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/b02_structure_contour_maps.html">Structure-Contour, Depth and Isopach Maps as GeoTIFF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/c03_depth_slices_and_fences.html">Depth Slices and Fence Diagrams</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/d04_volumes_per_fault_block.html">Volumes per Unit and Fault Block</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/e05_export_formats.html">Exporting to Other Software</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/f06_thermal_properties.html">Thermal Properties per Unit and Export to a Heat-Flow Simulator</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">How-to guides</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Modelling geological structures</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Several Unconformities in One Model</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-how-to-structures-f06-unconformities-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="several-unconformities-in-one-model">
+<span id="sphx-glr-how-to-structures-f06-unconformities-py"></span><h1>Several Unconformities in One Model<a class="headerlink" href="#several-unconformities-in-one-model" title="Link to this heading">#</a></h1>
+<p>How to turn a written geological history into five structural groups, and which relations keep the cover unfaulted</p>
+<p>A basin or regional model often has more than one gap in the rock record. Tilted strata are
+intruded by a granite, a fault offsets both, the whole is eroded flat and covered, and a
+second, smaller erosion surface lies inside the cover. Geologists give these surfaces
+different names, but GemPy does not: every one of them is an <code class="docutils literal notranslate"><span class="pre">ERODE</span></code> or <code class="docutils literal notranslate"><span class="pre">ONLAP</span></code>
+boundary between two structural groups. This page builds such a model from a written
+history, sets the fault relations so that the cover is <em>not</em> offset, and shows where
+each kind of unconformity appears in the result.</p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm gp-requirements docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Requirements</div>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-success sd-bg-text-success">stable</span>
+<span class="sd-sphinx-override sd-badge sd-outline-secondary sd-text-secondary">runs in about 1 min on a CPU, faster on a GPU</span>
+<span class="sd-sphinx-override sd-badge sd-outline-secondary sd-text-secondary">maintained in core GemPy</span></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>gempy<span class="w"> </span>gempy_viewer<span class="w"> </span>matplotlib<span class="w"> </span>pandas
+</pre></div>
+</div>
+<p class="sd-card-text"><strong>Beyond core GemPy:</strong> <code class="docutils literal notranslate"><span class="pre">gempy_viewer</span></code> (2D sections and maps), <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>
+(the event timeline and the side-by-side panels), <code class="docutils literal notranslate"><span class="pre">pandas</span></code> (tables)</p>
+</div>
+</div>
+<div class="tip admonition">
+<p class="admonition-title">Before this page</p>
+<p><a class="reference internal" href="../../tutorials/first_steps/d04_how_groups_meet.html#sphx-glr-tutorials-first-steps-d04-how-groups-meet-py"><span class="std std-ref">How Groups Meet: Erode, Onlap and Basement</span></a> explains <code class="docutils literal notranslate"><span class="pre">ERODE</span></code> and
+<code class="docutils literal notranslate"><span class="pre">ONLAP</span></code>, and <a class="reference internal" href="../../tutorials/first_steps/f06_several_faults.html#sphx-glr-tutorials-first-steps-f06-several-faults-py"><span class="std std-ref">Several Faults: Which Cuts Which</span></a> explains the
+fault relation matrix. The relations are summarised in
+<a class="reference internal" href="../../guides/geological_relations.html"><span class="doc">Geological relations reference</span></a>. Terms are collected in <a class="reference internal" href="../../guides/glossary.html"><span class="doc">Glossary</span></a>.
+The simplest case, one erosion surface, is in
+<a class="reference internal" href="../../examples/geometries/f06_unconformity.html#sphx-glr-examples-geometries-f06-unconformity-py"><span class="std std-ref">Model 6 - Unconformity</span></a>.</p>
+</div>
+<section id="from-the-history-to-the-groups">
+<h2>From the history to the groups<a class="headerlink" href="#from-the-history-to-the-groups" title="Link to this heading">#</a></h2>
+<p>Start from what happened, oldest first. The model of this page has this history:</p>
+<ol class="arabic simple">
+<li><p>Strata are deposited and tilted 20 degrees to the east.</p></li>
+<li><p>A granite intrudes them. Only its roof is modelled.</p></li>
+<li><p>A normal fault dipping east drops the east side by 120 m. It offsets the strata and
+the granite.</p></li>
+<li><p>Erosion planes everything flat, at about 700 m. The new surface cuts the tilted strata
+at an angle, cuts the granite, and cuts off the top of the fault. Sediment (the <em>lower
+cover</em>) is deposited on it. The fault does not offset this cover.</p></li>
+<li><p>A second, short erosion cuts shallow channels into the lower cover. The <em>upper cover</em>
+is deposited on that surface, parallel to the lower cover.</p></li>
+</ol>
+<p>A <em>structural group</em> holds the units that share one interpolated scalar field, and the
+first group in the list is the youngest. So the list is the history read backwards:
+<code class="docutils literal notranslate"><span class="pre">cover_upper</span></code>, <code class="docutils literal notranslate"><span class="pre">cover_lower</span></code>, <code class="docutils literal notranslate"><span class="pre">fault</span></code>, <code class="docutils literal notranslate"><span class="pre">granite</span></code>, <code class="docutils literal notranslate"><span class="pre">tilted_strata</span></code>. The relation
+of a group says how it meets the groups older than itself.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 30.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name in geology</p></th>
+<th class="head"><p>Where on this page</p></th>
+<th class="head"><p>In GemPy</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Angular unconformity</p></td>
+<td><p>base of <code class="docutils literal notranslate"><span class="pre">cover_lower</span></code> over the tilted strata</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cover_lower</span></code> is an <code class="docutils literal notranslate"><span class="pre">ERODE</span></code> group</p></td>
+</tr>
+<tr class="row-odd"><td><p>Nonconformity</p></td>
+<td><p>base of <code class="docutils literal notranslate"><span class="pre">cover_lower</span></code> over the granite</p></td>
+<td><p>the same surface, the same <code class="docutils literal notranslate"><span class="pre">ERODE</span></code> group</p></td>
+</tr>
+<tr class="row-even"><td><p>Disconformity</p></td>
+<td><p>base of <code class="docutils literal notranslate"><span class="pre">cover_upper</span></code> over <code class="docutils literal notranslate"><span class="pre">cover_lower</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cover_upper</span></code> is an <code class="docutils literal notranslate"><span class="pre">ERODE</span></code> group of its own</p></td>
+</tr>
+<tr class="row-odd"><td><p>Fault sealed by the cover</p></td>
+<td><p>the fault ends at the base of <code class="docutils literal notranslate"><span class="pre">cover_lower</span></code></p></td>
+<td><p>both cover groups are listed before the fault, and the fault relations have
+<code class="docutils literal notranslate"><span class="pre">False</span></code> for them</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="the-data">
+<h2>The data<a class="headerlink" href="#the-data" title="Link to this heading">#</a></h2>
+<p>The data are synthetic and are written by the hidden cell below into a temporary folder
+(the page does not write into the source tree). Two CSV files are written, in the way
+field data usually come: <code class="docutils literal notranslate"><span class="pre">contacts.csv</span></code> with <code class="docutils literal notranslate"><span class="pre">X,</span> <span class="pre">Y,</span> <span class="pre">Z,</span> <span class="pre">formation</span></code> (surface points) and
+<code class="docutils literal notranslate"><span class="pre">dips.csv</span></code> with <code class="docutils literal notranslate"><span class="pre">X,</span> <span class="pre">Y,</span> <span class="pre">Z,</span> <span class="pre">azimuth,</span> <span class="pre">dip,</span> <span class="pre">polarity,</span> <span class="pre">formation</span></code> (orientations). The model
+is 2000 m long (x, east), 1000 m wide (y, north) and 1000 m high.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">strata_1</span></code> to <code class="docutils literal notranslate"><span class="pre">strata_3</span></code> are three surfaces dipping 20 degrees east. Their points
+lie only where the rock exists today: outside the granite, below the erosion surface,
+on both sides of the fault.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">granite</span></code> has points on its roof, a dome with its crest at x = 600 m and 850 m
+high. Real data would give the roof only below the erosion surface (about 700 m),
+for example from drillholes. The granite points and orientations above 700 m are
+<strong>synthetic and stand for a reconstruction of the eroded crest</strong>, not observations;
+GemPy needs the dome to extend above 700 m so that the erosion surface cuts it.
+Its orientations have polarity <code class="docutils literal notranslate"><span class="pre">-1</span></code> because the points are on the top of the
+body (see <a class="reference internal" href="c03_intrusions.html#sphx-glr-how-to-structures-c03-intrusions-py"><span class="std std-ref">Intrusions and Top Surfaces</span></a>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fault</span></code> is a N-S plane dipping 60 degrees east, through x = 1300 m at z = 500 m, with
+a vertical throw of 120 m, down to the east.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cover_lower</span></code> has its base near 700 m with about 20 m of relief, and
+<code class="docutils literal notranslate"><span class="pre">cover_upper</span></code> has its base near 850 m, with two shallow channels 25 m deep.</p></li>
+</ul>
+<p>The data are on five lines of constant y (100 to 900 m).</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">gempy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gp</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">gempy_viewer</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gpv</span><span class="w">
+</span><span class="w">
+</span><span class="n">contacts_table</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">DATA_DIR</span> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">contacts.csv</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">dips_table</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">DATA_DIR</span> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">dips.csv</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="n">contacts_table</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">formation</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">dips_table</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>formation
+cover_lower    50
+cover_upper    95
+fault          20
+granite        50
+strata_1       40
+strata_2       30
+strata_3       14
+</pre></div>
+</div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>X</th>
+      <th>Y</th>
+      <th>Z</th>
+      <th>azimuth</th>
+      <th>dip</th>
+      <th>polarity</th>
+      <th>formation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1050.0</td>
+      <td>500.0</td>
+      <td>577.831</td>
+      <td>90.0</td>
+      <td>20.0</td>
+      <td>1</td>
+      <td>strata_1</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>1800.0</td>
+      <td>500.0</td>
+      <td>184.854</td>
+      <td>90.0</td>
+      <td>20.0</td>
+      <td>1</td>
+      <td>strata_1</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>1050.0</td>
+      <td>500.0</td>
+      <td>477.831</td>
+      <td>90.0</td>
+      <td>20.0</td>
+      <td>1</td>
+      <td>strata_2</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>600.0</td>
+      <td>500.0</td>
+      <td>850.000</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>-1</td>
+      <td>granite</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /></section>
+<section id="loading-the-files-and-making-the-groups">
+<h2>Loading the files and making the groups<a class="headerlink" href="#loading-the-files-and-making-the-groups" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ImporterHelper</span></code> reads the two files. The importer puts every surface into one group
+called <code class="docutils literal notranslate"><span class="pre">default_formation</span></code>. <code class="docutils literal notranslate"><span class="pre">gp.map_stack_to_surfaces</span></code> (<em>stack</em> is an
+older name for a group) then splits them into the five groups of the history, listed
+youngest first (inside a group, too, the first entry is the youngest). Every group made
+this way starts as <code class="docutils literal notranslate"><span class="pre">ERODE</span></code>. The function below builds the model.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">EXTENT</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2000</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1000</span><span class="p">]</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy_engine-core-data-stack_relation_type sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StackRelationType.html#gempy.core.data.StackRelationType" title="gempy_engine.core.data.stack_relation_type.StackRelationType"><span class="n">ERODE</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-gempy_engine-core-data-stack_relation_type sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StackRelationType.html#gempy.core.data.StackRelationType" title="gempy_engine.core.data.stack_relation_type.StackRelationType"><span class="n">ONLAP</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy_engine-core-data-stack_relation_type sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StackRelationType.html#gempy.core.data.StackRelationType" title="gempy_engine.core.data.stack_relation_type.StackRelationType"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">StackRelationType</span><span class="o">.</span><span class="n">ERODE</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-gempy_engine-core-data-stack_relation_type sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StackRelationType.html#gempy.core.data.StackRelationType" title="gempy_engine.core.data.stack_relation_type.StackRelationType"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">StackRelationType</span><span class="o">.</span><span class="n">ONLAP</span></a><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">load_model</span><span class="p">(</span><span class="n">resolution</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;A model with the data of the two files, all in one group.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="k">return</span> <a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.create_geomodel.html#gempy.create_geomodel" title="gempy.create_geomodel"><span class="n">gp</span><span class="o">.</span><span class="n">create_geomodel</span></a><span class="p">(</span><span class="w">
+</span>        <span class="n">project_name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">unconformities</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="n">extent</span><span class="o">=</span><span class="n">EXTENT</span><span class="p">,</span><span class="w">
+</span>        <span class="n">resolution</span><span class="o">=</span><span class="n">resolution</span><span class="p">,</span><span class="w">
+</span>        <span class="n">importer_helper</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class reference internal" href="../../Helper%20Classes/gempy.core.data.ImporterHelper.html#gempy.core.data.ImporterHelper" title="gempy.core.data.ImporterHelper"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">ImporterHelper</span></a><span class="p">(</span><span class="w">
+</span>            <span class="n">path_to_surface_points</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">DATA_DIR</span> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">contacts.csv</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>            <span class="n">path_to_orientations</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">DATA_DIR</span> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">dips.csv</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p><code class="docutils literal notranslate"><span class="pre">build</span></code> then does the grouping and marks the fault.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">resolution</span><span class="o">=</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;The model of this page, with the fault relations of the next section.&quot;&quot;&quot;</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a> <span class="o">=</span> <span class="n">load_model</span><span class="p">(</span><span class="n">resolution</span><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.map_stack_to_surfaces.html#gempy.map_stack_to_surfaces" title="gempy.map_stack_to_surfaces"><span class="n">gp</span><span class="o">.</span><span class="n">map_stack_to_surfaces</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="p">{</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">cover_upper</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">cover_upper</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">cover_lower</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">cover_lower</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">fault</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">fault</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">granite</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">granite</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">tilted_strata</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">strata_1</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">strata_2</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">strata_3</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="p">}</span><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.set_is_fault.html#gempy.set_is_fault" title="gempy.set_is_fault"><span class="n">gp</span><span class="o">.</span><span class="n">set_is_fault</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">fault</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="w">
+</span></pre></div></div>
+<p>The model used from here on. The table lists its groups, youngest first, with their
+relation and surfaces.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a> <span class="o">=</span> <span class="n">build</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="w">
+</span>    <span class="p">[</span><span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">group</span><span class="o">.</span><span class="n">structural_relation</span><span class="o">.</span><span class="n">name</span><span class="p">,</span><span class="w">
+</span>      <span class="p">[</span><span class="n">element</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">group</span><span class="o">.</span><span class="n">elements</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>     <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="o">.</span><span class="n">structural_frame</span><span class="o">.</span><span class="n">structural_groups</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">group</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">relation</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">surfaces</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>group</th>
+      <th>relation</th>
+      <th>surfaces</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>cover_upper</td>
+      <td>ERODE</td>
+      <td>[cover_upper]</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>cover_lower</td>
+      <td>ERODE</td>
+      <td>[cover_lower]</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>fault</td>
+      <td>FAULT</td>
+      <td>[fault]</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>granite</td>
+      <td>ERODE</td>
+      <td>[granite]</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>tilted_strata</td>
+      <td>ERODE</td>
+      <td>[strata_1, strata_2, strata_3]</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p><code class="docutils literal notranslate"><span class="pre">gp.set_is_fault</span></code> changed the relation of <code class="docutils literal notranslate"><span class="pre">fault</span></code> to <code class="docutils literal notranslate"><span class="pre">FAULT</span></code>. The oldest group,
+<code class="docutils literal notranslate"><span class="pre">tilted_strata</span></code>, is always treated as the <code class="docutils literal notranslate"><span class="pre">BASEMENT</span></code>: GemPy replaces its relation
+when it builds the engine input, so the <code class="docutils literal notranslate"><span class="pre">ERODE</span></code> shown above does not matter.</p>
+</section>
+<section id="which-groups-the-fault-offsets">
+<h2>Which groups the fault offsets<a class="headerlink" href="#which-groups-the-fault-offsets" title="Link to this heading">#</a></h2>
+<p>A fault offsets only groups that are older than itself, which are the groups <em>after</em> it
+in the list. The two cover groups are before the fault, so it cannot offset them. That
+is what makes the fault buried. The fault must offset <code class="docutils literal notranslate"><span class="pre">granite</span></code> and
+<code class="docutils literal notranslate"><span class="pre">tilted_strata</span></code>. The relations of a model are one square matrix of booleans, in group
+order: row <em>i</em>, column <em>j</em> is <code class="docutils literal notranslate"><span class="pre">True</span></code> when the fault in group <em>i</em> offsets group <em>j</em>.
+The matrix is set as a whole. (The default of <code class="docutils literal notranslate"><span class="pre">set_is_fault</span></code> would give the same
+answer here, but a model with several faults needs the matrix written out, as in
+<a class="reference internal" href="../../tutorials/first_steps/f06_several_faults.html#sphx-glr-tutorials-first-steps-f06-several-faults-py"><span class="std std-ref">Several Faults: Which Cuts Which</span></a>.)</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">group</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="o">.</span><span class="n">structural_frame</span><span class="o">.</span><span class="n">structural_groups</span><span class="p">]</span><span class="w">
+</span><span class="n">relations</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span><span class="w">
+</span><span class="n">relations</span><span class="p">[</span><span class="n">names</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">fault</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="n">names</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">granite</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span><span class="w">
+</span><span class="n">relations</span><span class="p">[</span><span class="n">names</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">fault</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="n">names</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">tilted_strata</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-property reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame.fault_relations" title="gempy.core.data.StructuralFrame.fault_relations"><span class="n">model</span><span class="o">.</span><span class="n">structural_frame</span><span class="o">.</span><span class="n">fault_relations</span></a> <span class="o">=</span> <span class="n">relations</span><span class="w">
+</span><span class="w">
+</span><span class="n">matrix</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">relations</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">names</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">names</span><span class="p">)</span><span class="w">
+</span><span class="n">matrix</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">cuts (row)  /  is cut (column)</span><span class="s2">&quot;</span><span class="w">
+</span><span class="n">matrix</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>cover_upper</th>
+      <th>cover_lower</th>
+      <th>fault</th>
+      <th>granite</th>
+      <th>tilted_strata</th>
+    </tr>
+    <tr>
+      <th>cuts (row)  /  is cut (column)</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>cover_upper</th>
+      <td>False</td>
+      <td>False</td>
+      <td>False</td>
+      <td>False</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>cover_lower</th>
+      <td>False</td>
+      <td>False</td>
+      <td>False</td>
+      <td>False</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>fault</th>
+      <td>False</td>
+      <td>False</td>
+      <td>False</td>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>granite</th>
+      <td>False</td>
+      <td>False</td>
+      <td>False</td>
+      <td>False</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>tilted_strata</th>
+      <td>False</td>
+      <td>False</td>
+      <td>False</td>
+      <td>False</td>
+      <td>False</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>Only the row <code class="docutils literal notranslate"><span class="pre">fault</span></code> has entries. The row of a group that is not a fault is ignored.
+There is no <code class="docutils literal notranslate"><span class="pre">True</span></code> in the <code class="docutils literal notranslate"><span class="pre">cover_upper</span></code> or <code class="docutils literal notranslate"><span class="pre">cover_lower</span></code> columns, so the covers
+pass over the fault without a step.</p>
+</section>
+<section id="data-on-both-sides-of-the-fault">
+<h2>Data on both sides of the fault<a class="headerlink" href="#data-on-both-sides-of-the-fault" title="Link to this heading">#</a></h2>
+<p>For a group to be offset, it needs surface points on both sides of the fault. If all the
+points of a group lie on one side, GemPy drops the relation for that group and warns
+(<code class="docutils literal notranslate"><span class="pre">fault_one_sided</span></code>): the group is then not offset. The table counts the points of the
+two offset groups on each side of the fault plane.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">FAULT_DIP</span> <span class="o">=</span> <span class="mf">60.0</span>  <span class="c1"># degrees, dip of the fault plane to the east</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">fault_x</span><span class="p">(</span><span class="n">z</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;x of the fault plane at z (it dips east, through x = 1300 m at z = 500 m).&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="k">return</span> <span class="mf">1300.0</span> <span class="o">+</span> <span class="p">(</span><span class="mf">500.0</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">z</span><span class="p">)</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">tan</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">FAULT_DIP</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># with real data, the side of each point comes from the fault plane you interpreted</span><span class="w">
+</span><span class="n">points</span> <span class="o">=</span> <span class="n">contacts_table</span><span class="p">[</span><span class="n">contacts_table</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">formation</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">&quot;</span><span class="s2">fault</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">east</span> <span class="o">=</span> <span class="n">points</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">X</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">fault_x</span><span class="p">(</span><span class="n">points</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">points</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">group</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">points</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">formation</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;</span><span class="s2">granite</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">granite</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">tilted_strata</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">points</span> <span class="o">=</span> <span class="n">points</span><span class="p">[</span><span class="n">points</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">formation</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="w">
+</span>    <span class="p">[</span><span class="s2">&quot;</span><span class="s2">granite</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">strata_1</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">strata_2</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">strata_3</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">crosstab</span><span class="p">(</span><span class="n">points</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">group</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>            <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">east</span><span class="p">[</span><span class="n">points</span><span class="o">.</span><span class="n">index</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">east of fault</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">west of fault</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>col_0</th>
+      <th>east of fault</th>
+      <th>west of fault</th>
+    </tr>
+    <tr>
+      <th>group</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>granite</th>
+      <td>15</td>
+      <td>35</td>
+    </tr>
+    <tr>
+      <th>tilted_strata</th>
+      <td>30</td>
+      <td>54</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>Both groups have points on both sides, so both are offset across the fault, by the 120
+m step that their data show. GemPy does not take a throw as input. The surfaces of
+<code class="docutils literal notranslate"><span class="pre">tilted_strata</span></code> share one scalar field, so what counts is the group.</p>
+</section>
+<section id="computing-the-model">
+<h2>Computing the model<a class="headerlink" href="#computing-the-model" title="Link to this heading">#</a></h2>
+<p>The model has five groups and 288 000 cells (17 m by 42 m by 10 m). The whole page
+takes about 1 min on a CPU, and less on a GPU. The cell below uses a GPU when PyTorch
+finds one and the CPU otherwise.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">try</span><span class="p">:</span><span class="w">
+</span>    <span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  <span class="c1"># optional: only used to find a GPU</span><span class="w">
+</span>    <span class="n">use_gpu</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span><span class="w">
+</span>    <span class="n">use_gpu</span> <span class="o">=</span> <span class="kc">False</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">engine_config</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">GemPyEngineConfig</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">backend</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy_engine-config sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.AvailableBackends.html#gempy.core.data.AvailableBackends" title="gempy_engine.config.AvailableBackends"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">AvailableBackends</span><span class="o">.</span><span class="n">PYTORCH</span></a> <span class="k">if</span> <span class="n">use_gpu</span><span class="w">
+</span>    <span class="k">else</span> <a class="sphx-glr-backref-module-gempy_engine-config sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.AvailableBackends.html#gempy.core.data.AvailableBackends" title="gempy_engine.config.AvailableBackends"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">AvailableBackends</span><span class="o">.</span><span class="n">numpy</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">use_gpu</span><span class="o">=</span><span class="n">use_gpu</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">float64</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Engine:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">PyTorch on the GPU</span><span class="s2">&quot;</span> <span class="k">if</span> <span class="n">use_gpu</span> <span class="k">else</span> <span class="s2">&quot;</span><span class="s2">NumPy on the CPU</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">engine_config</span></a><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">engine_config</span></a><span class="p">)</span><span class="w">
+</span><span class="p">[</span><span class="n">u</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-property reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame.structural_elements" title="gempy.core.data.StructuralFrame.structural_elements"><span class="n">model</span><span class="o">.</span><span class="n">structural_frame</span><span class="o">.</span><span class="n">structural_elements</span></a><span class="p">]</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Engine: PyTorch on the GPU
+
+['cover_upper', 'cover_lower', 'fault', 'granite', 'strata_1', 'strata_2', 'strata_3', 'basement']
+</pre></div>
+</div>
+</section>
+<section id="the-east-west-section">
+<h2>The east-west section<a class="headerlink" href="#the-east-west-section" title="Link to this heading">#</a></h2>
+<p>The section at y = 500 m runs across everything: the basement at the left edge,
+the granite dome at x = 600 m, the tilted strata east of it, the fault at x = 1300 m, and
+the two covers on top. Boundary
+lines are switched off (<code class="docutils literal notranslate"><span class="pre">show_boundaries=False</span></code>). The viewer draws the fault plane
+through the whole model, including the covers it does not offset, which would suggest a
+step that is not in the colours. Read the units from the colours.</p>
+<p>Look at the base of <code class="docutils literal notranslate"><span class="pre">cover_lower</span></code>, the flat surface near 700 m:</p>
+<ul class="simple">
+<li><p>Where it is over the tilted strata, the strata end against it at an angle. That is
+the angular unconformity.</p></li>
+<li><p>Where it is over the granite, the granite ends against the same surface. That is the
+nonconformity.</p></li>
+<li><p>The fault stops at that surface. Below it, the strata and the granite step down to the
+east by 120 m. Above it, <code class="docutils literal notranslate"><span class="pre">cover_lower</span></code> and <code class="docutils literal notranslate"><span class="pre">cover_upper</span></code> are continuous.</p></li>
+</ul>
+<p>The base of <code class="docutils literal notranslate"><span class="pre">cover_upper</span></code> is a nearly flat surface parallel to <code class="docutils literal notranslate"><span class="pre">cover_lower</span></code>, with
+two shallow channels (25 m deep, at x = 700 m and x = 1500 m) that are only 2 to 3 grid
+cells deep at this resolution and are faint in the section: the disconformity.</p>
+<p>The light purple (lilac) unit at the left edge is <code class="docutils literal notranslate"><span class="pre">basement</span></code>: the rock below <code class="docutils literal notranslate"><span class="pre">strata_3</span></code>, which
+GemPy adds below the last surface of the last group.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">500.0</span><span class="p">,</span> <span class="n">show_boundaries</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_f06_unconformities_001.png" srcset="../../_images/sphx_glr_f06_unconformities_001.png" alt="Cell Number: 12 Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f4c9908d0&gt;
+</pre></div>
+</div>
+</section>
+<section id="the-map-below-the-cover">
+<h2>The map below the cover<a class="headerlink" href="#the-map-below-the-cover" title="Link to this heading">#</a></h2>
+<p>A horizontal slice at z = 500 m is below the erosion surface (about 700 m), so it shows
+what the cover hides. The map has no legend; from west to east the colours are: light
+purple (lilac) basement, olive granite (an oval body, longer north-south), green
+<code class="docutils literal notranslate"><span class="pre">strata_3</span></code>, red <code class="docutils literal notranslate"><span class="pre">strata_2</span></code> and dark purple <code class="docutils literal notranslate"><span class="pre">strata_1</span></code>. The fault cannot be seen at
+this level: its trace (x near 1300 m at z = 500 m) lies inside <code class="docutils literal notranslate"><span class="pre">strata_1</span></code> on both
+sides, so nothing marks it. The contact near x = 1260 m is the bedding contact between
+<code class="docutils literal notranslate"><span class="pre">strata_2</span></code> and <code class="docutils literal notranslate"><span class="pre">strata_1</span></code>, not the fault.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">500.0</span><span class="p">,</span> <span class="n">show_boundaries</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="w">
+</span>            <span class="n">show_data</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_f06_unconformities_002.png" srcset="../../_images/sphx_glr_f06_unconformities_002.png" alt="Cell Number: 50 Direction: z" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f36b045d0&gt;
+</pre></div>
+</div>
+</section>
+<section id="the-history-as-a-timeline">
+<h2>The history as a timeline<a class="headerlink" href="#the-history-as-a-timeline" title="Link to this heading">#</a></h2>
+<p>The same history, oldest on the left, with the group that records each event. The group
+list is this timeline read from right to left.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">events</span> <span class="o">=</span> <span class="p">[</span><span class="w">
+</span>    <span class="p">(</span><span class="s2">&quot;</span><span class="s2">1  Strata,</span><span class="se">\n</span><span class="s2">tilted 20 deg E</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">tilted_strata</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="p">(</span><span class="s2">&quot;</span><span class="s2">2  Granite</span><span class="se">\n</span><span class="s2">intrudes</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">granite</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="p">(</span><span class="s2">&quot;</span><span class="s2">3  Fault, 120 m</span><span class="se">\n</span><span class="s2">down to the east</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">fault</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="p">(</span><span class="s2">&quot;</span><span class="s2">4  Erosion, then</span><span class="se">\n</span><span class="s2">cover_lower</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">cover_lower</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="p">(</span><span class="s2">&quot;</span><span class="s2">5  Channels, then</span><span class="se">\n</span><span class="s2">cover_upper</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">cover_upper</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">]</span><span class="w">
+</span></pre></div></div>
+<p>Each event is one point on the arrow, with its group written below.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">layout</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">constrained</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">xy</span><span class="o">=</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">events</span><span class="p">)</span> <span class="o">-</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="p">,</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">0.4</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>            <span class="n">arrowprops</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">arrowstyle</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">-&gt;</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">group</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">events</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">o</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">center</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">bottom</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.25</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">group:</span><span class="se">\n</span><span class="si">{</span><span class="n">group</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">center</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">top</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">0.6</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">events</span><span class="p">)</span> <span class="o">-</span> <span class="mf">0.2</span><span class="p">)</span><span class="p">,</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>       <span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">geological time, older to younger</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">(</span><span class="p">[</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="p">[</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">left</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_f06_unconformities_003.png" srcset="../../_images/sphx_glr_f06_unconformities_003.png" alt="f06 unconformities" class = "sphx-glr-single-img"/></section>
+<section id="erode-or-onlap-for-the-cover">
+<h2>ERODE or ONLAP for the cover<a class="headerlink" href="#erode-or-onlap-for-the-cover" title="Link to this heading">#</a></h2>
+<p>The cover can be described in two ways. With <code class="docutils literal notranslate"><span class="pre">ERODE</span></code>, the base of <code class="docutils literal notranslate"><span class="pre">cover_lower</span></code> is a
+surface that cuts everything older. With <code class="docutils literal notranslate"><span class="pre">ONLAP</span></code>, the cover fills against the top of
+the older group and does not cut it; the older rock stays whole. ONLAP acts against the
+<em>next older group</em> only. For a clean comparison, the two panels below use a reduced
+model with two groups only: <code class="docutils literal notranslate"><span class="pre">cover_lower</span></code> over <code class="docutils literal notranslate"><span class="pre">tilted_strata</span></code>, with the data
+west of the fault (files <code class="docutils literal notranslate"><span class="pre">contacts_cover.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">dips_cover.csv</span></code> of the same
+temporary folder). Only the relation of <code class="docutils literal notranslate"><span class="pre">cover_lower</span></code> differs. For a longer
+explanation of the two relations, see <a class="reference internal" href="../../guides/geological_relations.html"><span class="doc">Geological relations reference</span></a>.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">load_cover_model</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;The reduced model: the data of the cover and of the strata west of the fault.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="k">return</span> <a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.create_geomodel.html#gempy.create_geomodel" title="gempy.create_geomodel"><span class="n">gp</span><span class="o">.</span><span class="n">create_geomodel</span></a><span class="p">(</span><span class="w">
+</span>        <span class="n">project_name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">cover_only</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="n">extent</span><span class="o">=</span><span class="n">EXTENT</span><span class="p">,</span><span class="w">
+</span>        <span class="n">resolution</span><span class="o">=</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="n">importer_helper</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class reference internal" href="../../Helper%20Classes/gempy.core.data.ImporterHelper.html#gempy.core.data.ImporterHelper" title="gempy.core.data.ImporterHelper"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">ImporterHelper</span></a><span class="p">(</span><span class="w">
+</span>            <span class="n">path_to_surface_points</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">DATA_DIR</span> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">contacts_cover.csv</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>            <span class="n">path_to_orientations</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">DATA_DIR</span> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">dips_cover.csv</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>The reduced model has two groups, and the relation of the cover is the argument.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">build_cover</span><span class="p">(</span><span class="n">relation</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;``cover_lower`` over ``tilted_strata`` with the given relation of the cover.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">reduced</span> <span class="o">=</span> <span class="n">load_cover_model</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.map_stack_to_surfaces.html#gempy.map_stack_to_surfaces" title="gempy.map_stack_to_surfaces"><span class="n">gp</span><span class="o">.</span><span class="n">map_stack_to_surfaces</span></a><span class="p">(</span><span class="n">reduced</span><span class="p">,</span> <span class="p">{</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">cover_lower</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">cover_lower</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">tilted_strata</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">strata_1</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">strata_2</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">strata_3</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="p">}</span><span class="p">)</span><span class="w">
+</span>    <span class="n">reduced</span><span class="o">.</span><span class="n">structural_frame</span><span class="o">.</span><span class="n">get_group_by_name</span><span class="p">(</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">cover_lower</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">structural_relation</span> <span class="o">=</span> <span class="n">relation</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><span class="n">reduced</span><span class="p">,</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">engine_config</span></a><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">engine_config</span></a><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">reduced</span><span class="w">
+</span></pre></div></div>
+<p>The same function computes both variants.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">erode</span></a> <span class="o">=</span> <span class="n">build_cover</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy_engine-core-data-stack_relation_type sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StackRelationType.html#gempy.core.data.StackRelationType" title="gempy_engine.core.data.stack_relation_type.StackRelationType"><span class="n">ERODE</span></a><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">onlap</span></a> <span class="o">=</span> <span class="n">build_cover</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy_engine-core-data-stack_relation_type sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StackRelationType.html#gempy.core.data.StackRelationType" title="gempy_engine.core.data.stack_relation_type.StackRelationType"><span class="n">ONLAP</span></a><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_f06_unconformities_004.png" srcset="../../_images/sphx_glr_f06_unconformities_004.png" alt="cover_lower: ERODE, cover_lower: ONLAP" class = "sphx-glr-single-img"/><p>With <code class="docutils literal notranslate"><span class="pre">ERODE</span></code>, the base of <code class="docutils literal notranslate"><span class="pre">cover_lower</span></code> cuts the tilted strata at an angle, as in
+the section above. With <code class="docutils literal notranslate"><span class="pre">ONLAP</span></code>, the cover does not cut the strata: they continue up
+to the <code class="docutils literal notranslate"><span class="pre">strata_1</span></code> surface, which reaches about 960 m at the west edge. West of about
+x = 715 m the cover lies on that surface, which is the top of the <code class="docutils literal notranslate"><span class="pre">strata_2</span></code> unit.
+Further east it lies on its own base at 700 m, above the <code class="docutils literal notranslate"><span class="pre">strata_1</span></code> unit. This is
+the picture for sediment filling a tilted sea floor, which fits only the western half
+of the section. The model on this page is an erosion surface, so it uses <code class="docutils literal notranslate"><span class="pre">ERODE</span></code>.</p>
+<p>In the full model of this page the next older group below <code class="docutils literal notranslate"><span class="pre">cover_lower</span></code> is the
+granite, so <code class="docutils literal notranslate"><span class="pre">ONLAP</span></code> on <code class="docutils literal notranslate"><span class="pre">cover_lower</span></code> would not describe the strata at all. The group
+list has to match the geology.</p>
+</section>
+<section id="notes">
+<h2>Notes<a class="headerlink" href="#notes" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>The type of unconformity is not stored anywhere. Angular unconformity, nonconformity
+and disconformity are descriptions of the same thing in GemPy: a group with the
+relation <code class="docutils literal notranslate"><span class="pre">ERODE</span></code> (or <code class="docutils literal notranslate"><span class="pre">ONLAP</span></code>) above an older group. What the old rock looks like
+under the surface depends only on the data of the old groups.</p></li>
+<li><p>A disconformity with truly parallel beds and no relief need not be a separate group:
+both covers can be one group with two surfaces. Here <code class="docutils literal notranslate"><span class="pre">cover_upper</span></code> cuts channels
+into <code class="docutils literal notranslate"><span class="pre">cover_lower</span></code>, so it needs a group of its own.</p></li>
+<li><p>A relation acts between groups, never inside one. Two surfaces that must cut each
+other have to be in separate groups.</p></li>
+<li><p>A fault that should offset the cover has to be listed before <code class="docutils literal notranslate"><span class="pre">cover_lower</span></code> (and
+before <code class="docutils literal notranslate"><span class="pre">cover_upper</span></code>), because a fault offsets only the groups after it.</p></li>
+</ul>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 25.157 seconds)</p>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-how-to-structures-f06-unconformities-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/ab07b71647b7e9f0cd7e6a53a38391b7/f06_unconformities.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">f06_unconformities.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/62551b52f6225f432a75db0975a113ad/f06_unconformities.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">f06_unconformities.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/cb1b882d1c60cd3e9920e0cad2654839/f06_unconformities.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">f06_unconformities.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="e05_salt_diapirs.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Salt Domes and Diapirs</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="g07_fault_throw.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Fault Throw</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-the-history-to-the-groups">From the history to the groups</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-data">The data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#loading-the-files-and-making-the-groups">Loading the files and making the groups</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-groups-the-fault-offsets">Which groups the fault offsets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-on-both-sides-of-the-fault">Data on both sides of the fault</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#computing-the-model">Computing the model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-east-west-section">The east-west section</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-map-below-the-cover">The map below the cover</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-history-as-a-timeline">The history as a timeline</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#erode-or-onlap-for-the-cover">ERODE or ONLAP for the cover</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#notes">Notes</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+
+  <div class="sphx-glr-sidebar-component">
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-python-sidebar" title="f06_unconformities.py">
+          <a download href="../../_downloads/62551b52f6225f432a75db0975a113ad/f06_unconformities.py">
+            <i class="fa-solid fa-download"></i>
+            Download source code
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-jupyter-sidebar" title="f06_unconformities.ipynb">
+          <a download href="../../_downloads/ab07b71647b7e9f0cd7e6a53a38391b7/f06_unconformities.ipynb">
+            <i class="fa-solid fa-download"></i>
+            Download Jupyter notebook
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-zip-sidebar" title="f06_unconformities.zip">
+          <a download href="../../_downloads/cb1b882d1c60cd3e9920e0cad2654839/f06_unconformities.zip">
+            <i class="fa-solid fa-download"></i>
+            Download zipped
+          </a>
+        </div>
+      
+    
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2017-2026, Gempy Developers.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

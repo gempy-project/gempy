@@ -151,7 +151,7 @@ Next we map the stack to surfaces, mark the fault, and compute the model:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdab014f2d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f4df48a50>
 
 
 
@@ -504,7 +504,7 @@ Detailed node labeling
  .. code-block:: none
 
 
-    {('2_0', '3_1'), ('4_1', '5_1'), ('5_1', '6_1'), ('2_0', '2_1'), ('4_0', '5_1'), ('3_1', '4_1'), ('6_0', '6_1'), ('2_1', '3_1'), ('3_0', '4_1'), ('3_0', '5_1'), ('2_0', '4_1'), ('4_0', '6_1'), ('3_0', '4_0'), ('5_0', '6_1'), ('2_0', '3_0'), ('4_0', '5_0'), ('5_0', '6_0')}
+    {('2_0', '3_0'), ('5_0', '6_0'), ('5_1', '6_1'), ('4_0', '5_1'), ('5_0', '6_1'), ('3_1', '4_1'), ('2_0', '2_1'), ('2_1', '3_1'), ('3_0', '5_1'), ('4_0', '5_0'), ('2_0', '3_1'), ('2_0', '4_1'), ('3_0', '4_0'), ('6_0', '6_1'), ('4_0', '6_1'), ('4_1', '5_1'), ('3_0', '4_1')}
 
 
 
@@ -582,7 +582,7 @@ We can also check all geobodies that are adjacent to the purple layer
  .. code-block:: none
 
 
-    {'4_1', '4_0', '3_0', '6_1'}
+    {'4_1', '3_0', '4_0', '6_1'}
 
 
 

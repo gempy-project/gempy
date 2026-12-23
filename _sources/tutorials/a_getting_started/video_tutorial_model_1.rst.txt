@@ -18,55 +18,64 @@
 .. _sphx_glr_tutorials_a_getting_started_video_tutorial_model_1.py:
 
 
-Video Tutorial "code-along": Modeling step by step
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Video 1: Modeling Step by Step
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. GENERATED FROM PYTHON SOURCE LINES 8-11
+.. GENERATED FROM PYTHON SOURCE LINES 8-16
 
-This tutorial demonstrates step-by-step geological modeling using the `gempy` and
-`gempy_viewer` libraries. It follows the Video tutorial series available on the
-`gempy YouTube channel <https://www.youtube.com/@GemPy3D>`_.
+This tutorial builds a small geological model step by step with the ``gempy`` and
+``gempy_viewer`` packages. It follows the video series on the
+`GemPy YouTube channel <https://www.youtube.com/@GemPy3D>`_, but you do not need to
+watch the videos: each code cell has a short note on what it does and why. The code
+is the same as in the videos, so you can also code along.
 
-.. GENERATED FROM PYTHON SOURCE LINES 14-21
+If you want a shorter introduction first, start with
+:ref:`sphx_glr_tutorials_first_steps_a01_first_model.py`.
+
+.. GENERATED FROM PYTHON SOURCE LINES 19-25
 
 Video tutorial 1: Introduction
 """"""""""""""""""""""""""""""
 
-The first video is an introduction to GemPy - please view online before starting the
-tutorial.
+The first video is an introduction to GemPy. It is optional; the rest of this page
+does not depend on it.
 
 
-
-.. GENERATED FROM PYTHON SOURCE LINES 23-32
+.. GENERATED FROM PYTHON SOURCE LINES 27-36
 
 .. raw:: html
 
-    <iframe width="560" height="315" 
-            src="https://www.youtube.com/embed/3elCCHhARsU" 
-            title="YouTube video player" 
-            frameborder="0" 
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-            allowfullscreen>
-    </iframe>
+   <iframe width="560" height="315" 
+           src="https://www.youtube.com/embed/3elCCHhARsU" 
+           title="YouTube video player" 
+           frameborder="0" 
+           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+           allowfullscreen>
+   </iframe>
 
-.. GENERATED FROM PYTHON SOURCE LINES 35-37
+.. GENERATED FROM PYTHON SOURCE LINES 39-41
 
 Video tutorial 2: Input data
 """"""""""""""""""""""""""""
 
-.. GENERATED FROM PYTHON SOURCE LINES 39-48
+.. GENERATED FROM PYTHON SOURCE LINES 43-45
+
+Every step below uses two packages. ``gempy`` builds and computes the model;
+``gempy_viewer`` draws it. The next cell imports them.
+
+.. GENERATED FROM PYTHON SOURCE LINES 47-56
 
 .. raw:: html
 
-    <iframe width="560" height="315" 
-            src="https://www.youtube.com/embed/yYwJVYy8ilw" 
-            title="YouTube video player" 
-            frameborder="0" 
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-            allowfullscreen>
-    </iframe>
+   <iframe width="560" height="315" 
+           src="https://www.youtube.com/embed/yYwJVYy8ilw" 
+           title="YouTube video player" 
+           frameborder="0" 
+           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+           allowfullscreen>
+   </iframe>
 
-.. GENERATED FROM PYTHON SOURCE LINES 48-56
+.. GENERATED FROM PYTHON SOURCE LINES 56-64
 
 .. code-block:: Python
 
@@ -85,7 +94,15 @@ Video tutorial 2: Input data
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 67-72
+.. GENERATED FROM PYTHON SOURCE LINES 75-80
+
+The input data are two CSV files with *surface points* (points on the boundary
+between two units) and *orientations* (dip measurements, that is, the gradient of
+the surface). They are read from the ``gempy_data`` repository on GitHub, so the
+cell only needs the base URL. Terms such as *surface point* and *structural group*
+are explained in the :doc:`/guides/glossary`.
+
+.. GENERATED FROM PYTHON SOURCE LINES 82-87
 
 .. code-block:: Python
 
@@ -101,7 +118,14 @@ Video tutorial 2: Input data
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 73-84
+.. GENERATED FROM PYTHON SOURCE LINES 88-92
+
+``gp.create_geomodel`` creates the model from the extent (``xmin, xmax, ymin, ymax,
+zmin, zmax``), the resolution of the regular grid on which the result is computed,
+and the two CSV files. The resolution is the number of cells along x, y and z; a
+coarse grid keeps this tutorial fast.
+
+.. GENERATED FROM PYTHON SOURCE LINES 94-105
 
 .. code-block:: Python
 
@@ -130,7 +154,13 @@ Video tutorial 2: Input data
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 85-89
+.. GENERATED FROM PYTHON SOURCE LINES 106-109
+
+Before computing anything, plot the input data on a cross section. Each colour is
+one surface; circles are surface points and arrows are orientations. At this point
+all surfaces are still in one default group, and the model has not been computed.
+
+.. GENERATED FROM PYTHON SOURCE LINES 111-115
 
 .. code-block:: Python
 
@@ -152,11 +182,16 @@ Video tutorial 2: Input data
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae5795e80>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1ffdd26660>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 90-100
+.. GENERATED FROM PYTHON SOURCE LINES 116-118
+
+Data can also be added from code. This call adds one surface point at
+``(2250, 500, 750)`` to the surface ``rock1``. The surface is identified by name.
+
+.. GENERATED FROM PYTHON SOURCE LINES 120-130
 
 .. code-block:: Python
 
@@ -218,7 +253,11 @@ Video tutorial 2: Input data
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 101-105
+.. GENERATED FROM PYTHON SOURCE LINES 131-132
+
+Plotting again shows the new point on the section.
+
+.. GENERATED FROM PYTHON SOURCE LINES 134-138
 
 .. code-block:: Python
 
@@ -240,28 +279,35 @@ Video tutorial 2: Input data
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae5947250>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1ffdd90050>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 106-108
+.. GENERATED FROM PYTHON SOURCE LINES 139-141
 
 Video tutorial 3: Structural frame
 """"""""""""""""""""""""""""""""""
 
-.. GENERATED FROM PYTHON SOURCE LINES 110-119
+.. GENERATED FROM PYTHON SOURCE LINES 143-147
+
+The *structural frame* holds everything that describes the geology: the
+*structural elements* (one per surface, with its own data) and how they are
+grouped. Printing it in a notebook shows the groups, their relations and the
+fault relation matrix.
+
+.. GENERATED FROM PYTHON SOURCE LINES 149-158
 
 .. raw:: html
 
-    <iframe width="560" height="315" 
-            src="https://www.youtube.com/embed/4rav3lb2AR8" 
-            title="YouTube video player" 
-            frameborder="0" 
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-            allowfullscreen>
-    </iframe>
+   <iframe width="560" height="315" 
+           src="https://www.youtube.com/embed/4rav3lb2AR8" 
+           title="YouTube video player" 
+           frameborder="0" 
+           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+           allowfullscreen>
+   </iframe>
 
-.. GENERATED FROM PYTHON SOURCE LINES 119-123
+.. GENERATED FROM PYTHON SOURCE LINES 158-162
 
 .. code-block:: Python
 
@@ -317,7 +363,11 @@ Video tutorial 3: Structural frame
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 124-128
+.. GENERATED FROM PYTHON SOURCE LINES 163-164
+
+The elements can also be listed on their own.
+
+.. GENERATED FROM PYTHON SOURCE LINES 166-170
 
 .. code-block:: Python
 
@@ -354,7 +404,16 @@ Video tutorial 3: Structural frame
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 129-139
+.. GENERATED FROM PYTHON SOURCE LINES 171-177
+
+Surfaces that belong to the same depositional sequence are interpolated together
+in one *structural group*. This call assigns surfaces to named groups. The first
+entry is the youngest group, and surfaces inside a group are listed from
+young to old by convention (GemPy reorders them after computing). Here ``rock3`` gets its own group and ``rock1`` and ``rock2`` share
+another one. Older pages and some API names (such as ``map_stack_to_surfaces``)
+call groups "series" or "stacks".
+
+.. GENERATED FROM PYTHON SOURCE LINES 179-189
 
 .. code-block:: Python
 
@@ -423,24 +482,29 @@ Video tutorial 3: Structural frame
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 140-142
+.. GENERATED FROM PYTHON SOURCE LINES 190-192
 
 Video tutorial 4: Computation and results
 """""""""""""""""""""""""""""""""""""""""
 
-.. GENERATED FROM PYTHON SOURCE LINES 144-153
+.. GENERATED FROM PYTHON SOURCE LINES 194-196
+
+The interpolation options control the kernel and the octree refinement used by the
+engine. The defaults are fine for this tutorial, so the cell only displays them.
+
+.. GENERATED FROM PYTHON SOURCE LINES 198-207
 
 .. raw:: html
 
-    <iframe width="560" height="315" 
-            src="https://www.youtube.com/embed/lrz1DeHrrBk" 
-            title="GemPy Tutorial Video 4" 
-            frameborder="0" 
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-            allowfullscreen>
-    </iframe>
+   <iframe width="560" height="315" 
+           src="https://www.youtube.com/embed/lrz1DeHrrBk" 
+           title="GemPy Tutorial Video 4" 
+           frameborder="0" 
+           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+           allowfullscreen>
+   </iframe>
 
-.. GENERATED FROM PYTHON SOURCE LINES 153-158
+.. GENERATED FROM PYTHON SOURCE LINES 207-212
 
 .. code-block:: Python
 
@@ -462,7 +526,12 @@ Video tutorial 4: Computation and results
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 159-163
+.. GENERATED FROM PYTHON SOURCE LINES 213-215
+
+``gp.compute_model`` interpolates one scalar field per group and turns it into
+the units of the model. The result is stored in ``geo_model.solutions``.
+
+.. GENERATED FROM PYTHON SOURCE LINES 217-221
 
 .. code-block:: Python
 
@@ -490,7 +559,11 @@ Video tutorial 4: Computation and results
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 164-168
+.. GENERATED FROM PYTHON SOURCE LINES 222-223
+
+Plot the computed units on the middle cross section of the grid.
+
+.. GENERATED FROM PYTHON SOURCE LINES 225-229
 
 .. code-block:: Python
 
@@ -510,7 +583,12 @@ Video tutorial 4: Computation and results
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 172-176
+.. GENERATED FROM PYTHON SOURCE LINES 233-235
+
+The raw results are NumPy arrays. ``lith_block`` holds the id of the unit in every
+cell of the regular grid, in the same order as the grid coordinates printed next.
+
+.. GENERATED FROM PYTHON SOURCE LINES 237-241
 
 .. code-block:: Python
 
@@ -531,7 +609,11 @@ Video tutorial 4: Computation and results
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 177-181
+.. GENERATED FROM PYTHON SOURCE LINES 242-243
+
+These are the x, y, z coordinates of the cell centres that the ids above refer to.
+
+.. GENERATED FROM PYTHON SOURCE LINES 245-249
 
 .. code-block:: Python
 
@@ -558,24 +640,30 @@ Video tutorial 4: Computation and results
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 182-184
+.. GENERATED FROM PYTHON SOURCE LINES 250-252
 
 Video tutorial 5: 2D visualization
 """"""""""""""""""""""""""""""""""
 
-.. GENERATED FROM PYTHON SOURCE LINES 186-195
+.. GENERATED FROM PYTHON SOURCE LINES 254-257
+
+``plot_2d`` has many options. This call hides the units and shows the scalar field
+of one group instead (``series_n`` selects the group by position; 0 is the youngest, so 1 is the
+older group with ``rock1`` and ``rock2``). The surfaces are isolines of this field.
+
+.. GENERATED FROM PYTHON SOURCE LINES 259-268
 
 .. raw:: html
 
-    <iframe width="560" height="315" 
-            src="https://www.youtube.com/embed/nMms0JYn98o" 
-            title="GemPy tutorial video 5" 
-            frameborder="0" 
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-            allowfullscreen>
-    </iframe>
+   <iframe width="560" height="315" 
+           src="https://www.youtube.com/embed/nMms0JYn98o" 
+           title="GemPy tutorial video 5" 
+           frameborder="0" 
+           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+           allowfullscreen>
+   </iframe>
 
-.. GENERATED FROM PYTHON SOURCE LINES 195-207
+.. GENERATED FROM PYTHON SOURCE LINES 268-279
 
 .. code-block:: Python
 
@@ -584,7 +672,6 @@ Video tutorial 5: 2D visualization
     # 2d plotting options
     gpv.plot_2d(
         geo_model,
-        show_value=True,
         show_lith=False,
         show_scalar=True,
         series_n=1,
@@ -603,7 +690,12 @@ Video tutorial 5: 2D visualization
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 211-221
+.. GENERATED FROM PYTHON SOURCE LINES 283-285
+
+Cross sections other than the default ones are defined by their end points in x, y
+and the resolution along the section. This adds two sections to the grid.
+
+.. GENERATED FROM PYTHON SOURCE LINES 287-297
 
 .. code-block:: Python
 
@@ -662,7 +754,11 @@ Video tutorial 5: 2D visualization
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 222-226
+.. GENERATED FROM PYTHON SOURCE LINES 298-299
+
+A map view shows where the two sections run.
+
+.. GENERATED FROM PYTHON SOURCE LINES 301-305
 
 .. code-block:: Python
 
@@ -684,11 +780,16 @@ Video tutorial 5: 2D visualization
  .. code-block:: none
 
 
-    <function plot_section_traces at 0x7fdaf228fc10>
+    <function plot_section_traces at 0x7f200c8bbd70>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 227-231
+.. GENERATED FROM PYTHON SOURCE LINES 306-308
+
+The sections are part of the grid, so the model has to be computed again before
+they contain results.
+
+.. GENERATED FROM PYTHON SOURCE LINES 310-314
 
 .. code-block:: Python
 
@@ -716,7 +817,12 @@ Video tutorial 5: 2D visualization
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 232-236
+.. GENERATED FROM PYTHON SOURCE LINES 315-317
+
+Plot the two sections by name. The input data are hidden to keep the sections
+readable.
+
+.. GENERATED FROM PYTHON SOURCE LINES 319-323
 
 .. code-block:: Python
 
@@ -738,28 +844,33 @@ Video tutorial 5: 2D visualization
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdc28566d50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f2140d3d130>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 237-239
+.. GENERATED FROM PYTHON SOURCE LINES 324-326
 
 Video tutorial 6: 3D visualization
 """"""""""""""""""""""""""""""""""
 
-.. GENERATED FROM PYTHON SOURCE LINES 241-250
+.. GENERATED FROM PYTHON SOURCE LINES 328-330
+
+``plot_3d`` opens an interactive PyVista view. In the documentation it is
+rendered to a static image.
+
+.. GENERATED FROM PYTHON SOURCE LINES 332-341
 
 .. raw:: html
 
-    <iframe width="560" height="315" 
-            src="https://www.youtube.com/embed/MHEUQpVeSoQ" 
-            title="YouTube video player" 
-            frameborder="0" 
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-            allowfullscreen>
-    </iframe>
+   <iframe width="560" height="315" 
+           src="https://www.youtube.com/embed/MHEUQpVeSoQ" 
+           title="YouTube video player" 
+           frameborder="0" 
+           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+           allowfullscreen>
+   </iframe>
 
-.. GENERATED FROM PYTHON SOURCE LINES 250-255
+.. GENERATED FROM PYTHON SOURCE LINES 341-346
 
 .. code-block:: Python
 
@@ -804,11 +915,18 @@ Video tutorial 6: 3D visualization
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdae576cc20>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1ffdd3ae40>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 256-266
+.. GENERATED FROM PYTHON SOURCE LINES 347-351
+
+The surfaces are also computed as triangle meshes (with dual contouring). They are
+stored in ``solutions.dc_meshes``. Mesh vertices are in the internal, transformed
+coordinates of the model; ``input_transform.apply_inverse`` brings them back to the
+coordinates of the input data.
+
+.. GENERATED FROM PYTHON SOURCE LINES 353-363
 
 .. code-block:: Python
 
@@ -829,24 +947,31 @@ Video tutorial 6: 3D visualization
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 267-269
+.. GENERATED FROM PYTHON SOURCE LINES 364-366
 
 Video tutorial 7: Topography
 """""""""""""""""""""""""""""""
 
-.. GENERATED FROM PYTHON SOURCE LINES 272-281
+.. GENERATED FROM PYTHON SOURCE LINES 369-373
+
+A topography is a surface on which the model is cut. This call generates a random
+fractal one for demonstration; ``d_z`` gives the elevation range and
+``topography_resolution`` the number of points. Topography from your own data is set with
+``gp.set_topography_from_arrays`` (see :ref:`sphx_glr_tutorials_a_getting_started_video_tutorial_model_3_onlap.py`).
+
+.. GENERATED FROM PYTHON SOURCE LINES 375-384
 
 .. raw:: html
 
-    <iframe width="560" height="315" 
-            src="https://www.youtube.com/embed/FtAbUhwhiXE" 
-            title="YouTube video player" 
-            frameborder="0" 
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-            allowfullscreen>
-    </iframe>
+   <iframe width="560" height="315" 
+           src="https://www.youtube.com/embed/FtAbUhwhiXE" 
+           title="YouTube video player" 
+           frameborder="0" 
+           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+           allowfullscreen>
+   </iframe>
 
-.. GENERATED FROM PYTHON SOURCE LINES 281-293
+.. GENERATED FROM PYTHON SOURCE LINES 384-396
 
 .. code-block:: Python
 
@@ -878,66 +1003,70 @@ Video tutorial 7: Topography
            ...,
            [2487.5,  987.5,  937.5],
            [2487.5,  987.5,  962.5],
-           [2487.5,  987.5,  987.5]], shape=(160000, 3)), mask_topo=array([], shape=(0, 3), dtype=bool), _transform=None, _base_resolution=array([2, 2, 2])), values_2d=array([[[   0.        ,    0.        ,  871.61775162],
-            [   0.        ,   10.1010101 ,  873.373877  ],
-            [   0.        ,   20.2020202 ,  875.17132833],
+           [2487.5,  987.5,  987.5]], shape=(160000, 3)), mask_topo=array([], shape=(0, 3), dtype=bool), _transform=None, _base_resolution=array([2, 2, 2])), values_2d=array([[[   0.        ,    0.        ,  753.25072963],
+            [   0.        ,   10.1010101 ,  754.03595225],
+            [   0.        ,   20.2020202 ,  754.7203012 ],
             ...,
-            [   0.        ,  979.7979798 ,  828.72973877],
-            [   0.        ,  989.8989899 ,  828.10341245],
-            [   0.        , 1000.        ,  827.52633392]],
+            [   0.        ,  979.7979798 ,  866.88728851],
+            [   0.        ,  989.8989899 ,  865.22551305],
+            [   0.        , 1000.        ,  863.40470218]],
 
-           [[  10.04016064,    0.        ,  872.22509521],
-            [  10.04016064,   10.1010101 ,  873.92803644],
-            [  10.04016064,   20.2020202 ,  875.69868826],
+           [[  10.04016064,    0.        ,  753.13730833],
+            [  10.04016064,   10.1010101 ,  753.95599659],
+            [  10.04016064,   20.2020202 ,  754.78210486],
             ...,
-            [  10.04016064,  979.7979798 ,  827.58996918],
-            [  10.04016064,  989.8989899 ,  826.98415567],
-            [  10.04016064, 1000.        ,  826.36193777]],
+            [  10.04016064,  979.7979798 ,  866.89839804],
+            [  10.04016064,  989.8989899 ,  865.1550787 ],
+            [  10.04016064, 1000.        ,  863.36768557]],
 
-           [[  20.08032129,    0.        ,  872.86247023],
-            [  20.08032129,   10.1010101 ,  874.49861811],
-            [  20.08032129,   20.2020202 ,  876.13366072],
+           [[  20.08032129,    0.        ,  752.97050299],
+            [  20.08032129,   10.1010101 ,  753.8009455 ],
+            [  20.08032129,   20.2020202 ,  754.68424531],
             ...,
-            [  20.08032129,  979.7979798 ,  826.33130137],
-            [  20.08032129,  989.8989899 ,  825.67516912],
-            [  20.08032129, 1000.        ,  825.10913484]],
+            [  20.08032129,  979.7979798 ,  866.81060526],
+            [  20.08032129,  989.8989899 ,  865.14194623],
+            [  20.08032129, 1000.        ,  863.45125123]],
 
            ...,
 
-           [[2479.91967871,    0.        ,  869.74153368],
-            [2479.91967871,   10.1010101 ,  871.65296305],
-            [2479.91967871,   20.2020202 ,  873.61059699],
+           [[2479.91967871,    0.        ,  754.06849919],
+            [2479.91967871,   10.1010101 ,  754.30340202],
+            [2479.91967871,   20.2020202 ,  754.62208042],
             ...,
-            [2479.91967871,  979.7979798 ,  831.55071553],
-            [2479.91967871,  989.8989899 ,  831.02247028],
-            [2479.91967871, 1000.        ,  830.58258214]],
+            [2479.91967871,  979.7979798 ,  866.21671981],
+            [2479.91967871,  989.8989899 ,  864.78182083],
+            [2479.91967871, 1000.        ,  863.11115978]],
 
-           [[2489.95983936,    0.        ,  870.37369731],
-            [2489.95983936,   10.1010101 ,  872.2503885 ],
-            [2489.95983936,   20.2020202 ,  874.16115409],
+           [[2489.95983936,    0.        ,  753.68040622],
+            [2489.95983936,   10.1010101 ,  754.10355422],
+            [2489.95983936,   20.2020202 ,  754.57558972],
             ...,
-            [2489.95983936,  979.7979798 ,  830.62664635],
-            [2489.95983936,  989.8989899 ,  830.03032295],
-            [2489.95983936, 1000.        ,  829.51950254]],
+            [2489.95983936,  979.7979798 ,  866.59845188],
+            [2489.95983936,  989.8989899 ,  865.07628252],
+            [2489.95983936, 1000.        ,  863.31832293]],
 
-           [[2500.        ,    0.        ,  871.03082949],
-            [2500.        ,   10.1010101 ,  872.82152288],
-            [2500.        ,   20.2020202 ,  874.65371516],
+           [[2500.        ,    0.        ,  753.41301721],
+            [2500.        ,   10.1010101 ,  754.04963446],
+            [2500.        ,   20.2020202 ,  754.65363442],
             ...,
-            [2500.        ,  979.7979798 ,  829.72100598],
-            [2500.        ,  989.8989899 ,  829.10269619],
-            [2500.        , 1000.        ,  828.56115232]]],
-          shape=(250, 100, 3)), source=None, values=array([[   0.        ,    0.        ,  871.61775162],
-           [   0.        ,   10.1010101 ,  873.373877  ],
-           [   0.        ,   20.2020202 ,  875.17132833],
+            [2500.        ,  979.7979798 ,  866.84263094],
+            [2500.        ,  989.8989899 ,  865.21962936],
+            [2500.        , 1000.        ,  863.42359319]]],
+          shape=(250, 100, 3)), source=None, values=array([[   0.        ,    0.        ,  753.25072963],
+           [   0.        ,   10.1010101 ,  754.03595225],
+           [   0.        ,   20.2020202 ,  754.7203012 ],
            ...,
-           [2500.        ,  979.7979798 ,  829.72100598],
-           [2500.        ,  989.8989899 ,  829.10269619],
-           [2500.        , 1000.        ,  828.56115232]], shape=(25000, 3)), resolution=(250, 100), raster_shape=())
+           [2500.        ,  979.7979798 ,  866.84263094],
+           [2500.        ,  989.8989899 ,  865.21962936],
+           [2500.        , 1000.        ,  863.42359319]], shape=(25000, 3)), resolution=(250, 100), raster_shape=())
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 294-298
+.. GENERATED FROM PYTHON SOURCE LINES 397-398
+
+The topography is another grid, so the model is computed again.
+
+.. GENERATED FROM PYTHON SOURCE LINES 400-404
 
 .. code-block:: Python
 
@@ -965,7 +1094,12 @@ Video tutorial 7: Topography
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 299-303
+.. GENERATED FROM PYTHON SOURCE LINES 405-407
+
+With ``show_topography=True`` the section is cut at the topography,
+and the part above the topography is masked (drawn in black).
+
+.. GENERATED FROM PYTHON SOURCE LINES 409-413
 
 .. code-block:: Python
 
@@ -985,7 +1119,12 @@ Video tutorial 7: Topography
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 307-317
+.. GENERATED FROM PYTHON SOURCE LINES 417-419
+
+The section named ``'topography'`` is the geological map: the units where the
+topography cuts through them.
+
+.. GENERATED FROM PYTHON SOURCE LINES 421-431
 
 .. code-block:: Python
 
@@ -1013,11 +1152,15 @@ Video tutorial 7: Topography
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae5ad6cf0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1ffdecc9e0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 318-322
+.. GENERATED FROM PYTHON SOURCE LINES 432-433
+
+The same in 3D.
+
+.. GENERATED FROM PYTHON SOURCE LINES 435-439
 
 .. code-block:: Python
 
@@ -1061,14 +1204,14 @@ Video tutorial 7: Topography
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdae59c0910>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1fdb36ead0>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 16.307 seconds)
+   **Total running time of the script:** (0 minutes 16.231 seconds)
 
 
 .. _sphx_glr_download_tutorials_a_getting_started_video_tutorial_model_1.py:

@@ -1408,7 +1408,7 @@ Last come the software versions. Then the record is written, as JSON and as Mark
 
  .. code-block:: none
 
-    29 evidence items written to /opt/buildAgent/temp/buildTmp/statement_record_40v49a_c:
+    29 evidence items written to /opt/buildAgent/temp/buildTmp/statement_record_al02u00n:
 
 
 .. raw:: html
@@ -2003,7 +2003,7 @@ The software evidence of the run record, as it was written:
 
  .. code-block:: none
 
-    Run record cb3e2202660440e9a40dbdb3840fa35c, Python 3.14.8 on Linux-7.2.11-arch1-1-x86_64-with-glibc2.44: Installed versions of 6 of 7 packages recorded (not installed: gempy). Imported version differs from installed metadata for gempy (2026.2.0a1.dev11+g9c0f4e665.d20261026 imported, no metadata installed).
+    Run record 839bd07ff35d46a8a95d7e50c2744ee5, Python 3.14.10 on Linux-7.3.10-5-omarchy-x86_64-with-glibc2.44: Installed versions of 6 of 7 packages recorded (not installed: gempy). Imported version differs from installed metadata for gempy (2026.2.0a1.dev11+g9c0f4e665.d20261026 imported, no metadata installed).
 
 
 .. raw:: html
@@ -2082,7 +2082,7 @@ The software evidence of the run record, as it was written:
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 3.833 seconds)
+   **Total running time of the script:** (0 minutes 3.811 seconds)
 
 
 .. _sphx_glr_download_tutorials_g_resource_estimation_m13_statement_and_run_record.py:

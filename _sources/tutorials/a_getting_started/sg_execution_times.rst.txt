@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:37.071** total execution time for 3 files **from tutorials/a_getting_started**:
+**00:36.859** total execution time for 3 files **from tutorials/a_getting_started**:
 
 .. container::
 
@@ -33,11 +33,11 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_tutorials_a_getting_started_video_tutorial_model_1.py` (``video_tutorial_model_1.py``)
-     - 00:16.307
+     - 00:16.231
      - 0.0
    * - :ref:`sphx_glr_tutorials_a_getting_started_video_tutorial_model_2_faults.py` (``video_tutorial_model_2_faults.py``)
-     - 00:12.947
+     - 00:12.836
      - 0.0
    * - :ref:`sphx_glr_tutorials_a_getting_started_video_tutorial_model_3_onlap.py` (``video_tutorial_model_3_onlap.py``)
-     - 00:07.817
+     - 00:07.793
      - 0.0

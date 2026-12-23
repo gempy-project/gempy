@@ -25,9 +25,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="../../_static/styles/theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
@@ -36,13 +36,13 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=89773a00" />
+    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=241c9195" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=bbd35c604f57c52de8e4"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4">
 
     <script src="../../_static/documentation_options.js?v=a1254998"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -80,7 +80,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../../search.html"
@@ -145,15 +146,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../installation.html">
-    Installation
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../index.html">
-    GemPy Tutorials
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how_to/index.html">
+    How-to guides
   </a>
 </li>
 
@@ -166,49 +174,18 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../external/external_examples.html">
-    External Examples
-  </a>
-</li>
-
-            <li class="nav-item dropdown">
-                <button class="btn dropdown-toggle nav-item" type="button"
-                data-bs-toggle="dropdown" aria-expanded="false"
-                aria-controls="pst-nav-more-links">
-                    More
-                </button>
-                <ul id="pst-nav-more-links" class="dropdown-menu">
-                    
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../api_reference.html">
-    Code
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
   </a>
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../meshing_and_field_queries.html">
-    Meshing options and fixed-weight field queries
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    API
   </a>
 </li>
 
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../resource_reporting.html">
-    Resource reporting with GemPy
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../numerical_robustness.html">
-    Numerical robustness
-  </a>
-</li>
-
-                </ul>
-            </li>
-            
   </ul>
 </nav></div>
       
@@ -220,7 +197,7 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -265,7 +242,7 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -303,15 +280,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../installation.html">
-    Installation
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../index.html">
-    GemPy Tutorials
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how_to/index.html">
+    How-to guides
   </a>
 </li>
 
@@ -324,36 +308,15 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../external/external_examples.html">
-    External Examples
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../api_reference.html">
-    Code
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../meshing_and_field_queries.html">
-    Meshing options and fixed-weight field queries
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../resource_reporting.html">
-    Resource reporting with GemPy
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../numerical_robustness.html">
-    Numerical robustness
+    API
   </a>
 </li>
 
@@ -455,7 +418,7 @@
                   
   <section id="computation-times">
 <span id="sphx-glr-tutorials-c-advanced-sg-execution-times"></span><h1>Computation times<a class="headerlink" href="#computation-times" title="Link to this heading">#</a></h1>
-<p><strong>02:02.848</strong> total execution time for 8 files <strong>from tutorials/c_advanced</strong>:</p>
+<p><strong>01:32.953</strong> total execution time for 9 files <strong>from tutorials/c_advanced</strong>:</p>
 <div class="docutils container">
 <style scoped>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
@@ -477,35 +440,39 @@ $(document).ready( function () {
 </thead>
 <tbody>
 <tr class="row-even"><td><p><a class="reference internal" href="b02_gravity.html#sphx-glr-tutorials-c-advanced-b02-gravity-py"><span class="std std-ref">Forward Gravity Modeling</span></a> (<code class="docutils literal notranslate"><span class="pre">b02_gravity.py</span></code>)</p></td>
-<td><p>01:04.359</p></td>
+<td><p>00:27.038</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="f06_finite_faults.html#sphx-glr-tutorials-c-advanced-f06-finite-faults-py"><span class="std std-ref">Finite faults</span></a> (<code class="docutils literal notranslate"><span class="pre">f06_finite_faults.py</span></code>)</p></td>
-<td><p>00:21.025</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="i09_meshes_to_modflow.html#sphx-glr-tutorials-c-advanced-i09-meshes-to-modflow-py"><span class="std std-ref">From a GemPy Model to a MODFLOW 6 Simulation</span></a> (<code class="docutils literal notranslate"><span class="pre">i09_meshes_to_modflow.py</span></code>)</p></td>
+<td><p>00:23.639</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="i09_meshes_to_modflow.html#sphx-glr-tutorials-c-advanced-i09-meshes-to-modflow-py"><span class="std std-ref">From a GemPy model to a MODFLOW 6 simulation</span></a> (<code class="docutils literal notranslate"><span class="pre">i09_meshes_to_modflow.py</span></code>)</p></td>
-<td><p>00:19.538</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="f06_finite_faults.html#sphx-glr-tutorials-c-advanced-f06-finite-faults-py"><span class="std std-ref">Finite Faults</span></a> (<code class="docutils literal notranslate"><span class="pre">f06_finite_faults.py</span></code>)</p></td>
+<td><p>00:21.205</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="g07_field_queries.html#sphx-glr-tutorials-c-advanced-g07-field-queries-py"><span class="std std-ref">Querying fields without a new solve</span></a> (<code class="docutils literal notranslate"><span class="pre">g07_field_queries.py</span></code>)</p></td>
-<td><p>00:12.859</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="g07_field_queries.html#sphx-glr-tutorials-c-advanced-g07-field-queries-py"><span class="std std-ref">Querying Fields Without a New Solve</span></a> (<code class="docutils literal notranslate"><span class="pre">g07_field_queries.py</span></code>)</p></td>
+<td><p>00:13.730</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="e05_gradients_and_pytorch.html#sphx-glr-tutorials-c-advanced-e05-gradients-and-pytorch-py"><span class="std std-ref">Gradients with the PyTorch backend</span></a> (<code class="docutils literal notranslate"><span class="pre">e05_gradients_and_pytorch.py</span></code>)</p></td>
-<td><p>00:02.763</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="e05_gradients_and_pytorch.html#sphx-glr-tutorials-c-advanced-e05-gradients-and-pytorch-py"><span class="std std-ref">Gradients with the PyTorch Backend</span></a> (<code class="docutils literal notranslate"><span class="pre">e05_gradients_and_pytorch.py</span></code>)</p></td>
+<td><p>00:03.832</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="h08_subsurface_io.html#sphx-glr-tutorials-c-advanced-h08-subsurface-io-py"><span class="std std-ref">Data exchange with subsurface</span></a> (<code class="docutils literal notranslate"><span class="pre">h08_subsurface_io.py</span></code>)</p></td>
-<td><p>00:01.508</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="h08_subsurface_io.html#sphx-glr-tutorials-c-advanced-h08-subsurface-io-py"><span class="std std-ref">Data Exchange with subsurface</span></a> (<code class="docutils literal notranslate"><span class="pre">h08_subsurface_io.py</span></code>)</p></td>
+<td><p>00:01.389</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="d04_topology.html#sphx-glr-tutorials-c-advanced-d04-topology-py"><span class="std std-ref">Analyzing Geomodel Topology</span></a> (<code class="docutils literal notranslate"><span class="pre">d04_topology.py</span></code>)</p></td>
-<td><p>00:00.548</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="j10_export_to_moose.html#sphx-glr-tutorials-c-advanced-j10-export-to-moose-py"><span class="std std-ref">Exporting a Model to MOOSE</span></a> (<code class="docutils literal notranslate"><span class="pre">j10_export_to_moose.py</span></code>)</p></td>
+<td><p>00:01.125</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="a01_cell_selection.html#sphx-glr-tutorials-c-advanced-a01-cell-selection-py"><span class="std std-ref">Centered Grids for Geophysics</span></a> (<code class="docutils literal notranslate"><span class="pre">a01_cell_selection.py</span></code>)</p></td>
-<td><p>00:00.249</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="d04_topology.html#sphx-glr-tutorials-c-advanced-d04-topology-py"><span class="std std-ref">Analyzing Geomodel Topology</span></a> (<code class="docutils literal notranslate"><span class="pre">d04_topology.py</span></code>)</p></td>
+<td><p>00:00.569</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="a01_centered_grids.html#sphx-glr-tutorials-c-advanced-a01-centered-grids-py"><span class="std std-ref">Centered Grids for Geophysics</span></a> (<code class="docutils literal notranslate"><span class="pre">a01_centered_grids.py</span></code>)</p></td>
+<td><p>00:00.427</p></td>
 <td><p>0.0</p></td>
 </tr>
 </tbody>
@@ -541,9 +508,9 @@ $(document).ready( function () {
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">

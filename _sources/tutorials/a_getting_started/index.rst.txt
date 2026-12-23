@@ -2,15 +2,15 @@
 
 .. _sphx_glr_tutorials_a_getting_started:
 
-Getting Started (Video Tutorials)
----------------------------------
+Video tutorials
+---------------
 
-Three code-along models from the `GemPy YouTube channel
-<https://www.youtube.com/@GemPy3D>`_: a first model step by step, a fault, and an onlap.
+Watch a model being built and type along. Each page holds the videos and the code they use:
+a first model step by step, then faults, then an onlap. They need only core GemPy.
 
-.. container:: gp-section-meta
+.. container:: gp-video-link
 
-   **Needs:** core GemPy.
+   :octicon:`video;1.1em` `More on the GemPy YouTube channel <https://www.youtube.com/@GemPy3D>`_
 
 
 .. raw:: html
@@ -26,7 +26,7 @@ Three code-along models from the `GemPy YouTube channel
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Video Tutorial &quot;code-along&quot;: Modeling step by step">
+    <div class="sphx-glr-thumbcontainer" tooltip="Video 1: Modeling Step by Step">
 
 .. only:: html
 
@@ -37,13 +37,13 @@ Three code-along models from the `GemPy YouTube channel
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Video Tutorial "code-along": Modeling step by step</div>
+      <div class="sphx-glr-thumbnail-title">Video 1: Modeling Step by Step</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Video Tutorial &quot;code-along&quot;: Faults">
+    <div class="sphx-glr-thumbcontainer" tooltip="Video 2: Faults">
 
 .. only:: html
 
@@ -54,13 +54,13 @@ Three code-along models from the `GemPy YouTube channel
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Video Tutorial "code-along": Faults</div>
+      <div class="sphx-glr-thumbnail-title">Video 2: Faults</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Video Tutorial &quot;code-along&quot;: Onlap relations">
+    <div class="sphx-glr-thumbcontainer" tooltip="Video 3: Onlap Relations">
 
 .. only:: html
 
@@ -71,7 +71,7 @@ Three code-along models from the `GemPy YouTube channel
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Video Tutorial "code-along": Onlap relations</div>
+      <div class="sphx-glr-thumbnail-title">Video 3: Onlap Relations</div>
     </div>
 
 

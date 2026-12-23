@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>How GemPy Works, in Pictures &#8212; GemPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../_static/styles/theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=241c9195" />
+  
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=bbd35c604f57c52de8e4"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4">
+
+    <script src="../../_static/documentation_options.js?v=a1254998"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'tutorials/first_steps/a00_how_gempy_works';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/gempy.js?v=f15e78af"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Your First Model" href="a01_first_model.html" />
+    <link rel="prev" title="First steps" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.2.0a1.dev11+g9c0f4e665.d20261026" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../_static/gempy.png" class="logo__image only-light" alt="GemPy - Home"/>
+    <img src="../../_static/gempy_dark.png" class="logo__image only-dark pst-js-only" alt="GemPy - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how_to/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how_to/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../a_getting_started/index.html">Video tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_1.html">Video 1: Modeling Step by Step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_2_faults.html">Video 2: Faults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_3_onlap.html">Video 3: Onlap Relations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">First steps</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">How GemPy Works, in Pictures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="a01_first_model.html">Your First Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="b02_points_and_orientations.html">Surface Points and Orientations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c03_stacking_layers.html">Stacking Layers: Order and Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="d04_how_groups_meet.html">How Groups Meet: Erode, Onlap and Basement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="e05_adding_a_fault.html">Adding a Fault</a></li>
+<li class="toctree-l2"><a class="reference internal" href="f06_several_faults.html">Several Faults: Which Cuts Which</a></li>
+<li class="toctree-l2"><a class="reference internal" href="g07_your_own_data.html">Your Own Data from a Spreadsheet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="h08_coordinates_and_extent.html">Real-World Coordinates and the Model Extent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="i09_looking_at_results.html">Looking at Results: Sections, Maps and 3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j10_numbers_out.html">Getting Numbers Out</a></li>
+<li class="toctree-l2"><a class="reference internal" href="k11_topography_from_dem.html">Topography from a DEM File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="l12_when_the_model_looks_wrong.html">When the Model Looks Wrong</a></li>
+<li class="toctree-l2"><a class="reference internal" href="m13_interpolation_settings.html">Interpolation Settings You Can See</a></li>
+<li class="toctree-l2"><a class="reference internal" href="n14_editing_a_model.html">Editing a Model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../b_fundamentals/index.html">Fundamentals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/a01_basics.html">Basics: Data Classes and Modeling API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/b02_cross_section.html">Building a Model from Scratch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/c03_grids.html">Grids: Where GemPy Evaluates a Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/d04_2d_visualization.html">2D Visualization: Sections and Custom Plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/e05_3d_visualization.html">3D Visualization: Interactive Model and Custom Plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/f06_save_load.html">Saving and Loading GemPy Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/g06_micro_points_step_by_step.html">Micro Points, Step by Step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/g07_micro_anisotropy.html">Micro-Anisotropic Surfaces</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../d_meshing/index.html">Meshes from GemPy models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/a01_octrees.html">Octrees: how GemPy evaluates a model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/b02_surface_meshes.html">Surface meshes by dual contouring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/c03_watertight_and_joint_meshes.html">Watertight and joint meshes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/d04_tetrahedral_volume_meshes.html">Tetrahedral volume meshes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../d_meshing/e05_volumes_and_tonnage.html">Volumes and tonnage</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../e_geological_space/index.html">Geological space and local anisotropy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../e_geological_space/a01_geological_metric.html">The geological metric</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../e_geological_space/b02_local_anisotropy_maps.html">Local anisotropy maps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../e_geological_space/c03_embeddings_and_tetrahedra.html">Embeddings and tetrahedra</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../f_interpolation/index.html">Interpolating properties</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../f_interpolation/a01_kriging.html">Populating a Structural Model with Properties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../f_interpolation/b02_gaussian_simulation.html">Gaussian simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../f_interpolation/c03_conditional_simulation.html">Conditional simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../f_interpolation/d04_facies.html">Facies</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../g_resource_estimation/index.html">Resource estimation and reporting</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/a00_series_overview.html">0. The series at a glance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/a01_drillhole_data.html">1. Drillhole data: what the Competent Person receives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/b02_domains_and_block_model.html">2. Domains and the block model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/c03_compositing_capping_declustering.html">3. Compositing, capping and declustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/d04_spatial_continuity.html">4. Spatial continuity on geological coordinates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/e05_estimation.html">5. Estimation on geological coordinates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/f06_validation.html">6. Validating the estimate against the composites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/g07_simulation.html">7. Simulation and uncertainty</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/h08_geological_uncertainty.html">8. Geological uncertainty</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/i09_confidence_indicators.html">9. Confidence indicators and drill spacing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/j10_classification.html">10. Classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/k11_economic_extraction.html">11. Economic extraction: cut-off and constraining shell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/l12_extrapolation.html">12. Extrapolation of Inferred material</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/m13_statement_and_run_record.html">13. The statement and the run record</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/n14_industrial_minerals.html">14. Industrial minerals: two products from quality specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/o15_3d_resource_model.html">15. The resource model in 3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/p16_anisotropy_and_the_estimate.html">16. Anisotropy and the estimate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/q17_resource_report.html">17. The resource report</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../c_advanced/index.html">Advanced</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/a01_centered_grids.html">Centered Grids for Geophysics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/b02_gravity.html">Forward Gravity Modeling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/d04_topology.html">Analyzing Geomodel Topology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/e05_gradients_and_pytorch.html">Gradients with the PyTorch Backend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/f06_finite_faults.html">Finite Faults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/g07_field_queries.html">Querying Fields Without a New Solve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/h08_subsurface_io.html">Data Exchange with subsurface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/i09_meshes_to_modflow.html">From a GemPy Model to a MODFLOW 6 Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/j10_export_to_moose.html">Exporting a Model to MOOSE</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Tutorials</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">First steps</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">How GemPy Works, in Pictures</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-tutorials-first-steps-a00-how-gempy-works-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="how-gempy-works-in-pictures">
+<span id="sphx-glr-tutorials-first-steps-a00-how-gempy-works-py"></span><h1>How GemPy Works, in Pictures<a class="headerlink" href="#how-gempy-works-in-pictures" title="Link to this heading">#</a></h1>
+<p>The mental model behind GemPy, before any API</p>
+<p>A GemPy model starts from a handful of observations and ends as a full 3D geological
+model. This page explains what happens in between, with small 2D pictures and almost no
+code. Nothing here needs to be memorised: the <em>First steps</em> pages that follow build real
+models, and they make more sense once you have seen this picture.</p>
+<p>The page uses vertical cross-sections of tiny models, built from a few made-up points.
+Most of the plotting code is hidden. The few lines you can see are the ones that matter.
+Terms that are new on this page are collected in the <a class="reference internal" href="../../guides/glossary.html"><span class="doc">Glossary</span></a>.</p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm gp-requirements docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Requirements</div>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-success sd-bg-text-success">stable</span> <span class="sd-sphinx-override sd-badge sd-outline-secondary sd-text-secondary">runs in about 3 s</span>
+<span class="sd-sphinx-override sd-badge sd-outline-secondary sd-text-secondary">inline data</span></p>
+</div>
+</div>
+<p>A note on the code: <code class="docutils literal notranslate"><span class="pre">make_model</span></code> on this page is a helper written for this page, not a
+GemPy function. It wraps <code class="docutils literal notranslate"><span class="pre">gp.create_geomodel</span></code> and <code class="docutils literal notranslate"><span class="pre">gp.compute_model</span></code> and is hidden
+because it is plumbing. The <em>First steps</em> pages show the real calls. In the data lists,
+each surface point is <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">z)</span></code> and each orientation is <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">z,</span> <span class="pre">direction_x,</span>
+<span class="pre">direction_z)</span></code>, the direction being the gradient vector.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">gempy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gp</span><span class="w">
+</span></pre></div></div>
+<section id="the-starting-point-a-few-observations">
+<h2>The starting point: a few observations<a class="headerlink" href="#the-starting-point-a-few-observations" title="Link to this heading">#</a></h2>
+<p>A field geologist cannot see a whole surface. What exists are scattered observations.
+GemPy works with two kinds, and only two:</p>
+<ul class="simple">
+<li><p><strong>Surface points</strong> are x, y, z positions that lie on a surface, for example where a
+borehole or a map trace crosses a contact. A <em>surface</em> is a boundary between two
+rock units.</p></li>
+<li><p><strong>Orientations</strong> are dip measurements: a position and the direction the surface faces.
+Technically an orientation is the <em>gradient</em> of the surface, a vector perpendicular
+to it, and for a surface pointing “up” that vector points up.</p></li>
+</ul>
+<p>Here are five observations of one boundary, drawn in a vertical cross-section. Dots are
+surface points; the square with an arrow is an orientation.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">points</span> <span class="o">=</span> <span class="p">[</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="o">-</span><span class="mi">40</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="o">-</span><span class="mi">32</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">55</span><span class="p">,</span> <span class="o">-</span><span class="mi">30</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">95</span><span class="p">,</span> <span class="o">-</span><span class="mi">42</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="n">orientations</span> <span class="o">=</span> <span class="p">[</span><span class="p">(</span><span class="mi">55</span><span class="p">,</span> <span class="o">-</span><span class="mi">30</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_a00_how_gempy_works_001.png" srcset="../../_images/sphx_glr_a00_how_gempy_works_001.png" alt="Observations only" class = "sphx-glr-single-img"/><p>Between and beyond these observations there is nothing: no line, no surface. GemPy’s
+job is to fill that gap with a smooth, geologically reasonable guess.</p>
+</section>
+<section id="step-1-a-scalar-field-through-the-data">
+<h2>Step 1: a scalar field through the data<a class="headerlink" href="#step-1-a-scalar-field-through-the-data" title="Link to this heading">#</a></h2>
+<p>GemPy builds a <strong>scalar field</strong>: a function that gives every position in the model a
+single number. Think of it as a smooth landscape of values, defined everywhere in the
+volume. The field is chosen so that it fits the observations:</p>
+<ul class="simple">
+<li><p>every surface point of one surface gets the <em>same</em> value, and</p></li>
+<li><p>the field increases in the direction each orientation points.</p></li>
+</ul>
+<p>A scalar field is easiest to see as a colour map with contour lines, like a
+topographic map. The next figure shows the field for the five observations above.
+Red marks the contour that passes through the surface points.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model</span></a> <span class="o">=</span> <span class="n">make_model</span><span class="p">(</span><span class="p">[</span><span class="p">(</span><span class="s1">'</span><span class="s1">Group</span><span class="s1">'</span><span class="p">,</span> <span class="p">{</span><span class="s1">'</span><span class="s1">Top</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">orientations</span><span class="p">)</span><span class="p">}</span><span class="p">)</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_a00_how_gempy_works_002.png" srcset="../../_images/sphx_glr_a00_how_gempy_works_002.png" alt="Scalar field (colour), contours (white), surface (red)" class = "sphx-glr-single-img"/><p>Three things to read from this picture:</p>
+<ol class="arabic simple">
+<li><p>The colours change smoothly everywhere, including far from any data.</p></li>
+<li><p>The four surface points sit exactly on one contour (red). They all have the same
+field value, which is what “on the same surface” means to GemPy.</p></li>
+<li><p>The arrow points toward higher values (towards yellow). The field climbs in the
+direction of the orientation and falls in the opposite direction.</p></li>
+</ol>
+<p>The scalar field is an intermediate result. You usually look at the surfaces and units
+it produces, but when a model looks wrong, looking at the field is often the quickest
+way to see why.</p>
+</section>
+<section id="step-2-surfaces-are-contours-units-are-what-lies-between">
+<h2>Step 2: surfaces are contours, units are what lies between<a class="headerlink" href="#step-2-surfaces-are-contours-units-are-what-lies-between" title="Link to this heading">#</a></h2>
+<p>A <em>surface</em> in GemPy is one contour (a <em>level set</em>, in the jargon) of the scalar field:
+all positions where the field equals the value measured at the surface points. A <em>unit</em>
+is the rock between two surfaces. With one surface the model has two units: the rock on
+the high-field side of the surface, and the rock on the other side, which is classed as
+<em>basement</em>.</p>
+<p>Adding a second surface to the same field adds a second contour. Surface points on the
+second surface need no orientation of their own: they share the field, and its
+gradient, with the first surface. That is why layers in one group stay roughly
+parallel to each other.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model_two</span></a> <span class="o">=</span> <span class="n">make_model</span><span class="p">(</span><span class="p">[</span><span class="p">(</span><span class="s1">'</span><span class="s1">Group</span><span class="s1">'</span><span class="p">,</span> <span class="p">{</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">Top</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">orientations</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">Middle</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="p">[</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="o">-</span><span class="mi">62</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="o">-</span><span class="mi">64</span><span class="p">)</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="p">]</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="p">)</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_a00_how_gempy_works_003.png" srcset="../../_images/sphx_glr_a00_how_gempy_works_003.png" alt="Two surfaces = two contours of one field, The units between the surfaces" class = "sphx-glr-single-img"/><p>The right panel shows what GemPy ultimately delivers: every position in the volume is
+labelled with the unit it belongs to. By GemPy’s convention, surface points mark the
+<strong>bottom</strong> of a unit, so each unit lies on the high-field side of its own surface.</p>
+</section>
+<section id="why-orientations-are-needed">
+<h2>Why orientations are needed<a class="headerlink" href="#why-orientations-are-needed" title="Link to this heading">#</a></h2>
+<p>Surface points alone fail to answer two questions. First, <em>which side is up?</em> Two
+points on a contour do not say which side of the surface is the younger rock. Second,
+<em>what happens between the points?</em> Many different smooth surfaces pass through the same
+points, and only a dip measurement tells GemPy which one is more reasonable.</p>
+<p>The figure below uses the same two surface points three times and changes only the
+orientation in the middle. The surface still passes through both points each time, but
+its shape between them follows the dip, and the colours of the units flip when the
+arrow flips.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">two_points</span> <span class="o">=</span> <span class="p">[</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="o">-</span><span class="mi">40</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">85</span><span class="p">,</span> <span class="o">-</span><span class="mi">40</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="n">variants</span> <span class="o">=</span> <span class="p">{</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">Flat, facing up</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="o">-</span><span class="mi">40</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">Tilted</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="o">-</span><span class="mi">40</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="mi">25</span><span class="p">)</span><span class="p">)</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="mi">25</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">Flat, facing down</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="o">-</span><span class="mi">40</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span><span class="n">variant_models</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">make_model</span><span class="p">(</span><span class="p">[</span><span class="p">(</span><span class="s1">'</span><span class="s1">Group</span><span class="s1">'</span><span class="p">,</span> <span class="p">{</span><span class="s1">'</span><span class="s1">Top</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="n">two_points</span><span class="p">,</span> <span class="p">[</span><span class="n">o</span><span class="p">]</span><span class="p">)</span><span class="p">}</span><span class="p">)</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>                  <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">variants</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_a00_how_gempy_works_004.png" srcset="../../_images/sphx_glr_a00_how_gempy_works_004.png" alt="Flat, facing up, Tilted, Flat, facing down" class = "sphx-glr-single-img"/><p>In the left and middle panels the unit is the rock the arrow points into. In the right
+panel the arrow points down, so the rock below the surface is the unit and the rock
+above is classed as basement. GemPy cannot know from the points alone which of the two
+you meant. In practice you measure dip and way-up in the field, and you give GemPy
+orientations that point towards the younger rock.</p>
+<p>The practical rule that follows: every surface needs surface points (two or more to pin
+it down), and every group needs at least one orientation. The page
+<a class="reference internal" href="b02_points_and_orientations.html#sphx-glr-tutorials-first-steps-b02-points-and-orientations-py"><span class="std std-ref">Surface Points and Orientations</span></a> covers this in
+detail.</p>
+<p>In the tilted panel the surface bends between the two points. It has to pass through both
+points, which are at the same depth, and also match the dip in the middle, so it takes an
+S shape. That is GemPy doing what it was asked, not a mistake.</p>
+</section>
+<section id="groups-several-fields-combined-by-age">
+<h2>Groups: several fields, combined by age<a class="headerlink" href="#groups-several-fields-combined-by-age" title="Link to this heading">#</a></h2>
+<p>One scalar field describes one set of layers that were deposited and tilted together.
+Real geology has more than that: an unconformity cuts older layers, an intrusion
+crosses them. GemPy handles this by splitting the units into <strong>structural groups</strong>
+(older pages and API names, such as <code class="docutils literal notranslate"><span class="pre">map_stack_to_surfaces</span></code>, call them <em>series</em> or
+<em>stacks</em>). Each group gets its <strong>own</strong> scalar field, built only from its own data.</p>
+<p>The groups are ordered by age. The first entry is the youngest. Where a group’s
+relation is <code class="docutils literal notranslate"><span class="pre">erode</span></code>, its units cut off whatever is older, wherever it is present.
+The picture below has a tilted older group and a flat younger one on top. How groups meet
+is the subject of <a class="reference internal" href="d04_how_groups_meet.html#sphx-glr-tutorials-first-steps-d04-how-groups-meet-py"><span class="std std-ref">How Groups Meet: Erode, Onlap and Basement</span></a>, and
+<a class="reference internal" href="c03_stacking_layers.html#sphx-glr-tutorials-first-steps-c03-stacking-layers-py"><span class="std std-ref">Stacking Layers: Order and Groups</span></a> shows how to build them.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">old_orient</span> <span class="o">=</span> <span class="p">[</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="o">-</span><span class="mi">40</span><span class="p">,</span> <span class="mf">0.62</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">group_model</span></a> <span class="o">=</span> <span class="n">make_model</span><span class="p">(</span><span class="p">[</span><span class="w">
+</span>    <span class="p">(</span><span class="s1">'</span><span class="s1">Younger</span><span class="s1">'</span><span class="p">,</span> <span class="p">{</span><span class="s1">'</span><span class="s1">Cover</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="p">[</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="o">-</span><span class="mi">25</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="o">-</span><span class="mi">25</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="o">-</span><span class="mi">25</span><span class="p">)</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="o">-</span><span class="mi">25</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span><span class="p">]</span><span class="p">)</span><span class="p">}</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="p">(</span><span class="s1">'</span><span class="s1">Older</span><span class="s1">'</span><span class="p">,</span> <span class="p">{</span><span class="s1">'</span><span class="s1">Layer A</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="p">[</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="o">-</span><span class="mi">5</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="o">-</span><span class="mi">55</span><span class="p">)</span><span class="p">]</span><span class="p">,</span> <span class="n">old_orient</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>               <span class="s1">'</span><span class="s1">Layer B</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="p">[</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="o">-</span><span class="mi">30</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="o">-</span><span class="mi">80</span><span class="p">)</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="p">]</span><span class="p">)</span><span class="p">}</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_a00_how_gempy_works_005.png" srcset="../../_images/sphx_glr_a00_how_gempy_works_005.png" alt="Field of the younger group, Field of the older group, Combined: younger group erodes older" class = "sphx-glr-single-img"/><p>Each of the first two panels is a complete scalar field with its own contours. The third
+panel is the combination: starting from the youngest group, wherever its unit exists it
+claims the space; the older group’s layers only show where the younger group does not
+cover them. The older layers dip to the right, the cover is flat, and the contact
+between them is an erosional unconformity.</p>
+<p>Other relations exist: <code class="docutils literal notranslate"><span class="pre">onlap</span></code> (the younger layers pile up against older relief),
+<code class="docutils literal notranslate"><span class="pre">fault</span></code>, and <code class="docutils literal notranslate"><span class="pre">basement</span></code>. They are defined in the <a class="reference internal" href="../../guides/glossary.html"><span class="doc">Glossary</span></a>.</p>
+</section>
+<section id="faults-are-fields-too">
+<h2>Faults are fields too<a class="headerlink" href="#faults-are-fields-too" title="Link to this heading">#</a></h2>
+<p>A fault is not a special object. It is another group, with its own scalar field built
+from surface points and orientations measured on the fault plane. What makes it a fault
+is its relation: the field of the fault group splits the model into two blocks, and the
+field of the layer group is allowed to jump across the boundary between them. GemPy
+fits the size of the jump from the layer data on both sides. You do not enter a slip.</p>
+<p>In the figure, the layer points on the right are 15 units lower than on the left, and
+that offset comes from the data. The fault group (left panel) carries only data
+measured on the fault plane. The layer group (middle panel) has its own field, which
+jumps across the fault: the contours are discontinuous where they cross it. The right
+panel is the result, with the fault plane as a dashed line. Building one yourself is
+the topic of <a class="reference internal" href="e05_adding_a_fault.html#sphx-glr-tutorials-first-steps-e05-adding-a-fault-py"><span class="std std-ref">Adding a Fault</span></a>.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">fault_model</span></a> <span class="o">=</span> <span class="n">make_model</span><span class="p">(</span><span class="p">[</span><span class="w">
+</span>    <span class="p">(</span><span class="s1">'</span><span class="s1">Fault</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>     <span class="p">{</span><span class="s1">'</span><span class="s1">Main fault</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="p">[</span><span class="p">(</span><span class="mi">38</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="o">-</span><span class="mi">35</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">62</span><span class="p">,</span> <span class="o">-</span><span class="mi">60</span><span class="p">)</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="o">-</span><span class="mi">35</span><span class="p">,</span> <span class="mf">0.93</span><span class="p">,</span> <span class="mf">0.37</span><span class="p">)</span><span class="p">]</span><span class="p">)</span><span class="p">}</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="p">(</span><span class="s1">'</span><span class="s1">Layers</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>     <span class="p">{</span><span class="s1">'</span><span class="s1">Layer</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="p">[</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="o">-</span><span class="mi">25</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="o">-</span><span class="mi">25</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">72</span><span class="p">,</span> <span class="o">-</span><span class="mi">40</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="o">-</span><span class="mi">40</span><span class="p">)</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="o">-</span><span class="mi">25</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span><span class="p">]</span><span class="p">)</span><span class="p">}</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">]</span><span class="p">,</span> <span class="n">faults</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="s1">Fault</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_a00_how_gempy_works_006.png" srcset="../../_images/sphx_glr_a00_how_gempy_works_006.png" alt="Field of the fault group, Field of the layer group, Combined: layer offset by the fault" class = "sphx-glr-single-img"/></section>
+<section id="what-gempy-does-not-do">
+<h2>What GemPy does not do<a class="headerlink" href="#what-gempy-does-not-do" title="Link to this heading">#</a></h2>
+<p>GemPy does not know any geology beyond what the data and the group relations tell it.
+Three consequences are worth keeping in mind.</p>
+<ul class="simple">
+<li><p><strong>It does not invent structure.</strong> A fold that has no data on it will not appear, and
+a fault that you did not enter will not be found.</p></li>
+<li><p><strong>Far from data, the result is a smooth guess.</strong> The field is defined everywhere, so
+the field has a value everywhere, so GemPy draws surfaces and units across the whole
+model, including where no data supports them.</p></li>
+<li><p><strong>One more observation can change a lot.</strong> A single extra point or orientation
+reshapes the surface in the region around it and further out.</p></li>
+</ul>
+<p>The next figure shows the last two points. Both models have the same data on the left
+of the section. The right-hand model has one extra point on the right edge.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">left_points</span> <span class="o">=</span> <span class="p">[</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="o">-</span><span class="mi">40</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">25</span><span class="p">,</span> <span class="o">-</span><span class="mi">36</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">42</span><span class="p">,</span> <span class="o">-</span><span class="mi">34</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="n">left_orient</span> <span class="o">=</span> <span class="p">[</span><span class="p">(</span><span class="mi">42</span><span class="p">,</span> <span class="o">-</span><span class="mi">34</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="n">extra</span> <span class="o">=</span> <span class="p">[</span><span class="p">(</span><span class="mi">92</span><span class="p">,</span> <span class="o">-</span><span class="mi">55</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">no_extra</span></a> <span class="o">=</span> <span class="n">make_model</span><span class="p">(</span><span class="p">[</span><span class="p">(</span><span class="s1">'</span><span class="s1">Group</span><span class="s1">'</span><span class="p">,</span> <span class="p">{</span><span class="s1">'</span><span class="s1">Top</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="n">left_points</span><span class="p">,</span> <span class="n">left_orient</span><span class="p">)</span><span class="p">}</span><span class="p">)</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">with_extra</span></a> <span class="o">=</span> <span class="n">make_model</span><span class="p">(</span><span class="p">[</span><span class="p">(</span><span class="s1">'</span><span class="s1">Group</span><span class="s1">'</span><span class="p">,</span> <span class="p">{</span><span class="s1">'</span><span class="s1">Top</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="n">left_points</span> <span class="o">+</span> <span class="n">extra</span><span class="p">,</span> <span class="n">left_orient</span><span class="p">)</span><span class="p">}</span><span class="p">)</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_a00_how_gempy_works_007.png" srcset="../../_images/sphx_glr_a00_how_gempy_works_007.png" alt="Data only on the left, One point added on the right" class = "sphx-glr-single-img"/><p>Where there is data (shaded), the surface is constrained. To the right of it the
+surface in the left panel is an extrapolation: smooth and plausible, but not an
+observation. A single point is enough to move it substantially. Treat model regions
+far from data as hypotheses, and add data, or use the uncertainty tools later in the
+documentation, where it matters.</p>
+</section>
+<section id="where-to-go-next">
+<h2>Where to go next<a class="headerlink" href="#where-to-go-next" title="Link to this heading">#</a></h2>
+<p>You now have the whole mental model:</p>
+<ol class="arabic simple">
+<li><p>Observations: surface points and orientations.</p></li>
+<li><p>A scalar field per group, fitted through them.</p></li>
+<li><p>Surfaces are contours of the field; units are the rock between surfaces.</p></li>
+<li><p>Several groups are combined by age, with relations such as erode, onlap and fault.</p></li>
+</ol>
+<p>The First steps pages turn this into working code. Start with
+<a class="reference internal" href="a01_first_model.html#sphx-glr-tutorials-first-steps-a01-first-model-py"><span class="std std-ref">Your First Model</span></a>, which builds a complete model.
+If a word on this page was unfamiliar, the <a class="reference internal" href="../../guides/glossary.html"><span class="doc">Glossary</span></a> defines it.</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 1.420 seconds)</p>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-tutorials-first-steps-a00-how-gempy-works-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/3cb0f3b3b9ab856822018db10736e17d/a00_how_gempy_works.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">a00_how_gempy_works.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/0fe848aff69412ebf4aaeb41e570ba8b/a00_how_gempy_works.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">a00_how_gempy_works.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/f604dfcaeeb904c8fe7631f390fb86db/a00_how_gempy_works.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">a00_how_gempy_works.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">First steps</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="a01_first_model.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Your First Model</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-starting-point-a-few-observations">The starting point: a few observations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-a-scalar-field-through-the-data">Step 1: a scalar field through the data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-surfaces-are-contours-units-are-what-lies-between">Step 2: surfaces are contours, units are what lies between</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-orientations-are-needed">Why orientations are needed</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#groups-several-fields-combined-by-age">Groups: several fields, combined by age</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#faults-are-fields-too">Faults are fields too</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-gempy-does-not-do">What GemPy does not do</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-to-go-next">Where to go next</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+
+  <div class="sphx-glr-sidebar-component">
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-python-sidebar" title="a00_how_gempy_works.py">
+          <a download href="../../_downloads/0fe848aff69412ebf4aaeb41e570ba8b/a00_how_gempy_works.py">
+            <i class="fa-solid fa-download"></i>
+            Download source code
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-jupyter-sidebar" title="a00_how_gempy_works.ipynb">
+          <a download href="../../_downloads/3cb0f3b3b9ab856822018db10736e17d/a00_how_gempy_works.ipynb">
+            <i class="fa-solid fa-download"></i>
+            Download Jupyter notebook
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-zip-sidebar" title="a00_how_gempy_works.zip">
+          <a download href="../../_downloads/f604dfcaeeb904c8fe7631f390fb86db/a00_how_gempy_works.zip">
+            <i class="fa-solid fa-download"></i>
+            Download zipped
+          </a>
+        </div>
+      
+    
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2017-2026, Gempy Developers.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

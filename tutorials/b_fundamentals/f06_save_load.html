@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Saving and Loading gempy Models &#8212; GemPy</title>
+    <title>Saving and Loading GemPy Models &#8212; GemPy</title>
   
   
   
@@ -25,9 +25,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="../../_static/styles/theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
@@ -36,13 +36,13 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=89773a00" />
+    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=241c9195" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=bbd35c604f57c52de8e4"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4">
 
     <script src="../../_static/documentation_options.js?v=a1254998"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -55,7 +55,7 @@
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Micro-anisotropic surfaces" href="g07_micro_anisotropy.html" />
+    <link rel="next" title="Micro Points, Step by Step" href="g06_micro_points_step_by_step.html" />
     <link rel="prev" title="3D Visualization: Interactive Model and Custom Plots" href="e05_3d_visualization.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -82,7 +82,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../../search.html"
@@ -147,15 +148,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../installation.html">
-    Installation
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="../index.html">
-    GemPy Tutorials
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how_to/index.html">
+    How-to guides
   </a>
 </li>
 
@@ -168,49 +176,18 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../external/external_examples.html">
-    External Examples
-  </a>
-</li>
-
-            <li class="nav-item dropdown">
-                <button class="btn dropdown-toggle nav-item" type="button"
-                data-bs-toggle="dropdown" aria-expanded="false"
-                aria-controls="pst-nav-more-links">
-                    More
-                </button>
-                <ul id="pst-nav-more-links" class="dropdown-menu">
-                    
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../api_reference.html">
-    Code
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
   </a>
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../meshing_and_field_queries.html">
-    Meshing options and fixed-weight field queries
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    API
   </a>
 </li>
 
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../resource_reporting.html">
-    Resource reporting with GemPy
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../numerical_robustness.html">
-    Numerical robustness
-  </a>
-</li>
-
-                </ul>
-            </li>
-            
   </ul>
 </nav></div>
       
@@ -222,7 +199,7 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -267,7 +244,7 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -307,15 +284,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../installation.html">
-    Installation
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="../index.html">
-    GemPy Tutorials
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how_to/index.html">
+    How-to guides
   </a>
 </li>
 
@@ -328,36 +312,15 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../external/external_examples.html">
-    External Examples
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../api_reference.html">
-    Code
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../meshing_and_field_queries.html">
-    Meshing options and fixed-weight field queries
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../resource_reporting.html">
-    Resource reporting with GemPy
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../numerical_robustness.html">
-    Numerical robustness
+    API
   </a>
 </li>
 
@@ -419,20 +382,39 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../a_getting_started/index.html">Getting Started (Video Tutorials)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_1.html">Video Tutorial “code-along”: Modeling step by step</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_2_faults.html">Video Tutorial “code-along”: Faults</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_3_onlap.html">Video Tutorial “code-along”: Onlap relations</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../a_getting_started/index.html">Video tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_1.html">Video 1: Modeling Step by Step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_2_faults.html">Video 2: Faults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_3_onlap.html">Video 3: Onlap Relations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../first_steps/index.html">First steps</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/a00_how_gempy_works.html">How GemPy Works, in Pictures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/a01_first_model.html">Your First Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/b02_points_and_orientations.html">Surface Points and Orientations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/c03_stacking_layers.html">Stacking Layers: Order and Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/d04_how_groups_meet.html">How Groups Meet: Erode, Onlap and Basement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/e05_adding_a_fault.html">Adding a Fault</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/f06_several_faults.html">Several Faults: Which Cuts Which</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/g07_your_own_data.html">Your Own Data from a Spreadsheet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/h08_coordinates_and_extent.html">Real-World Coordinates and the Model Extent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/i09_looking_at_results.html">Looking at Results: Sections, Maps and 3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/j10_numbers_out.html">Getting Numbers Out</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/k11_topography_from_dem.html">Topography from a DEM File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/l12_when_the_model_looks_wrong.html">When the Model Looks Wrong</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/m13_interpolation_settings.html">Interpolation Settings You Can See</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/n14_editing_a_model.html">Editing a Model</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Fundamentals</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="a01_basics.html">Basics: Data Classes and Modeling API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="b02_cross_section.html">Building a Model from Scratch</a></li>
-<li class="toctree-l2"><a class="reference internal" href="c03_grids.html">Grids: Regular, Octree, and Custom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c03_grids.html">Grids: Where GemPy Evaluates a Model</a></li>
 <li class="toctree-l2"><a class="reference internal" href="d04_2d_visualization.html">2D Visualization: Sections and Custom Plots</a></li>
 <li class="toctree-l2"><a class="reference internal" href="e05_3d_visualization.html">3D Visualization: Interactive Model and Custom Plots</a></li>
-<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Saving and Loading gempy Models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="g07_micro_anisotropy.html">Micro-anisotropic surfaces</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Saving and Loading GemPy Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="g06_micro_points_step_by_step.html">Micro Points, Step by Step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="g07_micro_anisotropy.html">Micro-Anisotropic Surfaces</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../d_meshing/index.html">Meshes from GemPy models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -457,6 +439,7 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../g_resource_estimation/index.html">Resource estimation and reporting</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/a00_series_overview.html">0. The series at a glance</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/a01_drillhole_data.html">1. Drillhole data: what the Competent Person receives</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/b02_domains_and_block_model.html">2. Domains and the block model</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/c03_compositing_capping_declustering.html">3. Compositing, capping and declustering</a></li>
@@ -477,14 +460,15 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../c_advanced/index.html">Advanced</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../c_advanced/a01_cell_selection.html">Centered Grids for Geophysics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/a01_centered_grids.html">Centered Grids for Geophysics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../c_advanced/b02_gravity.html">Forward Gravity Modeling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../c_advanced/d04_topology.html">Analyzing Geomodel Topology</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../c_advanced/e05_gradients_and_pytorch.html">Gradients with the PyTorch backend</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../c_advanced/f06_finite_faults.html">Finite faults</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../c_advanced/g07_field_queries.html">Querying fields without a new solve</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../c_advanced/h08_subsurface_io.html">Data exchange with subsurface</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../c_advanced/i09_meshes_to_modflow.html">From a GemPy model to a MODFLOW 6 simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/e05_gradients_and_pytorch.html">Gradients with the PyTorch Backend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/f06_finite_faults.html">Finite Faults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/g07_field_queries.html">Querying Fields Without a New Solve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/h08_subsurface_io.html">Data Exchange with subsurface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/i09_meshes_to_modflow.html">From a GemPy Model to a MODFLOW 6 Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c_advanced/j10_export_to_moose.html">Exporting a Model to MOOSE</a></li>
 </ul>
 </details></li>
 </ul>
@@ -528,12 +512,12 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">GemPy Tutorials</a></li>
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Tutorials</a></li>
     
     
     <li class="breadcrumb-item"><a href="index.html" class="nav-link">Fundamentals</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Saving and Loading gempy Models</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Saving and Loading GemPy Models</span></li>
   </ul>
 </nav>
 </div>
@@ -556,7 +540,7 @@
 to download the full example code.</p>
 </div>
 <section class="sphx-glr-example-title" id="saving-and-loading-gempy-models">
-<span id="sphx-glr-tutorials-b-fundamentals-f06-save-load-py"></span><h1>Saving and Loading gempy Models<a class="headerlink" href="#saving-and-loading-gempy-models" title="Link to this heading">#</a></h1>
+<span id="sphx-glr-tutorials-b-fundamentals-f06-save-load-py"></span><h1>Saving and Loading GemPy Models<a class="headerlink" href="#saving-and-loading-gempy-models" title="Link to this heading">#</a></h1>
 <p>Serializing a configured model to disk, and loading it back in a later session</p>
 <p>gempy models can be saved to a <code class="docutils literal notranslate"><span class="pre">.gempy</span></code> file and loaded again in a later
 Python session. This is useful when you want to preserve a configured model
@@ -575,7 +559,8 @@ available again (see <em>Model definition vs. computed solution</em> further
 below). This matters most for models that are expensive to compute. gempy
 does not natively support saving computed solutions, but they can be saved
 with Python’s built-in <code class="docutils literal notranslate"><span class="pre">pickle</span></code> module instead; an example is shown at
-the end of this tutorial.</p>
+the end of this tutorial. The section <em>Which file keeps what</em> compares
+<code class="docutils literal notranslate"><span class="pre">.gempy</span></code> files, JSON files, pickles and the result exports.</p>
 </div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span><span class="w">
 </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
@@ -586,7 +571,9 @@ the end of this tutorial.</p>
 <section id="setting-up-the-initial-model">
 <h2>Setting up the initial model<a class="headerlink" href="#setting-up-the-initial-model" title="Link to this heading">#</a></h2>
 <p>We start by recreating the simple horizontal stratigraphy model from the
-example gallery (see <a class="reference external" href="https://docs.gempy.org/examples/geometries/a01_horizontal_stratigraphic.html">Model 1</a>).</p>
+example gallery (see <a class="reference external" href="https://docs.gempy.org/examples/geometries/a01_horizontal_stratigraphic.html">Model 1</a>).
+<code class="docutils literal notranslate"><span class="pre">map_stack_to_surfaces</span></code> assigns the units to structural groups; <em>stack</em> is an older
+name for a group.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">data_path</span> <span class="o">=</span> <span class="s1">'</span><span class="s1">https://raw.githubusercontent.com/cgre-aachen/gempy_data/master/</span><span class="s1">'</span><span class="w">
 </span><span class="n">path_to_data</span> <span class="o">=</span> <span class="n">data_path</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="s2">/data/input_data/jan_models/</span><span class="s2">&quot;</span><span class="w">
 </span><span class="w">
@@ -653,7 +640,7 @@ which gives us a clear reference before editing the input data.</p>
 <br />
 <br /><div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s1">'</span><span class="s1">y</span><span class="s1">'</span><span class="p">,</span> <span class="n">show_data</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_f06_save_load_001.png" srcset="../../_images/sphx_glr_f06_save_load_001.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae58e02d0&gt;
+<img src="../../_images/sphx_glr_f06_save_load_001.png" srcset="../../_images/sphx_glr_f06_save_load_001.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f5425f750&gt;
 </pre></div>
 </div>
 </section>
@@ -702,7 +689,7 @@ directly:</p>
 <h2>Modifying the input data<a class="headerlink" href="#modifying-the-input-data" title="Link to this heading">#</a></h2>
 <p>Now we make the model less horizontal by raising the surface points on the
 right side of the model and lowering them on the left side. This changes the
-model definition itself, not just the computed result.</p>
+model definition itself, not only the computed result.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.SurfacePointsTable.html#gempy.core.data.SurfacePointsTable" title="gempy.core.data.SurfacePointsTable"><span class="n">surface_points</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-property reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel.surface_points_copy" title="gempy.core.data.GeoModel.surface_points_copy"><span class="n">geo_model</span><span class="o">.</span><span class="n">surface_points_copy</span></a><span class="w">
 </span><span class="n">slope</span> <span class="o">=</span> <span class="mf">0.20</span><span class="w">
 </span><span class="n">tilted_z</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.SurfacePointsTable.html#gempy.core.data.SurfacePointsTable" title="gempy.core.data.SurfacePointsTable"><span class="n">surface_points</span></a><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s1">'</span><span class="s1">Z</span><span class="s1">'</span><span class="p">]</span> <span class="o">+</span> <span class="n">slope</span> <span class="o">*</span> <span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.SurfacePointsTable.html#gempy.core.data.SurfacePointsTable" title="gempy.core.data.SurfacePointsTable"><span class="n">surface_points</span></a><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s1">'</span><span class="s1">X</span><span class="s1">'</span><span class="p">]</span> <span class="o">-</span> <span class="mi">500</span><span class="p">)</span><span class="w">
@@ -748,7 +735,7 @@ recomputing.</p>
 <br />
 <br /><div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s1">'</span><span class="s1">y</span><span class="s1">'</span><span class="p">,</span> <span class="n">show_data</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_f06_save_load_002.png" srcset="../../_images/sphx_glr_f06_save_load_002.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdab019fd50&gt;
+<img src="../../_images/sphx_glr_f06_save_load_002.png" srcset="../../_images/sphx_glr_f06_save_load_002.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f5425e450&gt;
 </pre></div>
 </div>
 </section>
@@ -781,6 +768,83 @@ of the same modeling workflow.</p>
 preserves the model definition and the data required to reconstruct it, but
 not the computed <code class="docutils literal notranslate"><span class="pre">Solutions</span></code> object – loaded models need to be computed
 again before their results are used.</p>
+<p>Before recomputing, we can check what the loaded model holds. The table
+compares the model we saved last (<code class="docutils literal notranslate"><span class="pre">geo_model</span></code>, already computed) with the
+model loaded from that file (<code class="docutils literal notranslate"><span class="pre">loaded_tilted_model</span></code>):</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="n">model</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">return</span> <span class="p">{</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">active grids</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">model</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">active_grids</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">|NONE</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">kernel range</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">model</span><span class="o">.</span><span class="n">interpolation_options</span><span class="o">.</span><span class="n">kernel_options</span><span class="o">.</span><span class="n">range</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">surface points</span><span class="s2">&quot;</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">surface_points_copy</span><span class="o">.</span><span class="n">data</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">orientations</span><span class="s2">&quot;</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">orientations_copy</span><span class="o">.</span><span class="n">data</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">solutions is None</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">model</span><span class="o">.</span><span class="n">solutions</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">,</span><span class="w">
+</span>    <span class="p">}</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">{</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">geo_model</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">describe</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">loaded_tilted_model</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">describe</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">loaded_tilted_model</span></a><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>geo_model</th>
+      <th>loaded_tilted_model</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>active grids</th>
+      <td>OCTREE</td>
+      <td>OCTREE</td>
+    </tr>
+    <tr>
+      <th>kernel range</th>
+      <td>1.7</td>
+      <td>1.7</td>
+    </tr>
+    <tr>
+      <th>surface points</th>
+      <td>12</td>
+      <td>12</td>
+    </tr>
+    <tr>
+      <th>orientations</th>
+      <td>2</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>solutions is None</th>
+      <td>False</td>
+      <td>True</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>Everything that defines the model is equal. Only <code class="docutils literal notranslate"><span class="pre">solutions</span></code> differs: the
+loaded model has none yet.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">loaded_initial_model</span></a><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">loaded_tilted_model</span></a><span class="p">)</span><span class="w">
 </span></pre></div></div>
@@ -802,7 +866,7 @@ the tilted input data:</p>
 <li><img src="../../_images/sphx_glr_f06_save_load_003.png" srcset="../../_images/sphx_glr_f06_save_load_003.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-multi-img"/></li>
 <li><img src="../../_images/sphx_glr_f06_save_load_004.png" srcset="../../_images/sphx_glr_f06_save_load_004.png" alt="Cell Number: mid Direction: y" class = "sphx-glr-multi-img"/></li>
 </ul>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdab019fd50&gt;
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f4debf150&gt;
 </pre></div>
 </div>
 <p>We can also inspect both loaded iterations in 3D:</p>
@@ -829,9 +893,105 @@ Static Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-2-conte
 Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
 <iframe src='../../_static/static_viewer.html?fileURL=../_images/tutorials/b_fundamentals/images/sphx_glr_f06_save_load_006.vtksz' width='100%%' height='400px' frameborder='0'></iframe></div>
 </div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdae2f9e5f0&gt;
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f541867b0&gt;
 </pre></div>
 </div>
+</section>
+<section id="which-file-keeps-what">
+<h2>Which file keeps what<a class="headerlink" href="#which-file-keeps-what" title="Link to this heading">#</a></h2>
+<p>Besides <code class="docutils literal notranslate"><span class="pre">.gempy</span></code> files, a model can be written as JSON, as a pickle, or
+exported as meshes and grids. They keep different parts of a model:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 17.0%" />
+<col style="width: 17.0%" />
+<col style="width: 17.0%" />
+<col style="width: 17.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Kept</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">.gempy</span></code></p></th>
+<th class="head"><p>JSON</p></th>
+<th class="head"><p>pickle</p></th>
+<th class="head"><p>exports</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Input data with nuggets</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-odd"><td><p>Groups, relations and fault relations</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-even"><td><p>Colours</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-odd"><td><p>Interpolation options</p></td>
+<td><p>yes</p></td>
+<td><p>range, <code class="docutils literal notranslate"><span class="pre">c_o</span></code>, octree levels, mesh extraction and evaluation options</p></td>
+<td><p>yes</p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-even"><td><p>Grid extent and resolution</p></td>
+<td><p>yes</p></td>
+<td><p>dense grid only</p></td>
+<td><p>yes</p></td>
+<td><p>as the exported array or mesh</p></td>
+</tr>
+<tr class="row-odd"><td><p>Extra grids (topography, sections, custom with segment names, centered)</p></td>
+<td><p>yes</p></td>
+<td><p>no</p></td>
+<td><p>yes</p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-even"><td><p>Computed solutions</p></td>
+<td><p>no</p></td>
+<td><p>no</p></td>
+<td><p>yes</p></td>
+<td><p>yes, as results only</p></td>
+</tr>
+<tr class="row-odd"><td><p>Loads back into GemPy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gp.load_model</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JsonIO.load_model_from_json</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pickle.load</span></code>, same environment only</p></td>
+<td><p>no</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>.gempy</strong> (<code class="docutils literal notranslate"><span class="pre">gp.save_model</span></code> / <code class="docutils literal notranslate"><span class="pre">gp.load_model</span></code>) is the format to save
+models with. It keeps the whole definition, including topography, sections,
+custom grids and the centered grid, but not the solutions. As noted above,
+compatibility across GemPy versions is not guaranteed.</p>
+<p><strong>JSON</strong> (<code class="docutils literal notranslate"><span class="pre">JsonIO.save_model_to_json</span></code> / <code class="docutils literal notranslate"><span class="pre">JsonIO.load_model_from_json</span></code>,
+imported from <code class="docutils literal notranslate"><span class="pre">gempy.modules.json_io</span></code>) is a readable way to exchange input data. It
+writes surface points with their nuggets, orientations as gradient vectors (polarity
+is written as 1), groups, relation types, fault relations, colours, the kernel range
+and <code class="docutils literal notranslate"><span class="pre">c_o</span></code>, the evaluation options, and the extent and resolution of the dense grid.
+It does not write topography, sections, custom grids or the centered grid, and it
+fills an empty <code class="docutils literal notranslate"><span class="pre">owner</span></code> metadata field with <code class="docutils literal notranslate"><span class="pre">GemPy</span> <span class="pre">Modeller</span></code>. A model that only has
+an octree grid, such as the one on this page, cannot be written to JSON: saving raises
+an <code class="docutils literal notranslate"><span class="pre">AttributeError</span></code> because there is no dense grid to describe. Because of these
+gaps, after loading a JSON file compare <code class="docutils literal notranslate"><span class="pre">element.number_of_points</span></code> and
+<code class="docutils literal notranslate"><span class="pre">element.number_of_orientations</span></code> with the original, and keep <code class="docutils literal notranslate"><span class="pre">.gempy</span></code> as the file
+you save models to. For the format, see the scripts in
+<code class="docutils literal notranslate"><span class="pre">examples/tutorials/c_advanced/json_io</span></code> of the GemPy repository.</p>
+<p><strong>pickle</strong> keeps everything in memory, solutions included, but only loads in
+the same Python, GemPy and dependency versions (see below).</p>
+<p><strong>Exports</strong> (meshes as <code class="docutils literal notranslate"><span class="pre">.vtp</span></code>, <code class="docutils literal notranslate"><span class="pre">.obj</span></code> or <code class="docutils literal notranslate"><span class="pre">.stl</span></code>; grids as <code class="docutils literal notranslate"><span class="pre">.vti</span></code> or
+<code class="docutils literal notranslate"><span class="pre">.csv</span></code>) hold results only. They cannot be loaded back as a model. The
+how-to <a class="reference internal" href="../../how_to/outputs/e05_export_formats.html#sphx-glr-how-to-outputs-e05-export-formats-py"><span class="std std-ref">Exporting to Other Software</span></a> shows each
+export, and <a class="reference internal" href="../../guides/data_model.html"><span class="doc">The GemPy data model</span></a> explains what a <code class="docutils literal notranslate"><span class="pre">GeoModel</span></code> contains.</p>
 </section>
 <section id="saving-computed-results-instead">
 <h2>Saving computed results instead<a class="headerlink" href="#saving-computed-results-instead" title="Link to this heading">#</a></h2>
@@ -906,11 +1066,11 @@ its computed solutions – no <code class="docutils literal notranslate"><span c
       </div>
     </a>
     <a class="right-next"
-       href="g07_micro_anisotropy.html"
+       href="g06_micro_points_step_by_step.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Micro-anisotropic surfaces</p>
+        <p class="prev-next-title">Micro Points, Step by Step</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -941,6 +1101,7 @@ its computed solutions – no <code class="docutils literal notranslate"><span c
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#loading-both-model-iterations">Loading both model iterations</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-definition-vs-computed-solution">Model definition vs. computed solution</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-the-loaded-models">Comparing the loaded models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-file-keeps-what">Which file keeps what</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#saving-computed-results-instead">Saving computed results instead</a></li>
 </ul>
   </nav></div>
@@ -992,9 +1153,9 @@ its computed solutions – no <code class="docutils literal notranslate"><span c
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">

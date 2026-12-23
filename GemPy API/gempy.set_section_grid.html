@@ -25,9 +25,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="../_static/styles/theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -36,13 +36,13 @@
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/gempy.css?v=89773a00" />
+    <link rel="stylesheet" type="text/css" href="../_static/gempy.css?v=241c9195" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=bbd35c604f57c52de8e4"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4">
 
     <script src="../_static/documentation_options.js?v=a1254998"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
@@ -82,7 +82,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
@@ -147,15 +148,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../installation.html">
-    Installation
+  <a class="nav-link nav-internal" href="../start_here.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../tutorials/index.html">
-    GemPy Tutorials
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../how_to/index.html">
+    How-to guides
   </a>
 </li>
 
@@ -168,49 +176,18 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../external/external_examples.html">
-    External Examples
-  </a>
-</li>
-
-            <li class="nav-item dropdown">
-                <button class="btn dropdown-toggle nav-item" type="button"
-                data-bs-toggle="dropdown" aria-expanded="false"
-                aria-controls="pst-nav-more-links">
-                    More
-                </button>
-                <ul id="pst-nav-more-links" class="dropdown-menu">
-                    
-<li class=" current active">
-  <a class="nav-link dropdown-item nav-internal" href="../api_reference.html">
-    Code
+  <a class="nav-link nav-internal" href="../guides/index.html">
+    Reference
   </a>
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../meshing_and_field_queries.html">
-    Meshing options and fixed-weight field queries
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../api_reference.html">
+    API
   </a>
 </li>
 
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../resource_reporting.html">
-    Resource reporting with GemPy
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../numerical_robustness.html">
-    Numerical robustness
-  </a>
-</li>
-
-                </ul>
-            </li>
-            
   </ul>
 </nav></div>
       
@@ -222,7 +199,7 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -267,7 +244,7 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -307,15 +284,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../installation.html">
-    Installation
+  <a class="nav-link nav-internal" href="../start_here.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../tutorials/index.html">
-    GemPy Tutorials
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../how_to/index.html">
+    How-to guides
   </a>
 </li>
 
@@ -328,36 +312,15 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../external/external_examples.html">
-    External Examples
+  <a class="nav-link nav-internal" href="../guides/index.html">
+    Reference
   </a>
 </li>
 
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="../api_reference.html">
-    Code
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../meshing_and_field_queries.html">
-    Meshing options and fixed-weight field queries
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../resource_reporting.html">
-    Resource reporting with GemPy
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../numerical_robustness.html">
-    Numerical robustness
+    API
   </a>
 </li>
 
@@ -521,7 +484,7 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="../api_reference.html" class="nav-link">Code</a></li>
+    <li class="breadcrumb-item"><a href="../api_reference.html" class="nav-link">API</a></li>
     
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">gempy.set_section_grid</span></li>
   </ul>
@@ -549,15 +512,39 @@
 
 <section id="examples-using-gempy-set-section-grid">
 <h2>Examples using <code class="docutils literal notranslate"><span class="pre">gempy.set_section_grid</span></code><a class="headerlink" href="#examples-using-gempy-set-section-grid" title="Link to this heading">#</a></h2>
-<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Video Tutorial &quot;code-along&quot;: Modeling step by step"><img alt="" src="../_images/sphx_glr_video_tutorial_model_1_thumb.png" />
-<p><a class="reference internal" href="../tutorials/a_getting_started/video_tutorial_model_1.html"><span class="doc">Video Tutorial “code-along”: Modeling step by step</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Video Tutorial "code-along": Modeling step by step</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Why grids exist, and gempy&#x27;s different grid types"><img alt="" src="../_images/sphx_glr_c03_grids_thumb.png" />
-<p><a class="reference internal" href="../tutorials/b_fundamentals/c03_grids.html"><span class="doc">Grids: Regular, Octree, and Custom</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Grids: Regular, Octree, and Custom</div>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Video 1: Modeling Step by Step"><img alt="" src="../_images/sphx_glr_video_tutorial_model_1_thumb.png" />
+<p><a class="reference internal" href="../tutorials/a_getting_started/video_tutorial_model_1.html"><span class="doc">Video 1: Modeling Step by Step</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Video 1: Modeling Step by Step</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The handful of plots a beginner needs, and what each option does"><img alt="" src="../_images/sphx_glr_i09_looking_at_results_thumb.png" />
+<p><a class="reference internal" href="../tutorials/first_steps/i09_looking_at_results.html"><span class="doc">Looking at Results: Sections, Maps and 3D</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Looking at Results: Sections, Maps and 3D</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Reference for the grid container: dense, octree, custom, section, topography and centered grids"><img alt="" src="../_images/sphx_glr_c03_grids_thumb.png" />
+<p><a class="reference internal" href="../tutorials/b_fundamentals/c03_grids.html"><span class="doc">Grids: Where GemPy Evaluates a Model</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Grids: Where GemPy Evaluates a Model</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="A tour of gempy_viewer&#x27;s 2D plotting options"><img alt="" src="../_images/sphx_glr_d04_2d_visualization_thumb.png" />
 <p><a class="reference internal" href="../tutorials/b_fundamentals/d04_2d_visualization.html"><span class="doc">2D Visualization: Sections and Custom Plots</span></a></p>
   <div class="sphx-glr-thumbnail-title">2D Visualization: Sections and Custom Plots</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Give digitised map contacts an elevation from a coarse DEM, measure what that choice costs, and check a first model against the map"><img alt="" src="../_images/sphx_glr_c03_map_contacts_on_a_dem_thumb.png" />
+<p><a class="reference internal" href="../how_to/data/c03_map_contacts_on_a_dem.html"><span class="doc">Map Contacts on a Real DEM: The Turner Syncline</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Map Contacts on a Real DEM: The Turner Syncline</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Placing lines digitised on 2D sections along their map traces, and checking what a model built from them knows"><img alt="" src="../_images/sphx_glr_f06_cross_sections_to_3d_thumb.png" />
+<p><a class="reference internal" href="../how_to/data/f06_cross_sections_to_3d.html"><span class="doc">Digitised Cross-Sections to 3D Points</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Digitised Cross-Sections to 3D Points</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="From collar, survey and lithology logs of curving holes to exact 3D contacts and a model"><img alt="" src="../_images/sphx_glr_i09_deviated_drillholes_thumb.png" />
+<p><a class="reference internal" href="../how_to/data/i09_deviated_drillholes.html"><span class="doc">Deviated Drillholes</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Deviated Drillholes</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="What the contacts, the dip readings and the polarity on one hillside each add to a fold"><img alt="" src="../_images/sphx_glr_a01_folds_thumb.png" />
+<p><a class="reference internal" href="../how_to/structures/a01_folds.html"><span class="doc">Folds: From an Outcrop to an Overturned Limb</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Folds: From an Outcrop to an Overturned Limb</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Query a planned deviated well for the units it will meet, and for the MD, TVD and elevation where it enters the target"><img alt="" src="../_images/sphx_glr_e05_plan_a_deviated_well_thumb.png" />
+<p><a class="reference internal" href="../how_to/questions/e05_plan_a_deviated_well.html"><span class="doc">Plan a Well: Predicted Log and Depth to the Target</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Plan a Well: Predicted Log and Depth to the Target</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A labelled cross-section and geological map with legend, scale bar, vertical exaggeration and print export"><img alt="" src="../_images/sphx_glr_a01_report_figures_thumb.png" />
+<p><a class="reference internal" href="../how_to/outputs/a01_report_figures.html"><span class="doc">Report-Quality Figures: Section and Map</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Report-Quality Figures: Section and Map</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Map views at fixed elevations and one connected section along a bent line, for a report"><img alt="" src="../_images/sphx_glr_c03_depth_slices_and_fences_thumb.png" />
+<p><a class="reference internal" href="../how_to/outputs/c03_depth_slices_and_fences.html"><span class="doc">Depth Slices and Fence Diagrams</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Depth Slices and Fence Diagrams</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Cross-sections, topography, and geological maps of the Tertiary Alès basin"><img alt="" src="../_images/sphx_glr_Alesmodel_thumb.png" />
 <p><a class="reference internal" href="../examples/real/Alesmodel.html"><span class="doc">Alès Basin, France</span></a></p>
   <div class="sphx-glr-thumbnail-title">Alès Basin, France</div>
@@ -631,9 +618,9 @@
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">

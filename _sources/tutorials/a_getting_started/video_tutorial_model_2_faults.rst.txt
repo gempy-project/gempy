@@ -18,28 +18,29 @@
 .. _sphx_glr_tutorials_a_getting_started_video_tutorial_model_2_faults.py:
 
 
-Video Tutorial "code-along": Faults
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Video 2: Faults
+^^^^^^^^^^^^^^^
 
-.. GENERATED FROM PYTHON SOURCE LINES 8-13
+.. GENERATED FROM PYTHON SOURCE LINES 8-15
 
-This tutorial demonstrates step-by-step how to add faults to our geological models
-created with `gempy`. It follows the Video tutorial series available on the
-`gempy YouTube channel <https://www.youtube.com/@GemPy3D>`_. Please follow the first
-part of the tutorial to learn the basics of modeling with gempy before diving into
-this tutorial.
+This tutorial adds faults to a model, step by step. It follows the video series on the
+`GemPy YouTube channel <https://www.youtube.com/@GemPy3D>`_, but you do not need to
+watch the videos: each code cell has a short note on what it does and why. The code
+is the same as in the videos. It assumes the basics from
+:ref:`sphx_glr_tutorials_a_getting_started_video_tutorial_model_1.py` and
+:ref:`sphx_glr_tutorials_first_steps_a01_first_model.py`. Terms are explained in the
+:doc:`/guides/glossary`.
 
-.. GENERATED FROM PYTHON SOURCE LINES 16-23
+.. GENERATED FROM PYTHON SOURCE LINES 18-24
 
-Video tutorial faults: Introduction
-""""""""""""""""""""""""""""""""""""
+Video tutorial 8: Introduction to faults
+""""""""""""""""""""""""""""""""""""""""
 
-The first video introduces the concept of modeling faults with GemPy - please view
-online before starting the tutorial.
+The first video introduces the concept of modeling faults with GemPy. It is
+optional.
 
 
-
-.. GENERATED FROM PYTHON SOURCE LINES 25-36
+.. GENERATED FROM PYTHON SOURCE LINES 26-37
 
 .. raw:: html
 
@@ -53,7 +54,12 @@ online before starting the tutorial.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-46
+.. GENERATED FROM PYTHON SOURCE LINES 39-41
+
+``numpy`` is used further down to define arrays for new points and for the fault
+relation matrix.
+
+.. GENERATED FROM PYTHON SOURCE LINES 43-51
 
 .. code-block:: Python
 
@@ -72,7 +78,11 @@ online before starting the tutorial.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 57-63
+.. GENERATED FROM PYTHON SOURCE LINES 62-63
+
+The input data are CSV files in the ``gempy_data`` repository.
+
+.. GENERATED FROM PYTHON SOURCE LINES 65-71
 
 .. code-block:: Python
 
@@ -89,7 +99,12 @@ online before starting the tutorial.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 64-79
+.. GENERATED FROM PYTHON SOURCE LINES 72-74
+
+Create the model from the CSV files, as in the first tutorial. This model is
+3000 m long in x and contains one fault and three stratigraphic surfaces.
+
+.. GENERATED FROM PYTHON SOURCE LINES 76-91
 
 .. code-block:: Python
 
@@ -122,7 +137,13 @@ online before starting the tutorial.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 80-86
+.. GENERATED FROM PYTHON SOURCE LINES 92-95
+
+Plot the input data. The fault is the surface on the right that cuts across the
+others, and the layers are displaced along it, so the surface points of one layer
+sit at different heights on either side.
+
+.. GENERATED FROM PYTHON SOURCE LINES 97-103
 
 .. code-block:: Python
 
@@ -146,11 +167,19 @@ online before starting the tutorial.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae59d2850>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1ffdc9f650>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 87-100
+.. GENERATED FROM PYTHON SOURCE LINES 104-109
+
+A fault is interpolated in a *structural group* of its own, with its own scalar field. This call puts the fault in the
+youngest group, ``rock3`` in the next one, and ``rock1`` and ``rock2`` in the
+oldest. The first entry is the youngest group. (Older pages and API names such as
+``map_stack_to_surfaces`` call groups "series" or "stacks".) Group names are
+free text; they are not what makes a group a fault.
+
+.. GENERATED FROM PYTHON SOURCE LINES 111-124
 
 .. code-block:: Python
 
@@ -234,7 +263,14 @@ online before starting the tutorial.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 101-107
+.. GENERATED FROM PYTHON SOURCE LINES 125-129
+
+This is what makes a group a fault: ``set_is_fault`` changes the relation of the
+named group to *fault*. A fault group offsets the older groups it affects. By default a fault offsets every
+stratigraphic (non-fault) group below it; other faults are not offset unless you
+set the relation matrix.
+
+.. GENERATED FROM PYTHON SOURCE LINES 131-137
 
 .. code-block:: Python
 
@@ -311,7 +347,11 @@ online before starting the tutorial.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 108-114
+.. GENERATED FROM PYTHON SOURCE LINES 138-139
+
+Compute the model. The result shows the layers displaced along the fault.
+
+.. GENERATED FROM PYTHON SOURCE LINES 141-147
 
 .. code-block:: Python
 
@@ -340,7 +380,11 @@ online before starting the tutorial.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 115-122
+.. GENERATED FROM PYTHON SOURCE LINES 148-149
+
+Plot the result on section 20 along y.
+
+.. GENERATED FROM PYTHON SOURCE LINES 151-158
 
 .. code-block:: Python
 
@@ -365,11 +409,18 @@ online before starting the tutorial.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae57f7a50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1fdee5f750>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 123-131
+.. GENERATED FROM PYTHON SOURCE LINES 159-163
+
+Each group has its own scalar field, and the surfaces are isolines of it. These
+three plots show the fields of the fault (``series_n=0``), of ``rock3`` (1) and of
+``rock1`` and ``rock2`` (2). The field of the older groups is displaced across the
+fault, which is how the offset enters the model.
+
+.. GENERATED FROM PYTHON SOURCE LINES 165-173
 
 .. code-block:: Python
 
@@ -414,16 +465,16 @@ online before starting the tutorial.
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae574f850>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1ff6f126d0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 132-134
+.. GENERATED FROM PYTHON SOURCE LINES 174-176
 
 Video tutorial 9: Fault relations
 """""""""""""""""""""""""""""""""
 
-.. GENERATED FROM PYTHON SOURCE LINES 136-147
+.. GENERATED FROM PYTHON SOURCE LINES 178-189
 
 .. raw:: html
 
@@ -437,7 +488,7 @@ Video tutorial 9: Fault relations
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 149-154
+.. GENERATED FROM PYTHON SOURCE LINES 191-196
 
 .. warning::
    In the following section we will make several changes to the existing model.
@@ -445,7 +496,13 @@ Video tutorial 9: Fault relations
    reordering the structural frame. Executing these cells more than once can lead to
    errors as things will be added twice.
 
-.. GENERATED FROM PYTHON SOURCE LINES 156-176
+.. GENERATED FROM PYTHON SOURCE LINES 198-201
+
+The next steps add a second fault from code, and then change how the faults and
+the layers relate. First, the surface points and the orientation of the new fault
+(its name is ``fault0``), as tables with one row per point.
+
+.. GENERATED FROM PYTHON SOURCE LINES 203-223
 
 .. code-block:: Python
 
@@ -476,11 +533,12 @@ Video tutorial 9: Fault relations
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 177-178
+.. GENERATED FROM PYTHON SOURCE LINES 224-226
 
-They are combined into a new structural element.
+They are combined into a new *structural element*: one surface together with its
+data and a colour. The colour is replaced when the group becomes a fault.
 
-.. GENERATED FROM PYTHON SOURCE LINES 180-189
+.. GENERATED FROM PYTHON SOURCE LINES 228-237
 
 .. code-block:: Python
 
@@ -500,12 +558,14 @@ They are combined into a new structural element.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 190-192
+.. GENERATED FROM PYTHON SOURCE LINES 238-242
 
-Next, a new structural group that contains the new element, inserted into the
-structural frame at first position (index 0).
+Next, the element is put in a new structural group. The group is created with the relation
+*erode*, the relation of an ordinary stratigraphic group, and is turned into a
+fault in the next cell. ``insert_group`` places it at index 0, which makes it the
+youngest group in the structural frame.
 
-.. GENERATED FROM PYTHON SOURCE LINES 194-206
+.. GENERATED FROM PYTHON SOURCE LINES 244-256
 
 .. code-block:: Python
 
@@ -528,7 +588,11 @@ structural frame at first position (index 0).
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 207-213
+.. GENERATED FROM PYTHON SOURCE LINES 257-258
+
+Mark the new group as a fault, as before.
+
+.. GENERATED FROM PYTHON SOURCE LINES 260-266
 
 .. code-block:: Python
 
@@ -617,7 +681,14 @@ structural frame at first position (index 0).
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 214-225
+.. GENERATED FROM PYTHON SOURCE LINES 267-271
+
+The new fault cuts the layers on the right side of the model, so the layers need
+data on that side too. Otherwise the interpolation would have to extrapolate the
+layers across the fault. This cell adds three surface points on the right side of
+the fault for ``rock2``.
+
+.. GENERATED FROM PYTHON SOURCE LINES 273-284
 
 .. code-block:: Python
 
@@ -711,11 +782,11 @@ structural frame at first position (index 0).
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 226-227
+.. GENERATED FROM PYTHON SOURCE LINES 285-286
 
-The same for the two other elements.
+The same for ``rock1``, with three surface points.
 
-.. GENERATED FROM PYTHON SOURCE LINES 229-239
+.. GENERATED FROM PYTHON SOURCE LINES 288-298
 
 .. code-block:: Python
 
@@ -808,7 +879,11 @@ The same for the two other elements.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 240-251
+.. GENERATED FROM PYTHON SOURCE LINES 299-300
+
+And for ``rock3``.
+
+.. GENERATED FROM PYTHON SOURCE LINES 302-313
 
 .. code-block:: Python
 
@@ -902,7 +977,11 @@ The same for the two other elements.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 252-259
+.. GENERATED FROM PYTHON SOURCE LINES 314-315
+
+Check the input data. Hiding the units and boundaries makes the points easier to see.
+
+.. GENERATED FROM PYTHON SOURCE LINES 317-324
 
 .. code-block:: Python
 
@@ -925,7 +1004,11 @@ The same for the two other elements.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 263-269
+.. GENERATED FROM PYTHON SOURCE LINES 328-329
+
+Compute again with the new fault and data.
+
+.. GENERATED FROM PYTHON SOURCE LINES 331-337
 
 .. code-block:: Python
 
@@ -955,7 +1038,11 @@ The same for the two other elements.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 270-276
+.. GENERATED FROM PYTHON SOURCE LINES 338-339
+
+Plot the result.
+
+.. GENERATED FROM PYTHON SOURCE LINES 341-347
 
 .. code-block:: Python
 
@@ -977,7 +1064,14 @@ The same for the two other elements.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 280-297
+.. GENERATED FROM PYTHON SOURCE LINES 351-355
+
+To show that the order matters, ``rock3`` is made younger than both faults, so
+they no longer offset it. To change the order, a new group with ``rock3`` is added at index 0 (the
+youngest position), and the old group that held ``rock3`` is removed. The element
+is moved, not copied, so its data stay with it.
+
+.. GENERATED FROM PYTHON SOURCE LINES 357-374
 
 .. code-block:: Python
 
@@ -1077,7 +1171,11 @@ The same for the two other elements.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 298-304
+.. GENERATED FROM PYTHON SOURCE LINES 375-376
+
+Compute with the new order.
+
+.. GENERATED FROM PYTHON SOURCE LINES 378-384
 
 .. code-block:: Python
 
@@ -1107,7 +1205,11 @@ The same for the two other elements.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 305-311
+.. GENERATED FROM PYTHON SOURCE LINES 385-386
+
+Plot the result with the new order.
+
+.. GENERATED FROM PYTHON SOURCE LINES 388-394
 
 .. code-block:: Python
 
@@ -1129,7 +1231,16 @@ The same for the two other elements.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 315-330
+.. GENERATED FROM PYTHON SOURCE LINES 398-404
+
+By default a fault offsets every stratigraphic group below it, and no other
+fault. The *fault relation matrix* sets the relations explicitly. Rows and columns follow the order of the groups from youngest to
+oldest (now ``Strat_Series0``, ``Fault_Series0``, ``Fault_Series1``,
+``Strat_Series2``). A 1 in row *i*, column *j* means that the fault in group *i*
+offsets group *j*. Here the only 1 says that ``Fault_Series1``, the original
+fault, offsets ``Strat_Series2``, and no other relations are active.
+
+.. GENERATED FROM PYTHON SOURCE LINES 406-421
 
 .. code-block:: Python
 
@@ -1227,7 +1338,11 @@ The same for the two other elements.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 331-337
+.. GENERATED FROM PYTHON SOURCE LINES 422-423
+
+Compute with the new relations.
+
+.. GENERATED FROM PYTHON SOURCE LINES 425-431
 
 .. code-block:: Python
 
@@ -1257,7 +1372,11 @@ The same for the two other elements.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 338-344
+.. GENERATED FROM PYTHON SOURCE LINES 432-433
+
+Plot the result.
+
+.. GENERATED FROM PYTHON SOURCE LINES 435-441
 
 .. code-block:: Python
 
@@ -1279,12 +1398,12 @@ The same for the two other elements.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 348-350
+.. GENERATED FROM PYTHON SOURCE LINES 445-447
 
 Video tutorial 10: Fault groups and cross-cutting faults
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-.. GENERATED FROM PYTHON SOURCE LINES 352-363
+.. GENERATED FROM PYTHON SOURCE LINES 449-460
 
 .. raw:: html
 
@@ -1298,7 +1417,12 @@ Video tutorial 10: Fault groups and cross-cutting faults
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 365-381
+.. GENERATED FROM PYTHON SOURCE LINES 462-464
+
+The last example uses a different model with three faults: two younger ones
+(in one group) that cut and offset an older one.
+
+.. GENERATED FROM PYTHON SOURCE LINES 466-482
 
 .. code-block:: Python
 
@@ -1332,7 +1456,15 @@ Video tutorial 10: Fault groups and cross-cutting faults
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 382-404
+.. GENERATED FROM PYTHON SOURCE LINES 483-488
+
+Two fault groups are used here. ``Fault_Series2`` holds ``fault3`` and ``fault2``,
+and ``Fault_Series1`` holds ``fault1``. Surfaces in the same group share one
+scalar field, so the two faults of ``Fault_Series2`` are interpolated together.
+Both groups are marked as faults. The last lines change colours so the surfaces
+can be told apart; colours have no effect on the computation.
+
+.. GENERATED FROM PYTHON SOURCE LINES 490-512
 
 .. code-block:: Python
 
@@ -1365,7 +1497,11 @@ Video tutorial 10: Fault groups and cross-cutting faults
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 405-410
+.. GENERATED FROM PYTHON SOURCE LINES 513-514
+
+Display the structural frame to check the groups and the relation matrix.
+
+.. GENERATED FROM PYTHON SOURCE LINES 516-521
 
 .. code-block:: Python
 
@@ -1451,7 +1587,13 @@ Video tutorial 10: Fault groups and cross-cutting faults
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 411-425
+.. GENERATED FROM PYTHON SOURCE LINES 522-525
+
+Here ``Fault_Series2`` offsets ``Fault_Series1`` and the stratigraphic group, and
+``Fault_Series1`` offsets the stratigraphic group. This is what makes the faults
+cross-cutting: a younger fault may displace an older one.
+
+.. GENERATED FROM PYTHON SOURCE LINES 527-541
 
 .. code-block:: Python
 
@@ -1546,7 +1688,11 @@ Video tutorial 10: Fault groups and cross-cutting faults
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 426-432
+.. GENERATED FROM PYTHON SOURCE LINES 542-543
+
+Plot the input data of the cross-cutting model.
+
+.. GENERATED FROM PYTHON SOURCE LINES 545-551
 
 .. code-block:: Python
 
@@ -1570,11 +1716,15 @@ Video tutorial 10: Fault groups and cross-cutting faults
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae5885de0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1fc830c9f0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 433-439
+.. GENERATED FROM PYTHON SOURCE LINES 552-553
+
+Compute the model.
+
+.. GENERATED FROM PYTHON SOURCE LINES 555-561
 
 .. code-block:: Python
 
@@ -1603,7 +1753,12 @@ Video tutorial 10: Fault groups and cross-cutting faults
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 440-445
+.. GENERATED FROM PYTHON SOURCE LINES 562-564
+
+The layers are displaced by the faults. Through the relation matrix,
+``Fault_Series2`` is also allowed to offset ``Fault_Series1``.
+
+.. GENERATED FROM PYTHON SOURCE LINES 566-571
 
 .. code-block:: Python
 
@@ -1626,14 +1781,14 @@ Video tutorial 10: Fault groups and cross-cutting faults
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae58b0890>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1fc831caa0>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 12.947 seconds)
+   **Total running time of the script:** (0 minutes 12.836 seconds)
 
 
 .. _sphx_glr_download_tutorials_a_getting_started_video_tutorial_model_2_faults.py:

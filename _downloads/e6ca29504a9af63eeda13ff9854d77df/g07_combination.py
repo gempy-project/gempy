@@ -2,10 +2,9 @@
 Model 7 - Combination
 =======================
 
-Combining faults and unconformities
+A fold, an unconformity and a fault in one model.
 
-This script creates a folded domain featuring an unconformity and a fault using GemPy,
-an open-source, Python-based library for building implicit geological models.
+A fold, a flat unconformity and a fault are kept apart by three groups.
 """
 
 # Import necessary libraries
@@ -13,6 +12,23 @@ import gempy as gp
 import gempy_viewer as gpv
 
 # sphinx_gallery_thumbnail_number = 2
+
+# %%
+# What makes this geometry
+# -------------------------
+# The input is 102 surface points and 8 orientations on a 2500 x 1000 x 1000 m extent. ``rock1`` (45
+# points) and ``rock2`` (39) are folded layers, with six orientations at x = 0 (dip 335, one per surface at
+# each of three y values). ``rock3`` (15 points, z = 650 to 800) has one flat orientation at z = 800 and
+# forms the unconformity. The fault has 3 points at x = 2000, z = 400 and one orientation with a dip of 55.
+#
+# Three groups give three scalar fields. ``Fault_Series`` is first, so it is the youngest and offsets
+# everything else, including ``rock3``. ``Strat_Series1`` holds ``rock3`` and erodes ``Strat_Series2``,
+# which holds the folded layers. The octree surface level is raised to 5 so the surface meshes, including
+# the fault, are extracted at a finer level; the 20 x 20 x 20 grid makes the 2D lithology plots blocky.
+#
+# To try it, set the dip of the fault orientation to 75 in the CSV (download it and point ``path_to_data`` at it).
+# The fault should become steeper, so it crosses fewer x values between the top and the bottom of the
+# model.
 
 # %%
 # Generate the model
@@ -34,7 +50,7 @@ geo_model = gp.create_geomodel(
 )
 
 # %%
-# Map the geological series to surfaces, then compute the model.
+# Map the surfaces to groups, then compute the model.
 gp.map_stack_to_surfaces(
     gempy_model=geo_model,
     mapping_object={

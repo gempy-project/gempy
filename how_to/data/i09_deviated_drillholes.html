@@ -1,0 +1,1873 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Deviated Drillholes &#8212; GemPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../_static/styles/theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=241c9195" />
+  
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=bbd35c604f57c52de8e4"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4">
+
+    <script src="../../_static/documentation_options.js?v=a1254998"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'how_to/data/i09_deviated_drillholes';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/gempy.js?v=f15e78af"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Horizons from Other Software" href="j10_horizons_from_other_software.html" />
+    <link rel="prev" title="Formation Tops from Wells" href="h08_formation_tops.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.2.0a1.dev11+g9c0f4e665.d20261026" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../_static/gempy.png" class="logo__image only-light" alt="GemPy - Home"/>
+    <img src="../../_static/gempy_dark.png" class="logo__image only-dark pst-js-only" alt="GemPy - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Getting your data in</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="a01_field_map.html">From a Field Map: Contacts and Strike/Dip</a></li>
+<li class="toctree-l2"><a class="reference internal" href="b02_gis_layers_to_gempy.html">From GIS Layers to GemPy: A Geological Map, Field Measurements and a DEM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c03_map_contacts_on_a_dem.html">Map Contacts on a Real DEM: The Turner Syncline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="d04_compass_readings.html">Compass Readings to Orientations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="e05_check_data_before_computing.html">Check Your Data Before You Compute</a></li>
+<li class="toctree-l2"><a class="reference internal" href="f06_cross_sections_to_3d.html">Digitised Cross-Sections to 3D Points</a></li>
+<li class="toctree-l2"><a class="reference internal" href="g07_boreholes_with_pandas.html">Boreholes to a Model with pandas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="h08_formation_tops.html">Formation Tops from Wells</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Deviated Drillholes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j10_horizons_from_other_software.html">Horizons from Other Software</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../structures/index.html">Modelling geological structures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../structures/a01_folds.html">Folds: From an Outcrop to an Overturned Limb</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/b02_units_that_stop.html">Units That Stop: Pinch-Outs, Channels, Lenses and Empty Space</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/c03_intrusions.html">Intrusions and Top Surfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/d04_dykes_sills_veins.html">Dykes, Sills and Veins: Thin Bodies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/e05_salt_diapirs.html">Salt Domes and Diapirs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/f06_unconformities.html">Several Unconformities in One Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/g07_fault_throw.html">Fault Throw</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/h08_fault_networks.html">Fault Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/i09_thrusts.html">Thrusts and Repeated Stratigraphy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/j10_units_that_change_thickness.html">Units That Change Thickness</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../questions/index.html">Testing a model and asking it questions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../questions/a01_model_vs_geological_map.html">Check the Model Against the Geological Map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/b02_cross_validation_boreholes.html">Cross-Validation with Boreholes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/c03_new_borehole_update.html">A New Borehole Arrives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/d04_gravity_profile.html">Testing an Interpretation Against a Gravity Profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/e05_plan_a_deviated_well.html">Plan a Well: Predicted Log and Depth to the Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/f06_monte_carlo_uncertainty.html">Uncertainty by Monte Carlo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/g07_fault_crossing_probability.html">Will the Well Cross the Fault?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/h08_tunnel_alignment.html">Ground Conditions Along a Tunnel Alignment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/i09_co2_closure_and_spill_point.html">CO2 Storage Screening: Closure and Spill Point</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../outputs/index.html">Maps, figures and hand-off</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/a01_report_figures.html">Report-Quality Figures: Section and Map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/b02_structure_contour_maps.html">Structure-Contour, Depth and Isopach Maps as GeoTIFF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/c03_depth_slices_and_fences.html">Depth Slices and Fence Diagrams</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/d04_volumes_per_fault_block.html">Volumes per Unit and Fault Block</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/e05_export_formats.html">Exporting to Other Software</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/f06_thermal_properties.html">Thermal Properties per Unit and Export to a Heat-Flow Simulator</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">How-to guides</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Getting your data in</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Deviated Drillholes</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-how-to-data-i09-deviated-drillholes-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="deviated-drillholes">
+<span id="sphx-glr-how-to-data-i09-deviated-drillholes-py"></span><h1>Deviated Drillholes<a class="headerlink" href="#deviated-drillholes" title="Link to this heading">#</a></h1>
+<p>From collar, survey and lithology logs of curving holes to exact 3D contacts and a model</p>
+<p>Angled exploration holes bend as they go down. A collar table says where each hole
+starts, a downhole survey says which way it points at each depth, and a lithology log
+says which rock the hole passes between two depths along the hole. This page
+desurveys such holes with <code class="docutils literal notranslate"><span class="pre">subsurface</span></code> (survey angles to 3D positions), turns the
+logged contacts into exact 3D surface points, removes a logged unit that is not
+stratigraphy (a dyke), builds a model and checks it in 3D. Vertical holes need no survey;
+see <a class="reference internal" href="g07_boreholes_with_pandas.html#sphx-glr-how-to-data-g07-boreholes-with-pandas-py"><span class="std std-ref">Boreholes to a Model with pandas</span></a> for those. Terms such as
+<em>surface points</em> and <em>orientations</em> are defined in the <a class="reference internal" href="../../guides/glossary.html"><span class="doc">Glossary</span></a>.</p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm gp-requirements docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Requirements</div>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-success sd-bg-text-success">stable</span> <span class="sd-sphinx-override sd-badge sd-outline-secondary sd-text-secondary">runs in about 5 s</span></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>subsurface-terra<span class="w"> </span>wellpathpy<span class="w"> </span>pandas<span class="w"> </span>gempy_viewer<span class="w"> </span>pyvista
+</pre></div>
+</div>
+<p class="sd-card-text"><strong>Beyond core GemPy:</strong> <code class="docutils literal notranslate"><span class="pre">subsurface</span></code> (table readers, desurveying, borehole
+sets), <code class="docutils literal notranslate"><span class="pre">wellpathpy</span></code> (minimum curvature, used by <code class="docutils literal notranslate"><span class="pre">subsurface</span></code>), <code class="docutils literal notranslate"><span class="pre">pandas</span></code>,
+<code class="docutils literal notranslate"><span class="pre">pyvista</span></code> and <code class="docutils literal notranslate"><span class="pre">gempy_viewer</span></code> (3-D plot), <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></p>
+</div>
+</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">pyvista</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pv</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">gempy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gp</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">gempy_viewer</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gpv</span><span class="w">
+</span></pre></div></div>
+<p>The table readers, the desurveying and the conversion to PyVista come from
+<code class="docutils literal notranslate"><span class="pre">subsurface</span></code>.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">subsurface</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">subsurface</span><span class="nn">.</span><span class="nn">core</span><span class="nn">.</span><span class="nn">geological_formats</span><span class="w"> </span><span class="kn">import</span> <span class="n">Collars</span><span class="p">,</span> <span class="n">Survey</span><span class="p">,</span> <span class="n">BoreholeSet</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">subsurface</span><span class="nn">.</span><span class="nn">core</span><span class="nn">.</span><span class="nn">geological_formats</span><span class="nn">.</span><span class="nn">boreholes</span><span class="nn">.</span><span class="nn">_combine_trajectories</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="w">
+</span>    <span class="n">MergeOptions</span><span class="p">)</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">subsurface</span><span class="nn">.</span><span class="nn">core</span><span class="nn">.</span><span class="nn">reader_helpers</span><span class="nn">.</span><span class="nn">readers_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">GenericReaderFilesHelper</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">subsurface</span><span class="nn">.</span><span class="nn">core</span><span class="nn">.</span><span class="nn">structs</span><span class="nn">.</span><span class="nn">base_structures</span><span class="nn">.</span><span class="nn">base_structures_enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">SpecialCellCase</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">subsurface</span><span class="nn">.</span><span class="nn">modules</span><span class="nn">.</span><span class="nn">reader</span><span class="nn">.</span><span class="nn">wells</span><span class="nn">.</span><span class="nn">read_borehole_interface</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="w">
+</span>    <span class="n">read_collar</span><span class="p">,</span> <span class="n">read_survey</span><span class="p">,</span> <span class="n">read_lith</span><span class="p">)</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">subsurface</span><span class="nn">.</span><span class="nn">modules</span><span class="nn">.</span><span class="nn">visualization</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_pyvista_line</span><span class="w">
+</span></pre></div></div>
+<section id="the-three-tables">
+<h2>The three tables<a class="headerlink" href="#the-three-tables" title="Link to this heading">#</a></h2>
+<p>The data are <strong>synthetic</strong>: ten holes in a local mine grid (metres) are drilled
+toward azimuth 270 (west) at 60 degrees below horizontal, 270 to 390 m long. They
+curve as real holes do: the azimuth drifts clockwise, the dip flattens
+with depth, and the survey angles carry a little random noise. Below a thin cover
+the units dip 35 degrees to the east (toward azimuth 090), so the holes are drilled
+against the dip and cut the beds at nearly right angles. The data are generated into three CSV files in a temporary
+folder, not in the source tree. Only the files matter for the rest of the page. The
+ground truth is not used below.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="w">
+</span></pre></div></div>
+<p>The collar table has the hole name and the x, y, z of the mouth. The survey table
+has a row per survey station: the depth along the hole (measured depth, not vertical
+depth), the azimuth (degrees clockwise from north) and the <strong>dip</strong>, which is
+negative when the hole points down. The lithology table has the depth where each logged
+interval starts and ends (<code class="docutils literal notranslate"><span class="pre">from</span></code>, <code class="docutils literal notranslate"><span class="pre">to</span></code>) and its lithology.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">OUT</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">*.csv</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">collars.csv</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>['collars.csv', 'lithology.csv', 'survey.csv']
+</pre></div>
+</div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>hole_id</th>
+      <th>x</th>
+      <th>y</th>
+      <th>z</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>DH01</td>
+      <td>1250.0</td>
+      <td>2090.9</td>
+      <td>312.8</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>DH02</td>
+      <td>1358.9</td>
+      <td>2083.5</td>
+      <td>319.3</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>DH03</td>
+      <td>1310.3</td>
+      <td>2076.5</td>
+      <td>315.8</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>DH04</td>
+      <td>1090.1</td>
+      <td>2133.5</td>
+      <td>312.2</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>DH05</td>
+      <td>1120.1</td>
+      <td>2151.4</td>
+      <td>312.9</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>DH06</td>
+      <td>1349.4</td>
+      <td>2166.0</td>
+      <td>319.1</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>DH07</td>
+      <td>1002.1</td>
+      <td>2298.7</td>
+      <td>304.0</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>DH08</td>
+      <td>1328.5</td>
+      <td>2237.8</td>
+      <td>317.8</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>DH09</td>
+      <td>1318.8</td>
+      <td>2186.7</td>
+      <td>318.5</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>DH10</td>
+      <td>1187.2</td>
+      <td>2296.7</td>
+      <td>314.8</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">survey.csv</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>hole_id</th>
+      <th>depth</th>
+      <th>azimuth</th>
+      <th>dip</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>DH01</td>
+      <td>0.0</td>
+      <td>270.0</td>
+      <td>-60.0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>DH01</td>
+      <td>30.0</td>
+      <td>270.9</td>
+      <td>-59.1</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>DH01</td>
+      <td>60.0</td>
+      <td>271.7</td>
+      <td>-58.8</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>DH01</td>
+      <td>90.0</td>
+      <td>272.8</td>
+      <td>-58.4</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>DH01</td>
+      <td>120.0</td>
+      <td>274.3</td>
+      <td>-57.0</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>DH01</td>
+      <td>150.0</td>
+      <td>274.8</td>
+      <td>-56.8</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>DH01</td>
+      <td>180.0</td>
+      <td>276.0</td>
+      <td>-56.8</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>DH01</td>
+      <td>210.0</td>
+      <td>277.3</td>
+      <td>-55.8</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">lithology.csv</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">hole_id == </span><span class="s2">'</span><span class="s2">DH01</span><span class="s2">'</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>hole_id</th>
+      <th>from</th>
+      <th>to</th>
+      <th>lith</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>DH01</td>
+      <td>0.0</td>
+      <td>13.4</td>
+      <td>Cover</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>DH01</td>
+      <td>13.4</td>
+      <td>15.8</td>
+      <td>Volcanics</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>DH01</td>
+      <td>15.8</td>
+      <td>21.9</td>
+      <td>Volcanics</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>DH01</td>
+      <td>21.9</td>
+      <td>28.0</td>
+      <td>Volcanics</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>DH01</td>
+      <td>28.0</td>
+      <td>39.4</td>
+      <td>Volcanics</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>DH01</td>
+      <td>39.4</td>
+      <td>47.3</td>
+      <td>Volcanics</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>DH01</td>
+      <td>47.3</td>
+      <td>50.0</td>
+      <td>Volcanics</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>DH01</td>
+      <td>50.0</td>
+      <td>64.9</td>
+      <td>Volcanics</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>DH01</td>
+      <td>64.9</td>
+      <td>78.5</td>
+      <td>Volcanics</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>DH01</td>
+      <td>78.5</td>
+      <td>92.4</td>
+      <td>Volcanics</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>DH01</td>
+      <td>92.4</td>
+      <td>97.6</td>
+      <td>Volcanics</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>DH01</td>
+      <td>97.6</td>
+      <td>104.7</td>
+      <td>Volcanics</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /></section>
+<section id="reading-the-tables-with-subsurface">
+<h2>Reading the tables with subsurface<a class="headerlink" href="#reading-the-tables-with-subsurface" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">read_collar</span></code>, <code class="docutils literal notranslate"><span class="pre">read_survey</span></code> and <code class="docutils literal notranslate"><span class="pre">read_lith</span></code> read a file into a table
+and rename the columns to the names <code class="docutils literal notranslate"><span class="pre">subsurface</span></code> expects: <code class="docutils literal notranslate"><span class="pre">md</span></code> (measured depth),
+<code class="docutils literal notranslate"><span class="pre">azi</span></code>, <code class="docutils literal notranslate"><span class="pre">top</span></code> and <code class="docutils literal notranslate"><span class="pre">base</span></code>, and <code class="docutils literal notranslate"><span class="pre">component</span> <span class="pre">lith</span></code> for the rock. <code class="docutils literal notranslate"><span class="pre">read_lith</span></code>
+also numbers the lithologies in <code class="docutils literal notranslate"><span class="pre">lith_ids</span></code>, <strong>alphabetically</strong> by name, not in
+the order of the log. <code class="docutils literal notranslate"><span class="pre">index_col</span></code> makes the hole name the index.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">collar_df</span> <span class="o">=</span> <span class="n">read_collar</span><span class="p">(</span><span class="n">GenericReaderFilesHelper</span><span class="p">(</span><span class="w">
+</span>    <span class="n">file_or_buffer</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">collars.csv</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">index_col</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">hole_id</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">usecols</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">hole_id</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">survey_df</span> <span class="o">=</span> <span class="n">read_survey</span><span class="p">(</span><span class="n">GenericReaderFilesHelper</span><span class="p">(</span><span class="w">
+</span>    <span class="n">file_or_buffer</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">survey.csv</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">index_col</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">hole_id</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">columns_map</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;</span><span class="s2">depth</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">md</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">azimuth</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">azi</span><span class="s2">&quot;</span><span class="p">}</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">lith_df</span> <span class="o">=</span> <span class="n">read_lith</span><span class="p">(</span><span class="n">GenericReaderFilesHelper</span><span class="p">(</span><span class="w">
+</span>    <span class="n">file_or_buffer</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">lithology.csv</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">index_col</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">hole_id</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">columns_map</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;</span><span class="s2">from</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">top</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">to</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">base</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">lith</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">component lith</span><span class="s2">&quot;</span><span class="p">}</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">lith_ids</span> <span class="o">=</span> <span class="n">lith_df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">component lith</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>                           <span class="n">observed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">lith_ids</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">first</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="n">lith_ids</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">survey_df</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>{'Cover': 1, 'Dyke': 2, 'Footwall': 3, 'Ore_Horizon': 4, 'Shale': 5, 'Volcanics': 6}
+</pre></div>
+</div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>md</th>
+      <th>azi</th>
+      <th>inc</th>
+    </tr>
+    <tr>
+      <th>hole_id</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>DH01</th>
+      <td>0.0</td>
+      <td>270.0</td>
+      <td>150.0</td>
+    </tr>
+    <tr>
+      <th>DH01</th>
+      <td>30.0</td>
+      <td>270.9</td>
+      <td>149.1</td>
+    </tr>
+    <tr>
+      <th>DH01</th>
+      <td>60.0</td>
+      <td>271.7</td>
+      <td>148.8</td>
+    </tr>
+    <tr>
+      <th>DH01</th>
+      <td>90.0</td>
+      <td>272.8</td>
+      <td>148.4</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /></section>
+<section id="survey-angle-conventions">
+<h2>Survey angle conventions<a class="headerlink" href="#survey-angle-conventions" title="Link to this heading">#</a></h2>
+<p>The survey table was written with a <code class="docutils literal notranslate"><span class="pre">dip</span></code> column, and <code class="docutils literal notranslate"><span class="pre">read_survey</span></code> has turned it
+into <code class="docutils literal notranslate"><span class="pre">inc</span></code>: <code class="docutils literal notranslate"><span class="pre">inc</span> <span class="pre">=</span> <span class="pre">90</span> <span class="pre">-</span> <span class="pre">dip</span></code>. A dip of -60 (pointing 60 degrees below horizontal)
+becomes an <code class="docutils literal notranslate"><span class="pre">inc</span></code> of 150. In <code class="docutils literal notranslate"><span class="pre">subsurface</span></code>, <code class="docutils literal notranslate"><span class="pre">inc</span></code> is measured from the vertical
+<strong>upward</strong> direction: 0 points straight up, 90 is horizontal and 180 points straight
+down. This is not the oil-and-gas convention, where the inclination is measured from
+vertical <strong>downward</strong> (0 is straight down). A survey in that convention has to be
+converted to a dip, <code class="docutils literal notranslate"><span class="pre">dip</span> <span class="pre">=</span> <span class="pre">inclination</span> <span class="pre">-</span> <span class="pre">90</span></code>, before reading. The same hole in the oil-and-gas
+convention has an inclination of 30 (60 below horizontal is 30 from straight down), so
+<code class="docutils literal notranslate"><span class="pre">dip</span> <span class="pre">=</span> <span class="pre">30</span> <span class="pre">-</span> <span class="pre">90</span> <span class="pre">=</span> <span class="pre">-60</span></code>.</p>
+<p>Passing the oil-and-gas inclination as <code class="docutils literal notranslate"><span class="pre">inc</span></code> does not raise an error. The hole
+points the wrong way. The helper below desurveys one hole and returns the elevation
+of its end point for both readings, so you can see the difference.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">desurvey_hole</span><span class="p">(</span><span class="n">hole</span><span class="p">,</span> <span class="n">survey_table</span><span class="p">,</span> <span class="n">lith_table</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Trajectory of a single hole from a table with ``md``, ``azi`` and ``inc``.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">one_survey</span> <span class="o">=</span> <span class="n">Survey</span><span class="o">.</span><span class="n">from_df</span><span class="p">(</span><span class="n">survey_table</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="p">[</span><span class="n">hole</span><span class="p">]</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                                <span class="n">attr_df</span><span class="o">=</span><span class="n">lith_table</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="p">[</span><span class="n">hole</span><span class="p">]</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="n">one_survey</span><span class="o">.</span><span class="n">update_survey_with_lith</span><span class="p">(</span><span class="n">lith_table</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="p">[</span><span class="n">hole</span><span class="p">]</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="n">row</span> <span class="o">=</span> <span class="n">collar_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="p">[</span><span class="n">hole</span><span class="p">]</span><span class="p">]</span><span class="w">
+</span>    <span class="n">one_collar</span> <span class="o">=</span> <span class="n">Collars</span><span class="p">(</span><span class="n">ids</span><span class="o">=</span><span class="p">[</span><span class="n">hole</span><span class="p">]</span><span class="p">,</span> <span class="n">collar_loc</span><span class="o">=</span><span class="n">ss</span><span class="o">.</span><span class="n">PointSet</span><span class="p">(</span><span class="w">
+</span>        <span class="n">data</span><span class="o">=</span><span class="n">ss</span><span class="o">.</span><span class="n">UnstructuredData</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">vertex</span><span class="o">=</span><span class="n">row</span><span class="p">[</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span><span class="w">
+</span>                                            <span class="n">cells</span><span class="o">=</span><span class="n">SpecialCellCase</span><span class="o">.</span><span class="n">POINTS</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">one</span> <span class="o">=</span> <span class="n">BoreholeSet</span><span class="p">(</span><span class="n">collars</span><span class="o">=</span><span class="n">one_collar</span><span class="p">,</span> <span class="n">survey</span><span class="o">=</span><span class="n">one_survey</span><span class="p">,</span><span class="w">
+</span>                      <span class="n">merge_option</span><span class="o">=</span><span class="n">MergeOptions</span><span class="o">.</span><span class="n">INTERSECT</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">one</span><span class="o">.</span><span class="n">combined_trajectory</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">vertex</span><span class="w">
+</span></pre></div></div>
+<p>DH01 is desurveyed twice: once from the table as read, and once with its <code class="docutils literal notranslate"><span class="pre">inc</span></code>
+column overwritten by the oil-and-gas inclination. Compare the two end
+elevations with the collar.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">hole</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">DH01</span><span class="s2">&quot;</span><span class="w">
+</span><span class="c1"># oil-and-gas inclination (from vertical down) is 180 - inc</span><span class="w">
+</span><span class="n">inclination_down</span> <span class="o">=</span> <span class="mi">180</span> <span class="o">-</span> <span class="n">survey_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="p">[</span><span class="n">hole</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">inc</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span><span class="n">correct</span> <span class="o">=</span> <span class="n">desurvey_hole</span><span class="p">(</span><span class="n">hole</span><span class="p">,</span> <span class="n">survey_df</span><span class="p">,</span> <span class="n">lith_df</span><span class="p">)</span><span class="w">
+</span><span class="n">wrong_table</span> <span class="o">=</span> <span class="n">survey_df</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">wrong_table</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">inc</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">180</span> <span class="o">-</span> <span class="n">survey_df</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">inc</span><span class="s2">&quot;</span><span class="p">]</span>      <span class="c1"># oil-and-gas numbers passed as 'inc'</span><span class="w">
+</span><span class="n">wrong</span> <span class="o">=</span> <span class="n">desurvey_hole</span><span class="p">(</span><span class="n">hole</span><span class="p">,</span> <span class="n">wrong_table</span><span class="p">,</span> <span class="n">lith_df</span><span class="p">)</span><span class="w">
+</span><span class="n">inc_up</span> <span class="o">=</span> <span class="n">survey_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">hole</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">inc</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">inc (from vertical up) at the collar: </span><span class="si">{</span><span class="n">inc_up</span><span class="si">}</span><span class="s2"> </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">-&gt; inclination from vertical down: </span><span class="si">{</span><span class="n">inclination_down</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">hole</span><span class="si">}</span><span class="s2"> collar z = </span><span class="si">{</span><span class="n">collar_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">hole</span><span class="p">,</span><span class="w"> </span><span class="s1">'</span><span class="s1">z</span><span class="s1">'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> m</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">end z when read as dip: </span><span class="si">{</span><span class="n">correct</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> m  (goes down, as drilled)</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">end z with inclination passed as </span><span class="s2">'</span><span class="s2">inc</span><span class="s2">'</span><span class="s2">: </span><span class="si">{</span><span class="n">wrong</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> m  </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="s2">&quot;</span><span class="s2">(ends above the collar)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>inc (from vertical up) at the collar: 150.0 -&gt; inclination from vertical down: 30.0
+DH01 collar z = 312.8 m
+end z when read as dip: 85.9 m  (goes down, as drilled)
+end z with inclination passed as 'inc': 539.7 m  (ends above the collar)
+</pre></div>
+</div>
+</section>
+<section id="desurveying">
+<h2>Desurveying<a class="headerlink" href="#desurveying" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Survey.from_df</span></code> joins the survey with the lithology table, so that every logged
+depth (every <code class="docutils literal notranslate"><span class="pre">top</span></code> and <code class="docutils literal notranslate"><span class="pre">base</span></code>) becomes a node of the trajectory. <code class="docutils literal notranslate"><span class="pre">subsurface</span></code>
+computes the positions with the minimum curvature method (through <code class="docutils literal notranslate"><span class="pre">wellpathpy</span></code>): the
+hole is a smooth arc between two survey stations, not a polyline. The result
+is a <code class="docutils literal notranslate"><span class="pre">BoreholeSet</span></code> that holds the collars and one trajectory per hole. The lithology
+table here <strong>includes the dyke rows</strong>, so that the dyke boundaries become nodes as well.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">survey</span> <span class="o">=</span> <span class="n">Survey</span><span class="o">.</span><span class="n">from_df</span><span class="p">(</span><span class="n">survey_df</span><span class="p">,</span> <span class="n">attr_df</span><span class="o">=</span><span class="n">lith_df</span><span class="p">)</span><span class="w">
+</span><span class="n">survey</span><span class="o">.</span><span class="n">update_survey_with_lith</span><span class="p">(</span><span class="n">lith_df</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">collars</span> <span class="o">=</span> <span class="n">Collars</span><span class="p">(</span><span class="w">
+</span>    <span class="n">ids</span><span class="o">=</span><span class="n">collar_df</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">to_list</span><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">collar_loc</span><span class="o">=</span><span class="n">ss</span><span class="o">.</span><span class="n">PointSet</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">ss</span><span class="o">.</span><span class="n">UnstructuredData</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="w">
+</span>        <span class="n">vertex</span><span class="o">=</span><span class="n">collar_df</span><span class="p">[</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">cells</span><span class="o">=</span><span class="n">SpecialCellCase</span><span class="o">.</span><span class="n">POINTS</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">boreholes</span> <span class="o">=</span> <span class="n">BoreholeSet</span><span class="p">(</span><span class="n">collars</span><span class="o">=</span><span class="n">collars</span><span class="p">,</span> <span class="n">survey</span><span class="o">=</span><span class="n">survey</span><span class="p">,</span><span class="w">
+</span>                        <span class="n">merge_option</span><span class="o">=</span><span class="n">MergeOptions</span><span class="o">.</span><span class="n">INTERSECT</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">traj</span> <span class="o">=</span> <span class="n">boreholes</span><span class="o">.</span><span class="n">combined_trajectory</span><span class="o">.</span><span class="n">data</span><span class="w">
+</span><span class="n">nodes</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">traj</span><span class="o">.</span><span class="n">vertex</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">nodes</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">hole</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">traj</span><span class="o">.</span><span class="n">points_attributes</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">well_id</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">survey</span><span class="o">.</span><span class="n">id_to_well_id</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="w">
+</span><span class="n">nodes</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">md</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">traj</span><span class="o">.</span><span class="n">points_attributes</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">measured_depths</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">nodes</span><span class="p">)</span><span class="si">}</span><span class="s2"> nodes on </span><span class="si">{</span><span class="n">nodes</span><span class="p">[</span><span class="s1">'</span><span class="s1">hole</span><span class="s1">'</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">(</span><span class="p">)</span><span class="si">}</span><span class="s2"> holes</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">nodes</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">hole</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">nodes</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">md</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">size</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">md</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">max</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                          <span class="n">end_z</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">last</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>615 nodes on 10 holes
+</pre></div>
+</div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>nodes</th>
+      <th>length</th>
+      <th>end_z</th>
+    </tr>
+    <tr>
+      <th>hole</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>DH01</th>
+      <td>63</td>
+      <td>270.0</td>
+      <td>85.9</td>
+    </tr>
+    <tr>
+      <th>DH02</th>
+      <td>60</td>
+      <td>300.0</td>
+      <td>67.8</td>
+    </tr>
+    <tr>
+      <th>DH03</th>
+      <td>61</td>
+      <td>300.0</td>
+      <td>64.3</td>
+    </tr>
+    <tr>
+      <th>DH04</th>
+      <td>60</td>
+      <td>270.0</td>
+      <td>84.9</td>
+    </tr>
+    <tr>
+      <th>DH05</th>
+      <td>59</td>
+      <td>270.0</td>
+      <td>85.6</td>
+    </tr>
+    <tr>
+      <th>DH06</th>
+      <td>62</td>
+      <td>300.0</td>
+      <td>68.2</td>
+    </tr>
+    <tr>
+      <th>DH07</th>
+      <td>59</td>
+      <td>270.0</td>
+      <td>76.7</td>
+    </tr>
+    <tr>
+      <th>DH08</th>
+      <td>67</td>
+      <td>300.0</td>
+      <td>66.5</td>
+    </tr>
+    <tr>
+      <th>DH09</th>
+      <td>62</td>
+      <td>300.0</td>
+      <td>67.3</td>
+    </tr>
+    <tr>
+      <th>DH10</th>
+      <td>62</td>
+      <td>270.0</td>
+      <td>87.6</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>In plan view, a hole that kept the collar azimuth and dip would follow the dashed
+line (drawn with the length of that straight hole). The real traces swing away from it
+to the north, which is the clockwise azimuth drift when drilling west, and run further
+west than the dashed line because the dip flattens with depth.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">hole_nodes</span> <span class="ow">in</span> <span class="n">nodes</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">hole</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">line</span><span class="p">,</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">hole_nodes</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">hole_nodes</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">name</span><span class="p">)</span><span class="w">
+</span>    <span class="n">x0</span><span class="p">,</span> <span class="n">y0</span> <span class="o">=</span> <span class="n">hole_nodes</span><span class="p">[</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w">
+</span>    <span class="n">length</span> <span class="o">=</span> <span class="n">hole_nodes</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">md</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="p">[</span><span class="n">x0</span><span class="p">,</span> <span class="n">x0</span> <span class="o">-</span> <span class="n">length</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span><span class="p">)</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="n">y0</span><span class="p">,</span> <span class="n">y0</span><span class="p">]</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">--</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span><span class="w">
+</span>            <span class="n">color</span><span class="o">=</span><span class="n">line</span><span class="o">.</span><span class="n">get_color</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">collar_df</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">collar_df</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">black</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">x (m, local mine grid)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">y (m)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">equal</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Hole traces in plan (dashed: straight at the collar azimuth and dip)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">ncols</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_i09_deviated_drillholes_001.png" srcset="../../_images/sphx_glr_i09_deviated_drillholes_001.png" alt="Hole traces in plan (dashed: straight at the collar azimuth and dip)" class = "sphx-glr-single-img"/></section>
+<section id="contacts-from-the-log">
+<h2>Contacts from the log<a class="headerlink" href="#contacts-from-the-log" title="Link to this heading">#</a></h2>
+<p>GemPy surface points mark the <strong>bottom</strong> of a unit. The log has two things that
+are not stratigraphy and that must go before the contacts are read. First, the dyke: it
+cuts the shale and its boundaries are not the shale contacts, so
+the <code class="docutils literal notranslate"><span class="pre">Dyke</span></code> rows are dropped. Second, a unit logged in several consecutive runs has
+a contact only at the end of the last run. After the dyke is gone, the shale
+above and below it becomes consecutive runs of the same unit, which are merged. The contact
+is then the <code class="docutils literal notranslate"><span class="pre">base</span></code> depth of a merged run when the next run in the same hole is a
+different unit. The last run of a hole ends at the end of the hole and is not a contact. (This is the
+logic of <a class="reference internal" href="g07_boreholes_with_pandas.html#sphx-glr-how-to-data-g07-boreholes-with-pandas-py"><span class="std std-ref">Boreholes to a Model with pandas</span></a>, here for
+depths along the hole.)</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">log</span> <span class="o">=</span> <span class="n">lith_df</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;</span><span class="s2">component lith</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">unit</span><span class="s2">&quot;</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="n">log</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">unit</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">log</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">unit</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">rows in the log:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">log</span><span class="p">)</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">-&gt; rows that are dykes:</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>      <span class="nb">int</span><span class="p">(</span><span class="p">(</span><span class="n">log</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">unit</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;</span><span class="s2">Dyke</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>      <span class="s2">&quot;</span><span class="s2">in holes</span><span class="s2">&quot;</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">log</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">log</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">unit</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;</span><span class="s2">Dyke</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">hole_id</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">log</span> <span class="o">=</span> <span class="n">log</span><span class="p">[</span><span class="n">log</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">unit</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">&quot;</span><span class="s2">Dyke</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">hole_id</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">top</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="c1"># a new run starts where the unit differs from the one above it in the same hole</span><span class="w">
+</span><span class="n">log</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">run</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">log</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">unit</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="n">log</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">hole_id</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">unit</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">runs</span> <span class="o">=</span> <span class="n">log</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">run</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">hole_id</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">hole_id</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">first</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">unit</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">first</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                              <span class="n">top</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">top</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">min</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                              <span class="n">base</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">base</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">max</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>rows in the log: 325 -&gt; rows that are dykes: 4 in holes ['DH02', 'DH06', 'DH08', 'DH09']
+</pre></div>
+</div>
+<p>Each contact keeps the unit above it and the unit below it, at the depth along
+the hole where the upper run ends.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">runs</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">next_unit</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">runs</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">hole_id</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">unit</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="n">contacts</span> <span class="o">=</span> <span class="p">(</span><span class="n">runs</span><span class="p">[</span><span class="n">runs</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">next_unit</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">(</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span>            <span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;</span><span class="s2">unit</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">unit_above</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">base</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">md</span><span class="s2">&quot;</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span>            <span class="p">[</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">hole_id</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">unit_above</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">next_unit</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">md</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="w">
+</span>            <span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">runs</span><span class="p">)</span><span class="si">}</span><span class="s2"> runs, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">contacts</span><span class="p">)</span><span class="si">}</span><span class="s2"> contacts</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">contacts</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>49 runs, 39 contacts
+</pre></div>
+</div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>hole_id</th>
+      <th>unit_above</th>
+      <th>next_unit</th>
+      <th>md</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>DH01</td>
+      <td>Cover</td>
+      <td>Volcanics</td>
+      <td>13.4</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>DH01</td>
+      <td>Volcanics</td>
+      <td>Shale</td>
+      <td>154.2</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>DH01</td>
+      <td>Shale</td>
+      <td>Ore_Horizon</td>
+      <td>191.1</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>DH01</td>
+      <td>Ore_Horizon</td>
+      <td>Footwall</td>
+      <td>211.7</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>DH02</td>
+      <td>Cover</td>
+      <td>Volcanics</td>
+      <td>14.1</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>DH02</td>
+      <td>Volcanics</td>
+      <td>Shale</td>
+      <td>222.1</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>DH02</td>
+      <td>Shale</td>
+      <td>Ore_Horizon</td>
+      <td>259.1</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>DH02</td>
+      <td>Ore_Horizon</td>
+      <td>Footwall</td>
+      <td>279.7</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>DH03</td>
+      <td>Cover</td>
+      <td>Volcanics</td>
+      <td>9.2</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>DH03</td>
+      <td>Volcanics</td>
+      <td>Shale</td>
+      <td>191.3</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /></section>
+<section id="exact-positions-of-the-contacts">
+<h2>Exact positions of the contacts<a class="headerlink" href="#exact-positions-of-the-contacts" title="Link to this heading">#</a></h2>
+<p>Every logged depth is a node of the trajectory, so each contact depth is a node and
+its position is stored. <code class="docutils literal notranslate"><span class="pre">np.interp</span></code> of the node coordinates over the measured
+depth of each hole returns it, and would also give a position that is not a node.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">well_of</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">survey</span><span class="o">.</span><span class="n">id_to_well_id</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">position_at</span><span class="p">(</span><span class="n">hole</span><span class="p">,</span> <span class="n">md</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;x, y, z of a point at measured depth ``md`` along ``hole``.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">h</span> <span class="o">=</span> <span class="n">nodes</span><span class="p">[</span><span class="n">nodes</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">hole</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">hole</span><span class="p">]</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">md</span><span class="p">,</span> <span class="n">h</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">md</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">h</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="n">xyz</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="w">
+</span>    <span class="n">position_at</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">md</span><span class="p">)</span> <span class="k">for</span> <span class="n">h</span><span class="p">,</span> <span class="n">md</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">contacts</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">hole_id</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">contacts</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">md</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">contacts</span><span class="p">[</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span> <span class="o">=</span> <span class="n">xyz</span><span class="w">
+</span><span class="n">gaps</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">nodes</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">nodes</span><span class="p">[</span><span class="s1">'</span><span class="s1">hole</span><span class="s1">'</span><span class="p">]</span> <span class="o">==</span> <span class="n">h</span><span class="p">,</span> <span class="s1">'</span><span class="s1">md</span><span class="s1">'</span><span class="p">]</span> <span class="o">-</span> <span class="n">md</span><span class="p">)</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>        <span class="k">for</span> <span class="n">h</span><span class="p">,</span> <span class="n">md</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">contacts</span><span class="p">[</span><span class="s1">'</span><span class="s1">hole_id</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">contacts</span><span class="p">[</span><span class="s1">'</span><span class="s1">md</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">largest distance of a contact depth from a node: </span><span class="si">{</span><span class="nb">max</span><span class="p">(</span><span class="n">gaps</span><span class="p">)</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2"> m</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>largest distance of a contact depth from a node: 0.00e+00 m
+</pre></div>
+</div>
+<p>A check by hand on one straight segment: DH01 between the node at its first contact
+and the next node. A depth 1 m below the contact is not a node. Its position is the
+first node plus the fraction of the step along the segment.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">row</span> <span class="o">=</span> <span class="n">contacts</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w">
+</span><span class="n">h</span> <span class="o">=</span> <span class="n">nodes</span><span class="p">[</span><span class="n">nodes</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">hole</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">hole_id</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><span class="n">i</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">h</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">md</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">md</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">right</span><span class="s2">&quot;</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="n">md_query</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">md</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="mf">1.0</span><span class="w">
+</span><span class="n">p0</span><span class="p">,</span> <span class="n">p1</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="w">
+</span><span class="n">fraction</span> <span class="o">=</span> <span class="p">(</span><span class="n">md_query</span> <span class="o">-</span> <span class="n">h</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">md</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">md</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">-</span> <span class="n">h</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">md</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">by_hand</span> <span class="o">=</span> <span class="n">p0</span> <span class="o">+</span> <span class="n">fraction</span> <span class="o">*</span> <span class="p">(</span><span class="n">p1</span> <span class="o">-</span> <span class="n">p0</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>The same depth goes through <code class="docutils literal notranslate"><span class="pre">np.interp</span></code>, and the straight chord between the two
+nodes is compared with the difference of their measured depths.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">interpolated</span> <span class="o">=</span> <span class="n">position_at</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">hole_id</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">md_query</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w">
+</span><span class="n">step</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">md</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">-</span> <span class="n">h</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">md</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'</span><span class="s1">hole_id</span><span class="s1">'</span><span class="p">]</span><span class="si">}</span><span class="s2">: md </span><span class="si">{</span><span class="n">md_query</span><span class="si">}</span><span class="s2"> m is in segment </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2"> </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">(md </span><span class="si">{</span><span class="n">h</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="s1">'</span><span class="s1">md</span><span class="s1">'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">h</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s1">'</span><span class="s1">md</span><span class="s1">'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">), fraction </span><span class="si">{</span><span class="n">fraction</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">by hand : </span><span class="si">{</span><span class="n">by_hand</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="si">}</span><span class="s2">  np.interp: </span><span class="si">{</span><span class="n">interpolated</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">chord </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">p1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">p0</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> m vs md step </span><span class="si">{</span><span class="n">step</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> m </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="s2">&quot;</span><span class="s2">(the arc and the chord differ by less than a millimetre on this short segment)</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>      <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>DH01: md 14.4 m is in segment 2 -&gt; 3 (md 13.4 to 15.8), fraction 0.417
+by hand : [1242.753 2090.928  300.357]  np.interp: [1242.753 2090.928  300.357]
+chord 2.400 m vs md step 2.400 m (the arc and the chord differ by less than a millimetre on this short segment)
+</pre></div>
+</div>
+</section>
+<section id="the-shortcut-and-its-offset">
+<h2>The shortcut and its offset<a class="headerlink" href="#the-shortcut-and-its-offset" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">gp.structural_elements_from_borehole_set</span></code> builds structural elements
+directly from a <code class="docutils literal notranslate"><span class="pre">BoreholeSet</span></code>. It places a unit’s surface points at the <strong>last node
+inside the unit</strong> in every hole. That is not on the contact: the contact is the
+next node (the logged <code class="docutils literal notranslate"><span class="pre">base</span></code>), so the point sits one node short, up the hole. The
+dictionary is keyed by name and its <code class="docutils literal notranslate"><span class="pre">id</span></code> has to be the <code class="docutils literal notranslate"><span class="pre">lith_ids</span></code> number that
+<code class="docutils literal notranslate"><span class="pre">read_lith</span></code> gave, which is alphabetical, so look the numbers up rather
+than counting the units in stratigraphic order. The shortcut also does not know which
+logged units are stratigraphy, so it cannot be told to skip a dyke. Here the dyke
+only splits the shale and the shale is not the last unit, but the shortcut makes no
+check of that.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">palette</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Volcanics</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">#c9a227</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Shale</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">#6b7f8c</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Ore_Horizon</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">#b5483a</span><span class="s2">&quot;</span><span class="p">}</span><span class="w">
+</span><span class="n">elements_dict</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">id</span><span class="s2">&quot;</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">lith_ids</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="p">)</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">color</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">color</span><span class="p">}</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span><span class="w">
+</span>                 <span class="n">color</span> <span class="ow">in</span> <span class="n">palette</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="n">shortcut</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.structural_elements_from_borehole_set.html#gempy.structural_elements_from_borehole_set" title="gempy.structural_elements_from_borehole_set"><span class="n">gp</span><span class="o">.</span><span class="n">structural_elements_from_borehole_set</span></a><span class="p">(</span><span class="n">boreholes</span><span class="p">,</span> <span class="n">elements_dict</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>To measure the offset, each shortcut point is paired with the exact contact of the
+same unit in the same hole.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">offsets</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span><span class="k">for</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralElement.html#gempy.core.data.StructuralElement" title="gempy.core.data.StructuralElement"><span class="n">el</span></a> <span class="ow">in</span> <span class="n">shortcut</span><span class="p">:</span><span class="w">
+</span>    <span class="n">holes_with</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">log</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">log</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">unit</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralElement.html#gempy.core.data.StructuralElement" title="gempy.core.data.StructuralElement"><span class="n">el</span></a><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">hole_id</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                        <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="n">well_of</span><span class="p">[</span><span class="n">n</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="n">exact</span> <span class="o">=</span> <span class="p">(</span><span class="n">contacts</span><span class="p">[</span><span class="n">contacts</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">unit_above</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralElement.html#gempy.core.data.StructuralElement" title="gempy.core.data.StructuralElement"><span class="n">el</span></a><span class="o">.</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">hole_id</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="w">
+</span>        <span class="n">holes_with</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="w">
+</span>             <span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralElement.html#gempy.core.data.StructuralElement" title="gempy.core.data.StructuralElement"><span class="n">el</span></a><span class="o">.</span><span class="n">surface_points</span><span class="o">.</span><span class="n">xyz</span> <span class="o">-</span> <span class="n">exact</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span>    <span class="n">offsets</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">holes_with</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralElement.html#gempy.core.data.StructuralElement" title="gempy.core.data.StructuralElement"><span class="n">el</span></a><span class="o">.</span><span class="n">name</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">offsets</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">offsets</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">distance from the shortcut points to the exact contacts (m):</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>      <span class="n">offsets</span><span class="o">.</span><span class="n">sort_index</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>distance from the shortcut points to the exact contacts (m):
+      Volcanics  Shale  Ore_Horizon
+DH01        5.2    4.9          6.2
+DH02        4.9    0.5          0.4
+DH03        5.1    0.7          0.5
+DH04        3.6    5.7          7.6
+DH05        5.2    4.7          6.8
+DH06        9.6    3.1          5.0
+DH07        NaN    4.3          6.1
+DH08        6.8    2.5          2.3
+DH09        1.8    7.8          7.6
+DH10        3.0    7.7          0.3
+</pre></div>
+</div>
+<p>Here the shortcut points are between a few decimetres and about 10 m from the
+contacts, because the distance is the gap to the next node of the trajectory. When the
+offset matters, use the exact positions.</p>
+</section>
+<section id="the-surface-points-and-one-orientation-per-surface">
+<h2>The surface points and one orientation per surface<a class="headerlink" href="#the-surface-points-and-one-orientation-per-surface" title="Link to this heading">#</a></h2>
+<p>The drillholes alone contain no orientations: the contacts fix where each surface
+crosses a hole, not how it dips. We fit one plane per surface to its contact points with
+<code class="docutils literal notranslate"><span class="pre">gp.create_orientations_from_surface_points_coords</span></code>, which returns a plane
+through the centroid with its normal, and add it with <code class="docutils literal notranslate"><span class="pre">gp.add_orientations</span></code>. The
+fitted dip describes the surface only if the surface is planar across the
+holes, and away from the holes it is an assumption. A fold between the holes would
+still give a plane. The residual of the fit is the first check.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">units</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">Cover</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Volcanics</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Shale</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Ore_Horizon</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span><span class="n">fits</span><span class="p">,</span> <span class="n">rows</span> <span class="o">=</span> <span class="p">{</span><span class="p">}</span><span class="p">,</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span><span class="k">for</span> <span class="n">unit</span> <span class="ow">in</span> <span class="n">units</span><span class="p">:</span><span class="w">
+</span>    <span class="n">pts</span> <span class="o">=</span> <span class="n">contacts</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">contacts</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">unit_above</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">unit</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.OrientationsTable.html#gempy.core.data.OrientationsTable" title="gempy.core.data.OrientationsTable"><span class="n">ori</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.create_orientations_from_surface_points_coords.html#gempy.create_orientations_from_surface_points_coords" title="gempy.create_orientations_from_surface_points_coords"><span class="n">gp</span><span class="o">.</span><span class="n">create_orientations_from_surface_points_coords</span></a><span class="p">(</span><span class="n">pts</span><span class="p">)</span><span class="w">
+</span>    <span class="n">normal</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.OrientationsTable.html#gempy.core.data.OrientationsTable" title="gempy.core.data.OrientationsTable"><span class="n">ori</span></a><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">G_x</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">,</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.OrientationsTable.html#gempy.core.data.OrientationsTable" title="gempy.core.data.OrientationsTable"><span class="n">ori</span></a><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">G_y</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">,</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.OrientationsTable.html#gempy.core.data.OrientationsTable" title="gempy.core.data.OrientationsTable"><span class="n">ori</span></a><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">G_z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="n">dist</span> <span class="o">=</span> <span class="p">(</span><span class="n">pts</span> <span class="o">-</span> <span class="n">pts</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="p">)</span> <span class="o">&#64;</span> <span class="n">normal</span><span class="w">
+</span>    <span class="n">dip</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arccos</span><span class="p">(</span><span class="n">normal</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">azimuth</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">normal</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">normal</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="p">)</span> <span class="o">%</span> <span class="mi">360</span><span class="w">
+</span>    <span class="n">fits</span><span class="p">[</span><span class="n">unit</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">center</span><span class="o">=</span><span class="n">pts</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="p">,</span> <span class="n">normal</span><span class="o">=</span><span class="n">normal</span><span class="p">)</span><span class="w">
+</span>    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="p">{</span><span class="s2">&quot;</span><span class="s2">unit</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">unit</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">points</span><span class="s2">&quot;</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">pts</span><span class="p">)</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">dip (deg)</span><span class="s2">&quot;</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">dip</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                 <span class="s2">&quot;</span><span class="s2">toward (deg)</span><span class="s2">&quot;</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">azimuth</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                 <span class="s2">&quot;</span><span class="s2">rms residual (m)</span><span class="s2">&quot;</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">dist</span> <span class="o">*</span><span class="o">*</span> <span class="mi">2</span><span class="p">)</span><span class="p">)</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">unit</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>points</th>
+      <th>dip (deg)</th>
+      <th>toward (deg)</th>
+      <th>rms residual (m)</th>
+    </tr>
+    <tr>
+      <th>unit</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Cover</th>
+      <td>10</td>
+      <td>1.7</td>
+      <td>278.5</td>
+      <td>2.01</td>
+    </tr>
+    <tr>
+      <th>Volcanics</th>
+      <td>9</td>
+      <td>35.0</td>
+      <td>90.0</td>
+      <td>0.02</td>
+    </tr>
+    <tr>
+      <th>Shale</th>
+      <td>10</td>
+      <td>35.0</td>
+      <td>90.0</td>
+      <td>0.02</td>
+    </tr>
+    <tr>
+      <th>Ore_Horizon</th>
+      <td>10</td>
+      <td>35.0</td>
+      <td>90.0</td>
+      <td>0.02</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The cover is a thin sheet that follows the ground, so it dips little. The other
+three surfaces dip about 35 degrees to the east with an rms residual of about 2 cm,
+because the synthetic contacts lie exactly on planes. With real logs expect decimetres
+to metres. The 2 m of the cover is its relief: it follows the ground.</p>
+</section>
+<section id="the-model">
+<h2>The model<a class="headerlink" href="#the-model" title="Link to this heading">#</a></h2>
+<p>The cover lies on the older units over an erosion surface, so it has its own
+<strong>erode</strong> group, youngest first. The three dipping units share a second group; the
+footwall is the basement below the last surface. The extent is the collars, the contacts and every
+node of every hole, plus 100 m on each side in x and y, and below. The top is 10 m above the highest collar:
+the model has no topography, so a higher box would only add cover.</p>
+<p><code class="docutils literal notranslate"><span class="pre">map_stack_to_surfaces</span></code> assigns the units to structural groups; <em>stack</em> is an older
+name for a group.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">all_xyz</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">(</span><span class="p">[</span><span class="w">
+</span>    <span class="n">nodes</span><span class="p">[</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="p">,</span> <span class="n">contacts</span><span class="p">[</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                     <span class="n">collar_df</span><span class="p">[</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">all_xyz</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">-</span> <span class="mi">100</span><span class="p">,</span> <span class="n">all_xyz</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">100</span><span class="w">
+</span><span class="n">extent</span> <span class="o">=</span> <span class="p">[</span><span class="n">lo</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">hi</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">lo</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">,</span> <span class="n">hi</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">,</span> <span class="n">lo</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="p">,</span> <span class="n">collar_df</span><span class="p">[</span><span class="s1">'</span><span class="s1">z</span><span class="s1">'</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span> <span class="o">+</span> <span class="mi">10</span><span class="p">]</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">extent:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">extent</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">name_id_map</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">units</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="n">used</span> <span class="o">=</span> <span class="n">contacts</span><span class="p">[</span><span class="n">contacts</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">unit_above</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">units</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.SurfacePointsTable.html#gempy.core.data.SurfacePointsTable" title="gempy.core.data.SurfacePointsTable"><span class="n">surface_points</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-method reference internal" href="../../Modeling%20Classes/gempy.core.data.SurfacePointsTable.html#gempy.core.data.SurfacePointsTable.from_arrays" title="gempy.core.data.SurfacePointsTable.from_arrays"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">SurfacePointsTable</span><span class="o">.</span><span class="n">from_arrays</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">x</span><span class="o">=</span><span class="n">used</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">used</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">z</span><span class="o">=</span><span class="n">used</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="n">used</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">unit_above</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">name_id_map</span><span class="o">=</span><span class="n">name_id_map</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>extent: [ 757. 1459. 1976. 2410.  -36.  329.]
+</pre></div>
+</div>
+<p>The frame starts from the surface points only. The fitted orientations are added
+to the model once the two groups are set.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame" title="gempy.core.data.StructuralFrame"><span class="n">frame</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-method reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame.from_data_tables" title="gempy.core.data.StructuralFrame.from_data_tables"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">StructuralFrame</span><span class="o">.</span><span class="n">from_data_tables</span></a><span class="p">(</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.SurfacePointsTable.html#gempy.core.data.SurfacePointsTable" title="gempy.core.data.SurfacePointsTable"><span class="n">surface_points</span></a><span class="p">,</span> <span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">OrientationsTable</span><span class="o">.</span><span class="n">initialize_empty</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.create_geomodel.html#gempy.create_geomodel" title="gempy.create_geomodel"><span class="n">gp</span><span class="o">.</span><span class="n">create_geomodel</span></a><span class="p">(</span><span class="n">project_name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">deviated_drillholes</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">extent</span><span class="p">,</span><span class="w">
+</span>                               <span class="n">refinement</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">structural_frame</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame" title="gempy.core.data.StructuralFrame"><span class="n">frame</span></a><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame" title="gempy.core.data.StructuralFrame"><span class="n">_</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.map_stack_to_surfaces.html#gempy.map_stack_to_surfaces" title="gempy.map_stack_to_surfaces"><span class="n">gp</span><span class="o">.</span><span class="n">map_stack_to_surfaces</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">gempy_model</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">mapping_object</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;</span><span class="s2">Cover</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">Cover</span><span class="s2">&quot;</span><span class="p">,</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                    <span class="s2">&quot;</span><span class="s2">Dipping units</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">Volcanics</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Shale</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Ore_Horizon</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>The orientation of each surface sits at the centre of its contacts, with the
+normal of the fitted plane as its pole.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.add_orientations.html#gempy.add_orientations" title="gempy.add_orientations"><span class="n">gp</span><span class="o">.</span><span class="n">add_orientations</span></a><span class="p">(</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">x</span><span class="o">=</span><span class="p">[</span><span class="n">fits</span><span class="p">[</span><span class="n">u</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">center</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">units</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">y</span><span class="o">=</span><span class="p">[</span><span class="n">fits</span><span class="p">[</span><span class="n">u</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">center</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">units</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">z</span><span class="o">=</span><span class="p">[</span><span class="n">fits</span><span class="p">[</span><span class="n">u</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">center</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">units</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">elements_names</span><span class="o">=</span><span class="n">units</span><span class="p">,</span><span class="w">
+</span>    <span class="n">pole_vector</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="n">fits</span><span class="p">[</span><span class="n">u</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">normal</span><span class="s2">&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">units</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame" title="gempy.core.data.StructuralFrame"><span class="n">geo_model</span><span class="o">.</span><span class="n">structural_frame</span></a><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+
+        <table>
+          <tr><td>Structural Groups:</td><td>
+    <table style="border-left:1.2px solid black;>
+      <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
+      <tr><td>Name:</td><td>Cover</td></tr>
+      <tr><td>Structural Relation:</td><td>StackRelationType.ERODE</td></tr>
+      <tr><td>Elements:</td><td>
+    <table width="50%" style="border-left:15px solid #015482;">
+      <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+      <tr><td>Name:</td><td>Cover</td></tr>
+    </table>
+        </td></tr>
+    </table>
+        <br>
+    <table style="border-left:1.2px solid black;>
+      <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
+      <tr><td>Name:</td><td>Dipping units</td></tr>
+      <tr><td>Structural Relation:</td><td>StackRelationType.ERODE</td></tr>
+      <tr><td>Elements:</td><td>
+    <table width="50%" style="border-left:15px solid #9f0052;">
+      <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+      <tr><td>Name:</td><td>Volcanics</td></tr>
+    </table>
+        <br>
+    <table width="50%" style="border-left:15px solid #ffbe00;">
+      <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+      <tr><td>Name:</td><td>Shale</td></tr>
+    </table>
+        <br>
+    <table width="50%" style="border-left:15px solid #728f02;">
+      <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+      <tr><td>Name:</td><td>Ore_Horizon</td></tr>
+    </table>
+        </td></tr>
+    </table>
+        </td></tr>
+          <tr><td>Fault Relations:</td><td><table style="border-collapse: collapse; table-layout: fixed;"><th></th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Cover</th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Dipping un...</th><tr><th>Cover</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td></tr><tr><th>Dipping units</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td></tr></table></td></tr>
+          <tr><td></td><td>
+        <table>
+          <tr>
+            <td><div style="display: inline-block; background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></div> True</td>
+            <td><div style="display: inline-block; background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></div> False</td>
+          </tr>
+        </table>
+        </td></tr>
+        </table>
+
+</div>
+<br />
+<br /></section>
+<section id="a-section-along-the-drilling-direction">
+<h2>A section along the drilling direction<a class="headerlink" href="#a-section-along-the-drilling-direction" title="Link to this heading">#</a></h2>
+<p>A custom section from the east end of the collars to a point beyond the west end of the
+traces, at the mean collar <code class="docutils literal notranslate"><span class="pre">y</span></code>, shows the model along the drilling azimuth. The section
+grid has to exist before <code class="docutils literal notranslate"><span class="pre">compute_model</span></code>. On a section the horizontal axis is the
+distance from the section start (the tick labels show the matching x). The traces are
+projected onto it by hand: the distance is <code class="docutils literal notranslate"><span class="pre">x_start</span> <span class="pre">-</span> <span class="pre">x</span></code> because the section runs
+west, and holes up to about 150 m off the plane are projected along <code class="docutils literal notranslate"><span class="pre">y</span></code>. The
+synthetic surfaces do not change along <code class="docutils literal notranslate"><span class="pre">y</span></code>, so projected contacts fall on the
+surfaces of the section. With real data, holes away from the section line would
+scatter around them.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">x_start</span> <span class="o">=</span> <span class="n">collar_df</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span> <span class="o">+</span> <span class="mi">50</span><span class="w">
+</span><span class="n">x_end</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">nodes</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="p">)</span> <span class="o">-</span> <span class="mi">50</span><span class="p">,</span> <span class="n">extent</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">y_mid</span> <span class="o">=</span> <span class="n">collar_df</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.set_section_grid.html#gempy.set_section_grid" title="gempy.set_section_grid"><span class="n">gp</span><span class="o">.</span><span class="n">set_section_grid</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">grid</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.Grid.html#gempy.core.data.Grid" title="gempy.core.data.Grid"><span class="n">geo_model</span><span class="o">.</span><span class="n">grid</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">section_dict</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;</span><span class="s2">along_drilling</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">(</span><span class="p">[</span><span class="n">x_start</span><span class="p">,</span> <span class="n">y_mid</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="n">x_end</span><span class="p">,</span> <span class="n">y_mid</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="mi">120</span><span class="p">,</span> <span class="mi">80</span><span class="p">]</span><span class="p">)</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">engine_config</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">GemPyEngineConfig</span></a><span class="p">(</span><span class="n">backend</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy_engine-config sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.AvailableBackends.html#gempy.core.data.AvailableBackends" title="gempy_engine.config.AvailableBackends"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">AvailableBackends</span><span class="o">.</span><span class="n">numpy</span></a><span class="p">,</span><span class="w">
+</span>                                          <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">float64</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">engine_config</span></a><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">engine_config</span></a><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<b>Solutions:</b> 5 Octree Levels, 4 DualContouringMeshes
+</div>
+<br />
+<br /><div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">section_names</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">along_drilling</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">show_data</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">gcf</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w">
+</span><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">nodes</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">hole</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x_start</span> <span class="o">-</span> <span class="n">h</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">h</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">black</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.2</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x_start</span> <span class="o">-</span> <span class="n">h</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">h</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">k^</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span><span class="w">
+</span><span class="n">cs</span> <span class="o">=</span> <span class="n">contacts</span><span class="p">[</span><span class="n">contacts</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">unit_above</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">units</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x_start</span> <span class="o">-</span> <span class="n">cs</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">cs</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">o</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">mfc</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">white</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">mec</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">black</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span><span class="w">
+</span>        <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">logged contacts</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">lower right</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_i09_deviated_drillholes_002.png" srcset="../../_images/sphx_glr_i09_deviated_drillholes_002.png" alt="along_drilling" class = "sphx-glr-single-img"/><p>The white circles are the logged contacts of all ten holes. They lie on the boundaries
+between the colours. The cover fills the top of the box down to its base, because the model has
+no topography: above the ground the cover colour is not a prediction. The dark lines are
+the desurveyed holes, with a triangle at each collar.</p>
+</section>
+<section id="the-holes-in-3d">
+<h2>The holes in 3D<a class="headerlink" href="#the-holes-in-3d" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">plot_3d(...,</span> <span class="pre">show=False)</span></code> returns an object whose <code class="docutils literal notranslate"><span class="pre">.p</span></code> is the PyVista
+plotter. The combined trajectory converts to a PyVista line and is coloured by
+<code class="docutils literal notranslate"><span class="pre">lith_ids</span></code>, the logged rock of every node. The dykes appear as their own colour inside the shale.
+The tubes have a radius of 3 m, the surfaces are half transparent so that the holes stay visible.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">p</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_3d.html#gempy_viewer.plot_3d" title="gempy_viewer.plot_3d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_3d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">show_lith</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">show_data</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
+</span>                <span class="n">kwargs_plot_surfaces</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;</span><span class="s2">opacity</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">}</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span><span class="n">tubes</span> <span class="o">=</span> <span class="n">to_pyvista_line</span><span class="p">(</span><span class="n">boreholes</span><span class="o">.</span><span class="n">combined_trajectory</span><span class="p">,</span> <span class="n">active_scalar</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">lith_ids</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>                        <span class="n">radius</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="w">
+</span><span class="n">p</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">add_mesh</span><span class="p">(</span><span class="n">tubes</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">viridis</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">show_scalar_bar</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
+</span>             <span class="n">scalar_bar_args</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;</span><span class="s2">title</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">lith_ids (see printed map)</span><span class="s2">&quot;</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="n">p</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">camera_position</span> <span class="o">=</span> <span class="p">[</span><span class="p">(</span><span class="mi">1900</span><span class="p">,</span> <span class="mi">1500</span><span class="p">,</span> <span class="mi">700</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">1165</span><span class="p">,</span> <span class="mi">2190</span><span class="p">,</span> <span class="mi">160</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="n">p</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" for="sd-tab-item-0">
+Static Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
+<img src="../../_images/sphx_glr_i09_deviated_drillholes_003.png" srcset="../../_images/sphx_glr_i09_deviated_drillholes_003.png" alt="i09 deviated drillholes" class = "sphx-glr-single-img"/></div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" for="sd-tab-item-1">
+Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
+<iframe src='../../_static/static_viewer.html?fileURL=../_images/how_to/data/images/sphx_glr_i09_deviated_drillholes_003.vtksz' width='100%%' height='400px' frameborder='0'></iframe></div>
+</div>
+</section>
+<section id="not-covered-here">
+<h2>Not covered here<a class="headerlink" href="#not-covered-here" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Assays, compositing and grades: see
+<a class="reference internal" href="../../tutorials/g_resource_estimation/a01_drillhole_data.html#sphx-glr-tutorials-g-resource-estimation-a01-drillhole-data-py"><span class="std std-ref">1. Drillhole data: what the Competent Person receives</span></a>.</p></li>
+<li><p>Oriented core (alpha and beta angles) as orientations: neither GemPy nor <code class="docutils literal notranslate"><span class="pre">subsurface</span></code>
+converts them. Compute the dip and dip direction yourself and add them with <code class="docutils literal notranslate"><span class="pre">gp.add_orientations</span></code>.</p></li>
+<li><p>Writing the holes to other formats: see <a class="reference internal" href="../../tutorials/c_advanced/h08_subsurface_io.html#sphx-glr-tutorials-c-advanced-h08-subsurface-io-py"><span class="std std-ref">Data Exchange with subsurface</span></a>.</p></li>
+</ul>
+<p>See also: <a class="reference internal" href="h08_formation_tops.html#sphx-glr-how-to-data-h08-formation-tops-py"><span class="std std-ref">Formation Tops from Wells</span></a> for a
+table with one row per formation top, and
+<a class="reference internal" href="../questions/e05_plan_a_deviated_well.html#sphx-glr-how-to-questions-e05-plan-a-deviated-well-py"><span class="std std-ref">Plan a Well: Predicted Log and Depth to the Target</span></a> to predict
+the log of a hole that is not drilled yet.</p>
+<section id="built-with">
+<h3>Built with<a class="headerlink" href="#built-with" title="Link to this heading">#</a></h3>
+<p>The package versions this page was generated with. The survey conversion, the
+numbering of lithologies and the borehole shortcut belong to <code class="docutils literal notranslate"><span class="pre">subsurface</span></code>, so
+compare these against your own environment.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">importlib</span><span class="nn">.</span><span class="nn">metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">PackageNotFoundError</span><span class="p">,</span> <span class="n">version</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">installed_version</span><span class="p">(</span><span class="n">package</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">try</span><span class="p">:</span><span class="w">
+</span>        <span class="k">return</span> <span class="n">version</span><span class="p">(</span><span class="n">package</span><span class="p">)</span><span class="w">
+</span>    <span class="k">except</span> <span class="n">PackageNotFoundError</span><span class="p">:</span><span class="w">
+</span>        <span class="k">return</span> <span class="s2">&quot;</span><span class="s2">not installed</span><span class="s2">&quot;</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="n">packages</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">gempy</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">gempy_engine</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">gempy_viewer</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">subsurface-terra</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">wellpathpy</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>            <span class="s2">&quot;</span><span class="s2">pandas</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">pyvista</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">installed_version</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">packages</span><span class="p">}</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">version</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>gempy                not installed
+gempy_engine              2026.2.1
+gempy_viewer              2026.0.5
+subsurface-terra    2026.2.6.post1
+wellpathpy                   0.5.2
+pandas                       2.3.3
+pyvista                     0.49.3
+Name: version, dtype: object
+</pre></div>
+</div>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 2.544 seconds)</p>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-how-to-data-i09-deviated-drillholes-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/6f60b645022dae28c4a2733a41ab95ca/i09_deviated_drillholes.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">i09_deviated_drillholes.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/d486bdcbbc9d1551c1ce19e34af50134/i09_deviated_drillholes.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">i09_deviated_drillholes.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/b5c3c9e58a7426b216a798ee4551a997/i09_deviated_drillholes.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">i09_deviated_drillholes.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="h08_formation_tops.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Formation Tops from Wells</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="j10_horizons_from_other_software.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Horizons from Other Software</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-three-tables">The three tables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-the-tables-with-subsurface">Reading the tables with subsurface</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#survey-angle-conventions">Survey angle conventions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#desurveying">Desurveying</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contacts-from-the-log">Contacts from the log</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exact-positions-of-the-contacts">Exact positions of the contacts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-shortcut-and-its-offset">The shortcut and its offset</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-surface-points-and-one-orientation-per-surface">The surface points and one orientation per surface</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-model">The model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-section-along-the-drilling-direction">A section along the drilling direction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-holes-in-3d">The holes in 3D</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#not-covered-here">Not covered here</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#built-with">Built with</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+
+  <div class="sphx-glr-sidebar-component">
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-python-sidebar" title="i09_deviated_drillholes.py">
+          <a download href="../../_downloads/d486bdcbbc9d1551c1ce19e34af50134/i09_deviated_drillholes.py">
+            <i class="fa-solid fa-download"></i>
+            Download source code
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-jupyter-sidebar" title="i09_deviated_drillholes.ipynb">
+          <a download href="../../_downloads/6f60b645022dae28c4a2733a41ab95ca/i09_deviated_drillholes.ipynb">
+            <i class="fa-solid fa-download"></i>
+            Download Jupyter notebook
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-zip-sidebar" title="i09_deviated_drillholes.zip">
+          <a download href="../../_downloads/b5c3c9e58a7426b216a798ee4551a997/i09_deviated_drillholes.zip">
+            <i class="fa-solid fa-download"></i>
+            Download zipped
+          </a>
+        </div>
+      
+    
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2017-2026, Gempy Developers.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

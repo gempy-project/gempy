@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Geological relations reference &#8212; GemPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../_static/styles/theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/gempy.css?v=241c9195" />
+  
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=bbd35c604f57c52de8e4"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4">
+
+    <script src="../_static/documentation_options.js?v=a1254998"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'guides/geological_relations';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/gempy.js?v=f15e78af"></script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="The GemPy data model" href="data_model.html" />
+    <link rel="prev" title="Frequently asked questions" href="faq.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.2.0a1.dev11+g9c0f4e665.d20261026" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../_static/gempy.png" class="logo__image only-light" alt="GemPy - Home"/>
+    <img src="../_static/gempy_dark.png" class="logo__image only-dark pst-js-only" alt="GemPy - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../start_here.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../how_to/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api_reference.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../start_here.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../how_to/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api_reference.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Look it up</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cheat_sheet.html">Cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Geological relations reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="data_model.html">The GemPy data model</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Settings and numerics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../meshing_and_field_queries.html">Meshing options and fixed-weight field queries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../numerical_robustness.html">Numerical robustness</a></li>
+<li class="toctree-l1"><a class="reference internal" href="performance.html">Performance and hardware</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Working with GemPy</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="jupyter.html">Working in Jupyter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migrating_from_gempy2.html">Migrating from GemPy 2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../resource_reporting.html">Resource reporting with GemPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="writing_docs.html">Writing a documentation page</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Geological relations reference</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="geological-relations-reference">
+<span id="geological-relations"></span><h1>Geological relations reference<a class="headerlink" href="#geological-relations-reference" title="Link to this heading">#</a></h1>
+<p>This page is a reference for the <em>relation</em> of a structural group: how the group meets
+the groups that are older than it. Use it to choose a relation and to check what
+GemPy does with it. For the same ideas built up with pictures, read
+<a class="reference internal" href="../tutorials/first_steps/d04_how_groups_meet.html#sphx-glr-tutorials-first-steps-d04-how-groups-meet-py"><span class="std std-ref">How Groups Meet: Erode, Onlap and Basement</span></a> (erode, onlap and basement),
+<a class="reference internal" href="../tutorials/first_steps/e05_adding_a_fault.html#sphx-glr-tutorials-first-steps-e05-adding-a-fault-py"><span class="std std-ref">Adding a Fault</span></a> (one fault) and
+<a class="reference internal" href="../tutorials/first_steps/f06_several_faults.html#sphx-glr-tutorials-first-steps-f06-several-faults-py"><span class="std std-ref">Several Faults: Which Cuts Which</span></a> (several faults). Terms are
+defined in the <a class="reference internal" href="glossary.html"><span class="doc">Glossary</span></a>.</p>
+<p>A <em>structural group</em> (older pages and some API names say “series” or “stack”, for
+example <code class="docutils literal notranslate"><span class="pre">map_stack_to_surfaces</span></code>) holds the units that share one interpolated scalar
+field. Each group has a relation. The first group in the list is the youngest.</p>
+<section id="the-relations">
+<h2>The relations<a class="headerlink" href="#the-relations" title="Link to this heading">#</a></h2>
+<p>The members of <code class="docutils literal notranslate"><span class="pre">gp.data.StackRelationType</span></code> are <code class="docutils literal notranslate"><span class="pre">ERODE</span></code>, <code class="docutils literal notranslate"><span class="pre">ONLAP</span></code>, <code class="docutils literal notranslate"><span class="pre">FAULT</span></code>,
+<code class="docutils literal notranslate"><span class="pre">BASEMENT</span></code> and <code class="docutils literal notranslate"><span class="pre">NULL_SPACE</span></code>. <code class="docutils literal notranslate"><span class="pre">NULL_SPACE</span></code> is a legacy member, described
+at the end of the table. A group made by <code class="docutils literal notranslate"><span class="pre">map_stack_to_surfaces</span></code> starts as <code class="docutils literal notranslate"><span class="pre">ERODE</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 10.0%" />
+<col style="width: 20.0%" />
+<col style="width: 26.0%" />
+<col style="width: 22.0%" />
+<col style="width: 22.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Relation</p></th>
+<th class="head"><p>Geological meaning</p></th>
+<th class="head"><p>How GemPy combines the fields</p></th>
+<th class="head"><p>How to set it</p></th>
+<th class="head"><p>Typical mistakes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ERODE</span></code></p></td>
+<td><p>The group cuts the older groups: an erosion surface (unconformity) with the
+younger rock on top. The default.</p></td>
+<td><p>The group owns every point above its lowest surface. Older groups only own
+what the younger groups do not own.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">group.structural_relation</span> <span class="pre">=</span> <span class="pre">gp.data.StackRelationType.ERODE</span></code></p></td>
+<td><p>Expecting two surfaces of one group to erode each other. A relation acts
+between groups, not inside one. Put surfaces that must cut each other in
+separate groups.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ONLAP</span></code></p></td>
+<td><p>The group fills against the older group: its layers stop at the top surface
+of the older group, which is not cut. Sediment against a tilted sea floor.</p></td>
+<td><p>The group owns a point only where the next older group’s field lies above
+that group’s highest surface. The older group is not eroded. A run of
+consecutive <code class="docutils literal notranslate"><span class="pre">ONLAP</span></code> groups onlaps in sequence: each one against the next
+older group, and the younger ones also inherit the limits of the groups
+below them in the run.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">group.structural_relation</span> <span class="pre">=</span> <span class="pre">gp.data.StackRelationType.ONLAP</span></code></p></td>
+<td><p>Setting it on the older group instead of the younger one: the relation
+belongs to the group that onlaps. Using it on the oldest group: that group
+is always basement (see below), so the relation has no effect.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FAULT</span></code></p></td>
+<td><p>The group is a fault. Its surface displaces other groups and the fault
+itself holds no rock.</p></td>
+<td><p>The fault’s field is not a unit: it owns no points and does not interrupt an
+onlap run. It offsets the groups listed in the fault relations; groups
+not listed are not displaced by it.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gp.set_is_fault(model,</span> <span class="pre">['Fault'])</span></code>, then <code class="docutils literal notranslate"><span class="pre">gp.set_fault_relation</span></code> for
+which groups it offsets. See <a class="reference internal" href="#fault-relations">Fault relations</a>.</p></td>
+<td><p>A fault group that comes after (is older than) the groups it should offset.
+A group that has data on one side only of a fault that offsets it: GemPy drops
+that relation (<code class="docutils literal notranslate"><span class="pre">fault_one_sided</span></code> warning) and the layers are not offset.
+A fault as the last group.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BASEMENT</span></code></p></td>
+<td><p>The oldest rock: always present, below every surface.</p></td>
+<td><p>The group owns every point not owned by a younger group.</p></td>
+<td><p>You do not set it. GemPy treats the last group of the frame as <code class="docutils literal notranslate"><span class="pre">BASEMENT</span></code>
+whatever relation it has stored.</p></td>
+<td><p>Setting <code class="docutils literal notranslate"><span class="pre">BASEMENT</span></code> on any group but the last one: validation fails with
+<code class="docutils literal notranslate"><span class="pre">basement_relation_on_non_last_group</span></code>. Expecting the relation on the
+last group to matter: it is replaced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NULL_SPACE</span></code></p></td>
+<td><p>Legacy. A region that is void in the output (id <code class="docutils literal notranslate"><span class="pre">-1</span></code>).</p></td>
+<td><p>A group built with it is converted to <code class="docutils literal notranslate"><span class="pre">ERODE</span></code> with <code class="docutils literal notranslate"><span class="pre">group.null_space</span> <span class="pre">=</span> <span class="pre">True</span></code>.</p></td>
+<td><p>Set <code class="docutils literal notranslate"><span class="pre">group.null_space</span> <span class="pre">=</span> <span class="pre">True</span></code> on an <code class="docutils literal notranslate"><span class="pre">ERODE</span></code> or <code class="docutils literal notranslate"><span class="pre">ONLAP</span></code> group, or on the last group.</p></td>
+<td><p>Using the enum member in new code. Use the flag for regions that
+are not rock (air above a surface you model, a region you exclude). It does not
+end a unit; see <a class="reference internal" href="../how_to/structures/b02_units_that_stop.html#sphx-glr-how-to-structures-b02-units-that-stop-py"><span class="std std-ref">Units That Stop: Pinch-Outs, Channels, Lenses and Empty Space</span></a>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The <em>owns</em> wording above follows the engine’s ownership rule: a group owns the points
+where its condition holds and where no younger group’s condition holds. The unit
+inside the group is then chosen by the group’s own field.</p>
+</section>
+<section id="order-rules">
+<h2>Order rules<a class="headerlink" href="#order-rules" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>The first group is the youngest. A relation is read from the point of view of one
+group, against the groups that come after it in the list.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ERODE</span></code> and <code class="docutils literal notranslate"><span class="pre">ONLAP</span></code> are set on the younger group of a pair, the one that does
+the cutting or the filling.</p></li>
+<li><p>The last group is always the basement. Its <code class="docutils literal notranslate"><span class="pre">structural_relation</span></code> is replaced by
+<code class="docutils literal notranslate"><span class="pre">BASEMENT</span></code> when GemPy builds the input for the engine, so the group cannot be a
+fault, and an <code class="docutils literal notranslate"><span class="pre">ONLAP</span></code> there does nothing. Reading <code class="docutils literal notranslate"><span class="pre">group.structural_relation</span></code>
+on that group still returns what you stored.</p></li>
+<li><p>A fault only offsets groups that come after it in the list. If a fault relation
+names a group at the same position as the fault or before it, GemPy raises
+<code class="docutils literal notranslate"><span class="pre">fault_offsets_older_group</span></code>.</p></li>
+<li><p>Faults can sit anywhere above the last group. They do not break an onlap run, so a
+fault between two onlapping groups does not change the onlap.</p></li>
+<li><p>Faults offset each other only when you say so. The default does not offset other
+faults.</p></li>
+</ul>
+</section>
+<section id="setting-a-relation">
+<h2>Setting a relation<a class="headerlink" href="#setting-a-relation" title="Link to this heading">#</a></h2>
+<p>The relation is an attribute of the group. The fragment below assumes a model whose
+frame has two groups, <code class="docutils literal notranslate"><span class="pre">Young</span></code> and <code class="docutils literal notranslate"><span class="pre">Old</span></code>, as built in
+<a class="reference internal" href="../tutorials/first_steps/d04_how_groups_meet.html#sphx-glr-tutorials-first-steps-d04-how-groups-meet-py"><span class="std std-ref">How Groups Meet: Erode, Onlap and Basement</span></a>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">young</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">structural_frame</span><span class="o">.</span><span class="n">get_group_by_name</span><span class="p">(</span><span class="s1">'Young'</span><span class="p">)</span>
+<span class="n">young</span><span class="o">.</span><span class="n">structural_relation</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">StackRelationType</span><span class="o">.</span><span class="n">ONLAP</span>
+<span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+
+<span class="n">model</span><span class="o">.</span><span class="n">structural_frame</span><span class="o">.</span><span class="n">groups_structural_relation</span>
+<span class="c1"># [&lt;StackRelationType.ONLAP: 2&gt;, &lt;StackRelationType.BASEMENT: 4&gt;]</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">groups_structural_relation</span></code> is the list that GemPy gives to the engine. Note the
+last entry.</p>
+</section>
+<section id="fault-relations">
+<h2>Fault relations<a class="headerlink" href="#fault-relations" title="Link to this heading">#</a></h2>
+<p>A group is turned into a fault with <code class="docutils literal notranslate"><span class="pre">gp.set_is_fault</span></code>. It takes the model (or its
+structural frame), the groups as names or objects, and <code class="docutils literal notranslate"><span class="pre">faults_relation_type</span></code>, one of
+<code class="docutils literal notranslate"><span class="pre">gp.data.FaultsRelationSpecialCase.OFFSET_FORMATIONS</span></code> (the default: every following group that is
+not a fault), <code class="docutils literal notranslate"><span class="pre">OFFSET_ALL</span></code> (every following group, faults included) and <code class="docutils literal notranslate"><span class="pre">OFFSET_NONE</span></code>.
+The fault relations of a frame are a square boolean matrix, in group order. Row <code class="docutils literal notranslate"><span class="pre">i</span></code>,
+column <code class="docutils literal notranslate"><span class="pre">j</span></code> is true when fault <code class="docutils literal notranslate"><span class="pre">i</span></code> offsets group <code class="docutils literal notranslate"><span class="pre">j</span></code>, and only entries with <code class="docutils literal notranslate"><span class="pre">j</span> <span class="pre">&gt;</span> <span class="pre">i</span></code>
+are valid (others are ignored or rejected).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">gp</span><span class="o">.</span><span class="n">set_is_fault</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="p">[</span><span class="s1">'Fault'</span><span class="p">])</span>
+<span class="n">model</span><span class="o">.</span><span class="n">structural_frame</span><span class="o">.</span><span class="n">fault_relations</span>
+<span class="c1"># [[False  True  True]</span>
+<span class="c1">#  [False False False]</span>
+<span class="c1">#  [False False False]]</span>
+
+<span class="n">gp</span><span class="o">.</span><span class="n">set_fault_relation</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+                                       <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+                                       <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Here the model has three groups, <code class="docutils literal notranslate"><span class="pre">Fault</span></code>, <code class="docutils literal notranslate"><span class="pre">Strata</span></code> and <code class="docutils literal notranslate"><span class="pre">Base</span></code>. After the second
+call the fault offsets <code class="docutils literal notranslate"><span class="pre">Strata</span></code> and not <code class="docutils literal notranslate"><span class="pre">Base</span></code>.</p>
+<p>The size of the offset is not a parameter. It comes from the data: the surface points
+and orientations on the two sides of the fault. See
+<a class="reference internal" href="../how_to/structures/g07_fault_throw.html#sphx-glr-how-to-structures-g07-fault-throw-py"><span class="std std-ref">Fault Throw</span></a>.</p>
+<p>If all of a group’s data lie on one side of a fault that offsets it, GemPy drops that
+relation with a <code class="docutils literal notranslate"><span class="pre">fault_one_sided</span></code> warning, and the group’s layers continue across the
+fault. Give each offset group data on both sides. See <a class="reference internal" href="../numerical_robustness.html"><span class="doc">Numerical robustness</span></a>.</p>
+</section>
+<section id="finite-faults">
+<h2>Finite faults<a class="headerlink" href="#finite-faults" title="Link to this heading">#</a></h2>
+<p>A fault group cuts the whole model with the same offset everywhere. A finite fault ends
+at a tip line, where its throw dies out. It is a property of a fault group, set on top of
+the relations above, with <code class="docutils literal notranslate"><span class="pre">gp.data.FiniteFault</span></code>. It is described, with an example and
+its limits, in <a class="reference internal" href="../tutorials/c_advanced/f06_finite_faults.html#sphx-glr-tutorials-c-advanced-f06-finite-faults-py"><span class="std std-ref">Finite Faults</span></a>.</p>
+</section>
+<section id="worked-examples">
+<h2>Worked examples<a class="headerlink" href="#worked-examples" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="../how_to/structures/a01_folds.html#sphx-glr-how-to-structures-a01-folds-py"><span class="std std-ref">Folds: From an Outcrop to an Overturned Limb</span></a></p></li>
+<li><p><a class="reference internal" href="../how_to/structures/b02_units_that_stop.html#sphx-glr-how-to-structures-b02-units-that-stop-py"><span class="std std-ref">Units That Stop: Pinch-Outs, Channels, Lenses and Empty Space</span></a></p></li>
+<li><p><a class="reference internal" href="../how_to/structures/d04_dykes_sills_veins.html#sphx-glr-how-to-structures-d04-dykes-sills-veins-py"><span class="std std-ref">Dykes, Sills and Veins: Thin Bodies</span></a></p></li>
+<li><p><a class="reference internal" href="../how_to/structures/e05_salt_diapirs.html#sphx-glr-how-to-structures-e05-salt-diapirs-py"><span class="std std-ref">Salt Domes and Diapirs</span></a></p></li>
+<li><p><a class="reference internal" href="../how_to/structures/f06_unconformities.html#sphx-glr-how-to-structures-f06-unconformities-py"><span class="std std-ref">Several Unconformities in One Model</span></a></p></li>
+<li><p><a class="reference internal" href="../how_to/structures/g07_fault_throw.html#sphx-glr-how-to-structures-g07-fault-throw-py"><span class="std std-ref">Fault Throw</span></a></p></li>
+<li><p><a class="reference internal" href="../how_to/structures/h08_fault_networks.html#sphx-glr-how-to-structures-h08-fault-networks-py"><span class="std std-ref">Fault Networks</span></a></p></li>
+<li><p><a class="reference internal" href="../how_to/structures/i09_thrusts.html#sphx-glr-how-to-structures-i09-thrusts-py"><span class="std std-ref">Thrusts and Repeated Stratigraphy</span></a></p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="faq.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Frequently asked questions</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="data_model.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">The GemPy data model</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-relations">The relations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#order-rules">Order rules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-a-relation">Setting a relation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fault-relations">Fault relations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finite-faults">Finite faults</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-examples">Worked examples</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2017-2026, Gempy Developers.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

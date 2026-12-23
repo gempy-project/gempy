@@ -24,9 +24,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="_static/styles/theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+<link href="_static/styles/pydata-sphinx-theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
@@ -35,13 +35,13 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="_static/gempy.css?v=89773a00" />
+    <link rel="stylesheet" type="text/css" href="_static/gempy.css?v=241c9195" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="_static/scripts/fontawesome.js?digest=bbd35c604f57c52de8e4"></script>
+  
+  <link rel=preload as=script href="_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4">
+<link rel=preload as=script href="_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4">
 
     <script src="_static/documentation_options.js?v=a1254998"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
@@ -79,7 +79,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="search.html"
@@ -144,15 +145,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="installation.html">
-    Installation
+  <a class="nav-link nav-internal" href="start_here.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tutorials/index.html">
-    GemPy Tutorials
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="how_to/index.html">
+    How-to guides
   </a>
 </li>
 
@@ -165,49 +173,18 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="external/external_examples.html">
-    External Examples
-  </a>
-</li>
-
-            <li class="nav-item dropdown">
-                <button class="btn dropdown-toggle nav-item" type="button"
-                data-bs-toggle="dropdown" aria-expanded="false"
-                aria-controls="pst-nav-more-links">
-                    More
-                </button>
-                <ul id="pst-nav-more-links" class="dropdown-menu">
-                    
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="api_reference.html">
-    Code
+  <a class="nav-link nav-internal" href="guides/index.html">
+    Reference
   </a>
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="meshing_and_field_queries.html">
-    Meshing options and fixed-weight field queries
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api_reference.html">
+    API
   </a>
 </li>
 
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="resource_reporting.html">
-    Resource reporting with GemPy
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="numerical_robustness.html">
-    Numerical robustness
-  </a>
-</li>
-
-                </ul>
-            </li>
-            
   </ul>
 </nav></div>
       
@@ -219,7 +196,7 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -264,7 +241,7 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -302,15 +279,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="installation.html">
-    Installation
+  <a class="nav-link nav-internal" href="start_here.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tutorials/index.html">
-    GemPy Tutorials
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="how_to/index.html">
+    How-to guides
   </a>
 </li>
 
@@ -323,36 +307,15 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="external/external_examples.html">
-    External Examples
+  <a class="nav-link nav-internal" href="guides/index.html">
+    Reference
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="api_reference.html">
-    Code
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="meshing_and_field_queries.html">
-    Meshing options and fixed-weight field queries
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="resource_reporting.html">
-    Resource reporting with GemPy
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="numerical_robustness.html">
-    Numerical robustness
+    API
   </a>
 </li>
 
@@ -499,19 +462,27 @@
 </li>
       <li><a href="GemPy%20API/gempy.add_structural_group.html#gempy.add_structural_group">add_structural_group() (in module gempy)</a>
 </li>
+      <li><a href="GemPy%20API/gempy.add_surface_points.html#gempy.add_surface_points">add_surface_points() (in module gempy)</a>
+</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="GemPy%20API/gempy.add_surface_points.html#gempy.add_surface_points">add_surface_points() (in module gempy)</a>
+      <li><a href="guides/glossary.html#term-anisotropy"><strong>anisotropy</strong></a>
 </li>
       <li><a href="Modeling%20Classes/gempy.core.data.Transform.html#gempy.core.data.Transform.apply_with_pivot">apply_with_pivot() (gempy.core.data.Transform method)</a>
 </li>
       <li><a href="Modeling%20Classes/gempy.core.data.AvailableBackends.html#gempy.core.data.AvailableBackends">AvailableBackends (class in gempy.core.data)</a>
+</li>
+      <li><a href="guides/glossary.html#term-azimuth"><strong>azimuth</strong></a>
 </li>
   </ul></td>
 </tr></table>
 
 <h2 id="B">B</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="guides/glossary.html#term-basement"><strong>basement</strong></a>
+</li>
+  </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="Modeling%20Classes/gempy.core.data.Solutions.html#gempy.core.data.Solutions.block_solution_resolution">block_solution_resolution (gempy.core.data.Solutions property)</a>
 </li>
@@ -522,6 +493,8 @@
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="GemPy%20API/gempy.calculate_gravity_gradient.html#gempy.calculate_gravity_gradient">calculate_gravity_gradient() (in module gempy)</a>
+</li>
+      <li><a href="guides/glossary.html#term-cokriging"><strong>cokriging</strong></a>
 </li>
       <li><a href="Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame.color_generator">color_generator (gempy.core.data.StructuralFrame attribute)</a>
 </li>
@@ -534,6 +507,8 @@
       <li><a href="GemPy%20API/gempy.create_geomodel.html#gempy.create_geomodel">create_geomodel() (in module gempy)</a>
 </li>
       <li><a href="GemPy%20API/gempy.create_orientations_from_surface_points_coords.html#gempy.create_orientations_from_surface_points_coords">create_orientations_from_surface_points_coords() (in module gempy)</a>
+</li>
+      <li><a href="guides/glossary.html#term-custom-grid"><strong>custom grid</strong></a>
 </li>
   </ul></td>
 </tr></table>
@@ -549,9 +524,11 @@
       </ul></li>
       <li><a href="GemPy%20API/gempy.delete_orientations.html#gempy.delete_orientations">delete_orientations() (in module gempy)</a>
 </li>
+      <li><a href="GemPy%20API/gempy.delete_surface_points.html#gempy.delete_surface_points">delete_surface_points() (in module gempy)</a>
+</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="GemPy%20API/gempy.delete_surface_points.html#gempy.delete_surface_points">delete_surface_points() (in module gempy)</a>
+      <li><a href="guides/glossary.html#term-dip"><strong>dip</strong></a>
 </li>
       <li><a href="Modeling%20Classes/gempy.core.data.OrientationsTable.html#gempy.core.data.OrientationsTable.dt">dt (gempy.core.data.OrientationsTable attribute)</a>
 
@@ -560,6 +537,8 @@
 </li>
       </ul></li>
       <li><a href="Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig.dtype">dtype (gempy.core.data.GemPyEngineConfig attribute)</a>
+</li>
+      <li><a href="guides/glossary.html#term-dual-contouring"><strong>dual contouring</strong></a>
 </li>
   </ul></td>
 </tr></table>
@@ -577,10 +556,10 @@
 </li>
       <li><a href="Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame.elements_colors">elements_colors (gempy.core.data.StructuralFrame property)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame.elements_colors_contacts">elements_colors_contacts (gempy.core.data.StructuralFrame property)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame.elements_colors_orientations">elements_colors_orientations (gempy.core.data.StructuralFrame property)</a>
 </li>
       <li><a href="Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame.elements_colors_volumes">elements_colors_volumes (gempy.core.data.StructuralFrame property)</a>
@@ -591,12 +570,20 @@
 </li>
       <li><a href="Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame.elements_names">elements_names (gempy.core.data.StructuralFrame property)</a>
 </li>
+      <li><a href="guides/glossary.html#term-erode"><strong>erode</strong></a>
+</li>
+      <li><a href="guides/glossary.html#term-extent"><strong>extent</strong></a>
+</li>
   </ul></td>
 </tr></table>
 
 <h2 id="F">F</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="guides/glossary.html#term-fault"><strong>fault</strong></a>
+</li>
+      <li><a href="guides/glossary.html#term-fault-relations"><strong>fault relations</strong></a>
+</li>
       <li><a href="Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame.fault_relations">fault_relations (gempy.core.data.StructuralFrame property)</a>
 
       <ul>
@@ -621,6 +608,8 @@
         <li><a href="Modeling%20Classes/gempy.core.data.SurfacePointsTable.html#gempy.core.data.SurfacePointsTable.from_arrays">(gempy.core.data.SurfacePointsTable class method)</a>
 </li>
       </ul></li>
+      <li><a href="Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame.from_data_tables">from_data_tables() (gempy.core.data.StructuralFrame class method)</a>
+</li>
       <li><a href="Modeling%20Classes/gempy.core.data.Topography.html#gempy.core.data.Topography.from_subsurface_structured_data">from_subsurface_structured_data() (gempy.core.data.Topography class method)</a>
 </li>
       <li><a href="Modeling%20Classes/gempy.core.data.Topography.html#gempy.core.data.Topography.from_unstructured_mesh">from_unstructured_mesh() (gempy.core.data.Topography class method)</a>
@@ -642,8 +631,12 @@
 </li>
       <li><a href="GemPy%20API/gempy.generate_example_model.html#gempy.generate_example_model">generate_example_model() (in module gempy)</a>
 </li>
-      <li><a href="Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel">GeoModel (class in gempy.core.data)</a>
+      <li><a href="guides/glossary.html#term-GeoModel"><strong>GeoModel</strong></a>
+
+      <ul>
+        <li><a href="Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel">(class in gempy.core.data)</a>
 </li>
+      </ul></li>
       <li><a href="Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel.geophysics_input">geophysics_input (gempy.core.data.GeoModel attribute)</a>
 </li>
       <li><a href="Modeling%20Classes/gempy.core.data.GeophysicsInput.html#gempy.core.data.GeophysicsInput">GeophysicsInput (class in gempy.core.data)</a>
@@ -656,10 +649,10 @@
 </li>
       <li><a href="Modeling%20Classes/gempy.core.data.SurfacePointsTable.html#gempy.core.data.SurfacePointsTable.get_surface_points_by_id">get_surface_points_by_id() (gempy.core.data.SurfacePointsTable method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="Modeling%20Classes/gempy.core.data.SurfacePointsTable.html#gempy.core.data.SurfacePointsTable.get_surface_points_by_id_groups">get_surface_points_by_id_groups() (gempy.core.data.SurfacePointsTable method)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="Modeling%20Classes/gempy.core.data.SurfacePointsTable.html#gempy.core.data.SurfacePointsTable.get_surface_points_by_name">get_surface_points_by_name() (gempy.core.data.SurfacePointsTable method)</a>
 </li>
       <li><a href="Modeling%20Classes/gempy.core.data.GlobalAnisotropy.html#gempy.core.data.GlobalAnisotropy">GlobalAnisotropy (class in gempy.core.data)</a>
@@ -668,11 +661,15 @@
 </li>
       <li><a href="Modeling%20Classes/gempy.core.data.OrientationsTable.html#gempy.core.data.OrientationsTable.grads_view">grads_view (gempy.core.data.OrientationsTable property)</a>
 </li>
+      <li><a href="guides/glossary.html#term-grid"><strong>grid</strong></a>
+</li>
       <li><a href="Modeling%20Classes/gempy.core.data.Grid.html#gempy.core.data.Grid">Grid (class in gempy.core.data)</a>
 </li>
       <li><a href="Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel.grid">grid (gempy.core.data.GeoModel attribute)</a>
 </li>
       <li><a href="Modeling%20Classes/gempy.core.data.Grid.html#gempy.core.data.Grid.GridTypes">Grid.GridTypes (class in gempy.core.data)</a>
+</li>
+      <li><a href="guides/glossary.html#term-group"><strong>group</strong></a>
 </li>
       <li><a href="Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame.group_is_fault">group_is_fault (gempy.core.data.StructuralFrame property)</a>
 </li>
@@ -704,6 +701,8 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel.input_transform">input_transform (gempy.core.data.GeoModel attribute)</a>
 </li>
+      <li><a href="guides/glossary.html#term-interpolation-options"><strong>interpolation options</strong></a>
+</li>
       <li><a href="Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel.interpolation_grid">interpolation_grid (gempy.core.data.GeoModel attribute)</a>
 </li>
       <li><a href="Modeling%20Classes/gempy.core.data.InterpolationOptions.html#gempy.core.data.InterpolationOptions">InterpolationOptions (class in gempy.core.data)</a>
@@ -719,6 +718,10 @@
 
 <h2 id="L">L</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="guides/glossary.html#term-lithology-block"><strong>lithology block</strong></a>
+</li>
+  </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="GemPy%20API/gempy.load_model.html#gempy.load_model">load_model() (in module gempy)</a>
 </li>
@@ -781,8 +784,12 @@
       </ul></li>
       <li><a href="Modeling%20Classes/gempy.core.data.InterpolationOptions.html#gempy.core.data.InterpolationOptions.CacheMode.NO_CACHE">NO_CACHE (gempy.core.data.InterpolationOptions.CacheMode attribute)</a>
 </li>
-      <li><a href="Modeling%20Classes/gempy.core.data.OrientationsTable.html#gempy.core.data.OrientationsTable.nugget">nugget (gempy.core.data.OrientationsTable property)</a>
+      <li><a href="guides/glossary.html#term-nugget"><strong>nugget</strong></a>
+
+      <ul>
+        <li><a href="Modeling%20Classes/gempy.core.data.OrientationsTable.html#gempy.core.data.OrientationsTable.nugget">(gempy.core.data.OrientationsTable property)</a>
 </li>
+      </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="Modeling%20Classes/gempy.core.data.StructuralGroup.html#gempy.core.data.StructuralGroup.null_space">null_space (gempy.core.data.StructuralGroup attribute)</a>
@@ -807,12 +814,18 @@
 <h2 id="O">O</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="Modeling%20Classes/gempy.core.data.StructuralElement.html#gempy.core.data.StructuralElement.orientations">orientations (gempy.core.data.StructuralElement attribute)</a>
+      <li><a href="guides/glossary.html#term-octree"><strong>octree</strong></a>
 </li>
-      <li><a href="Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame.orientations_colors_per_item">orientations_colors_per_item (gempy.core.data.StructuralFrame property)</a>
+      <li><a href="guides/glossary.html#term-onlap"><strong>onlap</strong></a>
+</li>
+      <li><a href="guides/glossary.html#term-orientation"><strong>orientation</strong></a>
+</li>
+      <li><a href="Modeling%20Classes/gempy.core.data.StructuralElement.html#gempy.core.data.StructuralElement.orientations">orientations (gempy.core.data.StructuralElement attribute)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame.orientations_colors_per_item">orientations_colors_per_item (gempy.core.data.StructuralFrame property)</a>
+</li>
       <li><a href="Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel.orientations_copy">orientations_copy (gempy.core.data.GeoModel property)</a>
 
       <ul>
@@ -829,9 +842,13 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d">plot_2d() (in module gempy_viewer)</a>
 </li>
+      <li><a href="Plot/gempy_viewer.plot_3d.html#gempy_viewer.plot_3d">plot_3d() (in module gempy_viewer)</a>
+</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="Plot/gempy_viewer.plot_3d.html#gempy_viewer.plot_3d">plot_3d() (in module gempy_viewer)</a>
+      <li><a href="guides/glossary.html#term-polarity"><strong>polarity</strong></a>
+</li>
+      <li><a href="guides/glossary.html#term-pole-vector"><strong>pole vector</strong></a>
 </li>
   </ul></td>
 </tr></table>
@@ -839,9 +856,13 @@
 <h2 id="R">R</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="guides/glossary.html#term-range"><strong>range</strong></a>
+</li>
       <li><a href="Modeling%20Classes/gempy.core.data.RawArraysSolution.html#gempy.core.data.RawArraysSolution">RawArraysSolution (class in gempy.core.data)</a>
 </li>
       <li><a href="Modeling%20Classes/gempy.core.data.RawArraysSolution.html#gempy.core.data.RawArraysSolution.BlockSolutionType">RawArraysSolution.BlockSolutionType (class in gempy.core.data)</a>
+</li>
+      <li><a href="guides/glossary.html#term-refinement"><strong>refinement</strong></a>
 </li>
       <li><a href="GemPy%20API/gempy.remove_element_by_name.html#gempy.remove_element_by_name">remove_element_by_name() (in module gempy)</a>
 </li>
@@ -850,6 +871,8 @@
       <li><a href="GemPy%20API/gempy.remove_structural_group_by_index.html#gempy.remove_structural_group_by_index">remove_structural_group_by_index() (in module gempy)</a>
 </li>
       <li><a href="GemPy%20API/gempy.remove_structural_group_by_name.html#gempy.remove_structural_group_by_name">remove_structural_group_by_name() (in module gempy)</a>
+</li>
+      <li><a href="guides/glossary.html#term-resolution"><strong>resolution</strong></a>
 </li>
       <li><a href="Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame.restore_fault_relations_from_names">restore_fault_relations_from_names() (gempy.core.data.StructuralFrame method)</a>
 </li>
@@ -863,9 +886,13 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="GemPy%20API/gempy.save_model.html#gempy.save_model">save_model() (in module gempy)</a>
 </li>
+      <li><a href="guides/glossary.html#term-scalar-field"><strong>scalar field</strong></a>
+</li>
       <li><a href="Modeling%20Classes/gempy.core.data.StructuralElement.html#gempy.core.data.StructuralElement.scalar_field_at_interface">scalar_field_at_interface (gempy.core.data.StructuralElement attribute)</a>
 </li>
       <li><a href="Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame.serialized_fault_relations">serialized_fault_relations() (gempy.core.data.StructuralFrame method)</a>
+</li>
+      <li><a href="guides/glossary.html#term-series"><strong>series</strong></a>
 </li>
       <li><a href="GemPy%20API/gempy.set_active_grid.html#gempy.set_active_grid">set_active_grid() (in module gempy)</a>
 </li>
@@ -895,11 +922,21 @@
 </li>
       <li><a href="Modeling%20Classes/gempy.core.data.StructuralGroup.html#gempy.core.data.StructuralGroup.solution">solution (gempy.core.data.StructuralGroup attribute)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="guides/glossary.html#term-solutions"><strong>solutions</strong></a>
+</li>
       <li><a href="Modeling%20Classes/gempy.core.data.Solutions.html#gempy.core.data.Solutions">Solutions (class in gempy.core.data)</a>
 </li>
+      <li><a href="guides/glossary.html#term-stack"><strong>stack</strong></a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="Modeling%20Classes/gempy.core.data.StackRelationType.html#gempy.core.data.StackRelationType">StackRelationType (class in gempy.core.data)</a>
+</li>
+      <li><a href="guides/glossary.html#term-structural-element"><strong>structural element</strong></a>
+</li>
+      <li><a href="guides/glossary.html#term-structural-frame"><strong>structural frame</strong></a>
+</li>
+      <li><a href="guides/glossary.html#term-structural-group"><strong>structural group</strong></a>
 </li>
       <li><a href="Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame.structural_elements">structural_elements (gempy.core.data.StructuralFrame property)</a>
 </li>
@@ -918,6 +955,10 @@
       <li><a href="Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame">StructuralFrame (class in gempy.core.data)</a>
 </li>
       <li><a href="Modeling%20Classes/gempy.core.data.StructuralGroup.html#gempy.core.data.StructuralGroup">StructuralGroup (class in gempy.core.data)</a>
+</li>
+      <li><a href="guides/glossary.html#term-surface"><strong>surface</strong></a>
+</li>
+      <li><a href="guides/glossary.html#term-surface-point"><strong>surface point</strong></a>
 </li>
       <li><a href="Modeling%20Classes/gempy.core.data.StructuralElement.html#gempy.core.data.StructuralElement.surface_points">surface_points (gempy.core.data.StructuralElement attribute)</a>
 </li>
@@ -957,12 +998,14 @@
 <h2 id="U">U</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="Helper%20Classes/gempy.core.data.ColorsGenerator.html#gempy.core.data.ColorsGenerator.up_next">up_next() (gempy.core.data.ColorsGenerator method)</a>
+      <li><a href="guides/glossary.html#term-unit"><strong>unit</strong></a>
 </li>
-      <li><a href="Modeling%20Classes/gempy.core.data.InterpolationOptions.html#gempy.core.data.InterpolationOptions.update_options">update_options() (gempy.core.data.InterpolationOptions method)</a>
+      <li><a href="Helper%20Classes/gempy.core.data.ColorsGenerator.html#gempy.core.data.ColorsGenerator.up_next">up_next() (gempy.core.data.ColorsGenerator method)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="Modeling%20Classes/gempy.core.data.InterpolationOptions.html#gempy.core.data.InterpolationOptions.update_options">update_options() (gempy.core.data.InterpolationOptions method)</a>
+</li>
       <li><a href="Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel.update_transform">update_transform() (gempy.core.data.GeoModel method)</a>
 </li>
       <li><a href="Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig.use_pykeops">use_pykeops (gempy.core.data.GemPyEngineConfig attribute)</a>
@@ -1032,9 +1075,9 @@
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">

@@ -21,13 +21,11 @@
 Model 4 - Pinchout
 ====================
 
-Modeling of a pinchout: combining scalar fields
+Two surfaces that converge until the unit between them is thin.
 
-This script demonstrates how to create a geological model with a layer of varying
-thickness (pinchout) using GemPy, a Python-based, open-source library for implicit
-geological modeling.
+The thinning comes from two surfaces that tilt toward each other inside one group.
 
-.. GENERATED FROM PYTHON SOURCE LINES 11-17
+.. GENERATED FROM PYTHON SOURCE LINES 9-15
 
 .. code-block:: Python
 
@@ -44,13 +42,28 @@ geological modeling.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 19-22
+.. GENERATED FROM PYTHON SOURCE LINES 17-29
+
+What makes this geometry
+-------------------------
+The input is 12 surface points and 6 orientations. ``rock2`` runs from z = 700 at x = 0 down to z = 550
+at x = 1000, and ``rock1`` runs from z = 300 up to z = 450 over the same range, so the unit between them
+thins from about 400 m to about 100 m. Each surface has three orientations at y = 200, 500 and 800,
+dipping 8.54 degrees in opposite senses (8.54 and 351.46; 351.46 is 8.54 tilted the other way, so the
+horizontal part of the gradient flips and both still point up) to match the converging trend. Both surfaces are in one group: the contacts then come from
+one scalar field and cannot cross, so the unit gets thin but does not disappear inside this extent. A
+true pinchout needs the top of the unit in a separate group with an erode or onlap relation.
+
+To try it, download ``model4_surface_points.csv``, set the Z of the ``rock1`` points at x = 1000 from 450
+to 500 and point ``path_to_data`` at your copy. The unit should thin to about 50 m at the east edge.
+
+.. GENERATED FROM PYTHON SOURCE LINES 31-34
 
 Generate the model
 -------------------
 Define the path to the input data
 
-.. GENERATED FROM PYTHON SOURCE LINES 22-37
+.. GENERATED FROM PYTHON SOURCE LINES 34-49
 
 .. code-block:: Python
 
@@ -83,11 +96,11 @@ Define the path to the input data
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-39
+.. GENERATED FROM PYTHON SOURCE LINES 50-51
 
-Map the geological series to surfaces, then compute the model.
+Map the surfaces to groups, then compute the model.
 
-.. GENERATED FROM PYTHON SOURCE LINES 39-47
+.. GENERATED FROM PYTHON SOURCE LINES 51-59
 
 .. code-block:: Python
 
@@ -103,12 +116,6 @@ Map the geological series to surfaces, then compute the model.
 
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Chunking done: 8 chunks
-
 
 .. raw:: html
 
@@ -118,13 +125,13 @@ Map the geological series to surfaces, then compute the model.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 48-51
+.. GENERATED FROM PYTHON SOURCE LINES 60-63
 
 2D visualization
 -----------------
 Plot the initial input data in the y direction, without computed results
 
-.. GENERATED FROM PYTHON SOURCE LINES 51-53
+.. GENERATED FROM PYTHON SOURCE LINES 63-65
 
 .. code-block:: Python
 
@@ -144,15 +151,15 @@ Plot the initial input data in the y direction, without computed results
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fda2271b850>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f338789d0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-55
+.. GENERATED FROM PYTHON SOURCE LINES 66-67
 
 Plot the computed result in the x and y directions, with data
 
-.. GENERATED FROM PYTHON SOURCE LINES 55-58
+.. GENERATED FROM PYTHON SOURCE LINES 67-70
 
 .. code-block:: Python
 
@@ -185,17 +192,17 @@ Plot the computed result in the x and y directions, with data
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fda2170ac50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f36317cd0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 59-62
+.. GENERATED FROM PYTHON SOURCE LINES 71-74
 
 3D visualization
 -----------------
 Display the computed model in 3D
 
-.. GENERATED FROM PYTHON SOURCE LINES 62-63
+.. GENERATED FROM PYTHON SOURCE LINES 74-75
 
 .. code-block:: Python
 
@@ -236,14 +243,14 @@ Display the computed model in 3D
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fda206799b0>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f33788670>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.787 seconds)
+   **Total running time of the script:** (0 minutes 2.011 seconds)
 
 
 .. _sphx_glr_download_examples_geometries_d04_pinchout.py:

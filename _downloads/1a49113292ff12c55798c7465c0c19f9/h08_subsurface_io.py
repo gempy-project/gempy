@@ -1,5 +1,5 @@
 """
-Data exchange with subsurface
+Data Exchange with subsurface
 =============================
 
 GemPy reads drillholes and writes results through ``subsurface``, a library of geoscience

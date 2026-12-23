@@ -18,13 +18,15 @@
 .. _sphx_glr_tutorials_c_advanced_i09_meshes_to_modflow.py:
 
 
-From a GemPy model to a MODFLOW 6 simulation
+From a GemPy Model to a MODFLOW 6 Simulation
 ============================================
 
 A groundwater model needs the geology of every cell. This page turns a small faulted
 GemPy model into a steady-state MODFLOW 6 simulation with ``flopy``, runs it, and reads
-heads and flow. It shows how the throw of a fault controls the flow across it, and
-exports a tetrahedral mesh of the model for unstructured simulators.
+heads and flow. It shows how the throw of a fault controls the flow across it, then
+adds what juxtaposition alone cannot give: a horizontal and a vertical K per unit, and
+the fault as a hydraulic barrier (the ``HFB`` package) built from GemPy's fault-side
+array. Finally it exports a tetrahedral mesh of the model for unstructured simulators.
 
 .. card:: Requirements
    :class-card: gp-requirements
@@ -48,9 +50,10 @@ exports a tetrahedral mesh of the model for unstructured simulators.
    :ref:`sphx_glr_tutorials_b_fundamentals_a01_basics.py` (a faulted model),
    :ref:`sphx_glr_tutorials_b_fundamentals_c03_grids.py` (the regular grid) and
    :ref:`sphx_glr_tutorials_d_meshing_d04_tetrahedral_volume_meshes.py` (tetrahedral
-   meshes).
+   meshes). :ref:`sphx_glr_tutorials_first_steps_e05_adding_a_fault.py` explains how a fault is
+   built. Terms are collected in :doc:`/guides/glossary`.
 
-.. GENERATED FROM PYTHON SOURCE LINES 36-41
+.. GENERATED FROM PYTHON SOURCE LINES 39-44
 
 A layered aquifer cut by a normal fault
 ---------------------------------------
@@ -58,7 +61,7 @@ Three flat units lie on a basement: ``clay`` on top, a ``sand`` aquifer 40 m thi
 and ``silt``. A normal fault dipping 70 degrees east drops the east side by a chosen
 throw.
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-60
+.. GENERATED FROM PYTHON SOURCE LINES 46-63
 
 .. code-block:: Python
 
@@ -86,12 +89,12 @@ throw.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 74-76
+.. GENERATED FROM PYTHON SOURCE LINES 77-79
 
 Every value below is a modeling choice for this synthetic example, not a default; the
 table lists them.
 
-.. GENERATED FROM PYTHON SOURCE LINES 78-93
+.. GENERATED FROM PYTHON SOURCE LINES 81-96
 
 .. code-block:: Python
 
@@ -103,11 +106,24 @@ table lists them.
         'hydraulic conductivity K (m/d)': {'clay': 1e-3, 'sand': 10., 'silt': 5e-2},
         'inactive units (idomain = 0)': ['basement'],
         'constant heads in the sand, west / east edge (m)': (205., 200.),
-        'flow': 'steady state, confined layers (icelltype = 0), isotropic K',
-        'fault zone': 'no K of its own: it acts only by moving units',
-        'reference throw (m)': 50.,
+        'vertical anisotropy kv/kh': {'clay': 0.1, 'sand': 0.1, 'silt': 0.1},
+        'flow': 'steady state, confined layers (icelltype = 0)',
+        'reference run and throw sweep': 'isotropic K, fault with no K of its own',
+        'fault rock (HFB): K (m/d), width (m)': (1e-5, 1.), 'reference throw (m)': 50.,
         'throws compared (m)': (0., 10., 20., 30., 35., 40., 50., 60.),
     }
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 97-99
+
+.. code-block:: Python
+
     pd.Series(CHOICES, name='value').to_frame()
 
 
@@ -169,12 +185,20 @@ table lists them.
           <td>(205.0, 200.0)</td>
         </tr>
         <tr>
-          <th>flow</th>
-          <td>steady state, confined layers (icelltype = 0), isotropic K</td>
+          <th>vertical anisotropy kv/kh</th>
+          <td>{'clay': 0.1, 'sand': 0.1, 'silt': 0.1}</td>
         </tr>
         <tr>
-          <th>fault zone</th>
-          <td>no K of its own: it acts only by moving units</td>
+          <th>flow</th>
+          <td>steady state, confined layers (icelltype = 0)</td>
+        </tr>
+        <tr>
+          <th>reference run and throw sweep</th>
+          <td>isotropic K, fault with no K of its own</td>
+        </tr>
+        <tr>
+          <th>fault rock (HFB): K (m/d), width (m)</th>
+          <td>(1e-05, 1.0)</td>
         </tr>
         <tr>
           <th>reference throw (m)</th>
@@ -191,11 +215,11 @@ table lists them.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 94-95
+.. GENERATED FROM PYTHON SOURCE LINES 100-101
 
 The constants derived from them: the grid spacing, unit colors and the fault.
 
-.. GENERATED FROM PYTHON SOURCE LINES 97-111
+.. GENERATED FROM PYTHON SOURCE LINES 103-117
 
 .. code-block:: Python
 
@@ -203,10 +227,10 @@ The constants derived from them: the grid spacing, unit colors and the fault.
     NX, NY, NZ = CHOICES['resolution (columns, rows, layers)']
     BASES = CHOICES['unit bases west of the fault (m)']
     K = CHOICES['hydraulic conductivity K (m/d)']
+    KV_KH = CHOICES['vertical anisotropy kv/kh']
+    K_FAULT, FAULT_WIDTH = CHOICES['fault rock (HFB): K (m/d), width (m)']
     H_WEST, H_EAST = CHOICES['constant heads in the sand, west / east edge (m)']
-    DX, DY, DZ = (
-        (EXTENT[2 * i + 1] - EXTENT[2 * i]) / n for i, n in enumerate((NX, NY, NZ))
-    )
+    DX, DY, DZ = ((EXTENT[2*i + 1] - EXTENT[2*i]) / n for i, n in enumerate((NX, NY, NZ)))
     COLORS = {'clay': '#8c6d46', 'sand': '#f2c94c', 'silt': '#7fa37a',
               'basement': '#6b6b8f'}
     FAULT_X, DIP, VE = 1000., 70., 4.      # VE: vertical exaggeration of every figure
@@ -220,7 +244,7 @@ The constants derived from them: the grid spacing, unit colors and the fault.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 131-137
+.. GENERATED FROM PYTHON SOURCE LINES 138-144
 
 The geological model
 --------------------
@@ -229,11 +253,11 @@ Each unit base has eight points, four on each side of the fault; the east ones s
 draws the inputs and the lithology in one row of cells, at y = 525 m. With 50 m of
 throw, the western sand ends against clay; the eastern sand faces silt.
 
-.. GENERATED FROM PYTHON SOURCE LINES 139-140
+.. GENERATED FROM PYTHON SOURCE LINES 146-147
 
 ``element`` builds one surface: its points and one orientation.
 
-.. GENERATED FROM PYTHON SOURCE LINES 142-153
+.. GENERATED FROM PYTHON SOURCE LINES 149-160
 
 .. code-block:: Python
 
@@ -255,11 +279,11 @@ throw, the western sand ends against clay; the eastern sand faces silt.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 154-155
+.. GENERATED FROM PYTHON SOURCE LINES 161-162
 
 The three unit bases, and the fault plane through x = 1000 m at z = 100 m.
 
-.. GENERATED FROM PYTHON SOURCE LINES 157-176
+.. GENERATED FROM PYTHON SOURCE LINES 164-183
 
 .. code-block:: Python
 
@@ -289,12 +313,12 @@ The three unit bases, and the fault plane through x = 1000 m at z = 100 m.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 177-179
+.. GENERATED FROM PYTHON SOURCE LINES 184-186
 
 ``structural_frame`` puts them in a frame, with the fault first, so that it offsets
 the layers.
 
-.. GENERATED FROM PYTHON SOURCE LINES 181-198
+.. GENERATED FROM PYTHON SOURCE LINES 188-205
 
 .. code-block:: Python
 
@@ -322,11 +346,11 @@ the layers.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 199-200
+.. GENERATED FROM PYTHON SOURCE LINES 206-207
 
 ``geological_model`` creates the model on the regular grid and computes it.
 
-.. GENERATED FROM PYTHON SOURCE LINES 202-212
+.. GENERATED FROM PYTHON SOURCE LINES 209-219
 
 .. code-block:: Python
 
@@ -347,12 +371,12 @@ the layers.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 213-215
+.. GENERATED FROM PYTHON SOURCE LINES 220-222
 
 Compute the reference model and count the cells of each unit. The fault has an id but
 no cells of its own: it only offsets the units.
 
-.. GENERATED FROM PYTHON SOURCE LINES 217-226
+.. GENERATED FROM PYTHON SOURCE LINES 224-233
 
 .. code-block:: Python
 
@@ -428,11 +452,11 @@ no cells of its own: it only offsets the units.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 227-228
+.. GENERATED FROM PYTHON SOURCE LINES 234-235
 
 The section of the inputs and of the lithology, at the middle row of cells.
 
-.. GENERATED FROM PYTHON SOURCE LINES 230-237
+.. GENERATED FROM PYTHON SOURCE LINES 237-244
 
 .. code-block:: Python
 
@@ -455,7 +479,7 @@ The section of the inputs and of the lithology, at the middle row of cells.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 244-254
+.. GENERATED FROM PYTHON SOURCE LINES 252-262
 
 From GemPy cells to MODFLOW cells
 ---------------------------------
@@ -468,7 +492,7 @@ water enters or leaves them. The figure draws one row both ways: GemPy's z index
 rises, the MODFLOW layer falls (right axes). The y flip is checked by cell centers
 further down.
 
-.. GENERATED FROM PYTHON SOURCE LINES 256-268
+.. GENERATED FROM PYTHON SOURCE LINES 264-282
 
 .. code-block:: Python
 
@@ -484,6 +508,10 @@ further down.
         return k, np.isin(units, inactive, invert=True).astype(int)
 
 
+    def vertical_k(units, k):
+        """``k33`` (absolute, m/d) per cell: ``k`` times the kv/kh of the unit."""
+        ratio = np.select([units == UNIT_ID[n] for n in KV_KH], list(KV_KH.values()), 1.)
+        return k * ratio
 
 
 
@@ -491,11 +519,13 @@ further down.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 269-270
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 283-284
 
 Reorder the lithology and give each cell its K. The table summarizes the result.
 
-.. GENERATED FROM PYTHON SOURCE LINES 272-283
+.. GENERATED FROM PYTHON SOURCE LINES 286-297
 
 .. code-block:: Python
 
@@ -567,12 +597,12 @@ Reorder the lithology and give each cell its K. The table summarizes the result.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 284-286
+.. GENERATED FROM PYTHON SOURCE LINES 298-300
 
 ``flopy``'s grid alone, with no simulation and no ``mf6`` needed, lets
 ``PlotCrossSection`` draw the MODFLOW order.
 
-.. GENERATED FROM PYTHON SOURCE LINES 288-295
+.. GENERATED FROM PYTHON SOURCE LINES 302-309
 
 .. code-block:: Python
 
@@ -590,11 +620,11 @@ Reorder the lithology and give each cell its K. The table summarizes the result.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 296-297
+.. GENERATED FROM PYTHON SOURCE LINES 310-311
 
 Top: GemPy's lithology row. Bottom: the same row in MODFLOW order, colored by K.
 
-.. GENERATED FROM PYTHON SOURCE LINES 299-315
+.. GENERATED FROM PYTHON SOURCE LINES 313-329
 
 .. code-block:: Python
 
@@ -626,7 +656,7 @@ Top: GemPy's lithology row. Bottom: the same row in MODFLOW order, colored by K.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 329-341
+.. GENERATED FROM PYTHON SOURCE LINES 343-355
 
 The MODFLOW 6 simulation
 ------------------------
@@ -641,22 +671,27 @@ The MODFLOW 6 simulation
 The last cell of this section checks the reordering: ``flopy`` computes the cell
 centers from ``DIS``.
 
-.. GENERATED FROM PYTHON SOURCE LINES 343-344
+.. GENERATED FROM PYTHON SOURCE LINES 357-358
 
 The first three packages: the grid, K and a starting head.
 
-.. GENERATED FROM PYTHON SOURCE LINES 346-357
+.. GENERATED FROM PYTHON SOURCE LINES 360-376
 
 .. code-block:: Python
 
-    def add_flow_packages(gwf, units):
-        """DIS, NPF and IC of the flow model."""
+    def add_flow_packages(gwf, units, anisotropy=False, sealed=None):
+        """DIS, NPF and IC of the flow model. ``anisotropy`` adds ``k33``; ``sealed`` (a
+        boolean array) sets K to the fault rock's in those cells."""
         k, idomain = hydraulic_arrays(units)
+        if sealed is not None:
+            k = np.where(sealed, K_FAULT, k)
+        k33 = vertical_k(units, k) if anisotropy else None
         flopy.mf6.ModflowGwfdis(gwf, nlay=NZ, nrow=NY, ncol=NX, delr=DX, delc=DY,
                                 top=EXTENT[5], botm=EXTENT[5] - DZ * np.arange(1, NZ + 1),
                                 idomain=idomain, xorigin=EXTENT[0], yorigin=EXTENT[2],
                                 length_units='meters')
-        flopy.mf6.ModflowGwfnpf(gwf, k=k, icelltype=0, save_specific_discharge=True)
+        flopy.mf6.ModflowGwfnpf(gwf, k=k, k33=k33, icelltype=0,
+                                save_specific_discharge=True)
         flopy.mf6.ModflowGwfic(gwf, strt=.5 * (H_WEST + H_EAST))
 
 
@@ -667,11 +702,11 @@ The first three packages: the grid, K and a starting head.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 358-359
+.. GENERATED FROM PYTHON SOURCE LINES 377-378
 
 The constant heads and the output control.
 
-.. GENERATED FROM PYTHON SOURCE LINES 361-372
+.. GENERATED FROM PYTHON SOURCE LINES 380-391
 
 .. code-block:: Python
 
@@ -693,23 +728,27 @@ The constant heads and the output control.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 373-374
+.. GENERATED FROM PYTHON SOURCE LINES 392-393
 
 The whole simulation: time, solver, model, packages, and the written files.
 
-.. GENERATED FROM PYTHON SOURCE LINES 376-389
+.. GENERATED FROM PYTHON SOURCE LINES 395-412
 
 .. code-block:: Python
 
-    def build_simulation(name, units):
-        """Write the MODFLOW 6 input of ``units``; return the simulation and the model."""
+    def build_simulation(name, units, hfb=None, **options):
+        """Write the MODFLOW 6 input of ``units``; return the simulation and the model.
+        ``hfb``: optional list of barrier faces (see below); ``options``: see
+        ``add_flow_packages``."""
         sim = flopy.mf6.MFSimulation(sim_name=name, sim_ws=WORKSPACE / name,
                                      exe_name=MF6 or 'mf6')
         flopy.mf6.ModflowTdis(sim, nper=1, perioddata=[(1., 1, 1.)])
         flopy.mf6.ModflowIms(sim, complexity='simple')
         gwf = flopy.mf6.ModflowGwf(sim, modelname=name, save_flows=True)
-        add_flow_packages(gwf, units)
+        add_flow_packages(gwf, units, **options)
         add_boundaries(gwf, name, units)
+        if hfb is not None:
+            flopy.mf6.ModflowGwfhfb(gwf, maxhfb=len(hfb), stress_period_data={0: hfb})
         sim.write_simulation(silent=True)
         return sim, gwf
 
@@ -721,11 +760,11 @@ The whole simulation: time, solver, model, packages, and the written files.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 390-391
+.. GENERATED FROM PYTHON SOURCE LINES 413-414
 
 Look for the ``mf6`` program, write the reference input and list the files.
 
-.. GENERATED FROM PYTHON SOURCE LINES 393-402
+.. GENERATED FROM PYTHON SOURCE LINES 416-425
 
 .. code-block:: Python
 
@@ -783,11 +822,11 @@ Look for the ``mf6`` program, write the reference input and list the files.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 403-404
+.. GENERATED FROM PYTHON SOURCE LINES 426-427
 
 Compare the cell centers of GemPy, reordered, with those ``flopy`` computes.
 
-.. GENERATED FROM PYTHON SOURCE LINES 406-411
+.. GENERATED FROM PYTHON SOURCE LINES 429-434
 
 .. code-block:: Python
 
@@ -809,14 +848,14 @@ Compare the cell centers of GemPy, reordered, with those ``flopy`` computes.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 412-416
+.. GENERATED FROM PYTHON SOURCE LINES 435-439
 
 Running MODFLOW 6
 -----------------
 ``run_simulation`` calls the ``mf6`` program in the simulation folder. Without it, the
 input above is complete and can be run elsewhere; the results below are then skipped.
 
-.. GENERATED FROM PYTHON SOURCE LINES 418-432
+.. GENERATED FROM PYTHON SOURCE LINES 441-455
 
 .. code-block:: Python
 
@@ -841,11 +880,11 @@ input above is complete and can be run elsewhere; the results below are then ski
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 433-434
+.. GENERATED FROM PYTHON SOURCE LINES 456-457
 
 ``fault_drop`` is the head lost across the fault along the section.
 
-.. GENERATED FROM PYTHON SOURCE LINES 436-444
+.. GENERATED FROM PYTHON SOURCE LINES 459-467
 
 .. code-block:: Python
 
@@ -864,12 +903,12 @@ input above is complete and can be run elsewhere; the results below are then ski
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 445-447
+.. GENERATED FROM PYTHON SOURCE LINES 468-470
 
 Run the reference simulation. The table has its heads, inflow through the west
 boundary and the head drop across the fault.
 
-.. GENERATED FROM PYTHON SOURCE LINES 449-463
+.. GENERATED FROM PYTHON SOURCE LINES 472-486
 
 .. code-block:: Python
 
@@ -944,7 +983,7 @@ boundary and the head drop across the fault.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 464-469
+.. GENERATED FROM PYTHON SOURCE LINES 487-492
 
 Heads and flow in section
 -------------------------
@@ -952,7 +991,7 @@ Given the model, ``PlotCrossSection`` also draws the constant-head cells. Arrow 
 is proportional to specific discharge. Water flows along the western sand, down into
 the silt and across the fault into the eastern sand, losing 4 m of head there.
 
-.. GENERATED FROM PYTHON SOURCE LINES 471-487
+.. GENERATED FROM PYTHON SOURCE LINES 494-510
 
 .. code-block:: Python
 
@@ -984,7 +1023,7 @@ the silt and across the fault into the eastern sand, losing 4 m of head there.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 488-494
+.. GENERATED FROM PYTHON SOURCE LINES 511-517
 
 Heads in 3D
 -----------
@@ -993,13 +1032,13 @@ The black line is GemPy's fault at y = 499 m, 1 m in front of the cut face. Ever
 view stretches z by ``VE``; the axis labels give true coordinates. The heads on each
 side of the fault are nearly level; the step between them is the fault's resistance.
 
-.. GENERATED FROM PYTHON SOURCE LINES 496-499
+.. GENERATED FROM PYTHON SOURCE LINES 519-522
 
 Two helpers: ``grid`` puts MODFLOW arrays on a PyVista grid and ``fault_mesh`` takes
 GemPy's fault surface, stretched like the view. The title, axes and camera of every
 scene come from a hidden ``finish_scene`` helper.
 
-.. GENERATED FROM PYTHON SOURCE LINES 501-518
+.. GENERATED FROM PYTHON SOURCE LINES 524-541
 
 .. code-block:: Python
 
@@ -1027,7 +1066,7 @@ scene come from a hidden ``finish_scene`` helper.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 519-531
+.. GENERATED FROM PYTHON SOURCE LINES 542-554
 
 .. code-block:: Python
 
@@ -1077,7 +1116,7 @@ scene come from a hidden ``finish_scene`` helper.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 532-537
+.. GENERATED FROM PYTHON SOURCE LINES 555-560
 
 Flow across the fault
 ---------------------
@@ -1085,11 +1124,11 @@ Arrows of one length in the sand and silt near the fault, on two rows (y = 275 a
 775 m), show the direction of specific discharge; color is its size. The flow turns
 down into the silt west of the fault and crosses it into the eastern sand.
 
-.. GENERATED FROM PYTHON SOURCE LINES 539-540
+.. GENERATED FROM PYTHON SOURCE LINES 562-563
 
 First pick the cells that carry an arrow: every other layer and column, on two rows.
 
-.. GENERATED FROM PYTHON SOURCE LINES 542-554
+.. GENERATED FROM PYTHON SOURCE LINES 565-577
 
 .. code-block:: Python
 
@@ -1112,12 +1151,12 @@ First pick the cells that carry an arrow: every other layer and column, on two r
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 555-557
+.. GENERATED FROM PYTHON SOURCE LINES 578-580
 
 Then draw them with one length (``scale=False``), colored by speed, over the outline
 of the sand and the fault.
 
-.. GENERATED FROM PYTHON SOURCE LINES 559-575
+.. GENERATED FROM PYTHON SOURCE LINES 582-598
 
 .. code-block:: Python
 
@@ -1171,7 +1210,7 @@ of the sand and the fault.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 576-584
+.. GENERATED FROM PYTHON SOURCE LINES 599-607
 
 The fault offset controls the flow
 ----------------------------------
@@ -1182,18 +1221,21 @@ head drop sit at the fault. Water still leaks through the silt. Without throw, 0
 falls between the columns compared, as on any 200 m of sand. The right panel is the
 head along z = 127.5 m; east of the fault it lies in clay once the throw passes 22.5 m.
 
-.. GENERATED FROM PYTHON SOURCE LINES 586-587
+.. GENERATED FROM PYTHON SOURCE LINES 609-611
 
-Build, run and keep each throw: heads, flow, inflow and the reordered units.
+Build, run and keep each throw: heads, flow, inflow and the reordered units. The side
+of the fault of each cell is kept too; the new sections below use it.
 
-.. GENERATED FROM PYTHON SOURCE LINES 589-598
+.. GENERATED FROM PYTHON SOURCE LINES 613-624
 
 .. code-block:: Python
 
-    results = {}
+    results, sides = {}, {}
     if MF6:
         for throw in CHOICES['throws compared (m)']:
             model_t = geological_model(throw)
+            sides[throw] = to_modflow(
+                np.rint(model_t.solutions.raw_arrays.fault_block).astype(int))
             lith_t = np.rint(model_t.solutions.raw_arrays.lith_block).astype(int)
             units_t = to_modflow(lith_t)
             sim_t = build_simulation(f'throw_{throw:g}', units_t)
@@ -1206,12 +1248,12 @@ Build, run and keep each throw: heads, flow, inflow and the reordered units.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 599-601
+.. GENERATED FROM PYTHON SOURCE LINES 625-627
 
 One row per throw. ``sand faces sand`` is what is left of the 40 m of sand across the
 fault.
 
-.. GENERATED FROM PYTHON SOURCE LINES 603-612
+.. GENERATED FROM PYTHON SOURCE LINES 629-638
 
 .. code-block:: Python
 
@@ -1327,11 +1369,11 @@ fault.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 613-614
+.. GENERATED FROM PYTHON SOURCE LINES 639-640
 
 Left: the inflow against the throw. Right: the head along one level for every throw.
 
-.. GENERATED FROM PYTHON SOURCE LINES 616-632
+.. GENERATED FROM PYTHON SOURCE LINES 642-658
 
 .. code-block:: Python
 
@@ -1363,7 +1405,669 @@ Left: the inflow against the throw. Right: the head along one level for every th
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 637-645
+.. GENERATED FROM PYTHON SOURCE LINES 663-671
+
+Properties per unit: horizontal and vertical K
+----------------------------------------------
+Sediments conduct water better along the bedding than across it. MODFLOW takes the
+horizontal K as ``k`` and the vertical one as ``k33``; the units here are flat, so
+"vertical" is the z axis. ``k33`` is absolute (m/d) unless ``k33overk=True`` makes it a
+ratio. ``CHOICES`` gives kv/kh = 0.1 in every unit, an illustrative value: take yours
+from tests on your own units. The table lists, per unit, its ``lith_block`` id and
+both K.
+
+.. GENERATED FROM PYTHON SOURCE LINES 673-679
+
+.. code-block:: Python
+
+    pd.DataFrame({
+        'lith_block id': UNIT_ID,
+        'kh (m/d)': {**K, 'basement': np.nan},
+        'kv (m/d)': {n: K[n] * KV_KH[n] if n in K else np.nan for n in UNIT_ID},
+    }).rename_axis('unit')
+
+
+
+
+
+
+.. raw:: html
+
+    <div class="output_subarea output_html rendered_html output_result">
+    <div>
+    <style scoped>
+        .dataframe tbody tr th:only-of-type {
+            vertical-align: middle;
+        }
+
+        .dataframe tbody tr th {
+            vertical-align: top;
+        }
+
+        .dataframe thead th {
+            text-align: right;
+        }
+    </style>
+    <table border="1" class="dataframe">
+      <thead>
+        <tr style="text-align: right;">
+          <th></th>
+          <th>lith_block id</th>
+          <th>kh (m/d)</th>
+          <th>kv (m/d)</th>
+        </tr>
+        <tr>
+          <th>unit</th>
+          <th></th>
+          <th></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>fault</th>
+          <td>1</td>
+          <td>NaN</td>
+          <td>NaN</td>
+        </tr>
+        <tr>
+          <th>clay</th>
+          <td>2</td>
+          <td>0.001</td>
+          <td>1.000e-04</td>
+        </tr>
+        <tr>
+          <th>sand</th>
+          <td>3</td>
+          <td>10.000</td>
+          <td>1.000e+00</td>
+        </tr>
+        <tr>
+          <th>silt</th>
+          <td>4</td>
+          <td>0.050</td>
+          <td>5.000e-03</td>
+        </tr>
+        <tr>
+          <th>basement</th>
+          <td>5</td>
+          <td>NaN</td>
+          <td>NaN</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    </div>
+    <br />
+    <br />
+
+.. GENERATED FROM PYTHON SOURCE LINES 680-683
+
+The array form: ``vertical_k`` repeats the ``np.select`` of ``hydraulic_arrays``, and
+``add_flow_packages`` passes it as ``k33`` when ``anisotropy=True``. A check on the
+reference cells:
+
+.. GENERATED FROM PYTHON SOURCE LINES 685-689
+
+.. code-block:: Python
+
+    k33 = vertical_k(units, k)
+    print('largest |k33 / k - 0.1| over active cells:',
+          f'{np.abs(k33[idomain == 1] / k[idomain == 1] - KV_KH["sand"]).max():.1e}')
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    largest |k33 / k - 0.1| over active cells: 1.4e-17
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 690-703
+
+The fault as a barrier: which side is a cell on?
+------------------------------------------------
+Juxtaposition changes which units touch across the fault. Fault rock (gouge, clay
+smear) can seal it further, and a MODFLOW 6 *horizontal flow barrier* (``HFB``)
+models this: a thin resistance on the face between two cells. To place it we need the
+side of the fault of every cell. GemPy stores that in
+``solutions.raw_arrays.fault_block``: one value per cell, different on each side of
+the fault. On this model 0 is the west (footwall) and 1 the east (hanging wall) side;
+for another model, check which is which. A second way, not used here, is the scalar
+field of the fault group:
+``scalar_field_matrix[0] > float(np.ravel(scalar_field_at_surface_points[0])[0])``
+(``scalar_field_at_surface_points`` is ragged: one array per group). The cell below
+checks the side against the plane that built the model.
+
+.. GENERATED FROM PYTHON SOURCE LINES 705-715
+
+.. code-block:: Python
+
+    side = to_modflow(np.rint(geo_model.solutions.raw_arrays.fault_block).astype(int))
+    x_centers, z_centers = gwf.modelgrid.xcellcenters[None], gwf.modelgrid.zcellcenters
+    # x of the plane, per cell
+    plane_x = FAULT_X + (100. - z_centers) / np.tan(np.radians(DIP))
+    analytic = np.broadcast_to(x_centers > plane_x, side.shape)
+    values, counts = np.unique(side, return_counts=True)
+    print(f'fault_block values: {values.tolist()}  cells: {counts.tolist()}',
+          'cells where the side agrees with the fault plane: '
+          f'{(side == analytic).mean():.1%}', sep='\n')
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    fault_block values: [0, 1]  cells: [20000, 20000]
+    cells where the side agrees with the fault plane: 100.0%
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 716-718
+
+Two helpers. ``hfb_faces`` lists the faces between active cells whose side differs,
+along columns and along rows, as ``HFB`` pairs.
+
+.. GENERATED FROM PYTHON SOURCE LINES 720-733
+
+.. code-block:: Python
+
+    def hfb_faces(side, idomain, hydchr):
+        """``HFB`` entries ``(cell, neighbour, hydchr)``, cells as (layer, row, column)."""
+        faces = []
+        # neighbours in the next column, then in the next row
+        for axis, step in ((2, (0, 0, 1)), (1, (0, 1, 0))):
+            a = tuple(slice(None, -1) if i == axis else slice(None) for i in range(3))
+            b = tuple(slice(1, None) if i == axis else slice(None) for i in range(3))
+            differ = (idomain[a] == 1) & (idomain[b] == 1) & (side[a] != side[b])
+            faces += [(tuple(cell), tuple(np.add(cell, step)), hydchr)
+                      for cell in np.argwhere(differ).tolist()]
+        return faces
+
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 734-736
+
+``vertical_links`` finds the same kind of pairs between layers, which the barrier
+cannot hold (see the pitfall below).
+
+.. GENERATED FROM PYTHON SOURCE LINES 738-748
+
+.. code-block:: Python
+
+    def vertical_links(side, idomain):
+        """Boolean array of the cells with an active neighbor above or below on the other
+        side of the fault, and the number of such neighbor pairs."""
+        differ = (idomain[:-1] == 1) & (idomain[1:] == 1) & (side[:-1] != side[1:])
+        linked = np.zeros(side.shape, bool)
+        linked[:-1] |= differ
+        linked[1:] |= differ
+        return linked, int(differ.sum())
+
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 749-752
+
+One section row: the side of every active cell, GemPy's fault in black and, in red,
+the cell faces that will carry the barrier. The fault is a plane; the cells on each
+side of it form a stair step.
+
+.. GENERATED FROM PYTHON SOURCE LINES 754-763
+
+.. code-block:: Python
+
+    HYDCHR = K_FAULT / FAULT_WIDTH           # 1/d: hydraulic characteristic of the barrier
+    faces = hfb_faces(side, idomain, HYDCHR)
+    fault_line = fault_mesh(geo_model, EXTENT[:4]).slice(normal='y',
+                                                         origin=(0., SECTION_Y, 0.))
+    trace = fault_line.points[np.argsort(fault_line.points[:, 2])] / [1., 1., VE]
+    in_row = [f for f in faces if f[0][1] == SECTION_ROW and f[1][1] == SECTION_ROW]
+    layers = np.array([f[0][0] for f in in_row])
+    face_cols = np.array([f[0][2] for f in in_row])
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 764-765
+
+The barrier entries in this row are drawn on the right-hand face of their first cell.
+
+.. GENERATED FROM PYTHON SOURCE LINES 767-781
+
+.. code-block:: Python
+
+    fig, ax = plt.subplots()
+    ax.imshow(np.where(idomain[:, SECTION_ROW] == 1, side[:, SECTION_ROW], np.nan),
+              extent=(*EXTENT[:2], *EXTENT[4:]),
+              cmap=ListedColormap(['#9ecae1', '#fdae6b']),
+              vmin=-.5, vmax=1.5, aspect=VE, interpolation='nearest')
+    ax.vlines(EXTENT[0] + (face_cols + 1) * DX, EXTENT[5] - (layers + 1) * DZ,
+              EXTENT[5] - layers * DZ, color='tab:red', lw=4,
+              label='cell faces with an HFB')
+    ax.plot(trace[:, 0], trace[:, 2], 'k-', lw=1.5, label='fault in GemPy')
+    ax.set(xlabel='x (m)', ylabel='z (m)', xlim=(600., 1400.), ylim=EXTENT[4:],
+           title=f'Side of the fault (fault_block), y = {SECTION_Y:g} m\n'
+                 'blue: 0, west; orange: 1, east; white: basement (inactive)')
+    ax.legend(loc='upper left', bbox_to_anchor=(1.01, 1.))
+
+
+
+
+.. image-sg:: /tutorials/c_advanced/images/sphx_glr_i09_meshes_to_modflow_007.png
+   :alt: Side of the fault (fault_block), y = 525 m blue: 0, west; orange: 1, east; white: basement (inactive)
+   :srcset: /tutorials/c_advanced/images/sphx_glr_i09_meshes_to_modflow_007.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 782-790
+
+The horizontal flow barrier
+---------------------------
+MODFLOW 6 reads the ``HFB`` package as a list of cell pairs with a *hydraulic
+characteristic* ``hydchr`` (1/d): the K of the barrier divided by its width. The fault
+rock of ``CHOICES`` has K = 1e-5 m/d and 1 m of width, so ``hydchr`` = 1e-5 1/d,
+against K = 10 m/d in the sand. ``build_simulation(..., hfb=faces)`` writes the pairs
+with ``ModflowGwfhfb``; the input, with its ``.hfb`` file, is written even without
+``mf6``.
+
+.. GENERATED FROM PYTHON SOURCE LINES 792-799
+
+.. code-block:: Python
+
+    sim_hfb, gwf_hfb = build_simulation('ref_hfb', units, hfb=faces)
+    pd.Series({
+        'faces in the HFB package': len(faces),
+        'hydchr (1/d)': HYDCHR,
+        'files written': ', '.join(sorted(f.name for f in sim_hfb.sim_path.iterdir())),
+    }, name='value').to_frame()
+
+
+
+
+
+
+.. raw:: html
+
+    <div class="output_subarea output_html rendered_html output_result">
+    <div>
+    <style scoped>
+        .dataframe tbody tr th:only-of-type {
+            vertical-align: middle;
+        }
+
+        .dataframe tbody tr th {
+            vertical-align: top;
+        }
+
+        .dataframe thead th {
+            text-align: right;
+        }
+    </style>
+    <table border="1" class="dataframe">
+      <thead>
+        <tr style="text-align: right;">
+          <th></th>
+          <th>value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>faces in the HFB package</th>
+          <td>560</td>
+        </tr>
+        <tr>
+          <th>hydchr (1/d)</th>
+          <td>0.0</td>
+        </tr>
+        <tr>
+          <th>files written</th>
+          <td>mfsim.nam, ref_hfb.chd, ref_hfb.dis, ref_hfb.hfb, ref_hfb.ic, ref_hfb.ims, ref_hfb.nam, ref_hfb.npf, ref_hfb.oc, ref...</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    </div>
+    <br />
+    <br />
+
+.. GENERATED FROM PYTHON SOURCE LINES 800-807
+
+A pitfall: the barrier is horizontal only
+-----------------------------------------
+``HFB`` acts on connections between cells of the same layer. A dipping fault on a
+regular grid also crosses *vertical* connections, between a cell and the one above or
+below, where the sides differ. These stay open to flow. The next cells count them and,
+at the reference throw, run the barrier model twice: as it is, and with K = 1e-5 m/d
+in the cells of those connections.
+
+.. GENERATED FROM PYTHON SOURCE LINES 809-812
+
+.. code-block:: Python
+
+    linked, n_vertical = vertical_links(side, idomain)
+    print('active vertical connections across the fault:', n_vertical)
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    active vertical connections across the fault: 20
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 813-815
+
+The two runs differ only in those cells, so the difference in inflow is the leak
+through the open vertical connections.
+
+.. GENERATED FROM PYTHON SOURCE LINES 817-823
+
+.. code-block:: Python
+
+    if MF6:
+        run_hfb = run(*build_simulation('ref_hfb_run', units, hfb=faces))
+        run_leak = run(*build_simulation('ref_hfb_leak', units, hfb=faces, sealed=linked))
+        print(f'inflow with HFB: {run_hfb[2]:.2f} m3/d; '
+              f'with HFB and those cells at 1e-5 m/d: {run_leak[2]:.2f} m3/d')
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    inflow with HFB: 5.62 m3/d; with HFB and those cells at 1e-5 m/d: 4.46 m3/d
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 824-829
+
+Four models and a sweep
+-----------------------
+Four cases at throws 0 and 50 m: isotropic without barrier (the runs of the sweep
+above), anisotropic (``k33``), barrier only, and both. The loop over all throws then
+gives the curve "with a sealing fault".
+
+.. GENERATED FROM PYTHON SOURCE LINES 831-837
+
+.. code-block:: Python
+
+    def barrier_faces(throw):
+        """HFB pairs of one throw, from its fault side and its lithology."""
+        units_t = results[throw][3]
+        return hfb_faces(sides[throw], hydraulic_arrays(units_t)[1], HYDCHR)
+
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 838-840
+
+The isotropic run without barrier is already in ``results``; ``four_cases`` adds the
+other three.
+
+.. GENERATED FROM PYTHON SOURCE LINES 842-857
+
+.. code-block:: Python
+
+    def four_cases(throw):
+        """(inflow, fault drop) of the four cases of one throw."""
+        units_t, faces_t = results[throw][3], barrier_faces(throw)
+        head, _, inflow, _ = results[throw]
+        out = {'isotropic, no barrier': (inflow, fault_drop(head, units_t))}
+        cases = {'anisotropic (k33)': dict(anisotropy=True),
+                 'barrier only': dict(hfb=faces_t),
+                 'anisotropic and barrier': dict(hfb=faces_t, anisotropy=True)}
+        for label, options in cases.items():
+            name = f'case_{throw:g}_{len(out)}'
+            head, _, inflow = run(*build_simulation(name, units_t, **options))
+            out[label] = (inflow, fault_drop(head, units_t))
+        return out
+
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 858-859
+
+The sweep with the sealing fault runs the barrier model once per throw.
+
+.. GENERATED FROM PYTHON SOURCE LINES 861-866
+
+.. code-block:: Python
+
+    if MF6:
+        sealed_sweep = {throw: run(*build_simulation(
+            f'sealed_{throw:g}', results[throw][3], hfb=barrier_faces(throw)))[2]
+            for throw in results}
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 867-869
+
+The table compares the four cases at both throws, each against the isotropic run of
+the same throw.
+
+.. GENERATED FROM PYTHON SOURCE LINES 871-885
+
+.. code-block:: Python
+
+    if MF6:
+        table = {}
+        for throw in (0., 50.):
+            for label, (inflow, drop) in four_cases(throw).items():
+                table[(throw, label)] = {
+                    'inflow (m3/d)': inflow,
+                    'of isotropic, no barrier (%)': 100 * inflow / results[throw][2],
+                    'fault drop (m)': drop}
+        comparison = pd.DataFrame(table).T.rename_axis(['throw (m)', 'case']).round(
+            {'inflow (m3/d)': 2, 'of isotropic, no barrier (%)': 1, 'fault drop (m)': 2})
+    else:
+        comparison = pd.DataFrame({'mf6 program': ['not found']})
+    comparison
+
+
+
+
+
+
+.. raw:: html
+
+    <div class="output_subarea output_html rendered_html output_result">
+    <div>
+    <style scoped>
+        .dataframe tbody tr th:only-of-type {
+            vertical-align: middle;
+        }
+
+        .dataframe tbody tr th {
+            vertical-align: top;
+        }
+
+        .dataframe thead th {
+            text-align: right;
+        }
+    </style>
+    <table border="1" class="dataframe">
+      <thead>
+        <tr style="text-align: right;">
+          <th></th>
+          <th></th>
+          <th>inflow (m3/d)</th>
+          <th>of isotropic, no barrier (%)</th>
+          <th>fault drop (m)</th>
+        </tr>
+        <tr>
+          <th>throw (m)</th>
+          <th>case</th>
+          <th></th>
+          <th></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th rowspan="4" valign="top">0.0</th>
+          <th>isotropic, no barrier</th>
+          <td>1026.82</td>
+          <td>100.0</td>
+          <td>0.51</td>
+        </tr>
+        <tr>
+          <th>anisotropic (k33)</th>
+          <td>1026.43</td>
+          <td>100.0</td>
+          <td>0.51</td>
+        </tr>
+        <tr>
+          <th>barrier only</th>
+          <td>7.58</td>
+          <td>0.7</td>
+          <td>4.97</td>
+        </tr>
+        <tr>
+          <th>anisotropic and barrier</th>
+          <td>5.31</td>
+          <td>0.5</td>
+          <td>4.98</td>
+        </tr>
+        <tr>
+          <th rowspan="4" valign="top">50.0</th>
+          <th>isotropic, no barrier</th>
+          <td>226.67</td>
+          <td>100.0</td>
+          <td>4.01</td>
+        </tr>
+        <tr>
+          <th>anisotropic (k33)</th>
+          <td>104.54</td>
+          <td>46.1</td>
+          <td>4.55</td>
+        </tr>
+        <tr>
+          <th>barrier only</th>
+          <td>5.62</td>
+          <td>2.5</td>
+          <td>4.97</td>
+        </tr>
+        <tr>
+          <th>anisotropic and barrier</th>
+          <td>3.82</td>
+          <td>1.7</td>
+          <td>4.98</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    </div>
+    <br />
+    <br />
+
+.. GENERATED FROM PYTHON SOURCE LINES 886-887
+
+Inflow against throw with and without the barrier, on a logarithmic axis.
+
+.. GENERATED FROM PYTHON SOURCE LINES 889-900
+
+.. code-block:: Python
+
+    if MF6:
+        fig, ax = plt.subplots()
+        ax.semilogy(sweep.index, sweep['inflow (m3/d)'], 'o-', color='k',
+                    label='juxtaposition only (no fault rock)')
+        ax.semilogy(list(sealed_sweep), list(sealed_sweep.values()), 's-', color='tab:red',
+                    label='with a sealing fault (HFB)')
+        ax.axvline(40., color='tab:orange', ls='--', label='throw = sand thickness (40 m)')
+        ax.set(xlabel='fault throw (m)', ylabel='inflow, west boundary (m3/d)',
+               title='Two ways a fault reduces the flow')
+        ax.legend()
+
+
+
+
+.. image-sg:: /tutorials/c_advanced/images/sphx_glr_i09_meshes_to_modflow_008.png
+   :alt: Two ways a fault reduces the flow
+   :srcset: /tutorials/c_advanced/images/sphx_glr_i09_meshes_to_modflow_008.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 901-922
+
+Reading the results
+-------------------
+* **Anisotropy** matters only when water must move vertically. At throw 0 the flow
+  stays in the sand and ``k33`` changes the inflow by less than 0.1 %. At 50 m the
+  water has to go down through the silt to reach the eastern sand, and the inflow
+  falls from 226.67 to 104.54 m3/d, to 46 % of the isotropic run.
+* **The barrier** cuts the inflow at any throw: at 0 m, where juxtaposition does
+  nothing (the sand faces sand), from 1026.82 to 7.58 m3/d (0.7 %), and at 50 m from
+  226.67 to 5.62 m3/d (2.5 %). The head drop across the fault is then 4.97 m of the
+  5 m available, against 0.51 m and 4.01 m without it.
+* **Both together** give the lowest inflows, 5.31 m3/d at 0 m and 3.82 m3/d at 50 m.
+* **How much comes from where.** In the sweep without fault rock the inflow falls
+  from 1026.82 to 226.67 m3/d between 0 and 50 m: that is the juxtaposition seal,
+  which GemPy's geometry predicts. With the fault rock of ``CHOICES`` the inflow is
+  already 7.58 m3/d at 0 m and only falls to 5.62 m3/d at 50 m, so most of the
+  reduction at any throw comes from the fault rock, and the throw adds little. The
+  fault rock's K and width are the inputs that decide this. GemPy gives the geometry
+  and the side of every cell; it does not give the K of the fault rock.
+* **The pitfall**: the 20 vertical connections left open, sealed in the run above,
+  lower the inflow from 5.62 to 4.46 m3/d at 50 m. The error is small next to the
+  barrier's effect, but it is not zero: up to about a fifth of the cross-fault flow.
+
+.. GENERATED FROM PYTHON SOURCE LINES 924-932
 
 A tetrahedral mesh for unstructured simulators
 ----------------------------------------------
@@ -1374,11 +2078,11 @@ its unit and is written to ``.vtu``. The view hides clay and basement and keeps
 x = 700 to 1300 m. The top of the sand and the fault are faces of the mesh, not stair
 steps. With VE = 4 tetrahedra look 4 times taller.
 
-.. GENERATED FROM PYTHON SOURCE LINES 647-648
+.. GENERATED FROM PYTHON SOURCE LINES 934-935
 
 Cut the tetrahedra, give each the K of its unit, write them and read the file back.
 
-.. GENERATED FROM PYTHON SOURCE LINES 650-664
+.. GENERATED FROM PYTHON SOURCE LINES 937-951
 
 .. code-block:: Python
 
@@ -1449,11 +2153,11 @@ Cut the tetrahedra, give each the K of its unit, write them and read the file ba
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 665-666
+.. GENERATED FROM PYTHON SOURCE LINES 952-953
 
 The tetrahedra of each unit.
 
-.. GENERATED FROM PYTHON SOURCE LINES 668-671
+.. GENERATED FROM PYTHON SOURCE LINES 955-958
 
 .. code-block:: Python
 
@@ -1513,7 +2217,7 @@ The tetrahedra of each unit.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 672-684
+.. GENERATED FROM PYTHON SOURCE LINES 959-971
 
 .. code-block:: Python
 
@@ -1545,9 +2249,9 @@ The tetrahedra of each unit.
 
 
             
-     .. image-sg:: /tutorials/c_advanced/images/sphx_glr_i09_meshes_to_modflow_007.png
+     .. image-sg:: /tutorials/c_advanced/images/sphx_glr_i09_meshes_to_modflow_009.png
         :alt: i09 meshes to modflow
-        :srcset: /tutorials/c_advanced/images/sphx_glr_i09_meshes_to_modflow_007.png
+        :srcset: /tutorials/c_advanced/images/sphx_glr_i09_meshes_to_modflow_009.png
         :class: sphx-glr-single-img
      
 
@@ -1556,42 +2260,58 @@ The tetrahedra of each unit.
 
 
 
-       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/tutorials/c_advanced/images/sphx_glr_i09_meshes_to_modflow_007.vtksz
+       .. offlineviewer:: /opt/buildAgent/work/3a8738c25f60c3c9/docs/source/tutorials/c_advanced/images/sphx_glr_i09_meshes_to_modflow_009.vtksz
 
 
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 685-691
+.. GENERATED FROM PYTHON SOURCE LINES 972-980
 
 Choices made here
 -----------------
-* One K per unit, isotropic, from ``CHOICES``; the basement is inactive.
+* One horizontal K per unit from ``CHOICES``, and kv/kh = 0.1 in the anisotropic runs;
+  the basement is inactive.
 * Steady state, confined layers, constant heads in the sand at the west and east edges.
-* The fault has no K of its own: it changes the flow only by moving the units.
+* In the reference run and the sweep the fault has no K of its own: it changes the flow
+  only by moving the units. The barrier runs add fault rock of K = 1e-5 m/d, 1 m wide.
 * The MODFLOW grid is GemPy's regular grid, so contacts are stair steps of 5 m.
 
-.. GENERATED FROM PYTHON SOURCE LINES 693-700
+.. GENERATED FROM PYTHON SOURCE LINES 982-993
 
 With real data
 --------------
 * K comes from pumping tests, varies within a unit and is often anisotropic (``k33``).
-* Faults may seal or conduct. Give the cells near them their own K, or use ``HFB``.
+* Faults may seal or conduct. Give the cells near them their own K, or use ``HFB`` as
+  in `The horizontal flow barrier`_ above. ``hydchr`` is usually estimated from the
+  fault-rock permeability (for example from shale gouge ratio relations) and the
+  fault-zone thickness, often about 1/100 of the throw. See also the MODFLOW 6
+  documentation of ``HFB`` and ``NPF`` (https://modflow6.readthedocs.io).
 * Boundaries come from rivers, recharge and wells, not two fixed heads.
 * Large models use layers whose tops and bottoms follow the contacts (per-cell
   ``botm`` in ``DIS``, or ``DISV``/``DISU``), not a fine regular grid.
 
-.. GENERATED FROM PYTHON SOURCE LINES 702-708
+.. GENERATED FROM PYTHON SOURCE LINES 995-1001
+
+See also
+--------
+* :ref:`sphx_glr_tutorials_c_advanced_j10_export_to_moose.py`: the same idea for MOOSE.
+* :ref:`sphx_glr_how_to_outputs_e05_export_formats.py`: other file formats.
+* :ref:`sphx_glr_how_to_outputs_d04_volumes_per_fault_block.py`: volumes on
+  each side of a fault.
+
+.. GENERATED FROM PYTHON SOURCE LINES 1003-1010
 
 Exercises
 ---------
-* Give the cells next to the fault a K of 1e-4 m/d. How does the inflow change at 0 m
-  throw?
-* Set ``k33`` to a tenth of ``k`` in every unit. Which throw is affected most?
+* Set the width of the fault rock to 10 m at the same K, so ``hydchr`` falls tenfold.
+  How do the inflows at 0 and 50 m throw change?
+* The anisotropic runs above cover throws 0 and 50 m. Run the whole sweep with
+  ``anisotropy=True``: which throw is affected most?
 * Refine the grid to 2.5 m layers. Does the inflow at a throw of 30 m change?
 
-.. GENERATED FROM PYTHON SOURCE LINES 710-717
+.. GENERATED FROM PYTHON SOURCE LINES 1012-1019
 
 Built with
 ----------
@@ -1601,7 +2321,7 @@ line shows the installed metadata (``importlib.metadata``) and the module actual
 imported (its ``__version__`` and folder); with editable installs the two can
 differ, and the imported one is the code that ran.
 
-.. GENERATED FROM PYTHON SOURCE LINES 719-736
+.. GENERATED FROM PYTHON SOURCE LINES 1021-1038
 
 .. code-block:: Python
 
@@ -1629,11 +2349,11 @@ differ, and the imported one is the code that ran.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 737-738
+.. GENERATED FROM PYTHON SOURCE LINES 1039-1040
 
 One row per package.
 
-.. GENERATED FROM PYTHON SOURCE LINES 740-744
+.. GENERATED FROM PYTHON SOURCE LINES 1042-1046
 
 .. code-block:: Python
 
@@ -1737,7 +2457,7 @@ One row per package.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 19.538 seconds)
+   **Total running time of the script:** (0 minutes 23.639 seconds)
 
 
 .. _sphx_glr_download_tutorials_c_advanced_i09_meshes_to_modflow.py:

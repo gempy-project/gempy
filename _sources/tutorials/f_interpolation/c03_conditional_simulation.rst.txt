@@ -1795,7 +1795,7 @@ One row per package.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 9.643 seconds)
+   **Total running time of the script:** (0 minutes 10.611 seconds)
 
 
 .. _sphx_glr_download_tutorials_f_interpolation_c03_conditional_simulation.py:

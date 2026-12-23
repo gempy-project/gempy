@@ -24,9 +24,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="../../../../_static/styles/theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
@@ -35,13 +35,13 @@
     <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/gempy.css?v=89773a00" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/gempy.css?v=241c9195" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=bbd35c604f57c52de8e4"></script>
+  
+  <link rel=preload as=script href="../../../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4">
+<link rel=preload as=script href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4">
 
     <script src="../../../../_static/documentation_options.js?v=a1254998"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -79,7 +79,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../../../../search.html"
@@ -144,15 +145,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../installation.html">
-    Installation
+  <a class="nav-link nav-internal" href="../../../../start_here.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../../tutorials/index.html">
-    GemPy Tutorials
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../how_to/index.html">
+    How-to guides
   </a>
 </li>
 
@@ -165,49 +173,18 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../external/external_examples.html">
-    External Examples
-  </a>
-</li>
-
-            <li class="nav-item dropdown">
-                <button class="btn dropdown-toggle nav-item" type="button"
-                data-bs-toggle="dropdown" aria-expanded="false"
-                aria-controls="pst-nav-more-links">
-                    More
-                </button>
-                <ul id="pst-nav-more-links" class="dropdown-menu">
-                    
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../../../api_reference.html">
-    Code
+  <a class="nav-link nav-internal" href="../../../../guides/index.html">
+    Reference
   </a>
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../../../meshing_and_field_queries.html">
-    Meshing options and fixed-weight field queries
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api_reference.html">
+    API
   </a>
 </li>
 
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../../../resource_reporting.html">
-    Resource reporting with GemPy
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../../../numerical_robustness.html">
-    Numerical robustness
-  </a>
-</li>
-
-                </ul>
-            </li>
-            
   </ul>
 </nav></div>
       
@@ -219,7 +196,7 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -264,7 +241,7 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -302,15 +279,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../installation.html">
-    Installation
+  <a class="nav-link nav-internal" href="../../../../start_here.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../../tutorials/index.html">
-    GemPy Tutorials
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../how_to/index.html">
+    How-to guides
   </a>
 </li>
 
@@ -323,36 +307,15 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../external/external_examples.html">
-    External Examples
+  <a class="nav-link nav-internal" href="../../../../guides/index.html">
+    Reference
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../../api_reference.html">
-    Code
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../meshing_and_field_queries.html">
-    Meshing options and fixed-weight field queries
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../resource_reporting.html">
-    Resource reporting with GemPy
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../numerical_robustness.html">
-    Numerical robustness
+    API
   </a>
 </li>
 
@@ -690,7 +653,8 @@
 <span class="sd">        Z (Union[float, np.ndarray]): Z coordinates of the orientations.</span>
 <span class="sd">        azimuth (Union[float, np.ndarray]): Azimuth angles of the orientations.</span>
 <span class="sd">        dip (Union[float, np.ndarray]): Dip angles of the orientations.</span>
-<span class="sd">        polarity (Union[float, np.ndarray]): Polarity values of the orientations.</span>
+<span class="sd">        polarity (Union[float, np.ndarray]): Polarity values of the orientations. Given alone, it multiplies the</span>
+<span class="sd">            stored vectors: ``polarity=-1`` flips them.</span>
 <span class="sd">        G_x (Union[float, np.ndarray]): X component of the gradient vector.</span>
 <span class="sd">        G_y (Union[float, np.ndarray]): Y component of the gradient vector.</span>
 <span class="sd">        G_z (Union[float, np.ndarray]): Z component of the gradient vector.</span>
@@ -702,6 +666,12 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        StructuralFrame: The modified structural frame.</span>
+
+<span class="sd">    Note:</span>
+<span class="sd">        Only the gradient vector is stored, so angles that are not given are worked out from it. A vector that</span>
+<span class="sd">        points down is read as an overturned bed, with polarity -1 and a dip between 0 and 90. Changing the</span>
+<span class="sd">        azimuth or the dip then keeps the bed overturned. If you instead describe overturned beds with a dip</span>
+<span class="sd">        above 90 and polarity 1, pass azimuth, dip and polarity together.</span>
 <span class="sd">    """</span>
 
     <span class="n">orientations</span> <span class="o">=</span> <span class="n">geo_model</span><span class="o">.</span><span class="n">structural_frame</span><span class="o">.</span><span class="n">orientations_copy</span>
@@ -720,36 +690,30 @@
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Length mismatch: Expected size </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">orientations</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="n">target_rows</span><span class="p">])</span><span class="si">}</span><span class="s2"> for field </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">, but got </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
         <span class="n">orientations</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="n">key</span><span class="p">][</span><span class="n">target_rows</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
 
-    <span class="c1"># Check if azimuth, dip, or polarity are provided</span>
-    <span class="n">any_polar_fields</span> <span class="o">=</span> <span class="n">azimuth</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">dip</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">polarity</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
-    <span class="n">all_polar_fields</span> <span class="o">=</span> <span class="n">azimuth</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">dip</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">polarity</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">azimuth</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">dip</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">polarity</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">atleast_1d</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">orientations</span><span class="o">.</span><span class="n">data</span><span class="p">))[</span><span class="n">target_rows</span><span class="p">])</span>
+        <span class="n">prev_azimuth</span><span class="p">,</span> <span class="n">prev_dip</span><span class="p">,</span> <span class="n">prev_polarity</span> <span class="o">=</span> <span class="n">compute_adp_from_gradients</span><span class="p">(</span>
+            <span class="n">orientations</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s1">'G_x'</span><span class="p">][</span><span class="n">rows</span><span class="p">],</span>
+            <span class="n">orientations</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s1">'G_y'</span><span class="p">][</span><span class="n">rows</span><span class="p">],</span>
+            <span class="n">orientations</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s1">'G_z'</span><span class="p">][</span><span class="n">rows</span><span class="p">]</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">azimuth</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">dip</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="c1"># A dip above 90 already describes an overturned bed, with polarity 1 and the opposite azimuth</span>
+            <span class="n">is_dip_over_90</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dip</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">90</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">prev_polarity</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span>
+            <span class="n">prev_azimuth</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">is_dip_over_90</span><span class="p">,</span> <span class="p">(</span><span class="n">prev_azimuth</span> <span class="o">+</span> <span class="mi">180</span><span class="p">)</span> <span class="o">%</span> <span class="mi">360</span><span class="p">,</span> <span class="n">prev_azimuth</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">polarity</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">dip</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">prev_polarity</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dip</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">prev_polarity</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">azimuth</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">dip</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">polarity</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">polarity</span><span class="p">)</span> <span class="o">*</span> <span class="n">prev_polarity</span>  <span class="c1"># Relative to the stored vector: -1 flips it</span>
 
-    <span class="k">match</span> <span class="p">(</span><span class="n">any_polar_fields</span><span class="p">,</span> <span class="n">all_polar_fields</span><span class="p">):</span>
-        <span class="k">case</span> <span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">):</span>
-            <span class="c1"># All polar fields provided, convert to gradients</span>
-            <span class="n">gx</span><span class="p">,</span> <span class="n">gy</span><span class="p">,</span> <span class="n">gz</span> <span class="o">=</span> <span class="n">convert_orientation_to_pole_vector</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">azimuth</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dip</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">polarity</span><span class="p">))</span>
-            <span class="n">orientations</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s1">'G_x'</span><span class="p">][</span><span class="n">target_rows</span><span class="p">]</span> <span class="o">=</span> <span class="n">gx</span>
-            <span class="n">orientations</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s1">'G_y'</span><span class="p">][</span><span class="n">target_rows</span><span class="p">]</span> <span class="o">=</span> <span class="n">gy</span>
-            <span class="n">orientations</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s1">'G_z'</span><span class="p">][</span><span class="n">target_rows</span><span class="p">]</span> <span class="o">=</span> <span class="n">gz</span>
-
-        <span class="k">case</span> <span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
-            <span class="c1"># Some polar fields missing, compute missing fields from gradients</span>
-            <span class="n">prev_azimuth</span><span class="p">,</span> <span class="n">prev_dip</span><span class="p">,</span> <span class="n">prev_polarity</span> <span class="o">=</span> <span class="n">compute_adp_from_gradients</span><span class="p">(</span>
-                <span class="n">orientations</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s1">'G_x'</span><span class="p">],</span>
-                <span class="n">orientations</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s1">'G_y'</span><span class="p">],</span>
-                <span class="n">orientations</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s1">'G_z'</span><span class="p">]</span>
-            <span class="p">)</span>
-            <span class="n">azimuth</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">azimuth</span><span class="p">)</span> <span class="k">if</span> <span class="n">azimuth</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">prev_azimuth</span>
-            <span class="n">dip</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dip</span><span class="p">)</span> <span class="k">if</span> <span class="n">dip</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">prev_dip</span>
-            <span class="n">polarity</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">polarity</span><span class="p">)</span> <span class="k">if</span> <span class="n">polarity</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">prev_polarity</span>
-
-            <span class="n">gradients</span> <span class="o">=</span> <span class="n">convert_orientation_to_pole_vector</span><span class="p">(</span><span class="n">azimuth</span><span class="p">,</span> <span class="n">dip</span><span class="p">,</span> <span class="n">polarity</span><span class="p">)</span>
-            <span class="n">orientations</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s1">'G_x'</span><span class="p">][</span><span class="n">target_rows</span><span class="p">]</span> <span class="o">=</span> <span class="n">gradients</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span>
-            <span class="n">orientations</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s1">'G_y'</span><span class="p">][</span><span class="n">target_rows</span><span class="p">]</span> <span class="o">=</span> <span class="n">gradients</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span>
-            <span class="n">orientations</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s1">'G_z'</span><span class="p">][</span><span class="n">target_rows</span><span class="p">]</span> <span class="o">=</span> <span class="n">gradients</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]</span>
-
-        <span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="k">_</span><span class="p">,</span> <span class="n">_</span><span class="p">):</span>
-            <span class="k">pass</span>
+        <span class="n">gradients</span> <span class="o">=</span> <span class="n">convert_orientation_to_pole_vector</span><span class="p">(</span>
+            <span class="n">azimuth</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">azimuth</span> <span class="k">if</span> <span class="n">azimuth</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">prev_azimuth</span><span class="p">,</span> <span class="n">rows</span><span class="o">.</span><span class="n">shape</span><span class="p">),</span>
+            <span class="n">dip</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">dip</span> <span class="k">if</span> <span class="n">dip</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">prev_dip</span><span class="p">,</span> <span class="n">rows</span><span class="o">.</span><span class="n">shape</span><span class="p">),</span>
+            <span class="n">polarity</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">polarity</span> <span class="k">if</span> <span class="n">polarity</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">prev_polarity</span><span class="p">,</span> <span class="n">rows</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">orientations</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s1">'G_x'</span><span class="p">][</span><span class="n">rows</span><span class="p">]</span> <span class="o">=</span> <span class="n">gradients</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span>
+        <span class="n">orientations</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s1">'G_y'</span><span class="p">][</span><span class="n">rows</span><span class="p">]</span> <span class="o">=</span> <span class="n">gradients</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="n">orientations</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s1">'G_z'</span><span class="p">][</span><span class="n">rows</span><span class="p">]</span> <span class="o">=</span> <span class="n">gradients</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]</span>
 
     <span class="n">geo_model</span><span class="o">.</span><span class="n">orientations</span> <span class="o">=</span> <span class="n">orientations</span>
     <span class="k">return</span> <span class="n">geo_model</span><span class="o">.</span><span class="n">structural_frame</span></div>
@@ -809,11 +773,9 @@
 
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">convert_orientation_to_pole_vector</span><span class="p">(</span><span class="n">azimuth</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">dip</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">polarity</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">convert_orientation_to_pole_vector</span><span class="p">(</span><span class="n">azimuth</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">dip</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">polarity</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
     <span class="c1"># Convert sequences to numpy arrays for vectorized operations</span>
-    <span class="n">azimuth</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">azimuth</span><span class="p">)</span>
-    <span class="n">dip</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">dip</span><span class="p">)</span>
-    <span class="n">polarity</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">polarity</span><span class="p">)</span>
+    <span class="n">azimuth</span><span class="p">,</span> <span class="n">dip</span><span class="p">,</span> <span class="n">polarity</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_arrays</span><span class="p">(</span><span class="n">azimuth</span><span class="p">,</span> <span class="n">dip</span><span class="p">,</span> <span class="n">polarity</span><span class="p">)</span>
 
     <span class="c1"># Calculate gradient components</span>
     <span class="n">G_x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="n">dip</span><span class="p">))</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="n">azimuth</span><span class="p">))</span> <span class="o">*</span> <span class="n">polarity</span>
@@ -827,14 +789,14 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">compute_adp_from_gradients</span><span class="p">(</span><span class="n">G_x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">G_y</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">G_z</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
-    <span class="c1"># Calculate polarity (here assumed to be 1 for all, but you can adapt if needed)</span>
-    <span class="n">polarity</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">G_x</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Azimuth, dip (0 to 90) and polarity of gradient vectors of any length. Vectors that point down get polarity -1."""</span>
+    <span class="n">polarity</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">G_z</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">)</span>
 
-    <span class="c1"># Calculate dip</span>
-    <span class="n">dip</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">rad2deg</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nan_to_num</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arccos</span><span class="p">(</span><span class="n">G_z</span> <span class="o">/</span> <span class="n">polarity</span><span class="p">)))</span>
+    <span class="c1"># Calculate dip. arctan2 does not need unit vectors</span>
+    <span class="n">dip</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">rad2deg</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">G_x</span><span class="p">,</span> <span class="n">G_y</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">G_z</span><span class="p">)))</span>
 
     <span class="c1"># Calculate azimuth</span>
-    <span class="n">azimuth</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">rad2deg</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nan_to_num</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">G_x</span> <span class="o">/</span> <span class="n">polarity</span><span class="p">,</span> <span class="n">G_y</span> <span class="o">/</span> <span class="n">polarity</span><span class="p">)))</span>
+    <span class="n">azimuth</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">rad2deg</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">G_x</span> <span class="o">*</span> <span class="n">polarity</span><span class="p">,</span> <span class="n">G_y</span> <span class="o">*</span> <span class="n">polarity</span><span class="p">))</span>
 
     <span class="c1"># Shift values from [-pi, 0] to [pi,2*pi]</span>
     <span class="n">azimuth</span><span class="p">[</span><span class="n">azimuth</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">360</span>
@@ -885,9 +847,9 @@
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">

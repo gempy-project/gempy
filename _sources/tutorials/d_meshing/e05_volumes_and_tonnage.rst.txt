@@ -376,7 +376,7 @@ The table has one row per mesh:
           <th>20000</th>
           <th>0.05</th>
           <td>159956</td>
-          <td>2.4</td>
+          <td>2.5</td>
           <td>119694</td>
           <td>119999</td>
           <td>160306</td>
@@ -774,14 +774,6 @@ model needs its own density, set as in the resource series.
 
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Chunking done: 14 chunks
-    Chunking done: 16 chunks
-    Chunking done: 16 chunks
-
 
 .. raw:: html
 
@@ -827,12 +819,12 @@ model needs its own density, set as in the resource series.
         <tr>
           <th>3</th>
           <td>27</td>
-          <td>3.6</td>
+          <td>3.8</td>
         </tr>
         <tr>
           <th>4</th>
           <td>64</td>
-          <td>8.6</td>
+          <td>8.9</td>
         </tr>
       </tbody>
     </table>
@@ -1865,7 +1857,7 @@ One row per package:
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 21.058 seconds)
+   **Total running time of the script:** (0 minutes 21.577 seconds)
 
 
 .. _sphx_glr_download_tutorials_d_meshing_e05_volumes_and_tonnage.py:

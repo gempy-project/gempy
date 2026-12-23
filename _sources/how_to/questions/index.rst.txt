@@ -1,0 +1,202 @@
+
+
+.. _sphx_glr_how_to_questions:
+
+Testing a model and asking it questions
+---------------------------------------
+
+How far to trust a model (against the geological map, held-out boreholes, a gravity
+profile, a new well) and how to answer project questions with it: a planned well, a
+fault-crossing risk, a tunnel route, a CO2 trap.
+
+.. container:: gp-section-meta
+
+   **Needs:** core GemPy and, depending on the page, ``scipy``, ``pooch``, ``geopandas``,
+   ``shapely`` and ``rasterio``. ``torch`` is optional: some pages use a GPU when one is
+   available. Each page lists its own in a **Requirements** box.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Where the 3D model and a mapped geology layer disagree, by how much, and in which direction">
+
+.. only:: html
+
+  .. image:: /how_to/questions/images/thumb/sphx_glr_a01_model_vs_geological_map_thumb.png
+    :alt:
+
+  :doc:`/how_to/questions/a01_model_vs_geological_map`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Check the Model Against the Geological Map</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="How well does the model predict boreholes it has not seen?">
+
+.. only:: html
+
+  .. image:: /how_to/questions/images/thumb/sphx_glr_b02_cross_validation_boreholes_thumb.png
+    :alt:
+
+  :doc:`/how_to/questions/b02_cross_validation_boreholes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Cross-Validation with Boreholes</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Use the well as a blind test, add its contacts, recompute and map what changed">
+
+.. only:: html
+
+  .. image:: /how_to/questions/images/thumb/sphx_glr_c03_new_borehole_update_thumb.png
+    :alt:
+
+  :doc:`/how_to/questions/c03_new_borehole_update`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A New Borehole Arrives</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="How to forward-model two interpretations along a measured profile and decide which one the data accept">
+
+.. only:: html
+
+  .. image:: /how_to/questions/images/thumb/sphx_glr_d04_gravity_profile_thumb.png
+    :alt:
+
+  :doc:`/how_to/questions/d04_gravity_profile`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Testing an Interpretation Against a Gravity Profile</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Query a planned deviated well for the units it will meet, and for the MD, TVD and elevation where it enters the target">
+
+.. only:: html
+
+  .. image:: /how_to/questions/images/thumb/sphx_glr_e05_plan_a_deviated_well_thumb.png
+    :alt:
+
+  :doc:`/how_to/questions/e05_plan_a_deviated_well`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Plan a Well: Predicted Log and Depth to the Target</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Perturb the input points, compute many models and map probability and entropy">
+
+.. only:: html
+
+  .. image:: /how_to/questions/images/thumb/sphx_glr_f06_monte_carlo_uncertainty_thumb.png
+    :alt:
+
+  :doc:`/how_to/questions/f06_monte_carlo_uncertainty`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Uncertainty by Monte Carlo</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Fault-position uncertainty along a planned borehole">
+
+.. only:: html
+
+  .. image:: /how_to/questions/images/thumb/sphx_glr_g07_fault_crossing_probability_thumb.png
+    :alt:
+
+  :doc:`/how_to/questions/g07_fault_crossing_probability`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Will the Well Cross the Fault?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Unit at tunnel level, depth to rockhead, rock cover and the fault crossing, by chainage">
+
+.. only:: html
+
+  .. image:: /how_to/questions/images/thumb/sphx_glr_h08_tunnel_alignment_thumb.png
+    :alt:
+
+  :doc:`/how_to/questions/h08_tunnel_alignment`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Ground Conditions Along a Tunnel Alignment</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Depth to the top seal, structural closure and spill point of a saline aquifer, from horizon picks and well tops">
+
+.. only:: html
+
+  .. image:: /how_to/questions/images/thumb/sphx_glr_i09_co2_closure_and_spill_point_thumb.png
+    :alt:
+
+  :doc:`/how_to/questions/i09_co2_closure_and_spill_point`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">CO2 Storage Screening: Closure and Spill Point</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /how_to/questions/a01_model_vs_geological_map
+   /how_to/questions/b02_cross_validation_boreholes
+   /how_to/questions/c03_new_borehole_update
+   /how_to/questions/d04_gravity_profile
+   /how_to/questions/e05_plan_a_deviated_well
+   /how_to/questions/f06_monte_carlo_uncertainty
+   /how_to/questions/g07_fault_crossing_probability
+   /how_to/questions/h08_tunnel_alignment
+   /how_to/questions/i09_co2_closure_and_spill_point
+

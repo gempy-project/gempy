@@ -1,0 +1,219 @@
+
+
+.. _sphx_glr_how_to_structures:
+
+Modelling geological structures
+-------------------------------
+
+How to build folds, units that pinch out or change thickness, intrusions, dykes and sills,
+salt bodies, several unconformities, fault throw, fault networks and thrusts with GemPy's groups, relations and
+orientations, and where GemPy reaches its limits.
+
+.. container:: gp-section-meta
+
+   **Needs:** core GemPy; ``scipy`` and ``pyvista`` on the salt page. ``torch`` is optional:
+   the slower pages use a GPU when one is available.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="What the contacts, the dip readings and the polarity on one hillside each add to a fold">
+
+.. only:: html
+
+  .. image:: /how_to/structures/images/thumb/sphx_glr_a01_folds_thumb.png
+    :alt:
+
+  :doc:`/how_to/structures/a01_folds`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Folds: From an Outcrop to an Overturned Limb</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="How to model a unit that does not cover the whole model, and what the null-space flag is for">
+
+.. only:: html
+
+  .. image:: /how_to/structures/images/thumb/sphx_glr_b02_units_that_stop_thumb.png
+    :alt:
+
+  :doc:`/how_to/structures/b02_units_that_stop`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Units That Stop: Pinch-Outs, Channels, Lenses and Empty Space</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="How to model a body that is known by its top, such as an intrusion that cuts the layers around it">
+
+.. only:: html
+
+  .. image:: /how_to/structures/images/thumb/sphx_glr_c03_intrusions_thumb.png
+    :alt:
+
+  :doc:`/how_to/structures/c03_intrusions`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Intrusions and Top Surfaces</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="How to model tabular intrusions as closed bodies, and how thin a body can be before GemPy loses it">
+
+.. only:: html
+
+  .. image:: /how_to/structures/images/thumb/sphx_glr_d04_dykes_sills_veins_thumb.png
+    :alt:
+
+  :doc:`/how_to/structures/d04_dykes_sills_veins`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Dykes, Sills and Veins: Thin Bodies</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="How to model a mushroom-shaped salt body with an overhang, the strata dragged up against it and the cover over its crest">
+
+.. only:: html
+
+  .. image:: /how_to/structures/images/thumb/sphx_glr_e05_salt_diapirs_thumb.png
+    :alt:
+
+  :doc:`/how_to/structures/e05_salt_diapirs`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Salt Domes and Diapirs</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="How to turn a written geological history into five structural groups, and which relations keep the cover unfaulted">
+
+.. only:: html
+
+  .. image:: /how_to/structures/images/thumb/sphx_glr_f06_unconformities_thumb.png
+    :alt:
+
+  :doc:`/how_to/structures/f06_unconformities`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Several Unconformities in One Model</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="How GemPy gets the throw of a fault: from the surface points on both sides, not from a parameter">
+
+.. only:: html
+
+  .. image:: /how_to/structures/images/thumb/sphx_glr_g07_fault_throw_thumb.png
+    :alt:
+
+  :doc:`/how_to/structures/g07_fault_throw`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Fault Throw</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="How to stop a fault against another fault, and how to let a fault die out">
+
+.. only:: html
+
+  .. image:: /how_to/structures/images/thumb/sphx_glr_h08_fault_networks_thumb.png
+    :alt:
+
+  :doc:`/how_to/structures/h08_fault_networks`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Fault Networks</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A low-angle thrust that stacks the same units twice in one borehole">
+
+.. only:: html
+
+  .. image:: /how_to/structures/images/thumb/sphx_glr_i09_thrusts_thumb.png
+    :alt:
+
+  :doc:`/how_to/structures/i09_thrusts`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Thrusts and Repeated Stratigraphy</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="When one unit thickens between two sections, and why a second group helps">
+
+.. only:: html
+
+  .. image:: /how_to/structures/images/thumb/sphx_glr_j10_units_that_change_thickness_thumb.png
+    :alt:
+
+  :doc:`/how_to/structures/j10_units_that_change_thickness`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Units That Change Thickness</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /how_to/structures/a01_folds
+   /how_to/structures/b02_units_that_stop
+   /how_to/structures/c03_intrusions
+   /how_to/structures/d04_dykes_sills_veins
+   /how_to/structures/e05_salt_diapirs
+   /how_to/structures/f06_unconformities
+   /how_to/structures/g07_fault_throw
+   /how_to/structures/h08_fault_networks
+   /how_to/structures/i09_thrusts
+   /how_to/structures/j10_units_that_change_thickness
+

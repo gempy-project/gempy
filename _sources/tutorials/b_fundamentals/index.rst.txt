@@ -6,8 +6,8 @@ Fundamentals
 ------------
 
 The written companion to the videos: GemPy's data classes and modeling API, a model
-built from scratch, grids, 2D and 3D visualization, saving and loading, and
-micro-anisotropic surfaces.
+built from scratch, grids, 2D and 3D visualization, saving and loading, and micro points,
+which bend a smooth surface to local contacts.
 
 .. container:: gp-section-meta
 
@@ -27,7 +27,7 @@ micro-anisotropic surfaces.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="A closer look at gempy&#x27;s data classes and modeling API">
+    <div class="sphx-glr-thumbcontainer" tooltip="A closer look at GemPy&#x27;s data classes and modeling API">
 
 .. only:: html
 
@@ -61,7 +61,7 @@ micro-anisotropic surfaces.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Why grids exist, and gempy&#x27;s different grid types">
+    <div class="sphx-glr-thumbcontainer" tooltip="Reference for the grid container: dense, octree, custom, section, topography and centered grids">
 
 .. only:: html
 
@@ -72,7 +72,7 @@ micro-anisotropic surfaces.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Grids: Regular, Octree, and Custom</div>
+      <div class="sphx-glr-thumbnail-title">Grids: Where GemPy Evaluates a Model</div>
     </div>
 
 
@@ -123,7 +123,24 @@ micro-anisotropic surfaces.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Saving and Loading gempy Models</div>
+      <div class="sphx-glr-thumbnail-title">Saving and Loading GemPy Models</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Bend a smooth surface to one more contact, and see in 3D what happens around it">
+
+.. only:: html
+
+  .. image:: /tutorials/b_fundamentals/images/thumb/sphx_glr_g06_micro_points_step_by_step_thumb.png
+    :alt:
+
+  :doc:`/tutorials/b_fundamentals/g06_micro_points_step_by_step`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Micro Points, Step by Step</div>
     </div>
 
 
@@ -140,7 +157,7 @@ micro-anisotropic surfaces.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Micro-anisotropic surfaces</div>
+      <div class="sphx-glr-thumbnail-title">Micro-Anisotropic Surfaces</div>
     </div>
 
 
@@ -160,5 +177,6 @@ micro-anisotropic surfaces.
    /tutorials/b_fundamentals/d04_2d_visualization
    /tutorials/b_fundamentals/e05_3d_visualization
    /tutorials/b_fundamentals/f06_save_load
+   /tutorials/b_fundamentals/g06_micro_points_step_by_step
    /tutorials/b_fundamentals/g07_micro_anisotropy
 

@@ -27,7 +27,13 @@ This model covers the northern Perth Basin, Western Australia, including eight m
 normal faults (among them the Darling Fault) offsetting a Permian-to-Cretaceous
 sedimentary sequence.
 
-.. GENERATED FROM PYTHON SOURCE LINES 11-21
+The Perth Basin is a long, narrow sedimentary basin on the western edge of Australia.
+Its eastern boundary is the Darling Fault, a large normal fault that separates the
+basin from the Yilgarn Craton. The data ship with ``gempy_data``; we do not have a
+citation for their original source. This example shows how to set up a model in which
+every fault is its own group, and how to read the result in sections.
+
+.. GENERATED FROM PYTHON SOURCE LINES 17-27
 
 .. code-block:: Python
 
@@ -48,9 +54,21 @@ sedimentary sequence.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 34-40
+.. GENERATED FROM PYTHON SOURCE LINES 40-48
+
+The data
+--------
+
+The input is a table of surface points and a table of orientations. Surface points
+lie on the formation boundaries and on the fault planes; the column ``formation``
+gives the surface each point belongs to. The extent is in projected map coordinates
+(metres) and reaches 18 km below sea level, deep enough for the basin fill, while the
+top is 1000 m above sea level.
+
+.. GENERATED FROM PYTHON SOURCE LINES 48-55
 
 .. code-block:: Python
+
 
     cwd = os.getcwd()
     if 'examples' not in cwd:
@@ -65,7 +83,14 @@ sedimentary sequence.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-55
+.. GENERATED FROM PYTHON SOURCE LINES 56-60
+
+The model is computed on an octree with refinement 5, so the finest cells measure
+about 660 x 550 x 590 m (63 km / 96, 70 km / 128 and 19 km / 32 cells). The original
+model used refinement 6 (about 330 x 270 x 300 m), which takes several minutes on a
+CPU; this page uses the coarser level to keep the run short.
+
+.. GENERATED FROM PYTHON SOURCE LINES 62-76
 
 .. code-block:: Python
 
@@ -76,7 +101,7 @@ sedimentary sequence.
     geo_model = gp.create_geomodel(
         project_name='Perth_Basin',
         extent=[337000, 400000, 6640000, 6710000, -18000, 1000],
-        refinement=6,
+        refinement=5,
         importer_helper=gp.data.ImporterHelper(
             path_to_orientations=data_path + orientations_file,
             path_to_surface_points=data_path + points_file,
@@ -90,7 +115,7 @@ sedimentary sequence.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 56-58
+.. GENERATED FROM PYTHON SOURCE LINES 77-79
 
 .. code-block:: Python
 
@@ -209,7 +234,13 @@ sedimentary sequence.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 59-65
+.. GENERATED FROM PYTHON SOURCE LINES 80-83
+
+The file also holds three surfaces with almost no data: ``Cadda`` and ``Cattamarra``
+have one point each and ``Woodada_Kockatea`` has two. None of the three is used in the
+sedimentary group mapped below, so we remove these three elements from the model.
+
+.. GENERATED FROM PYTHON SOURCE LINES 85-91
 
 .. code-block:: Python
 
@@ -317,11 +348,19 @@ sedimentary sequence.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 66-67
+.. GENERATED FROM PYTHON SOURCE LINES 92-101
 
-Each fault gets a series of its own:
+Setting up the groups
+---------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 69-80
+By default, ``set_is_fault`` makes a fault offset the non-fault groups below it in the
+order. Each of the eight faults has its own group (see :doc:`/guides/glossary`; older
+pages and API names such as ``map_stack_to_surfaces`` call groups series or stacks),
+because each fault has its own scalar field. The faults come first in the order so
+that they act on the sedimentary group, which comes last. Putting all faults in one
+group would force one field to describe eight differently oriented planes.
+
+.. GENERATED FROM PYTHON SOURCE LINES 103-114
 
 .. code-block:: Python
 
@@ -343,11 +382,13 @@ Each fault gets a series of its own:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 81-82
+.. GENERATED FROM PYTHON SOURCE LINES 115-118
 
-The sediments share one series:
+The sediments share one group. They are conformable, so one scalar field describes
+all the boundaries between them, from the youngest (``Cretaceous``) to the oldest
+(``Permian``):
 
-.. GENERATED FROM PYTHON SOURCE LINES 84-89
+.. GENERATED FROM PYTHON SOURCE LINES 120-125
 
 .. code-block:: Python
 
@@ -510,13 +551,13 @@ The sediments share one series:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 90-93
+.. GENERATED FROM PYTHON SOURCE LINES 126-129
 
-Select which series are faults
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Select which groups are faults
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 93-108
+.. GENERATED FROM PYTHON SOURCE LINES 129-144
 
 .. code-block:: Python
 
@@ -689,12 +730,12 @@ Select which series are faults
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 109-111
+.. GENERATED FROM PYTHON SOURCE LINES 145-147
 
-The fault relations show which series each fault offsets. A row is the series
-that offsets, a column the series that is offset:
+The fault relations show which groups each fault offsets. A row is the group
+that offsets, a column the group that is offset:
 
-.. GENERATED FROM PYTHON SOURCE LINES 113-120
+.. GENERATED FROM PYTHON SOURCE LINES 149-156
 
 .. code-block:: Python
 
@@ -858,7 +899,15 @@ that offsets, a column the series that is offset:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 121-124
+.. GENERATED FROM PYTHON SOURCE LINES 157-162
+
+The map view shows the input data. Most points lie along two lines running roughly
+east-north-east, at about y = 6.65e6 to 6.66e6 m and y = 6.69e6 m, which is where the
+formation boundaries are constrained. Many fault points lie on the lines too, and
+others are scattered between them. Everything between and beyond the lines is
+interpolated.
+
+.. GENERATED FROM PYTHON SOURCE LINES 164-167
 
 .. code-block:: Python
 
@@ -877,7 +926,13 @@ that offsets, a column the series that is offset:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 128-130
+.. GENERATED FROM PYTHON SOURCE LINES 171-174
+
+The data repository has no topography for this model. We create a synthetic one with
+``set_topography_from_random`` so that the model has a surface to be cut by. It is
+random: it does not represent the real relief of the Perth Basin.
+
+.. GENERATED FROM PYTHON SOURCE LINES 176-178
 
 .. code-block:: Python
 
@@ -892,76 +947,80 @@ that offsets, a column the series that is offset:
  .. code-block:: none
 
     [-2800.  1000.]
-    Active grids: GridTypes.OCTREE|TOPOGRAPHY|NONE
 
-    Topography(_regular_grid=RegularGrid(resolution=array([192, 256,  64]), extent=array([ 3.37e+05,  4.00e+05,  6.64e+06,  6.71e+06, -1.80e+04,  1.00e+03]), values=array([[ 3.37164062e+05,  6.64013672e+06, -1.78515625e+04],
-           [ 3.37164062e+05,  6.64013672e+06, -1.75546875e+04],
-           [ 3.37164062e+05,  6.64013672e+06, -1.72578125e+04],
+    Topography(_regular_grid=RegularGrid(resolution=array([ 96, 128,  32]), extent=array([ 3.37e+05,  4.00e+05,  6.64e+06,  6.71e+06, -1.80e+04,  1.00e+03]), values=array([[ 3.37328125e+05,  6.64027344e+06, -1.77031250e+04],
+           [ 3.37328125e+05,  6.64027344e+06, -1.71093750e+04],
+           [ 3.37328125e+05,  6.64027344e+06, -1.65156250e+04],
            ...,
-           [ 3.99835938e+05,  6.70986328e+06,  2.57812500e+02],
-           [ 3.99835938e+05,  6.70986328e+06,  5.54687500e+02],
-           [ 3.99835938e+05,  6.70986328e+06,  8.51562500e+02]],
-          shape=(3145728, 3)), mask_topo=array([], shape=(0, 3), dtype=bool), _transform=None, _base_resolution=array([6, 8, 2])), values_2d=array([[[ 3.37000000e+05,  6.64000000e+06, -1.75137172e+03],
-            [ 3.37000000e+05,  6.64027451e+06, -1.71295481e+03],
-            [ 3.37000000e+05,  6.64054902e+06, -1.63779534e+03],
+           [ 3.99671875e+05,  6.70972656e+06, -4.84375000e+02],
+           [ 3.99671875e+05,  6.70972656e+06,  1.09375000e+02],
+           [ 3.99671875e+05,  6.70972656e+06,  7.03125000e+02]],
+          shape=(393216, 3)), mask_topo=array([], shape=(0, 3), dtype=bool), _transform=None, _base_resolution=array([6, 8, 2])), values_2d=array([[[ 3.37000000e+05,  6.64000000e+06, -1.70755371e+03],
+            [ 3.37000000e+05,  6.64055118e+06, -1.76362181e+03],
+            [ 3.37000000e+05,  6.64110236e+06, -1.73533323e+03],
             ...,
-            [ 3.37000000e+05,  6.70945098e+06, -1.78392394e+03],
-            [ 3.37000000e+05,  6.70972549e+06, -1.76676639e+03],
-            [ 3.37000000e+05,  6.71000000e+06, -1.76105410e+03]],
+            [ 3.37000000e+05,  6.70889764e+06, -1.66373163e+03],
+            [ 3.37000000e+05,  6.70944882e+06, -1.62719267e+03],
+            [ 3.37000000e+05,  6.71000000e+06, -1.65839059e+03]],
 
-           [[ 3.37329843e+05,  6.64000000e+06, -1.77355396e+03],
-            [ 3.37329843e+05,  6.64027451e+06, -1.71760253e+03],
-            [ 3.37329843e+05,  6.64054902e+06, -1.64119616e+03],
+           [[ 3.37663158e+05,  6.64000000e+06, -1.69342007e+03],
+            [ 3.37663158e+05,  6.64055118e+06, -1.73261815e+03],
+            [ 3.37663158e+05,  6.64110236e+06, -1.76337603e+03],
             ...,
-            [ 3.37329843e+05,  6.70945098e+06, -1.80531342e+03],
-            [ 3.37329843e+05,  6.70972549e+06, -1.77003075e+03],
-            [ 3.37329843e+05,  6.71000000e+06, -1.75377428e+03]],
+            [ 3.37663158e+05,  6.70889764e+06, -1.62132792e+03],
+            [ 3.37663158e+05,  6.70944882e+06, -1.59693169e+03],
+            [ 3.37663158e+05,  6.71000000e+06, -1.65036097e+03]],
 
-           [[ 3.37659686e+05,  6.64000000e+06, -1.75483888e+03],
-            [ 3.37659686e+05,  6.64027451e+06, -1.70199711e+03],
-            [ 3.37659686e+05,  6.64054902e+06, -1.64153677e+03],
+           [[ 3.38326316e+05,  6.64000000e+06, -1.62700808e+03],
+            [ 3.38326316e+05,  6.64055118e+06, -1.67755990e+03],
+            [ 3.38326316e+05,  6.64110236e+06, -1.71506690e+03],
             ...,
-            [ 3.37659686e+05,  6.70945098e+06, -1.79020964e+03],
-            [ 3.37659686e+05,  6.70972549e+06, -1.76670526e+03],
-            [ 3.37659686e+05,  6.71000000e+06, -1.75182244e+03]],
+            [ 3.38326316e+05,  6.70889764e+06, -1.57376436e+03],
+            [ 3.38326316e+05,  6.70944882e+06, -1.55514235e+03],
+            [ 3.38326316e+05,  6.71000000e+06, -1.58709181e+03]],
 
            ...,
 
-           [[ 3.99340314e+05,  6.64000000e+06, -2.19270079e+03],
-            [ 3.99340314e+05,  6.64027451e+06, -2.23116741e+03],
-            [ 3.99340314e+05,  6.64054902e+06, -2.25605945e+03],
+           [[ 3.98673684e+05,  6.64000000e+06, -2.47718474e+03],
+            [ 3.98673684e+05,  6.64055118e+06, -2.52347656e+03],
+            [ 3.98673684e+05,  6.64110236e+06, -2.59849972e+03],
             ...,
-            [ 3.99340314e+05,  6.70945098e+06, -2.12303306e+03],
-            [ 3.99340314e+05,  6.70972549e+06, -2.15523154e+03],
-            [ 3.99340314e+05,  6.71000000e+06, -2.16069986e+03]],
+            [ 3.98673684e+05,  6.70889764e+06, -2.38728868e+03],
+            [ 3.98673684e+05,  6.70944882e+06, -2.41015215e+03],
+            [ 3.98673684e+05,  6.71000000e+06, -2.43670642e+03]],
 
-           [[ 3.99670157e+05,  6.64000000e+06, -2.15169979e+03],
-            [ 3.99670157e+05,  6.64027451e+06, -2.19413196e+03],
-            [ 3.99670157e+05,  6.64054902e+06, -2.23136996e+03],
+           [[ 3.99336842e+05,  6.64000000e+06, -2.47738123e+03],
+            [ 3.99336842e+05,  6.64055118e+06, -2.48365978e+03],
+            [ 3.99336842e+05,  6.64110236e+06, -2.53343879e+03],
             ...,
-            [ 3.99670157e+05,  6.70945098e+06, -2.14293713e+03],
-            [ 3.99670157e+05,  6.70972549e+06, -2.13955174e+03],
-            [ 3.99670157e+05,  6.71000000e+06, -2.13269605e+03]],
+            [ 3.99336842e+05,  6.70889764e+06, -2.41392197e+03],
+            [ 3.99336842e+05,  6.70944882e+06, -2.41920457e+03],
+            [ 3.99336842e+05,  6.71000000e+06, -2.42900730e+03]],
 
-           [[ 4.00000000e+05,  6.64000000e+06, -2.11741107e+03],
-            [ 4.00000000e+05,  6.64027451e+06, -2.14102111e+03],
-            [ 4.00000000e+05,  6.64054902e+06, -2.18958696e+03],
+           [[ 4.00000000e+05,  6.64000000e+06, -2.48305386e+03],
+            [ 4.00000000e+05,  6.64055118e+06, -2.52203633e+03],
+            [ 4.00000000e+05,  6.64110236e+06, -2.56604397e+03],
             ...,
-            [ 4.00000000e+05,  6.70945098e+06, -2.16100592e+03],
-            [ 4.00000000e+05,  6.70972549e+06, -2.13272525e+03],
-            [ 4.00000000e+05,  6.71000000e+06, -2.10579657e+03]]],
-          shape=(192, 256, 3)), source=None, values=array([[ 3.37000000e+05,  6.64000000e+06, -1.75137172e+03],
-           [ 3.37000000e+05,  6.64027451e+06, -1.71295481e+03],
-           [ 3.37000000e+05,  6.64054902e+06, -1.63779534e+03],
+            [ 4.00000000e+05,  6.70889764e+06, -2.35173235e+03],
+            [ 4.00000000e+05,  6.70944882e+06, -2.40639576e+03],
+            [ 4.00000000e+05,  6.71000000e+06, -2.44710816e+03]]],
+          shape=(96, 128, 3)), source=None, values=array([[ 3.37000000e+05,  6.64000000e+06, -1.70755371e+03],
+           [ 3.37000000e+05,  6.64055118e+06, -1.76362181e+03],
+           [ 3.37000000e+05,  6.64110236e+06, -1.73533323e+03],
            ...,
-           [ 4.00000000e+05,  6.70945098e+06, -2.16100592e+03],
-           [ 4.00000000e+05,  6.70972549e+06, -2.13272525e+03],
-           [ 4.00000000e+05,  6.71000000e+06, -2.10579657e+03]],
-          shape=(49152, 3)), resolution=(192, 256), raster_shape=())
+           [ 4.00000000e+05,  6.70889764e+06, -2.35173235e+03],
+           [ 4.00000000e+05,  6.70944882e+06, -2.40639576e+03],
+           [ 4.00000000e+05,  6.71000000e+06, -2.44710816e+03]],
+          shape=(12288, 3)), resolution=(96, 128), raster_shape=())
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 131-133
+.. GENERATED FROM PYTHON SOURCE LINES 179-181
+
+The 3D view of the input data, before computing, shows the points and orientations
+of the faults and formations over the synthetic topography.
+
+.. GENERATED FROM PYTHON SOURCE LINES 183-185
 
 .. code-block:: Python
 
@@ -1003,11 +1062,11 @@ that offsets, a column the series that is offset:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fda229d6890>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f337999b0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 134-142
+.. GENERATED FROM PYTHON SOURCE LINES 186-194
 
 .. code-block:: Python
 
@@ -1023,51 +1082,27 @@ that offsets, a column the series that is offset:
 
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Chunking done: 10 chunks
-    Chunking done: 11 chunks
-    Chunking done: 7 chunks
-    Chunking done: 10 chunks
-    Chunking done: 9 chunks
-    Chunking done: 7 chunks
-    Chunking done: 7 chunks
-    Chunking done: 7 chunks
-    Chunking done: 8 chunks
-    Chunking done: 7 chunks
-    Chunking done: 61 chunks
-    Chunking done: 36 chunks
-    Chunking done: 48 chunks
-    Chunking done: 45 chunks
-    Chunking done: 36 chunks
-    Chunking done: 36 chunks
-    Chunking done: 36 chunks
-    Chunking done: 42 chunks
-    Chunking done: 36 chunks
-    Chunking done: 317 chunks
-    Chunking done: 19 chunks
-    Chunking done: 25 chunks
-    Chunking done: 23 chunks
-    Chunking done: 19 chunks
-    Chunking done: 19 chunks
-    Chunking done: 19 chunks
-    Chunking done: 22 chunks
-    Chunking done: 19 chunks
-    Chunking done: 163 chunks
-    Chunking done: 26 chunks
-
 
 .. raw:: html
 
     <div class="output_subarea output_html rendered_html output_result">
-    <b>Solutions:</b> 6 Octree Levels, 13 DualContouringMeshes
+    <b>Solutions:</b> 5 Octree Levels, 13 DualContouringMeshes
     </div>
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 143-146
+.. GENERATED FROM PYTHON SOURCE LINES 195-203
+
+What the figures show
+---------------------
+
+The first section is a cut through the middle of the model in the y direction. The
+formations dip and curve across the section, and the steep fault planes cross them.
+The offsets are small at this scale, so look closely near the faults. The deep fill
+below the Permian is the basement, which is drawn in a green close to the Eneabba
+green; the section legends do not list it.
+
+.. GENERATED FROM PYTHON SOURCE LINES 205-208
 
 .. code-block:: Python
 
@@ -1086,7 +1121,15 @@ that offsets, a column the series that is offset:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 150-153
+.. GENERATED FROM PYTHON SOURCE LINES 212-217
+
+``series_n=-1`` selects the last group, the sediments, and ``show_scalar=True`` draws
+its scalar field instead of the units. The boundaries are contour lines of this
+field. The stepped bands at the bottom come from the octree: the cells there are
+coarse because they are far from any unit boundary, where the octree does not
+refine.
+
+.. GENERATED FROM PYTHON SOURCE LINES 219-222
 
 .. code-block:: Python
 
@@ -1105,7 +1148,12 @@ that offsets, a column the series that is offset:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 157-166
+.. GENERATED FROM PYTHON SOURCE LINES 226-228
+
+A section in the y direction at cell 12 shows the data together with the synthetic
+topography.
+
+.. GENERATED FROM PYTHON SOURCE LINES 230-239
 
 .. code-block:: Python
 
@@ -1130,7 +1178,7 @@ that offsets, a column the series that is offset:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 170-177
+.. GENERATED FROM PYTHON SOURCE LINES 243-250
 
 .. code-block:: Python
 
@@ -1177,14 +1225,14 @@ that offsets, a column the series that is offset:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fda2c5c33f0>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f2fdd3d90>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (2 minutes 47.882 seconds)
+   **Total running time of the script:** (0 minutes 38.696 seconds)
 
 
 .. _sphx_glr_download_examples_real_Perth_basin.py:

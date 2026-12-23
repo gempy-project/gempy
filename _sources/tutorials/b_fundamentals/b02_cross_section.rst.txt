@@ -376,7 +376,7 @@ That's enough to compute a first version of the model:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdab0117050>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f4de429d0>
 
 
 
@@ -446,7 +446,7 @@ the three points, shaped by the one orientation:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdae5ad4e20>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f541b0910>
 
 
 
@@ -476,7 +476,7 @@ data, to get a feel for how it responds as new units and points are added:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae3066450>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f543553d0>
 
 
 
@@ -693,7 +693,7 @@ Recomputing shows all three units against the cross-section:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdae5ad4e20>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f54157690>
 
 
 
@@ -896,7 +896,7 @@ each on its own:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdab01ac4d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1fa86a3050>
 
 
 
@@ -920,7 +920,7 @@ each on its own:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdab01ae6d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f549e6350>
 
 
 
@@ -1002,7 +1002,7 @@ Nothing needs to change for this one; it's already the default:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdac4747950>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f4df75630>
 
 
 
@@ -1081,7 +1081,7 @@ Onlap
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdae57f7a50>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f4df75630>
 
 
 
@@ -1161,7 +1161,7 @@ A fault additionally needs ``set_is_fault``, exactly as in the Basics tutorial:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdae59aaf30>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f5422c750>
 
 
 
@@ -1195,7 +1195,7 @@ The deposit series' scalar field itself now visibly reflects the fault's offset:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae2d579d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f549e6650>
 
 
 
@@ -1237,7 +1237,7 @@ in for real data below (real rasters are supported too, via
 
     Active grids: GridTypes.DENSE|TOPOGRAPHY|NONE
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae5ab58d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f5401bdd0>
 
 
 
@@ -1283,7 +1283,7 @@ in for real data below (real rasters are supported too, via
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdacc970320>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f4df4cad0>
 
 
 
@@ -1320,7 +1320,7 @@ at the surface can be read directly as a geological map -- a top-down view via
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae2e57d50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1fa8742750>
 
 
 
@@ -1366,7 +1366,7 @@ at the surface can be read directly as a geological map -- a top-down view via
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdacc98b3f0>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f4df4cad0>
 
 
 
@@ -1379,7 +1379,7 @@ up one decision at a time rather than handed over in a CSV file.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 11.801 seconds)
+   **Total running time of the script:** (0 minutes 11.737 seconds)
 
 
 .. _sphx_glr_download_tutorials_b_fundamentals_b02_cross_section.py:

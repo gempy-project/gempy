@@ -25,9 +25,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="../../_static/styles/theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
@@ -36,13 +36,13 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=89773a00" />
+    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=241c9195" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=bbd35c604f57c52de8e4"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4">
 
     <script src="../../_static/documentation_options.js?v=a1254998"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -82,7 +82,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../../search.html"
@@ -147,15 +148,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../installation.html">
-    Installation
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../tutorials/index.html">
-    GemPy Tutorials
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how_to/index.html">
+    How-to guides
   </a>
 </li>
 
@@ -168,49 +176,18 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../external/external_examples.html">
-    External Examples
-  </a>
-</li>
-
-            <li class="nav-item dropdown">
-                <button class="btn dropdown-toggle nav-item" type="button"
-                data-bs-toggle="dropdown" aria-expanded="false"
-                aria-controls="pst-nav-more-links">
-                    More
-                </button>
-                <ul id="pst-nav-more-links" class="dropdown-menu">
-                    
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../api_reference.html">
-    Code
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
   </a>
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../meshing_and_field_queries.html">
-    Meshing options and fixed-weight field queries
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    API
   </a>
 </li>
 
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../resource_reporting.html">
-    Resource reporting with GemPy
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../numerical_robustness.html">
-    Numerical robustness
-  </a>
-</li>
-
-                </ul>
-            </li>
-            
   </ul>
 </nav></div>
       
@@ -222,7 +199,7 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -267,7 +244,7 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -303,15 +280,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../installation.html">
-    Installation
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../tutorials/index.html">
-    GemPy Tutorials
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how_to/index.html">
+    How-to guides
   </a>
 </li>
 
@@ -324,36 +308,15 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../external/external_examples.html">
-    External Examples
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../api_reference.html">
-    Code
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../meshing_and_field_queries.html">
-    Meshing options and fixed-weight field queries
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../resource_reporting.html">
-    Resource reporting with GemPy
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../numerical_robustness.html">
-    Numerical robustness
+    API
   </a>
 </li>
 
@@ -423,7 +386,7 @@
 <li class="toctree-l2"><a class="reference internal" href="e05_fault.html">Model 5 - Fault</a></li>
 <li class="toctree-l2"><a class="reference internal" href="f06_unconformity.html">Model 6 - Unconformity</a></li>
 <li class="toctree-l2"><a class="reference internal" href="g07_combination.html">Model 7 - Combination</a></li>
-<li class="toctree-l2"><a class="reference internal" href="h08_more_examples.html">Set of more complex examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="h08_more_examples.html">More example geometries</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../real/index.html">Real Case Studies</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -435,6 +398,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../real/Perth_basin.html">Perth Basin, Western Australia</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1"><a class="reference internal" href="../z_other_projects/index.html">From Other Projects</a></li>
 </ul>
 </div>
 </nav></div>
@@ -503,30 +467,30 @@ represent.</p>
 <div class="gp-section-meta docutils container">
 <p><strong>Needs:</strong> core GemPy.</p>
 </div>
-<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Simple model of horizontally stacked layers"><img alt="" src="../../_images/sphx_glr_a01_horizontal_stratigraphic_thumb.png" />
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Two flat surfaces, one structural group."><img alt="" src="../../_images/sphx_glr_a01_horizontal_stratigraphic_thumb.png" />
 <p><a class="reference internal" href="a01_horizontal_stratigraphic.html"><span class="doc">Model 1 - Horizontal Stratigraphy</span></a></p>
   <div class="sphx-glr-thumbnail-title">Model 1 - Horizontal Stratigraphy</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Simple model of an anticline"><img alt="" src="../../_images/sphx_glr_b02_fold_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="An anticline built from surface points that arch over a crest."><img alt="" src="../../_images/sphx_glr_b02_fold_thumb.png" />
 <p><a class="reference internal" href="b02_fold.html"><span class="doc">Model 2 - Anticline</span></a></p>
   <div class="sphx-glr-thumbnail-title">Model 2 - Anticline</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Modeling a recumbent fold"><img alt="" src="../../_images/sphx_glr_c03_recumbent_fold_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="A fold whose limbs close around a nose, built from many points and two orientations."><img alt="" src="../../_images/sphx_glr_c03_recumbent_fold_thumb.png" />
 <p><a class="reference internal" href="c03_recumbent_fold.html"><span class="doc">Model 3 - Recumbent Fold</span></a></p>
   <div class="sphx-glr-thumbnail-title">Model 3 - Recumbent Fold</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Modeling of a pinchout: combining scalar fields"><img alt="" src="../../_images/sphx_glr_d04_pinchout_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="Two surfaces that converge until the unit between them is thin."><img alt="" src="../../_images/sphx_glr_d04_pinchout_thumb.png" />
 <p><a class="reference internal" href="d04_pinchout.html"><span class="doc">Model 4 - Pinchout</span></a></p>
   <div class="sphx-glr-thumbnail-title">Model 4 - Pinchout</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Modeling a fault"><img alt="" src="../../_images/sphx_glr_e05_fault_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="A fault with a constant offset, defined as its own group."><img alt="" src="../../_images/sphx_glr_e05_fault_thumb.png" />
 <p><a class="reference internal" href="e05_fault.html"><span class="doc">Model 5 - Fault</span></a></p>
   <div class="sphx-glr-thumbnail-title">Model 5 - Fault</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Modeling unconformities through the combination of scalar fields"><img alt="" src="../../_images/sphx_glr_f06_unconformity_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="A flat surface that truncates an older anticline."><img alt="" src="../../_images/sphx_glr_f06_unconformity_thumb.png" />
 <p><a class="reference internal" href="f06_unconformity.html"><span class="doc">Model 6 - Unconformity</span></a></p>
   <div class="sphx-glr-thumbnail-title">Model 6 - Unconformity</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Combining faults and unconformities"><img alt="" src="../../_images/sphx_glr_g07_combination_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="A fold, an unconformity and a fault in one model."><img alt="" src="../../_images/sphx_glr_g07_combination_thumb.png" />
 <p><a class="reference internal" href="g07_combination.html"><span class="doc">Model 7 - Combination</span></a></p>
   <div class="sphx-glr-thumbnail-title">Model 7 - Combination</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="A set of more complex examples"><img alt="" src="../../_images/sphx_glr_h08_more_examples_thumb.png" />
-<p><a class="reference internal" href="h08_more_examples.html"><span class="doc">Set of more complex examples</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Set of more complex examples</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Eight small models of common structures: discordance, anticline, syncline, faults, graben"><img alt="" src="../../_images/sphx_glr_h08_more_examples_thumb.png" />
+<p><a class="reference internal" href="h08_more_examples.html"><span class="doc">More example geometries</span></a></p>
+  <div class="sphx-glr-thumbnail-title">More example geometries</div>
 </div></div><div class="toctree-wrapper compound">
 </div>
 </section>
@@ -576,9 +540,9 @@ represent.</p>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">

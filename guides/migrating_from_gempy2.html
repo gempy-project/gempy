@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Migrating from GemPy 2 &#8212; GemPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../_static/styles/theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/gempy.css?v=241c9195" />
+  
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=bbd35c604f57c52de8e4"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4">
+
+    <script src="../_static/documentation_options.js?v=a1254998"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'guides/migrating_from_gempy2';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/gempy.js?v=f15e78af"></script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Resource reporting with GemPy" href="../resource_reporting.html" />
+    <link rel="prev" title="Working in Jupyter" href="jupyter.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.2.0a1.dev11+g9c0f4e665.d20261026" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../_static/gempy.png" class="logo__image only-light" alt="GemPy - Home"/>
+    <img src="../_static/gempy_dark.png" class="logo__image only-dark pst-js-only" alt="GemPy - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../start_here.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../how_to/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api_reference.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../start_here.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../how_to/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api_reference.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Look it up</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cheat_sheet.html">Cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="geological_relations.html">Geological relations reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="data_model.html">The GemPy data model</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Settings and numerics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../meshing_and_field_queries.html">Meshing options and fixed-weight field queries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../numerical_robustness.html">Numerical robustness</a></li>
+<li class="toctree-l1"><a class="reference internal" href="performance.html">Performance and hardware</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Working with GemPy</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="jupyter.html">Working in Jupyter</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Migrating from GemPy 2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../resource_reporting.html">Resource reporting with GemPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="writing_docs.html">Writing a documentation page</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Migrating from GemPy 2</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="migrating-from-gempy-2">
+<h1>Migrating from GemPy 2<a class="headerlink" href="#migrating-from-gempy-2" title="Link to this heading">#</a></h1>
+<p>This page is for people who have GemPy 2 scripts and want to move them to
+GemPy 3. It lists the old calls with their new equivalents, explains the
+conceptual changes behind them, and shows how to load an input dataset that was
+written for GemPy 2.</p>
+<p>GemPy 3 keeps the modelling idea of GemPy 2: surface points and orientations
+are interpolated into one scalar field per structural group, and the units are
+read from those fields. What changed is the workflow, the function names, the
+numerical backend and the package layout. For the release announcement see
+<a class="reference external" href="https://github.com/gempy-project/gempy/blob/main/WhatsNewGemPy3.md">WhatsNewGemPy3.md</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>GemPy 2 is not supported and is not developed further. This guide does not
+cover running it; it shows how to port your scripts and data to GemPy 3.</p>
+</div>
+<p>Terminology: older GemPy versions and some API names call a <em>structural group</em>
+a “series” or a “stack” (for example <code class="docutils literal notranslate"><span class="pre">map_stack_to_surfaces</span></code>). This page uses
+“group”. A <em>surface</em> is a boundary between two units. A <em>unit</em> is the rock
+between surfaces. See <a class="reference internal" href="glossary.html"><span class="doc">Glossary</span></a> for the other terms.</p>
+<section id="what-changed">
+<h2>What changed<a class="headerlink" href="#what-changed" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>No interpolator step.</strong> GemPy 2 compiled a Theano (later Aesara) graph with
+<code class="docutils literal notranslate"><span class="pre">set_interpolator</span></code>. GemPy 3 has no compile step and no Theano or Aesara.
+The computation is done by the separate package <code class="docutils literal notranslate"><span class="pre">gempy_engine</span></code>, on NumPy or,
+optionally, PyTorch. Because of this, PyMC models built on GemPy 2 do not carry
+over; probabilistic modelling is moving to <code class="docutils literal notranslate"><span class="pre">gempy_probability</span></code>.</p></li>
+<li><p><strong>Plotting is a separate package.</strong> <code class="docutils literal notranslate"><span class="pre">gempy_viewer</span></code> provides <code class="docutils literal notranslate"><span class="pre">plot_2d</span></code>,
+<code class="docutils literal notranslate"><span class="pre">plot_3d</span></code> and the other plots. Import it next to <code class="docutils literal notranslate"><span class="pre">gempy</span></code>.</p></li>
+<li><p><strong>Octrees instead of one dense grid.</strong> By default the model is computed on an
+octree: a coarse grid that is refined only near the surfaces.
+<code class="docutils literal notranslate"><span class="pre">refinement</span></code> sets the number of levels. Surfaces are extracted as meshes by
+dual contouring. A dense regular grid is still available by passing
+<code class="docutils literal notranslate"><span class="pre">resolution</span></code> instead of <code class="docutils literal notranslate"><span class="pre">refinement</span></code>.</p></li>
+<li><p><strong>The model keeps a valid state.</strong> Data are held in a <code class="docutils literal notranslate"><span class="pre">StructuralFrame</span></code>
+made of groups, and each group holds <code class="docutils literal notranslate"><span class="pre">StructuralElement</span></code> objects (the
+surfaces with their data). In GemPy 2 several tables (surfaces, series,
+surface points, orientations) had to be kept consistent by the user.</p></li>
+<li><p><strong>Computing returns solutions.</strong> <code class="docutils literal notranslate"><span class="pre">gp.compute_model</span></code> returns a <code class="docutils literal notranslate"><span class="pre">Solutions</span></code>
+object and also stores it as <code class="docutils literal notranslate"><span class="pre">geo_model.solutions</span></code>.</p></li>
+</ul>
+</section>
+<section id="old-call-to-new-call">
+<h2>Old call to new call<a class="headerlink" href="#old-call-to-new-call" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>GemPy 2</p></th>
+<th class="head"><p>GemPy 3</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gp.create_model(name)</span></code> followed by <code class="docutils literal notranslate"><span class="pre">gp.init_data(geo_model,</span> <span class="pre">extent,</span> <span class="pre">resolution,</span> <span class="pre">path_i=...,</span> <span class="pre">path_o=...)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gp.create_geomodel(project_name=...,</span> <span class="pre">extent=...,</span> <span class="pre">refinement=...,</span> <span class="pre">importer_helper=gp.data.ImporterHelper(path_to_surface_points=...,</span> <span class="pre">path_to_orientations=...))</span></code>
+(keyword arguments only). <code class="docutils literal notranslate"><span class="pre">gp.create_data_legacy</span></code> still accepts the old
+<code class="docutils literal notranslate"><span class="pre">path_i</span></code> / <code class="docutils literal notranslate"><span class="pre">path_o</span></code> names, with a deprecation warning.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gp.map_series_to_surfaces</span></code> or <code class="docutils literal notranslate"><span class="pre">gp.map_stack_to_surfaces</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gp.map_stack_to_surfaces(geo_model,</span> <span class="pre">mapping_object)</span></code>. The first entry
+of the dictionary is the youngest group.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">geo_model.set_is_fault([...])</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gp.set_is_fault(geo_model,</span> <span class="pre">[...])</span></code>. It also sets the
+default fault relations in <code class="docutils literal notranslate"><span class="pre">geo_model.structural_frame.fault_relations</span></code>
+(the fault offsets every non-fault group listed after it, that is, the older groups).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">geo_model.set_fault_relation(matrix)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gp.set_fault_relation(geo_model,</span> <span class="pre">matrix)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">geo_model.add_surface_points(X,</span> <span class="pre">Y,</span> <span class="pre">Z,</span> <span class="pre">surface)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gp.add_surface_points(geo_model,</span> <span class="pre">x=...,</span> <span class="pre">y=...,</span> <span class="pre">z=...,</span> <span class="pre">elements_names=...)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">geo_model.add_orientations(X,</span> <span class="pre">Y,</span> <span class="pre">Z,</span> <span class="pre">surface,</span> <span class="pre">pole_vector=...)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gp.add_orientations(geo_model,</span> <span class="pre">x=...,</span> <span class="pre">y=...,</span> <span class="pre">z=...,</span> <span class="pre">elements_names=...,</span> <span class="pre">pole_vector=...)</span></code>
+(or <code class="docutils literal notranslate"><span class="pre">orientation=</span></code> with azimuth, dip and polarity)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">geo_model.modify_surface_points</span></code> / <code class="docutils literal notranslate"><span class="pre">modify_orientations</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gp.modify_surface_points</span></code> / <code class="docutils literal notranslate"><span class="pre">gp.modify_orientations</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gp.set_interpolator(geo_model,</span> <span class="pre">...)</span></code></p></td>
+<td><p>Gone. There is no compile step. Backend, precision and GPU use are
+chosen with <code class="docutils literal notranslate"><span class="pre">gp.data.GemPyEngineConfig</span></code> (see below).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gp.compute_model(geo_model,</span> <span class="pre">compute_mesh=True)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gp.compute_model(geo_model)</span></code>. Meshes come from
+<code class="docutils literal notranslate"><span class="pre">geo_model.interpolation_options.evaluation_options.mesh_extraction</span></code>
+(<code class="docutils literal notranslate"><span class="pre">True</span></code> by default with <code class="docutils literal notranslate"><span class="pre">create_geomodel</span></code>), not from a flag.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">geo_model.solutions.lith_block</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">geo_model.solutions.raw_arrays.lith_block</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">geo_model.solutions.vertices</span></code> and <code class="docutils literal notranslate"><span class="pre">edges</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">geo_model.solutions.dc_meshes</span></code>, a list of meshes with <code class="docutils literal notranslate"><span class="pre">vertices</span></code>
+and <code class="docutils literal notranslate"><span class="pre">edges</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gp.plot_2d(geo_model)</span></code> / <code class="docutils literal notranslate"><span class="pre">gp.plot_3d(geo_model)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gempy_viewer.plot_2d(geo_model)</span></code> / <code class="docutils literal notranslate"><span class="pre">gempy_viewer.plot_3d(geo_model)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gp.save_model</span></code> / <code class="docutils literal notranslate"><span class="pre">gp.load_model</span></code></p></td>
+<td><p>Same names, new <code class="docutils literal notranslate"><span class="pre">.gempy</span></code> format (see
+<a class="reference internal" href="../tutorials/b_fundamentals/f06_save_load.html#sphx-glr-tutorials-b-fundamentals-f06-save-load-py"><span class="std std-ref">Saving and Loading GemPy Models</span></a>). GemPy 3
+reads only <code class="docutils literal notranslate"><span class="pre">.gempy</span></code> files, so projects saved with GemPy 2 do not load
+with <code class="docutils literal notranslate"><span class="pre">gp.load_model</span></code>. Use the CSV route in “Loading GemPy 2 input
+files” below.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">theano</span></code> or <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">aesara</span></code>; <code class="docutils literal notranslate"><span class="pre">theano_optimizer</span></code>, <code class="docutils literal notranslate"><span class="pre">compile_theano</span></code></p></td>
+<td><p>Remove. No equivalent is needed.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The left column shows the usual GemPy 2.x spelling; it varied between 2.x
+releases (for example <code class="docutils literal notranslate"><span class="pre">map_series_to_surfaces</span></code> became <code class="docutils literal notranslate"><span class="pre">map_stack_to_surfaces</span></code>),
+so check it against the version you used.</p>
+</section>
+<section id="a-gempy-2-script-rewritten">
+<h2>A GemPy 2 script, rewritten<a class="headerlink" href="#a-gempy-2-script-rewritten" title="Link to this heading">#</a></h2>
+<p>A typical GemPy 2 script, shown here for comparison only. It is not run, because
+GemPy 3 does not provide these functions:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># GemPy 2 (illustrative only; does not run in GemPy 3)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">gempy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gp</span>
+
+<span class="n">geo_model</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">create_model</span><span class="p">(</span><span class="s2">"simple_fault"</span><span class="p">)</span>
+<span class="n">gp</span><span class="o">.</span><span class="n">init_data</span><span class="p">(</span><span class="n">geo_model</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2000</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2000</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">750</span><span class="p">],</span> <span class="p">[</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">],</span>
+             <span class="n">path_o</span><span class="o">=</span><span class="s2">"orientations.csv"</span><span class="p">,</span> <span class="n">path_i</span><span class="o">=</span><span class="s2">"points.csv"</span><span class="p">)</span>
+<span class="n">gp</span><span class="o">.</span><span class="n">map_stack_to_surfaces</span><span class="p">(</span><span class="n">geo_model</span><span class="p">,</span> <span class="p">{</span><span class="s2">"Fault_Series"</span><span class="p">:</span> <span class="s2">"Main_Fault"</span><span class="p">,</span>
+                                     <span class="s2">"Strat_Series"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"Sandstone_2"</span><span class="p">,</span> <span class="s2">"Siltstone"</span><span class="p">,</span>
+                                                      <span class="s2">"Shale"</span><span class="p">,</span> <span class="s2">"Sandstone_1"</span><span class="p">)})</span>
+<span class="n">geo_model</span><span class="o">.</span><span class="n">set_is_fault</span><span class="p">([</span><span class="s2">"Fault_Series"</span><span class="p">])</span>
+<span class="n">gp</span><span class="o">.</span><span class="n">set_interpolator</span><span class="p">(</span><span class="n">geo_model</span><span class="p">,</span> <span class="n">compile_theano</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">sol</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span><span class="p">(</span><span class="n">geo_model</span><span class="p">,</span> <span class="n">compute_mesh</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">gp</span><span class="o">.</span><span class="n">plot_2d</span><span class="p">(</span><span class="n">geo_model</span><span class="p">,</span> <span class="n">cell_number</span><span class="o">=</span><span class="mi">25</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The same model in GemPy 3. The data are the example files from the
+<code class="docutils literal notranslate"><span class="pre">gempy_data</span></code> repository, which are in the GemPy 2 CSV format:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gempy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">gempy_viewer</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gpv</span>
+
+<span class="n">base</span> <span class="o">=</span> <span class="s2">"https://raw.githubusercontent.com/cgre-aachen/gempy_data/master/data/input_data/getting_started/"</span>
+
+<span class="n">geo_model</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">create_geomodel</span><span class="p">(</span>
+    <span class="n">project_name</span><span class="o">=</span><span class="s2">"simple_fault"</span><span class="p">,</span>
+    <span class="n">extent</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2000</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2000</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">750</span><span class="p">],</span>
+    <span class="n">refinement</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">importer_helper</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">ImporterHelper</span><span class="p">(</span>
+        <span class="n">path_to_surface_points</span><span class="o">=</span><span class="n">base</span> <span class="o">+</span> <span class="s2">"simple_fault_model_points.csv"</span><span class="p">,</span>
+        <span class="n">path_to_orientations</span><span class="o">=</span><span class="n">base</span> <span class="o">+</span> <span class="s2">"simple_fault_model_orientations.csv"</span><span class="p">,</span>
+        <span class="n">hash_surface_points</span><span class="o">=</span><span class="s2">"4cdd54cd510cf345a583610585f2206a2936a05faaae05595b61febfc0191563"</span><span class="p">,</span>
+        <span class="n">hash_orientations</span><span class="o">=</span><span class="s2">"7ba1de060fc8df668d411d0207a326bc94a6cdca9f5fe2ed511fd4db6b3f3526"</span><span class="p">,</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+
+<span class="n">gp</span><span class="o">.</span><span class="n">map_stack_to_surfaces</span><span class="p">(</span>
+    <span class="n">geo_model</span><span class="p">,</span>
+    <span class="p">{</span><span class="s2">"Fault_Series"</span><span class="p">:</span> <span class="s2">"Main_Fault"</span><span class="p">,</span>
+     <span class="s2">"Strat_Series"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"Sandstone_2"</span><span class="p">,</span> <span class="s2">"Siltstone"</span><span class="p">,</span> <span class="s2">"Shale"</span><span class="p">,</span> <span class="s2">"Sandstone_1"</span><span class="p">)},</span>
+<span class="p">)</span>
+<span class="n">gp</span><span class="o">.</span><span class="n">set_is_fault</span><span class="p">(</span><span class="n">geo_model</span><span class="p">,</span> <span class="p">[</span><span class="s2">"Fault_Series"</span><span class="p">])</span>
+
+<span class="n">solutions</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span><span class="p">(</span><span class="n">geo_model</span><span class="p">)</span>
+<span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span><span class="p">(</span><span class="n">geo_model</span><span class="p">,</span> <span class="n">cell_number</span><span class="o">=</span><span class="s2">"mid"</span><span class="p">,</span> <span class="n">show_data</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">hash_*</span></code> are optional. When a path is a URL, the file is downloaded and checked
+against the hash if one is given. A local path is read as it is.</p>
+<p><code class="docutils literal notranslate"><span class="pre">extent</span></code> is <code class="docutils literal notranslate"><span class="pre">[xmin,</span> <span class="pre">xmax,</span> <span class="pre">ymin,</span> <span class="pre">ymax,</span> <span class="pre">zmin,</span> <span class="pre">zmax]</span></code>, as in GemPy 2.</p>
+<section id="groups-and-relations">
+<h3>Groups and relations<a class="headerlink" href="#groups-and-relations" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">map_stack_to_surfaces</span></code> moves the elements that were read from the CSV into
+named groups. The order of the dictionary is the order of the groups, youngest
+first. As in GemPy 2, the points of the surface named X lie on the base of
+unit X. A new group has the relation <code class="docutils literal notranslate"><span class="pre">ERODE</span></code>; <code class="docutils literal notranslate"><span class="pre">set_is_fault</span></code> changes the
+relation of the named groups to <code class="docutils literal notranslate"><span class="pre">FAULT</span></code>. The relations are <code class="docutils literal notranslate"><span class="pre">ERODE</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ONLAP</span></code>, <code class="docutils literal notranslate"><span class="pre">FAULT</span></code> and <code class="docutils literal notranslate"><span class="pre">BASEMENT</span></code>, stored in
+<code class="docutils literal notranslate"><span class="pre">gp.data.StackRelationType</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">geo_model</span><span class="o">.</span><span class="n">structural_frame</span><span class="o">.</span><span class="n">structural_groups</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">group</span><span class="o">.</span><span class="n">structural_relation</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Fault_Series StackRelationType.FAULT
+Strat_Series StackRelationType.ERODE
+</pre></div>
+</div>
+<p>In GemPy 2 you called <code class="docutils literal notranslate"><span class="pre">add_surfaces</span></code> and <code class="docutils literal notranslate"><span class="pre">set_series</span></code> on tables. In GemPy 3
+the elements are created from the surface names in the data you load or add, so
+<code class="docutils literal notranslate"><span class="pre">map_stack_to_surfaces</span></code> is usually the only step needed to define the groups
+and their order. An element that is not named in the mapping stays in the group
+it was created in.</p>
+</section>
+<section id="reading-the-result">
+<h3>Reading the result<a class="headerlink" href="#reading-the-result" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">lith_block</span> <span class="o">=</span> <span class="n">geo_model</span><span class="o">.</span><span class="n">solutions</span><span class="o">.</span><span class="n">raw_arrays</span><span class="o">.</span><span class="n">lith_block</span>   <span class="c1"># unit ids on the regular grid</span>
+<span class="n">meshes</span> <span class="o">=</span> <span class="n">geo_model</span><span class="o">.</span><span class="n">solutions</span><span class="o">.</span><span class="n">dc_meshes</span>                    <span class="c1"># one mesh per surface</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lith_block</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">meshes</span><span class="p">),</span> <span class="n">meshes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">vertices</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Unit ids in the block are consecutive integers. They can start at 2, because
+a fault surface takes id 1 and does not appear in the block. The basement, when present,
+gets the highest one. The ids that <code class="docutils literal notranslate"><span class="pre">StructuralElement</span></code>
+objects carry internally (<code class="docutils literal notranslate"><span class="pre">geo_model.structural_frame.element_id_name_map</span></code>)
+are different: they are derived from the names and are not small consecutive
+numbers.</p>
+</section>
+</section>
+<section id="engine-settings">
+<h2>Engine settings<a class="headerlink" href="#engine-settings" title="Link to this heading">#</a></h2>
+<p>What <code class="docutils literal notranslate"><span class="pre">set_interpolator</span></code> options such as <code class="docutils literal notranslate"><span class="pre">dtype</span></code> and <code class="docutils literal notranslate"><span class="pre">theano_optimizer</span></code> used
+to control is now an engine configuration passed to <code class="docutils literal notranslate"><span class="pre">compute_model</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">gempy_engine.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">AvailableBackends</span>
+
+<span class="n">config</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">GemPyEngineConfig</span><span class="p">(</span>
+    <span class="n">backend</span><span class="o">=</span><span class="n">AvailableBackends</span><span class="o">.</span><span class="n">numpy</span><span class="p">,</span>   <span class="c1"># or AvailableBackends.PYTORCH</span>
+    <span class="n">dtype</span><span class="o">=</span><span class="s2">"float64"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">solutions</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span><span class="p">(</span><span class="n">geo_model</span><span class="p">,</span> <span class="n">engine_config</span><span class="o">=</span><span class="n">config</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The numerical settings that GemPy 2 kept in <code class="docutils literal notranslate"><span class="pre">geo_model.additional_data</span></code>
+are split up. Kernel range, <code class="docutils literal notranslate"><span class="pre">c_o</span></code> and mesh options are in
+<code class="docutils literal notranslate"><span class="pre">geo_model.interpolation_options</span></code>. Nuggets are stored per point, in the
+<code class="docutils literal notranslate"><span class="pre">nugget</span></code> field of the surface points and orientations tables. Set them with
+<code class="docutils literal notranslate"><span class="pre">gp.add_surface_points(...,</span> <span class="pre">nugget=...)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">gp.add_orientations(...,</span> <span class="pre">nugget=...)</span></code> or with the <code class="docutils literal notranslate"><span class="pre">modify_*</span></code> functions.</p>
+</section>
+<section id="loading-gempy-2-input-files">
+<h2>Loading GemPy 2 input files<a class="headerlink" href="#loading-gempy-2-input-files" title="Link to this heading">#</a></h2>
+<p>GemPy 2 projects kept their data in two CSV files: surface points
+(<code class="docutils literal notranslate"><span class="pre">X,</span> <span class="pre">Y,</span> <span class="pre">Z,</span> <span class="pre">formation</span></code>) and orientations (<code class="docutils literal notranslate"><span class="pre">X,</span> <span class="pre">Y,</span> <span class="pre">Z,</span> <span class="pre">azimuth,</span> <span class="pre">dip,</span> <span class="pre">polarity,</span>
+<span class="pre">formation</span></code>, or <code class="docutils literal notranslate"><span class="pre">G_x,</span> <span class="pre">G_y,</span> <span class="pre">G_z</span></code> instead of the three angles). GemPy 3 reads these
+files with <code class="docutils literal notranslate"><span class="pre">ImporterHelper</span></code>, as in the example above, without changes.</p>
+<ul class="simple">
+<li><p>A few common spellings are recognised and renamed: <code class="docutils literal notranslate"><span class="pre">X</span></code>/<code class="docutils literal notranslate"><span class="pre">x</span></code>,
+<code class="docutils literal notranslate"><span class="pre">formation</span></code>/<code class="docutils literal notranslate"><span class="pre">Formation</span></code>/<code class="docutils literal notranslate"><span class="pre">surface</span></code>, <code class="docutils literal notranslate"><span class="pre">G_x</span></code>/<code class="docutils literal notranslate"><span class="pre">gradient_x</span></code>,
+<code class="docutils literal notranslate"><span class="pre">azimuth</span></code>/<code class="docutils literal notranslate"><span class="pre">Azimuth</span></code> and the matching ones for the other columns. If your columns are called something else,
+pass the names to <code class="docutils literal notranslate"><span class="pre">ImporterHelper</span></code> (<code class="docutils literal notranslate"><span class="pre">coord_x_name</span></code>, <code class="docutils literal notranslate"><span class="pre">surface_name</span></code>,
+<code class="docutils literal notranslate"><span class="pre">gx_name</span></code> and the others).</p></li>
+<li><p>When the file has <code class="docutils literal notranslate"><span class="pre">azimuth</span></code>, <code class="docutils literal notranslate"><span class="pre">dip</span></code> and <code class="docutils literal notranslate"><span class="pre">polarity</span></code>, the gradient is
+computed from them. Otherwise the gradient columns are used.</p></li>
+<li><p>Extra columns (<code class="docutils literal notranslate"><span class="pre">series</span></code>, <code class="docutils literal notranslate"><span class="pre">id</span></code>, a saved index) are ignored. The group
+of each surface is not read from the file: set it with
+<code class="docutils literal notranslate"><span class="pre">map_stack_to_surfaces</span></code>. A GemPy 2 file with a <code class="docutils literal notranslate"><span class="pre">series</span></code> column therefore
+needs that mapping written out.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pandas_reader_kwargs</span></code> is passed to <code class="docutils literal notranslate"><span class="pre">pandas.read_csv</span></code>, for example
+<code class="docutils literal notranslate"><span class="pre">{&quot;sep&quot;:</span> <span class="pre">&quot;;&quot;}</span></code>. The default separator is a comma.</p></li>
+<li><p>The GemPy 2 <code class="docutils literal notranslate"><span class="pre">smooth</span></code> (nugget) column is ignored on import. Set per-point
+nuggets again after loading.</p></li>
+<li><p>When a path is a URL, <code class="docutils literal notranslate"><span class="pre">create_geomodel</span></code>
+prints <code class="docutils literal notranslate"><span class="pre">Surface</span> <span class="pre">points</span> <span class="pre">hash:</span> <span class="pre">...</span></code> lines. This is harmless.</p></li>
+</ul>
+<p>To read the tables without creating a model, use <code class="docutils literal notranslate"><span class="pre">gp.data.SurfacePointsTable</span></code>
+and <code class="docutils literal notranslate"><span class="pre">gp.data.OrientationsTable</span></code>, which the model uses internally.
+<code class="docutils literal notranslate"><span class="pre">gempy.API.io_API.read_surface_points</span></code> and <code class="docutils literal notranslate"><span class="pre">read_orientations</span></code> return these
+two tables for a CSV path.</p>
+<section id="moving-a-gempy-2-project">
+<h3>Moving a GemPy 2 project<a class="headerlink" href="#moving-a-gempy-2-project" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">gp.load_model</span></code> reads only <code class="docutils literal notranslate"><span class="pre">.gempy</span></code> files, so it cannot open a project that
+was saved with GemPy 2. GemPy 2’s <code class="docutils literal notranslate"><span class="pre">save_model</span></code> writes a folder of CSV tables
+named <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_surface_points.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_orientations.csv</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_surfaces.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_series.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_faults.csv</span></code> and
+<code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_faults_relations.csv</span></code>, among others. With GemPy 2’s <code class="docutils literal notranslate"><span class="pre">save_model</span></code> and
+its default <code class="docutils literal notranslate"><span class="pre">compress=True</span></code> the folder is replaced by <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;.zip</span></code> in the working
+directory, so unzip it first.</p>
+<p>The surface points and orientations tables load with <code class="docutils literal notranslate"><span class="pre">ImporterHelper</span></code> as they
+are, as shown above. The saved tables also carry the GemPy 2 rescaled
+coordinates (<code class="docutils literal notranslate"><span class="pre">X_c</span></code>, <code class="docutils literal notranslate"><span class="pre">Y_c</span></code>, <code class="docutils literal notranslate"><span class="pre">Z_c</span></code>), an index column and a <code class="docutils literal notranslate"><span class="pre">smooth</span></code>
+column, and <code class="docutils literal notranslate"><span class="pre">ImporterHelper</span></code> ignores all of them. The group mapping, the
+fault flags and the relations are not carried over, so rebuild them:</p>
+<ul class="simple">
+<li><p>Read the surface-to-group mapping from <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_surfaces.csv</span></code> (columns
+<code class="docutils literal notranslate"><span class="pre">surface</span></code> and <code class="docutils literal notranslate"><span class="pre">series</span></code>) or from the <code class="docutils literal notranslate"><span class="pre">series</span></code> column of the surface
+points table. Leave out the <code class="docutils literal notranslate"><span class="pre">basement</span></code> row: GemPy 3 adds the basement itself.</p></li>
+<li><p>Read the group order and each group’s relation from <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_series.csv</span></code>
+(<code class="docutils literal notranslate"><span class="pre">order_series</span></code> and <code class="docutils literal notranslate"><span class="pre">BottomRelation</span></code>).</p></li>
+<li><p>Read the fault flags from <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_faults.csv</span></code> (<code class="docutils literal notranslate"><span class="pre">isFault</span></code>) and the fault
+relations matrix from <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_faults_relations.csv</span></code>.</p></li>
+</ul>
+<p>Then redo them with <code class="docutils literal notranslate"><span class="pre">map_stack_to_surfaces</span></code> (groups in order, youngest
+first), <code class="docutils literal notranslate"><span class="pre">set_is_fault</span></code> and <code class="docutils literal notranslate"><span class="pre">set_fault_relation</span></code>. None of these three sets
+an onlap relation: for a group whose <code class="docutils literal notranslate"><span class="pre">BottomRelation</span></code> is <code class="docutils literal notranslate"><span class="pre">Onlap</span></code>, set
+<code class="docutils literal notranslate"><span class="pre">group.structural_relation</span> <span class="pre">=</span> <span class="pre">gp.data.StackRelationType.ONLAP</span></code> on the
+corresponding structural group.</p>
+</section>
+</section>
+<section id="things-that-are-gone-or-different">
+<h2>Things that are gone or different<a class="headerlink" href="#things-that-are-gone-or-different" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Theano and Aesara options, and the functions that compile or cache them.</p></li>
+<li><p>PyMC integration. Use <code class="docutils literal notranslate"><span class="pre">gempy_probability</span></code>.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">Project</span></code> class and its many tables. Use
+<code class="docutils literal notranslate"><span class="pre">GeoModel</span></code> and <code class="docutils literal notranslate"><span class="pre">geo_model.structural_frame</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">gp.plot_*</span></code> inside <code class="docutils literal notranslate"><span class="pre">gempy</span></code>. Use <code class="docutils literal notranslate"><span class="pre">gempy_viewer</span></code>.</p></li>
+<li><p>Rescaling options: the <code class="docutils literal notranslate"><span class="pre">rescaling_factor</span></code> option and the <code class="docutils literal notranslate"><span class="pre">*_r</span></code> columns
+are gone. GemPy 3 applies an internal transform and results are in the
+units of your data.</p></li>
+</ul>
+<p>To continue, see <a class="reference internal" href="../tutorials/first_steps/a01_first_model.html#sphx-glr-tutorials-first-steps-a01-first-model-py"><span class="std std-ref">Your First Model</span></a> for a
+first model in GemPy 3 and <a class="reference internal" href="../tutorials/b_fundamentals/a01_basics.html#sphx-glr-tutorials-b-fundamentals-a01-basics-py"><span class="std std-ref">Basics: Data Classes and Modeling API</span></a>
+for a walk through the new API. To load your tables again from CSV files, see
+<a class="reference internal" href="../tutorials/first_steps/g07_your_own_data.html#sphx-glr-tutorials-first-steps-g07-your-own-data-py"><span class="std std-ref">Your Own Data from a Spreadsheet</span></a>. Questions that come up
+often are answered in the <a class="reference internal" href="faq.html"><span class="doc">Frequently asked questions</span></a>.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="jupyter.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Working in Jupyter</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../resource_reporting.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Resource reporting with GemPy</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-changed">What changed</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#old-call-to-new-call">Old call to new call</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-gempy-2-script-rewritten">A GemPy 2 script, rewritten</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#groups-and-relations">Groups and relations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-the-result">Reading the result</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#engine-settings">Engine settings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#loading-gempy-2-input-files">Loading GemPy 2 input files</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#moving-a-gempy-2-project">Moving a GemPy 2 project</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#things-that-are-gone-or-different">Things that are gone or different</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2017-2026, Gempy Developers.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

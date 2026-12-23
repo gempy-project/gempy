@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>From a GemPy model to a MODFLOW 6 simulation &#8212; GemPy</title>
+    <title>From a GemPy Model to a MODFLOW 6 Simulation &#8212; GemPy</title>
   
   
   
@@ -25,9 +25,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="../../_static/styles/theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
@@ -36,13 +36,13 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=89773a00" />
+    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=241c9195" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=bbd35c604f57c52de8e4"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4">
 
     <script src="../../_static/documentation_options.js?v=a1254998"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -55,8 +55,8 @@
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Examples" href="../../examples/index.html" />
-    <link rel="prev" title="Data exchange with subsurface" href="h08_subsurface_io.html" />
+    <link rel="next" title="Exporting a Model to MOOSE" href="j10_export_to_moose.html" />
+    <link rel="prev" title="Data Exchange with subsurface" href="h08_subsurface_io.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -82,7 +82,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../../search.html"
@@ -147,15 +148,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../installation.html">
-    Installation
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="../index.html">
-    GemPy Tutorials
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how_to/index.html">
+    How-to guides
   </a>
 </li>
 
@@ -168,49 +176,18 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../external/external_examples.html">
-    External Examples
-  </a>
-</li>
-
-            <li class="nav-item dropdown">
-                <button class="btn dropdown-toggle nav-item" type="button"
-                data-bs-toggle="dropdown" aria-expanded="false"
-                aria-controls="pst-nav-more-links">
-                    More
-                </button>
-                <ul id="pst-nav-more-links" class="dropdown-menu">
-                    
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../api_reference.html">
-    Code
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
   </a>
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../meshing_and_field_queries.html">
-    Meshing options and fixed-weight field queries
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    API
   </a>
 </li>
 
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../resource_reporting.html">
-    Resource reporting with GemPy
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../numerical_robustness.html">
-    Numerical robustness
-  </a>
-</li>
-
-                </ul>
-            </li>
-            
   </ul>
 </nav></div>
       
@@ -222,7 +199,7 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -267,7 +244,7 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -307,15 +284,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../installation.html">
-    Installation
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="../index.html">
-    GemPy Tutorials
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how_to/index.html">
+    How-to guides
   </a>
 </li>
 
@@ -328,36 +312,15 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../external/external_examples.html">
-    External Examples
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../api_reference.html">
-    Code
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../meshing_and_field_queries.html">
-    Meshing options and fixed-weight field queries
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../resource_reporting.html">
-    Resource reporting with GemPy
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../numerical_robustness.html">
-    Numerical robustness
+    API
   </a>
 </li>
 
@@ -419,20 +382,39 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../a_getting_started/index.html">Getting Started (Video Tutorials)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_1.html">Video Tutorial “code-along”: Modeling step by step</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_2_faults.html">Video Tutorial “code-along”: Faults</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_3_onlap.html">Video Tutorial “code-along”: Onlap relations</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../a_getting_started/index.html">Video tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_1.html">Video 1: Modeling Step by Step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_2_faults.html">Video 2: Faults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../a_getting_started/video_tutorial_model_3_onlap.html">Video 3: Onlap Relations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../first_steps/index.html">First steps</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/a00_how_gempy_works.html">How GemPy Works, in Pictures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/a01_first_model.html">Your First Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/b02_points_and_orientations.html">Surface Points and Orientations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/c03_stacking_layers.html">Stacking Layers: Order and Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/d04_how_groups_meet.html">How Groups Meet: Erode, Onlap and Basement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/e05_adding_a_fault.html">Adding a Fault</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/f06_several_faults.html">Several Faults: Which Cuts Which</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/g07_your_own_data.html">Your Own Data from a Spreadsheet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/h08_coordinates_and_extent.html">Real-World Coordinates and the Model Extent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/i09_looking_at_results.html">Looking at Results: Sections, Maps and 3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/j10_numbers_out.html">Getting Numbers Out</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/k11_topography_from_dem.html">Topography from a DEM File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/l12_when_the_model_looks_wrong.html">When the Model Looks Wrong</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/m13_interpolation_settings.html">Interpolation Settings You Can See</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../first_steps/n14_editing_a_model.html">Editing a Model</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../b_fundamentals/index.html">Fundamentals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/a01_basics.html">Basics: Data Classes and Modeling API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/b02_cross_section.html">Building a Model from Scratch</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/c03_grids.html">Grids: Regular, Octree, and Custom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/c03_grids.html">Grids: Where GemPy Evaluates a Model</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/d04_2d_visualization.html">2D Visualization: Sections and Custom Plots</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/e05_3d_visualization.html">3D Visualization: Interactive Model and Custom Plots</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/f06_save_load.html">Saving and Loading gempy Models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/g07_micro_anisotropy.html">Micro-anisotropic surfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/f06_save_load.html">Saving and Loading GemPy Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/g06_micro_points_step_by_step.html">Micro Points, Step by Step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../b_fundamentals/g07_micro_anisotropy.html">Micro-Anisotropic Surfaces</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../d_meshing/index.html">Meshes from GemPy models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -457,6 +439,7 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../g_resource_estimation/index.html">Resource estimation and reporting</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/a00_series_overview.html">0. The series at a glance</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/a01_drillhole_data.html">1. Drillhole data: what the Competent Person receives</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/b02_domains_and_block_model.html">2. Domains and the block model</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../g_resource_estimation/c03_compositing_capping_declustering.html">3. Compositing, capping and declustering</a></li>
@@ -477,14 +460,15 @@
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Advanced</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="a01_cell_selection.html">Centered Grids for Geophysics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="a01_centered_grids.html">Centered Grids for Geophysics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="b02_gravity.html">Forward Gravity Modeling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="d04_topology.html">Analyzing Geomodel Topology</a></li>
-<li class="toctree-l2"><a class="reference internal" href="e05_gradients_and_pytorch.html">Gradients with the PyTorch backend</a></li>
-<li class="toctree-l2"><a class="reference internal" href="f06_finite_faults.html">Finite faults</a></li>
-<li class="toctree-l2"><a class="reference internal" href="g07_field_queries.html">Querying fields without a new solve</a></li>
-<li class="toctree-l2"><a class="reference internal" href="h08_subsurface_io.html">Data exchange with subsurface</a></li>
-<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">From a GemPy model to a MODFLOW 6 simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="e05_gradients_and_pytorch.html">Gradients with the PyTorch Backend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="f06_finite_faults.html">Finite Faults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="g07_field_queries.html">Querying Fields Without a New Solve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="h08_subsurface_io.html">Data Exchange with subsurface</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">From a GemPy Model to a MODFLOW 6 Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j10_export_to_moose.html">Exporting a Model to MOOSE</a></li>
 </ul>
 </details></li>
 </ul>
@@ -528,12 +512,12 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">GemPy Tutorials</a></li>
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Tutorials</a></li>
     
     
     <li class="breadcrumb-item"><a href="index.html" class="nav-link">Advanced</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">From a GemPy model to a MODFLOW 6 simulation</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">From a GemPy Model to a MODFLOW 6 Simulation</span></li>
   </ul>
 </nav>
 </div>
@@ -556,11 +540,13 @@
 to download the full example code.</p>
 </div>
 <section class="sphx-glr-example-title" id="from-a-gempy-model-to-a-modflow-6-simulation">
-<span id="sphx-glr-tutorials-c-advanced-i09-meshes-to-modflow-py"></span><h1>From a GemPy model to a MODFLOW 6 simulation<a class="headerlink" href="#from-a-gempy-model-to-a-modflow-6-simulation" title="Link to this heading">#</a></h1>
+<span id="sphx-glr-tutorials-c-advanced-i09-meshes-to-modflow-py"></span><h1>From a GemPy Model to a MODFLOW 6 Simulation<a class="headerlink" href="#from-a-gempy-model-to-a-modflow-6-simulation" title="Link to this heading">#</a></h1>
 <p>A groundwater model needs the geology of every cell. This page turns a small faulted
 GemPy model into a steady-state MODFLOW 6 simulation with <code class="docutils literal notranslate"><span class="pre">flopy</span></code>, runs it, and reads
-heads and flow. It shows how the throw of a fault controls the flow across it, and
-exports a tetrahedral mesh of the model for unstructured simulators.</p>
+heads and flow. It shows how the throw of a fault controls the flow across it, then
+adds what juxtaposition alone cannot give: a horizontal and a vertical K per unit, and
+the fault as a hydraulic barrier (the <code class="docutils literal notranslate"><span class="pre">HFB</span></code> package) built from GemPy’s fault-side
+array. Finally it exports a tetrahedral mesh of the model for unstructured simulators.</p>
 <div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm gp-requirements docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
@@ -580,9 +566,10 @@ python<span class="w"> </span>-m<span class="w"> </span>flopy.utils.get_modflow<
 <div class="tip admonition">
 <p class="admonition-title">Before this page</p>
 <p><a class="reference internal" href="../b_fundamentals/a01_basics.html#sphx-glr-tutorials-b-fundamentals-a01-basics-py"><span class="std std-ref">Basics: Data Classes and Modeling API</span></a> (a faulted model),
-<a class="reference internal" href="../b_fundamentals/c03_grids.html#sphx-glr-tutorials-b-fundamentals-c03-grids-py"><span class="std std-ref">Grids: Regular, Octree, and Custom</span></a> (the regular grid) and
+<a class="reference internal" href="../b_fundamentals/c03_grids.html#sphx-glr-tutorials-b-fundamentals-c03-grids-py"><span class="std std-ref">Grids: Where GemPy Evaluates a Model</span></a> (the regular grid) and
 <a class="reference internal" href="../d_meshing/d04_tetrahedral_volume_meshes.html#sphx-glr-tutorials-d-meshing-d04-tetrahedral-volume-meshes-py"><span class="std std-ref">Tetrahedral volume meshes</span></a> (tetrahedral
-meshes).</p>
+meshes). <a class="reference internal" href="../first_steps/e05_adding_a_fault.html#sphx-glr-tutorials-first-steps-e05-adding-a-fault-py"><span class="std std-ref">Adding a Fault</span></a> explains how a fault is
+built. Terms are collected in <a class="reference internal" href="../../guides/glossary.html"><span class="doc">Glossary</span></a>.</p>
 </div>
 <section id="a-layered-aquifer-cut-by-a-normal-fault">
 <h2>A layered aquifer cut by a normal fault<a class="headerlink" href="#a-layered-aquifer-cut-by-a-normal-fault" title="Link to this heading">#</a></h2>
@@ -615,12 +602,14 @@ table lists them.</p>
 </span>    <span class="s1">'</span><span class="s1">hydraulic conductivity K (m/d)</span><span class="s1">'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'</span><span class="s1">clay</span><span class="s1">'</span><span class="p">:</span> <span class="mf">1e-3</span><span class="p">,</span> <span class="s1">'</span><span class="s1">sand</span><span class="s1">'</span><span class="p">:</span> <span class="mf">10.</span><span class="p">,</span> <span class="s1">'</span><span class="s1">silt</span><span class="s1">'</span><span class="p">:</span> <span class="mf">5e-2</span><span class="p">}</span><span class="p">,</span><span class="w">
 </span>    <span class="s1">'</span><span class="s1">inactive units (idomain = 0)</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'</span><span class="s1">basement</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
 </span>    <span class="s1">'</span><span class="s1">constant heads in the sand, west / east edge (m)</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="mf">205.</span><span class="p">,</span> <span class="mf">200.</span><span class="p">)</span><span class="p">,</span><span class="w">
-</span>    <span class="s1">'</span><span class="s1">flow</span><span class="s1">'</span><span class="p">:</span> <span class="s1">'</span><span class="s1">steady state, confined layers (icelltype = 0), isotropic K</span><span class="s1">'</span><span class="p">,</span><span class="w">
-</span>    <span class="s1">'</span><span class="s1">fault zone</span><span class="s1">'</span><span class="p">:</span> <span class="s1">'</span><span class="s1">no K of its own: it acts only by moving units</span><span class="s1">'</span><span class="p">,</span><span class="w">
-</span>    <span class="s1">'</span><span class="s1">reference throw (m)</span><span class="s1">'</span><span class="p">:</span> <span class="mf">50.</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">vertical anisotropy kv/kh</span><span class="s1">'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'</span><span class="s1">clay</span><span class="s1">'</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span> <span class="s1">'</span><span class="s1">sand</span><span class="s1">'</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span> <span class="s1">'</span><span class="s1">silt</span><span class="s1">'</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">flow</span><span class="s1">'</span><span class="p">:</span> <span class="s1">'</span><span class="s1">steady state, confined layers (icelltype = 0)</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">reference run and throw sweep</span><span class="s1">'</span><span class="p">:</span> <span class="s1">'</span><span class="s1">isotropic K, fault with no K of its own</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">fault rock (HFB): K (m/d), width (m)</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="mf">1e-5</span><span class="p">,</span> <span class="mf">1.</span><span class="p">)</span><span class="p">,</span> <span class="s1">'</span><span class="s1">reference throw (m)</span><span class="s1">'</span><span class="p">:</span> <span class="mf">50.</span><span class="p">,</span><span class="w">
 </span>    <span class="s1">'</span><span class="s1">throws compared (m)</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">10.</span><span class="p">,</span> <span class="mf">20.</span><span class="p">,</span> <span class="mf">30.</span><span class="p">,</span> <span class="mf">35.</span><span class="p">,</span> <span class="mf">40.</span><span class="p">,</span> <span class="mf">50.</span><span class="p">,</span> <span class="mf">60.</span><span class="p">)</span><span class="p">,</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">CHOICES</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'</span><span class="s1">value</span><span class="s1">'</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">CHOICES</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'</span><span class="s1">value</span><span class="s1">'</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="output_subarea output_html rendered_html output_result">
 <div>
@@ -674,12 +663,20 @@ table lists them.</p>
       <td>(205.0, 200.0)</td>
     </tr>
     <tr>
-      <th>flow</th>
-      <td>steady state, confined layers (icelltype = 0), isotropic K</td>
+      <th>vertical anisotropy kv/kh</th>
+      <td>{'clay': 0.1, 'sand': 0.1, 'silt': 0.1}</td>
     </tr>
     <tr>
-      <th>fault zone</th>
-      <td>no K of its own: it acts only by moving units</td>
+      <th>flow</th>
+      <td>steady state, confined layers (icelltype = 0)</td>
+    </tr>
+    <tr>
+      <th>reference run and throw sweep</th>
+      <td>isotropic K, fault with no K of its own</td>
+    </tr>
+    <tr>
+      <th>fault rock (HFB): K (m/d), width (m)</th>
+      <td>(1e-05, 1.0)</td>
     </tr>
     <tr>
       <th>reference throw (m)</th>
@@ -699,10 +696,10 @@ table lists them.</p>
 </span><span class="n">NX</span><span class="p">,</span> <span class="n">NY</span><span class="p">,</span> <span class="n">NZ</span> <span class="o">=</span> <span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">resolution (columns, rows, layers)</span><span class="s1">'</span><span class="p">]</span><span class="w">
 </span><span class="n">BASES</span> <span class="o">=</span> <span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">unit bases west of the fault (m)</span><span class="s1">'</span><span class="p">]</span><span class="w">
 </span><span class="n">K</span> <span class="o">=</span> <span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">hydraulic conductivity K (m/d)</span><span class="s1">'</span><span class="p">]</span><span class="w">
+</span><span class="n">KV_KH</span> <span class="o">=</span> <span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">vertical anisotropy kv/kh</span><span class="s1">'</span><span class="p">]</span><span class="w">
+</span><span class="n">K_FAULT</span><span class="p">,</span> <span class="n">FAULT_WIDTH</span> <span class="o">=</span> <span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">fault rock (HFB): K (m/d), width (m)</span><span class="s1">'</span><span class="p">]</span><span class="w">
 </span><span class="n">H_WEST</span><span class="p">,</span> <span class="n">H_EAST</span> <span class="o">=</span> <span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">constant heads in the sand, west / east edge (m)</span><span class="s1">'</span><span class="p">]</span><span class="w">
-</span><span class="n">DX</span><span class="p">,</span> <span class="n">DY</span><span class="p">,</span> <span class="n">DZ</span> <span class="o">=</span> <span class="p">(</span><span class="w">
-</span>    <span class="p">(</span><span class="n">EXTENT</span><span class="p">[</span><span class="mi">2</span> <span class="o">*</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">EXTENT</span><span class="p">[</span><span class="mi">2</span> <span class="o">*</span> <span class="n">i</span><span class="p">]</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="p">(</span><span class="n">NX</span><span class="p">,</span> <span class="n">NY</span><span class="p">,</span> <span class="n">NZ</span><span class="p">)</span><span class="p">)</span><span class="w">
-</span><span class="p">)</span><span class="w">
+</span><span class="n">DX</span><span class="p">,</span> <span class="n">DY</span><span class="p">,</span> <span class="n">DZ</span> <span class="o">=</span> <span class="p">(</span><span class="p">(</span><span class="n">EXTENT</span><span class="p">[</span><span class="mi">2</span><span class="o">*</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">EXTENT</span><span class="p">[</span><span class="mi">2</span><span class="o">*</span><span class="n">i</span><span class="p">]</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="p">(</span><span class="n">NX</span><span class="p">,</span> <span class="n">NY</span><span class="p">,</span> <span class="n">NZ</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
 </span><span class="n">COLORS</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'</span><span class="s1">clay</span><span class="s1">'</span><span class="p">:</span> <span class="s1">'</span><span class="s1">#8c6d46</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">sand</span><span class="s1">'</span><span class="p">:</span> <span class="s1">'</span><span class="s1">#f2c94c</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">silt</span><span class="s1">'</span><span class="p">:</span> <span class="s1">'</span><span class="s1">#7fa37a</span><span class="s1">'</span><span class="p">,</span><span class="w">
 </span>          <span class="s1">'</span><span class="s1">basement</span><span class="s1">'</span><span class="p">:</span> <span class="s1">'</span><span class="s1">#6b6b8f</span><span class="s1">'</span><span class="p">}</span><span class="w">
 </span><span class="n">FAULT_X</span><span class="p">,</span> <span class="n">DIP</span><span class="p">,</span> <span class="n">VE</span> <span class="o">=</span> <span class="mf">1000.</span><span class="p">,</span> <span class="mf">70.</span><span class="p">,</span> <span class="mf">4.</span>      <span class="c1"># VE: vertical exaggeration of every figure</span><span class="w">
@@ -867,6 +864,12 @@ further down.</p>
 </span>    <span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="p">[</span><span class="n">units</span> <span class="o">==</span> <span class="n">UNIT_ID</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">K</span><span class="p">]</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">K</span><span class="o">.</span><span class="n">values</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">,</span> <span class="mf">1.</span><span class="p">)</span>  <span class="c1"># 1: inactive</span><span class="w">
 </span>    <span class="n">inactive</span> <span class="o">=</span> <span class="p">[</span><span class="n">UNIT_ID</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">inactive units (idomain = 0)</span><span class="s1">'</span><span class="p">]</span><span class="p">]</span><span class="w">
 </span>    <span class="k">return</span> <span class="n">k</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">units</span><span class="p">,</span> <span class="n">inactive</span><span class="p">,</span> <span class="n">invert</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">vertical_k</span><span class="p">(</span><span class="n">units</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;``k33`` (absolute, m/d) per cell: ``k`` times the kv/kh of the unit.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">ratio</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="p">[</span><span class="n">units</span> <span class="o">==</span> <span class="n">UNIT_ID</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">KV_KH</span><span class="p">]</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">KV_KH</span><span class="o">.</span><span class="n">values</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">,</span> <span class="mf">1.</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">k</span> <span class="o">*</span> <span class="n">ratio</span><span class="w">
 </span></pre></div></div>
 <p>Reorder the lithology and give each cell its K. The table summarizes the result.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">units</span> <span class="o">=</span> <span class="n">to_modflow</span><span class="p">(</span><span class="n">lith</span><span class="p">)</span><span class="w">
@@ -968,14 +971,19 @@ edges;</p></li>
 <p>The last cell of this section checks the reordering: <code class="docutils literal notranslate"><span class="pre">flopy</span></code> computes the cell
 centers from <code class="docutils literal notranslate"><span class="pre">DIS</span></code>.</p>
 <p>The first three packages: the grid, K and a starting head.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">add_flow_packages</span><span class="p">(</span><span class="n">gwf</span><span class="p">,</span> <span class="n">units</span><span class="p">)</span><span class="p">:</span><span class="w">
-</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;DIS, NPF and IC of the flow model.&quot;&quot;&quot;</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">add_flow_packages</span><span class="p">(</span><span class="n">gwf</span><span class="p">,</span> <span class="n">units</span><span class="p">,</span> <span class="n">anisotropy</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">sealed</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;DIS, NPF and IC of the flow model. ``anisotropy`` adds ``k33``; ``sealed`` (a
+    boolean array) sets K to the fault rock's in those cells.&quot;&quot;&quot;</span><span class="w">
 </span>    <span class="n">k</span><span class="p">,</span> <span class="n">idomain</span> <span class="o">=</span> <span class="n">hydraulic_arrays</span><span class="p">(</span><span class="n">units</span><span class="p">)</span><span class="w">
+</span>    <span class="k">if</span> <span class="n">sealed</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span><span class="w">
+</span>        <span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">sealed</span><span class="p">,</span> <span class="n">K_FAULT</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span><span class="w">
+</span>    <span class="n">k33</span> <span class="o">=</span> <span class="n">vertical_k</span><span class="p">(</span><span class="n">units</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span> <span class="k">if</span> <span class="n">anisotropy</span> <span class="k">else</span> <span class="kc">None</span><span class="w">
 </span>    <span class="n">flopy</span><span class="o">.</span><span class="n">mf6</span><span class="o">.</span><span class="n">ModflowGwfdis</span><span class="p">(</span><span class="n">gwf</span><span class="p">,</span> <span class="n">nlay</span><span class="o">=</span><span class="n">NZ</span><span class="p">,</span> <span class="n">nrow</span><span class="o">=</span><span class="n">NY</span><span class="p">,</span> <span class="n">ncol</span><span class="o">=</span><span class="n">NX</span><span class="p">,</span> <span class="n">delr</span><span class="o">=</span><span class="n">DX</span><span class="p">,</span> <span class="n">delc</span><span class="o">=</span><span class="n">DY</span><span class="p">,</span><span class="w">
 </span>                            <span class="n">top</span><span class="o">=</span><span class="n">EXTENT</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="p">,</span> <span class="n">botm</span><span class="o">=</span><span class="n">EXTENT</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span> <span class="o">-</span> <span class="n">DZ</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">NZ</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="p">,</span><span class="w">
 </span>                            <span class="n">idomain</span><span class="o">=</span><span class="n">idomain</span><span class="p">,</span> <span class="n">xorigin</span><span class="o">=</span><span class="n">EXTENT</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">yorigin</span><span class="o">=</span><span class="n">EXTENT</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="p">,</span><span class="w">
 </span>                            <span class="n">length_units</span><span class="o">=</span><span class="s1">'</span><span class="s1">meters</span><span class="s1">'</span><span class="p">)</span><span class="w">
-</span>    <span class="n">flopy</span><span class="o">.</span><span class="n">mf6</span><span class="o">.</span><span class="n">ModflowGwfnpf</span><span class="p">(</span><span class="n">gwf</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">k</span><span class="p">,</span> <span class="n">icelltype</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">save_specific_discharge</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span>    <span class="n">flopy</span><span class="o">.</span><span class="n">mf6</span><span class="o">.</span><span class="n">ModflowGwfnpf</span><span class="p">(</span><span class="n">gwf</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">k</span><span class="p">,</span> <span class="n">k33</span><span class="o">=</span><span class="n">k33</span><span class="p">,</span> <span class="n">icelltype</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="w">
+</span>                            <span class="n">save_specific_discharge</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
 </span>    <span class="n">flopy</span><span class="o">.</span><span class="n">mf6</span><span class="o">.</span><span class="n">ModflowGwfic</span><span class="p">(</span><span class="n">gwf</span><span class="p">,</span> <span class="n">strt</span><span class="o">=</span><span class="mf">.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">H_WEST</span> <span class="o">+</span> <span class="n">H_EAST</span><span class="p">)</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <p>The constant heads and the output control.</p>
@@ -990,15 +998,19 @@ centers from <code class="docutils literal notranslate"><span class="pre">DIS</s
 </span>                           <span class="n">saverecord</span><span class="o">=</span><span class="p">[</span><span class="p">(</span><span class="s1">'</span><span class="s1">HEAD</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">ALL</span><span class="s1">'</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="s1">'</span><span class="s1">BUDGET</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">ALL</span><span class="s1">'</span><span class="p">)</span><span class="p">]</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <p>The whole simulation: time, solver, model, packages, and the written files.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">build_simulation</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">units</span><span class="p">)</span><span class="p">:</span><span class="w">
-</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Write the MODFLOW 6 input of ``units``; return the simulation and the model.&quot;&quot;&quot;</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">build_simulation</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">units</span><span class="p">,</span> <span class="n">hfb</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="o">*</span><span class="n">options</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Write the MODFLOW 6 input of ``units``; return the simulation and the model.
+    ``hfb``: optional list of barrier faces (see below); ``options``: see
+    ``add_flow_packages``.&quot;&quot;&quot;</span><span class="w">
 </span>    <span class="n">sim</span> <span class="o">=</span> <span class="n">flopy</span><span class="o">.</span><span class="n">mf6</span><span class="o">.</span><span class="n">MFSimulation</span><span class="p">(</span><span class="n">sim_name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">sim_ws</span><span class="o">=</span><span class="n">WORKSPACE</span> <span class="o">/</span> <span class="n">name</span><span class="p">,</span><span class="w">
 </span>                                 <span class="n">exe_name</span><span class="o">=</span><span class="n">MF6</span> <span class="ow">or</span> <span class="s1">'</span><span class="s1">mf6</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span>    <span class="n">flopy</span><span class="o">.</span><span class="n">mf6</span><span class="o">.</span><span class="n">ModflowTdis</span><span class="p">(</span><span class="n">sim</span><span class="p">,</span> <span class="n">nper</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">perioddata</span><span class="o">=</span><span class="p">[</span><span class="p">(</span><span class="mf">1.</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">1.</span><span class="p">)</span><span class="p">]</span><span class="p">)</span><span class="w">
 </span>    <span class="n">flopy</span><span class="o">.</span><span class="n">mf6</span><span class="o">.</span><span class="n">ModflowIms</span><span class="p">(</span><span class="n">sim</span><span class="p">,</span> <span class="n">complexity</span><span class="o">=</span><span class="s1">'</span><span class="s1">simple</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span>    <span class="n">gwf</span> <span class="o">=</span> <span class="n">flopy</span><span class="o">.</span><span class="n">mf6</span><span class="o">.</span><span class="n">ModflowGwf</span><span class="p">(</span><span class="n">sim</span><span class="p">,</span> <span class="n">modelname</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">save_flows</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
-</span>    <span class="n">add_flow_packages</span><span class="p">(</span><span class="n">gwf</span><span class="p">,</span> <span class="n">units</span><span class="p">)</span><span class="w">
+</span>    <span class="n">add_flow_packages</span><span class="p">(</span><span class="n">gwf</span><span class="p">,</span> <span class="n">units</span><span class="p">,</span> <span class="o">*</span><span class="o">*</span><span class="n">options</span><span class="p">)</span><span class="w">
 </span>    <span class="n">add_boundaries</span><span class="p">(</span><span class="n">gwf</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">units</span><span class="p">)</span><span class="w">
+</span>    <span class="k">if</span> <span class="n">hfb</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span><span class="w">
+</span>        <span class="n">flopy</span><span class="o">.</span><span class="n">mf6</span><span class="o">.</span><span class="n">ModflowGwfhfb</span><span class="p">(</span><span class="n">gwf</span><span class="p">,</span> <span class="n">maxhfb</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">hfb</span><span class="p">)</span><span class="p">,</span> <span class="n">stress_period_data</span><span class="o">=</span><span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="n">hfb</span><span class="p">}</span><span class="p">)</span><span class="w">
 </span>    <span class="n">sim</span><span class="o">.</span><span class="n">write_simulation</span><span class="p">(</span><span class="n">silent</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
 </span>    <span class="k">return</span> <span class="n">sim</span><span class="p">,</span> <span class="n">gwf</span><span class="w">
 </span></pre></div></div>
@@ -1273,11 +1285,14 @@ thickness, that window closes. The inflow falls to about a quarter; 4 of the 5 m
 head drop sit at the fault. Water still leaks through the silt. Without throw, 0.5 m
 falls between the columns compared, as on any 200 m of sand. The right panel is the
 head along z = 127.5 m; east of the fault it lies in clay once the throw passes 22.5 m.</p>
-<p>Build, run and keep each throw: heads, flow, inflow and the reordered units.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">results</span> <span class="o">=</span> <span class="p">{</span><span class="p">}</span><span class="w">
+<p>Build, run and keep each throw: heads, flow, inflow and the reordered units. The side
+of the fault of each cell is kept too; the new sections below use it.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">results</span><span class="p">,</span> <span class="n">sides</span> <span class="o">=</span> <span class="p">{</span><span class="p">}</span><span class="p">,</span> <span class="p">{</span><span class="p">}</span><span class="w">
 </span><span class="k">if</span> <span class="n">MF6</span><span class="p">:</span><span class="w">
 </span>    <span class="k">for</span> <span class="n">throw</span> <span class="ow">in</span> <span class="n">CHOICES</span><span class="p">[</span><span class="s1">'</span><span class="s1">throws compared (m)</span><span class="s1">'</span><span class="p">]</span><span class="p">:</span><span class="w">
 </span>        <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model_t</span></a> <span class="o">=</span> <span class="n">geological_model</span><span class="p">(</span><span class="n">throw</span><span class="p">)</span><span class="w">
+</span>        <span class="n">sides</span><span class="p">[</span><span class="n">throw</span><span class="p">]</span> <span class="o">=</span> <span class="n">to_modflow</span><span class="p">(</span><span class="w">
+</span>            <span class="n">np</span><span class="o">.</span><span class="n">rint</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model_t</span></a><span class="o">.</span><span class="n">solutions</span><span class="o">.</span><span class="n">raw_arrays</span><span class="o">.</span><span class="n">fault_block</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="p">)</span><span class="w">
 </span>        <span class="n">lith_t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">rint</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">model_t</span></a><span class="o">.</span><span class="n">solutions</span><span class="o">.</span><span class="n">raw_arrays</span><span class="o">.</span><span class="n">lith_block</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="w">
 </span>        <span class="n">units_t</span> <span class="o">=</span> <span class="n">to_modflow</span><span class="p">(</span><span class="n">lith_t</span><span class="p">)</span><span class="w">
 </span>        <span class="n">sim_t</span> <span class="o">=</span> <span class="n">build_simulation</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="s1">throw_</span><span class="si">{</span><span class="n">throw</span><span class="si">:</span><span class="s1">g</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="n">units_t</span><span class="p">)</span><span class="w">
@@ -1406,6 +1421,431 @@ fault.</p>
 </span>                    <span class="sa">f</span><span class="s1">'</span><span class="s1">y = </span><span class="si">{</span><span class="n">SECTION_Y</span><span class="si">:</span><span class="s1">g</span><span class="si">}</span><span class="s1"> m</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <img src="../../_images/sphx_glr_i09_meshes_to_modflow_006.png" srcset="../../_images/sphx_glr_i09_meshes_to_modflow_006.png" alt="Flow through the model against throw, Head along z = 127.5 m, y = 525 m" class = "sphx-glr-single-img"/></section>
+<section id="properties-per-unit-horizontal-and-vertical-k">
+<h2>Properties per unit: horizontal and vertical K<a class="headerlink" href="#properties-per-unit-horizontal-and-vertical-k" title="Link to this heading">#</a></h2>
+<p>Sediments conduct water better along the bedding than across it. MODFLOW takes the
+horizontal K as <code class="docutils literal notranslate"><span class="pre">k</span></code> and the vertical one as <code class="docutils literal notranslate"><span class="pre">k33</span></code>; the units here are flat, so
+“vertical” is the z axis. <code class="docutils literal notranslate"><span class="pre">k33</span></code> is absolute (m/d) unless <code class="docutils literal notranslate"><span class="pre">k33overk=True</span></code> makes it a
+ratio. <code class="docutils literal notranslate"><span class="pre">CHOICES</span></code> gives kv/kh = 0.1 in every unit, an illustrative value: take yours
+from tests on your own units. The table lists, per unit, its <code class="docutils literal notranslate"><span class="pre">lith_block</span></code> id and
+both K.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">{</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">lith_block id</span><span class="s1">'</span><span class="p">:</span> <span class="n">UNIT_ID</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">kh (m/d)</span><span class="s1">'</span><span class="p">:</span> <span class="p">{</span><span class="o">*</span><span class="o">*</span><span class="n">K</span><span class="p">,</span> <span class="s1">'</span><span class="s1">basement</span><span class="s1">'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">kv (m/d)</span><span class="s1">'</span><span class="p">:</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="n">K</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">*</span> <span class="n">KV_KH</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="k">if</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">K</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">UNIT_ID</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="p">)</span><span class="o">.</span><span class="n">rename_axis</span><span class="p">(</span><span class="s1">'</span><span class="s1">unit</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>lith_block id</th>
+      <th>kh (m/d)</th>
+      <th>kv (m/d)</th>
+    </tr>
+    <tr>
+      <th>unit</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>fault</th>
+      <td>1</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>clay</th>
+      <td>2</td>
+      <td>0.001</td>
+      <td>1.000e-04</td>
+    </tr>
+    <tr>
+      <th>sand</th>
+      <td>3</td>
+      <td>10.000</td>
+      <td>1.000e+00</td>
+    </tr>
+    <tr>
+      <th>silt</th>
+      <td>4</td>
+      <td>0.050</td>
+      <td>5.000e-03</td>
+    </tr>
+    <tr>
+      <th>basement</th>
+      <td>5</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The array form: <code class="docutils literal notranslate"><span class="pre">vertical_k</span></code> repeats the <code class="docutils literal notranslate"><span class="pre">np.select</span></code> of <code class="docutils literal notranslate"><span class="pre">hydraulic_arrays</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">add_flow_packages</span></code> passes it as <code class="docutils literal notranslate"><span class="pre">k33</span></code> when <code class="docutils literal notranslate"><span class="pre">anisotropy=True</span></code>. A check on the
+reference cells:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">k33</span> <span class="o">=</span> <span class="n">vertical_k</span><span class="p">(</span><span class="n">units</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="s1">largest |k33 / k - 0.1| over active cells:</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>      <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">k33</span><span class="p">[</span><span class="n">idomain</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">k</span><span class="p">[</span><span class="n">idomain</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">KV_KH</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">sand</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span><span class="si">:</span><span class="s1">.1e</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>largest |k33 / k - 0.1| over active cells: 1.4e-17
+</pre></div>
+</div>
+</section>
+<section id="the-fault-as-a-barrier-which-side-is-a-cell-on">
+<h2>The fault as a barrier: which side is a cell on?<a class="headerlink" href="#the-fault-as-a-barrier-which-side-is-a-cell-on" title="Link to this heading">#</a></h2>
+<p>Juxtaposition changes which units touch across the fault. Fault rock (gouge, clay
+smear) can seal it further, and a MODFLOW 6 <em>horizontal flow barrier</em> (<code class="docutils literal notranslate"><span class="pre">HFB</span></code>)
+models this: a thin resistance on the face between two cells. To place it we need the
+side of the fault of every cell. GemPy stores that in
+<code class="docutils literal notranslate"><span class="pre">solutions.raw_arrays.fault_block</span></code>: one value per cell, different on each side of
+the fault. On this model 0 is the west (footwall) and 1 the east (hanging wall) side;
+for another model, check which is which. A second way, not used here, is the scalar
+field of the fault group:
+<code class="docutils literal notranslate"><span class="pre">scalar_field_matrix[0]</span> <span class="pre">&gt;</span> <span class="pre">float(np.ravel(scalar_field_at_surface_points[0])[0])</span></code>
+(<code class="docutils literal notranslate"><span class="pre">scalar_field_at_surface_points</span></code> is ragged: one array per group). The cell below
+checks the side against the plane that built the model.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">side</span> <span class="o">=</span> <span class="n">to_modflow</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">rint</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="o">.</span><span class="n">solutions</span><span class="o">.</span><span class="n">raw_arrays</span><span class="o">.</span><span class="n">fault_block</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">x_centers</span><span class="p">,</span> <span class="n">z_centers</span> <span class="o">=</span> <span class="n">gwf</span><span class="o">.</span><span class="n">modelgrid</span><span class="o">.</span><span class="n">xcellcenters</span><span class="p">[</span><span class="kc">None</span><span class="p">]</span><span class="p">,</span> <span class="n">gwf</span><span class="o">.</span><span class="n">modelgrid</span><span class="o">.</span><span class="n">zcellcenters</span><span class="w">
+</span><span class="c1"># x of the plane, per cell</span><span class="w">
+</span><span class="n">plane_x</span> <span class="o">=</span> <span class="n">FAULT_X</span> <span class="o">+</span> <span class="p">(</span><span class="mf">100.</span> <span class="o">-</span> <span class="n">z_centers</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">tan</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">DIP</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">analytic</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">x_centers</span> <span class="o">&gt;</span> <span class="n">plane_x</span><span class="p">,</span> <span class="n">side</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span><span class="w">
+</span><span class="n">values</span><span class="p">,</span> <span class="n">counts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">side</span><span class="p">,</span> <span class="n">return_counts</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="s1">fault_block values: </span><span class="si">{</span><span class="n">values</span><span class="o">.</span><span class="n">tolist</span><span class="p">(</span><span class="p">)</span><span class="si">}</span><span class="s1">  cells: </span><span class="si">{</span><span class="n">counts</span><span class="o">.</span><span class="n">tolist</span><span class="p">(</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>      <span class="s1">'</span><span class="s1">cells where the side agrees with the fault plane: </span><span class="s1">'</span><span class="w">
+</span>      <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="p">(</span><span class="n">side</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">analytic</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="p">)</span><span class="si">:</span><span class="s1">.1%</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>fault_block values: [0, 1]  cells: [20000, 20000]
+cells where the side agrees with the fault plane: 100.0%
+</pre></div>
+</div>
+<p>Two helpers. <code class="docutils literal notranslate"><span class="pre">hfb_faces</span></code> lists the faces between active cells whose side differs,
+along columns and along rows, as <code class="docutils literal notranslate"><span class="pre">HFB</span></code> pairs.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">hfb_faces</span><span class="p">(</span><span class="n">side</span><span class="p">,</span> <span class="n">idomain</span><span class="p">,</span> <span class="n">hydchr</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;``HFB`` entries ``(cell, neighbour, hydchr)``, cells as (layer, row, column).&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">faces</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span>    <span class="c1"># neighbours in the next column, then in the next row</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">axis</span><span class="p">,</span> <span class="n">step</span> <span class="ow">in</span> <span class="p">(</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">a</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">slice</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="n">axis</span> <span class="k">else</span> <span class="nb">slice</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>        <span class="n">b</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">slice</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="n">axis</span> <span class="k">else</span> <span class="nb">slice</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>        <span class="n">differ</span> <span class="o">=</span> <span class="p">(</span><span class="n">idomain</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">idomain</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">side</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">!=</span> <span class="n">side</span><span class="p">[</span><span class="n">b</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>        <span class="n">faces</span> <span class="o">+</span><span class="o">=</span> <span class="p">[</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">cell</span><span class="p">)</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">cell</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span><span class="p">)</span><span class="p">,</span> <span class="n">hydchr</span><span class="p">)</span><span class="w">
+</span>                  <span class="k">for</span> <span class="n">cell</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">argwhere</span><span class="p">(</span><span class="n">differ</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">(</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">faces</span><span class="w">
+</span></pre></div></div>
+<p><code class="docutils literal notranslate"><span class="pre">vertical_links</span></code> finds the same kind of pairs between layers, which the barrier
+cannot hold (see the pitfall below).</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">vertical_links</span><span class="p">(</span><span class="n">side</span><span class="p">,</span> <span class="n">idomain</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Boolean array of the cells with an active neighbor above or below on the other
+    side of the fault, and the number of such neighbor pairs.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">differ</span> <span class="o">=</span> <span class="p">(</span><span class="n">idomain</span><span class="p">[</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">idomain</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">side</span><span class="p">[</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="n">side</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="n">linked</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">side</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span><span class="w">
+</span>    <span class="n">linked</span><span class="p">[</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">|</span><span class="o">=</span> <span class="n">differ</span><span class="w">
+</span>    <span class="n">linked</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="p">]</span> <span class="o">|</span><span class="o">=</span> <span class="n">differ</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">linked</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">differ</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>One section row: the side of every active cell, GemPy’s fault in black and, in red,
+the cell faces that will carry the barrier. The fault is a plane; the cells on each
+side of it form a stair step.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">HYDCHR</span> <span class="o">=</span> <span class="n">K_FAULT</span> <span class="o">/</span> <span class="n">FAULT_WIDTH</span>           <span class="c1"># 1/d: hydraulic characteristic of the barrier</span><span class="w">
+</span><span class="n">faces</span> <span class="o">=</span> <span class="n">hfb_faces</span><span class="p">(</span><span class="n">side</span><span class="p">,</span> <span class="n">idomain</span><span class="p">,</span> <span class="n">HYDCHR</span><span class="p">)</span><span class="w">
+</span><span class="n">fault_line</span> <span class="o">=</span> <span class="n">fault_mesh</span><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">EXTENT</span><span class="p">[</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="n">normal</span><span class="o">=</span><span class="s1">'</span><span class="s1">y</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>                                                     <span class="n">origin</span><span class="o">=</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="n">SECTION_Y</span><span class="p">,</span> <span class="mf">0.</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">trace</span> <span class="o">=</span> <span class="n">fault_line</span><span class="o">.</span><span class="n">points</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">fault_line</span><span class="o">.</span><span class="n">points</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="p">)</span><span class="p">]</span> <span class="o">/</span> <span class="p">[</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="n">VE</span><span class="p">]</span><span class="w">
+</span><span class="n">in_row</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">faces</span> <span class="k">if</span> <span class="n">f</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">SECTION_ROW</span> <span class="ow">and</span> <span class="n">f</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">SECTION_ROW</span><span class="p">]</span><span class="w">
+</span><span class="n">layers</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="n">f</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">in_row</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">face_cols</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="n">f</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">in_row</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>The barrier entries in this row are drawn on the right-hand face of their first cell.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">idomain</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="n">SECTION_ROW</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="n">side</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="n">SECTION_ROW</span><span class="p">]</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>          <span class="n">extent</span><span class="o">=</span><span class="p">(</span><span class="o">*</span><span class="n">EXTENT</span><span class="p">[</span><span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="p">,</span> <span class="o">*</span><span class="n">EXTENT</span><span class="p">[</span><span class="mi">4</span><span class="p">:</span><span class="p">]</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>          <span class="n">cmap</span><span class="o">=</span><span class="n">ListedColormap</span><span class="p">(</span><span class="p">[</span><span class="s1">'</span><span class="s1">#9ecae1</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">#fdae6b</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>          <span class="n">vmin</span><span class="o">=</span><span class="o">-</span><span class="mf">.5</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">aspect</span><span class="o">=</span><span class="n">VE</span><span class="p">,</span> <span class="n">interpolation</span><span class="o">=</span><span class="s1">'</span><span class="s1">nearest</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">vlines</span><span class="p">(</span><span class="n">EXTENT</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="n">face_cols</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">DX</span><span class="p">,</span> <span class="n">EXTENT</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span> <span class="o">-</span> <span class="p">(</span><span class="n">layers</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">DZ</span><span class="p">,</span><span class="w">
+</span>          <span class="n">EXTENT</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span> <span class="o">-</span> <span class="n">layers</span> <span class="o">*</span> <span class="n">DZ</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">tab:red</span><span class="s1">'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span><span class="w">
+</span>          <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">cell faces with an HFB</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">trace</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">trace</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="p">,</span> <span class="s1">'</span><span class="s1">k-</span><span class="s1">'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">fault in GemPy</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">x (m)</span><span class="s1">'</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">z (m)</span><span class="s1">'</span><span class="p">,</span> <span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="mf">600.</span><span class="p">,</span> <span class="mf">1400.</span><span class="p">)</span><span class="p">,</span> <span class="n">ylim</span><span class="o">=</span><span class="n">EXTENT</span><span class="p">[</span><span class="mi">4</span><span class="p">:</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>       <span class="n">title</span><span class="o">=</span><span class="sa">f</span><span class="s1">'</span><span class="s1">Side of the fault (fault_block), y = </span><span class="si">{</span><span class="n">SECTION_Y</span><span class="si">:</span><span class="s1">g</span><span class="si">}</span><span class="s1"> m</span><span class="se">\n</span><span class="s1">'</span><span class="w">
+</span>             <span class="s1">'</span><span class="s1">blue: 0, west; orange: 1, east; white: basement (inactive)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s1">'</span><span class="s1">upper left</span><span class="s1">'</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.01</span><span class="p">,</span> <span class="mf">1.</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_i09_meshes_to_modflow_007.png" srcset="../../_images/sphx_glr_i09_meshes_to_modflow_007.png" alt="Side of the fault (fault_block), y = 525 m blue: 0, west; orange: 1, east; white: basement (inactive)" class = "sphx-glr-single-img"/></section>
+<section id="the-horizontal-flow-barrier">
+<h2>The horizontal flow barrier<a class="headerlink" href="#the-horizontal-flow-barrier" title="Link to this heading">#</a></h2>
+<p>MODFLOW 6 reads the <code class="docutils literal notranslate"><span class="pre">HFB</span></code> package as a list of cell pairs with a <em>hydraulic
+characteristic</em> <code class="docutils literal notranslate"><span class="pre">hydchr</span></code> (1/d): the K of the barrier divided by its width. The fault
+rock of <code class="docutils literal notranslate"><span class="pre">CHOICES</span></code> has K = 1e-5 m/d and 1 m of width, so <code class="docutils literal notranslate"><span class="pre">hydchr</span></code> = 1e-5 1/d,
+against K = 10 m/d in the sand. <code class="docutils literal notranslate"><span class="pre">build_simulation(...,</span> <span class="pre">hfb=faces)</span></code> writes the pairs
+with <code class="docutils literal notranslate"><span class="pre">ModflowGwfhfb</span></code>; the input, with its <code class="docutils literal notranslate"><span class="pre">.hfb</span></code> file, is written even without
+<code class="docutils literal notranslate"><span class="pre">mf6</span></code>.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">sim_hfb</span><span class="p">,</span> <span class="n">gwf_hfb</span> <span class="o">=</span> <span class="n">build_simulation</span><span class="p">(</span><span class="s1">'</span><span class="s1">ref_hfb</span><span class="s1">'</span><span class="p">,</span> <span class="n">units</span><span class="p">,</span> <span class="n">hfb</span><span class="o">=</span><span class="n">faces</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="p">{</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">faces in the HFB package</span><span class="s1">'</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">faces</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">hydchr (1/d)</span><span class="s1">'</span><span class="p">:</span> <span class="n">HYDCHR</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">files written</span><span class="s1">'</span><span class="p">:</span> <span class="s1">'</span><span class="s1">, </span><span class="s1">'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">sim_hfb</span><span class="o">.</span><span class="n">sim_path</span><span class="o">.</span><span class="n">iterdir</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'</span><span class="s1">value</span><span class="s1">'</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>faces in the HFB package</th>
+      <td>560</td>
+    </tr>
+    <tr>
+      <th>hydchr (1/d)</th>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>files written</th>
+      <td>mfsim.nam, ref_hfb.chd, ref_hfb.dis, ref_hfb.hfb, ref_hfb.ic, ref_hfb.ims, ref_hfb.nam, ref_hfb.npf, ref_hfb.oc, ref...</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /></section>
+<section id="a-pitfall-the-barrier-is-horizontal-only">
+<h2>A pitfall: the barrier is horizontal only<a class="headerlink" href="#a-pitfall-the-barrier-is-horizontal-only" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">HFB</span></code> acts on connections between cells of the same layer. A dipping fault on a
+regular grid also crosses <em>vertical</em> connections, between a cell and the one above or
+below, where the sides differ. These stay open to flow. The next cells count them and,
+at the reference throw, run the barrier model twice: as it is, and with K = 1e-5 m/d
+in the cells of those connections.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">linked</span><span class="p">,</span> <span class="n">n_vertical</span> <span class="o">=</span> <span class="n">vertical_links</span><span class="p">(</span><span class="n">side</span><span class="p">,</span> <span class="n">idomain</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="s1">active vertical connections across the fault:</span><span class="s1">'</span><span class="p">,</span> <span class="n">n_vertical</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>active vertical connections across the fault: 20
+</pre></div>
+</div>
+<p>The two runs differ only in those cells, so the difference in inflow is the leak
+through the open vertical connections.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">if</span> <span class="n">MF6</span><span class="p">:</span><span class="w">
+</span>    <span class="n">run_hfb</span> <span class="o">=</span> <span class="n">run</span><span class="p">(</span><span class="o">*</span><span class="n">build_simulation</span><span class="p">(</span><span class="s1">'</span><span class="s1">ref_hfb_run</span><span class="s1">'</span><span class="p">,</span> <span class="n">units</span><span class="p">,</span> <span class="n">hfb</span><span class="o">=</span><span class="n">faces</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">run_leak</span> <span class="o">=</span> <span class="n">run</span><span class="p">(</span><span class="o">*</span><span class="n">build_simulation</span><span class="p">(</span><span class="s1">'</span><span class="s1">ref_hfb_leak</span><span class="s1">'</span><span class="p">,</span> <span class="n">units</span><span class="p">,</span> <span class="n">hfb</span><span class="o">=</span><span class="n">faces</span><span class="p">,</span> <span class="n">sealed</span><span class="o">=</span><span class="n">linked</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="s1">inflow with HFB: </span><span class="si">{</span><span class="n">run_hfb</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> m3/d; </span><span class="s1">'</span><span class="w">
+</span>          <span class="sa">f</span><span class="s1">'</span><span class="s1">with HFB and those cells at 1e-5 m/d: </span><span class="si">{</span><span class="n">run_leak</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> m3/d</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>inflow with HFB: 5.62 m3/d; with HFB and those cells at 1e-5 m/d: 4.46 m3/d
+</pre></div>
+</div>
+</section>
+<section id="four-models-and-a-sweep">
+<h2>Four models and a sweep<a class="headerlink" href="#four-models-and-a-sweep" title="Link to this heading">#</a></h2>
+<p>Four cases at throws 0 and 50 m: isotropic without barrier (the runs of the sweep
+above), anisotropic (<code class="docutils literal notranslate"><span class="pre">k33</span></code>), barrier only, and both. The loop over all throws then
+gives the curve “with a sealing fault”.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">barrier_faces</span><span class="p">(</span><span class="n">throw</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;HFB pairs of one throw, from its fault side and its lithology.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">units_t</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="n">throw</span><span class="p">]</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">hfb_faces</span><span class="p">(</span><span class="n">sides</span><span class="p">[</span><span class="n">throw</span><span class="p">]</span><span class="p">,</span> <span class="n">hydraulic_arrays</span><span class="p">(</span><span class="n">units_t</span><span class="p">)</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">,</span> <span class="n">HYDCHR</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>The isotropic run without barrier is already in <code class="docutils literal notranslate"><span class="pre">results</span></code>; <code class="docutils literal notranslate"><span class="pre">four_cases</span></code> adds the
+other three.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">four_cases</span><span class="p">(</span><span class="n">throw</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;(inflow, fault drop) of the four cases of one throw.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">units_t</span><span class="p">,</span> <span class="n">faces_t</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="n">throw</span><span class="p">]</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="p">,</span> <span class="n">barrier_faces</span><span class="p">(</span><span class="n">throw</span><span class="p">)</span><span class="w">
+</span>    <span class="n">head</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">inflow</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="n">throw</span><span class="p">]</span><span class="w">
+</span>    <span class="n">out</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'</span><span class="s1">isotropic, no barrier</span><span class="s1">'</span><span class="p">:</span> <span class="p">(</span><span class="n">inflow</span><span class="p">,</span> <span class="n">fault_drop</span><span class="p">(</span><span class="n">head</span><span class="p">,</span> <span class="n">units_t</span><span class="p">)</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span>    <span class="n">cases</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'</span><span class="s1">anisotropic (k33)</span><span class="s1">'</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">anisotropy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>             <span class="s1">'</span><span class="s1">barrier only</span><span class="s1">'</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">hfb</span><span class="o">=</span><span class="n">faces_t</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>             <span class="s1">'</span><span class="s1">anisotropic and barrier</span><span class="s1">'</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">hfb</span><span class="o">=</span><span class="n">faces_t</span><span class="p">,</span> <span class="n">anisotropy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">options</span> <span class="ow">in</span> <span class="n">cases</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">name</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="s1">case_</span><span class="si">{</span><span class="n">throw</span><span class="si">:</span><span class="s1">g</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span><span class="w">
+</span>        <span class="n">head</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">inflow</span> <span class="o">=</span> <span class="n">run</span><span class="p">(</span><span class="o">*</span><span class="n">build_simulation</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">units_t</span><span class="p">,</span> <span class="o">*</span><span class="o">*</span><span class="n">options</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>        <span class="n">out</span><span class="p">[</span><span class="n">label</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">inflow</span><span class="p">,</span> <span class="n">fault_drop</span><span class="p">(</span><span class="n">head</span><span class="p">,</span> <span class="n">units_t</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">out</span><span class="w">
+</span></pre></div></div>
+<p>The sweep with the sealing fault runs the barrier model once per throw.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">if</span> <span class="n">MF6</span><span class="p">:</span><span class="w">
+</span>    <span class="n">sealed_sweep</span> <span class="o">=</span> <span class="p">{</span><span class="n">throw</span><span class="p">:</span> <span class="n">run</span><span class="p">(</span><span class="o">*</span><span class="n">build_simulation</span><span class="p">(</span><span class="w">
+</span>        <span class="sa">f</span><span class="s1">'</span><span class="s1">sealed_</span><span class="si">{</span><span class="n">throw</span><span class="si">:</span><span class="s1">g</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="n">results</span><span class="p">[</span><span class="n">throw</span><span class="p">]</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="p">,</span> <span class="n">hfb</span><span class="o">=</span><span class="n">barrier_faces</span><span class="p">(</span><span class="n">throw</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w">
+</span>        <span class="k">for</span> <span class="n">throw</span> <span class="ow">in</span> <span class="n">results</span><span class="p">}</span><span class="w">
+</span></pre></div></div>
+<p>The table compares the four cases at both throws, each against the isotropic run of
+the same throw.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">if</span> <span class="n">MF6</span><span class="p">:</span><span class="w">
+</span>    <span class="n">table</span> <span class="o">=</span> <span class="p">{</span><span class="p">}</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">throw</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">50.</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="p">(</span><span class="n">inflow</span><span class="p">,</span> <span class="n">drop</span><span class="p">)</span> <span class="ow">in</span> <span class="n">four_cases</span><span class="p">(</span><span class="n">throw</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>            <span class="n">table</span><span class="p">[</span><span class="p">(</span><span class="n">throw</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="w">
+</span>                <span class="s1">'</span><span class="s1">inflow (m3/d)</span><span class="s1">'</span><span class="p">:</span> <span class="n">inflow</span><span class="p">,</span><span class="w">
+</span>                <span class="s1">'</span><span class="s1">of isotropic, no barrier (</span><span class="s1">%</span><span class="s1">)</span><span class="s1">'</span><span class="p">:</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">inflow</span> <span class="o">/</span> <span class="n">results</span><span class="p">[</span><span class="n">throw</span><span class="p">]</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                <span class="s1">'</span><span class="s1">fault drop (m)</span><span class="s1">'</span><span class="p">:</span> <span class="n">drop</span><span class="p">}</span><span class="w">
+</span>    <span class="n">comparison</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">table</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">rename_axis</span><span class="p">(</span><span class="p">[</span><span class="s1">'</span><span class="s1">throw (m)</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">case</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="w">
+</span>        <span class="p">{</span><span class="s1">'</span><span class="s1">inflow (m3/d)</span><span class="s1">'</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">'</span><span class="s1">of isotropic, no barrier (</span><span class="s1">%</span><span class="s1">)</span><span class="s1">'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'</span><span class="s1">fault drop (m)</span><span class="s1">'</span><span class="p">:</span> <span class="mi">2</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="k">else</span><span class="p">:</span><span class="w">
+</span>    <span class="n">comparison</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">{</span><span class="s1">'</span><span class="s1">mf6 program</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'</span><span class="s1">not found</span><span class="s1">'</span><span class="p">]</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="n">comparison</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th></th>
+      <th>inflow (m3/d)</th>
+      <th>of isotropic, no barrier (%)</th>
+      <th>fault drop (m)</th>
+    </tr>
+    <tr>
+      <th>throw (m)</th>
+      <th>case</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th rowspan="4" valign="top">0.0</th>
+      <th>isotropic, no barrier</th>
+      <td>1026.82</td>
+      <td>100.0</td>
+      <td>0.51</td>
+    </tr>
+    <tr>
+      <th>anisotropic (k33)</th>
+      <td>1026.43</td>
+      <td>100.0</td>
+      <td>0.51</td>
+    </tr>
+    <tr>
+      <th>barrier only</th>
+      <td>7.58</td>
+      <td>0.7</td>
+      <td>4.97</td>
+    </tr>
+    <tr>
+      <th>anisotropic and barrier</th>
+      <td>5.31</td>
+      <td>0.5</td>
+      <td>4.98</td>
+    </tr>
+    <tr>
+      <th rowspan="4" valign="top">50.0</th>
+      <th>isotropic, no barrier</th>
+      <td>226.67</td>
+      <td>100.0</td>
+      <td>4.01</td>
+    </tr>
+    <tr>
+      <th>anisotropic (k33)</th>
+      <td>104.54</td>
+      <td>46.1</td>
+      <td>4.55</td>
+    </tr>
+    <tr>
+      <th>barrier only</th>
+      <td>5.62</td>
+      <td>2.5</td>
+      <td>4.97</td>
+    </tr>
+    <tr>
+      <th>anisotropic and barrier</th>
+      <td>3.82</td>
+      <td>1.7</td>
+      <td>4.98</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>Inflow against throw with and without the barrier, on a logarithmic axis.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">if</span> <span class="n">MF6</span><span class="p">:</span><span class="w">
+</span>    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">semilogy</span><span class="p">(</span><span class="n">sweep</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">sweep</span><span class="p">[</span><span class="s1">'</span><span class="s1">inflow (m3/d)</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="s1">'</span><span class="s1">o-</span><span class="s1">'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">k</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>                <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">juxtaposition only (no fault rock)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">semilogy</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">sealed_sweep</span><span class="p">)</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">sealed_sweep</span><span class="o">.</span><span class="n">values</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">,</span> <span class="s1">'</span><span class="s1">s-</span><span class="s1">'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">tab:red</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>                <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">with a sealing fault (HFB)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mf">40.</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'</span><span class="s1">tab:orange</span><span class="s1">'</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">'</span><span class="s1">--</span><span class="s1">'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">throw = sand thickness (40 m)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">fault throw (m)</span><span class="s1">'</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">inflow, west boundary (m3/d)</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>           <span class="n">title</span><span class="o">=</span><span class="s1">'</span><span class="s1">Two ways a fault reduces the flow</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_i09_meshes_to_modflow_008.png" srcset="../../_images/sphx_glr_i09_meshes_to_modflow_008.png" alt="Two ways a fault reduces the flow" class = "sphx-glr-single-img"/></section>
+<section id="reading-the-results">
+<h2>Reading the results<a class="headerlink" href="#reading-the-results" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Anisotropy</strong> matters only when water must move vertically. At throw 0 the flow
+stays in the sand and <code class="docutils literal notranslate"><span class="pre">k33</span></code> changes the inflow by less than 0.1 %. At 50 m the
+water has to go down through the silt to reach the eastern sand, and the inflow
+falls from 226.67 to 104.54 m3/d, to 46 % of the isotropic run.</p></li>
+<li><p><strong>The barrier</strong> cuts the inflow at any throw: at 0 m, where juxtaposition does
+nothing (the sand faces sand), from 1026.82 to 7.58 m3/d (0.7 %), and at 50 m from
+226.67 to 5.62 m3/d (2.5 %). The head drop across the fault is then 4.97 m of the
+5 m available, against 0.51 m and 4.01 m without it.</p></li>
+<li><p><strong>Both together</strong> give the lowest inflows, 5.31 m3/d at 0 m and 3.82 m3/d at 50 m.</p></li>
+<li><p><strong>How much comes from where.</strong> In the sweep without fault rock the inflow falls
+from 1026.82 to 226.67 m3/d between 0 and 50 m: that is the juxtaposition seal,
+which GemPy’s geometry predicts. With the fault rock of <code class="docutils literal notranslate"><span class="pre">CHOICES</span></code> the inflow is
+already 7.58 m3/d at 0 m and only falls to 5.62 m3/d at 50 m, so most of the
+reduction at any throw comes from the fault rock, and the throw adds little. The
+fault rock’s K and width are the inputs that decide this. GemPy gives the geometry
+and the side of every cell; it does not give the K of the fault rock.</p></li>
+<li><p><strong>The pitfall</strong>: the 20 vertical connections left open, sealed in the run above,
+lower the inflow from 5.62 to 4.46 m3/d at 50 m. The error is small next to the
+barrier’s effect, but it is not zero: up to about a fifth of the cross-fault flow.</p></li>
+</ul>
+</section>
 <section id="a-tetrahedral-mesh-for-unstructured-simulators">
 <h2>A tetrahedral mesh for unstructured simulators<a class="headerlink" href="#a-tetrahedral-mesh-for-unstructured-simulators" title="Link to this heading">#</a></h2>
 <p>Unstructured simulators (finite-element codes, for example) need tetrahedra that
@@ -1537,19 +1977,21 @@ steps. With VE = 4 tetrahedra look 4 times taller.</p>
 <input checked="checked" id="sd-tab-item-4" name="sd-tab-set-2" type="radio">
 <label aria-controls="sd-tab-item-4-content" class="sd-tab-label" for="sd-tab-item-4">
 Static Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-4-content">
-<img src="../../_images/sphx_glr_i09_meshes_to_modflow_007.png" srcset="../../_images/sphx_glr_i09_meshes_to_modflow_007.png" alt="i09 meshes to modflow" class = "sphx-glr-single-img"/></div>
+<img src="../../_images/sphx_glr_i09_meshes_to_modflow_009.png" srcset="../../_images/sphx_glr_i09_meshes_to_modflow_009.png" alt="i09 meshes to modflow" class = "sphx-glr-single-img"/></div>
 <input id="sd-tab-item-5" name="sd-tab-set-2" type="radio">
 <label aria-controls="sd-tab-item-5-content" class="sd-tab-label" for="sd-tab-item-5">
 Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-5-content">
-<iframe src='../../_static/static_viewer.html?fileURL=../_images/tutorials/c_advanced/images/sphx_glr_i09_meshes_to_modflow_007.vtksz' width='100%%' height='400px' frameborder='0'></iframe></div>
+<iframe src='../../_static/static_viewer.html?fileURL=../_images/tutorials/c_advanced/images/sphx_glr_i09_meshes_to_modflow_009.vtksz' width='100%%' height='400px' frameborder='0'></iframe></div>
 </div>
 </section>
 <section id="choices-made-here">
 <h2>Choices made here<a class="headerlink" href="#choices-made-here" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p>One K per unit, isotropic, from <code class="docutils literal notranslate"><span class="pre">CHOICES</span></code>; the basement is inactive.</p></li>
+<li><p>One horizontal K per unit from <code class="docutils literal notranslate"><span class="pre">CHOICES</span></code>, and kv/kh = 0.1 in the anisotropic runs;
+the basement is inactive.</p></li>
 <li><p>Steady state, confined layers, constant heads in the sand at the west and east edges.</p></li>
-<li><p>The fault has no K of its own: it changes the flow only by moving the units.</p></li>
+<li><p>In the reference run and the sweep the fault has no K of its own: it changes the flow
+only by moving the units. The barrier runs add fault rock of K = 1e-5 m/d, 1 m wide.</p></li>
 <li><p>The MODFLOW grid is GemPy’s regular grid, so contacts are stair steps of 5 m.</p></li>
 </ul>
 </section>
@@ -1557,18 +1999,32 @@ Interactive Scene</label><div class="sd-tab-content docutils" id="sd-tab-item-5-
 <h2>With real data<a class="headerlink" href="#with-real-data" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>K comes from pumping tests, varies within a unit and is often anisotropic (<code class="docutils literal notranslate"><span class="pre">k33</span></code>).</p></li>
-<li><p>Faults may seal or conduct. Give the cells near them their own K, or use <code class="docutils literal notranslate"><span class="pre">HFB</span></code>.</p></li>
+<li><p>Faults may seal or conduct. Give the cells near them their own K, or use <code class="docutils literal notranslate"><span class="pre">HFB</span></code> as
+in <a class="reference internal" href="#the-horizontal-flow-barrier">The horizontal flow barrier</a> above. <code class="docutils literal notranslate"><span class="pre">hydchr</span></code> is usually estimated from the
+fault-rock permeability (for example from shale gouge ratio relations) and the
+fault-zone thickness, often about 1/100 of the throw. See also the MODFLOW 6
+documentation of <code class="docutils literal notranslate"><span class="pre">HFB</span></code> and <code class="docutils literal notranslate"><span class="pre">NPF</span></code> (<a class="reference external" href="https://modflow6.readthedocs.io">https://modflow6.readthedocs.io</a>).</p></li>
 <li><p>Boundaries come from rivers, recharge and wells, not two fixed heads.</p></li>
 <li><p>Large models use layers whose tops and bottoms follow the contacts (per-cell
 <code class="docutils literal notranslate"><span class="pre">botm</span></code> in <code class="docutils literal notranslate"><span class="pre">DIS</span></code>, or <code class="docutils literal notranslate"><span class="pre">DISV</span></code>/<code class="docutils literal notranslate"><span class="pre">DISU</span></code>), not a fine regular grid.</p></li>
 </ul>
 </section>
+<section id="see-also">
+<h2>See also<a class="headerlink" href="#see-also" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="j10_export_to_moose.html#sphx-glr-tutorials-c-advanced-j10-export-to-moose-py"><span class="std std-ref">Exporting a Model to MOOSE</span></a>: the same idea for MOOSE.</p></li>
+<li><p><a class="reference internal" href="../../how_to/outputs/e05_export_formats.html#sphx-glr-how-to-outputs-e05-export-formats-py"><span class="std std-ref">Exporting to Other Software</span></a>: other file formats.</p></li>
+<li><p><a class="reference internal" href="../../how_to/outputs/d04_volumes_per_fault_block.html#sphx-glr-how-to-outputs-d04-volumes-per-fault-block-py"><span class="std std-ref">Volumes per Unit and Fault Block</span></a>: volumes on
+each side of a fault.</p></li>
+</ul>
+</section>
 <section id="exercises">
 <h2>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p>Give the cells next to the fault a K of 1e-4 m/d. How does the inflow change at 0 m
-throw?</p></li>
-<li><p>Set <code class="docutils literal notranslate"><span class="pre">k33</span></code> to a tenth of <code class="docutils literal notranslate"><span class="pre">k</span></code> in every unit. Which throw is affected most?</p></li>
+<li><p>Set the width of the fault rock to 10 m at the same K, so <code class="docutils literal notranslate"><span class="pre">hydchr</span></code> falls tenfold.
+How do the inflows at 0 and 50 m throw change?</p></li>
+<li><p>The anisotropic runs above cover throws 0 and 50 m. Run the whole sweep with
+<code class="docutils literal notranslate"><span class="pre">anisotropy=True</span></code>: which throw is affected most?</p></li>
 <li><p>Refine the grid to 2.5 m layers. Does the inflow at a throw of 30 m change?</p></li>
 </ul>
 </section>
@@ -1684,7 +2140,7 @@ differ, and the imported one is the code that ran.</p>
 </div>
 </div>
 <br />
-<br /><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 19.538 seconds)</p>
+<br /><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 23.639 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-tutorials-c-advanced-i09-meshes-to-modflow-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/fe0448c8dde384cc09834e6552d9f8cf/i09_meshes_to_modflow.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">i09_meshes_to_modflow.ipynb</span></code></a></p>
@@ -1716,15 +2172,15 @@ differ, and the imported one is the code that ran.</p>
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Data exchange with subsurface</p>
+        <p class="prev-next-title">Data Exchange with subsurface</p>
       </div>
     </a>
     <a class="right-next"
-       href="../../examples/index.html"
+       href="j10_export_to_moose.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Examples</p>
+        <p class="prev-next-title">Exporting a Model to MOOSE</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1756,9 +2212,16 @@ differ, and the imported one is the code that ran.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#heads-in-3d">Heads in 3D</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flow-across-the-fault">Flow across the fault</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-fault-offset-controls-the-flow">The fault offset controls the flow</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#properties-per-unit-horizontal-and-vertical-k">Properties per unit: horizontal and vertical K</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-fault-as-a-barrier-which-side-is-a-cell-on">The fault as a barrier: which side is a cell on?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-horizontal-flow-barrier">The horizontal flow barrier</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-pitfall-the-barrier-is-horizontal-only">A pitfall: the barrier is horizontal only</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#four-models-and-a-sweep">Four models and a sweep</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-the-results">Reading the results</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-tetrahedral-mesh-for-unstructured-simulators">A tetrahedral mesh for unstructured simulators</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choices-made-here">Choices made here</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#with-real-data">With real data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#see-also">See also</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#built-with">Built with</a></li>
 </ul>
@@ -1811,9 +2274,9 @@ differ, and the imported one is the code that ran.</p>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">

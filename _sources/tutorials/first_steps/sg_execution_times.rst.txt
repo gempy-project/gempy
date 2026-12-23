@@ -1,0 +1,79 @@
+
+:orphan:
+
+.. _sphx_glr_tutorials_first_steps_sg_execution_times:
+
+
+Computation times
+=================
+**00:47.627** total execution time for 15 files **from tutorials/first_steps**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_tutorials_first_steps_h08_coordinates_and_extent.py` (``h08_coordinates_and_extent.py``)
+     - 00:11.007
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_first_steps_k11_topography_from_dem.py` (``k11_topography_from_dem.py``)
+     - 00:10.523
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_first_steps_j10_numbers_out.py` (``j10_numbers_out.py``)
+     - 00:06.039
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_first_steps_f06_several_faults.py` (``f06_several_faults.py``)
+     - 00:03.077
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_first_steps_i09_looking_at_results.py` (``i09_looking_at_results.py``)
+     - 00:02.629
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_first_steps_n14_editing_a_model.py` (``n14_editing_a_model.py``)
+     - 00:02.498
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_first_steps_d04_how_groups_meet.py` (``d04_how_groups_meet.py``)
+     - 00:02.473
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_first_steps_l12_when_the_model_looks_wrong.py` (``l12_when_the_model_looks_wrong.py``)
+     - 00:02.303
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_first_steps_m13_interpolation_settings.py` (``m13_interpolation_settings.py``)
+     - 00:01.663
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_first_steps_a00_how_gempy_works.py` (``a00_how_gempy_works.py``)
+     - 00:01.420
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_first_steps_b02_points_and_orientations.py` (``b02_points_and_orientations.py``)
+     - 00:01.150
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_first_steps_c03_stacking_layers.py` (``c03_stacking_layers.py``)
+     - 00:01.061
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_first_steps_e05_adding_a_fault.py` (``e05_adding_a_fault.py``)
+     - 00:00.772
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_first_steps_g07_your_own_data.py` (``g07_your_own_data.py``)
+     - 00:00.770
+     - 0.0
+   * - :ref:`sphx_glr_tutorials_first_steps_a01_first_model.py` (``a01_first_model.py``)
+     - 00:00.242
+     - 0.0

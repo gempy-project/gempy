@@ -27,7 +27,7 @@ represent.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Simple model of horizontally stacked layers">
+    <div class="sphx-glr-thumbcontainer" tooltip="Two flat surfaces, one structural group.">
 
 .. only:: html
 
@@ -44,7 +44,7 @@ represent.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Simple model of an anticline">
+    <div class="sphx-glr-thumbcontainer" tooltip="An anticline built from surface points that arch over a crest.">
 
 .. only:: html
 
@@ -61,7 +61,7 @@ represent.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Modeling a recumbent fold">
+    <div class="sphx-glr-thumbcontainer" tooltip="A fold whose limbs close around a nose, built from many points and two orientations.">
 
 .. only:: html
 
@@ -78,7 +78,7 @@ represent.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Modeling of a pinchout: combining scalar fields">
+    <div class="sphx-glr-thumbcontainer" tooltip="Two surfaces that converge until the unit between them is thin.">
 
 .. only:: html
 
@@ -95,7 +95,7 @@ represent.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Modeling a fault">
+    <div class="sphx-glr-thumbcontainer" tooltip="A fault with a constant offset, defined as its own group.">
 
 .. only:: html
 
@@ -112,7 +112,7 @@ represent.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Modeling unconformities through the combination of scalar fields">
+    <div class="sphx-glr-thumbcontainer" tooltip="A flat surface that truncates an older anticline.">
 
 .. only:: html
 
@@ -129,7 +129,7 @@ represent.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Combining faults and unconformities">
+    <div class="sphx-glr-thumbcontainer" tooltip="A fold, an unconformity and a fault in one model.">
 
 .. only:: html
 
@@ -146,7 +146,7 @@ represent.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="A set of more complex examples">
+    <div class="sphx-glr-thumbcontainer" tooltip="Eight small models of common structures: discordance, anticline, syncline, faults, graben">
 
 .. only:: html
 
@@ -157,7 +157,7 @@ represent.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Set of more complex examples</div>
+      <div class="sphx-glr-thumbnail-title">More example geometries</div>
     </div>
 
 

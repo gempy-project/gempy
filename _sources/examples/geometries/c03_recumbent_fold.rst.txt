@@ -21,12 +21,11 @@
 Model 3 - Recumbent Fold
 =========================
 
-Modeling a recumbent fold
+A fold whose limbs close around a nose, built from many points and two orientations.
 
-This script demonstrates how to create a geological model of a recumbent fold using
-GemPy, a Python-based, open-source library for implicit geological modeling.
+The fold closes because two orientations point in opposite vertical directions on its limbs.
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-16
+.. GENERATED FROM PYTHON SOURCE LINES 9-15
 
 .. code-block:: Python
 
@@ -43,13 +42,28 @@ GemPy, a Python-based, open-source library for implicit geological modeling.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 17-20
+.. GENERATED FROM PYTHON SOURCE LINES 16-28
+
+What makes this geometry
+-------------------------
+The input is 105 surface points (55 on ``rock1``, 50 on ``rock2``) and 2 orientations. The points sit in
+the left 700 m of the model: ``rock1`` runs from the left edge to a fold nose at x = 700, z = 500, and
+``rock2`` forms a smaller nose inside it, up to x = 400. Both orientations are on ``rock1`` at x = 200, y
+= 500, one at z = 780 and one at z = 220. 185.73 has a negative cosine, so
+that gradient points down (the upper limb); 354.27 is close to 360, so its gradient points up (the lower
+limb); both lean slightly toward -x. That is what a closing fold needs. Both
+surfaces share one group, so these two orientations also constrain ``rock2``. 
+
+To try it, download ``model3_surface_points.csv``, move the five ``rock1`` points at x = 700 to x = 550
+and point ``path_to_data`` at your copy. The nose should shorten to about x = 550.
+
+.. GENERATED FROM PYTHON SOURCE LINES 30-33
 
 Generate the model
 -------------------
 Define the path to the input data
 
-.. GENERATED FROM PYTHON SOURCE LINES 20-35
+.. GENERATED FROM PYTHON SOURCE LINES 33-48
 
 .. code-block:: Python
 
@@ -82,11 +96,11 @@ Define the path to the input data
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 36-37
+.. GENERATED FROM PYTHON SOURCE LINES 49-50
 
-Map the geological series to surfaces, then compute the model.
+Map the surfaces to groups, then compute the model.
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-45
+.. GENERATED FROM PYTHON SOURCE LINES 50-58
 
 .. code-block:: Python
 
@@ -102,14 +116,6 @@ Map the geological series to surfaces, then compute the model.
 
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Chunking done: 29 chunks
-    Chunking done: 14 chunks
-    Chunking done: 6 chunks
-
 
 .. raw:: html
 
@@ -119,13 +125,13 @@ Map the geological series to surfaces, then compute the model.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 46-49
+.. GENERATED FROM PYTHON SOURCE LINES 59-62
 
 2D visualization
 -----------------
 Plot the initial input data in the y direction, without computed results
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-51
+.. GENERATED FROM PYTHON SOURCE LINES 62-64
 
 .. code-block:: Python
 
@@ -145,15 +151,15 @@ Plot the initial input data in the y direction, without computed results
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fda21ac10d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f35ce6bd0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 52-53
+.. GENERATED FROM PYTHON SOURCE LINES 65-66
 
 Plot the computed result in the y direction, with data
 
-.. GENERATED FROM PYTHON SOURCE LINES 53-55
+.. GENERATED FROM PYTHON SOURCE LINES 66-68
 
 .. code-block:: Python
 
@@ -173,17 +179,17 @@ Plot the computed result in the y direction, with data
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fda20425ed0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f33718450>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 56-59
+.. GENERATED FROM PYTHON SOURCE LINES 69-72
 
 3D visualization
 -----------------
 Display the computed model in 3D
 
-.. GENERATED FROM PYTHON SOURCE LINES 59-61
+.. GENERATED FROM PYTHON SOURCE LINES 72-74
 
 .. code-block:: Python
 
@@ -225,14 +231,14 @@ Display the computed model in 3D
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fda2066d390>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f36287af0>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 4.897 seconds)
+   **Total running time of the script:** (0 minutes 5.624 seconds)
 
 
 .. _sphx_glr_download_examples_geometries_c03_recumbent_fold.py:

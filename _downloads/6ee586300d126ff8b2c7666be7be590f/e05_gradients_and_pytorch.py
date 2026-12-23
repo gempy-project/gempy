@@ -1,16 +1,17 @@
 """
-Gradients with the PyTorch backend
+Gradients with the PyTorch Backend
 ==================================
 
 GemPy can compute a model with PyTorch and return the derivatives of any result with
 respect to the input data. This page computes the depth of a contact in a well. It finds
-the input points that control it, and moves one so the contact meets a logged depth.
+the input points that control it, moves one so the contact meets a logged depth, and
+ranks all inputs by how much of the depth uncertainty they cause.
 Gradients are the basis of model fitting, sensitivity studies and Bayesian inference.
 
 .. card:: Requirements
    :class-card: gp-requirements
 
-   :bdg-info:`beta` :bdg-secondary-line:`runs in about 4 s`
+   :bdg-info:`beta` :bdg-secondary-line:`runs in about 5 s`
    :bdg-secondary-line:`maintained in core GemPy`
 
    .. code-block:: bash
@@ -183,7 +184,7 @@ def set_z(k, z):
 configure(for_gradients=False)
 gp.compute_model(model, NUMPY)
 before = mesh_of('shale')
-sp_world = model.surface_points_copy.xyz     # input points in meters, T0..T7, B0..B5
+sp_world = model.surface_points_copy.xyz     # input points in metres, T0..T7, B0..B5
 
 # %%
 # The figure shows both contacts, the 14 input points and the well.
@@ -195,7 +196,7 @@ label_xyz = sp_world + np.where(is_top, 40., -40.)[:, None] * [0, 0, 1]
 
 
 def new_plotter(title):
-    """A 3D view with well W, axes in meters, a title and the page's camera."""
+    """A 3D view with well W, axes in metres, a title and the page's camera."""
     plotter = pv.Plotter(window_size=(900, 600))
     plotter.add_mesh(pv.Line(WELL[0], WELL[-1]).tube(radius=8), color='#2a9d8f',
                      label='well W')
@@ -318,7 +319,7 @@ pd.Series({
 # --------------------------
 # To differentiate, the surface point coordinates must be tensors with ``requires_grad``.
 # We build the engine input from the model and replace its coordinates by our own leaf
-# tensor in meters. The engine works in rescaled coordinates; the transform is a shift and
+# tensor in metres. The engine works in rescaled coordinates; the transform is a shift and
 # one scale.
 
 # %%
@@ -336,7 +337,7 @@ pd.Series({
 }, name='value').to_frame()
 
 # %%
-# ``run_engine`` computes the model from a tensor of points in meters and returns the
+# ``run_engine`` computes the model from a tensor of points in metres and returns the
 # field along the well and at each contact. Because ``sp_m`` is a leaf tensor with
 # ``requires_grad``, the result can be differentiated with respect to it.
 
@@ -423,7 +424,7 @@ _ = ax.legend(loc='lower right')
 # Sensitivity of the depth to every input point
 # ---------------------------------------------
 # One backward pass gives the derivative of the depth with respect to all 42 coordinates.
-# The scale is isotropic, so the derivatives are in meters per meter. A value of 0.5 means:
+# The scale is isotropic, so the derivatives are in metres per metre. A value of 0.5 means:
 # raise the point 1 m, the contact at W rises 0.5 m.
 
 # %%
@@ -630,6 +631,296 @@ plotter.add_legend(bcolor='w', face='rectangle', size=(.25, .18), loc='lower rig
 plotter.show()
 
 # %%
+# Which input matters most
+# ------------------------
+# A gradient says how much the depth moves per unit change of an input. It does not say
+# which input to improve first: a point may be very influential and also well known. The
+# first-order estimate multiplies each gradient by how wrong that input may be, and
+# squares the product. For independent inputs the variance of the depth is
+# the sum of these squares, and each term is that input's share. The section needs the
+# PyTorch backend, so it comes before the engine is restored.
+#
+# The descent moved the point of T6 in the model's table. First we put it back and run
+# the gradient set-up again.
+
+# %%
+set_z(k, old_z)
+configure(for_gradients=True)
+gp.compute_model(model, TORCH32)
+phi_0, values_0 = well_field()
+well_depth = float(crossing_z(phi_0, values_0[0]).detach())
+print(f'top of sandstone at W, original inputs: {well_depth:.2f} m')
+
+# %%
+# The orientations are inputs too. The model has one per element, both pointing straight
+# up. ``run_engine_all`` is ``run_engine`` with a second leaf tensor ``g``, the
+# orientation vectors as the engine holds them. As with the points, the result can be
+# differentiated with respect to both tensors.
+
+# %%
+G0 = torch.tensor(model.orientations_copy_transformed.grads, dtype=torch.float32)
+
+
+def run_engine_all(sp_m, g):
+    """Like run_engine, with the orientation vectors g (one row per orientation)."""
+    engine_input = interpolation_input_from_structural_frame(model)
+    engine_input.surface_points.sp_coords = (sp_m + SHIFT) * SCALE
+    engine_input.orientations.dip_gradients = g
+    solution = gempy_engine.compute_model(
+        interpolation_input=engine_input,
+        options=model.interpolation_options,
+        data_descriptor=model.input_data_descriptor,
+    )
+    return well_field(solution)
+
+
+# %%
+# We differentiate the depth at W with respect to the points and the orientations in one
+# call, and check that the point gradients are the ones found before.
+
+# %%
+sp_m = SP_M.clone().requires_grad_(True)
+g = G0.clone().requires_grad_(True)
+phi, contact_values = run_engine_all(sp_m, g)
+depth = crossing_z(phi, contact_values[0])
+d_sp, d_g = (t.cpu().numpy() for t in torch.autograd.grad(depth, [sp_m, g]))
+pd.Series({
+    'orientation vectors': G0.cpu().numpy().round(3).tolist(),
+    'point gradients equal the earlier ones': np.allclose(d_sp, sensitivity, atol=1e-3),
+}, name='value').to_frame()
+
+# %%
+# ``d_g`` holds the derivative of the depth with respect to the three components of
+# each orientation vector. Both vectors are vertical, so tilting a pole by an angle
+# theta (degrees) changes its horizontal components ``(G_x, G_y)`` by
+# ``theta * pi / 180`` in the direction of the tilt, and the largest change of depth per
+# degree is ``pi / 180`` times the length of ``(d depth / d G_x, d depth / d G_y)``. The
+# derivative with respect to ``G_z`` is a change of the vector's length, not of its
+# direction; a tilt of a unit vector leaves it unchanged to first order, so we ignore it.
+
+# %%
+per_degree = np.pi / 180. * np.linalg.norm(d_g[:, :2], axis=1)
+pd.DataFrame({
+    'd depth / d G_x': d_g[:, 0], 'd depth / d G_y': d_g[:, 1],
+    'd depth / d G_z': d_g[:, 2], 'depth change per degree of tilt (m)': per_degree,
+}, index=['shale (top)', 'sandstone (base)']).round(3)
+
+# %%
+# This holds for vertical orientations only; the page does not check other dips.
+#
+# Uncertainty of each input
+# -------------------------
+# The standard deviations below are assumptions, not measurements. Points on the top (T)
+# are assumed well located; points on the base (B) were picked from a seismic-like
+# image and are assumed poor. All errors are independent and normal. A tilt acts in a
+# random direction.
+
+# %%
+SIGMA = dict(
+    top_xy_m=5., top_z_m=2., base_xy_m=25., base_z_m=15., tilt_deg=5.,
+)
+pd.Series(SIGMA, name='assumed standard deviation').to_frame()
+
+# %%
+# For a point, the contribution is
+# ``sqrt((d/dx * sigma_xy)**2 + (d/dy * sigma_xy)**2 + (d/dz * sigma_z)**2)``; for an
+# orientation, the change per degree times ``tilt_deg / sqrt(2)``. A tilt of ``tilt_deg``
+# in a random direction puts, on average, only ``tilt_deg / sqrt(2)`` along the direction
+# the depth is most sensitive to; the other half of the variance goes into the direction
+# it does not respond to. The table ranks the 16 inputs by their share of the variance
+# of the depth.
+
+# %%
+def point_rows(sigma):
+    """One row per surface point: gradient, assumed sigma and contribution."""
+    rows = []
+    for i, label in enumerate(LABELS):
+        kind = 'top' if label.startswith('T') else 'base'
+        s_xy, s_z = sigma[f'{kind}_xy_m'], sigma[f'{kind}_z_m']
+        contribution = np.sqrt(((d_sp[i, :2] * s_xy) ** 2).sum() + (
+            d_sp[i, 2] * s_z) ** 2)
+        rows.append((label, f'{kind} point', np.linalg.norm(d_sp[i]), 'm per m',
+                     f'{s_xy:g} m xy, {s_z:g} m z', contribution))
+    return rows
+
+
+# %%
+# The two orientations get rows of the same form, with the change per degree of tilt as
+# their gradient.
+
+# %%
+def orientation_rows(sigma):
+    """One row per orientation."""
+    rows = []
+    for name, change in zip(('orientation shale', 'orientation sandstone'), per_degree):
+        rows.append((name, 'orientation', change, 'm per degree',
+                     f'{sigma["tilt_deg"]:g} deg',
+                     change * sigma['tilt_deg'] / np.sqrt(2)))
+    return rows
+
+
+# %%
+# Together they make the ranking. The variances of independent inputs add, so the root
+# of the sum of squares is the standard deviation of the depth.
+
+# %%
+def ranking(sigma):
+    """Inputs ranked by the first-order variance of the depth at W they contribute."""
+    columns = ['input', 'type', 'gradient', 'unit', 'sigma', 'contribution (m)']
+    table = pd.DataFrame(point_rows(sigma) + orientation_rows(sigma),
+                         columns=columns).set_index('input')
+    variance = table['contribution (m)'] ** 2
+    table['share'] = variance / variance.sum()
+    return table.sort_values('share', ascending=False)
+
+
+ranked = ranking(SIGMA)
+linear_std = float(np.sqrt((ranked['contribution (m)'] ** 2).sum()))
+print(f'linearised standard deviation of the depth at W: {linear_std:.2f} m')
+ranked.round(3)
+
+# %%
+# The shares of the variance, by input and by type of input.
+
+# %%
+colors = {'top point': '#9aa5b1', 'base point': '#e9c46a', 'orientation': '#d1495b'}
+fig, ax = plt.subplots()
+plot = ranked.iloc[::-1]
+ax.barh(plot.index, plot['share'] * 100, color=[colors[t] for t in plot['type']])
+ax.set(xlabel='share of the variance of the depth at W (%)', ylabel='input',
+       title=f'Which input matters most (linearised std {linear_std:.1f} m)')
+handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in colors.values()]
+_ = ax.legend(handles, colors, loc='lower right')
+
+# %%
+by_type = ranked.groupby('type')['share'].sum().mul(100).round(1)
+points = ranked[ranked['unit'] == 'm per m']
+print(f'point with the largest gradient: {points["gradient"].idxmax()}; '
+      f'point with the largest contribution: {points.index[0]}',
+      f'share by type of input (%): {by_type.to_dict()}',
+      sep='\n')
+
+# %%
+# The largest gradient is not always the largest contributor, because a contribution is
+# the gradient times the uncertainty. Among the points, T6 has the largest gradient
+# (0.54 m per m), but B3 contributes more (2.2 m against 1.3 m): its gradient is four
+# times smaller and its sigma is several times larger. B3, the tilt of the shale
+# orientation and B1 come out about equal, at roughly 29 %, 28 % and 25 % of the
+# variance, and together they cause about 80 % of it. By type, the base points carry
+# about 55 %, the orientations 31 % and the top points 14 %. In this model, the inputs to
+# re-measure first are these three. The numbers hold for the sigmas assumed above, not
+# for the data of a real project.
+
+# %%
+# Check with a Monte Carlo run
+# ----------------------------
+# The first-order estimate is linear. To check it, we draw 200 realisations of all inputs
+# from the same distributions, compute each with numpy in float64 on the well grid, and
+# read the depth. Points move with ``gp.modify_surface_points``; the orientations are
+# set through their pole-vector components ``G_x``, ``G_y``, ``G_z`` in each element's
+# table (the helper ``set_orientation`` below). A tilt ``t`` in direction ``a`` gives the unit vector
+# ``(sin t cos a, sin t sin a, cos t)``.
+# :ref:`sphx_glr_how_to_questions_f06_monte_carlo_uncertainty.py` shows the same
+# method on a whole model.
+
+# %%
+rng = np.random.default_rng(7)
+is_top_pt = np.arange(len(LABELS)) < len(TOP_XY)
+sigma_xy = np.where(is_top_pt, SIGMA['top_xy_m'], SIGMA['base_xy_m'])
+sigma_z = np.where(is_top_pt, SIGMA['top_z_m'], SIGMA['base_z_m'])
+# shale and sandstone; the third element, the basement, has no orientation
+elements = model.structural_frame.structural_elements[:2]
+
+
+def set_orientation(element, tilt_deg, azimuth):
+    """Set the orientation vector of an element to a tilt from vertical (degrees)."""
+    t = np.radians(tilt_deg)
+    for component, value in (('G_x', np.sin(t) * np.cos(azimuth)),
+                             ('G_y', np.sin(t) * np.sin(azimuth)), ('G_z', np.cos(t))):
+        element.orientations.data[component][0] = value
+
+
+# %%
+# One realisation moves every point and tilts both orientations.
+
+# %%
+def draw_inputs():
+    """Write one random draw of all inputs into the model."""
+    gp.modify_surface_points(
+        model,
+        X=sp_world[:, 0] + rng.normal(0, 1, len(LABELS)) * sigma_xy,
+        Y=sp_world[:, 1] + rng.normal(0, 1, len(LABELS)) * sigma_xy,
+        Z=sp_world[:, 2] + rng.normal(0, 1, len(LABELS)) * sigma_z,
+    )
+    for element_ in elements:
+        set_orientation(element_, rng.normal(0, SIGMA['tilt_deg']),
+                        rng.uniform(0, 2 * np.pi))
+
+
+# %%
+# Each of the 200 draws is computed and its depth at W is read. Afterwards the model
+# gets its original inputs back.
+
+# %%
+mc_depth = []
+for _ in range(200):
+    draw_inputs()
+    gp.compute_model(model, NUMPY)
+    phi_r, values_r = well_field()
+    mc_depth.append(crossing_z(phi_r, values_r[0]))
+mc_depth = np.array(mc_depth)
+
+# the inputs go back to their original values
+gp.modify_surface_points(model, X=sp_world[:, 0], Y=sp_world[:, 1], Z=sp_world[:, 2])
+for element_ in elements:
+    set_orientation(element_, 0., 0.)
+
+# %%
+pd.Series({
+    'linearised std (m)': round(linear_std, 2),
+    'Monte Carlo std (m)': round(float(mc_depth.std(ddof=1)), 2),
+    'Monte Carlo mean minus original depth (m)': round(float(
+        mc_depth.mean() - well_depth), 2),
+    'realisations': len(mc_depth),
+}, name='depth at W').to_frame()
+
+# %%
+# The histogram of the 200 depths with the normal curve of the linear estimate.
+
+# %%
+fig, ax = plt.subplots()
+ax.hist(mc_depth, bins=20, density=True, color='#9aa5b1', edgecolor='k',
+        label='Monte Carlo (float64)')
+x = np.linspace(mc_depth.min(), mc_depth.max(), 200)
+ax.plot(x, np.exp(-.5 * ((x - well_depth) / linear_std) ** 2)
+        / (linear_std * np.sqrt(2 * np.pi)), color='#d1495b', lw=2,
+        label='linear estimate (float32 gradients)')
+ax.axvline(well_depth, color='k', ls='--', label='original depth')
+ax.set(xlabel='top of sandstone at W (m)', ylabel='density (1/m)',
+       title='Depth at W under input uncertainty')
+_ = ax.legend(loc='upper left')
+
+# %%
+# The linear estimate and the Monte Carlo run give 4.1 m and 4.2 m, which agree within
+# the sampling error of about 5 % that 200 realisations leave in the Monte Carlo standard
+# deviation. The Monte Carlo mean depth differs from the original depth by a small
+# fraction of the 4 m spread, so the response is close to linear. Both halves use the same error model, a tilt of 5 degrees in a random
+# direction. The gradients are float32 and taken at the original inputs, and the Monte
+# Carlo run is float64, so no exact agreement is claimed. The ranking is what matters here.
+#
+# The linear estimate fails when the sigmas are large against the wavelength of the fold,
+# because the gradients change over the range of the inputs, or when a contact lies near
+# the end of the well: if a perturbed contact leaves the 0 to -600 m well, no crossing
+# is found and ``crossing_z`` raises an ``IndexError``. Larger sigmas make this more likely.
+#
+# Gravity is different. With the PyTorch backend the gradients of ``sol.gravity`` exist
+# with respect to the densities only: the voxel ids pass through a rounding that
+# blocks the gradient, and ``torch.autograd.grad(..., allow_unused=True)`` returns
+# ``None`` for the surface points. The sensitivity of the gravity to geometry needs forward
+# runs of perturbed geometries; :ref:`sphx_glr_how_to_questions_d04_gravity_profile.py`
+# compares two interpretations this way.
+
+# %%
 # Leaving GemPy as we found it
 # ----------------------------
 # The PyTorch backend changes global state: the engine backend, the torch grad mode and
@@ -658,10 +949,17 @@ pd.Series({
 # * The contact depth comes from linear interpolation of the field between 2 m samples.
 # * PyTorch in float32 for gradients; numpy in float64 for figures and checks.
 # * Gradient descent moves one point in z, with learning rate 1 for 6 steps.
+# * Assumed standard deviations for the ranking: top points 5 m in x and y and 2 m in z;
+#   base points 25 m in x and y and 15 m in z; both orientations 5 degrees of tilt. They
+#   are invented for the example. The Monte Carlo check draws 200 realisations with a
+#   fixed seed.
 
 # %%
 # With real data
 # --------------
+# * The sigmas come from the data: a measurement error of a compass, the positional error of
+#   a pick on a map or section. Correlated errors, such as one wrong velocity model
+#   shifting every pick, break the independence assumed in the ranking.
 # * Many wells and many points call for an optimizer such as ``torch.optim.Adam`` and a
 #   misfit summed over wells. Move several points, or orientations, together.
 # * A good fit to a few wells is not a unique model. Bayesian inference gives the spread
@@ -670,12 +968,17 @@ pd.Series({
 # * In this engine version PyTorch can fail on a faulted model that already holds a
 #   solution, in the warm start of the solver. This page's model has no faults.
 # * Gradients are local. Large moves change which points matter; recompute them.
+#
+# For the same kind of uncertainty by sampling instead of gradients, see
+# :ref:`sphx_glr_how_to_questions_g07_fault_crossing_probability.py`.
 
 # %%
 # Exercises
 # ---------
 # * Move the two most sensitive points together. Does the descent need fewer steps?
 # * Differentiate the thickness of the sandstone at W. Which base points matter?
+# * Make the B points as precise as the T points. Which input leads now?
+# * Multiply all sigmas by 4. Does the Monte Carlo std still follow the linear estimate?
 
 # %%
 # Built with

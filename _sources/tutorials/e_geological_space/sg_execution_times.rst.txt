@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:31.368** total execution time for 3 files **from tutorials/e_geological_space**:
+**00:31.767** total execution time for 3 files **from tutorials/e_geological_space**:
 
 .. container::
 
@@ -33,11 +33,11 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_tutorials_e_geological_space_c03_embeddings_and_tetrahedra.py` (``c03_embeddings_and_tetrahedra.py``)
-     - 00:20.152
+     - 00:20.258
      - 0.0
    * - :ref:`sphx_glr_tutorials_e_geological_space_a01_geological_metric.py` (``a01_geological_metric.py``)
-     - 00:06.400
+     - 00:06.449
      - 0.0
    * - :ref:`sphx_glr_tutorials_e_geological_space_b02_local_anisotropy_maps.py` (``b02_local_anisotropy_maps.py``)
-     - 00:04.816
+     - 00:05.061
      - 0.0

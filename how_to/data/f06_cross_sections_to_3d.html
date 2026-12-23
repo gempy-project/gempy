@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Digitised Cross-Sections to 3D Points &#8212; GemPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../_static/styles/theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/gempy.css?v=241c9195" />
+  
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=bbd35c604f57c52de8e4"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4">
+
+    <script src="../../_static/documentation_options.js?v=a1254998"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'how_to/data/f06_cross_sections_to_3d';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/gempy.js?v=f15e78af"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Boreholes to a Model with pandas" href="g07_boreholes_with_pandas.html" />
+    <link rel="prev" title="Check Your Data Before You Compute" href="e05_check_data_before_computing.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.2.0a1.dev11+g9c0f4e665.d20261026" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../_static/gempy.png" class="logo__image only-light" alt="GemPy - Home"/>
+    <img src="../../_static/gempy_dark.png" class="logo__image only-dark pst-js-only" alt="GemPy - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../start_here.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Getting your data in</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="a01_field_map.html">From a Field Map: Contacts and Strike/Dip</a></li>
+<li class="toctree-l2"><a class="reference internal" href="b02_gis_layers_to_gempy.html">From GIS Layers to GemPy: A Geological Map, Field Measurements and a DEM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c03_map_contacts_on_a_dem.html">Map Contacts on a Real DEM: The Turner Syncline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="d04_compass_readings.html">Compass Readings to Orientations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="e05_check_data_before_computing.html">Check Your Data Before You Compute</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Digitised Cross-Sections to 3D Points</a></li>
+<li class="toctree-l2"><a class="reference internal" href="g07_boreholes_with_pandas.html">Boreholes to a Model with pandas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="h08_formation_tops.html">Formation Tops from Wells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="i09_deviated_drillholes.html">Deviated Drillholes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j10_horizons_from_other_software.html">Horizons from Other Software</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../structures/index.html">Modelling geological structures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../structures/a01_folds.html">Folds: From an Outcrop to an Overturned Limb</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/b02_units_that_stop.html">Units That Stop: Pinch-Outs, Channels, Lenses and Empty Space</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/c03_intrusions.html">Intrusions and Top Surfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/d04_dykes_sills_veins.html">Dykes, Sills and Veins: Thin Bodies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/e05_salt_diapirs.html">Salt Domes and Diapirs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/f06_unconformities.html">Several Unconformities in One Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/g07_fault_throw.html">Fault Throw</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/h08_fault_networks.html">Fault Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/i09_thrusts.html">Thrusts and Repeated Stratigraphy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/j10_units_that_change_thickness.html">Units That Change Thickness</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../questions/index.html">Testing a model and asking it questions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../questions/a01_model_vs_geological_map.html">Check the Model Against the Geological Map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/b02_cross_validation_boreholes.html">Cross-Validation with Boreholes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/c03_new_borehole_update.html">A New Borehole Arrives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/d04_gravity_profile.html">Testing an Interpretation Against a Gravity Profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/e05_plan_a_deviated_well.html">Plan a Well: Predicted Log and Depth to the Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/f06_monte_carlo_uncertainty.html">Uncertainty by Monte Carlo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/g07_fault_crossing_probability.html">Will the Well Cross the Fault?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/h08_tunnel_alignment.html">Ground Conditions Along a Tunnel Alignment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../questions/i09_co2_closure_and_spill_point.html">CO2 Storage Screening: Closure and Spill Point</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../outputs/index.html">Maps, figures and hand-off</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/a01_report_figures.html">Report-Quality Figures: Section and Map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/b02_structure_contour_maps.html">Structure-Contour, Depth and Isopach Maps as GeoTIFF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/c03_depth_slices_and_fences.html">Depth Slices and Fence Diagrams</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/d04_volumes_per_fault_block.html">Volumes per Unit and Fault Block</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/e05_export_formats.html">Exporting to Other Software</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outputs/f06_thermal_properties.html">Thermal Properties per Unit and Export to a Heat-Flow Simulator</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">How-to guides</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Getting your data in</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Digitised Cross-Sections to 3D Points</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-how-to-data-f06-cross-sections-to-3d-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="digitised-cross-sections-to-3d-points">
+<span id="sphx-glr-how-to-data-f06-cross-sections-to-3d-py"></span><h1>Digitised Cross-Sections to 3D Points<a class="headerlink" href="#digitised-cross-sections-to-3d-points" title="Link to this heading">#</a></h1>
+<p>Placing lines digitised on 2D sections along their map traces, and checking what a model built from them knows</p>
+<p>Interpreted cross-sections, from a scanned report, a published paper or a seismic line, are drawings
+in a plane: distance along the line on one axis, elevation on the other. GemPy needs
+points with x, y and z. This page converts a digitised table into 3D points using the
+map trace of each section (a straight one and one with a kink), recovers a true dip
+where two sections cross, builds a model from the result, and plots it back along the
+same sections. It ends with a measurement of how well a model built from two sections
+predicts a horizon away from them. The data are synthetic, so the true answer is known.</p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm gp-requirements docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Requirements</div>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-success sd-bg-text-success">stable</span>
+<span class="sd-sphinx-override sd-badge sd-outline-secondary sd-text-secondary">runs in about 25 s</span>
+<span class="sd-sphinx-override sd-badge sd-outline-secondary sd-text-secondary">maintained in core GemPy</span></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>gempy<span class="w"> </span>gempy_viewer<span class="w"> </span>shapely<span class="w"> </span>pandas<span class="w"> </span>scipy<span class="w"> </span>matplotlib
+</pre></div>
+</div>
+<p class="sd-card-text"><strong>Beyond core GemPy:</strong> <code class="docutils literal notranslate"><span class="pre">shapely</span></code> (positions along a trace), <code class="docutils literal notranslate"><span class="pre">pandas</span></code> (tables),
+<code class="docutils literal notranslate"><span class="pre">scipy</span></code> (hull and interpolation for the accuracy check), <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>
+(figures), <code class="docutils literal notranslate"><span class="pre">gempy_viewer</span></code> (section plots)</p>
+</div>
+</div>
+<div class="tip admonition">
+<p class="admonition-title">Before this page</p>
+<p><a class="reference internal" href="../../tutorials/b_fundamentals/b02_cross_section.html#sphx-glr-tutorials-b-fundamentals-b02-cross-section-py"><span class="std std-ref">Building a Model from Scratch</span></a> shows sections of a
+computed model. <a class="reference internal" href="a01_field_map.html#sphx-glr-how-to-data-a01-field-map-py"><span class="std std-ref">From a Field Map: Contacts and Strike/Dip</span></a> converts map
+data in the same way, and <a class="reference internal" href="d04_compass_readings.html#sphx-glr-how-to-data-d04-compass-readings-py"><span class="std std-ref">Compass Readings to Orientations</span></a>
+covers dip and azimuth conventions. Terms are collected in <a class="reference internal" href="../../guides/glossary.html"><span class="doc">Glossary</span></a>.</p>
+</div>
+<section id="the-digitised-sections">
+<h2>The digitised sections<a class="headerlink" href="#the-digitised-sections" title="Link to this heading">#</a></h2>
+<p>The area is 4000 m by 4000 m, in local projected coordinates in metres (x east, y
+north). Two sections were interpreted across it. Section A is a straight line.
+Section B has a kink: it runs south-east, then bends towards the east. Each section
+shows two horizons, <em>H1</em> and <em>H2</em>, and the topographic profile.</p>
+<p>The cell after the imports makes the two input tables. It is hidden on the rendered page because
+in your project the tables come from the digitising software. Digitisers and QGIS
+can export this kind of table, with the trace of each section drawn on the map as
+well. <strong>The data are synthetic</strong>: the horizons are a known formula, so that the model
+can be compared with the truth at the end. Digitising noise is added: 5 m in
+elevation and 10 m in distance. The tables are written to a temporary folder and
+read back, as you would read your own files; nothing is written to the source tree.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">gempy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gp</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">gempy_viewer</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gpv</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">shapely</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">shapely</span><span class="nn">.</span><span class="nn">geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">LineString</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">CONFIG</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">GemPyEngineConfig</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">backend</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy_engine-config sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.AvailableBackends.html#gempy.core.data.AvailableBackends" title="gempy_engine.config.AvailableBackends"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">AvailableBackends</span><span class="o">.</span><span class="n">numpy</span></a><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">float64</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">use_gpu</span><span class="o">=</span><span class="kc">False</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">EXTENT</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4000</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4000</span><span class="p">,</span> <span class="o">-</span><span class="mi">1200</span><span class="p">,</span> <span class="mi">1000</span><span class="p">]</span>  <span class="c1"># xmin, xmax, ymin, ymax, zmin, zmax in metres</span><span class="w">
+</span><span class="c1"># small input files go here</span><span class="w">
+</span><span class="n">OUT</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">gempy_sections_</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="w">
+</span></pre></div></div>
+</section>
+<section id="reading-the-tables">
+<h2>Reading the tables<a class="headerlink" href="#reading-the-tables" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">section_traces.csv</span></code> holds the map trace of each section: its vertices in order,
+with x and y. <code class="docutils literal notranslate"><span class="pre">digitised.csv</span></code> holds the lines: a section, a horizon, a distance
+along the section in metres and an elevation in metres.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">trace_table</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">section_traces.csv</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">digitised</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">digitised.csv</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Digitised rows per horizon: </span><span class="si">{</span><span class="n">digitised</span><span class="p">[</span><span class="s1">'</span><span class="s1">horizon</span><span class="s1">'</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">digitised</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Digitised rows per horizon: {'H1': 162, 'H2': 162, 'ground': 162}
+</pre></div>
+</div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>section</th>
+      <th>horizon</th>
+      <th>distance_m</th>
+      <th>elevation_m</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>A</td>
+      <td>H1</td>
+      <td>6.1</td>
+      <td>-27.8</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>A</td>
+      <td>H1</td>
+      <td>38.0</td>
+      <td>-35.2</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>A</td>
+      <td>H1</td>
+      <td>96.8</td>
+      <td>-34.4</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>A</td>
+      <td>H1</td>
+      <td>149.9</td>
+      <td>-35.5</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The <code class="docutils literal notranslate"><span class="pre">ground</span></code> rows are the topographic profile, which the digitiser traced because
+it is also a line on the drawing. The ground is not a geological boundary: it is
+where the model is cut off, and as a horizon it would force a surface that follows
+the topography. The rows are dropped.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">digitised</span> <span class="o">=</span> <span class="n">digitised</span><span class="p">[</span><span class="n">digitised</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">horizon</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">&quot;</span><span class="s2">ground</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Horizons kept: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">digitised</span><span class="p">[</span><span class="s1">'</span><span class="s1">horizon</span><span class="s1">'</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Horizons kept: ['H1', 'H2']
+</pre></div>
+</div>
+</section>
+<section id="from-distance-to-a-position-on-the-map">
+<h2>From distance to a position on the map<a class="headerlink" href="#from-distance-to-a-position-on-the-map" title="Link to this heading">#</a></h2>
+<p>Each trace becomes a <code class="docutils literal notranslate"><span class="pre">shapely.LineString</span></code>. <code class="docutils literal notranslate"><span class="pre">shapely.line_interpolate_point</span></code> returns
+the point at a given distance along the line, and it follows the line through its
+kinks, so a section drawn with several segments needs no special treatment. Before
+using the distances, check that none is longer than the trace: a longer distance means
+a trace drawn in the wrong place or distances in the wrong unit.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">traces</span> <span class="o">=</span> <span class="p">{</span><span class="w">
+</span>    <span class="n">name</span><span class="p">:</span> <span class="n">LineString</span><span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">vertex</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">[</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">trace_table</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">section</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">traces</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">longest</span> <span class="o">=</span> <span class="n">digitised</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">digitised</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">section</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">name</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">distance_m</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Section </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: trace </span><span class="si">{</span><span class="n">line</span><span class="o">.</span><span class="n">length</span><span class="si">:</span><span class="s2">7.1f</span><span class="si">}</span><span class="s2"> m, largest digitised distance </span><span class="s2">&quot;</span><span class="w">
+</span>          <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">longest</span><span class="si">:</span><span class="s2">7.1f</span><span class="si">}</span><span class="s2"> m, fits: </span><span class="si">{</span><span class="n">longest</span><span class="w"> </span><span class="o">&lt;</span><span class="o">=</span><span class="w"> </span><span class="n">line</span><span class="o">.</span><span class="n">length</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Section A: trace  4220.2 m, largest digitised distance  4219.5 m, fits: True
+Section B: trace  3821.3 m, largest digitised distance  3820.1 m, fits: True
+</pre></div>
+</div>
+<p>The function below adds the map position of each row. The elevation read off the
+axis is the true elevation of the horizon, so it is used as z as it is.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">place_on_traces</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">traces</span><span class="p">,</span> <span class="n">distance_column</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">distance_m</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Add x and y columns: the map position of each row on the trace of its section.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">table</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="n">table</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">table</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">traces</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">rows</span> <span class="o">=</span> <span class="n">table</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">section</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">name</span><span class="w">
+</span>        <span class="n">distances</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="n">distance_column</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>        <span class="n">points</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">line_interpolate_point</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">distances</span><span class="p">)</span><span class="w">
+</span>        <span class="n">table</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">get_coordinates</span><span class="p">(</span><span class="n">points</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">table</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="n">digitised</span> <span class="o">=</span> <span class="n">place_on_traces</span><span class="p">(</span><span class="n">digitised</span><span class="p">,</span> <span class="n">traces</span><span class="p">)</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;</span><span class="s2">elevation_m</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="n">digitised</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>section</th>
+      <th>horizon</th>
+      <th>distance_m</th>
+      <th>z</th>
+      <th>x</th>
+      <th>y</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>A</td>
+      <td>H1</td>
+      <td>6.1</td>
+      <td>-27.8</td>
+      <td>304.914</td>
+      <td>503.614</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>A</td>
+      <td>H1</td>
+      <td>38.0</td>
+      <td>-35.2</td>
+      <td>330.615</td>
+      <td>522.511</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>A</td>
+      <td>H1</td>
+      <td>96.8</td>
+      <td>-34.4</td>
+      <td>377.987</td>
+      <td>557.343</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>A</td>
+      <td>H1</td>
+      <td>149.9</td>
+      <td>-35.5</td>
+      <td>420.767</td>
+      <td>588.799</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p><strong>Distance origin and direction.</strong> A section drawn from A’ to A has its distance
+counted from the right-hand end, and placing the distances on the trace as drawn
+puts every point at the mirror position. Two equal ways to correct it: reverse the
+trace with <code class="docutils literal notranslate"><span class="pre">line.reverse()</span></code>, or turn the distances into <code class="docutils literal notranslate"><span class="pre">length</span> <span class="pre">-</span> <span class="pre">distance</span></code>. As
+an example, take the points of section A as if they had been digitised from A’ to A.
+The next cell checks that the two corrections agree, and shows how far the points move
+between the corrected and the uncorrected placement.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">line</span> <span class="o">=</span> <span class="n">traces</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">A</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span><span class="n">distances</span> <span class="o">=</span> <span class="n">digitised</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">digitised</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">section</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;</span><span class="s2">A</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">distance_m</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">uncorrected</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">get_coordinates</span><span class="p">(</span><span class="n">shapely</span><span class="o">.</span><span class="n">line_interpolate_point</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">distances</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">by_reversing</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">get_coordinates</span><span class="p">(</span><span class="n">shapely</span><span class="o">.</span><span class="n">line_interpolate_point</span><span class="p">(</span><span class="w">
+</span>    <span class="n">line</span><span class="o">.</span><span class="n">reverse</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">distances</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">by_subtracting</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">get_coordinates</span><span class="p">(</span><span class="w">
+</span>    <span class="n">shapely</span><span class="o">.</span><span class="n">line_interpolate_point</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">length</span> <span class="o">-</span> <span class="n">distances</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">reverse() and length - distance agree: </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">by_reversing</span><span class="p">,</span><span class="w"> </span><span class="n">by_subtracting</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Mean displacement of the uncorrected placement: </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">uncorrected</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">by_reversing</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="p">)</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> m </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">(section length </span><span class="si">{</span><span class="n">line</span><span class="o">.</span><span class="n">length</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> m)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>reverse() and length - distance agree: True
+Mean displacement of the uncorrected placement: 2126 m (section length 4220 m)
+</pre></div>
+</div>
+<p>The points move by up to the whole length of the section (zero only at its middle),
+with no warning from GemPy. Compare the section with the map at known
+points, such as a river crossing or a well, before trusting the direction.</p>
+<p>The map of the traces and the placed points:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">horizon_colors</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">H1</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">#e5a03c</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">H2</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="s2">#a1c349</span><span class="s2">&quot;</span><span class="p">}</span><span class="w">
+</span><span class="n">crossing</span> <span class="o">=</span> <span class="n">traces</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">A</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="n">traces</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">B</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">traces</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">coords</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">-</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">0.55</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">12</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="p">,</span> <span class="n">textcoords</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">offset points</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">'</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="p">,</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="p">,</span> <span class="n">textcoords</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">offset points</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">horizon</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">horizon_colors</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">sel</span> <span class="o">=</span> <span class="n">digitised</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">horizon</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">horizon</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">digitised</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">sel</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">digitised</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">sel</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">o</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">k</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">mfc</span><span class="o">=</span><span class="n">color</span><span class="p">,</span><span class="w">
+</span>            <span class="n">ms</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">mew</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">horizon</span><span class="si">}</span><span class="s2"> points</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">crossing</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">k*</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">crossing of A and B</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">traces</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">B</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">kD</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">kink of B</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_f06_cross_sections_to_3d_001.png" srcset="../../_images/sphx_glr_f06_cross_sections_to_3d_001.png" alt="Section traces and digitised points on the map" class = "sphx-glr-single-img"/><p>Both horizons share their map positions, as they come from the same trace, and sit
+at different elevations. The crossing of the two traces is the one place where two
+vertical drawings give two different views of one location.</p>
+</section>
+<section id="vertical-exaggeration">
+<h2>Vertical exaggeration<a class="headerlink" href="#vertical-exaggeration" title="Link to this heading">#</a></h2>
+<p>Section B is drawn at a vertical exaggeration (VE) of 2: one metre of elevation takes
+twice the paper length of one metre of distance. Reading elevations against the axis
+ticks removes the exaggeration, so the digitised table above is correct as it is.
+Dips measured on the drawing with a protractor are different: they are steeper than
+the true apparent dips, with</p>
+<div class="math notranslate nohighlight">
+\[\tan(\delta_\mathrm{paper}) = \mathrm{VE}\,\tan(\delta_\mathrm{true})\]</div>
+<p>Two paper dips are written on the drawing of section B. The conversion back, and a
+check against the dip of the digitised points over the same distances:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">notes</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">section_notes.csv</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">notes</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>section</th>
+      <th>note</th>
+      <th>value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>B</td>
+      <td>drawn at VE 2</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>B</td>
+      <td>paper dip of H1, d = 600 to 1000 m</td>
+      <td>25</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>B</td>
+      <td>paper dip of H1, d = 2150 to 2550 m</td>
+      <td>26</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The fitted slopes use two 400 m windows of H1, one for each paper dip, in the
+order of the notes.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">ve</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">notes</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">value</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">paper</span> <span class="o">=</span> <span class="n">notes</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">value</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="w">
+</span><span class="n">converted</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">tan</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">paper</span><span class="p">)</span><span class="p">)</span> <span class="o">/</span> <span class="n">ve</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">h1_b</span> <span class="o">=</span> <span class="n">digitised</span><span class="p">[</span><span class="p">(</span><span class="n">digitised</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">section</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;</span><span class="s2">B</span><span class="s2">&quot;</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">digitised</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">horizon</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;</span><span class="s2">H1</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="n">slopes</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span><span class="k">for</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="ow">in</span> <span class="p">(</span><span class="p">(</span><span class="mi">600</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">2150</span><span class="p">,</span> <span class="mi">2550</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">window</span> <span class="o">=</span> <span class="n">h1_b</span><span class="p">[</span><span class="n">h1_b</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">distance_m</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span>    <span class="n">slopes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">polyfit</span><span class="p">(</span><span class="n">window</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">distance_m</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">window</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">from_points</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">slopes</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">{</span><span class="s2">&quot;</span><span class="s2">paper dip (deg)</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">paper</span><span class="p">,</span><span class="w">
+</span>              <span class="s2">&quot;</span><span class="s2">true apparent dip (deg)</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">converted</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>              <span class="s2">&quot;</span><span class="s2">apparent dip from points (deg)</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">from_points</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span>             <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">600 to 1000 m</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">2150 to 2550 m</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>paper dip (deg)</th>
+      <th>true apparent dip (deg)</th>
+      <th>apparent dip from points (deg)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>600 to 1000 m</th>
+      <td>25.0</td>
+      <td>13.1</td>
+      <td>12.5</td>
+    </tr>
+    <tr>
+      <th>2150 to 2550 m</th>
+      <td>26.0</td>
+      <td>13.7</td>
+      <td>12.1</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The two agree to within about 2 degrees, the rounding of the protractor reading plus the
+digitising noise in the fitted slope.
+The paper dip is not an input to the model. It matters when you use a dip written on
+a drawing in place of a measurement. Divide the <em>tangent</em> of the paper dip by the
+exaggeration, not the angle: a 60 degree paper dip at VE 2 is 41 degrees, not 30.</p>
+</section>
+<section id="an-apparent-dip-is-not-a-true-dip">
+<h2>An apparent dip is not a true dip<a class="headerlink" href="#an-apparent-dip-is-not-a-true-dip" title="Link to this heading">#</a></h2>
+<p>A section shows the dip of a surface along the section line only. If the line makes an
+angle <span class="math notranslate nohighlight">\(\theta\)</span> with the dip direction of the surface, then</p>
+<div class="math notranslate nohighlight">
+\[\tan(\delta_\mathrm{apparent}) = \tan(\delta_\mathrm{true})\,\cos\theta\]</div>
+<p>A section along the dip direction shows the true dip, and one along the strike shows a
+flat line. One section alone fixes one component of the dip and leaves the other
+open. Two sections that cross give two directions in the same plane, and the true
+dip follows from their cross product.</p>
+<p>For each section, fit a straight line to H1 within 200 m on each side of the
+crossing, and take the slope. On section B the crossing is only 224 m past the kink,
+so the fit stops at the kink: fitting across a kink mixes two different apparent
+dips, because each segment has its own angle with the dip direction.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">h1</span> <span class="o">=</span> <span class="n">digitised</span><span class="p">[</span><span class="n">digitised</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">horizon</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;</span><span class="s2">H1</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span><span class="n">kink_distance</span> <span class="o">=</span> <span class="n">LineString</span><span class="p">(</span><span class="n">traces</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">B</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">length</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">apparent_slope</span><span class="p">(</span><span class="n">section</span><span class="p">,</span> <span class="n">centre</span><span class="p">,</span> <span class="n">lo</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">hi</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Slope dz/d of H1 on one section, fitted to the points between lo and hi.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">pts</span> <span class="o">=</span> <span class="n">h1</span><span class="p">[</span><span class="n">h1</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">section</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">section</span><span class="p">]</span><span class="w">
+</span>    <span class="n">lo</span> <span class="o">=</span> <span class="n">centre</span> <span class="o">-</span> <span class="mi">200</span> <span class="k">if</span> <span class="n">lo</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">lo</span><span class="w">
+</span>    <span class="n">hi</span> <span class="o">=</span> <span class="n">centre</span> <span class="o">+</span> <span class="mi">200</span> <span class="k">if</span> <span class="n">hi</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">hi</span><span class="w">
+</span>    <span class="n">window</span> <span class="o">=</span> <span class="n">pts</span><span class="p">[</span><span class="n">pts</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">distance_m</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span>    <span class="n">slope</span><span class="p">,</span> <span class="n">intercept</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">polyfit</span><span class="p">(</span><span class="n">window</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">distance_m</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">window</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">slope</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">polyval</span><span class="p">(</span><span class="p">[</span><span class="n">slope</span><span class="p">,</span> <span class="n">intercept</span><span class="p">]</span><span class="p">,</span> <span class="n">centre</span><span class="p">)</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">window</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>The cross product needs two directions lying in the surface. Each is the horizontal
+direction of a trace at that place, with the fitted slope as its vertical part.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">direction_at</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">distance</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Unit horizontal direction (east, north) of a trace at a distance.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">get_coordinates</span><span class="p">(</span><span class="n">shapely</span><span class="o">.</span><span class="n">line_interpolate_point</span><span class="p">(</span><span class="w">
+</span>        <span class="n">line</span><span class="p">,</span> <span class="p">[</span><span class="n">distance</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">distance</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">dip_from_two_sections</span><span class="p">(</span><span class="n">u1</span><span class="p">,</span> <span class="n">slope1</span><span class="p">,</span> <span class="n">u2</span><span class="p">,</span> <span class="n">slope2</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;True dip direction and dip (degrees) from two directions in one plane.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">v1</span><span class="p">,</span> <span class="n">v2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">u1</span><span class="p">,</span> <span class="n">slope1</span><span class="p">]</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">u2</span><span class="p">,</span> <span class="n">slope2</span><span class="p">]</span><span class="w">
+</span>    <span class="n">normal</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">v1</span><span class="p">,</span> <span class="n">v2</span><span class="p">)</span><span class="w">
+</span>    <span class="c1"># make the normal point up</span><span class="w">
+</span>    <span class="n">normal</span> <span class="o">*</span><span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">normal</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">normal</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">normal</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="p">)</span> <span class="o">%</span> <span class="mi">360</span><span class="p">,</span><span class="w">
+</span>            <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">normal</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">normal</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="p">,</span> <span class="n">normal</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>The fits at the crossing give the apparent dip on each section, and the side of the
+section it falls toward:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">d_a</span> <span class="o">=</span> <span class="n">traces</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">A</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">project</span><span class="p">(</span><span class="n">crossing</span><span class="p">)</span><span class="w">
+</span><span class="n">d_b</span> <span class="o">=</span> <span class="n">traces</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">B</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">project</span><span class="p">(</span><span class="n">crossing</span><span class="p">)</span><span class="w">
+</span><span class="n">slope_a</span><span class="p">,</span> <span class="n">z_a</span><span class="p">,</span> <span class="n">n_a</span> <span class="o">=</span> <span class="n">apparent_slope</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">A</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">d_a</span><span class="p">)</span><span class="w">
+</span><span class="n">slope_b</span><span class="p">,</span> <span class="n">z_b</span><span class="p">,</span> <span class="n">n_b</span> <span class="o">=</span> <span class="n">apparent_slope</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">B</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">d_b</span><span class="p">,</span> <span class="n">lo</span><span class="o">=</span><span class="n">kink_distance</span> <span class="o">+</span> <span class="mi">30</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Crossing at x, y = </span><span class="si">{</span><span class="n">crossing</span><span class="o">.</span><span class="n">x</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">crossing</span><span class="o">.</span><span class="n">y</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> m</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">apparent</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="n">slope_a</span><span class="p">,</span> <span class="n">slope_b</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">{</span><span class="s2">&quot;</span><span class="s2">distance along section (m)</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">d_a</span><span class="p">)</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">d_b</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>              <span class="s2">&quot;</span><span class="s2">apparent dip (deg)</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">apparent</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>              <span class="s2">&quot;</span><span class="s2">toward</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">end</span><span class="s2">&quot;</span> <span class="k">if</span> <span class="n">m</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">&quot;</span><span class="s2">start</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="p">(</span><span class="n">slope_a</span><span class="p">,</span> <span class="n">slope_b</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>              <span class="s2">&quot;</span><span class="s2">points</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">n_a</span><span class="p">,</span> <span class="n">n_b</span><span class="p">]</span><span class="p">}</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">section A</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">section B</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Crossing at x, y = 2197, 1895 m
+</pre></div>
+</div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>distance along section (m)</th>
+      <th>apparent dip (deg)</th>
+      <th>toward</th>
+      <th>points</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>section A</th>
+      <td>2355</td>
+      <td>1.1</td>
+      <td>start</td>
+      <td>7</td>
+    </tr>
+    <tr>
+      <th>section B</th>
+      <td>2345</td>
+      <td>12.1</td>
+      <td>end</td>
+      <td>7</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>Neither of these is the dip of the horizon. Combining the two gives it:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">az_true</span><span class="p">,</span> <span class="n">dip_true</span> <span class="o">=</span> <span class="n">dip_from_two_sections</span><span class="p">(</span><span class="w">
+</span>    <span class="n">direction_at</span><span class="p">(</span><span class="n">traces</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">A</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">d_a</span><span class="p">)</span><span class="p">,</span> <span class="n">slope_a</span><span class="p">,</span> <span class="n">direction_at</span><span class="p">(</span><span class="n">traces</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">B</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">d_b</span><span class="p">)</span><span class="p">,</span> <span class="n">slope_b</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">True dip direction / dip at the crossing: </span><span class="si">{</span><span class="n">az_true</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> / </span><span class="si">{</span><span class="n">dip_true</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> deg</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>True dip direction / dip at the crossing: 148 / 13.9 deg
+</pre></div>
+</div>
+<p>The synthetic horizon has a known gradient, so the result can be compared with the
+truth at the same point. It is not exactly the 150 / 15 of the plane alone, because of
+the undulation. The undulation mainly turns the dip direction (by about 7 degrees at this point); the dip hardly changes.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">true_h1</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;The synthetic H1 again, as a function, to score the results.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">s</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="mi">2000</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="mi">150</span><span class="p">)</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="n">y</span> <span class="o">-</span> <span class="mi">2000</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="mi">150</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">t</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="mi">2000</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="n">y</span> <span class="o">-</span> <span class="mi">2000</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="mi">100</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">tan</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span><span class="p">)</span> <span class="o">*</span> <span class="n">s</span> <span class="o">+</span> <span class="mi">60</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">t</span> <span class="o">/</span> <span class="mi">3000</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">true_dip</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">e</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Dip direction and dip (degrees) of the synthetic H1, by finite differences.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">fx</span> <span class="o">=</span> <span class="p">(</span><span class="n">true_h1</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">e</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="o">-</span> <span class="n">true_h1</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">e</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">e</span><span class="p">)</span><span class="w">
+</span>    <span class="n">fy</span> <span class="o">=</span> <span class="p">(</span><span class="n">true_h1</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="n">e</span><span class="p">)</span> <span class="o">-</span> <span class="n">true_h1</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">-</span> <span class="n">e</span><span class="p">)</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">e</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="o">-</span><span class="n">fx</span><span class="p">,</span> <span class="o">-</span><span class="n">fy</span><span class="p">)</span><span class="p">)</span> <span class="o">%</span> <span class="mi">360</span><span class="p">,</span><span class="w">
+</span>            <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">fx</span><span class="p">,</span> <span class="n">fy</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>At the crossing, the dip recovered from the two sections and the dip of the truth
+are:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">az_ref</span><span class="p">,</span> <span class="n">dip_ref</span> <span class="o">=</span> <span class="n">true_dip</span><span class="p">(</span><span class="n">crossing</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">crossing</span><span class="o">.</span><span class="n">y</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">{</span><span class="s2">&quot;</span><span class="s2">dip direction (deg)</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">az_true</span><span class="p">,</span> <span class="n">az_ref</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>              <span class="s2">&quot;</span><span class="s2">dip (deg)</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">dip_true</span><span class="p">,</span> <span class="n">dip_ref</span><span class="p">]</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span>             <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">from the two sections</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">truth</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>dip direction (deg)</th>
+      <th>dip (deg)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>from the two sections</th>
+      <td>148.064</td>
+      <td>13.942</td>
+    </tr>
+    <tr>
+      <th>truth</th>
+      <td>143.449</td>
+      <td>15.094</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>Section A runs close to the strike of the surface, so it shows only a small apparent
+dip (and tilts the other way than B). Taken alone, it would suggest an almost flat
+horizon. This is the reason a section on its own cannot give an orientation to the
+model.</p>
+<p><strong>The kink.</strong> The two segments of B could in principle give a second true dip at the
+kink, from the same cross product. The directions of the two segments differ by only
+about 17 degrees, so the cross product amplifies the noise of the two fits. The
+next cell tries it:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">slope_b1</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">apparent_slope</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">B</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">kink_distance</span> <span class="o">-</span> <span class="mi">200</span><span class="p">,</span> <span class="n">lo</span><span class="o">=</span><span class="n">kink_distance</span> <span class="o">-</span> <span class="mi">400</span><span class="p">,</span><span class="w">
+</span>                                <span class="n">hi</span><span class="o">=</span><span class="n">kink_distance</span> <span class="o">-</span> <span class="mi">30</span><span class="p">)</span><span class="w">
+</span><span class="n">slope_b2</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">apparent_slope</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">B</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">kink_distance</span> <span class="o">+</span> <span class="mi">200</span><span class="p">,</span> <span class="n">lo</span><span class="o">=</span><span class="n">kink_distance</span> <span class="o">+</span> <span class="mi">30</span><span class="p">,</span><span class="w">
+</span>                                <span class="n">hi</span><span class="o">=</span><span class="n">kink_distance</span> <span class="o">+</span> <span class="mi">400</span><span class="p">)</span><span class="w">
+</span><span class="n">kink_xy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">traces</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">B</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">az_kink</span><span class="p">,</span> <span class="n">dip_kink</span> <span class="o">=</span> <span class="n">dip_from_two_sections</span><span class="p">(</span><span class="w">
+</span>    <span class="n">direction_at</span><span class="p">(</span><span class="n">traces</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">B</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">kink_distance</span> <span class="o">-</span> <span class="mi">200</span><span class="p">)</span><span class="p">,</span> <span class="n">slope_b1</span><span class="p">,</span><span class="w">
+</span>    <span class="n">direction_at</span><span class="p">(</span><span class="n">traces</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">B</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">kink_distance</span> <span class="o">+</span> <span class="mi">200</span><span class="p">)</span><span class="p">,</span> <span class="n">slope_b2</span><span class="p">)</span><span class="w">
+</span><span class="n">az_k_ref</span><span class="p">,</span> <span class="n">dip_k_ref</span> <span class="o">=</span> <span class="n">true_dip</span><span class="p">(</span><span class="o">*</span><span class="n">kink_xy</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Apparent dips on the two segments: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan</span><span class="p">(</span><span class="o">-</span><span class="n">slope_b1</span><span class="p">)</span><span class="p">)</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> and </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan</span><span class="p">(</span><span class="o">-</span><span class="n">slope_b2</span><span class="p">)</span><span class="p">)</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> deg (they differ: each segment has </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">its own angle with the dip direction)</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Dip direction / dip from B alone at the kink: </span><span class="si">{</span><span class="n">az_kink</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> / </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">dip_kink</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> deg; truth </span><span class="si">{</span><span class="n">az_k_ref</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> / </span><span class="si">{</span><span class="n">dip_k_ref</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> deg</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Apparent dips on the two segments: 13.5 and 12.1 deg (they differ: each segment has its own angle with the dip direction)
+Dip direction / dip from B alone at the kink: 147 / 13.8 deg; truth 150 / 15.0 deg
+</pre></div>
+</div>
+<p>The estimate from this run may be close to the truth, but one noise draw says little.
+The next cell repeats the two segment fits and the cross product for 200 other noise
+draws of the same size as the digitising noise of section B (5 m in elevation, 10 m in
+distance, the same as the synthetic table was made with).</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">kink_dip_for_noise</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Dip direction and dip at the kink, from section B picked with new noise.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span><span class="w">
+</span>    <span class="n">d_true</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">traces</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">B</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">length</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">)</span><span class="w">
+</span>    <span class="n">xy</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">get_coordinates</span><span class="p">(</span><span class="n">shapely</span><span class="o">.</span><span class="n">line_interpolate_point</span><span class="p">(</span><span class="n">traces</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">B</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">d_true</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">z</span> <span class="o">=</span> <span class="n">true_h1</span><span class="p">(</span><span class="n">xy</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">xy</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="p">)</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">d_true</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">d_true</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">d_true</span><span class="p">)</span><span class="p">)</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">traces</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">B</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">length</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">def</span><span class="w"> </span><span class="nf">slope_between</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">keep</span> <span class="o">=</span> <span class="p">(</span><span class="n">d</span> <span class="o">&gt;</span><span class="o">=</span> <span class="n">lo</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">d</span> <span class="o">&lt;</span><span class="o">=</span> <span class="n">hi</span><span class="p">)</span><span class="w">
+</span>        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">polyfit</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span><span class="p">,</span> <span class="n">z</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">dip_from_two_sections</span><span class="p">(</span><span class="w">
+</span>        <span class="n">direction_at</span><span class="p">(</span><span class="n">traces</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">B</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">kink_distance</span> <span class="o">-</span> <span class="mi">200</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="n">slope_between</span><span class="p">(</span><span class="n">kink_distance</span> <span class="o">-</span> <span class="mi">400</span><span class="p">,</span> <span class="n">kink_distance</span> <span class="o">-</span> <span class="mi">30</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="n">direction_at</span><span class="p">(</span><span class="n">traces</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">B</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">kink_distance</span> <span class="o">+</span> <span class="mi">200</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="n">slope_between</span><span class="p">(</span><span class="n">kink_distance</span> <span class="o">+</span> <span class="mi">30</span><span class="p">,</span> <span class="n">kink_distance</span> <span class="o">+</span> <span class="mi">400</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>The range between the 5th and 95th percentile of the 200 results shows how much the
+estimate depends on the noise:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">draws</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="n">kink_dip_for_noise</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span> <span class="k">for</span> <span class="n">seed</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">200</span><span class="p">)</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">spread</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">draws</span><span class="p">,</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">95</span><span class="p">]</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">,</span><span class="w">
+</span>                      <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">5 </span><span class="s2">%</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">median</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">95 </span><span class="s2">%</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                      <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">dip direction (deg)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">dip (deg)</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">spread</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">truth</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">az_k_ref</span><span class="p">,</span> <span class="n">dip_k_ref</span><span class="p">]</span><span class="w">
+</span><span class="n">spread</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>5 %</th>
+      <th>median</th>
+      <th>95 %</th>
+      <th>truth</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>dip direction (deg)</th>
+      <td>104.2</td>
+      <td>134.5</td>
+      <td>161.9</td>
+      <td>150.0</td>
+    </tr>
+    <tr>
+      <th>dip (deg)</th>
+      <td>13.2</td>
+      <td>14.7</td>
+      <td>17.8</td>
+      <td>15.0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<br />
+<br /><p>The spread is wide and the median is off the truth, so the page does not trust the
+kink on its own. The model below places a second orientation at the kink with the dip
+of the crossing, at the elevation of H1 read from section B. This assumes the dip
+varies little over the roughly 220 m between the two places. That is not exact: the
+truth differs by a few degrees in dip direction between them (shown above for the
+crossing and the kink), and on real data it has to be a geological judgement.</p>
+</section>
+<section id="the-model">
+<h2>The model<a class="headerlink" href="#the-model" title="Link to this heading">#</a></h2>
+<p>Both horizons go into one <code class="docutils literal notranslate"><span class="pre">ERODE</span></code> group: one scalar field, the conformable
+stratigraphy of the field map page. The points are thinned to one every 100 m on
+each section (the digitised table has one every 50 m), which is plenty for a smooth
+horizon and keeps the interpolation light. The extent is the 4000 m square, from
+-1200 m to 1000 m in elevation. The next cell checks that both horizons stay within it
+in the region of the truth formula.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">gx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">*</span><span class="n">EXTENT</span><span class="p">[</span><span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="p">,</span> <span class="mi">401</span><span class="p">)</span><span class="w">
+</span><span class="n">zz</span> <span class="o">=</span> <span class="n">true_h1</span><span class="p">(</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">gx</span><span class="p">,</span> <span class="n">gx</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">True H1 over the extent: </span><span class="si">{</span><span class="n">zz</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="p">)</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">zz</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> m; </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">H2: </span><span class="si">{</span><span class="n">zz</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">250</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">zz</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">250</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> m; </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">model z range </span><span class="si">{</span><span class="n">EXTENT</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">EXTENT</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="si">}</span><span class="s2"> m</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>True H1 over the extent: -630 to 834 m; H2: -880 to 584 m; model z range -1200 to 1000 m
+</pre></div>
+</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">ordered</span> <span class="o">=</span> <span class="n">digitised</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">section</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">horizon</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">distance_m</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="c1"># every 2nd row</span><span class="w">
+</span><span class="n">thinned</span> <span class="o">=</span> <span class="n">ordered</span><span class="p">[</span><span class="n">ordered</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">section</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">horizon</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">cumcount</span><span class="p">(</span><span class="p">)</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Surface points: </span><span class="si">{</span><span class="n">thinned</span><span class="p">[</span><span class="s1">'</span><span class="s1">horizon</span><span class="s1">'</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Surface points: {'H1': 82, 'H2': 82}
+</pre></div>
+</div>
+<p>Each horizon becomes one structural element, filled with its thinned points. The
+orientation tables start empty, as the two orientations are added afterwards.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">elements</span> <span class="o">=</span> <span class="p">[</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralElement.html#gempy.core.data.StructuralElement" title="gempy.core.data.StructuralElement"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">StructuralElement</span></a><span class="p">(</span><span class="w">
+</span>        <span class="n">name</span><span class="o">=</span><span class="n">horizon</span><span class="p">,</span><span class="w">
+</span>        <span class="n">color</span><span class="o">=</span><span class="n">horizon_colors</span><span class="p">[</span><span class="n">horizon</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>        <span class="n">surface_points</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-method reference internal" href="../../Modeling%20Classes/gempy.core.data.SurfacePointsTable.html#gempy.core.data.SurfacePointsTable.from_arrays" title="gempy.core.data.SurfacePointsTable.from_arrays"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">SurfacePointsTable</span><span class="o">.</span><span class="n">from_arrays</span></a><span class="p">(</span><span class="w">
+</span>            <span class="n">x</span><span class="o">=</span><span class="n">pts</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">pts</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="n">pts</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>            <span class="n">names</span><span class="o">=</span><span class="n">horizon</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="n">orientations</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">OrientationsTable</span><span class="o">.</span><span class="n">initialize_empty</span><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">horizon</span><span class="p">,</span> <span class="n">pts</span> <span class="ow">in</span> <span class="n">thinned</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">horizon</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="p">]</span><span class="w">
+</span></pre></div></div>
+<p>The elements go into the <code class="docutils literal notranslate"><span class="pre">ERODE</span></code> group, and the model is created on that frame.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame" title="gempy.core.data.StructuralFrame"><span class="n">frame</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame" title="gempy.core.data.StructuralFrame"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">StructuralFrame</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">structural_groups</span><span class="o">=</span><span class="p">[</span><span class="w">
+</span>        <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralGroup.html#gempy.core.data.StructuralGroup" title="gempy.core.data.StructuralGroup"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">StructuralGroup</span></a><span class="p">(</span><span class="w">
+</span>            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Horizons</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">elements</span><span class="o">=</span><span class="n">elements</span><span class="p">,</span><span class="w">
+</span>            <span class="n">structural_relation</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy_engine-core-data-stack_relation_type sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StackRelationType.html#gempy.core.data.StackRelationType" title="gempy_engine.core.data.stack_relation_type.StackRelationType"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">StackRelationType</span><span class="o">.</span><span class="n">ERODE</span></a><span class="p">)</span><span class="w">
+</span>    <span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">color_gen</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-color_generator sphx-glr-backref-type-py-class reference internal" href="../../Helper%20Classes/gempy.core.data.ColorsGenerator.html#gempy.core.data.ColorsGenerator" title="gempy.core.color_generator.ColorsGenerator"><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">ColorsGenerator</span></a><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.create_geomodel.html#gempy.create_geomodel" title="gempy.create_geomodel"><span class="n">gp</span><span class="o">.</span><span class="n">create_geomodel</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">project_name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">two_sections</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">EXTENT</span><span class="p">,</span> <span class="n">refinement</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">structural_frame</span><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame" title="gempy.core.data.StructuralFrame"><span class="n">frame</span></a><span class="w">
+</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>A horizon element in GemPy holds the points of the surface at the base of the unit
+of the same name: the orange unit above H1, and the green unit between H1 and H2.</p>
+<p>The two orientations go on H1. The first is the true dip at the crossing, with z
+from the two fits. The second is the same dip at the kink, with z from the fit to
+section B on the segment before it.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">z_kink</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">polyval</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">polyfit</span><span class="p">(</span><span class="w">
+</span>    <span class="n">h1</span><span class="p">[</span><span class="p">(</span><span class="n">h1</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">section</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;</span><span class="s2">B</span><span class="s2">&quot;</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">h1</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">distance_m</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="w">
+</span>        <span class="n">kink_distance</span> <span class="o">-</span> <span class="mi">400</span><span class="p">,</span> <span class="n">kink_distance</span><span class="p">)</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">distance_m</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">h1</span><span class="p">[</span><span class="p">(</span><span class="n">h1</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">section</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;</span><span class="s2">B</span><span class="s2">&quot;</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">h1</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">distance_m</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="w">
+</span>        <span class="n">kink_distance</span> <span class="o">-</span> <span class="mi">400</span><span class="p">,</span> <span class="n">kink_distance</span><span class="p">)</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">kink_distance</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.add_orientations.html#gempy.add_orientations" title="gempy.add_orientations"><span class="n">gp</span><span class="o">.</span><span class="n">add_orientations</span></a><span class="p">(</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="o">=</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">x</span><span class="o">=</span><span class="p">[</span><span class="n">crossing</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">kink_xy</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">y</span><span class="o">=</span><span class="p">[</span><span class="n">crossing</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">kink_xy</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">z</span><span class="o">=</span><span class="p">[</span><span class="p">(</span><span class="n">z_a</span> <span class="o">+</span> <span class="n">z_b</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">z_kink</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">elements_names</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">H1</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">H1</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">orientation</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="p">[</span><span class="n">az_true</span><span class="p">,</span> <span class="n">dip_true</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="n">az_true</span><span class="p">,</span> <span class="n">dip_true</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]</span><span class="p">]</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+
+        <table>
+          <tr><td>Structural Groups:</td><td>
+    <table style="border-left:1.2px solid black;>
+      <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
+      <tr><td>Name:</td><td>Horizons</td></tr>
+      <tr><td>Structural Relation:</td><td>StackRelationType.ERODE</td></tr>
+      <tr><td>Elements:</td><td>
+    <table width="50%" style="border-left:15px solid #e5a03c;">
+      <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+      <tr><td>Name:</td><td>H1</td></tr>
+    </table>
+        <br>
+    <table width="50%" style="border-left:15px solid #a1c349;">
+      <tr><th colspan="2"><b>StructuralElement:</b></th></tr>
+      <tr><td>Name:</td><td>H2</td></tr>
+    </table>
+        </td></tr>
+    </table>
+        </td></tr>
+          <tr><td>Fault Relations:</td><td><table style="border-collapse: collapse; table-layout: fixed;"><th></th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Horizons</th><tr><th>Horizons</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td></tr></table></td></tr>
+          <tr><td></td><td>
+        <table>
+          <tr>
+            <td><div style="display: inline-block; background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></div> True</td>
+            <td><div style="display: inline-block; background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></div> False</td>
+          </tr>
+        </table>
+        </td></tr>
+        </table>
+
+</div>
+<br />
+<br /></section>
+<section id="sections-to-compare-with">
+<h2>Sections to compare with<a class="headerlink" href="#sections-to-compare-with" title="Link to this heading">#</a></h2>
+<p>To look at the model along the sections it was built from, add a <em>section grid</em> before
+computing. A custom section is a straight line, so the kinked B becomes two sections,
+B1 and B2. Each is given as a start, an end and a resolution (cells along the
+section, cells in depth). The section grid has to exist before <code class="docutils literal notranslate"><span class="pre">compute_model</span></code>,
+otherwise the model must be computed again.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">sections</span> <span class="o">=</span> <span class="p">{</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">A</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">traces</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">A</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">traces</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">A</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">]</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">B1</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">traces</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">B</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">traces</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">B</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">]</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">B2</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">traces</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">B</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">,</span> <span class="n">traces</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">B</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">]</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.set_section_grid.html#gempy.set_section_grid" title="gempy.set_section_grid"><span class="n">gp</span><span class="o">.</span><span class="n">set_section_grid</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.Grid.html#gempy.core.data.Grid" title="gempy.core.data.Grid"><span class="n">geo_model</span><span class="o">.</span><span class="n">grid</span></a><span class="p">,</span> <span class="n">sections</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy sphx-glr-backref-type-py-function reference internal" href="../../GemPy%20API/gempy.compute_model.html#gempy.compute_model" title="gempy.compute_model"><span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Helper%20Classes/gempy.core.data.GemPyEngineConfig.html#gempy.core.data.GemPyEngineConfig" title="gempy.core.data.GemPyEngineConfig"><span class="n">CONFIG</span></a><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<b>Solutions:</b> 5 Octree Levels, 2 DualContouringMeshes
+</div>
+<br />
+<br /><p>The model along the sections, with the digitised points drawn over it. A custom
+section is plotted with its own distance as the x axis, from 0 at its start to its
+length at its end, so the data of B2 are drawn at their distance minus the length of
+B1. The viewer’s own data display is switched off (<code class="docutils literal notranslate"><span class="pre">show_data=False</span></code>) because it
+projects the data onto custom sections incorrectly; it also removes the legend, so one is
+drawn by hand. The x axis is in metres along the section; the viewer labels its ticks
+with the map x, y coordinates of those points, which is why the axis reads “X,Y”.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">p2d</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy_viewer sphx-glr-backref-type-py-function reference internal" href="../../Plot/gempy_viewer.plot_2d.html#gempy_viewer.plot_2d" title="gempy_viewer.plot_2d"><span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span></a><span class="p">(</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.GeoModel.html#gempy.core.data.GeoModel" title="gempy.core.data.GeoModel"><span class="n">geo_model</span></a><span class="p">,</span> <span class="n">section_names</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">A</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">B1</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">B2</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">show_data</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="w">
+</span>                  <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span><span class="n">windows</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">A</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">A</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">B1</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">B</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">B2</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">B</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">kink_distance</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="p">(</span><span class="n">section</span><span class="p">,</span> <span class="n">origin</span><span class="p">)</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">p2d</span><span class="o">.</span><span class="n">axes</span><span class="p">,</span> <span class="n">windows</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">length</span> <span class="o">=</span> <span class="n">LineString</span><span class="p">(</span><span class="n">sections</span><span class="p">[</span><span class="n">label</span><span class="p">]</span><span class="p">[</span><span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">length</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">horizon</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">horizon_colors</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">pts</span> <span class="o">=</span> <span class="n">thinned</span><span class="p">[</span><span class="p">(</span><span class="n">thinned</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">section</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">section</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">thinned</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">horizon</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">horizon</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span>        <span class="n">d</span> <span class="o">=</span> <span class="n">pts</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">distance_m</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">-</span> <span class="n">origin</span><span class="w">
+</span>        <span class="n">keep</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">length</span><span class="p">)</span><span class="w">
+</span>        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span><span class="p">,</span> <span class="n">pts</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">o</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">k</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">mfc</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">mew</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="w">
+</span>                <span class="n">zorder</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Section </span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_f06_cross_sections_to_3d_002.png" srcset="../../_images/sphx_glr_f06_cross_sections_to_3d_002.png" alt="Section A, Section B1, Section B2" class = "sphx-glr-single-img"/><p>The modelled boundaries follow the digitised points on all three sections, which
+they should, as those points are the data. The check that matters is elsewhere, as the
+next part shows.</p>
+</section>
+<section id="how-good-is-a-model-from-two-sections">
+<h2>How good is a model from two sections?<a class="headerlink" href="#how-good-is-a-model-from-two-sections" title="Link to this heading">#</a></h2>
+<p>Agreement with the data it was built from says nothing about the rest of the
+volume. Here the truth is known, so the surface can be compared everywhere. The cell
+below reads the vertices of the H1 surface, interpolates them onto a 50 m grid, and
+subtracts the true elevation. Only cells where the model has an H1 surface are counted
+(the first line of output gives their share).</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="nn">.</span><span class="nn">interpolate</span><span class="w"> </span><span class="kn">import</span> <span class="n">griddata</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="nn">.</span><span class="nn">spatial</span><span class="w"> </span><span class="kn">import</span> <span class="n">Delaunay</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralElement.html#gempy.core.data.StructuralElement" title="gempy.core.data.StructuralElement"><span class="n">h1_element</span></a> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-property reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralFrame.html#gempy.core.data.StructuralFrame.structural_elements" title="gempy.core.data.StructuralFrame.structural_elements"><span class="n">geo_model</span><span class="o">.</span><span class="n">structural_frame</span><span class="o">.</span><span class="n">structural_elements</span></a><span class="w">
+</span>                  <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;</span><span class="s2">H1</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">vertices</span> <span class="o">=</span> <a class="sphx-glr-backref-module-gempy-core-data sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../Modeling%20Classes/gempy.core.data.StructuralElement.html#gempy.core.data.StructuralElement" title="gempy.core.data.StructuralElement"><span class="n">h1_element</span></a><span class="o">.</span><span class="n">vertices</span><span class="w">
+</span><span class="n">gx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4001</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">)</span><span class="w">
+</span><span class="n">GX</span><span class="p">,</span> <span class="n">GY</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">gx</span><span class="p">,</span> <span class="n">gx</span><span class="p">,</span> <span class="n">indexing</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">ij</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">modelled</span> <span class="o">=</span> <span class="n">griddata</span><span class="p">(</span><span class="n">vertices</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="p">,</span> <span class="n">vertices</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="p">,</span> <span class="p">(</span><span class="n">GX</span><span class="p">,</span> <span class="n">GY</span><span class="p">)</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">linear</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">difference</span> <span class="o">=</span> <span class="n">modelled</span> <span class="o">-</span> <span class="n">true_h1</span><span class="p">(</span><span class="n">GX</span><span class="p">,</span> <span class="n">GY</span><span class="p">)</span><span class="w">
+</span><span class="n">valid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">difference</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>The error is summarised over the whole map, and separately inside and outside the
+convex hull of the digitised points, which separates interpolation from
+extrapolation.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">data_xy</span> <span class="o">=</span> <span class="n">digitised</span><span class="p">[</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">inside</span> <span class="o">=</span> <span class="n">Delaunay</span><span class="p">(</span><span class="n">data_xy</span><span class="p">)</span><span class="o">.</span><span class="n">find_simplex</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">c_</span><span class="p">[</span><span class="n">GX</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">GY</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="p">)</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="w">
+</span>    <span class="n">GX</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">&gt;</span><span class="o">=</span> <span class="mi">0</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">rms</span><span class="p">(</span><span class="n">values</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">values</span> <span class="o">*</span><span class="o">*</span> <span class="mi">2</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Cells with an H1 surface: </span><span class="si">{</span><span class="n">valid</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="p">)</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2"> of the grid; </span><span class="s2">&quot;</span><span class="w">
+</span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">largest error </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">difference</span><span class="p">[</span><span class="n">valid</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> m</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">regions</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">whole map</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">valid</span><span class="p">,</span><span class="w">
+</span>           <span class="s2">&quot;</span><span class="s2">inside the data hull</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">valid</span> <span class="o">&amp;</span> <span class="n">inside</span><span class="p">,</span><span class="w">
+</span>           <span class="s2">&quot;</span><span class="s2">outside the data hull</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">valid</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">inside</span><span class="p">}</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">rms</span><span class="p">(</span><span class="n">difference</span><span class="p">[</span><span class="n">cells</span><span class="p">]</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">cells</span> <span class="ow">in</span> <span class="n">regions</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span>          <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">RMS error (m)</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Cells with an H1 surface: 100% of the grid; largest error 178 m
+
+whole map                51.4
+inside the data hull     27.6
+outside the data hull    65.5
+Name: RMS error (m), dtype: float64
+</pre></div>
+</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fig</span><span class="p">,</span> <span class="n">axs</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="w">
+</span><span class="n">limit</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nanpercentile</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">difference</span><span class="p">)</span><span class="p">,</span> <span class="mi">99</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">image</span> <span class="o">=</span> <span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">pcolormesh</span><span class="p">(</span><span class="n">GX</span><span class="p">,</span> <span class="n">GY</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">masked_invalid</span><span class="p">(</span><span class="n">difference</span><span class="p">)</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">RdBu_r</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>                          <span class="n">vmin</span><span class="o">=</span><span class="o">-</span><span class="n">limit</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">limit</span><span class="p">,</span> <span class="n">shading</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">auto</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">modelled minus true H1 (m)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">traces</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">coords</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">k-</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="w">
+</span>    <span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">12</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="p">,</span> <span class="n">textcoords</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">offset points</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">contour</span><span class="p">(</span><span class="n">GX</span><span class="p">,</span> <span class="n">GY</span><span class="p">,</span> <span class="n">inside</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="p">[</span><span class="mf">0.5</span><span class="p">]</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">k</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">linestyles</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">--</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">linewidths</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="n">axs</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">difference</span><span class="p">[</span><span class="n">valid</span><span class="p">]</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_f06_cross_sections_to_3d_003.png" srcset="../../_images/sphx_glr_f06_cross_sections_to_3d_003.png" alt="Error of H1 (dashed: data hull), Histogram of the error" class = "sphx-glr-single-img"/><p>The model is good near the sections and an extrapolation elsewhere. The error is
+smooth, with no isolated spikes, and it is largest along the edges of the map that are
+far from every digitised point, where the numbers above give the size. This is
+expected: two sections and two orientations tell the model nothing about the horizon a
+kilometre or more from them, so it continues the dip it has learned from the data
+nearby. A dip that is wrong by one degree moves the surface by about 17 m per
+kilometre of extrapolation (the tangent of one degree), and the dip at the crossing
+above is a degree or so from the truth. The undulation of the truth, 60 m in amplitude,
+cannot be seen from the sections everywhere either.</p>
+<p>These numbers belong to this synthetic example. The shape of the result does
+not: an interpretation from sections is a good model where the sections are and a
+plausible one elsewhere, and a statement about the accuracy of a real model needs
+data that were left out of it.</p>
+<div class="note admonition">
+<p class="admonition-title">Exercise (not run)</p>
+<p>Add one orientation in each corner of the map, at the elevation and dip you would
+expect from the regional trend, with <code class="docutils literal notranslate"><span class="pre">gp.add_orientations</span></code> as above. Compute
+again and compare the three RMS values. The corners should improve most; try the
+orientation with a wrong dip as well, to see how far a bad interpretation travels.</p>
+</div>
+</section>
+<section id="what-to-watch-for-with-digitised-sections">
+<h2>What to watch for with digitised sections<a class="headerlink" href="#what-to-watch-for-with-digitised-sections" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>The topographic profile is not a horizon.</strong> Drop the ground line, or the model is
+forced to follow the topography.</p></li>
+<li><p><strong>Time and depth sections.</strong> A seismic section in two-way time needs a conversion
+to depth with a velocity model before the elevations are used. Mixing a
+depth section and a time section in one table gives surfaces that do not meet at
+the crossing.</p></li>
+<li><p><strong>Kilometres and metres.</strong> Elevation in metres and distance in kilometres (or the
+reverse) is common in published sections. The check of the largest distance against
+the trace length above catches a wrong distance unit but not a wrong elevation
+unit: look at the range of the elevations against the extent.</p></li>
+<li><p><strong>Direction of the section.</strong> Sections drawn looking the other way have the distance
+measured from the other end of the trace.</p></li>
+<li><p><strong>Vertical exaggeration.</strong> Elevations read against the axis are true; dips read with a
+protractor are not. Divide the tangent of the dip by the exaggeration, not the angle.</p></li>
+<li><p><strong>Kinks.</strong> Do not fit a dip across a kink, and do not use the cross product of two
+nearly parallel segments.</p></li>
+<li><p><strong>Faults drawn on the sections.</strong> Digitise the fault trace as its own surface (points
+plus an orientation) in a group of its own and set that group as a fault (see
+<a class="reference internal" href="../../tutorials/first_steps/e05_adding_a_fault.html#sphx-glr-tutorials-first-steps-e05-adding-a-fault-py"><span class="std std-ref">Adding a Fault</span></a>). Keep the horizon points
+on both sides of the fault in the same element, so that the fault offsets them,
+rather than drawing one smooth line through the offset. The offset needs horizon
+data on both sides.</p></li>
+<li><p><strong>Coverage.</strong> The model is only as good as the volume the sections cover.</p></li>
+</ul>
+<p>To draw sections through the finished model, see
+<a class="reference internal" href="../../tutorials/first_steps/i09_looking_at_results.html#sphx-glr-tutorials-first-steps-i09-looking-at-results-py"><span class="std std-ref">Looking at Results: Sections, Maps and 3D</span></a> and, for sections as
+grids, <a class="reference internal" href="../../tutorials/b_fundamentals/c03_grids.html#sphx-glr-tutorials-b-fundamentals-c03-grids-py"><span class="std std-ref">Grids: Where GemPy Evaluates a Model</span></a>. For a real model with
+many more data, see <a class="reference internal" href="../../examples/real/Moureze.html#sphx-glr-examples-real-moureze-py"><span class="std std-ref">Mourèze, France</span></a>.</p>
+<section id="built-with">
+<h3>Built with<a class="headerlink" href="#built-with" title="Link to this heading">#</a></h3>
+<p>The package versions this page was generated with.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">importlib</span><span class="nn">.</span><span class="nn">metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">PackageNotFoundError</span><span class="p">,</span> <span class="n">version</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">installed_version</span><span class="p">(</span><span class="n">package</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">try</span><span class="p">:</span><span class="w">
+</span>        <span class="k">return</span> <span class="n">version</span><span class="p">(</span><span class="n">package</span><span class="p">)</span><span class="w">
+</span>    <span class="k">except</span> <span class="n">PackageNotFoundError</span><span class="p">:</span><span class="w">
+</span>        <span class="k">return</span> <span class="s2">&quot;</span><span class="s2">not installed</span><span class="s2">&quot;</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="n">packages</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">gempy</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">gempy_engine</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">gempy_viewer</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">pandas</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">scipy</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">shapely</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">installed_version</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">packages</span><span class="p">}</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">version</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>gempy           not installed
+gempy_engine         2026.2.1
+gempy_viewer         2026.0.5
+pandas                  2.3.3
+scipy                  1.18.1
+shapely                 2.2.0
+Name: version, dtype: object
+</pre></div>
+</div>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 13.392 seconds)</p>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-how-to-data-f06-cross-sections-to-3d-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/6b32accc6307db95862d1048aa2ba376/f06_cross_sections_to_3d.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">f06_cross_sections_to_3d.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/aaed81da76199c90a8459ef626c7aee1/f06_cross_sections_to_3d.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">f06_cross_sections_to_3d.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/f91d80a23778adeb4c04a8b34aa9ba2f/f06_cross_sections_to_3d.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">f06_cross_sections_to_3d.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="e05_check_data_before_computing.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Check Your Data Before You Compute</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="g07_boreholes_with_pandas.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Boreholes to a Model with pandas</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-digitised-sections">The digitised sections</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-the-tables">Reading the tables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-distance-to-a-position-on-the-map">From distance to a position on the map</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vertical-exaggeration">Vertical exaggeration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an-apparent-dip-is-not-a-true-dip">An apparent dip is not a true dip</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-model">The model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sections-to-compare-with">Sections to compare with</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-good-is-a-model-from-two-sections">How good is a model from two sections?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-to-watch-for-with-digitised-sections">What to watch for with digitised sections</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#built-with">Built with</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+
+  <div class="sphx-glr-sidebar-component">
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-python-sidebar" title="f06_cross_sections_to_3d.py">
+          <a download href="../../_downloads/aaed81da76199c90a8459ef626c7aee1/f06_cross_sections_to_3d.py">
+            <i class="fa-solid fa-download"></i>
+            Download source code
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-jupyter-sidebar" title="f06_cross_sections_to_3d.ipynb">
+          <a download href="../../_downloads/6b32accc6307db95862d1048aa2ba376/f06_cross_sections_to_3d.ipynb">
+            <i class="fa-solid fa-download"></i>
+            Download Jupyter notebook
+          </a>
+        </div>
+      
+    
+      
+        <div class="sphx-glr-sidebar-item sphx-glr-download-zip-sidebar" title="f06_cross_sections_to_3d.zip">
+          <a download href="../../_downloads/f91d80a23778adeb4c04a8b34aa9ba2f/f06_cross_sections_to_3d.zip">
+            <i class="fa-solid fa-download"></i>
+            Download zipped
+          </a>
+        </div>
+      
+    
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2017-2026, Gempy Developers.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

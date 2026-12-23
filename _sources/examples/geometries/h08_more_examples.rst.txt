@@ -18,16 +18,26 @@
 .. _sphx_glr_examples_geometries_h08_more_examples.py:
 
 
-Set of more complex examples
------------------------------
+More example geometries
+=======================
 
-A set of more complex examples
+Eight small models of common structures: discordance, anticline, syncline, faults, graben
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-11
+Each model is a 2 km by 2 km by 1.6 km block, built from a set of surface points and
+orientations that ship with ``gempy_data``. We do not have a citation for the source of
+these data sets. They are a good way to see how a structural group, a fault and the
+group order change the result: the data are small and clean, and the structures are the
+ones you meet most often in real models. The page defines three helper functions, then
+computes and plots each model with the same code. A group (see
+:doc:`/guides/glossary`; older pages and API names call it a series or a stack) is a
+set of surfaces that share one scalar field. Models 3 and 9 use the same data, so the
+page has eight different models and nine sections.
+
+.. GENERATED FROM PYTHON SOURCE LINES 20-21
 
 Importing gempy
 
-.. GENERATED FROM PYTHON SOURCE LINES 11-17
+.. GENERATED FROM PYTHON SOURCE LINES 21-27
 
 .. code-block:: Python
 
@@ -44,34 +54,28 @@ Importing gempy
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-37
+.. GENERATED FROM PYTHON SOURCE LINES 28-41
 
-Choose a model and load the corresponding data set in the line below
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+The models
+----------
 
-Model 1: Discordant layering
+The numbers below are the ones in the file names; there is no Model 4 in this page.
 
-Model 2: Anticlinal layering
+- Model 1: Discordant layering
+- Model 2: Anticlinal layering
+- Model 3: Parallel layers dipping about 35 degrees to the south-east
+- Model 5: Normal faulting
+- Model 6: Synclinal layering
+- Model 7: Graben structure with two faults
+- Model 8: Normal fault with layers that bend from flat to dipping
+- Model 9: The same data as Model 3
 
-Model 3: Parallel steep dipping layers
+.. GENERATED FROM PYTHON SOURCE LINES 43-45
 
-Model 5: Normal faulting
-
-Model 6: Synclinal layering
-
-Model 7: Graben structure with two faults
-
-Model 8: Similar to Model 5
-
-Model 9: Parallel flat dipping layers
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 39-41
-
-The data sets of these models ship with the GemPy examples. Their file names end in
+The data sets of these models ship with ``gempy_data``. Their file names end in
 the number of the model.
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-49
+.. GENERATED FROM PYTHON SOURCE LINES 45-53
 
 .. code-block:: Python
 
@@ -90,11 +94,11 @@ the number of the model.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 62-63
+.. GENERATED FROM PYTHON SOURCE LINES 66-67
 
 The first helper checks the name of the model and loads its data into a ``GeoModel``.
 
-.. GENERATED FROM PYTHON SOURCE LINES 63-85
+.. GENERATED FROM PYTHON SOURCE LINES 67-89
 
 .. code-block:: Python
 
@@ -110,9 +114,9 @@ The first helper checks the name of the model and loads its data into a ``GeoMod
             project_name=name_model,
             extent=[0, 2000, 0, 2000, 0, 1600],
             resolution=[50, 50, 50],
-            # For this model it is better not to use octrees, because we want to see what
-            # is happening in the scalar fields
-            refinement=6,
+            # The 50x50x50 dense grid gives the 2D sections. ``refinement`` still sets
+            # the octree that is used for the 3D surfaces, so we keep it low.
+            refinement=4,
             importer_helper=gp.data.ImporterHelper(
                 path_to_orientations=LISA_DATA + "foliations" + n_model + ".csv",
                 path_to_surface_points=LISA_DATA + "interfaces" + n_model + ".csv",
@@ -127,15 +131,15 @@ The first helper checks the name of the model and loads its data into a ``GeoMod
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 86-91
+.. GENERATED FROM PYTHON SOURCE LINES 90-95
 
-Each model needs its sequential pile: which surfaces form which series. Model 1 has
-two discordant series. Models 5 and 8 have one normal fault and Model 7, a graben,
-has two. Models 2, 3, 6 and 9 share a single series: Model 2 is an uplift (perhaps
-over a salt dome), Models 3 and 9 are parallel NNE layering without a fault and
+Each model needs a group setup: which surfaces form which group. Model 1 has
+two discordant groups. Models 5 and 8 have one normal fault and Model 7, a graben,
+has two. Models 2, 3, 6 and 9 share a single group: Model 2 is an uplift (perhaps
+over a salt dome), Models 3 and 9 are parallel layers without a fault and
 Model 6 is a syncline.
 
-.. GENERATED FROM PYTHON SOURCE LINES 91-101
+.. GENERATED FROM PYTHON SOURCE LINES 95-105
 
 .. code-block:: Python
 
@@ -156,11 +160,11 @@ Model 6 is a syncline.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 102-103
+.. GENERATED FROM PYTHON SOURCE LINES 106-107
 
-Each model then gets its pile and the list of its fault series.
+Each model then gets its group setup and the list of its fault groups.
 
-.. GENERATED FROM PYTHON SOURCE LINES 103-115
+.. GENERATED FROM PYTHON SOURCE LINES 107-119
 
 .. code-block:: Python
 
@@ -183,18 +187,18 @@ Each model then gets its pile and the list of its fault series.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 116-117
+.. GENERATED FROM PYTHON SOURCE LINES 120-121
 
-``set_pile`` maps the series of a model to its surfaces and marks its faults.
+``set_pile`` maps the groups of a model to its surfaces and marks its faults.
 
-.. GENERATED FROM PYTHON SOURCE LINES 117-129
+.. GENERATED FROM PYTHON SOURCE LINES 121-133
 
 .. code-block:: Python
 
 
 
     def set_pile(geo_model, name_model):
-        """Set the right sequential pile of one example model."""
+        """Set the groups of one example model."""
         if name_model not in PILES:
             raise ValueError('You would never reach this point. Look for the bug')
         mapping, faults = PILES[name_model]
@@ -210,12 +214,12 @@ Each model then gets its pile and the list of its fault series.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 130-132
+.. GENERATED FROM PYTHON SOURCE LINES 134-136
 
-``create_example`` loads a model, sets its pile and computes it. With
+``create_example`` loads a model, sets its groups and computes it. With
 ``plot_section=True`` it also plots the middle section and the 3D view.
 
-.. GENERATED FROM PYTHON SOURCE LINES 132-155
+.. GENERATED FROM PYTHON SOURCE LINES 136-159
 
 .. code-block:: Python
 
@@ -249,12 +253,24 @@ Each model then gets its pile and the list of its fault series.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 159-161
+.. GENERATED FROM PYTHON SOURCE LINES 163-177
 
-Discordant layering 1
-=====================
+What to look at
+---------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 161-164
+Each model below produces two figures: a section through the middle of the block in
+the y direction, with the input data on top, and a 3D view of the units and their
+boundaries. In the section, check that the colours follow the dips of the
+orientations and that the units are cut where a fault or an erosive group is
+expected.
+
+Discordant layering
+-------------------
+
+Model 1 has two groups. The older one is cut by the younger one, which is the default
+relation between groups (erosion), so the lower layers end against the unconformity.
+
+.. GENERATED FROM PYTHON SOURCE LINES 177-180
 
 .. code-block:: Python
 
@@ -363,12 +379,14 @@ Discordant layering 1
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 165-167
+.. GENERATED FROM PYTHON SOURCE LINES 181-185
 
-Discordant layering 2
-=====================
+Anticline
+---------
 
-.. GENERATED FROM PYTHON SOURCE LINES 167-170
+Model 2 has a single group, so the surfaces fold together as one field.
+
+.. GENERATED FROM PYTHON SOURCE LINES 185-188
 
 .. code-block:: Python
 
@@ -411,13 +429,6 @@ Discordant layering 2
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Chunking done: 6 chunks
-    Chunking done: 9 chunks
-
 
 .. raw:: html
 
@@ -477,12 +488,15 @@ Discordant layering 2
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 171-173
+.. GENERATED FROM PYTHON SOURCE LINES 189-194
 
-Discordant layering 3
-=====================
+Parallel dipping layers
+-----------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 173-176
+Model 3: parallel layers dipping about 35 degrees to the south-east, in one group,
+without a fault.
+
+.. GENERATED FROM PYTHON SOURCE LINES 194-197
 
 .. code-block:: Python
 
@@ -525,12 +539,6 @@ Discordant layering 3
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Chunking done: 6 chunks
-
 
 .. raw:: html
 
@@ -590,12 +598,15 @@ Discordant layering 3
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 177-179
+.. GENERATED FROM PYTHON SOURCE LINES 198-203
 
-One normal Fault 1
-==================
+Normal fault 1
+--------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 179-182
+Model 5 has one fault. The fault is a group of its own and comes first, so it offsets
+the stratigraphic group.
+
+.. GENERATED FROM PYTHON SOURCE LINES 203-206
 
 .. code-block:: Python
 
@@ -637,12 +648,6 @@ One normal Fault 1
    :srcset: /examples/geometries/images/sphx_glr_h08_more_examples_008.png
    :class: sphx-glr-single-img
 
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Chunking done: 7 chunks
 
 
 .. raw:: html
@@ -715,12 +720,14 @@ One normal Fault 1
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 183-185
+.. GENERATED FROM PYTHON SOURCE LINES 207-211
 
-Fold
-====
+Syncline
+--------
 
-.. GENERATED FROM PYTHON SOURCE LINES 185-188
+Model 6 is a syncline, again in a single group.
+
+.. GENERATED FROM PYTHON SOURCE LINES 211-214
 
 .. code-block:: Python
 
@@ -762,13 +769,6 @@ Fold
    :srcset: /examples/geometries/images/sphx_glr_h08_more_examples_010.png
    :class: sphx-glr-single-img
 
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Chunking done: 7 chunks
-    Chunking done: 7 chunks
 
 
 .. raw:: html
@@ -829,12 +829,14 @@ Fold
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 189-191
+.. GENERATED FROM PYTHON SOURCE LINES 215-219
 
 Graben
-======
+------
 
-.. GENERATED FROM PYTHON SOURCE LINES 191-194
+Model 7 has two faults, each in its own group. Between them the block has dropped.
+
+.. GENERATED FROM PYTHON SOURCE LINES 219-222
 
 .. code-block:: Python
 
@@ -876,14 +878,6 @@ Graben
    :srcset: /examples/geometries/images/sphx_glr_h08_more_examples_012.png
    :class: sphx-glr-single-img
 
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Chunking done: 19 chunks
-    Chunking done: 21 chunks
-    Chunking done: 10 chunks
 
 
 .. raw:: html
@@ -968,12 +962,16 @@ Graben
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 195-197
+.. GENERATED FROM PYTHON SOURCE LINES 223-229
 
-One normal Fault 2
-===================
+Normal fault 2
+--------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 197-200
+Model 8 has the same group setup and the same fault (same points and orientation) as
+Model 5. What changes is the layering: in the west the layers are flat, and they
+bend to dip about 35 degrees in the east.
+
+.. GENERATED FROM PYTHON SOURCE LINES 229-232
 
 .. code-block:: Python
 
@@ -1015,14 +1013,6 @@ One normal Fault 2
    :srcset: /examples/geometries/images/sphx_glr_h08_more_examples_014.png
    :class: sphx-glr-single-img
 
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Chunking done: 11 chunks
-    Chunking done: 13 chunks
-    Chunking done: 7 chunks
 
 
 .. raw:: html
@@ -1095,12 +1085,15 @@ One normal Fault 2
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 201-203
+.. GENERATED FROM PYTHON SOURCE LINES 233-238
 
-Horizontal tilted
-=================
+Model 3 again
+-------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 203-206
+Model 9 repeats Model 3: its surface points and orientations are identical (dip 35,
+azimuth 146), so the figures are the same.
+
+.. GENERATED FROM PYTHON SOURCE LINES 238-241
 
 .. code-block:: Python
 
@@ -1142,12 +1135,6 @@ Horizontal tilted
    :srcset: /examples/geometries/images/sphx_glr_h08_more_examples_016.png
    :class: sphx-glr-single-img
 
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Chunking done: 6 chunks
 
 
 .. raw:: html
@@ -1208,26 +1195,10 @@ Horizontal tilted
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 207-212
-
-.. code-block:: Python
-
-
-    # generate_all_models(['Model 1', 'Model 2', 'Model 3',
-    #                     'Model 5', 'Model 6', 'Model 7',
-    #                     'Model 8', 'Model 9'])
-
-
-
-
-
-
-
-
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 26.578 seconds)
+   **Total running time of the script:** (0 minutes 14.675 seconds)
 
 
 .. _sphx_glr_download_examples_geometries_h08_more_examples.py:

@@ -18,7 +18,7 @@
 .. _sphx_glr_tutorials_c_advanced_g07_field_queries.py:
 
 
-Querying fields without a new solve
+Querying Fields Without a New Solve
 ===================================
 
 After ``gp.compute_model`` the interpolation weights are known.
@@ -181,7 +181,7 @@ Compute the model once, with its surface meshes, and time the solve.
 
     Surface points hash:  8fe9250462c3e65080818a84d29925378664f6be46301dcdb42ed4047aa3fe6f
     Orientations hash:  58d1d28be0c52dfdcedf36c9adc3b231e67d6923554159d6484dba589b0bfc5e
-    compute_model on 262,144 cells (with meshes): 1.13 s
+    compute_model on 262,144 cells (with meshes): 1.22 s
 
 
 
@@ -411,7 +411,7 @@ Classify random points inside the model extent, and time the query.
 
  .. code-block:: none
 
-    20,000 random points classified in 0.32 s
+    20,000 random points classified in 0.35 s
 
 
 
@@ -499,14 +499,6 @@ one. The sign of ``fault_values`` must give the fault block.
 
 
 
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Chunking done: 6 chunks
-    Chunking done: 16 chunks
-    Chunking done: 6 chunks
 
 
 
@@ -610,8 +602,7 @@ so the two panels show the same plane.
 
  .. code-block:: none
 
-    Chunking done: 10 chunks
-    section y = 507.8 m, 160,000 points in 0.98 s
+    section y = 507.8 m, 160,000 points in 1.06 s
 
 
 
@@ -752,12 +743,6 @@ solve. On each face, the fault trace is where ``fault_values`` changes sign.
 
 
 
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Chunking done: 7 chunks
 
 
 
@@ -1145,12 +1130,6 @@ equals one of its ``stack_isovalues``; classification compares the field with th
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Chunking done: 10 chunks
-
 
 
 
@@ -1305,7 +1284,7 @@ its own grid. Its gain is that new points need no grid change and no new solve.
 
  .. code-block:: none
 
-    evaluate_fields: shape (2, 20000), 0.35 s; max difference to the evaluator 0.0e+00
+    evaluate_fields: shape (2, 20000), 0.38 s; max difference to the evaluator 0.0e+00
 
 
 
@@ -1332,8 +1311,7 @@ its own grid. Its gain is that new points need no grid change and no new solve.
 
  .. code-block:: none
 
-    Active grids: GridTypes.CUSTOM|NONE
-    new solve: 1.44 s; unit agrees at 20,000 of 20,000 points
+    new solve: 1.56 s; unit agrees at 20,000 of 20,000 points
 
 
 
@@ -1386,29 +1364,29 @@ its own grid. Its gain is that new points need no grid change and no new solve.
           <th>0</th>
           <td>evaluator, random points</td>
           <td>20000</td>
-          <td>0.32</td>
-          <td>61576.58</td>
+          <td>0.35</td>
+          <td>57103.33</td>
         </tr>
         <tr>
           <th>1</th>
           <td>evaluator, grid centers</td>
           <td>262144</td>
-          <td>2.61</td>
-          <td>100602.46</td>
+          <td>2.79</td>
+          <td>93946.68</td>
         </tr>
         <tr>
           <th>2</th>
           <td>compute_model, own grid</td>
           <td>262144</td>
-          <td>1.13</td>
-          <td>231221.88</td>
+          <td>1.22</td>
+          <td>215219.60</td>
         </tr>
         <tr>
           <th>3</th>
           <td>compute_model, custom grid</td>
           <td>20000</td>
-          <td>1.44</td>
-          <td>13865.40</td>
+          <td>1.56</td>
+          <td>12801.49</td>
         </tr>
       </tbody>
     </table>
@@ -1814,7 +1792,7 @@ differ, and the imported one is the code that ran.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 12.859 seconds)
+   **Total running time of the script:** (0 minutes 13.730 seconds)
 
 
 .. _sphx_glr_download_tutorials_c_advanced_g07_field_queries.py:

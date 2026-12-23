@@ -21,10 +21,10 @@
 Basics: Data Classes and Modeling API
 ========================================
 
-A closer look at gempy's data classes and modeling API
+A closer look at GemPy's data classes and modeling API
 
 This tutorial is a written companion to the video tutorials, covering the same simple
-fault model but going into more technical depth: the data classes gempy is built on,
+fault model but going into more technical depth: the data classes GemPy is built on,
 constructing structural elements and groups directly rather than through a CSV import,
 inspecting a computed model's solutions and meshes, and saving a model to disk.
 
@@ -45,11 +45,11 @@ inspecting a computed model's solutions and meshes, and saving a model to disk.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 31-48
+.. GENERATED FROM PYTHON SOURCE LINES 31-50
 
-gempy's data classes
+GemPy's data classes
 -----------------------
-gempy uses a small set of Python classes to store everything that goes into a model:
+GemPy uses a small set of Python classes to store everything that goes into a model:
 
     -  :obj:`gempy.core.data.GeoModel`
     -  :obj:`gempy.core.data.StructuralFrame`
@@ -60,12 +60,14 @@ gempy uses a small set of Python classes to store everything that goes into a mo
     -  :obj:`gempy.core.data.Grid`
 
 A ``GeoModel`` holds one ``StructuralFrame``, which is an ordered list of
-``StructuralGroup`` objects (also called series or stacks), each containing one or
+``StructuralGroup`` objects ("group" for short), each containing one or
 more ``StructuralElement`` objects -- a lithological unit or a fault surface, defined
-by a ``SurfacePointsTable`` and an ``OrientationsTable``. The rest of this tutorial
+by a ``SurfacePointsTable`` and an ``OrientationsTable``. Older pages and API names
+such as ``map_stack_to_surfaces`` call groups "series" or "stacks"; see
+:doc:`/guides/glossary`. The rest of this tutorial
 builds up a model through these classes and looks at each one along the way.
 
-.. GENERATED FROM PYTHON SOURCE LINES 50-61
+.. GENERATED FROM PYTHON SOURCE LINES 52-63
 
 Model setup
 -------------
@@ -79,7 +81,7 @@ should enclose all the input data. ``refinement`` sets the number of octree leve
 used to extract smooth surfaces (see the Grids tutorial for the full explanation of
 how this interacts with ``resolution``).
 
-.. GENERATED FROM PYTHON SOURCE LINES 63-80
+.. GENERATED FROM PYTHON SOURCE LINES 65-82
 
 .. code-block:: Python
 
@@ -114,7 +116,7 @@ how this interacts with ``resolution``).
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 81-89
+.. GENERATED FROM PYTHON SOURCE LINES 83-91
 
 ``ImporterHelper`` bundles everything needed to import data from various sources --
 here, CSV files fetched over HTTP and verified against a known hash, matching every
@@ -125,7 +127,7 @@ Reviewing the imported data
 The raw imported points and orientations are available as ``surface_points_copy`` and
 ``orientations_copy``:
 
-.. GENERATED FROM PYTHON SOURCE LINES 91-93
+.. GENERATED FROM PYTHON SOURCE LINES 93-95
 
 .. code-block:: Python
 
@@ -144,7 +146,7 @@ The raw imported points and orientations are available as ``surface_points_copy`
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 94-96
+.. GENERATED FROM PYTHON SOURCE LINES 96-98
 
 .. code-block:: Python
 
@@ -163,26 +165,19 @@ The raw imported points and orientations are available as ``surface_points_copy`
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 97-106
+.. GENERATED FROM PYTHON SOURCE LINES 99-101
 
-Each orientation constrains the gradient of its group's scalar field at one place.
-Two kinds of input contradict each other:
+Each orientation constrains the gradient of its group's scalar field at one place,
+so contradicting orientations should be avoided (see the note below).
 
-- two orientations at the same location in one group;
-- close orientations of different surfaces of one group that disagree.
-
-One field cannot have two dips at one place. Such input makes the interpolation
-weights large and the model fragile in float32, so check for it before modelling.
-The ``nugget`` column is not a fix for it (see :doc:`/numerical_robustness`).
-
-.. GENERATED FROM PYTHON SOURCE LINES 108-112
+.. GENERATED FROM PYTHON SOURCE LINES 103-107
 
 Each structural element is internally tracked by a numeric ID. Note these aren't the
 small, sequential IDs used to color the lithology block in plots -- they're derived
 directly from each element's name and used for tracking identity regardless of
 reordering. ``element_id_name_map`` looks up which ID corresponds to which element:
 
-.. GENERATED FROM PYTHON SOURCE LINES 114-116
+.. GENERATED FROM PYTHON SOURCE LINES 109-111
 
 .. code-block:: Python
 
@@ -201,12 +196,12 @@ reordering. ``element_id_name_map`` looks up which ID corresponds to which eleme
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 117-131
+.. GENERATED FROM PYTHON SOURCE LINES 112-126
 
-Structural groups and series
--------------------------------
+Structural groups
+---------------------
 Geological units need to appear in the correct chronological order -- a sequence of
-deposition, unconformities, intrusions, and so on. In gempy this is expressed by
+deposition, unconformities, intrusions, and so on. In GemPy this is expressed by
 assigning each unit (and each fault) to a **structural group**, using
 ``map_stack_to_surfaces``. Units in the same group share one continuous scalar field,
 so the order *within* a group only affects the default color; the order *between*
@@ -218,15 +213,15 @@ relationship (the first entry is the youngest).
 
 This model has one fault and four stratigraphic layers, assigned to two groups:
 
-.. GENERATED FROM PYTHON SOURCE LINES 133-141
+.. GENERATED FROM PYTHON SOURCE LINES 128-136
 
 .. code-block:: Python
 
     gp.map_stack_to_surfaces(
         gempy_model=geo_model,
         mapping_object={
-            "Fault_Series": 'Main_Fault',
-            "Strat_Series": ('Sandstone_2', 'Siltstone', 'Shale', 'Sandstone_1')
+            "Fault_Group": 'Main_Fault',
+            "Strat_Group": ('Sandstone_2', 'Siltstone', 'Shale', 'Sandstone_1')
         }
     )
 
@@ -243,7 +238,7 @@ This model has one fault and four stratigraphic layers, assigned to two groups:
               <tr><td>Structural Groups:</td><td>
         <table style="border-left:1.2px solid black;>
           <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
-          <tr><td>Name:</td><td>Fault_Series</td></tr>
+          <tr><td>Name:</td><td>Fault_Group</td></tr>
           <tr><td>Structural Relation:</td><td>StackRelationType.ERODE</td></tr>
           <tr><td>Elements:</td><td>
         <table width="50%" style="border-left:15px solid #015482;">
@@ -255,7 +250,7 @@ This model has one fault and four stratigraphic layers, assigned to two groups:
             <br>
         <table style="border-left:1.2px solid black;>
           <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
-          <tr><td>Name:</td><td>Strat_Series</td></tr>
+          <tr><td>Name:</td><td>Strat_Group</td></tr>
           <tr><td>Structural Relation:</td><td>StackRelationType.ERODE</td></tr>
           <tr><td>Elements:</td><td>
         <table width="50%" style="border-left:15px solid #ffbe00;">
@@ -280,7 +275,7 @@ This model has one fault and four stratigraphic layers, assigned to two groups:
             </td></tr>
         </table>
             </td></tr>
-              <tr><td>Fault Relations:</td><td><table style="border-collapse: collapse; table-layout: fixed;"><th></th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Fault_Seri...</th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Strat_Seri...</th><tr><th>Fault_Series</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td></tr><tr><th>Strat_Series</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td></tr></table></td></tr>
+              <tr><td>Fault Relations:</td><td><table style="border-collapse: collapse; table-layout: fixed;"><th></th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Fault_Grou...</th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Strat_Grou...</th><tr><th>Fault_Group</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td></tr><tr><th>Strat_Group</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td></tr></table></td></tr>
               <tr><td></td><td>
             <table>
               <tr>
@@ -295,17 +290,17 @@ This model has one fault and four stratigraphic layers, assigned to two groups:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 142-145
+.. GENERATED FROM PYTHON SOURCE LINES 137-140
 
-``map_stack_to_surfaces`` doesn't yet mark ``Fault_Series`` as a fault -- every group
+``map_stack_to_surfaces`` doesn't yet mark ``Fault_Group`` as a fault -- every group
 defaults to an ``ERODE`` relation (the next section explains what that means).
 ``set_is_fault`` does that:
 
-.. GENERATED FROM PYTHON SOURCE LINES 147-149
+.. GENERATED FROM PYTHON SOURCE LINES 142-144
 
 .. code-block:: Python
 
-    gp.set_is_fault(geo_model, ["Fault_Series"])
+    gp.set_is_fault(geo_model, ["Fault_Group"])
 
 
 
@@ -320,7 +315,7 @@ defaults to an ``ERODE`` relation (the next section explains what that means).
               <tr><td>Structural Groups:</td><td>
         <table style="border-left:1.2px solid black;>
           <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
-          <tr><td>Name:</td><td>Fault_Series</td></tr>
+          <tr><td>Name:</td><td>Fault_Group</td></tr>
           <tr><td>Structural Relation:</td><td>StackRelationType.FAULT</td></tr>
           <tr><td>Elements:</td><td>
         <table width="50%" style="border-left:15px solid #527682;">
@@ -332,7 +327,7 @@ defaults to an ``ERODE`` relation (the next section explains what that means).
             <br>
         <table style="border-left:1.2px solid black;>
           <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
-          <tr><td>Name:</td><td>Strat_Series</td></tr>
+          <tr><td>Name:</td><td>Strat_Group</td></tr>
           <tr><td>Structural Relation:</td><td>StackRelationType.ERODE</td></tr>
           <tr><td>Elements:</td><td>
         <table width="50%" style="border-left:15px solid #ffbe00;">
@@ -357,7 +352,7 @@ defaults to an ``ERODE`` relation (the next section explains what that means).
             </td></tr>
         </table>
             </td></tr>
-              <tr><td>Fault Relations:</td><td><table style="border-collapse: collapse; table-layout: fixed;"><th></th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Fault_Seri...</th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Strat_Seri...</th><tr><th>Fault_Series</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></td></tr><tr><th>Strat_Series</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td></tr></table></td></tr>
+              <tr><td>Fault Relations:</td><td><table style="border-collapse: collapse; table-layout: fixed;"><th></th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Fault_Grou...</th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Strat_Grou...</th><tr><th>Fault_Group</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></td></tr><tr><th>Strat_Group</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td></tr></table></td></tr>
               <tr><td></td><td>
             <table>
               <tr>
@@ -372,13 +367,13 @@ defaults to an ``ERODE`` relation (the next section explains what that means).
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 150-153
+.. GENERATED FROM PYTHON SOURCE LINES 145-148
 
 Setting a group as a fault also populates ``fault_relations``: a boolean matrix of
-which groups each fault offsets. Here, ``Fault_Series`` (row 0) affects
-``Strat_Series`` (column 1), and nothing affects the fault itself:
+which groups each fault offsets. Here, ``Fault_Group`` (row 0) affects
+``Strat_Group`` (column 1), and nothing affects the fault itself:
 
-.. GENERATED FROM PYTHON SOURCE LINES 155-157
+.. GENERATED FROM PYTHON SOURCE LINES 150-152
 
 .. code-block:: Python
 
@@ -398,15 +393,28 @@ which groups each fault offsets. Here, ``Fault_Series`` (row 0) affects
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 158-163
+.. GENERATED FROM PYTHON SOURCE LINES 153-171
 
-Let a fault offset only the groups it actually cuts, that is, groups with data on both
-of its sides: where all of a group's data lie on one side, the result is numerically
-fragile today and changes with pending GemPy releases. Keep surface points clear of the fault
-surface, more than about 1e-4 of the model size away: in float32 a point closer than
-that can end up on the wrong side of the fault (see :doc:`/numerical_robustness`).
+.. note::
+   **Robustness caveats.** The first two problems below show mainly in float32 (for
+   example on the GemPy server); the default float64 rarely shows them. The third
+   can occur in any precision. Details and remedies are in :doc:`/numerical_robustness`.
 
-.. GENERATED FROM PYTHON SOURCE LINES 165-173
+   - *Contradicting orientations.* One scalar field cannot have two dips at one place.
+     Avoid two orientations at the same location in one group, and close orientations
+     of different surfaces of one group that disagree. Such input makes the
+     interpolation weights large and the model fragile in float32. The ``nugget``
+     column is not a fix for it.
+   - *Points near a fault.* Keep surface points more than about 1e-4 of the model size
+     away from a fault surface. In float32 a closer point can end up on the wrong
+     side of the fault.
+   - *One-sided fault relations.* Let a fault offset only the groups it actually cuts,
+     that is, groups with data on both sides of it; check
+     ``structural_frame.fault_relations``. Where all of a group's data lie on one
+     side, the result is fragile in any precision (it depends on the kernel
+     settings) and changes with pending GemPy releases.
+
+.. GENERATED FROM PYTHON SOURCE LINES 173-181
 
 Building structural elements and groups directly
 ---------------------------------------------------
@@ -417,7 +425,7 @@ model up incrementally (the next tutorial does exactly this, one borehole readin
 a time). A new element needs at least two surface points and one orientation
 somewhere in its group before a model can be computed:
 
-.. GENERATED FROM PYTHON SOURCE LINES 175-188
+.. GENERATED FROM PYTHON SOURCE LINES 183-196
 
 .. code-block:: Python
 
@@ -452,17 +460,17 @@ somewhere in its group before a model can be computed:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 189-191
+.. GENERATED FROM PYTHON SOURCE LINES 197-199
 
 A ``StructuralGroup`` is likewise just a name, a list of elements, and a relation
 type:
 
-.. GENERATED FROM PYTHON SOURCE LINES 193-200
+.. GENERATED FROM PYTHON SOURCE LINES 201-208
 
 .. code-block:: Python
 
     new_group = gp.data.StructuralGroup(
-        name='Example_Series',
+        name='Example_Group',
         elements=[new_element],
         structural_relation=gp.data.StackRelationType.ERODE
     )
@@ -479,7 +487,7 @@ type:
 
         <table style="border-left:1.2px solid black;>
           <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
-          <tr><td>Name:</td><td>Example_Series</td></tr>
+          <tr><td>Name:</td><td>Example_Group</td></tr>
           <tr><td>Structural Relation:</td><td>StackRelationType.ERODE</td></tr>
           <tr><td>Elements:</td><td>
         <table width="50%" style="border-left:15px solid #5DA629;">
@@ -493,7 +501,7 @@ type:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 201-213
+.. GENERATED FROM PYTHON SOURCE LINES 209-221
 
 Adding either of these to a live model is a matter of inserting them into the
 structural frame -- ``existing_group.append_element(...)`` for an element joining an
@@ -508,7 +516,7 @@ With the data imported and organized into groups, it can be checked visually bef
 computing anything. ``plot_2d`` projects the input data onto a plane along a chosen
 ``direction`` (``'x'``, ``'y'``, or ``'z'``, default ``'y'``):
 
-.. GENERATED FROM PYTHON SOURCE LINES 215-217
+.. GENERATED FROM PYTHON SOURCE LINES 223-225
 
 .. code-block:: Python
 
@@ -526,11 +534,11 @@ computing anything. ``plot_2d`` projects the input data onto a plane along a cho
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 221-222
+.. GENERATED FROM PYTHON SOURCE LINES 229-230
 
 and ``plot_3d`` shows the same data in an interactive 3D view:
 
-.. GENERATED FROM PYTHON SOURCE LINES 224-226
+.. GENERATED FROM PYTHON SOURCE LINES 232-234
 
 .. code-block:: Python
 
@@ -572,11 +580,11 @@ and ``plot_3d`` shows the same data in an interactive 3D view:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdac47550f0>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f5498ac60>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 227-232
+.. GENERATED FROM PYTHON SOURCE LINES 235-240
 
 Computing the model
 ----------------------
@@ -584,7 +592,7 @@ The interpolation parameters live in ``interpolation_options``, with sensible
 defaults (see the Grids tutorial for what ``number_octree_levels`` specifically
 controls) -- change them only if you understand the implications:
 
-.. GENERATED FROM PYTHON SOURCE LINES 234-236
+.. GENERATED FROM PYTHON SOURCE LINES 242-244
 
 .. code-block:: Python
 
@@ -603,12 +611,12 @@ controls) -- change them only if you understand the implications:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 237-239
+.. GENERATED FROM PYTHON SOURCE LINES 245-247
 
 ``compute_model`` runs the interpolation and returns a ``Solutions`` object, which is
 also stored on the model itself as ``geo_model.solutions`` for later reference:
 
-.. GENERATED FROM PYTHON SOURCE LINES 241-244
+.. GENERATED FROM PYTHON SOURCE LINES 249-252
 
 .. code-block:: Python
 
@@ -639,14 +647,14 @@ also stored on the model itself as ``geo_model.solutions`` for later reference:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 245-249
+.. GENERATED FROM PYTHON SOURCE LINES 253-257
 
 Visualizing the result
 --------------------------
 The computed lithology block plots the same way as the input data, by default showing
 a section through the middle of the model:
 
-.. GENERATED FROM PYTHON SOURCE LINES 251-253
+.. GENERATED FROM PYTHON SOURCE LINES 259-261
 
 .. code-block:: Python
 
@@ -664,12 +672,12 @@ a section through the middle of the model:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 257-259
+.. GENERATED FROM PYTHON SOURCE LINES 265-267
 
 Each structural group has its own scalar field, selectable via ``series_n`` (its
-position in ``map_stack_to_surfaces``, 0-indexed) -- series 0 is the fault:
+position in ``map_stack_to_surfaces``, 0-indexed) -- group 0 is the fault:
 
-.. GENERATED FROM PYTHON SOURCE LINES 261-263
+.. GENERATED FROM PYTHON SOURCE LINES 269-271
 
 .. code-block:: Python
 
@@ -689,15 +697,15 @@ position in ``map_stack_to_surfaces``, 0-indexed) -- series 0 is the fault:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae5a65850>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f5425cf50>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 264-265
+.. GENERATED FROM PYTHON SOURCE LINES 272-273
 
-and series 1 is the stratigraphy, visibly offset by the fault:
+and group 1 is the stratigraphy, visibly offset by the fault:
 
-.. GENERATED FROM PYTHON SOURCE LINES 267-269
+.. GENERATED FROM PYTHON SOURCE LINES 275-277
 
 .. code-block:: Python
 
@@ -717,15 +725,15 @@ and series 1 is the stratigraphy, visibly offset by the fault:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fdae5805b50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f541bb250>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 270-271
+.. GENERATED FROM PYTHON SOURCE LINES 278-279
 
 The same result in 3D, with the surfaces extracted via dual contouring:
 
-.. GENERATED FROM PYTHON SOURCE LINES 273-275
+.. GENERATED FROM PYTHON SOURCE LINES 281-283
 
 .. code-block:: Python
 
@@ -767,19 +775,19 @@ The same result in 3D, with the surfaces extracted via dual contouring:
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdac4755350>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f5498b4d0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 276-281
+.. GENERATED FROM PYTHON SOURCE LINES 284-289
 
 Adding topography
 --------------------
-gempy supports several other grid types for different purposes -- the Grids tutorial
+GemPy supports several other grid types for different purposes -- the Grids tutorial
 covers all of them in depth. A quick, practical one to see here is topography, which
 lets a model's surfaces be intersected with real (or, as below, synthetic) terrain:
 
-.. GENERATED FROM PYTHON SOURCE LINES 283-293
+.. GENERATED FROM PYTHON SOURCE LINES 291-301
 
 .. code-block:: Python
 
@@ -817,7 +825,7 @@ lets a model's surfaces be intersected with real (or, as below, synthetic) terra
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 297-299
+.. GENERATED FROM PYTHON SOURCE LINES 305-307
 
 .. code-block:: Python
 
@@ -859,11 +867,11 @@ lets a model's surfaces be intersected with real (or, as below, synthetic) terra
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fdae5a8e330>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1fc83fb150>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 300-306
+.. GENERATED FROM PYTHON SOURCE LINES 308-314
 
 Extracting solutions
 ------------------------
@@ -872,7 +880,7 @@ for further analysis or export. ``dc_meshes`` is a list of the extracted surface
 meshes, in the same order as the structural frame -- index ``0`` is the youngest
 element, the fault:
 
-.. GENERATED FROM PYTHON SOURCE LINES 308-312
+.. GENERATED FROM PYTHON SOURCE LINES 316-320
 
 .. code-block:: Python
 
@@ -893,13 +901,13 @@ element, the fault:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 313-316
+.. GENERATED FROM PYTHON SOURCE LINES 321-324
 
-These vertex coordinates are in gempy's internal, rescaled coordinate system rather
+These vertex coordinates are in GemPy's internal, rescaled coordinate system rather
 than the model's real-world extent. ``input_transform`` (the same transform used to
 normalize input data before interpolation) maps them back:
 
-.. GENERATED FROM PYTHON SOURCE LINES 318-320
+.. GENERATED FROM PYTHON SOURCE LINES 326-328
 
 .. code-block:: Python
 
@@ -924,13 +932,13 @@ normalize input data before interpolation) maps them back:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 321-324
+.. GENERATED FROM PYTHON SOURCE LINES 329-332
 
 ``raw_arrays`` holds the underlying arrays directly -- the lithology block
 (``lith_block``), for instance, comes back as a flat array that needs reshaping to
 the grid's actual resolution to index into as a volume:
 
-.. GENERATED FROM PYTHON SOURCE LINES 326-329
+.. GENERATED FROM PYTHON SOURCE LINES 334-337
 
 .. code-block:: Python
 
@@ -950,7 +958,7 @@ the grid's actual resolution to index into as a volume:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 330-332
+.. GENERATED FROM PYTHON SOURCE LINES 338-340
 
 .. code-block:: Python
 
@@ -969,14 +977,14 @@ the grid's actual resolution to index into as a volume:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 333-337
+.. GENERATED FROM PYTHON SOURCE LINES 341-345
 
 Saving and loading a model
 ------------------------------
 A ``GeoModel`` can be saved to a single file and reloaded later, without needing to
 redo the setup above:
 
-.. GENERATED FROM PYTHON SOURCE LINES 339-341
+.. GENERATED FROM PYTHON SOURCE LINES 347-349
 
 .. code-block:: Python
 
@@ -990,14 +998,12 @@ redo the setup above:
 
  .. code-block:: none
 
-    /opt/buildAgent/work/3a8738c25f60c3c9/examples/tutorials/b_fundamentals/a01_basics.py:339: UserWarning: GemPy model serialization is still in development, and compatibility across GemPy versions is not guaranteed. .gempy files include version metadata to help identify the GemPy version used to save the model.
-      gp.save_model(geo_model, path='tutorial_basics_model.gempy')
 
     'tutorial_basics_model.gempy'
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 342-345
+.. GENERATED FROM PYTHON SOURCE LINES 350-353
 
 .. code-block:: Python
 
@@ -1008,13 +1014,6 @@ redo the setup above:
 
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    /opt/buildAgent/work/3a8738c25f60c3c9/examples/tutorials/b_fundamentals/a01_basics.py:342: UserWarning: GemPy model serialization is still in development, and compatibility across GemPy versions is not guaranteed. .gempy files include version metadata to help identify the GemPy version used to save the model.
-      reloaded_model = gp.load_model('tutorial_basics_model.gempy')
-
 
 .. raw:: html
 
@@ -1024,7 +1023,7 @@ redo the setup above:
               <tr><td>Structural Groups:</td><td>
         <table style="border-left:1.2px solid black;>
           <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
-          <tr><td>Name:</td><td>Fault_Series</td></tr>
+          <tr><td>Name:</td><td>Fault_Group</td></tr>
           <tr><td>Structural Relation:</td><td>StackRelationType.FAULT</td></tr>
           <tr><td>Elements:</td><td>
         <table width="50%" style="border-left:15px solid #527682;">
@@ -1036,7 +1035,7 @@ redo the setup above:
             <br>
         <table style="border-left:1.2px solid black;>
           <tr><th colspan="2"><b>StructuralGroup:</b></th></tr>
-          <tr><td>Name:</td><td>Strat_Series</td></tr>
+          <tr><td>Name:</td><td>Strat_Group</td></tr>
           <tr><td>Structural Relation:</td><td>StackRelationType.ERODE</td></tr>
           <tr><td>Elements:</td><td>
         <table width="50%" style="border-left:15px solid #ffbe00;">
@@ -1061,7 +1060,7 @@ redo the setup above:
             </td></tr>
         </table>
             </td></tr>
-              <tr><td>Fault Relations:</td><td><table style="border-collapse: collapse; table-layout: fixed;"><th></th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Fault_Seri...</th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Strat_Seri...</th><tr><th>Fault_Series</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></td></tr><tr><th>Strat_Series</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td></tr></table></td></tr>
+              <tr><td>Fault Relations:</td><td><table style="border-collapse: collapse; table-layout: fixed;"><th></th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Fault_Grou...</th><th style="transform: rotate(-35deg); height:150px; vertical-align: bottom; text-align: center;">Strat_Grou...</th><tr><th>Fault_Group</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #527682; width: 20px; height: 20px; border: 1px solid black;"></td></tr><tr><th>Strat_Group</th><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td><td style="background-color: #FFB6C1; width: 20px; height: 20px; border: 1px solid black;"></td></tr></table></td></tr>
               <tr><td></td><td>
             <table>
               <tr>
@@ -1076,17 +1075,16 @@ redo the setup above:
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 346-350
+.. GENERATED FROM PYTHON SOURCE LINES 354-357
 
 .. note::
-   Model serialization is still marked as under active development in gempy (you'll
-   see a ``UserWarning`` when saving/loading) -- it works, but the format may still
-   change in a future release.
+   Saving and loading emit a ``UserWarning``: serialization is still in development
+   and compatibility of ``.gempy`` files across GemPy versions is not guaranteed.
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 37.381 seconds)
+   **Total running time of the script:** (0 minutes 39.807 seconds)
 
 
 .. _sphx_glr_download_tutorials_b_fundamentals_a01_basics.py:

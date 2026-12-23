@@ -1,0 +1,222 @@
+
+
+.. _sphx_glr_how_to_data:
+
+Getting your data in
+--------------------
+
+Recipes for turning the data a geologist already has (GIS layers, map contacts on a DEM,
+compass notebooks, digitised sections, well tops, drillhole surveys, horizons from other
+software) into GemPy input, and checking it before you compute. Each page reads files the
+way you would read your own.
+
+.. container:: gp-section-meta
+
+   **Needs:** core GemPy and, depending on the page, ``geopandas``, ``pyogrio``,
+   ``shapely``, ``pyproj``, ``rasterio``, ``mplstereonet``, ``scipy``, ``pooch``,
+   ``pyvista`` and ``subsurface-terra`` (with ``wellpathpy``). Each page lists its own in a
+   **Requirements** box.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Turning contact traces and strike/dip measurements from a map into a model of a fold">
+
+.. only:: html
+
+  .. image:: /how_to/data/images/thumb/sphx_glr_a01_field_map_thumb.png
+    :alt:
+
+  :doc:`/how_to/data/a01_field_map`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">From a Field Map: Contacts and Strike/Dip</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Turning unit polygons, a table of dip measurements and a DEM into a first model with topography">
+
+.. only:: html
+
+  .. image:: /how_to/data/images/thumb/sphx_glr_b02_gis_layers_to_gempy_thumb.png
+    :alt:
+
+  :doc:`/how_to/data/b02_gis_layers_to_gempy`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">From GIS Layers to GemPy: A Geological Map, Field Measurements and a DEM</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Give digitised map contacts an elevation from a coarse DEM, measure what that choice costs, and check a first model against the map">
+
+.. only:: html
+
+  .. image:: /how_to/data/images/thumb/sphx_glr_c03_map_contacts_on_a_dem_thumb.png
+    :alt:
+
+  :doc:`/how_to/data/c03_map_contacts_on_a_dem`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Map Contacts on a Real DEM: The Turner Syncline</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Notations, magnetic declination, grid convergence, overturned beds and lineations">
+
+.. only:: html
+
+  .. image:: /how_to/data/images/thumb/sphx_glr_d04_compass_readings_thumb.png
+    :alt:
+
+  :doc:`/how_to/data/d04_compass_readings`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Compass Readings to Orientations</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Stereonets, outliers, duplicates and name mismatches in orientation and contact tables">
+
+.. only:: html
+
+  .. image:: /how_to/data/images/thumb/sphx_glr_e05_check_data_before_computing_thumb.png
+    :alt:
+
+  :doc:`/how_to/data/e05_check_data_before_computing`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Check Your Data Before You Compute</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Placing lines digitised on 2D sections along their map traces, and checking what a model built from them knows">
+
+.. only:: html
+
+  .. image:: /how_to/data/images/thumb/sphx_glr_f06_cross_sections_to_3d_thumb.png
+    :alt:
+
+  :doc:`/how_to/data/f06_cross_sections_to_3d`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Digitised Cross-Sections to 3D Points</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="From a collar table and a lithology-interval table to surface points and a GemPy model">
+
+.. only:: html
+
+  .. image:: /how_to/data/images/thumb/sphx_glr_g07_boreholes_with_pandas_thumb.png
+    :alt:
+
+  :doc:`/how_to/data/g07_boreholes_with_pandas`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Boreholes to a Model with pandas</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="From a well-tops table to a GemPy model: depths, picks, quality control, dips and a blind-well test">
+
+.. only:: html
+
+  .. image:: /how_to/data/images/thumb/sphx_glr_h08_formation_tops_thumb.png
+    :alt:
+
+  :doc:`/how_to/data/h08_formation_tops`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Formation Tops from Wells</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="From collar, survey and lithology logs of curving holes to exact 3D contacts and a model">
+
+.. only:: html
+
+  .. image:: /how_to/data/images/thumb/sphx_glr_i09_deviated_drillholes_thumb.png
+    :alt:
+
+  :doc:`/how_to/data/i09_deviated_drillholes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Deviated Drillholes</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Reading, cleaning and thinning dense surfaces before they go into GemPy">
+
+.. only:: html
+
+  .. image:: /how_to/data/images/thumb/sphx_glr_j10_horizons_from_other_software_thumb.png
+    :alt:
+
+  :doc:`/how_to/data/j10_horizons_from_other_software`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Horizons from Other Software</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /how_to/data/a01_field_map
+   /how_to/data/b02_gis_layers_to_gempy
+   /how_to/data/c03_map_contacts_on_a_dem
+   /how_to/data/d04_compass_readings
+   /how_to/data/e05_check_data_before_computing
+   /how_to/data/f06_cross_sections_to_3d
+   /how_to/data/g07_boreholes_with_pandas
+   /how_to/data/h08_formation_tops
+   /how_to/data/i09_deviated_drillholes
+   /how_to/data/j10_horizons_from_other_software
+

@@ -21,12 +21,11 @@
 Model 7 - Combination
 =======================
 
-Combining faults and unconformities
+A fold, an unconformity and a fault in one model.
 
-This script creates a folded domain featuring an unconformity and a fault using GemPy,
-an open-source, Python-based library for building implicit geological models.
+A fold, a flat unconformity and a fault are kept apart by three groups.
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-16
+.. GENERATED FROM PYTHON SOURCE LINES 9-15
 
 .. code-block:: Python
 
@@ -43,13 +42,31 @@ an open-source, Python-based library for building implicit geological models.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-21
+.. GENERATED FROM PYTHON SOURCE LINES 17-32
+
+What makes this geometry
+-------------------------
+The input is 102 surface points and 8 orientations on a 2500 x 1000 x 1000 m extent. ``rock1`` (45
+points) and ``rock2`` (39) are folded layers, with six orientations at x = 0 (dip 335, one per surface at
+each of three y values). ``rock3`` (15 points, z = 650 to 800) has one flat orientation at z = 800 and
+forms the unconformity. The fault has 3 points at x = 2000, z = 400 and one orientation with a dip of 55.
+
+Three groups give three scalar fields. ``Fault_Series`` is first, so it is the youngest and offsets
+everything else, including ``rock3``. ``Strat_Series1`` holds ``rock3`` and erodes ``Strat_Series2``,
+which holds the folded layers. The octree surface level is raised to 5 so the surface meshes, including
+the fault, are extracted at a finer level; the 20 x 20 x 20 grid makes the 2D lithology plots blocky.
+
+To try it, set the dip of the fault orientation to 75 in the CSV (download it and point ``path_to_data`` at it).
+The fault should become steeper, so it crosses fewer x values between the top and the bottom of the
+model.
+
+.. GENERATED FROM PYTHON SOURCE LINES 34-37
 
 Generate the model
 -------------------
 Define the path to the input data
 
-.. GENERATED FROM PYTHON SOURCE LINES 21-36
+.. GENERATED FROM PYTHON SOURCE LINES 37-52
 
 .. code-block:: Python
 
@@ -82,11 +99,11 @@ Define the path to the input data
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-38
+.. GENERATED FROM PYTHON SOURCE LINES 53-54
 
-Map the geological series to surfaces, then compute the model.
+Map the surfaces to groups, then compute the model.
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-56
+.. GENERATED FROM PYTHON SOURCE LINES 54-72
 
 .. code-block:: Python
 
@@ -112,17 +129,6 @@ Map the geological series to surfaces, then compute the model.
 
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    /opt/buildAgent/work/3a8738c25f60c3c9/venv/lib/python3.14/site-packages/gempy_engine/core/data/options/interpolation_options.py:291: DeprecationWarning: The number_octree_levels_surface attribute is deprecated and will be removed in the future. Useevaluation_options.number_octree_levels_surface instead.
-      warnings.warn("The number_octree_levels_surface attribute is deprecated and will be removed in the future. Use"
-    Chunking done: 6 chunks
-    Chunking done: 26 chunks
-    Chunking done: 13 chunks
-    Chunking done: 8 chunks
-
 
 .. raw:: html
 
@@ -132,13 +138,13 @@ Map the geological series to surfaces, then compute the model.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 57-60
+.. GENERATED FROM PYTHON SOURCE LINES 73-76
 
 2D visualization
 -----------------
 Plot the initial input data in the y direction, without computed results
 
-.. GENERATED FROM PYTHON SOURCE LINES 60-62
+.. GENERATED FROM PYTHON SOURCE LINES 76-78
 
 .. code-block:: Python
 
@@ -158,15 +164,15 @@ Plot the initial input data in the y direction, without computed results
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fda217792d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f3371b350>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 63-64
+.. GENERATED FROM PYTHON SOURCE LINES 79-80
 
 Plot the computed result in the y and x directions, with data
 
-.. GENERATED FROM PYTHON SOURCE LINES 64-67
+.. GENERATED FROM PYTHON SOURCE LINES 80-83
 
 .. code-block:: Python
 
@@ -199,15 +205,15 @@ Plot the computed result in the y and x directions, with data
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fda217795d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f2f7003d0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 68-69
+.. GENERATED FROM PYTHON SOURCE LINES 84-85
 
 Plot the lithology blocks accounting for fault offsets
 
-.. GENERATED FROM PYTHON SOURCE LINES 69-76
+.. GENERATED FROM PYTHON SOURCE LINES 85-92
 
 .. code-block:: Python
 
@@ -232,17 +238,17 @@ Plot the lithology blocks accounting for fault offsets
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fda2177add0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f3371b350>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 77-80
+.. GENERATED FROM PYTHON SOURCE LINES 93-96
 
 3D visualization
 -----------------
 Display the computed model in 3D
 
-.. GENERATED FROM PYTHON SOURCE LINES 80-81
+.. GENERATED FROM PYTHON SOURCE LINES 96-97
 
 .. code-block:: Python
 
@@ -283,14 +289,14 @@ Display the computed model in 3D
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fda224d4750>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f335f7850>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 7.200 seconds)
+   **Total running time of the script:** (0 minutes 8.222 seconds)
 
 
 .. _sphx_glr_download_examples_geometries_g07_combination.py:

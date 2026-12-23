@@ -21,12 +21,11 @@
 Model 5 - Fault
 =================
 
-Modeling a fault
+A fault with a constant offset, defined as its own group.
 
-This script demonstrates how to create a simple fault model with constant offset using
-GemPy, a Python-based, open-source library for implicit geological modeling.
+The fault is a separate group that offsets the layers by a fixed throw.
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-16
+.. GENERATED FROM PYTHON SOURCE LINES 9-15
 
 .. code-block:: Python
 
@@ -43,13 +42,30 @@ GemPy, a Python-based, open-source library for implicit geological modeling.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 17-20
+.. GENERATED FROM PYTHON SOURCE LINES 16-30
+
+What makes this geometry
+-------------------------
+The input is 22 surface points and 5 orientations. The layers have 8 points each on ``rock1`` and
+``rock2``: flat at z = 600 and 800 on the left (x = 0 and 200) and at z = 200 and 400 on the right (x =
+800 and 1000), with two dip-0 orientations (one per surface) at x = 100 and at x = 900. The contacts are therefore 400 m lower on
+the right. The fault has 6 points at x = 450 to 500 and one orientation at the centre with a dip of 60.
+
+The fault gets its own group, ``Fault_Series``, listed first because a fault is younger than the layers
+it cuts, and ``gp.set_is_fault`` gives that group the fault relation. The strata group stays at the
+default erode relation.
+
+To try it, change the dip of the fault orientation from 60 to 80 in ``model5_orientations.csv`` (download
+it and point ``path_to_data`` at your copy). The fault plane should become slightly steeper while the 400
+m offset stays the same. Moving the fault points changes the plane more clearly.
+
+.. GENERATED FROM PYTHON SOURCE LINES 32-35
 
 Generate the model
 -------------------
 Define the path to the input data
 
-.. GENERATED FROM PYTHON SOURCE LINES 20-34
+.. GENERATED FROM PYTHON SOURCE LINES 35-49
 
 .. code-block:: Python
 
@@ -81,11 +97,11 @@ Define the path to the input data
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 35-36
+.. GENERATED FROM PYTHON SOURCE LINES 50-51
 
-Map the geological series to surfaces, then compute the model.
+Map the surfaces to groups, then compute the model.
 
-.. GENERATED FROM PYTHON SOURCE LINES 36-50
+.. GENERATED FROM PYTHON SOURCE LINES 51-65
 
 .. code-block:: Python
 
@@ -116,13 +132,13 @@ Map the geological series to surfaces, then compute the model.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 51-54
+.. GENERATED FROM PYTHON SOURCE LINES 66-69
 
 2D visualization
 -----------------
 Plot the initial input data in the y direction, without computed results
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-56
+.. GENERATED FROM PYTHON SOURCE LINES 69-71
 
 .. code-block:: Python
 
@@ -142,15 +158,15 @@ Plot the initial input data in the y direction, without computed results
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fda217799d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f2ecf8b50>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 57-58
+.. GENERATED FROM PYTHON SOURCE LINES 72-73
 
 Plot the computed result in the y and x directions, with data
 
-.. GENERATED FROM PYTHON SOURCE LINES 58-61
+.. GENERATED FROM PYTHON SOURCE LINES 73-76
 
 .. code-block:: Python
 
@@ -183,17 +199,17 @@ Plot the computed result in the y and x directions, with data
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fda223044d0>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f4d5f81d0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 62-65
+.. GENERATED FROM PYTHON SOURCE LINES 77-80
 
 3D visualization
 -----------------
 Display the computed model in 3D
 
-.. GENERATED FROM PYTHON SOURCE LINES 65-67
+.. GENERATED FROM PYTHON SOURCE LINES 80-82
 
 .. code-block:: Python
 
@@ -235,14 +251,14 @@ Display the computed model in 3D
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fda2067bbd0>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f338a8590>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.578 seconds)
+   **Total running time of the script:** (0 minutes 1.742 seconds)
 
 
 .. _sphx_glr_download_examples_geometries_e05_fault.py:

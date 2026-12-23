@@ -1575,7 +1575,7 @@ One row per package:
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 5.873 seconds)
+   **Total running time of the script:** (0 minutes 5.955 seconds)
 
 
 .. _sphx_glr_download_tutorials_g_resource_estimation_n14_industrial_minerals.py:

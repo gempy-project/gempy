@@ -630,12 +630,6 @@ GemPy model, solved again at 75 x 30 x 75 cells.
 
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Chunking done: 14 chunks
-
 
 
 
@@ -768,7 +762,7 @@ first row is the ``CHOICES`` ratio; the others use the stronger ratio.
           <td>0.045</td>
           <td>0.027</td>
           <td>60355.0</td>
-          <td>13.715</td>
+          <td>13.881</td>
         </tr>
         <tr>
           <th rowspan="5" valign="top">6.0</th>
@@ -776,35 +770,35 @@ first row is the ``CHOICES`` ratio; the others use the stronger ratio.
           <td>2.317</td>
           <td>0.635</td>
           <td>4981.0</td>
-          <td>1.145</td>
+          <td>1.188</td>
         </tr>
         <tr>
           <th>18-connected, radius 1</th>
           <td>0.845</td>
           <td>0.334</td>
           <td>13731.0</td>
-          <td>2.727</td>
+          <td>2.746</td>
         </tr>
         <tr>
           <th>26-connected, radius 1</th>
           <td>0.765</td>
           <td>0.304</td>
           <td>18843.0</td>
-          <td>3.760</td>
+          <td>3.794</td>
         </tr>
         <tr>
           <th>26-connected, radius 2</th>
           <td>0.123</td>
           <td>0.055</td>
           <td>60355.0</td>
-          <td>13.646</td>
+          <td>13.547</td>
         </tr>
         <tr>
           <th>26-connected, radius 3</th>
           <td>0.043</td>
           <td>0.022</td>
           <td>144011.0</td>
-          <td>43.777</td>
+          <td>43.323</td>
         </tr>
       </tbody>
     </table>
@@ -996,17 +990,17 @@ run time and the P90 error of the finite covariance.
         <tr>
           <th>16</th>
           <td>0.363</td>
-          <td>0.010</td>
+          <td>0.013</td>
         </tr>
         <tr>
           <th>64</th>
           <td>0.173</td>
-          <td>0.014</td>
+          <td>0.017</td>
         </tr>
         <tr>
           <th>256</th>
           <td>0.069</td>
-          <td>0.024</td>
+          <td>0.023</td>
         </tr>
         <tr>
           <th>1024</th>
@@ -1016,7 +1010,7 @@ run time and the P90 error of the finite covariance.
         <tr>
           <th>4096</th>
           <td>0.016</td>
-          <td>0.228</td>
+          <td>0.392</td>
         </tr>
       </tbody>
     </table>
@@ -2257,7 +2251,7 @@ One row per package.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 20.152 seconds)
+   **Total running time of the script:** (0 minutes 20.258 seconds)
 
 
 .. _sphx_glr_download_tutorials_e_geological_space_c03_embeddings_and_tetrahedra.py:

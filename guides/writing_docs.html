@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Writing a documentation page &#8212; GemPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../_static/styles/theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/gempy.css?v=241c9195" />
+  
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=bbd35c604f57c52de8e4"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4">
+
+    <script src="../_static/documentation_options.js?v=a1254998"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'guides/writing_docs';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/gempy.js?v=f15e78af"></script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="API" href="../api_reference.html" />
+    <link rel="prev" title="Resource reporting with GemPy" href="../resource_reporting.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.2.0a1.dev11+g9c0f4e665.d20261026" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../_static/gempy.png" class="logo__image only-light" alt="GemPy - Home"/>
+    <img src="../_static/gempy_dark.png" class="logo__image only-dark pst-js-only" alt="GemPy - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../start_here.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../how_to/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api_reference.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../start_here.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../how_to/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api_reference.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Look it up</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cheat_sheet.html">Cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="geological_relations.html">Geological relations reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="data_model.html">The GemPy data model</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Settings and numerics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../meshing_and_field_queries.html">Meshing options and fixed-weight field queries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../numerical_robustness.html">Numerical robustness</a></li>
+<li class="toctree-l1"><a class="reference internal" href="performance.html">Performance and hardware</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Working with GemPy</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="jupyter.html">Working in Jupyter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migrating_from_gempy2.html">Migrating from GemPy 2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../resource_reporting.html">Resource reporting with GemPy</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Writing a documentation page</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Writing a documentation page</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="writing-a-documentation-page">
+<span id="writing-docs"></span><h1>Writing a documentation page<a class="headerlink" href="#writing-a-documentation-page" title="Link to this heading">#</a></h1>
+<p>This guide is for contributors who want to add a tutorial to the gallery or a guide like this
+one. It covers where files go, how a gallery page is built, the house style, the Requirements
+card and <strong>Built with</strong> cell for pages that need extra packages, how to run a single page,
+and how to build the whole site. For code contributions in general, see
+<a class="reference external" href="https://github.com/gempy-project/gempy/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>; for the
+release and publishing procedure of the documentation, see the “Documentation update” section of
+<a class="reference external" href="https://github.com/gempy-project/gempy/blob/main/DevelopersGuide.md">DevelopersGuide.md</a>.</p>
+<section id="two-kinds-of-page">
+<h2>Two kinds of page<a class="headerlink" href="#two-kinds-of-page" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Gallery pages</strong> are Python scripts: tutorials in <code class="docutils literal notranslate"><span class="pre">examples/tutorials/&lt;section&gt;/</span></code>, recipes for
+one task in <code class="docutils literal notranslate"><span class="pre">examples/how_to/&lt;section&gt;/</span></code> and finished models in <code class="docutils literal notranslate"><span class="pre">examples/examples/&lt;section&gt;/</span></code>.
+The documentation build runs them with <a class="reference external" href="https://sphinx-gallery.github.io/">sphinx-gallery</a> and
+turns them into pages under <code class="docutils literal notranslate"><span class="pre">docs/source/tutorials/&lt;section&gt;/</span></code> (or <code class="docutils literal notranslate"><span class="pre">how_to</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">examples</span></code>), with their output and figures. Use a gallery
+page whenever the reader should see code run.</p></li>
+<li><p><strong>Guides</strong> are reStructuredText files in <code class="docutils literal notranslate"><span class="pre">docs/source/</span></code> (this page is
+<code class="docutils literal notranslate"><span class="pre">docs/source/guides/writing_docs.rst</span></code>). Use a guide for concepts, reference and
+procedures, where the text matters more than a live run. Add a new guide to a card and
+a toctree in <code class="docutils literal notranslate"><span class="pre">docs/source/guides/index.rst</span></code>; a page that no toctree lists is built with a warning.</p></li>
+</ul>
+</section>
+<section id="gallery-layout">
+<h2>Gallery layout<a class="headerlink" href="#gallery-layout" title="Link to this heading">#</a></h2>
+<p>Each section of the gallery is a folder, here one under <code class="docutils literal notranslate"><span class="pre">examples/tutorials/</span></code>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">examples</span><span class="o">/</span><span class="n">tutorials</span><span class="o">/</span>
+    <span class="n">README</span><span class="o">.</span><span class="n">rst</span>                  <span class="n">title</span> <span class="ow">and</span> <span class="n">intro</span> <span class="n">of</span> <span class="n">the</span> <span class="n">whole</span> <span class="n">gallery</span>
+    <span class="n">b_fundamentals</span><span class="o">/</span>
+        <span class="n">README</span><span class="o">.</span><span class="n">rst</span>              <span class="n">title</span> <span class="ow">and</span> <span class="n">intro</span> <span class="n">of</span> <span class="n">this</span> <span class="n">section</span>
+        <span class="n">a01_basics</span><span class="o">.</span><span class="n">py</span>           <span class="n">one</span> <span class="n">page</span> <span class="n">per</span> <span class="n">file</span>
+        <span class="n">b02_cross_section</span><span class="o">.</span><span class="n">py</span>
+        <span class="o">...</span>
+        <span class="n">_hidden</span><span class="o">/</span>                <span class="n">scripts</span> <span class="n">that</span> <span class="n">are</span> <span class="ow">not</span> <span class="n">part</span> <span class="n">of</span> <span class="n">the</span> <span class="n">gallery</span>
+</pre></div>
+</div>
+<p>Rules that the build relies on:</p>
+<ul class="simple">
+<li><p>Every section folder has a <code class="docutils literal notranslate"><span class="pre">README.rst</span></code>. Its first heading is the section title, followed by
+a short paragraph on what the section covers and what it needs (core GemPy, or which plugins).
+A subfolder without a <code class="docutils literal notranslate"><span class="pre">README.rst</span></code> is skipped by sphinx-gallery without any warning, so a
+new section whose README is missing simply does not appear. The same rule keeps <code class="docutils literal notranslate"><span class="pre">_hidden</span></code>
+folders, such as <code class="docutils literal notranslate"><span class="pre">examples/tutorials/b_fundamentals/_hidden</span></code>, out of the gallery: they hold
+scripts that are not pages. A subfolder with a README inside a section becomes a nested
+section (see <code class="docutils literal notranslate"><span class="pre">c_advanced/json_io</span></code>).</p></li>
+<li><p>Files are named <code class="docutils literal notranslate"><span class="pre">&lt;letter&gt;&lt;two</span> <span class="pre">digits&gt;_&lt;topic&gt;.py</span></code>, for example <code class="docutils literal notranslate"><span class="pre">c03_grids.py</span></code>. Pages are
+sorted by file name (<code class="docutils literal notranslate"><span class="pre">within_subsection_order</span></code> is <code class="docutils literal notranslate"><span class="pre">FileNameSortKey</span></code>), so the prefix sets
+the reading order. The file stem is part of the page’s URL and cross-reference label, so
+choose it once.</p></li>
+<li><p>The order of the sections is set by <code class="docutils literal notranslate"><span class="pre">subsection_order</span></code> in <code class="docutils literal notranslate"><span class="pre">sphinx_gallery_conf</span></code> in
+<code class="docutils literal notranslate"><span class="pre">docs/source/conf.py</span></code>, which lists the section folders explicitly. A new section has to be
+added there, otherwise it falls under the <code class="docutils literal notranslate"><span class="pre">&quot;*&quot;</span></code> entry at the end. The folder letter does not
+decide the order: <code class="docutils literal notranslate"><span class="pre">c_advanced</span></code> is listed last on purpose. <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> is shared, so change it
+in a separate, small commit and mention it in the pull request.</p></li>
+</ul>
+<p>To link to a gallery page from another page, use the label sphinx-gallery generates from the section
+and the file stem:</p>
+<div class="highlight-rst notranslate"><div class="highlight"><pre><span></span><span class="na">:ref:</span><span class="nv">`sphx_glr_tutorials_b_fundamentals_a01_basics.py`</span>
+</pre></div>
+</div>
+<p>To link to a guide, use <code class="docutils literal notranslate"><span class="pre">:doc:</span></code> with the path from <code class="docutils literal notranslate"><span class="pre">docs/source</span></code> and no extension, for example
+<code class="docutils literal notranslate"><span class="pre">:doc:`/guides/writing_docs`</span></code>.</p>
+</section>
+<section id="anatomy-of-a-gallery-page">
+<h2>Anatomy of a gallery page<a class="headerlink" href="#anatomy-of-a-gallery-page" title="Link to this heading">#</a></h2>
+<p>A page has a module docstring and a series of cells. The docstring becomes the top of the page: a
+title underlined with <code class="docutils literal notranslate"><span class="pre">===</span></code>, a one-line subtitle, and a short introduction that says what the
+reader will do and learn. Cells start with <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">%%</span></code>. The comment lines right after a <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">%%</span></code>
+line form a text block written in reStructuredText; the rest of the cell is code, and all code
+runs in order, in one shared namespace. Comments inside a code block stay code comments. A
+heading inside a prose cell is a comment line followed by a comment line of dashes.
+A page ends with the <code class="docutils literal notranslate"><span class="pre">sphinx_gallery_thumbnail_number</span></code> line.</p>
+<p>This is a minimal template. It runs on the default CPU engine in about 20 seconds:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sd">"""</span>
+<span class="sd">Title of the Page</span>
+<span class="sd">=================</span>
+
+<span class="sd">One-line subtitle saying what the page shows</span>
+
+<span class="sd">The introduction: two or three sentences on what the reader does here, what they need to</span>
+<span class="sd">know first, and what they will have at the end. Define a term the first time it appears.</span>
+<span class="sd">"""</span>
+
+<span class="c1"># sphinx_gallery_start_ignore</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">legend_outside</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Move the input-data legend of the last 2D plot to the right of the section."""</span>
+    <span class="n">legend</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">gcf</span><span class="p">()</span><span class="o">.</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">get_legend</span><span class="p">()</span>
+    <span class="n">legend</span><span class="o">.</span><span class="n">set_loc</span><span class="p">(</span><span class="s2">"upper left"</span><span class="p">)</span>
+    <span class="n">legend</span><span class="o">.</span><span class="n">set_bbox_to_anchor</span><span class="p">((</span><span class="mf">1.01</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+<span class="c1"># sphinx_gallery_end_ignore</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">gempy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">gempy_viewer</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gpv</span>
+
+<span class="c1"># %%</span>
+<span class="c1"># Load the data</span>
+<span class="c1"># -------------</span>
+<span class="c1"># Surface points and orientations come from the ``gempy_data`` repository. The hashes make</span>
+<span class="c1"># ``pooch`` check the download.</span>
+
+<span class="c1"># %%</span>
+<span class="n">data_path</span> <span class="o">=</span> <span class="s1">'https://raw.githubusercontent.com/cgre-aachen/gempy_data/master/'</span>
+<span class="n">input_dir</span> <span class="o">=</span> <span class="n">data_path</span> <span class="o">+</span> <span class="s2">"data/input_data/getting_started/"</span>
+
+<span class="n">geo_model</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">create_geomodel</span><span class="p">(</span>
+    <span class="n">project_name</span><span class="o">=</span><span class="s1">'template'</span><span class="p">,</span>
+    <span class="n">extent</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2000</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2000</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">750</span><span class="p">],</span>
+    <span class="n">refinement</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">importer_helper</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">ImporterHelper</span><span class="p">(</span>
+        <span class="n">path_to_orientations</span><span class="o">=</span><span class="n">input_dir</span> <span class="o">+</span> <span class="s2">"simple_fault_model_orientations.csv"</span><span class="p">,</span>
+        <span class="n">path_to_surface_points</span><span class="o">=</span><span class="n">input_dir</span> <span class="o">+</span> <span class="s2">"simple_fault_model_points.csv"</span><span class="p">,</span>
+        <span class="n">hash_surface_points</span><span class="o">=</span><span class="s2">"4cdd54cd510cf345a583610585f2206a2936a05faaae05595b61febfc0191563"</span><span class="p">,</span>
+        <span class="n">hash_orientations</span><span class="o">=</span><span class="s2">"7ba1de060fc8df668d411d0207a326bc94a6cdca9f5fe2ed511fd4db6b3f3526"</span><span class="p">,</span>
+    <span class="p">)</span>
+<span class="p">)</span>
+
+<span class="c1"># %%</span>
+<span class="c1"># The file holds points for one fault surface and four stratigraphic surfaces. ``map_stack_to_surfaces`` puts them</span>
+<span class="c1"># into two groups, and ``set_is_fault`` marks the first group as a fault.</span>
+
+<span class="c1"># %%</span>
+<span class="n">gp</span><span class="o">.</span><span class="n">map_stack_to_surfaces</span><span class="p">(</span>
+    <span class="n">gempy_model</span><span class="o">=</span><span class="n">geo_model</span><span class="p">,</span>
+    <span class="n">mapping_object</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"Fault_Series"</span><span class="p">:</span> <span class="s1">'Main_Fault'</span><span class="p">,</span>
+        <span class="s2">"Strat_Series"</span><span class="p">:</span> <span class="p">(</span><span class="s1">'Sandstone_2'</span><span class="p">,</span> <span class="s1">'Siltstone'</span><span class="p">,</span> <span class="s1">'Shale'</span><span class="p">,</span> <span class="s1">'Sandstone_1'</span><span class="p">),</span>
+    <span class="p">},</span>
+<span class="p">)</span>
+<span class="n">gp</span><span class="o">.</span><span class="n">set_is_fault</span><span class="p">(</span><span class="n">geo_model</span><span class="p">,</span> <span class="p">[</span><span class="s2">"Fault_Series"</span><span class="p">])</span>
+
+<span class="c1"># %%</span>
+<span class="c1"># Compute and look at the model</span>
+<span class="c1"># -----------------------------</span>
+<span class="c1"># Every figure a cell creates is shown below it. A table or other value is shown only if it</span>
+<span class="c1"># is the last expression of the cell.</span>
+
+<span class="c1"># %%</span>
+<span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span><span class="p">(</span><span class="n">geo_model</span><span class="p">)</span>
+<span class="n">gpv</span><span class="o">.</span><span class="n">plot_2d</span><span class="p">(</span><span class="n">geo_model</span><span class="p">,</span> <span class="n">cell_number</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">legend_outside</span><span class="p">()</span>
+
+<span class="c1"># %%</span>
+<span class="c1"># What to take away</span>
+<span class="c1"># -----------------</span>
+<span class="c1"># * One sentence per point the page made.</span>
+
+<span class="c1"># sphinx_gallery_thumbnail_number = 1</span>
+</pre></div>
+</div>
+<p>Conventions for the parts of a page:</p>
+<ul class="simple">
+<li><p><strong>Title and subtitle.</strong> Title in title case, subtitle a single line without a final full stop.</p></li>
+<li><p><strong>Cells.</strong> One idea per cell. Put the prose that explains a result before or after the cell
+that produces it, not inside the code.</p></li>
+<li><p><strong>Headings.</strong> Inside a page use <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">---</span></code> underlines, as in the template. Keep to one level
+below the title where you can.</p></li>
+<li><p><strong>Thumbnail.</strong> <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">sphinx_gallery_thumbnail_number</span> <span class="pre">=</span> <span class="pre">N</span></code> picks the Nth figure of the page
+(counting from 1; <code class="docutils literal notranslate"><span class="pre">-1</span></code> is the last) as the card image in the gallery index. Choose the figure
+that best represents the page, usually a model section or a 3D view, not a plot of an axis.</p></li>
+<li><p><strong>Speed.</strong> The documentation build runs every page. Aim for under a minute on a CPU: small
+resolutions and a <code class="docutils literal notranslate"><span class="pre">refinement</span></code> of 4 or 5 unless the page is about refinement itself.</p></li>
+<li><p><strong>Files.</strong> A page may write files while it runs, for example a saved model. Delete them before
+you commit, and check <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code>.</p></li>
+</ul>
+<section id="terminology">
+<h3>Terminology<a class="headerlink" href="#terminology" title="Link to this heading">#</a></h3>
+<p>Use “GemPy” in prose and <code class="docutils literal notranslate"><span class="pre">gempy</span></code> only for the package and the import. A <em>surface</em> is a boundary;
+a <em>unit</em> (or layer) is the rock between two surfaces. <em>Surface points</em> are points on a surface and
+<em>orientations</em> are dip measurements, the gradient of the surface. Units are grouped into
+<em>structural groups</em>, “groups” for short. Older pages and API names call them “series” or “stacks”
+(for example <code class="docutils literal notranslate"><span class="pre">map_stack_to_surfaces</span></code>); say so once where it is relevant. The first entry of
+the group order is the youngest. The relations are erode, onlap, fault and basement. Link new terms
+to <a class="reference internal" href="glossary.html"><span class="doc">Glossary</span></a> where they first appear on pages for beginners.</p>
+<p>Write plain, direct sentences, and define a term once. Avoid “simply”, “just” and “easy”. Every
+statement about GemPy’s behaviour must hold for the current code; when you are unsure, read the
+source.</p>
+</section>
+</section>
+<section id="house-style">
+<h2>House style<a class="headerlink" href="#house-style" title="Link to this heading">#</a></h2>
+<p>The look of the figures is set once, for the whole gallery, in
+<code class="docutils literal notranslate"><span class="pre">docs/source/gp_gallery_style.py</span></code> and <code class="docutils literal notranslate"><span class="pre">docs/source/gempy.mplstyle</span></code>. Before every page,
+sphinx-gallery calls <code class="docutils literal notranslate"><span class="pre">reset_style</span></code> from that module (the <code class="docutils literal notranslate"><span class="pre">reset_modules</span></code> entry in
+<code class="docutils literal notranslate"><span class="pre">sphinx_gallery_conf</span></code>), which applies the matplotlib style, the PyVista theme (document theme,
+a fixed window size, fonts and colours), and the pandas display options. As a result:</p>
+<ul>
+<li><p><strong>No per-page styling.</strong> Do not set fonts, font sizes, colours, colormaps, figure sizes or
+PyVista themes in a page, and do not call <code class="docutils literal notranslate"><span class="pre">plt.style.use</span></code>. If the style needs to change, change
+it in <code class="docutils literal notranslate"><span class="pre">gp_gallery_style.py</span></code> so that every page changes with it.</p></li>
+<li><p><strong>Let the viewer choose colours.</strong> The unit colours come from the model, so the same unit has
+the same colour on every figure.</p></li>
+<li><p><strong>Legend outside the axes.</strong> <code class="docutils literal notranslate"><span class="pre">gempy_viewer</span></code> places the legend of a 2D section inside the
+axes, where it can hide data. Move it to the right of the axes. The pattern, used in
+<code class="docutils literal notranslate"><span class="pre">examples/tutorials/b_fundamentals/a01_basics.py</span></code>, is a helper defined inside an ignore block
+and called after the plot:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># sphinx_gallery_start_ignore</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">legend_outside</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Move the input-data legend of the last 2D plot to the right of the section."""</span>
+    <span class="n">legend</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">gcf</span><span class="p">()</span><span class="o">.</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">get_legend</span><span class="p">()</span>
+    <span class="n">legend</span><span class="o">.</span><span class="n">set_loc</span><span class="p">(</span><span class="s2">"upper left"</span><span class="p">)</span>
+    <span class="n">legend</span><span class="o">.</span><span class="n">set_bbox_to_anchor</span><span class="p">((</span><span class="mf">1.01</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+<span class="c1"># sphinx_gallery_end_ignore</span>
+</pre></div>
+</div>
+<p>Pages that build their own matplotlib figures use a variant that takes the axes, such as
+<code class="docutils literal notranslate"><span class="pre">legend_outside(ax,</span> <span class="pre">handles)</span></code> in <code class="docutils literal notranslate"><span class="pre">g_resource_estimation/l12_extrapolation.py</span></code>.</p>
+</li>
+<li><p><strong>Ignore blocks.</strong> Code between <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">sphinx_gallery_start_ignore</span></code> and
+<code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">sphinx_gallery_end_ignore</span></code> runs but is not shown on the page. Use it for what would distract
+the reader: silencing a warning, or a plot helper such as <code class="docutils literal notranslate"><span class="pre">legend_outside</span></code>. Do not hide code
+that the reader needs to reproduce a result.</p></li>
+<li><p><strong>Config comments.</strong> <code class="docutils literal notranslate"><span class="pre">remove_config_comments</span></code> is on, so <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">sphinx_gallery_*</span></code> lines never
+show on the page.</p></li>
+</ul>
+</section>
+<section id="requirements-card-and-built-with-cell">
+<h2>Requirements card and Built with cell<a class="headerlink" href="#requirements-card-and-built-with-cell" title="Link to this heading">#</a></h2>
+<p>Core GemPy means <code class="docutils literal notranslate"><span class="pre">gempy</span></code>, <code class="docutils literal notranslate"><span class="pre">gempy_engine</span></code> and <code class="docutils literal notranslate"><span class="pre">gempy_viewer</span></code> with the default numpy backend.
+A page that needs anything else, such as <code class="docutils literal notranslate"><span class="pre">gempy_plugins</span></code>, <code class="docutils literal notranslate"><span class="pre">subsurface</span></code>, <code class="docutils literal notranslate"><span class="pre">flopy</span></code> or PyTorch,
+follows the convention described under <a class="reference internal" href="../installation.html#optional-plugins"><span class="std std-ref">Optional plugins</span></a> in the installation guide. It has
+two parts.</p>
+<p><strong>Requirements card.</strong> In the module docstring, after the introduction, a card with the <code class="docutils literal notranslate"><span class="pre">gp-requirements</span></code>
+class (styled in <code class="docutils literal notranslate"><span class="pre">docs/source/_static/gempy.css</span></code>). It holds the maturity of the module
+(<code class="docutils literal notranslate"><span class="pre">stable</span></code>, <code class="docutils literal notranslate"><span class="pre">beta</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha</span></code> or <code class="docutils literal notranslate"><span class="pre">wip</span></code>), the run time, where the package is maintained, the
+install command, and the packages used beyond core GemPy with what each is used for:</p>
+<div class="highlight-rst notranslate"><div class="highlight"><pre><span></span><span class="p">..</span> <span class="ow">card</span><span class="p">::</span> Requirements
+   <span class="nc">:class-card:</span> gp-requirements
+
+   <span class="na">:bdg-success:</span><span class="nv">`stable`</span> <span class="na">:bdg-secondary-line:</span><span class="nv">`runs in about 1 s`</span>
+   <span class="na">:bdg-secondary-line:</span><span class="nv">`maintained in gempy_plugins`</span>
+
+<span class="p">   ..</span> <span class="ow">code-block</span><span class="p">::</span> <span class="k">bash</span>
+
+      pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"gempy_plugins[topology]"</span>
+
+   <span class="gs">**Beyond core GemPy:**</span> <span class="s">``gempy_plugins``</span> (topology analysis: adjacency graph,
+   centroids, look-up tables), <span class="s">``matplotlib``</span> (adjacency-matrix plot)
+</pre></div>
+</div>
+<p>Take the extra to install from the list in <a class="reference internal" href="../installation.html#optional-plugins"><span class="std std-ref">Optional plugins</span></a>; the <code class="docutils literal notranslate"><span class="pre">gempy_plugins</span></code>
+<code class="docutils literal notranslate"><span class="pre">setup.py</span></code> and README are the source of truth. The maturity badge is <code class="docutils literal notranslate"><span class="pre">:bdg-success:</span></code> for <code class="docutils literal notranslate"><span class="pre">stable</span></code>, <code class="docutils literal notranslate"><span class="pre">:bdg-info:</span></code> for <code class="docutils literal notranslate"><span class="pre">beta</span></code> and
+<code class="docutils literal notranslate"><span class="pre">:bdg-warning:</span></code> for <code class="docutils literal notranslate"><span class="pre">alpha</span></code>. There is no convention for <code class="docutils literal notranslate"><span class="pre">wip</span></code> yet; ask in the pull request. Pages that use only core GemPy and still carry a card say
+<code class="docutils literal notranslate"><span class="pre">maintained</span> <span class="pre">in</span> <span class="pre">core</span> <span class="pre">GemPy</span></code>. See <code class="docutils literal notranslate"><span class="pre">examples/tutorials/f_interpolation/a01_kriging.py</span></code> for a
+page with a full card.</p>
+<p><strong>Built with cell.</strong> The last cells of the page: a prose cell titled “Built with” and a code cell
+that tabulates the versions of the packages the page used, so a reader can compare their
+environment with the one that produced the page. Copy the cell from
+<code class="docutils literal notranslate"><span class="pre">examples/tutorials/c_advanced/e05_gradients_and_pytorch.py</span></code> and change the package tuple to
+the packages your page imports. The cell imports <code class="docutils literal notranslate"><span class="pre">sys</span></code> itself and uses pandas as <code class="docutils literal notranslate"><span class="pre">pd</span></code>, so
+import pandas in the page. Keep it as the last cell. Pages that use only core GemPy need neither the card nor the cell, and the section
+<code class="docutils literal notranslate"><span class="pre">README.rst</span></code> says so in its “Needs” line.</p>
+</section>
+<section id="data">
+<h2>Data<a class="headerlink" href="#data" title="Link to this heading">#</a></h2>
+<p>Pages must run on a clean checkout, so they do not read files from your machine. Input data comes
+from the <code class="docutils literal notranslate"><span class="pre">gempy_data</span></code> repository, <a class="reference external" href="https://github.com/cgre-aachen/gempy_data">cgre-aachen/gempy_data</a>, through raw GitHub URLs, as in the template. Give
+every downloaded file a SHA-256 hash. <code class="docutils literal notranslate"><span class="pre">ImporterHelper</span></code> takes <code class="docutils literal notranslate"><span class="pre">hash_surface_points</span></code> and
+<code class="docutils literal notranslate"><span class="pre">hash_orientations</span></code> and hands them to <code class="docutils literal notranslate"><span class="pre">pooch</span></code>, which refuses a file that does not match. To
+get the hash of a new file, run the page once without the hash arguments: GemPy prints
+<code class="docutils literal notranslate"><span class="pre">Surface</span> <span class="pre">points</span> <span class="pre">hash:</span></code> and <code class="docutils literal notranslate"><span class="pre">Orientations</span> <span class="pre">hash:</span></code> for each file it fetched. Check that the file is the
+one you meant, then paste the values. New data files go into <code class="docutils literal notranslate"><span class="pre">gempy_data</span></code> first, in a pull request
+to that repository; the page links to the file by path on its <code class="docutils literal notranslate"><span class="pre">master</span></code> branch. Data
+for pages outside the <code class="docutils literal notranslate"><span class="pre">ImporterHelper</span></code> path can be fetched directly with <code class="docutils literal notranslate"><span class="pre">pooch.retrieve</span></code> and a
+<code class="docutils literal notranslate"><span class="pre">known_hash</span></code>.</p>
+</section>
+<section id="running-one-page">
+<h2>Running one page<a class="headerlink" href="#running-one-page" title="Link to this heading">#</a></h2>
+<p>While you write, run the page as a script from its own folder. Relative paths then behave as
+they do in the build, and a failed cell is easy to see:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>examples/tutorials/b_fundamentals
+$<span class="w"> </span>python<span class="w"> </span>a01_basics.py
+</pre></div>
+</div>
+<p>Run this way, the plots open in windows, and PyVista needs a display. Without one, set
+<code class="docutils literal notranslate"><span class="pre">MPLBACKEND=Agg</span></code> and <code class="docutils literal notranslate"><span class="pre">PYVISTA_OFF_SCREEN=true</span></code>. The figures then are not saved, and the house
+style is not applied, because sphinx-gallery applies it. To see the page as readers will, build only that page
+with the Sphinx option that overrides the gallery’s <code class="docutils literal notranslate"><span class="pre">filename_pattern</span></code> (a regular expression
+matched against the file path):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>docs
+$<span class="w"> </span>make<span class="w"> </span>html<span class="w"> </span><span class="nv">SPHINXOPTS</span><span class="o">=</span><span class="s2">"-D sphinx_gallery_conf.filename_pattern=/a01_basics\.py"</span>
+</pre></div>
+</div>
+<p>Every other gallery page is then listed but not executed. Open <code class="docutils literal notranslate"><span class="pre">docs/build/html/index.html</span></code> and
+find the page in its section. Check that each figure shows what the prose says about it, that the
+legend does not cover data, and that the thumbnail is the figure you meant.</p>
+</section>
+<section id="building-the-docs">
+<h2>Building the docs<a class="headerlink" href="#building-the-docs" title="Link to this heading">#</a></h2>
+<p>The documentation needs the packages in <code class="docutils literal notranslate"><span class="pre">requirements/docs_requirements.txt</span></code>, which includes
+Sphinx, sphinx-gallery, the theme and the other packages the gallery pages import. The build
+also needs your checkout of GemPy installed in editable mode, so the pages run against your
+branch (<code class="docutils literal notranslate"><span class="pre">docs/source/conf.py</span></code> imports <code class="docutils literal notranslate"><span class="pre">gempy</span></code>). From the repository root:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements/docs_requirements.txt
+$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>docs
+$<span class="w"> </span>make<span class="w"> </span>html
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">html</span></code> runs every gallery page, so the first full build can take a long time. The result is
+in <code class="docutils literal notranslate"><span class="pre">docs/build/html</span></code>. sphinx-gallery caches the output of pages it has run, and re-executes a page
+when its source changes. To build the text and layout without running any page, use the
+target defined in <code class="docutils literal notranslate"><span class="pre">docs/Makefile</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>make<span class="w"> </span>html-noplot
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">html-noplot</span></code> passes <code class="docutils literal notranslate"><span class="pre">-D</span> <span class="pre">plot_gallery=0</span></code>: the gallery pages appear with their code and prose,
+but with no output and no figures. The target ignores <code class="docutils literal notranslate"><span class="pre">SPHINXOPTS</span></code>, so the single-page
+<code class="docutils literal notranslate"><span class="pre">-D</span></code> option above works only with <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">html</span></code>. Use it to check reStructuredText, cross-references and the
+toctree. Gallery pages are generated into <code class="docutils literal notranslate"><span class="pre">docs/source/tutorials/</span></code> and <code class="docutils literal notranslate"><span class="pre">docs/source/how_to/</span></code>, as are the backreference
+files in <code class="docutils literal notranslate"><span class="pre">docs/source/gen_modules</span></code>; these folders are build output, so do not commit them.</p>
+</section>
+<section id="before-you-open-a-pull-request">
+<h2>Before you open a pull request<a class="headerlink" href="#before-you-open-a-pull-request" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>The page runs from top to bottom without errors on the default CPU engine, in under a minute.</p></li>
+<li><p>Every figure shows what the text says. Open them; do not trust the code.</p></li>
+<li><p>No fonts, colours or sizes are set in the page, and no stray files are left next to it.</p></li>
+<li><p>Pages that need extra packages have the Requirements card and the Built with cell, and the
+section <code class="docutils literal notranslate"><span class="pre">README.rst</span></code> mentions them.</p></li>
+<li><p>Cross-references resolve: build with <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">html-noplot</span></code> and read the warnings for your page.</p></li>
+<li><p>The commit message starts with a type tag in brackets, <code class="docutils literal notranslate"><span class="pre">[DOC]</span></code> (<code class="docutils literal notranslate"><span class="pre">DevelopersGuide.md</span></code> writes the types as <code class="docutils literal notranslate"><span class="pre">DOC:</span></code>; the git history uses the bracket form), and the pull request follows <code class="docutils literal notranslate"><span class="pre">CONTRIBUTING.md</span></code>.</p></li>
+</ol>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../resource_reporting.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Resource reporting with GemPy</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../api_reference.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">API</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-kinds-of-page">Two kinds of page</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gallery-layout">Gallery layout</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anatomy-of-a-gallery-page">Anatomy of a gallery page</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#terminology">Terminology</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#house-style">House style</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#requirements-card-and-built-with-cell">Requirements card and Built with cell</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data">Data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#running-one-page">Running one page</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#building-the-docs">Building the docs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-open-a-pull-request">Before you open a pull request</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2017-2026, Gempy Developers.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

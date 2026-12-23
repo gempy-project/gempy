@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Working in Jupyter &#8212; GemPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../_static/styles/theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=bbd35c604f57c52de8e4" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/gempy.css?v=241c9195" />
+  
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=bbd35c604f57c52de8e4"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4">
+
+    <script src="../_static/documentation_options.js?v=a1254998"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'guides/jupyter';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/gempy.js?v=f15e78af"></script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Migrating from GemPy 2" href="migrating_from_gempy2.html" />
+    <link rel="prev" title="Performance and hardware" href="performance.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.2.0a1.dev11+g9c0f4e665.d20261026" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../_static/gempy.png" class="logo__image only-light" alt="GemPy - Home"/>
+    <img src="../_static/gempy_dark.png" class="logo__image only-dark pst-js-only" alt="GemPy - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../start_here.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../how_to/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api_reference.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../start_here.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../how_to/index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api_reference.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gempy-project/gempy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Look it up</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cheat_sheet.html">Cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="geological_relations.html">Geological relations reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="data_model.html">The GemPy data model</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Settings and numerics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../meshing_and_field_queries.html">Meshing options and fixed-weight field queries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../numerical_robustness.html">Numerical robustness</a></li>
+<li class="toctree-l1"><a class="reference internal" href="performance.html">Performance and hardware</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Working with GemPy</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Working in Jupyter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migrating_from_gempy2.html">Migrating from GemPy 2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../resource_reporting.html">Resource reporting with GemPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="writing_docs.html">Writing a documentation page</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Working in Jupyter</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="working-in-jupyter">
+<h1>Working in Jupyter<a class="headerlink" href="#working-in-jupyter" title="Link to this heading">#</a></h1>
+<p>This page is for readers who run GemPy in a Jupyter notebook (JupyterLab, classic
+Notebook, VS Code, Colab). It covers how to get the gallery pages as notebooks, how the
+interactive 3D plots work, and what to do on a machine without a screen.</p>
+<nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="#download-a-gallery-page-as-a-notebook" id="id1">Download a gallery page as a notebook</a></p></li>
+<li><p><a class="reference internal" href="#d-plots-in-a-notebook" id="id2">3D plots in a notebook</a></p></li>
+<li><p><a class="reference internal" href="#headless-servers-remote-jupyter-and-colab" id="id3">Headless servers, remote Jupyter and Colab</a></p></li>
+<li><p><a class="reference internal" href="#common-errors" id="id4">Common errors</a></p></li>
+</ul>
+</nav>
+<section id="download-a-gallery-page-as-a-notebook">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">Download a gallery page as a notebook</a><a class="headerlink" href="#download-a-gallery-page-as-a-notebook" title="Link to this heading">#</a></h2>
+<p>Every page in the getting-started tutorials and the other
+gallery sections is a Python script that sphinx-gallery also converts to a notebook. At the
+bottom of each page there are three links:</p>
+<ul class="simple">
+<li><p><strong>Download Jupyter notebook</strong> (<code class="docutils literal notranslate"><span class="pre">.ipynb</span></code>)</p></li>
+<li><p><strong>Download Python source code</strong> (<code class="docutils literal notranslate"><span class="pre">.py</span></code>)</p></li>
+<li><p><strong>Download zipped</strong>, a zip file with both</p></li>
+</ul>
+<p>The same links appear in the right-hand sidebar of the page. The notebook has the page’s
+prose as Markdown cells and its code as code cells, in the same order. Its first cell
+is added by the documentation build, not by the page author:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="n">matplotlib</span> <span class="n">inline</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyvista</span><span class="w"> </span><span class="kn">import</span> <span class="n">set_plot_theme</span>
+<span class="n">set_plot_theme</span><span class="p">(</span><span class="s1">'document'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>It sets the inline Matplotlib backend and PyVista’s <code class="docutils literal notranslate"><span class="pre">document</span></code> theme (white
+background). You can keep it or replace it with your own settings.</p>
+<p>A few things to know when you run a downloaded notebook:</p>
+<ul class="simple">
+<li><p>The notebook does not contain the figures of the web page. Run the cells to produce
+them.</p></li>
+<li><p>The 3D figures on the web page are rendered off screen when the documentation is
+built. In your notebook, <code class="docutils literal notranslate"><span class="pre">gpv.plot_3d</span></code> behaves as described in the next section,
+so read it before you run the first 3D cell.</p></li>
+<li><p>Pages that need packages beyond core GemPy list them in a <em>Requirements</em> card at the
+top. Install them in the kernel’s environment (see below).</p></li>
+</ul>
+<section id="install-into-the-kernel-s-environment">
+<h3>Install into the kernel’s environment<a class="headerlink" href="#install-into-the-kernel-s-environment" title="Link to this heading">#</a></h3>
+<p>A common source of <code class="docutils literal notranslate"><span class="pre">ModuleNotFoundError</span></code> in a notebook is that <code class="docutils literal notranslate"><span class="pre">pip</span></code> installed the
+package into a different Python than the one the kernel uses. Inside a notebook, use the
+<code class="docutils literal notranslate"><span class="pre">%pip</span></code> magic, which targets the kernel’s Python, and restart the kernel afterwards:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Illustrative: this is a notebook cell, not a script.</span>
+<span class="o">%</span><span class="n">pip</span> <span class="n">install</span> <span class="n">gempy</span> <span class="n">gempy_viewer</span> <span class="s2">"pyvista[jupyter]"</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">pyvista[jupyter]</span></code> pulls in the packages for PyVista’s interactive notebook backends
+(<code class="docutils literal notranslate"><span class="pre">trame</span></code> and its helpers, <code class="docutils literal notranslate"><span class="pre">ipywidgets</span></code>, <code class="docutils literal notranslate"><span class="pre">IPython</span></code>). See the
+<a class="reference internal" href="../installation.html"><span class="doc">installation page</span></a> for the other GemPy extras.</p>
+</section>
+</section>
+<section id="d-plots-in-a-notebook">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">3D plots in a notebook</a><a class="headerlink" href="#d-plots-in-a-notebook" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">gempy_viewer.plot_3d</span></code> draws with PyVista. Two of its settings matter in a notebook.</p>
+<section id="plot-3d-does-not-auto-detect-the-notebook">
+<h3><code class="docutils literal notranslate"><span class="pre">plot_3d</span></code> does not auto-detect the notebook<a class="headerlink" href="#plot-3d-does-not-auto-detect-the-notebook" title="Link to this heading">#</a></h3>
+<p>PyVista can detect that it runs inside a Jupyter kernel and then show plots inline.
+<code class="docutils literal notranslate"><span class="pre">plot_3d</span></code> turns that detection off: it creates the PyVista plotter with
+<code class="docutils literal notranslate"><span class="pre">notebook=False</span></code> unless you pass <code class="docutils literal notranslate"><span class="pre">notebook</span></code> yourself in <code class="docutils literal notranslate"><span class="pre">kwargs_plotter</span></code>. With the
+default, <code class="docutils literal notranslate"><span class="pre">plot_3d</span></code> calls <code class="docutils literal notranslate"><span class="pre">Plotter.show()</span></code> the desktop way and opens a separate VTK
+window on a machine with a display. It does not draw into the notebook. On a machine
+without a display PyVista only warns that the system does not appear to run an X
+server, and the kernel will likely crash or restart when it renders (see
+<a class="reference internal" href="#jupyter-errors"><span class="std std-ref">Common errors</span></a>).</p>
+<p>To get an inline plot, tell the plotter it is in a notebook:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Illustrative: needs a running notebook.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">gempy_viewer</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gpv</span>
+
+<span class="n">gpv</span><span class="o">.</span><span class="n">plot_3d</span><span class="p">(</span><span class="n">geo_model</span><span class="p">,</span> <span class="n">kwargs_plotter</span><span class="o">=</span><span class="p">{</span><span class="s2">"notebook"</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
+</pre></div>
+</div>
+<p>With <code class="docutils literal notranslate"><span class="pre">notebook=True</span></code> PyVista renders off screen and hands the result to the notebook
+backend set in its theme. Which backend that is, and how to choose it, is the next
+section. If the default <code class="docutils literal notranslate"><span class="pre">trame</span></code> backend is not installed, PyVista warns and falls
+back to a static picture.</p>
+<p>The other <code class="docutils literal notranslate"><span class="pre">plot_3d</span></code> arguments that matter here:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">show</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">True</span></code> by default. <code class="docutils literal notranslate"><span class="pre">show=False</span></code> builds the scene and returns without displaying
+it. The return value is a <code class="docutils literal notranslate"><span class="pre">GemPyToVista</span></code> object whose <code class="docutils literal notranslate"><span class="pre">.p</span></code> attribute is the
+PyVista plotter, so you can add your own meshes and call <code class="docutils literal notranslate"><span class="pre">.p.show()</span></code> later.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">image</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">image=True</span></code> renders off screen, copies the picture into a Matplotlib figure and
+closes the plotter. The result is a static picture that works in any notebook and
+in any script, and it needs no notebook backend. It is the most portable option and
+the one to use in a headless environment. You cannot rotate it.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">kwargs_plotter</span></code></dt><dd><p>A dictionary passed to <code class="docutils literal notranslate"><span class="pre">pyvista.Plotter</span></code>. This is where <code class="docutils literal notranslate"><span class="pre">notebook=True</span></code> goes.
+Other <code class="docutils literal notranslate"><span class="pre">Plotter</span></code> arguments, such as <code class="docutils literal notranslate"><span class="pre">off_screen</span></code> and <code class="docutils literal notranslate"><span class="pre">window_size</span></code>, also go
+here.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">plotter_type</span></code></dt><dd><p>Only <code class="docutils literal notranslate"><span class="pre">'basic'</span></code> (the default) is implemented. <code class="docutils literal notranslate"><span class="pre">'notebook'</span></code> and <code class="docutils literal notranslate"><span class="pre">'background'</span></code>
+raise <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code>. The notebook behavior comes from the
+<code class="docutils literal notranslate"><span class="pre">notebook</span></code> argument above, not from <code class="docutils literal notranslate"><span class="pre">plotter_type</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">fig_path</span></code></dt><dd><p>Saves a screenshot to this path. <code class="docutils literal notranslate"><span class="pre">plot_3d</span></code> passes it to <code class="docutils literal notranslate"><span class="pre">Plotter.show</span></code>, which
+closes the plotter afterwards, so use it together with <code class="docutils literal notranslate"><span class="pre">show=False</span></code> and call
+<code class="docutils literal notranslate"><span class="pre">.p.show(screenshot=...)</span></code> yourself if you need more control. With the default
+<code class="docutils literal notranslate"><span class="pre">show=True</span></code> a later <code class="docutils literal notranslate"><span class="pre">.p.show()</span></code> on the returned object raises <code class="docutils literal notranslate"><span class="pre">RuntimeError:</span>
+<span class="pre">This</span> <span class="pre">plotter</span> <span class="pre">has</span> <span class="pre">been</span> <span class="pre">closed</span> <span class="pre">and</span> <span class="pre">cannot</span> <span class="pre">be</span> <span class="pre">shown.</span></code></p>
+</dd>
+</dl>
+<p>The following script runs anywhere. It builds a one-surface model and draws it as a
+static image, which is what the <code class="docutils literal notranslate"><span class="pre">image=True</span></code> route gives you in a notebook as well:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gempy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">gempy_viewer</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gpv</span>
+
+<span class="n">geo_model</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">create_geomodel</span><span class="p">(</span>
+    <span class="n">project_name</span><span class="o">=</span><span class="s2">"notebook_demo"</span><span class="p">,</span>
+    <span class="n">extent</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1000</span><span class="p">],</span>
+    <span class="n">refinement</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">structural_frame</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">StructuralFrame</span><span class="o">.</span><span class="n">initialize_default_structure</span><span class="p">(),</span>
+<span class="p">)</span>
+<span class="n">gp</span><span class="o">.</span><span class="n">add_surface_points</span><span class="p">(</span>
+    <span class="n">geo_model</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="p">[</span><span class="mi">300</span><span class="p">,</span> <span class="mi">700</span><span class="p">,</span> <span class="mi">500</span><span class="p">],</span> <span class="n">y</span><span class="o">=</span><span class="p">[</span><span class="mi">500</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="mi">300</span><span class="p">],</span> <span class="n">z</span><span class="o">=</span><span class="p">[</span><span class="mi">300</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">300</span><span class="p">],</span>
+    <span class="n">elements_names</span><span class="o">=</span><span class="p">[</span><span class="s2">"surface1"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">3</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">gp</span><span class="o">.</span><span class="n">add_orientations</span><span class="p">(</span>
+    <span class="n">geo_model</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="p">[</span><span class="mi">500</span><span class="p">],</span> <span class="n">y</span><span class="o">=</span><span class="p">[</span><span class="mi">500</span><span class="p">],</span> <span class="n">z</span><span class="o">=</span><span class="p">[</span><span class="mi">300</span><span class="p">],</span> <span class="n">elements_names</span><span class="o">=</span><span class="p">[</span><span class="s2">"surface1"</span><span class="p">],</span>
+    <span class="n">pole_vector</span><span class="o">=</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]],</span>
+<span class="p">)</span>
+<span class="n">gp</span><span class="o">.</span><span class="n">compute_model</span><span class="p">(</span><span class="n">geo_model</span><span class="p">)</span>
+
+<span class="n">gpv</span><span class="o">.</span><span class="n">plot_3d</span><span class="p">(</span><span class="n">geo_model</span><span class="p">,</span> <span class="n">image</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="choosing-a-pyvista-notebook-backend">
+<h3>Choosing a PyVista notebook backend<a class="headerlink" href="#choosing-a-pyvista-notebook-backend" title="Link to this heading">#</a></h3>
+<p>When the plotter has <code class="docutils literal notranslate"><span class="pre">notebook=True</span></code>, the backend decides how the scene reaches the
+page. Do not use <code class="docutils literal notranslate"><span class="pre">pv.set_jupyter_backend(...)</span></code> for this with <code class="docutils literal notranslate"><span class="pre">plot_3d</span></code>: every
+<code class="docutils literal notranslate"><span class="pre">plot_3d</span></code> call resets PyVista’s global theme to <code class="docutils literal notranslate"><span class="pre">document</span></code>, which reloads the
+backend from the <code class="docutils literal notranslate"><span class="pre">PYVISTA_JUPYTER_BACKEND</span></code> environment variable (<code class="docutils literal notranslate"><span class="pre">trame</span></code> if it is
+unset) and discards your setting. Use one of these two routes instead.</p>
+<p>Set the environment variable in the first cell, before the first <code class="docutils literal notranslate"><span class="pre">plot_3d</span></code> call:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Illustrative: needs a running notebook.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"PYVISTA_JUPYTER_BACKEND"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"static"</span>
+</pre></div>
+</div>
+<p>Or choose the backend for a single plot, by building the scene with <code class="docutils literal notranslate"><span class="pre">show=False</span></code> and
+showing it yourself:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Illustrative: needs a running notebook.</span>
+<span class="n">gpv_plot</span> <span class="o">=</span> <span class="n">gpv</span><span class="o">.</span><span class="n">plot_3d</span><span class="p">(</span><span class="n">geo_model</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">kwargs_plotter</span><span class="o">=</span><span class="p">{</span><span class="s2">"notebook"</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
+<span class="n">gpv_plot</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">jupyter_backend</span><span class="o">=</span><span class="s2">"static"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>To set it for a whole environment, export <code class="docutils literal notranslate"><span class="pre">PYVISTA_JUPYTER_BACKEND</span></code> before starting
+Jupyter. The default is <code class="docutils literal notranslate"><span class="pre">trame</span></code> in the PyVista version this page was checked against
+(0.47), whether or not trame is installed.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 14.0%" />
+<col style="width: 46.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Backend</p></th>
+<th class="head"><p>What you get</p></th>
+<th class="head"><p>Needs</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">static</span></code></p></td>
+<td><p>One picture. No rotation. Works in any notebook, including exported ones.</p></td>
+<td><p>Nothing beyond PyVista and IPython. On a headless server it still needs a
+virtual framebuffer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">trame</span></code></p></td>
+<td><p>Interactive scene, rendered by the Python process and streamed to the browser.
+Rotation stays smooth for large meshes, with some lag on slow connections.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pyvista[jupyter]</span></code>. On a remote or cloud Jupyter,
+<code class="docutils literal notranslate"><span class="pre">jupyter-server-proxy</span></code> must be installed in the Jupyter <em>server’s</em>
+environment, which can differ from the kernel’s. A virtual framebuffer on a
+headless server.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">client</span></code></p></td>
+<td><p>Interactive scene rendered by the browser (vtk.js). No round trip to Python
+while you rotate, but the whole scene is sent to the browser and some VTK
+features are not available there.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pyvista[jupyter]</span></code>. Works without a display on the server.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">html</span></code></p></td>
+<td><p>Like <code class="docutils literal notranslate"><span class="pre">client</span></code>, embedded as static HTML, so the scene stays interactive in the
+saved notebook and on a web page.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pyvista[jupyter]</span></code>. Large scenes make large notebook files.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">none</span></code></p></td>
+<td><p>Nothing is drawn in the notebook; PyVista uses a desktop window.</p></td>
+<td><p>A display.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A reasonable choice:</p>
+<ul class="simple">
+<li><p>Local JupyterLab with a display: <code class="docutils literal notranslate"><span class="pre">trame</span></code>. Use <code class="docutils literal notranslate"><span class="pre">client</span></code> if the scene feels slow.</p></li>
+<li><p>Remote or cloud Jupyter, or a notebook you will share as a file: <code class="docutils literal notranslate"><span class="pre">client</span></code> or
+<code class="docutils literal notranslate"><span class="pre">html</span></code>, which do not need rendering on the server. Use <code class="docutils literal notranslate"><span class="pre">static</span></code> if you only need
+a picture.</p></li>
+<li><p>Nothing works, or you only need a figure: <code class="docutils literal notranslate"><span class="pre">plot_3d(...,</span> <span class="pre">image=True)</span></code>.</p></li>
+</ul>
+<p>This is also how the gallery pages behave: their 3D figures are captured by
+sphinx-gallery’s PyVista scraper and shown as a static picture with an interactive tab.</p>
+</section>
+</section>
+<section id="headless-servers-remote-jupyter-and-colab">
+<span id="jupyter-headless"></span><h2><a class="toc-backref" href="#id3" role="doc-backlink">Headless servers, remote Jupyter and Colab</a><a class="headerlink" href="#headless-servers-remote-jupyter-and-colab" title="Link to this heading">#</a></h2>
+<p>A <em>headless</em> machine has no screen. This includes most servers, containers, CI runners
+and hosted notebooks. VTK can render without a screen only through a virtual or
+off-screen mechanism. Pick the one your machine supports:</p>
+<ol class="arabic">
+<li><p><strong>Off-screen rendering.</strong> Set the environment variable <code class="docutils literal notranslate"><span class="pre">PYVISTA_OFF_SCREEN=true</span></code>
+before PyVista is imported (or set <code class="docutils literal notranslate"><span class="pre">pyvista.OFF_SCREEN</span> <span class="pre">=</span> <span class="pre">True</span></code> right after the
+import). <code class="docutils literal notranslate"><span class="pre">plot_3d(...,</span> <span class="pre">image=True)</span></code> already sets off-screen rendering for the
+plotter it creates. Whether off-screen rendering works without an X server depends on
+how the installed VTK was built (EGL or OSMesa). If it fails with an X server error,
+use option 2.</p></li>
+<li><p><strong>A virtual framebuffer (Xvfb).</strong> On Debian or Ubuntu, install it once:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>xvfb<span class="w"> </span>libgl1
+</pre></div>
+</div>
+<p>Then either start it for the whole session with <code class="docutils literal notranslate"><span class="pre">xvfb-run</span> <span class="pre">jupyter</span> <span class="pre">lab</span></code>, or start
+it from the notebook before the first plot:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Illustrative: needs Xvfb installed on the machine.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pyvista</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pv</span>
+
+<span class="n">pv</span><span class="o">.</span><span class="n">start_xvfb</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>(Older Debian and Ubuntu releases call the OpenGL package <code class="docutils literal notranslate"><span class="pre">libgl1-mesa-glx</span></code>; it no
+longer exists on Ubuntu 24.04 or Debian 12.)</p>
+</li>
+<li><p><strong>The ``client`` or ``html`` backend.</strong> These render in your browser and do not need
+the server to draw anything. PyVista’s own check for a display skips them.
+Choose them with <code class="docutils literal notranslate"><span class="pre">PYVISTA_JUPYTER_BACKEND</span></code> as described above.</p></li>
+</ol>
+<dl>
+<dt>Remote Jupyter (JupyterHub, a server you reach over SSH or through a port forward)</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">trame</span></code> backend has to reach a second web server that PyVista starts next to
+the kernel. <code class="docutils literal notranslate"><span class="pre">jupyter-server-proxy</span></code> (a dependency of <code class="docutils literal notranslate"><span class="pre">pyvista[jupyter]</span></code>) must be
+installed in the Jupyter <em>server’s</em> environment, which can differ from the
+kernel’s. Install it there and restart Jupyter. If you cannot change the server, use <code class="docutils literal notranslate"><span class="pre">client</span></code>, <code class="docutils literal notranslate"><span class="pre">html</span></code> or <code class="docutils literal notranslate"><span class="pre">static</span></code>,
+which send everything through the notebook connection.</p>
+</dd>
+<dt>Google Colab</dt><dd><p>Colab has no display. The usual recipe is to install the packages and start Xvfb in
+the first cell, then pick a backend:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span> <span class="c1"># Illustrative: a Colab notebook cell.</span>
+ <span class="err">!</span><span class="n">apt</span><span class="o">-</span><span class="n">get</span> <span class="o">-</span><span class="n">qq</span> <span class="n">install</span> <span class="n">xvfb</span> <span class="n">libgl1</span>
+ <span class="o">%</span><span class="n">pip</span> <span class="n">install</span> <span class="n">gempy</span> <span class="n">gempy_viewer</span> <span class="s2">"pyvista[jupyter]"</span>
+
+ <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+ <span class="kn">import</span><span class="w"> </span><span class="nn">pyvista</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pv</span>
+ <span class="n">pv</span><span class="o">.</span><span class="n">start_xvfb</span><span class="p">()</span>
+ <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"PYVISTA_JUPYTER_BACKEND"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"html"</span>   <span class="c1"># or "static"</span>
+</pre></div>
+</div>
+<p>We have not tested these cells on a current Colab image. Colab’s pre-installed
+package versions change, so if an import fails after the install, restart the runtime
+and run the cells again. <code class="docutils literal notranslate"><span class="pre">plot_3d(...,</span> <span class="pre">kwargs_plotter={&quot;notebook&quot;:</span> <span class="pre">True})</span></code> is still
+needed for inline output.</p>
+</dd>
+</dl>
+<p>2D plots (<code class="docutils literal notranslate"><span class="pre">gpv.plot_2d</span></code>) use Matplotlib, not PyVista, and work in every notebook with
+the inline backend.</p>
+</section>
+<section id="common-errors">
+<span id="jupyter-errors"></span><h2><a class="toc-backref" href="#id4" role="doc-backlink">Common errors</a><a class="headerlink" href="#common-errors" title="Link to this heading">#</a></h2>
+<dl class="simple">
+<dt>A warning <code class="docutils literal notranslate"><span class="pre">Failed</span> <span class="pre">to</span> <span class="pre">use</span> <span class="pre">notebook</span> <span class="pre">backend</span> <span class="pre">...</span> <span class="pre">Falling</span> <span class="pre">back</span> <span class="pre">to</span> <span class="pre">a</span> <span class="pre">static</span> <span class="pre">output</span></code>, and a plain picture</dt><dd><p>PyVista’s default notebook backend is <code class="docutils literal notranslate"><span class="pre">trame</span></code> and its packages are not installed.
+Showing a plot then warns and falls back to a static image. Install
+<code class="docutils literal notranslate"><span class="pre">pyvista[jupyter]</span></code> in the kernel’s environment (see <code class="docutils literal notranslate"><span class="pre">%pip</span></code> above) and restart
+the kernel to get the interactive scene. To avoid the warning, set
+<code class="docutils literal notranslate"><span class="pre">PYVISTA_JUPYTER_BACKEND=static</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ImportError:</span> <span class="pre">Please</span> <span class="pre">install</span> <span class="pre">trame</span> <span class="pre">dependencies:</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pyvista[jupyter]&quot;</span></code></dt><dd><p>PyVista raises this only when you select a backend explicitly (for example
+<code class="docutils literal notranslate"><span class="pre">pv.set_jupyter_backend(&quot;trame&quot;)</span></code>, or <code class="docutils literal notranslate"><span class="pre">jupyter_backend=&quot;trame&quot;</span></code> in
+<code class="docutils literal notranslate"><span class="pre">Plotter.show</span></code>) and trame is missing. Install the extra as above.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ImportError:</span> <span class="pre">Install</span> <span class="pre">IPython</span> <span class="pre">to</span> <span class="pre">display</span> <span class="pre">with</span> <span class="pre">pyvista</span> <span class="pre">in</span> <span class="pre">a</span> <span class="pre">notebook.</span></code></dt><dd><p>PyVista checks for IPython when you set a notebook backend. Run the line inside a
+notebook kernel, or install <code class="docutils literal notranslate"><span class="pre">ipython</span></code> in the environment. This error also appears
+if you run a script that calls <code class="docutils literal notranslate"><span class="pre">pv.set_jupyter_backend</span></code> outside Jupyter in an
+environment without IPython.</p>
+</dd>
+<dt>A VTK window opens on the desktop (or nothing appears inline) instead of a notebook plot</dt><dd><p><code class="docutils literal notranslate"><span class="pre">plot_3d</span></code> was called without <code class="docutils literal notranslate"><span class="pre">kwargs_plotter={&quot;notebook&quot;:</span> <span class="pre">True}</span></code>. See above.</p>
+</dd>
+<dt>No display: an X server warning, an error such as <code class="docutils literal notranslate"><span class="pre">bad</span> <span class="pre">X</span> <span class="pre">server</span> <span class="pre">connection</span></code>, or the kernel dies</dt><dd><p>On a machine without <code class="docutils literal notranslate"><span class="pre">DISPLAY</span></code> or EGL, PyVista warns that the system does not
+appear to run an X server and will likely crash when rendering. The usual outcome is
+a dead or restarted kernel rather than a Python exception; some VTK builds render
+anyway. Use
+<code class="docutils literal notranslate"><span class="pre">plot_3d(...,</span> <span class="pre">image=True)</span></code>, or start Xvfb (<code class="docutils literal notranslate"><span class="pre">pv.start_xvfb()</span></code>) and set
+<code class="docutils literal notranslate"><span class="pre">PYVISTA_OFF_SCREEN=true</span></code>, or use the <code class="docutils literal notranslate"><span class="pre">client</span></code> or <code class="docutils literal notranslate"><span class="pre">html</span></code> backend with
+<code class="docutils literal notranslate"><span class="pre">notebook=True</span></code>. With <code class="docutils literal notranslate"><span class="pre">notebook=True</span></code> the plotter is already off screen, so the
+window itself is not the problem, but the <code class="docutils literal notranslate"><span class="pre">static</span></code> and <code class="docutils literal notranslate"><span class="pre">trame</span></code> backends still
+need a virtual framebuffer to render the picture.</p>
+</dd>
+<dt>The scene is blank or the cell hangs with <code class="docutils literal notranslate"><span class="pre">trame</span></code></dt><dd><p>The browser cannot reach PyVista’s trame server. On a remote Jupyter, install
+<code class="docutils literal notranslate"><span class="pre">jupyter-server-proxy</span></code> and restart the server; behind a corporate proxy, try
+<code class="docutils literal notranslate"><span class="pre">client</span></code>, <code class="docutils literal notranslate"><span class="pre">html</span></code> or <code class="docutils literal notranslate"><span class="pre">static</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">gpv.plot_3d</span></code> shows nothing and returns an object</dt><dd><p>You passed <code class="docutils literal notranslate"><span class="pre">show=False</span></code>. Call <code class="docutils literal notranslate"><span class="pre">.p.show()</span></code> on the returned object to display
+it.</p>
+</dd>
+</dl>
+<p>See also <a class="reference internal" href="../installation.html"><span class="doc">Installation</span></a> for installing GemPy and its extras. The glossary
+(<a class="reference internal" href="glossary.html"><span class="doc">Glossary</span></a>) defines the modeling terms used in the gallery pages.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="performance.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Performance and hardware</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="migrating_from_gempy2.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Migrating from GemPy 2</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#download-a-gallery-page-as-a-notebook">Download a gallery page as a notebook</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#install-into-the-kernel-s-environment">Install into the kernel’s environment</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d-plots-in-a-notebook">3D plots in a notebook</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#plot-3d-does-not-auto-detect-the-notebook"><code class="docutils literal notranslate"><span class="pre">plot_3d</span></code> does not auto-detect the notebook</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-a-pyvista-notebook-backend">Choosing a PyVista notebook backend</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#headless-servers-remote-jupyter-and-colab">Headless servers, remote Jupyter and Colab</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-errors">Common errors</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=bbd35c604f57c52de8e4"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=bbd35c604f57c52de8e4"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2017-2026, Gempy Developers.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

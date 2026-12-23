@@ -21,12 +21,11 @@
 Model 6 - Unconformity
 ========================
 
-Modeling unconformities through the combination of scalar fields
+A flat surface that truncates an older anticline.
 
-This script creates an unconformity cutting an anticline structure using GemPy,
-an open-source, Python-based library for building implicit geological models.
+Two groups give two independent scalar fields, so the younger flat surface can cut the older fold.
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-16
+.. GENERATED FROM PYTHON SOURCE LINES 9-15
 
 .. code-block:: Python
 
@@ -43,13 +42,30 @@ an open-source, Python-based library for building implicit geological models.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-21
+.. GENERATED FROM PYTHON SOURCE LINES 17-31
+
+What makes this geometry
+-------------------------
+The input is 39 surface points and 5 orientations. ``rock1`` (18 points, z = 400 to 600) and ``rock2``
+(12 points, z = 600 to 700) form an anticline, with four limb orientations at x = 100 and x = 900 whose
+dips are 315 and 45 (315 is a 45-degree dip tilted toward -x, so the two limbs lean in opposite directions). ``rock3`` has 9 points on a
+flat plane at z = 701 and one horizontal orientation.
+
+The folded units are one group, ``Strat_Series2``, and ``rock3`` is a second group, ``Strat_Series1``,
+listed first because it is younger. Groups use the erode relation by default, so the younger group cuts
+what lies below its base and the anticline is truncated at ``rock3``. Two groups also mean two scalar
+fields, so the fold and the flat surface do not influence each other.
+
+To try it, replace the mapping with ``{"Strat_Series": ('rock3', 'rock2', 'rock1')}``. Without a separate
+field, ``rock3`` has to follow the fold and the unconformity should disappear.
+
+.. GENERATED FROM PYTHON SOURCE LINES 33-36
 
 Generate the model
 -------------------
 Define the path to the input data
 
-.. GENERATED FROM PYTHON SOURCE LINES 21-35
+.. GENERATED FROM PYTHON SOURCE LINES 36-50
 
 .. code-block:: Python
 
@@ -81,11 +97,11 @@ Define the path to the input data
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 36-37
+.. GENERATED FROM PYTHON SOURCE LINES 51-52
 
-Map the geological series to surfaces, then compute the model.
+Map the surfaces to groups, then compute the model.
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-48
+.. GENERATED FROM PYTHON SOURCE LINES 52-63
 
 .. code-block:: Python
 
@@ -113,13 +129,13 @@ Map the geological series to surfaces, then compute the model.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-52
+.. GENERATED FROM PYTHON SOURCE LINES 64-67
 
 2D visualization
 -----------------
 Plot the initial input data in the y direction, without computed results
 
-.. GENERATED FROM PYTHON SOURCE LINES 52-54
+.. GENERATED FROM PYTHON SOURCE LINES 67-69
 
 .. code-block:: Python
 
@@ -139,15 +155,15 @@ Plot the initial input data in the y direction, without computed results
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fda216ebf50>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f2f9ebe50>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 55-56
+.. GENERATED FROM PYTHON SOURCE LINES 70-71
 
 Plot the computed result in the y and x directions, with data
 
-.. GENERATED FROM PYTHON SOURCE LINES 56-59
+.. GENERATED FROM PYTHON SOURCE LINES 71-74
 
 .. code-block:: Python
 
@@ -180,17 +196,17 @@ Plot the computed result in the y and x directions, with data
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7fda20427050>
+    <gempy_viewer.modules.plot_2d.visualization_2d.Plot2D object at 0x7f1f36547c50>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 60-63
+.. GENERATED FROM PYTHON SOURCE LINES 75-78
 
 3D visualization
 -----------------
 Display the computed model in 3D
 
-.. GENERATED FROM PYTHON SOURCE LINES 63-64
+.. GENERATED FROM PYTHON SOURCE LINES 78-79
 
 .. code-block:: Python
 
@@ -231,14 +247,14 @@ Display the computed model in 3D
  .. code-block:: none
 
 
-    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7fda2051d2b0>
+    <gempy_viewer.modules.plot_3d.vista.GemPyToVista object at 0x7f1f2f8b8210>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.572 seconds)
+   **Total running time of the script:** (0 minutes 1.739 seconds)
 
 
 .. _sphx_glr_download_examples_geometries_f06_unconformity.py:
