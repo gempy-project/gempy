@@ -216,8 +216,8 @@ notebook.groupby(["feature", "notation"]).agg(count=("station", "size"),
 # * ``rhr``: right-hand-rule strike/dip. The plane dips 90 degrees clockwise from the
 #   strike, so the dip direction is the strike plus 90 (see
 #   :ref:`sphx_glr_how_to_data_a01_field_map.py` for the strike explanation).
-# * ``quadrant``: ``N45E 40SE``. ``mplstereonet.parse_strike_dip`` reads the text and
-#   returns the right-hand-rule strike and the dip, so the same step applies.
+# * ``quadrant``: ``N45E 40SE``. The strike is 45 degrees from north towards east. The dip
+#   direction is at a right angle to it, on the side that the letters after the dip name.
 # * ``pole``: trend/plunge of the pole to the plane. The pole is the line normal to the
 #   plane, pointing down, so the dip direction is the trend plus 180 and the dip is 90
 #   minus the plunge.
@@ -227,14 +227,26 @@ notebook.groupby(["feature", "notation"]).agg(count=("station", "size"),
 # The azimuth returned here is still measured from magnetic north.
 
 # %%
+COMPASS = {"N": 0, "E": 90, "S": 180, "W": 270}
 
 
+def quadrant_to_dipdir_dip(strike, dip):
+    """``"N45E", "40SE"`` becomes (135, 40)."""
+    start, towards = COMPASS[strike[0]], COMPASS[strike[-1]]
+    turn = 1 if (towards - start) % 360 == 90 else -1
+    azimuth = start + turn * float(strike[1:-1])
+    side = dip.lstrip("0123456789.")  # the letters after the dip
+    sides = np.radians([COMPASS[letter] for letter in side])
+    on_the_right = np.cos(sides - np.radians(azimuth + 90)).sum() > 0
+    return (azimuth + (90 if on_the_right else -90)) % 360, float(dip[:-len(side)])
+
+
+# %%
 def to_dipdir_dip(row):
     """Return (dip direction, dip) in degrees for one row of planar readings."""
     notation, reading = row["notation"], row["reading"].strip()
     if notation == "quadrant":
-        strike, dip = mplstereonet.parse_strike_dip(*reading.split())
-        return (float(strike) + 90) % 360, float(dip)
+        return quadrant_to_dipdir_dip(*reading.split())
     if notation not in ("dipdir", "overturned_dip", "rhr", "pole"):
         raise ValueError(f"unknown notation {notation!r}")
     a, b = (float(v) for v in reading.split("/"))  # two numbers around a slash
