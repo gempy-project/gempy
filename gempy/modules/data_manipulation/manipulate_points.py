@@ -108,6 +108,10 @@ def add_orientations(geo_model: GeoModel,
     The orientation can be provided directly as pole vectors or as orientation angles (azimuth, dip, polarity).
     Optional nugget values can also be specified for each orientation point.
 
+    Never put two orientations at the same location in one group, and check close orientations of different
+    surfaces of one group that disagree: both are contradictory input that makes the model numerically fragile.
+    See the "Numerical robustness" page of the documentation.
+
     Args:
         geo_model (GeoModel): The geological model to which the orientations will be added.
         x (Sequence[float]): Sequence of x-coordinates for the orientation points.
@@ -116,8 +120,12 @@ def add_orientations(geo_model: GeoModel,
         elements_names (Sequence[str]): Sequence of element names corresponding to each orientation point.
         pole_vector (Optional[Union[Sequence[np.ndarray], np.ndarray]]): Sequence of pole vectors for each orientation point. If is np.ndarray, it should have shape (n, 3).
         orientation (Optional[Union[Sequence[np.ndarray], np.ndarray]]): Sequence of orientation angles for each orientation point. If is np.ndarray, it should have shape (n, 3).
-        nugget (Optional[Sequence[float]]): Sequence of nugget values for each orientation point. If not provided,
-            a default value will be used for all points.
+        nugget (Optional[Sequence[float]]): Sequence of nugget values, one per orientation. If not provided,
+            the default (0.01) is used for all orientations. One value is stored per orientation, but with the
+            engine's default ``kernel_options.nugget_implementation`` (``LEGACY``) the solve uses the value of
+            the first orientation of each group for all orientations of that group. The nugget is an absolute
+            number whose effect scales with the range squared: use it for measurement uncertainty, not to fix
+            numerical precision.
 
     Returns:
         StructuralFrame: The updated structural frame of the geological model.
@@ -217,8 +225,12 @@ def modify_orientations(geo_model: GeoModel, slice: Optional[Union[int, slice]] 
         G_x (Union[float, np.ndarray]): X component of the gradient vector.
         G_y (Union[float, np.ndarray]): Y component of the gradient vector.
         G_z (Union[float, np.ndarray]): Z component of the gradient vector.
-        nugget (Union[float, np.ndarray]): Nugget value of the orientations.
-            
+        nugget (Union[float, np.ndarray]): Nugget value of the orientations, stored per orientation. With the
+            engine's default ``kernel_options.nugget_implementation`` (``LEGACY``) the solve uses the value of
+            the first orientation of each group for all orientations of that group, so changing the nugget of
+            other rows has no effect there. The nugget is absolute and its effect scales with the range squared;
+            a larger value lowers float32 error only by making the model ignore the orientations.
+
     Returns:
         StructuralFrame: The modified structural frame.
     """

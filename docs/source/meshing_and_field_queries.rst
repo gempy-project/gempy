@@ -1,8 +1,20 @@
 Meshing options and fixed-weight field queries
-=============================================
+==============================================
 
 GemPy passes ``model.interpolation_options`` directly to GemPy Engine. With
 engine 2026.2.0a6, the meshing types are available through ``gp.data``.
+
+This page is the reference. The gallery section "Meshes from GemPy models"
+demonstrates the options step by step, with 3D figures:
+:ref:`sphx_glr_tutorials_d_meshing_a01_octrees.py` (octree levels and refinement modes),
+:ref:`sphx_glr_tutorials_d_meshing_b02_surface_meshes.py` (dual contouring,
+triangulation, masking, marching cubes),
+:ref:`sphx_glr_tutorials_d_meshing_c03_watertight_and_joint_meshes.py` (overlap modes
+and joint extraction), :ref:`sphx_glr_tutorials_d_meshing_d04_tetrahedral_volume_meshes.py`
+(tetrahedral meshes from the ``volume_mesh`` plugin) and
+:ref:`sphx_glr_tutorials_d_meshing_e05_volumes_and_tonnage.py` (volumes for a resource
+estimate). :ref:`sphx_glr_tutorials_c_advanced_g07_field_queries.py` demonstrates the
+field queries.
 
 Configure mesh extraction
 -------------------------
@@ -98,7 +110,7 @@ octree counts use the engine's serialized names ``_number_octree_levels`` and
 saved in ``.gempy`` files; recompute after loading.
 
 Query fields without a new solve
--------------------------------
+--------------------------------
 
 .. code-block:: python
 

@@ -33,3 +33,23 @@ def test_autograd_weights_survive_numpy_recomputation():
     finally:
         BackendTensor._change_backend(gp.data.AvailableBackends.numpy)
         torch.set_grad_enabled(grad_enabled)
+
+
+def test_engine_config_chooses_pykeops_per_model():
+    """GemPyEngineConfig.use_pykeops overrides DEFAULT_PYKEOPS for that compute; None keeps the default."""
+    pytest.importorskip('torch')
+    from gempy_engine.core import backend_tensor
+    try:
+        model = gp.generate_example_model(ExampleModel.ANTICLINE, compute_model=False)
+        model.interpolation_options.evaluation_options.mesh_extraction = False
+        model.interpolation_options.evaluation_options.number_octree_levels = 1
+
+        gp.compute_model(model, gp.data.GemPyEngineConfig(
+            backend=gp.data.AvailableBackends.PYTORCH, dtype='float64', use_pykeops=False))
+        assert BackendTensor.use_pykeops is False
+
+        gp.compute_model(model, gp.data.GemPyEngineConfig(
+            backend=gp.data.AvailableBackends.PYTORCH, dtype='float64'))
+        assert BackendTensor.use_pykeops is backend_tensor.PYKEOPS
+    finally:
+        BackendTensor._change_backend(gp.data.AvailableBackends.numpy)

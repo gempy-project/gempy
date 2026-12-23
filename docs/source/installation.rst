@@ -57,6 +57,39 @@ For additional features, ``GemPy`` offers enhanced installation options:
 Note: Some advanced functionalities in ``GemPy`` require `PyTorch`. For installation, please follow the
 instructions on the `PyTorch installation page <https://pytorch.org/get-started/locally/>`_.
 
+.. _optional_plugins:
+
+Optional plugins
+^^^^^^^^^^^^^^^^
+
+Some workflows, such as property estimation and topology analysis, live in ``gempy_plugins``,
+a separate package maintained in its own repository rather than in core ``GemPy``.
+``pip install gempy[opt]`` already pulls in ``gempy_plugins`` and ``gstools``. To install only
+what a given workflow needs, use the matching extra:
+
+.. code-block:: bash
+
+    $ pip install "gempy_plugins[property-estimation]"
+
+The extras are:
+
+- ``property-estimation`` and ``property-estimation-viz``: domain-aware kriging and simulation, and their plots.
+- ``topology``: adjacency graphs and topology look-up tables for computed models.
+- ``volume-mesh``: tetrahedral volume meshes.
+- ``resource-reporting``, ``resource-reporting-viz`` and ``resource-reporting-ensembles``: resource-reporting
+  evidence, its plots, and ensemble runs (alpha).
+- ``geological-simulation`` and ``geological-simulation-viz``: geological simulation and its plots.
+- ``dev``: everything needed to run the ``gempy_plugins`` test suite.
+
+The ``gempy_plugins`` ``setup.py`` and README are the source of truth for what each extra installs.
+
+Every tutorial that uses a plugin follows the same convention. It opens with a **Requirements**
+box that gives the install command, each package used beyond core ``GemPy`` and what it is used
+for, the module's maturity (``stable``, ``beta``, ``alpha`` or ``wip``) and where it is maintained. It ends with a
+**Built with** cell that prints the package versions the page was generated with. See
+:ref:`sphx_glr_tutorials_f_interpolation_a01_kriging.py` and
+:ref:`sphx_glr_tutorials_c_advanced_d04_topology.py` for examples.
+
 Manual Installation
 ^^^^^^^^^^^^^^^^^^^
 

@@ -23,9 +23,11 @@ import sys
 import warnings
 
 import pyvista
+from pyvista.plotting.utilities.sphinx_gallery import DynamicScraper
 from sphinx_gallery.sorting import FileNameSortKey
 
 import gempy
+import gempy_viewer  # noqa: F401  imported once here: it sets a matplotlib style on import
 
 # External examples:
 sys.path.insert(0, os.path.abspath('.'))
@@ -43,6 +45,7 @@ if not os.path.exists(pyvista.FIGURE_PATH):
     os.makedirs(pyvista.FIGURE_PATH)
 
 sys.path.insert(0, os.path.abspath('.'))
+from gp_gallery_style import reset_style  # noqa: E402  the house figure style, applied before every page
 
 # -- General configuration ------------------------------------------------
 
@@ -66,6 +69,7 @@ extensions = [
         'sphinx.ext.napoleon',
         'sphinx_gallery.gen_gallery',
         "pyvista.ext.plot_directive",
+        "pyvista.ext.viewer_directive",
         "sphinx_design",
         'sphinx_automodapi.automodapi',
         'sphinx_automodapi.smart_resolver',
@@ -131,7 +135,6 @@ language = 'en'
 exclude_patterns = ['_build', '**.ipynb_checkpoints', 'Thumbs.db', '.DS_Store', 'errors.txt', '../test']
 
 # The name of the Pygments (syntax highlighting) style to use.
-pygments_style = 'sphinx'
 highlight_language = 'python3'
 
 todo_include_todos = True  # If true, `todo` and `todoList` produce output, else they produce nothing.
@@ -156,10 +159,30 @@ sphinx_gallery_conf = {
         "filename_pattern"       : r"\.py",
  #       "ignore_pattern": r"(__init__\.py|e05_3d_visualization\.py|mik\.py)$",  # Exclude specific files: uncomment for faster build as long as examples are broken
         "download_all_examples"  : False,  # Remove the "Download all examples" button from the top level gallery
+        # Teaching order: core GemPy, then meshing, geological space, property interpolation and
+        # the resource series; Advanced last (its folder name is kept so its URLs do not change).
+        "subsection_order"       : [
+                "../../examples/tutorials/a_getting_started",
+                "../../examples/tutorials/b_fundamentals",
+                "../../examples/tutorials/d_meshing",
+                "../../examples/tutorials/e_geological_space",
+                "../../examples/tutorials/f_interpolation",
+                "../../examples/tutorials/g_resource_estimation",
+                "../../examples/tutorials/c_advanced",
+                "*",
+        ],
         "within_subsection_order": FileNameSortKey,  # Sort gallery example by file name instead of number of lines (default)
         "backreferences_dir"     : 'gen_modules/backreferences',  # directory where function granular galleries are stored
         "doc_module"             : ("gempy", "gempy_viewer", 'numpy', 'pandas', 'matplotlib'),  # Modules for which function level galleries are created.  In
-        "image_scrapers"         : ('pyvista', 'matplotlib'),
+        # 3D figures get Static | Interactive tabs (a vtk.js scene the reader can rotate)
+        "image_scrapers"         : (DynamicScraper(), 'matplotlib'),
+        # before every page: reset matplotlib, then apply gempy.mplstyle and the PyVista theme
+        "reset_modules"          : ('matplotlib', 'seaborn', reset_style),
+        # a DataFrame as the last expression of a cell renders as an HTML table
+        "capture_repr"           : ('_repr_html_', '__repr__'),
+        "ignore_repr_types"      : r'matplotlib|mpl_toolkits|pyvista|vtkmodules',  # plot handles, not results
+        "remove_config_comments" : True,
+        "min_reported_time"      : 1,
         'first_notebook_cell'    : ("%matplotlib inline\n"
                                     "from pyvista import set_plot_theme\n"
                                     "set_plot_theme('document')"),
@@ -178,32 +201,29 @@ sphinx_gallery_conf = {
 # a list of builtin themes.
 #
 
-html_theme = 'alabaster'
+html_theme = 'pydata_sphinx_theme'
+html_title = 'GemPy'
 html_theme_options = {
-        'github_user'     : 'gempy-project',
-        'github_repo'     : 'gempy',
-        'github_type'     : 'star',
-        'logo'            : 'logos/gempy.png',
-        'logo_name'       : False,
-        'travis_button'   : False,
-        'page_width'      : '1200px',
-        'fixed_sidebar'   : False,
-        'show_related'    : True,
-        'sidebar_collapse': True,
+        'logo'                         : {'image_light': '_static/logos/gempy.png',
+                                          'image_dark' : '_static/logos/gempy_dark.png'},
+        'icon_links'                   : [{'name': 'GitHub', 'url': 'https://github.com/gempy-project/gempy',
+                                           'icon': 'fa-brands fa-github'}],
+        'navbar_align'                 : 'left',
+        'header_links_before_dropdown' : 4,
+        'show_toc_level'               : 2,
+        'secondary_sidebar_items'      : ['page-toc', 'sg_download_links', 'sg_launcher_links'],
+        'footer_start'                 : ['copyright'],
+        'footer_end'                   : [],
+        'pygments_light_style'         : 'github-light',
+        'pygments_dark_style'          : 'github-dark',
 }
+html_context = {'default_mode': 'light'}
+html_css_files = ['gempy.css']
+html_js_files = ['gempy.js']
 
-# Custom sidebar templates, maps document names to template names.
-# html_sidebars = { '**': ['globaltoc.html', 'relations.html', 'sourcelink.html', 'searchbox.html']}
-
-html_sidebars = {'**': ['about.html', 'navigation.html',
-                        'relations.html',
-                        'searchbox.html',
-                        'donate.html', ]}
-
-# Add any paths that contain custom static files (such as style sheets) here,
-# relative to this directory. They are copied after the builtin static files,
-# so a file named "default.css" will overwrite the builtin "default.css".
 html_static_path = ['_static']
+# Files copied as-is to the site root: redirect stubs for pages that moved
+html_extra_path = ['_extra']
 html_favicon = '_static/logos/favicon.ico'
 
 # endregion

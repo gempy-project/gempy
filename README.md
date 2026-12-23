@@ -130,8 +130,8 @@ Follow these [guidelines](https://github.com/cgre-aachen/gempy/blob/WIP_readme-u
   </td>
 
   <td>
-  <a href="https://docs.gempy.org/tutorials/c_advanced/c03_kriging.html#sphx-glr-tutorials-c-advanced-c03-kriging-py">
-  <img alt="colormapped image plot thumbnail" src="https://docs.gempy.org/_images/sphx_glr_c03_kriging_thumb.png" width="300" />
+  <a href="https://docs.gempy.org/tutorials/f_interpolation/a01_kriging.html#sphx-glr-tutorials-f-interpolation-a01-kriging-py">
+  <img alt="colormapped image plot thumbnail" src="https://docs.gempy.org/_images/sphx_glr_a01_kriging_thumb.png" width="300" />
   </a>
   </td>
 
@@ -154,7 +154,7 @@ Follow these [guidelines](https://github.com/cgre-aachen/gempy/blob/WIP_readme-u
 
   <td>
   <a href="https://docs.gempy.org/examples/real/Alesmodel.html#sphx-glr-examples-real-alesmodel-py">
-  <img alt="colormapped image plot thumbnail" src="https://docs.gempy.org/_images/sphx_glr_Alesmodel_008.png" width="300" />
+  <img alt="colormapped image plot thumbnail" src="https://docs.gempy.org/_images/sphx_glr_Alesmodel_007.png" width="300" />
   </a>
   </td>
   

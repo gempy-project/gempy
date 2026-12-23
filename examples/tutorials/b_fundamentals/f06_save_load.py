@@ -33,6 +33,15 @@ import numpy as np
 import gempy as gp
 import gempy_viewer as gpv
 
+# sphinx_gallery_start_ignore
+import warnings
+
+# The serialization note below says this in prose; skip the repeated warning output.
+warnings.filterwarnings(
+    "ignore", message="GemPy model serialization is still in development"
+)
+# sphinx_gallery_end_ignore
+
 # %%
 # Setting up the initial model
 # ----------------------------

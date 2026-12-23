@@ -4,15 +4,14 @@ Model 5 - Fault
 
 Modeling a fault
 
-This script demonstrates how to create a simple fault model with constant offset using GemPy,
-a Python-based, open-source library for implicit geological modeling.
+This script demonstrates how to create a simple fault model with constant offset using
+GemPy, a Python-based, open-source library for implicit geological modeling.
 """
 
 # Import necessary libraries
 import gempy as gp
 import gempy_viewer as gpv
 
-# sphinx_gallery_thumbnail_number = 2
 
 # %%
 # Generate the model
@@ -32,7 +31,8 @@ geo_model = gp.create_geomodel(
     )
 )
 
-# Map geological series to surfaces
+# %%
+# Map the geological series to surfaces, then compute the model.
 gp.map_stack_to_surfaces(
     gempy_model=geo_model,
     mapping_object={
@@ -63,3 +63,5 @@ gpv.plot_2d(geo_model, direction='x', show_data=True)
 # -----------------
 # Display the computed model in 3D
 gpv.plot_3d(geo_model, show_lith=True, show_boundaries=True, ve=None)
+
+# sphinx_gallery_thumbnail_number = 4

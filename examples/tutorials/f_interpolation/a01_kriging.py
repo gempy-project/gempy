@@ -5,14 +5,26 @@ Populating a Structural Model with Properties
 Domain-aware kriging and simulation with GSTools, respecting a model's lithology and
 fault-block boundaries.
 
-.. note::
-   This tutorial relies on ``gempy_plugins``, a separate package maintained in its own
-   repository rather than by the core GemPy developers.
+.. card:: Requirements
+   :class-card: gp-requirements
+
+   :bdg-info:`beta` :bdg-secondary-line:`runs in about 50 s`
+   :bdg-secondary-line:`maintained in gempy_plugins`
+
+   .. code-block:: bash
+
+      pip install "gempy_plugins[property-estimation,property-estimation-viz]"
+
+   **Beyond core GemPy:** ``gempy_plugins`` (domain-aware property estimation),
+   ``gstools`` (variogram models, kriging and simulation), ``scipy`` (neighbour search
+   around conditioning data), ``gempy_viewer``, ``pyvista`` and ``matplotlib`` (2-D and
+   3-D plots; the ``-viz`` extra is only needed for the plots), ``pandas`` (the versions
+   table)
 """
 
 # %%
 # gempy builds structural models out of boundary surfaces between rock units, but the
-# actual quantity of interest is often a property *within* those units -- porosity, ore
+# actual quantity of interest is often a property *within* those units -- porosity, metal
 # grade, or whatever else is being measured. This tutorial uses ``gempy_plugins``'
 # ``property_estimation`` module to populate a computed model's regular grid with such
 # a property via kriging or simulation, using `GSTools
@@ -37,7 +49,9 @@ from gempy_plugins.property_estimation.plotting import (
     plot_conditioning_data, plot_domains, plot_fault_blocks, plot_property_field,
     plot_property_field_interactive,
 )
-from gempy_plugins.property_estimation.simulation import SimulationDomainConfig, run_simulation
+from gempy_plugins.property_estimation.simulation import (
+    SimulationDomainConfig, run_simulation,
+)
 
 np.random.seed(1)
 
@@ -52,16 +66,22 @@ np.random.seed(1)
 
 # %%
 data_path = 'https://raw.githubusercontent.com/cgre-aachen/gempy_data/master/'
+model_path = data_path + "/data/input_data/jan_models/"
 
 geo_model = gp.create_geomodel(
     project_name='combination',
     extent=[0, 2500, 0, 1000, 0, 1000],
     resolution=[250, 50, 50],
     importer_helper=gp.data.ImporterHelper(
-        path_to_orientations=data_path + "/data/input_data/jan_models/model7_orientations.csv",
-        path_to_surface_points=data_path + "/data/input_data/jan_models/model7_surface_points.csv"
+        path_to_orientations=model_path + "model7_orientations.csv",
+        path_to_surface_points=model_path + "model7_surface_points.csv",
     )
 )
+
+# %%
+# The fault gets its own series, and the model is computed on the regular grid.
+
+# %%
 gp.map_stack_to_surfaces(
     gempy_model=geo_model,
     mapping_object={
@@ -89,6 +109,11 @@ describe_domains(geo_model, domain_keys)
 # obvious:
 
 # %%
+
+# sphinx_gallery_start_ignore
+# the whole 625,000-cell grid: too heavy for the interactive view
+PYVISTA_GALLERY_FORCE_STATIC = True
+# sphinx_gallery_end_ignore
 plot_domains(geo_model, lith_array, fault_array, domain_keys)
 
 # %%
@@ -97,6 +122,11 @@ plot_domains(geo_model, lith_array, fault_array, domain_keys)
 # fault blocks alone, unambiguously labeled:
 
 # %%
+
+# sphinx_gallery_start_ignore
+# the whole 625,000-cell grid: too heavy for the interactive view
+PYVISTA_GALLERY_FORCE_STATIC = True
+# sphinx_gallery_end_ignore
 plot_fault_blocks(geo_model, fault_array)
 
 # %%
@@ -187,6 +217,11 @@ field = run_kriging(geo_model, conditioning_data, domain_configs)
 # simply isn't rendered:
 
 # %%
+
+# sphinx_gallery_start_ignore
+# most of the 625,000-cell grid: too heavy for the interactive view
+PYVISTA_GALLERY_FORCE_STATIC = True
+# sphinx_gallery_end_ignore
 plot_property_field(geo_model, field)
 
 # %%
@@ -221,8 +256,24 @@ rock1_merged = (domain_keys[4], domain_keys[5])
 # two remaining directions -- the perpendicular in-plane diagonal, and z:
 
 # %%
-directional_model = gs.Gaussian(dim=3, var=4, len_scale=1000, anis=[0.05, 0.05], angles=(np.pi / 4, 0, 0))
+directional_model = gs.Gaussian(
+    dim=3,
+    var=4,
+    len_scale=1000,
+    anis=[0.05, 0.05],
+    angles=(np.pi / 4, 0, 0),
+)
 
+# %%
+# Both models go into one ``simulation_configs`` dictionary, laid out like
+# ``domain_configs`` above, and ``run_simulation`` fills the two merged domains:
+
+# %%
+
+# sphinx_gallery_start_ignore
+# two merged domains of the 625,000-cell grid: too heavy for the interactive view
+PYVISTA_GALLERY_FORCE_STATIC = True
+# sphinx_gallery_end_ignore
 simulation_configs = {
     rock2_merged: SimulationDomainConfig(model=gaussian_model, seed=1),
     rock1_merged: SimulationDomainConfig(
@@ -246,6 +297,12 @@ plot_property_field(geo_model, simulated_field)
 # row of controls, matching how the run was actually set up.
 
 # %%
+
+# sphinx_gallery_start_ignore
+# the checkbox and slider widgets exist only in the static screenshot, and the grid is
+# too heavy for the interactive view
+PYVISTA_GALLERY_FORCE_STATIC = True
+# sphinx_gallery_end_ignore
 plotter = plot_property_field_interactive(
     geo_model, simulated_field, domain_configs=simulation_configs, show=False
 )
@@ -257,14 +314,39 @@ plotter = plot_property_field_interactive(
 rock1_values = simulated_field.for_domain(geo_model, rock1_merged).values
 rock1_highlight = float(np.nanpercentile(rock1_values, 60))
 
-rock2_checkbox = plotter.widgets.button_widgets[0]
+rock2_checkbox = plotter.button_widgets[0]
 rock2_checkbox.GetRepresentation().SetState(0)
 rock2_checkbox.InvokeEvent('StateChangedEvent')
 
-rock1_min_slider = plotter.widgets.slider_widgets[2]
+rock1_min_slider = plotter.slider_widgets[2]
 rock1_min_slider.GetSliderRepresentation().SetValue(rock1_highlight)
 rock1_min_slider.InvokeEvent('EndInteractionEvent')
 
 plotter.show()
 
-# sphinx_gallery_thumbnail_number = 6
+
+# %%
+# Built with
+# ----------
+# The package versions this page was generated with. Plugin APIs can change
+# independently of core GemPy, so compare these against your own environment.
+
+# %%
+from importlib.metadata import PackageNotFoundError, version
+
+import pandas as pd
+
+
+def installed_version(package):
+    """Installed version of one package, or 'not installed'."""
+    try:
+        return version(package)
+    except PackageNotFoundError:
+        return "not installed"
+
+
+packages = ("gempy", "gempy_engine", "gempy_plugins", "gstools", "scipy",
+            "gempy_viewer", "pyvista", "matplotlib")
+pd.Series({package: installed_version(package) for package in packages}, name="version")
+
+# sphinx_gallery_thumbnail_number = 3
