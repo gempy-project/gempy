@@ -149,6 +149,7 @@ class Topography:
         # Original topography data
         self.values_2d = values_2d
         self.resolution = values_2d.shape[:2]
+        self._mask_topo = None
 
         # n,3 array
         self.values = values_2d.reshape((-1, 3), order='C')
